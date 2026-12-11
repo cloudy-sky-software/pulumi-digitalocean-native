@@ -189,6 +189,8 @@ github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261209180319-5
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261209180319-5b6ab92b730d/go.mod h1:D51/uZeWPBaaxbl6pVyXwkKE3SSc7R5FBZLrA0Zko94=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261210184556-5c25dcf0ec18 h1:6SbJ3ZyWbQbaASeHYwtUvUfoP9WDNENYVBWaeBKBex4=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261210184556-5c25dcf0ec18/go.mod h1:D51/uZeWPBaaxbl6pVyXwkKE3SSc7R5FBZLrA0Zko94=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261211155853-be968760f055 h1:dAK8L6okduNci1SPyvoVEFNHhgjkkFvTWlC/jLdVnTg=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261211155853-be968760f055/go.mod h1:aifUOqpFla8itnbaivYIX0twcz+/tsTNo06+Cj9wI6M=
 github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 h1:aBangftG7EVZoUb69Os8IaYg++6uMOdKK83QtkkvJik=
 github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2/go.mod h1:qwXFYgsP6T7XnJtbKlf1HP8AjxZZyzxMmc+Lq5GjlU4=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
@@ -713,6 +715,8 @@ google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
 google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
 google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
 google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+google.golang.org/grpc v1.86.0 h1:6fjQ2dP70r1tBE0hu+9JwTqJQFM4DtwWP/nh21yt97k=
+google.golang.org/grpc v1.86.0/go.mod h1:f7bX1I6BdLwkqJASE3AYJxCO7OojoaPuneadNRZujxg=
 google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
 google.golang.org/protobuf v1.36.12/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
