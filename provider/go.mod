@@ -3,12 +3,12 @@ module github.com/cloudy-sky-software/pulumi-digitalocean-native/provider
 go 1.27
 
 require (
-	github.com/cloudy-sky-software/pulschema v0.0.0-20261209164318-469b0ea3b22a
-	github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261211155853-be968760f055
+	github.com/cloudy-sky-software/pulschema v0.0.0-20261214174240-4b3d0189482b
+	github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261214183904-5055973c8fe4
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/pkg/errors v0.9.1
-	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1
+	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0
 	github.com/pulumi/pulumi/pkg/v3 v3.280.0
 	github.com/pulumi/pulumi/sdk/v3 v3.280.0
 	github.com/stretchr/testify v1.12.1
