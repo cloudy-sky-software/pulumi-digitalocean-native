@@ -9808,8 +9808,7 @@ components:
                         properties:
                             registries:
                                 items:
-                                    oneOf:
-                                        - $ref: '#/components/schemas/registry'
+                                    $ref: '#/components/schemas/registry'
                                 type: array
                         type: object
             description: The response will be a JSON object with the key `registry` containing information about your registry.
