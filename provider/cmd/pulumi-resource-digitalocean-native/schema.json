@@ -355,6 +355,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:account/v2:SshKeyPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:account/v2:SshKeyQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -365,6 +378,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:account/v2:SshKeyDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:account/v2:SshKeyPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:account/v2:SshKeyReadQueryParams",
@@ -3241,12 +3258,29 @@
             },
             "type": "object"
         },
+        "digitalocean-native:action-gateway/v2:McpServersToolPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:action-gateway/v2:McpServersToolQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
                 "create": {
                     "$ref": "#/types/digitalocean-native:action-gateway/v2:McpServersToolCreateQueryParams",
                     "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:action-gateway/v2:McpServersToolPutQueryParams",
+                    "description": "Query params for the put operation."
                 }
             },
             "type": "object"
@@ -6097,6 +6131,23 @@
                 "create": {
                     "$ref": "#/types/digitalocean-native:add-ons/v2:OnCreateQueryParams",
                     "description": "Query params for the create operation."
+                },
+                "update": {
+                    "$ref": "#/types/digitalocean-native:add-ons/v2:OnUpdateQueryParams",
+                    "description": "Query params for the update operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:add-ons/v2:OnUpdateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
                 }
             },
             "type": "object"
@@ -12256,6 +12307,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:apps/v2:AppPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:apps/v2:AppQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -12266,6 +12330,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:apps/v2:AppDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:apps/v2:AppPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:apps/v2:AppReadQueryParams",
@@ -16047,6 +16115,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:cdn/v2:CdnEndpointPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:cdn/v2:CdnEndpointQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -16057,6 +16138,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:cdn/v2:CdnEndpointDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:cdn/v2:CdnEndpointPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:cdn/v2:CdnEndpointReadQueryParams",
@@ -19541,12 +19626,29 @@
             },
             "type": "object"
         },
+        "digitalocean-native:databases/v2:DatabasesClusterMetricsCredentialPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:databases/v2:DatabasesClusterMetricsCredentialQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
                 "create": {
                     "$ref": "#/types/digitalocean-native:databases/v2:DatabasesClusterMetricsCredentialCreateQueryParams",
                     "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesClusterMetricsCredentialPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:databases/v2:DatabasesClusterMetricsCredentialReadQueryParams",
@@ -19759,12 +19861,29 @@
             },
             "type": "object"
         },
+        "digitalocean-native:databases/v2:DatabasesDoSettingPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:databases/v2:DatabasesDoSettingQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
                 "create": {
                     "$ref": "#/types/digitalocean-native:databases/v2:DatabasesDoSettingCreateQueryParams",
                     "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesDoSettingPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:databases/v2:DatabasesDoSettingReadQueryParams",
@@ -26392,6 +26511,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:droplets/v2:AutoscalepoolPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:droplets/v2:AutoscalepoolQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -26402,6 +26534,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:droplets/v2:AutoscalepoolDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:droplets/v2:AutoscalepoolPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:droplets/v2:AutoscalepoolReadQueryParams",
@@ -29364,6 +29500,19 @@
         "digitalocean-native:firewalls/v2:FirewallPropertiesTags": {
             "type": "object"
         },
+        "digitalocean-native:firewalls/v2:FirewallPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:firewalls/v2:FirewallQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -29374,6 +29523,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:firewalls/v2:FirewallDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:firewalls/v2:FirewallPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:firewalls/v2:FirewallReadQueryParams",
@@ -46664,6 +46817,19 @@
                 }
             ]
         },
+        "digitalocean-native:load_balancers/v2:LoadBalancerPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:load_balancers/v2:LoadBalancerQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -46674,6 +46840,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:load_balancers/v2:LoadBalancerDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:load_balancers/v2:LoadBalancerPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:load_balancers/v2:LoadBalancerReadQueryParams",
@@ -53278,6 +53448,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:projects/v2:ProjectPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:projects/v2:ProjectQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -53288,6 +53471,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:projects/v2:ProjectDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:projects/v2:ProjectPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:projects/v2:ProjectReadQueryParams",
@@ -62585,6 +62772,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:vector-databases/v2:VectorDatabasePutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:vector-databases/v2:VectorDatabaseQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -62595,6 +62795,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:vector-databases/v2:VectorDatabaseDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:vector-databases/v2:VectorDatabasePutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:vector-databases/v2:VectorDatabaseReadQueryParams",
@@ -62675,12 +62879,29 @@
             },
             "type": "object"
         },
+        "digitalocean-native:vector-databases/v2:VectorDatabasesTagPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:vector-databases/v2:VectorDatabasesTagQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
                 "create": {
                     "$ref": "#/types/digitalocean-native:vector-databases/v2:VectorDatabasesTagCreateQueryParams",
                     "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:vector-databases/v2:VectorDatabasesTagPutQueryParams",
+                    "description": "Query params for the put operation."
                 }
             },
             "type": "object"
@@ -64682,6 +64903,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:vpc_nat_gateways/v2:VpcnatgatewayPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:vpc_nat_gateways/v2:VpcnatgatewayQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -64692,6 +64926,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:vpc_nat_gateways/v2:VpcnatgatewayDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:vpc_nat_gateways/v2:VpcnatgatewayPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:vpc_nat_gateways/v2:VpcnatgatewayReadQueryParams",
@@ -65690,6 +65928,19 @@
                 }
             ]
         },
+        "digitalocean-native:vpcs/v2:VpcPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:vpcs/v2:VpcQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
@@ -65700,6 +65951,10 @@
                 "delete": {
                     "$ref": "#/types/digitalocean-native:vpcs/v2:VpcDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:vpcs/v2:VpcPutQueryParams",
+                    "description": "Query params for the put operation."
                 },
                 "read": {
                     "$ref": "#/types/digitalocean-native:vpcs/v2:VpcReadQueryParams",
