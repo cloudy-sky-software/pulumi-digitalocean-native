@@ -21786,13 +21786,11 @@
                 },
                 "flushMessages": {
                     "type": "integer",
-                    "description": "The flush_messages specifies the number of messages to accumulate on a log partition before messages are flushed to disk.",
-                    "default": 9223372036854776000
+                    "description": "The flush_messages specifies the number of messages to accumulate on a log partition before messages are flushed to disk."
                 },
                 "flushMs": {
                     "type": "integer",
-                    "description": "The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being flushed to disk.",
-                    "default": 9223372036854776000
+                    "description": "The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being flushed to disk."
                 },
                 "indexIntervalBytes": {
                     "type": "integer",
@@ -21801,8 +21799,7 @@
                 },
                 "maxCompactionLagMs": {
                     "type": "integer",
-                    "description": "The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will remain uncompacted. This is only applicable if the logs are have compaction enabled.",
-                    "default": 9223372036854776000
+                    "description": "The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will remain uncompacted. This is only applicable if the logs are have compaction enabled."
                 },
                 "maxMessageBytes": {
                     "type": "integer",
