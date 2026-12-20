@@ -256,6 +256,27 @@ func fixRegistriesInfoResponseSchema(openAPIDoc *openapi3.T) {
 	registriesProp.Value.Items.Value.OneOf = nil
 }
 
+func removeAllCodeSamples(openAPIDoc *openapi3.T) {
+	for _, p := range openAPIDoc.Paths.InMatchingOrder() {
+		pathItem := openAPIDoc.Paths.Find(p)
+		if pathItem.Delete != nil {
+			delete(pathItem.Delete.Extensions, "x-codeSamples")
+		}
+		if pathItem.Get != nil {
+			delete(pathItem.Get.Extensions, "x-codeSamples")
+		}
+		if pathItem.Patch != nil {
+			delete(pathItem.Patch.Extensions, "x-codeSamples")
+		}
+		if pathItem.Post != nil {
+			delete(pathItem.Post.Extensions, "x-codeSamples")
+		}
+		if pathItem.Put != nil {
+			delete(pathItem.Put.Extensions, "x-codeSamples")
+		}
+	}
+}
+
 func FixOpenAPIDoc(openAPIDoc *openapi3.T) {
 	regionSchema, ok := openAPIDoc.Components.Schemas["region"]
 	contract.Assertf(ok, "Expected to find a schema for region type")
@@ -283,4 +304,5 @@ func FixOpenAPIDoc(openAPIDoc *openapi3.T) {
 	fixFileSystemLabelProperty(openAPIDoc)
 	fixCreateCustomDomainRequest(openAPIDoc)
 	fixRegistriesInfoResponseSchema(openAPIDoc)
+	removeAllCodeSamples(openAPIDoc)
 }
