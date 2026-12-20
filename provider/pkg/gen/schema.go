@@ -120,7 +120,7 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 			// Path takes a policy file (YAML) to validate.
 			// application/yaml is not supported by
 			// pulschema.
-			"/v2/agents/sessions/policy/validate",
+			"/v2/harness-runtime/sessions/policy/validate",
 			"/<upload_url>",
 
 			// TODO: Excluded until cloudy-sky-software/pulumi-provider-framework#646
@@ -130,8 +130,8 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 			"/v2/databases/{database_cluster_uuid}/install_update",
 
 			// Uses a non-json mime-type.
-			"/v2/agents/triggers/{trigger_id}/webhook",
-			"/v2/agents/sessions/{session_id}/workspace/upload",
+			"/v2/harness-runtime/triggers/{trigger_id}/webhook",
+			"/v2/harness-runtime/sessions/{session_id}/workspace/upload",
 		},
 		Exclusions: []exclusions.Exclusion{
 			{
@@ -145,6 +145,10 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 				// Many endpoints under /prom/ use application/x-www-form-urlencoded
 				// content-type.
 				PathPattern: "/v2/insights/.*",
+				PatternType: exclusions.PatternTypeRegex,
+			},
+			{
+				PathPattern: "/v2/billing/.*",
 				PatternType: exclusions.PatternTypeRegex,
 			},
 		},
