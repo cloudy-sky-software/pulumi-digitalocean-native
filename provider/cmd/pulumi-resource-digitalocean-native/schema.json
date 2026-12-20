@@ -13899,7 +13899,7 @@
             },
             "type": "object"
         },
-        "digitalocean-native:batches/v1:GetInferenceBatchResultQueryParams": {
+        "digitalocean-native:batches/v1:GetInferenceBatchResultsQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -94129,7 +94129,7 @@
                 "$ref": "#/types/digitalocean-native:batches/v1:Batch"
             }
         },
-        "digitalocean-native:batches/v1:getInferenceBatchResult": {
+        "digitalocean-native:batches/v1:getInferenceBatchResults": {
             "inputs": {
                 "properties": {
                     "batchId": {
@@ -94137,7 +94137,7 @@
                         "description": "The batch job identifier."
                     },
                     "queryParams": {
-                        "$ref": "#/types/digitalocean-native:batches/v1:GetInferenceBatchResultQueryParams",
+                        "$ref": "#/types/digitalocean-native:batches/v1:GetInferenceBatchResultsQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },
