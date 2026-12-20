@@ -41159,7 +41159,7 @@
             },
             "type": "object"
         },
-        "digitalocean-native:gen-ai/v2:GetGenaiEvaluationRunResultQueryParams": {
+        "digitalocean-native:gen-ai/v2:GetGenaiEvaluationRunResultsQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -96017,7 +96017,7 @@
                 "$ref": "#/types/digitalocean-native:gen-ai/v2:ApiGetEvaluationRunPromptResultsOutput"
             }
         },
-        "digitalocean-native:gen-ai/v2:getGenaiEvaluationRunResult": {
+        "digitalocean-native:gen-ai/v2:getGenaiEvaluationRunResults": {
             "inputs": {
                 "properties": {
                     "evaluationRunUuid": {
@@ -96025,7 +96025,7 @@
                         "description": "Evaluation run UUID."
                     },
                     "queryParams": {
-                        "$ref": "#/types/digitalocean-native:gen-ai/v2:GetGenaiEvaluationRunResultQueryParams",
+                        "$ref": "#/types/digitalocean-native:gen-ai/v2:GetGenaiEvaluationRunResultsQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },
