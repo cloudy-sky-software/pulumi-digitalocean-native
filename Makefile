@@ -1,4 +1,4 @@
-PROJECT_NAME := Pulumi FlyMachines Resource Provider
+PROJECT_NAME := Pulumi DigitalOcean Native Resource Provider
 
 SHELL = /bin/bash
 
@@ -33,7 +33,7 @@ gen::
 
 generate_schema::
 	echo "Generating Pulumi schema..."
-	$(WORKING_DIR)/bin/$(CODEGEN) -v=3 --logtostderr schema
+	$(WORKING_DIR)/bin/$(CODEGEN) -v=4 --logtostderr schema
 	echo "Finished generating schema."
 
 provider::

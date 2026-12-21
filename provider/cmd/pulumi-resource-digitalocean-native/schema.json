@@ -68200,9 +68200,28 @@
         },
         "digitalocean-native:security/v2:MetaMeta": {
             "properties": {
+                "page": {
+                    "type": "integer"
+                },
+                "pages": {
+                    "type": "integer"
+                },
                 "total": {
-                    "type": "integer",
-                    "description": "Number of objects returned by the request."
+                    "type": "integer"
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:security/v2:MetaProperties": {
+            "properties": {
+                "page": {
+                    "type": "integer"
+                },
+                "pages": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
                 }
             },
             "type": "object"
