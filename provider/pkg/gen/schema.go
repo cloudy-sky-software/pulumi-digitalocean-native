@@ -152,7 +152,7 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 				PatternType: exclusions.PatternTypeRegex,
 			},
 		},
-		AllowedPluralResources: []string{"DatabasesFirewallRules", "GenaiEvaluationRunResults", "InferenceBatchResults"},
+		AllowedPluralResources: []string{"DatabasesFirewallRules", "GenaiEvaluationRunResults", "InferenceBatchResults", "PartnerAttachments"},
 
 		ModuleNameOverrides: map[string]string{
 			"1-clicks/v2": "one-clicks/v2",
