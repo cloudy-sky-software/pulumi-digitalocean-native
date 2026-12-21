@@ -20,12 +20,16 @@ __all__ = [
     'GetAccountQueryParamsDict',
     'GetSshKeyQueryParams',
     'GetSshKeyQueryParamsDict',
+    'ListAccountResourceLimitsQueryParams',
+    'ListAccountResourceLimitsQueryParamsDict',
     'ListSshKeysQueryParams',
     'ListSshKeysQueryParamsDict',
     'SshKeyCreateQueryParamsArgs',
     'SshKeyCreateQueryParamsArgsDict',
     'SshKeyDeleteQueryParamsArgs',
     'SshKeyDeleteQueryParamsArgsDict',
+    'SshKeyPutQueryParamsArgs',
+    'SshKeyPutQueryParamsArgsDict',
     'SshKeyQueryParamsArgs',
     'SshKeyQueryParamsArgsDict',
     'SshKeyReadQueryParamsArgs',
@@ -98,6 +102,104 @@ class GetSshKeyQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+
+class ListAccountResourceLimitsQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+    resources: NotRequired[Sequence[_builtins.str]]
+    """
+    Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+    """
+
+@pulumi.input_type
+class ListAccountResourceLimitsQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None,
+                 resources: Optional[Sequence[_builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        :param Sequence[_builtins.str] resources: Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+        """
+        return pulumi.get(self, "resources")
+
+    @resources.setter
+    def resources(self, value: Optional[Sequence[_builtins.str]]):
+        pulumi.set(self, "resources", value)
 
 
 class ListSshKeysQueryParamsDict(TypedDict):
@@ -246,6 +348,40 @@ class SshKeyDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
+class SshKeyPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class SshKeyPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class SshKeyQueryParamsArgsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
@@ -258,6 +394,10 @@ class SshKeyQueryParamsArgsDict(TypedDict):
     """
     Query params for the delete operation.
     """
+    put: NotRequired[pulumi.Input[Optional['SshKeyPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
     read: NotRequired[pulumi.Input[Optional['SshKeyReadQueryParamsArgsDict']]]
     """
     Query params for the read operation.
@@ -268,18 +408,22 @@ class SshKeyQueryParamsArgs:
     def __init__(__self__, *,
                  create: pulumi.Input[Optional['SshKeyCreateQueryParamsArgs']] = None,
                  delete: pulumi.Input[Optional['SshKeyDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['SshKeyPutQueryParamsArgs']] = None,
                  read: pulumi.Input[Optional['SshKeyReadQueryParamsArgs']] = None):
         """
         Query params for each of the operations of the resource.
 
         :param pulumi.Input['SshKeyCreateQueryParamsArgs'] create: Query params for the create operation.
         :param pulumi.Input['SshKeyDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['SshKeyPutQueryParamsArgs'] put: Query params for the put operation.
         :param pulumi.Input['SshKeyReadQueryParamsArgs'] read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -306,6 +450,18 @@ class SshKeyQueryParamsArgs:
     @delete.setter
     def delete(self, value: pulumi.Input[Optional['SshKeyDeleteQueryParamsArgs']]):
         pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['SshKeyPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['SshKeyPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
 
     @_builtins.property
     @pulumi.getter

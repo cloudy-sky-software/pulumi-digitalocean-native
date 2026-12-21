@@ -13,6 +13,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [DigitalOceanNativeResourceType("digitalocean-native:databases/v2:DatabasesUser")]
     public partial class DatabasesUser : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Access certificate for TLS client authentication. (Kafka only)
+        /// </summary>
+        [Output("accessCert")]
+        public Output<string?> AccessCert { get; private set; } = null!;
+
+        /// <summary>
+        /// Access key for TLS client authentication. (Kafka only)
+        /// </summary>
+        [Output("accessKey")]
+        public Output<string?> AccessKey { get; private set; } = null!;
+
         [Output("mysqlSettings")]
         public Output<Outputs.MysqlSettings?> MysqlSettings { get; private set; } = null!;
 
@@ -23,7 +35,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
-        /// A randomly generated password for the database user.
+        /// A randomly generated password for the database user.&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
@@ -35,6 +47,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<Outputs.DatabasesUserQueryParams?> QueryParams { get; private set; } = null!;
 
         /// <summary>
+        /// (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
         /// For MongoDB clusters, set to `true` to create a read-only user.
         /// This option is not currently supported for other database engines.
         /// </summary>
@@ -42,11 +55,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<bool?> Readonly { get; private set; } = null!;
 
         /// <summary>
-        /// A string representing the database user's role. The value will be either
-        /// "primary" or "normal".
+        /// A string representing the database user's role. For Valkey clusters, the
+        /// value will be either "default" or "regular". For all other engines, the
+        /// value will be either "primary" or "normal".
         /// </summary>
         [Output("role")]
         public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseUserRole?> Role { get; private set; } = null!;
+
+        [Output("settings")]
+        public Output<Outputs.UserSettings?> Settings { get; private set; } = null!;
 
         [Output("user")]
         public Output<Outputs.DatabaseUser> User { get; private set; } = null!;
@@ -98,6 +115,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     public sealed class DatabasesUserArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Access certificate for TLS client authentication. (Kafka only)
+        /// </summary>
+        [Input("accessCert")]
+        public Input<string>? AccessCert { get; set; }
+
+        /// <summary>
+        /// Access key for TLS client authentication. (Kafka only)
+        /// </summary>
+        [Input("accessKey")]
+        public Input<string>? AccessKey { get; set; }
+
+        /// <summary>
         /// A unique identifier for a database cluster.
         /// </summary>
         [Input("databaseClusterUuid")]
@@ -113,7 +142,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// A randomly generated password for the database user.
+        /// A randomly generated password for the database user.&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
@@ -125,6 +154,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Input<Inputs.DatabasesUserQueryParamsArgs>? QueryParams { get; set; }
 
         /// <summary>
+        /// (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
         /// For MongoDB clusters, set to `true` to create a read-only user.
         /// This option is not currently supported for other database engines.
         /// </summary>
@@ -132,11 +162,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Input<bool>? Readonly { get; set; }
 
         /// <summary>
-        /// A string representing the database user's role. The value will be either
-        /// "primary" or "normal".
+        /// A string representing the database user's role. For Valkey clusters, the
+        /// value will be either "default" or "regular". For all other engines, the
+        /// value will be either "primary" or "normal".
         /// </summary>
         [Input("role")]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseUserRole>? Role { get; set; }
+
+        [Input("settings")]
+        public Input<Inputs.UserSettingsArgs>? Settings { get; set; }
 
         public DatabasesUserArgs()
         {

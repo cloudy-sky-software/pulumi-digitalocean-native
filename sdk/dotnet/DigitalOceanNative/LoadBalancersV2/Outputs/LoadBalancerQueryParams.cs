@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
         /// </summary>
         public readonly Outputs.LoadBalancerDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.LoadBalancerPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.LoadBalancerReadQueryParams? Read;
@@ -36,10 +40,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
 
             Outputs.LoadBalancerDeleteQueryParams? delete,
 
+            Outputs.LoadBalancerPutQueryParams? put,
+
             Outputs.LoadBalancerReadQueryParams? read)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
         }
     }

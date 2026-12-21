@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { AutoscalepoolArgs } from "./autoscalepool";
+export type Autoscalepool = import("./autoscalepool").Autoscalepool;
+export const Autoscalepool: typeof import("./autoscalepool").Autoscalepool = null as any;
+utilities.lazyLoad(exports, ["Autoscalepool"], () => require("./autoscalepool"));
+
+export { ChangeBackupPolicyArgs } from "./changeBackupPolicy";
+export type ChangeBackupPolicy = import("./changeBackupPolicy").ChangeBackupPolicy;
+export const ChangeBackupPolicy: typeof import("./changeBackupPolicy").ChangeBackupPolicy = null as any;
+utilities.lazyLoad(exports, ["ChangeBackupPolicy"], () => require("./changeBackupPolicy"));
+
 export { ChangeKernelArgs } from "./changeKernel";
 export type ChangeKernel = import("./changeKernel").ChangeKernel;
 export const ChangeKernel: typeof import("./changeKernel").ChangeKernel = null as any;
@@ -30,6 +40,11 @@ export type EnableIpv6 = import("./enableIpv6").EnableIpv6;
 export const EnableIpv6: typeof import("./enableIpv6").EnableIpv6 = null as any;
 utilities.lazyLoad(exports, ["EnableIpv6"], () => require("./enableIpv6"));
 
+export { GetAutoscalepoolArgs, GetAutoscalepoolResult, GetAutoscalepoolOutputArgs } from "./getAutoscalepool";
+export const getAutoscalepool: typeof import("./getAutoscalepool").getAutoscalepool = null as any;
+export const getAutoscalepoolOutput: typeof import("./getAutoscalepool").getAutoscalepoolOutput = null as any;
+utilities.lazyLoad(exports, ["getAutoscalepool","getAutoscalepoolOutput"], () => require("./getAutoscalepool"));
+
 export { GetDropletArgs, GetDropletResult, GetDropletOutputArgs } from "./getDroplet";
 export const getDroplet: typeof import("./getDroplet").getDroplet = null as any;
 export const getDropletOutput: typeof import("./getDroplet").getDropletOutput = null as any;
@@ -40,10 +55,30 @@ export const getDropletAction: typeof import("./getDropletAction").getDropletAct
 export const getDropletActionOutput: typeof import("./getDropletAction").getDropletActionOutput = null as any;
 utilities.lazyLoad(exports, ["getDropletAction","getDropletActionOutput"], () => require("./getDropletAction"));
 
+export { GetDropletsBackupPolicyArgs, GetDropletsBackupPolicyResult, GetDropletsBackupPolicyOutputArgs } from "./getDropletsBackupPolicy";
+export const getDropletsBackupPolicy: typeof import("./getDropletsBackupPolicy").getDropletsBackupPolicy = null as any;
+export const getDropletsBackupPolicyOutput: typeof import("./getDropletsBackupPolicy").getDropletsBackupPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getDropletsBackupPolicy","getDropletsBackupPolicyOutput"], () => require("./getDropletsBackupPolicy"));
+
 export { GetDropletsDestroyAssociatedResourcesStatuArgs, GetDropletsDestroyAssociatedResourcesStatuResult, GetDropletsDestroyAssociatedResourcesStatuOutputArgs } from "./getDropletsDestroyAssociatedResourcesStatu";
 export const getDropletsDestroyAssociatedResourcesStatu: typeof import("./getDropletsDestroyAssociatedResourcesStatu").getDropletsDestroyAssociatedResourcesStatu = null as any;
 export const getDropletsDestroyAssociatedResourcesStatuOutput: typeof import("./getDropletsDestroyAssociatedResourcesStatu").getDropletsDestroyAssociatedResourcesStatuOutput = null as any;
 utilities.lazyLoad(exports, ["getDropletsDestroyAssociatedResourcesStatu","getDropletsDestroyAssociatedResourcesStatuOutput"], () => require("./getDropletsDestroyAssociatedResourcesStatu"));
+
+export { ListAutoscalepoolsArgs, ListAutoscalepoolsResult, ListAutoscalepoolsOutputArgs } from "./listAutoscalepools";
+export const listAutoscalepools: typeof import("./listAutoscalepools").listAutoscalepools = null as any;
+export const listAutoscalepoolsOutput: typeof import("./listAutoscalepools").listAutoscalepoolsOutput = null as any;
+utilities.lazyLoad(exports, ["listAutoscalepools","listAutoscalepoolsOutput"], () => require("./listAutoscalepools"));
+
+export { ListAutoscalepoolsHistoryArgs, ListAutoscalepoolsHistoryResult, ListAutoscalepoolsHistoryOutputArgs } from "./listAutoscalepoolsHistory";
+export const listAutoscalepoolsHistory: typeof import("./listAutoscalepoolsHistory").listAutoscalepoolsHistory = null as any;
+export const listAutoscalepoolsHistoryOutput: typeof import("./listAutoscalepoolsHistory").listAutoscalepoolsHistoryOutput = null as any;
+utilities.lazyLoad(exports, ["listAutoscalepoolsHistory","listAutoscalepoolsHistoryOutput"], () => require("./listAutoscalepoolsHistory"));
+
+export { ListAutoscalepoolsMembersArgs, ListAutoscalepoolsMembersResult, ListAutoscalepoolsMembersOutputArgs } from "./listAutoscalepoolsMembers";
+export const listAutoscalepoolsMembers: typeof import("./listAutoscalepoolsMembers").listAutoscalepoolsMembers = null as any;
+export const listAutoscalepoolsMembersOutput: typeof import("./listAutoscalepoolsMembers").listAutoscalepoolsMembersOutput = null as any;
+utilities.lazyLoad(exports, ["listAutoscalepoolsMembers","listAutoscalepoolsMembersOutput"], () => require("./listAutoscalepoolsMembers"));
 
 export { ListDropletActionsArgs, ListDropletActionsResult, ListDropletActionsOutputArgs } from "./listDropletActions";
 export const listDropletActions: typeof import("./listDropletActions").listDropletActions = null as any;
@@ -59,6 +94,11 @@ export { ListDropletsAssociatedResourcesArgs, ListDropletsAssociatedResourcesRes
 export const listDropletsAssociatedResources: typeof import("./listDropletsAssociatedResources").listDropletsAssociatedResources = null as any;
 export const listDropletsAssociatedResourcesOutput: typeof import("./listDropletsAssociatedResources").listDropletsAssociatedResourcesOutput = null as any;
 utilities.lazyLoad(exports, ["listDropletsAssociatedResources","listDropletsAssociatedResourcesOutput"], () => require("./listDropletsAssociatedResources"));
+
+export { ListDropletsBackupPoliciesArgs, ListDropletsBackupPoliciesResult, ListDropletsBackupPoliciesOutputArgs } from "./listDropletsBackupPolicies";
+export const listDropletsBackupPolicies: typeof import("./listDropletsBackupPolicies").listDropletsBackupPolicies = null as any;
+export const listDropletsBackupPoliciesOutput: typeof import("./listDropletsBackupPolicies").listDropletsBackupPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["listDropletsBackupPolicies","listDropletsBackupPoliciesOutput"], () => require("./listDropletsBackupPolicies"));
 
 export { ListDropletsBackupsArgs, ListDropletsBackupsResult, ListDropletsBackupsOutputArgs } from "./listDropletsBackups";
 export const listDropletsBackups: typeof import("./listDropletsBackups").listDropletsBackups = null as any;
@@ -84,6 +124,11 @@ export { ListDropletsSnapshotsArgs, ListDropletsSnapshotsResult, ListDropletsSna
 export const listDropletsSnapshots: typeof import("./listDropletsSnapshots").listDropletsSnapshots = null as any;
 export const listDropletsSnapshotsOutput: typeof import("./listDropletsSnapshots").listDropletsSnapshotsOutput = null as any;
 utilities.lazyLoad(exports, ["listDropletsSnapshots","listDropletsSnapshotsOutput"], () => require("./listDropletsSnapshots"));
+
+export { ListDropletsSupportedBackupPoliciesArgs, ListDropletsSupportedBackupPoliciesResult, ListDropletsSupportedBackupPoliciesOutputArgs } from "./listDropletsSupportedBackupPolicies";
+export const listDropletsSupportedBackupPolicies: typeof import("./listDropletsSupportedBackupPolicies").listDropletsSupportedBackupPolicies = null as any;
+export const listDropletsSupportedBackupPoliciesOutput: typeof import("./listDropletsSupportedBackupPolicies").listDropletsSupportedBackupPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["listDropletsSupportedBackupPolicies","listDropletsSupportedBackupPoliciesOutput"], () => require("./listDropletsSupportedBackupPolicies"));
 
 export { PasswordResetArgs } from "./passwordReset";
 export type PasswordReset = import("./passwordReset").PasswordReset;
@@ -148,6 +193,10 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "digitalocean-native:droplets/v2:Autoscalepool":
+                return new Autoscalepool(name, <any>undefined, { urn })
+            case "digitalocean-native:droplets/v2:ChangeBackupPolicy":
+                return new ChangeBackupPolicy(name, <any>undefined, { urn })
             case "digitalocean-native:droplets/v2:ChangeKernel":
                 return new ChangeKernel(name, <any>undefined, { urn })
             case "digitalocean-native:droplets/v2:DisableBackups":

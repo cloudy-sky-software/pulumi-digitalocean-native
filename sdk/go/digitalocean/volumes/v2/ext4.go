@@ -34,7 +34,7 @@ type Ext4 struct {
 	SizeGigabytes pulumi.IntPtrOutput `pulumi:"sizeGigabytes"`
 	// The unique identifier for the volume snapshot from which to create the volume.
 	SnapshotId pulumi.StringPtrOutput `pulumi:"snapshotId"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags   pulumi.StringArrayOutput `pulumi:"tags"`
 	Volume VolumeFullPtrOutput      `pulumi:"volume"`
 }
@@ -107,7 +107,7 @@ type ext4Args struct {
 	SizeGigabytes *int `pulumi:"sizeGigabytes"`
 	// The unique identifier for the volume snapshot from which to create the volume.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -132,7 +132,7 @@ type Ext4Args struct {
 	SizeGigabytes pulumi.IntPtrInput
 	// The unique identifier for the volume snapshot from which to create the volume.
 	SnapshotId pulumi.StringPtrInput
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 }
 
@@ -222,7 +222,7 @@ func (o Ext4Output) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Ext4) pulumi.StringPtrOutput { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o Ext4Output) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Ext4) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

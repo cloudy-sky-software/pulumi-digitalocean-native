@@ -28,8 +28,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2
         [Output("region")]
         public Output<Outputs.Region?> Region { get; private set; } = null!;
 
+        /// <summary>
+        /// A human-readable string that is used as a unique identifier for each region.
+        /// </summary>
         [Output("regionSlug")]
-        public Output<Outputs.ConvertRegionSlug?> RegionSlug { get; private set; } = null!;
+        public Output<string?> RegionSlug { get; private set; } = null!;
 
         /// <summary>
         /// A unique identifier for the resource that the action is associated with.

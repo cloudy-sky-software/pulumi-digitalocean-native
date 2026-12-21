@@ -48,7 +48,7 @@ type GetKubernetesCredentialResult struct {
 	//
 	// Newly created Kubernetes clusters do not return credentials using
 	// certificate-based authentication. For additional information,
-	// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+	// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
 	ClientCertificateData *string `pulumi:"clientCertificateData"`
 	// A base64 encoding of bytes representing the x509 client key
 	// data for access the cluster. This is only returned for clusters without
@@ -56,7 +56,7 @@ type GetKubernetesCredentialResult struct {
 	//
 	// Newly created Kubernetes clusters do not return credentials using
 	// certificate-based authentication. For additional information,
-	// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+	// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
 	ClientKeyData *string `pulumi:"clientKeyData"`
 	// A time value given in ISO8601 combined date and time format that represents when the access token expires.
 	ExpiresAt *string `pulumi:"expiresAt"`
@@ -112,7 +112,7 @@ func (o GetKubernetesCredentialResultOutput) CertificateAuthorityData() pulumi.S
 //
 // Newly created Kubernetes clusters do not return credentials using
 // certificate-based authentication. For additional information,
-// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
 func (o GetKubernetesCredentialResultOutput) ClientCertificateData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKubernetesCredentialResult) *string { return v.ClientCertificateData }).(pulumi.StringPtrOutput)
 }
@@ -123,7 +123,7 @@ func (o GetKubernetesCredentialResultOutput) ClientCertificateData() pulumi.Stri
 //
 // Newly created Kubernetes clusters do not return credentials using
 // certificate-based authentication. For additional information,
-// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
 func (o GetKubernetesCredentialResultOutput) ClientKeyData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetKubernetesCredentialResult) *string { return v.ClientKeyData }).(pulumi.StringPtrOutput)
 }

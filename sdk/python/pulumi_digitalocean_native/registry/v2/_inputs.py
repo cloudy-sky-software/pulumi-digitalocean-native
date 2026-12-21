@@ -38,6 +38,8 @@ __all__ = [
     'RegistryCreateQueryParamsArgsDict',
     'RegistryDeleteQueryParamsArgs',
     'RegistryDeleteQueryParamsArgsDict',
+    'RegistryInsightsOptInArgs',
+    'RegistryInsightsOptInArgsDict',
     'RegistryQueryParamsArgs',
     'RegistryQueryParamsArgsDict',
     'RegistryReadQueryParamsArgs',
@@ -708,6 +710,40 @@ class RegistryDeleteQueryParamsArgs:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
+
+
+class RegistryInsightsOptInArgsDict(TypedDict):
+    """
+    An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+    """
+    logs: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+    """
+
+@pulumi.input_type
+class RegistryInsightsOptInArgs:
+    def __init__(__self__, *,
+                 logs: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+
+        :param pulumi.Input[_builtins.bool] logs: A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+        """
+        if logs is not None:
+            pulumi.set(__self__, "logs", logs)
+
+    @_builtins.property
+    @pulumi.getter
+    def logs(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+        """
+        return pulumi.get(self, "logs")
+
+    @logs.setter
+    def logs(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "logs", value)
 
 
 class RegistryQueryParamsArgsDict(TypedDict):

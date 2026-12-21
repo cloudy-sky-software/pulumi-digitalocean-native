@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { FunctionsAccessKeyArgs } from "./functionsAccessKey";
+export type FunctionsAccessKey = import("./functionsAccessKey").FunctionsAccessKey;
+export const FunctionsAccessKey: typeof import("./functionsAccessKey").FunctionsAccessKey = null as any;
+utilities.lazyLoad(exports, ["FunctionsAccessKey"], () => require("./functionsAccessKey"));
+
 export { FunctionsNamespaceArgs } from "./functionsNamespace";
 export type FunctionsNamespace = import("./functionsNamespace").FunctionsNamespace;
 export const FunctionsNamespace: typeof import("./functionsNamespace").FunctionsNamespace = null as any;
@@ -25,6 +30,11 @@ export const getFunctionsTrigger: typeof import("./getFunctionsTrigger").getFunc
 export const getFunctionsTriggerOutput: typeof import("./getFunctionsTrigger").getFunctionsTriggerOutput = null as any;
 utilities.lazyLoad(exports, ["getFunctionsTrigger","getFunctionsTriggerOutput"], () => require("./getFunctionsTrigger"));
 
+export { ListFunctionsAccessKeyArgs, ListFunctionsAccessKeyResult, ListFunctionsAccessKeyOutputArgs } from "./listFunctionsAccessKey";
+export const listFunctionsAccessKey: typeof import("./listFunctionsAccessKey").listFunctionsAccessKey = null as any;
+export const listFunctionsAccessKeyOutput: typeof import("./listFunctionsAccessKey").listFunctionsAccessKeyOutput = null as any;
+utilities.lazyLoad(exports, ["listFunctionsAccessKey","listFunctionsAccessKeyOutput"], () => require("./listFunctionsAccessKey"));
+
 export { ListFunctionsNamespacesArgs, ListFunctionsNamespacesResult, ListFunctionsNamespacesOutputArgs } from "./listFunctionsNamespaces";
 export const listFunctionsNamespaces: typeof import("./listFunctionsNamespaces").listFunctionsNamespaces = null as any;
 export const listFunctionsNamespacesOutput: typeof import("./listFunctionsNamespaces").listFunctionsNamespacesOutput = null as any;
@@ -40,6 +50,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "digitalocean-native:functions/v2:FunctionsAccessKey":
+                return new FunctionsAccessKey(name, <any>undefined, { urn })
             case "digitalocean-native:functions/v2:FunctionsNamespace":
                 return new FunctionsNamespace(name, <any>undefined, { urn })
             case "digitalocean-native:functions/v2:FunctionsTrigger":

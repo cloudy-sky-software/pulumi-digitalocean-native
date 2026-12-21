@@ -14,13 +14,175 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from ... import _utilities
 from . import outputs
+from ._enums import *
 
 __all__ = [
+    'DiskInfo',
+    'DiskInfoSizeProperties',
+    'GpuInfo',
+    'GpuInfoVramProperties',
     'MetaMeta',
     'PageLinks',
     'PageLinksPagesProperties',
     'Size',
 ]
+
+@pulumi.output_type
+class DiskInfo(dict):
+    def __init__(__self__, *,
+                 ephemeral: Optional[_builtins.bool] = None,
+                 size: Optional['outputs.DiskInfoSizeProperties'] = None,
+                 type: Optional['DiskInfoType'] = None):
+        """
+        :param _builtins.bool ephemeral: Indicates an ephemeral (non-persistent) disk.
+        :param 'DiskInfoType' type: The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+        """
+        if ephemeral is not None:
+            pulumi.set(__self__, "ephemeral", ephemeral)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ephemeral(self) -> Optional[_builtins.bool]:
+        """
+        Indicates an ephemeral (non-persistent) disk.
+        """
+        return pulumi.get(self, "ephemeral")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional['outputs.DiskInfoSizeProperties']:
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['DiskInfoType']:
+        """
+        The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DiskInfoSizeProperties(dict):
+    def __init__(__self__, *,
+                 amount: Optional[_builtins.int] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int amount: The amount of space allocated to the disk.
+        :param _builtins.str unit: The unit of measure for the disk size.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        The amount of space allocated to the disk.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        The unit of measure for the disk size.
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class GpuInfo(dict):
+    """
+    An object containing information about the GPU capabilities of Droplets created with this size.
+    """
+    def __init__(__self__, *,
+                 count: Optional[_builtins.int] = None,
+                 fabric: Optional[_builtins.bool] = None,
+                 model: Optional[_builtins.str] = None,
+                 vram: Optional['outputs.GpuInfoVramProperties'] = None):
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+
+        :param _builtins.int count: The number of GPUs allocated to the Droplet.
+        :param _builtins.bool fabric: If GPU fabric networking is enabled.
+        :param _builtins.str model: The model of the GPU.
+        """
+        if count is not None:
+            pulumi.set(__self__, "count", count)
+        if fabric is not None:
+            pulumi.set(__self__, "fabric", fabric)
+        if model is not None:
+            pulumi.set(__self__, "model", model)
+        if vram is not None:
+            pulumi.set(__self__, "vram", vram)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> Optional[_builtins.int]:
+        """
+        The number of GPUs allocated to the Droplet.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def fabric(self) -> Optional[_builtins.bool]:
+        """
+        If GPU fabric networking is enabled.
+        """
+        return pulumi.get(self, "fabric")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> Optional[_builtins.str]:
+        """
+        The model of the GPU.
+        """
+        return pulumi.get(self, "model")
+
+    @_builtins.property
+    @pulumi.getter
+    def vram(self) -> Optional['outputs.GpuInfoVramProperties']:
+        return pulumi.get(self, "vram")
+
+
+@pulumi.output_type
+class GpuInfoVramProperties(dict):
+    def __init__(__self__, *,
+                 amount: Optional[_builtins.int] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int amount: The amount of VRAM allocated to the GPU.
+        :param _builtins.str unit: The unit of measure for the VRAM.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        The amount of VRAM allocated to the GPU.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        The unit of measure for the VRAM.
+        """
+        return pulumi.get(self, "unit")
+
 
 @pulumi.output_type
 class MetaMeta(dict):
@@ -103,7 +265,9 @@ class Size(dict):
                  regions: Sequence[_builtins.str],
                  slug: _builtins.str,
                  transfer: _builtins.float,
-                 vcpus: _builtins.int):
+                 vcpus: _builtins.int,
+                 disk_info: Optional[Sequence['outputs.DiskInfo']] = None,
+                 gpu_info: Optional['outputs.GpuInfo'] = None):
         """
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created with this size.
         :param _builtins.str description: A string describing the class of Droplets created from this size. For example: Basic, General Purpose, CPU-Optimized, Memory-Optimized, or Storage-Optimized.
@@ -114,7 +278,9 @@ class Size(dict):
         :param Sequence[_builtins.str] regions: An array containing the region slugs where this size is available for Droplet creates.
         :param _builtins.str slug: A human-readable string that is used to uniquely identify each size.
         :param _builtins.float transfer: The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes.
-        :param _builtins.int vcpus: The integer of number CPUs allocated to Droplets of this size.
+        :param _builtins.int vcpus: The number of CPUs allocated to Droplets of this size.
+        :param Sequence['DiskInfo'] disk_info: An array of objects containing information about the disks available to Droplets created with this size.
+        :param 'GpuInfo' gpu_info: An object containing information about the GPU capabilities of Droplets created with this size.
         """
         if available is None:
             available = True
@@ -128,6 +294,10 @@ class Size(dict):
         pulumi.set(__self__, "slug", slug)
         pulumi.set(__self__, "transfer", transfer)
         pulumi.set(__self__, "vcpus", vcpus)
+        if disk_info is not None:
+            pulumi.set(__self__, "disk_info", disk_info)
+        if gpu_info is not None:
+            pulumi.set(__self__, "gpu_info", gpu_info)
 
     @_builtins.property
     @pulumi.getter
@@ -205,8 +375,24 @@ class Size(dict):
     @pulumi.getter
     def vcpus(self) -> _builtins.int:
         """
-        The integer of number CPUs allocated to Droplets of this size.
+        The number of CPUs allocated to Droplets of this size.
         """
         return pulumi.get(self, "vcpus")
+
+    @_builtins.property
+    @pulumi.getter(name="diskInfo")
+    def disk_info(self) -> Optional[Sequence['outputs.DiskInfo']]:
+        """
+        An array of objects containing information about the disks available to Droplets created with this size.
+        """
+        return pulumi.get(self, "disk_info")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuInfo")
+    def gpu_info(self) -> Optional['outputs.GpuInfo']:
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+        """
+        return pulumi.get(self, "gpu_info")
 
 

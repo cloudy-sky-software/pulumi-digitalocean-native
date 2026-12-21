@@ -15,7 +15,7 @@ import (
 type AppsValidateAppSpec struct {
 	pulumi.CustomResourceState
 
-	// The monthly cost of the proposed app in USD using the next pricing plan tier. For example, if you propose an app that uses the Basic tier, the `app_tier_upgrade_cost` field displays the monthly cost of the app if it were to use the Professional tier. If the proposed app already uses the most expensive tier, the field is empty.
+	// The monthly cost of the proposed app in USD.
 	AppCost pulumi.IntPtrOutput `pulumi:"appCost"`
 	// An optional ID of an existing app. If set, the spec will be treated as a proposed update to the specified app. The existing app is not modified using this method.
 	AppId pulumi.StringPtrOutput `pulumi:"appId"`
@@ -45,6 +45,7 @@ func NewAppsValidateAppSpec(ctx *pulumi.Context,
 	if args.Spec == nil {
 		return nil, errors.New("invalid value for required argument 'Spec'")
 	}
+	args.Spec = args.Spec.ToAppSpecOutput().ApplyT(func(v AppSpec) AppSpec { return *v.Defaults() }).(AppSpecOutput)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource AppsValidateAppSpec
 	err := ctx.RegisterResource("digitalocean-native:apps/v2:AppsValidateAppSpec", name, args, &resource, opts...)
@@ -139,7 +140,7 @@ func (o AppsValidateAppSpecOutput) ToAppsValidateAppSpecOutputWithContext(ctx co
 	return o
 }
 
-// The monthly cost of the proposed app in USD using the next pricing plan tier. For example, if you propose an app that uses the Basic tier, the `app_tier_upgrade_cost` field displays the monthly cost of the app if it were to use the Professional tier. If the proposed app already uses the most expensive tier, the field is empty.
+// The monthly cost of the proposed app in USD.
 func (o AppsValidateAppSpecOutput) AppCost() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AppsValidateAppSpec) pulumi.IntPtrOutput { return v.AppCost }).(pulumi.IntPtrOutput)
 }

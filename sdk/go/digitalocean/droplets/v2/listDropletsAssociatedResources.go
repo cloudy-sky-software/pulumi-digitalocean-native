@@ -29,11 +29,16 @@ type ListDropletsAssociatedResourcesArgs struct {
 }
 
 type ListDropletsAssociatedResourcesResult struct {
-	FloatingIps     []AssociatedResource `pulumi:"floatingIps"`
-	ReservedIps     []AssociatedResource `pulumi:"reservedIps"`
-	Snapshots       []AssociatedResource `pulumi:"snapshots"`
+	// Floating IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+	FloatingIps []AssociatedResource `pulumi:"floatingIps"`
+	// Reserved IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+	ReservedIps []AssociatedResource `pulumi:"reservedIps"`
+	// Snapshots that are associated with this Droplet.<br>Requires `image:read` scope.
+	Snapshots []AssociatedResource `pulumi:"snapshots"`
+	// Volume Snapshots that are associated with this Droplet.<br>Requires `block_storage_snapshot:read` scope.
 	VolumeSnapshots []AssociatedResource `pulumi:"volumeSnapshots"`
-	Volumes         []AssociatedResource `pulumi:"volumes"`
+	// Volumes that are associated with this Droplet.<br>Requires `block_storage:read` scope.
+	Volumes []AssociatedResource `pulumi:"volumes"`
 }
 
 func ListDropletsAssociatedResourcesOutput(ctx *pulumi.Context, args ListDropletsAssociatedResourcesOutputArgs, opts ...pulumi.InvokeOption) ListDropletsAssociatedResourcesResultOutput {
@@ -66,22 +71,27 @@ func (o ListDropletsAssociatedResourcesResultOutput) ToListDropletsAssociatedRes
 	return o
 }
 
+// Floating IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
 func (o ListDropletsAssociatedResourcesResultOutput) FloatingIps() AssociatedResourceArrayOutput {
 	return o.ApplyT(func(v ListDropletsAssociatedResourcesResult) []AssociatedResource { return v.FloatingIps }).(AssociatedResourceArrayOutput)
 }
 
+// Reserved IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
 func (o ListDropletsAssociatedResourcesResultOutput) ReservedIps() AssociatedResourceArrayOutput {
 	return o.ApplyT(func(v ListDropletsAssociatedResourcesResult) []AssociatedResource { return v.ReservedIps }).(AssociatedResourceArrayOutput)
 }
 
+// Snapshots that are associated with this Droplet.<br>Requires `image:read` scope.
 func (o ListDropletsAssociatedResourcesResultOutput) Snapshots() AssociatedResourceArrayOutput {
 	return o.ApplyT(func(v ListDropletsAssociatedResourcesResult) []AssociatedResource { return v.Snapshots }).(AssociatedResourceArrayOutput)
 }
 
+// Volume Snapshots that are associated with this Droplet.<br>Requires `block_storage_snapshot:read` scope.
 func (o ListDropletsAssociatedResourcesResultOutput) VolumeSnapshots() AssociatedResourceArrayOutput {
 	return o.ApplyT(func(v ListDropletsAssociatedResourcesResult) []AssociatedResource { return v.VolumeSnapshots }).(AssociatedResourceArrayOutput)
 }
 
+// Volumes that are associated with this Droplet.<br>Requires `block_storage:read` scope.
 func (o ListDropletsAssociatedResourcesResultOutput) Volumes() AssociatedResourceArrayOutput {
 	return o.ApplyT(func(v ListDropletsAssociatedResourcesResult) []AssociatedResource { return v.Volumes }).(AssociatedResourceArrayOutput)
 }

@@ -35,6 +35,11 @@ export const getKubernetesNodePool: typeof import("./getKubernetesNodePool").get
 export const getKubernetesNodePoolOutput: typeof import("./getKubernetesNodePool").getKubernetesNodePoolOutput = null as any;
 utilities.lazyLoad(exports, ["getKubernetesNodePool","getKubernetesNodePoolOutput"], () => require("./getKubernetesNodePool"));
 
+export { GetKubernetesStatusMessageArgs, GetKubernetesStatusMessageResult, GetKubernetesStatusMessageOutputArgs } from "./getKubernetesStatusMessage";
+export const getKubernetesStatusMessage: typeof import("./getKubernetesStatusMessage").getKubernetesStatusMessage = null as any;
+export const getKubernetesStatusMessageOutput: typeof import("./getKubernetesStatusMessage").getKubernetesStatusMessageOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesStatusMessage","getKubernetesStatusMessageOutput"], () => require("./getKubernetesStatusMessage"));
+
 export { KubernetesClusterArgs } from "./kubernetesCluster";
 export type KubernetesCluster = import("./kubernetesCluster").KubernetesCluster;
 export const KubernetesCluster: typeof import("./kubernetesCluster").KubernetesCluster = null as any;
@@ -49,6 +54,11 @@ export { KubernetesRecycleNodePoolArgs } from "./kubernetesRecycleNodePool";
 export type KubernetesRecycleNodePool = import("./kubernetesRecycleNodePool").KubernetesRecycleNodePool;
 export const KubernetesRecycleNodePool: typeof import("./kubernetesRecycleNodePool").KubernetesRecycleNodePool = null as any;
 utilities.lazyLoad(exports, ["KubernetesRecycleNodePool"], () => require("./kubernetesRecycleNodePool"));
+
+export { KubernetesRegistrieArgs } from "./kubernetesRegistrie";
+export type KubernetesRegistrie = import("./kubernetesRegistrie").KubernetesRegistrie;
+export const KubernetesRegistrie: typeof import("./kubernetesRegistrie").KubernetesRegistrie = null as any;
+utilities.lazyLoad(exports, ["KubernetesRegistrie"], () => require("./kubernetesRegistrie"));
 
 export { KubernetesRegistryArgs } from "./kubernetesRegistry";
 export type KubernetesRegistry = import("./kubernetesRegistry").KubernetesRegistry;
@@ -99,6 +109,8 @@ const _module = {
                 return new KubernetesNodePool(name, <any>undefined, { urn })
             case "digitalocean-native:kubernetes/v2:KubernetesRecycleNodePool":
                 return new KubernetesRecycleNodePool(name, <any>undefined, { urn })
+            case "digitalocean-native:kubernetes/v2:KubernetesRegistrie":
+                return new KubernetesRegistrie(name, <any>undefined, { urn })
             case "digitalocean-native:kubernetes/v2:KubernetesRegistry":
                 return new KubernetesRegistry(name, <any>undefined, { urn })
             case "digitalocean-native:kubernetes/v2:KubernetesRunClusterLint":

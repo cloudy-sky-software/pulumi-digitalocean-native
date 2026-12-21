@@ -8,7 +8,43 @@ using Pulumi;
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
 {
     /// <summary>
-    /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+    /// The compatibility level of the schema registry.
+    /// </summary>
+    [EnumType]
+    public readonly struct CompatibilityLevel : IEquatable<CompatibilityLevel>
+    {
+        private readonly string _value;
+
+        private CompatibilityLevel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static CompatibilityLevel None { get; } = new CompatibilityLevel("NONE");
+        public static CompatibilityLevel Backward { get; } = new CompatibilityLevel("BACKWARD");
+        public static CompatibilityLevel BackwardTransitive { get; } = new CompatibilityLevel("BACKWARD_TRANSITIVE");
+        public static CompatibilityLevel Forward { get; } = new CompatibilityLevel("FORWARD");
+        public static CompatibilityLevel ForwardTransitive { get; } = new CompatibilityLevel("FORWARD_TRANSITIVE");
+        public static CompatibilityLevel Full { get; } = new CompatibilityLevel("FULL");
+        public static CompatibilityLevel FullTransitive { get; } = new CompatibilityLevel("FULL_TRANSITIVE");
+
+        public static bool operator ==(CompatibilityLevel left, CompatibilityLevel right) => left.Equals(right);
+        public static bool operator !=(CompatibilityLevel left, CompatibilityLevel right) => !left.Equals(right);
+
+        public static explicit operator string(CompatibilityLevel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is CompatibilityLevel other && Equals(other);
+        public bool Equals(CompatibilityLevel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
     /// </summary>
     [EnumType]
     public readonly struct DatabaseClusterEngine : IEquatable<DatabaseClusterEngine>
@@ -23,7 +59,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public static DatabaseClusterEngine Pg { get; } = new DatabaseClusterEngine("pg");
         public static DatabaseClusterEngine Mysql { get; } = new DatabaseClusterEngine("mysql");
         public static DatabaseClusterEngine Redis { get; } = new DatabaseClusterEngine("redis");
+        public static DatabaseClusterEngine Valkey { get; } = new DatabaseClusterEngine("valkey");
         public static DatabaseClusterEngine Mongodb { get; } = new DatabaseClusterEngine("mongodb");
+        public static DatabaseClusterEngine Kafka { get; } = new DatabaseClusterEngine("kafka");
+        public static DatabaseClusterEngine Opensearch { get; } = new DatabaseClusterEngine("opensearch");
+        public static DatabaseClusterEngine AdvancedPg { get; } = new DatabaseClusterEngine("advanced_pg");
+        public static DatabaseClusterEngine AdvancedMysql { get; } = new DatabaseClusterEngine("advanced_mysql");
 
         public static bool operator ==(DatabaseClusterEngine left, DatabaseClusterEngine right) => left.Equals(right);
         public static bool operator !=(DatabaseClusterEngine left, DatabaseClusterEngine right) => !left.Equals(right);
@@ -33,6 +74,78 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is DatabaseClusterEngine other && Equals(other);
         public bool Equals(DatabaseClusterEngine other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+    /// </summary>
+    [EnumType]
+    public readonly struct DatabaseClusterReadEngine : IEquatable<DatabaseClusterReadEngine>
+    {
+        private readonly string _value;
+
+        private DatabaseClusterReadEngine(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DatabaseClusterReadEngine Pg { get; } = new DatabaseClusterReadEngine("pg");
+        public static DatabaseClusterReadEngine Mysql { get; } = new DatabaseClusterReadEngine("mysql");
+        public static DatabaseClusterReadEngine Redis { get; } = new DatabaseClusterReadEngine("redis");
+        public static DatabaseClusterReadEngine Valkey { get; } = new DatabaseClusterReadEngine("valkey");
+        public static DatabaseClusterReadEngine Mongodb { get; } = new DatabaseClusterReadEngine("mongodb");
+        public static DatabaseClusterReadEngine Kafka { get; } = new DatabaseClusterReadEngine("kafka");
+        public static DatabaseClusterReadEngine Opensearch { get; } = new DatabaseClusterReadEngine("opensearch");
+        public static DatabaseClusterReadEngine AdvancedPg { get; } = new DatabaseClusterReadEngine("advanced_pg");
+        public static DatabaseClusterReadEngine AdvancedMysql { get; } = new DatabaseClusterReadEngine("advanced_mysql");
+
+        public static bool operator ==(DatabaseClusterReadEngine left, DatabaseClusterReadEngine right) => left.Equals(right);
+        public static bool operator !=(DatabaseClusterReadEngine left, DatabaseClusterReadEngine right) => !left.Equals(right);
+
+        public static explicit operator string(DatabaseClusterReadEngine value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DatabaseClusterReadEngine other && Equals(other);
+        public bool Equals(DatabaseClusterReadEngine other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string representing the current status of the database cluster.
+    /// </summary>
+    [EnumType]
+    public readonly struct DatabaseClusterReadStatus : IEquatable<DatabaseClusterReadStatus>
+    {
+        private readonly string _value;
+
+        private DatabaseClusterReadStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DatabaseClusterReadStatus Creating { get; } = new DatabaseClusterReadStatus("creating");
+        public static DatabaseClusterReadStatus Online { get; } = new DatabaseClusterReadStatus("online");
+        public static DatabaseClusterReadStatus Resizing { get; } = new DatabaseClusterReadStatus("resizing");
+        public static DatabaseClusterReadStatus Migrating { get; } = new DatabaseClusterReadStatus("migrating");
+        public static DatabaseClusterReadStatus Forking { get; } = new DatabaseClusterReadStatus("forking");
+
+        public static bool operator ==(DatabaseClusterReadStatus left, DatabaseClusterReadStatus right) => left.Equals(right);
+        public static bool operator !=(DatabaseClusterReadStatus left, DatabaseClusterReadStatus right) => !left.Equals(right);
+
+        public static explicit operator string(DatabaseClusterReadStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DatabaseClusterReadStatus other && Equals(other);
+        public bool Equals(DatabaseClusterReadStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -75,6 +188,72 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
+    /// The type of the schema.
+    /// </summary>
+    [EnumType]
+    public readonly struct DatabaseKafkaSchemaCreateSchemaType : IEquatable<DatabaseKafkaSchemaCreateSchemaType>
+    {
+        private readonly string _value;
+
+        private DatabaseKafkaSchemaCreateSchemaType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DatabaseKafkaSchemaCreateSchemaType Avro { get; } = new DatabaseKafkaSchemaCreateSchemaType("AVRO");
+        public static DatabaseKafkaSchemaCreateSchemaType Json { get; } = new DatabaseKafkaSchemaCreateSchemaType("JSON");
+        public static DatabaseKafkaSchemaCreateSchemaType Protobuf { get; } = new DatabaseKafkaSchemaCreateSchemaType("PROTOBUF");
+
+        public static bool operator ==(DatabaseKafkaSchemaCreateSchemaType left, DatabaseKafkaSchemaCreateSchemaType right) => left.Equals(right);
+        public static bool operator !=(DatabaseKafkaSchemaCreateSchemaType left, DatabaseKafkaSchemaCreateSchemaType right) => !left.Equals(right);
+
+        public static explicit operator string(DatabaseKafkaSchemaCreateSchemaType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DatabaseKafkaSchemaCreateSchemaType other && Equals(other);
+        public bool Equals(DatabaseKafkaSchemaCreateSchemaType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string representing the current status of the database cluster.
+    /// </summary>
+    [EnumType]
+    public readonly struct DatabaseReplicaReadStatus : IEquatable<DatabaseReplicaReadStatus>
+    {
+        private readonly string _value;
+
+        private DatabaseReplicaReadStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DatabaseReplicaReadStatus Creating { get; } = new DatabaseReplicaReadStatus("creating");
+        public static DatabaseReplicaReadStatus Online { get; } = new DatabaseReplicaReadStatus("online");
+        public static DatabaseReplicaReadStatus Resizing { get; } = new DatabaseReplicaReadStatus("resizing");
+        public static DatabaseReplicaReadStatus Migrating { get; } = new DatabaseReplicaReadStatus("migrating");
+        public static DatabaseReplicaReadStatus Forking { get; } = new DatabaseReplicaReadStatus("forking");
+
+        public static bool operator ==(DatabaseReplicaReadStatus left, DatabaseReplicaReadStatus right) => left.Equals(right);
+        public static bool operator !=(DatabaseReplicaReadStatus left, DatabaseReplicaReadStatus right) => !left.Equals(right);
+
+        public static explicit operator string(DatabaseReplicaReadStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DatabaseReplicaReadStatus other && Equals(other);
+        public bool Equals(DatabaseReplicaReadStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// A string representing the current status of the database cluster.
     /// </summary>
     [EnumType]
@@ -109,8 +288,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// A string representing the database user's role. The value will be either
-    /// "primary" or "normal".
+    /// A string representing the database user's role. For Valkey clusters, the
+    /// value will be either "default" or "regular". For all other engines, the
+    /// value will be either "primary" or "normal".
     /// </summary>
     [EnumType]
     public readonly struct DatabaseUserRole : IEquatable<DatabaseUserRole>
@@ -124,6 +304,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
 
         public static DatabaseUserRole Primary { get; } = new DatabaseUserRole("primary");
         public static DatabaseUserRole Normal { get; } = new DatabaseUserRole("normal");
+        public static DatabaseUserRole Default { get; } = new DatabaseUserRole("default");
+        public static DatabaseUserRole Regular { get; } = new DatabaseUserRole("regular");
 
         public static bool operator ==(DatabaseUserRole left, DatabaseUserRole right) => left.Equals(right);
         public static bool operator !=(DatabaseUserRole left, DatabaseUserRole right) => !left.Equals(right);
@@ -141,7 +323,43 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// A string specifying the desired eviction policy for the Redis cluster.
+    /// Type of the event.
+    /// </summary>
+    [EnumType]
+    public readonly struct EventsLogsEventType : IEquatable<EventsLogsEventType>
+    {
+        private readonly string _value;
+
+        private EventsLogsEventType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static EventsLogsEventType ClusterMaintenancePerform { get; } = new EventsLogsEventType("cluster_maintenance_perform");
+        public static EventsLogsEventType ClusterMasterPromotion { get; } = new EventsLogsEventType("cluster_master_promotion");
+        public static EventsLogsEventType ClusterCreate { get; } = new EventsLogsEventType("cluster_create");
+        public static EventsLogsEventType ClusterUpdate { get; } = new EventsLogsEventType("cluster_update");
+        public static EventsLogsEventType ClusterDelete { get; } = new EventsLogsEventType("cluster_delete");
+        public static EventsLogsEventType ClusterPoweron { get; } = new EventsLogsEventType("cluster_poweron");
+        public static EventsLogsEventType ClusterPoweroff { get; } = new EventsLogsEventType("cluster_poweroff");
+
+        public static bool operator ==(EventsLogsEventType left, EventsLogsEventType right) => left.Equals(right);
+        public static bool operator !=(EventsLogsEventType left, EventsLogsEventType right) => !left.Equals(right);
+
+        public static explicit operator string(EventsLogsEventType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is EventsLogsEventType other && Equals(other);
+        public bool Equals(EventsLogsEventType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
     /// 
     /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
     /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -217,7 +435,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// A string specifying the desired eviction policy for the Redis cluster.
+    /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
     /// 
     /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
     /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -259,29 +477,643 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// The storage engine for in-memory internal temporary tables.
+    /// The compatibility level of the schema registry.
     /// </summary>
     [EnumType]
-    public readonly struct MysqlInternalTmpMemStorageEngine : IEquatable<MysqlInternalTmpMemStorageEngine>
+    public readonly struct GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel : IEquatable<GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel>
     {
         private readonly string _value;
 
-        private MysqlInternalTmpMemStorageEngine(string value)
+        private GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static MysqlInternalTmpMemStorageEngine TempTable { get; } = new MysqlInternalTmpMemStorageEngine("TempTable");
-        public static MysqlInternalTmpMemStorageEngine Memory { get; } = new MysqlInternalTmpMemStorageEngine("MEMORY");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel None { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("NONE");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel Backward { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("BACKWARD");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel BackwardTransitive { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("BACKWARD_TRANSITIVE");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel Forward { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FORWARD");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel ForwardTransitive { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FORWARD_TRANSITIVE");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel Full { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FULL");
+        public static GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel FullTransitive { get; } = new GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FULL_TRANSITIVE");
 
-        public static bool operator ==(MysqlInternalTmpMemStorageEngine left, MysqlInternalTmpMemStorageEngine right) => left.Equals(right);
-        public static bool operator !=(MysqlInternalTmpMemStorageEngine left, MysqlInternalTmpMemStorageEngine right) => !left.Equals(right);
+        public static bool operator ==(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel left, GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel right) => left.Equals(right);
+        public static bool operator !=(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel left, GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel right) => !left.Equals(right);
 
-        public static explicit operator string(MysqlInternalTmpMemStorageEngine value) => value._value;
+        public static explicit operator string(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is MysqlInternalTmpMemStorageEngine other && Equals(other);
-        public bool Equals(MysqlInternalTmpMemStorageEngine other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel other && Equals(other);
+        public bool Equals(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The compatibility level of the schema registry.
+    /// </summary>
+    [EnumType]
+    public readonly struct GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel : IEquatable<GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel>
+    {
+        private readonly string _value;
+
+        private GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel None { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("NONE");
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel Backward { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("BACKWARD");
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel BackwardTransitive { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("BACKWARD_TRANSITIVE");
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel Forward { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FORWARD");
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel ForwardTransitive { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FORWARD_TRANSITIVE");
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel Full { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FULL");
+        public static GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel FullTransitive { get; } = new GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FULL_TRANSITIVE");
+
+        public static bool operator ==(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel left, GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel right) => left.Equals(right);
+        public static bool operator !=(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel left, GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel right) => !left.Equals(right);
+
+        public static explicit operator string(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel other && Equals(other);
+        public bool Equals(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaAdvancedConfigCompressionType : IEquatable<KafkaAdvancedConfigCompressionType>
+    {
+        private readonly string _value;
+
+        private KafkaAdvancedConfigCompressionType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaAdvancedConfigCompressionType Gzip { get; } = new KafkaAdvancedConfigCompressionType("gzip");
+        public static KafkaAdvancedConfigCompressionType Snappy { get; } = new KafkaAdvancedConfigCompressionType("snappy");
+        public static KafkaAdvancedConfigCompressionType Lz4 { get; } = new KafkaAdvancedConfigCompressionType("lz4");
+        public static KafkaAdvancedConfigCompressionType Zstd { get; } = new KafkaAdvancedConfigCompressionType("zstd");
+        public static KafkaAdvancedConfigCompressionType Uncompressed { get; } = new KafkaAdvancedConfigCompressionType("uncompressed");
+        public static KafkaAdvancedConfigCompressionType Producer { get; } = new KafkaAdvancedConfigCompressionType("producer");
+
+        public static bool operator ==(KafkaAdvancedConfigCompressionType left, KafkaAdvancedConfigCompressionType right) => left.Equals(right);
+        public static bool operator !=(KafkaAdvancedConfigCompressionType left, KafkaAdvancedConfigCompressionType right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaAdvancedConfigCompressionType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaAdvancedConfigCompressionType other && Equals(other);
+        public bool Equals(KafkaAdvancedConfigCompressionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The default cleanup policy for segments beyond the retention window
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaAdvancedConfigLogCleanupPolicy : IEquatable<KafkaAdvancedConfigLogCleanupPolicy>
+    {
+        private readonly string _value;
+
+        private KafkaAdvancedConfigLogCleanupPolicy(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaAdvancedConfigLogCleanupPolicy Delete { get; } = new KafkaAdvancedConfigLogCleanupPolicy("delete");
+        public static KafkaAdvancedConfigLogCleanupPolicy Compact { get; } = new KafkaAdvancedConfigLogCleanupPolicy("compact");
+        public static KafkaAdvancedConfigLogCleanupPolicy Compactdelete { get; } = new KafkaAdvancedConfigLogCleanupPolicy("compact,delete");
+
+        public static bool operator ==(KafkaAdvancedConfigLogCleanupPolicy left, KafkaAdvancedConfigLogCleanupPolicy right) => left.Equals(right);
+        public static bool operator !=(KafkaAdvancedConfigLogCleanupPolicy left, KafkaAdvancedConfigLogCleanupPolicy right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaAdvancedConfigLogCleanupPolicy value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaAdvancedConfigLogCleanupPolicy other && Equals(other);
+        public bool Equals(KafkaAdvancedConfigLogCleanupPolicy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Define whether the timestamp in the message is message create time or log append time.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaAdvancedConfigLogMessageTimestampType : IEquatable<KafkaAdvancedConfigLogMessageTimestampType>
+    {
+        private readonly string _value;
+
+        private KafkaAdvancedConfigLogMessageTimestampType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaAdvancedConfigLogMessageTimestampType CreateTime { get; } = new KafkaAdvancedConfigLogMessageTimestampType("CreateTime");
+        public static KafkaAdvancedConfigLogMessageTimestampType LogAppendTime { get; } = new KafkaAdvancedConfigLogMessageTimestampType("LogAppendTime");
+
+        public static bool operator ==(KafkaAdvancedConfigLogMessageTimestampType left, KafkaAdvancedConfigLogMessageTimestampType right) => left.Equals(right);
+        public static bool operator !=(KafkaAdvancedConfigLogMessageTimestampType left, KafkaAdvancedConfigLogMessageTimestampType right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaAdvancedConfigLogMessageTimestampType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaAdvancedConfigLogMessageTimestampType other && Equals(other);
+        public bool Equals(KafkaAdvancedConfigLogMessageTimestampType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of the schema.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaSchemaVerboseSchemaType : IEquatable<KafkaSchemaVerboseSchemaType>
+    {
+        private readonly string _value;
+
+        private KafkaSchemaVerboseSchemaType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaSchemaVerboseSchemaType Avro { get; } = new KafkaSchemaVerboseSchemaType("AVRO");
+        public static KafkaSchemaVerboseSchemaType Json { get; } = new KafkaSchemaVerboseSchemaType("JSON");
+        public static KafkaSchemaVerboseSchemaType Protobuf { get; } = new KafkaSchemaVerboseSchemaType("PROTOBUF");
+
+        public static bool operator ==(KafkaSchemaVerboseSchemaType left, KafkaSchemaVerboseSchemaType right) => left.Equals(right);
+        public static bool operator !=(KafkaSchemaVerboseSchemaType left, KafkaSchemaVerboseSchemaType right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaSchemaVerboseSchemaType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaSchemaVerboseSchemaType other && Equals(other);
+        public bool Equals(KafkaSchemaVerboseSchemaType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of the schema.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaSchemaVersionVerboseSchemaType : IEquatable<KafkaSchemaVersionVerboseSchemaType>
+    {
+        private readonly string _value;
+
+        private KafkaSchemaVersionVerboseSchemaType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaSchemaVersionVerboseSchemaType Avro { get; } = new KafkaSchemaVersionVerboseSchemaType("AVRO");
+        public static KafkaSchemaVersionVerboseSchemaType Json { get; } = new KafkaSchemaVersionVerboseSchemaType("JSON");
+        public static KafkaSchemaVersionVerboseSchemaType Protobuf { get; } = new KafkaSchemaVersionVerboseSchemaType("PROTOBUF");
+
+        public static bool operator ==(KafkaSchemaVersionVerboseSchemaType left, KafkaSchemaVersionVerboseSchemaType right) => left.Equals(right);
+        public static bool operator !=(KafkaSchemaVersionVerboseSchemaType left, KafkaSchemaVersionVerboseSchemaType right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaSchemaVersionVerboseSchemaType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaSchemaVersionVerboseSchemaType other && Equals(other);
+        public bool Equals(KafkaSchemaVersionVerboseSchemaType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest value for each key.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaTopicConfigCleanupPolicy : IEquatable<KafkaTopicConfigCleanupPolicy>
+    {
+        private readonly string _value;
+
+        private KafkaTopicConfigCleanupPolicy(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaTopicConfigCleanupPolicy Delete { get; } = new KafkaTopicConfigCleanupPolicy("delete");
+        public static KafkaTopicConfigCleanupPolicy Compact { get; } = new KafkaTopicConfigCleanupPolicy("compact");
+        public static KafkaTopicConfigCleanupPolicy CompactDelete { get; } = new KafkaTopicConfigCleanupPolicy("compact_delete");
+
+        public static bool operator ==(KafkaTopicConfigCleanupPolicy left, KafkaTopicConfigCleanupPolicy right) => left.Equals(right);
+        public static bool operator !=(KafkaTopicConfigCleanupPolicy left, KafkaTopicConfigCleanupPolicy right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaTopicConfigCleanupPolicy value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaTopicConfigCleanupPolicy other && Equals(other);
+        public bool Equals(KafkaTopicConfigCleanupPolicy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The compression_type specifies the compression type of the topic.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaTopicConfigCompressionType : IEquatable<KafkaTopicConfigCompressionType>
+    {
+        private readonly string _value;
+
+        private KafkaTopicConfigCompressionType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaTopicConfigCompressionType Producer { get; } = new KafkaTopicConfigCompressionType("producer");
+        public static KafkaTopicConfigCompressionType Gzip { get; } = new KafkaTopicConfigCompressionType("gzip");
+        public static KafkaTopicConfigCompressionType Snappy { get; } = new KafkaTopicConfigCompressionType("snappy");
+        public static KafkaTopicConfigCompressionType Iz4 { get; } = new KafkaTopicConfigCompressionType("Iz4");
+        public static KafkaTopicConfigCompressionType Zstd { get; } = new KafkaTopicConfigCompressionType("zstd");
+        public static KafkaTopicConfigCompressionType Uncompressed { get; } = new KafkaTopicConfigCompressionType("uncompressed");
+
+        public static bool operator ==(KafkaTopicConfigCompressionType left, KafkaTopicConfigCompressionType right) => left.Equals(right);
+        public static bool operator !=(KafkaTopicConfigCompressionType left, KafkaTopicConfigCompressionType right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaTopicConfigCompressionType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaTopicConfigCompressionType other && Equals(other);
+        public bool Equals(KafkaTopicConfigCompressionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The message_format_version specifies the message format version used by the broker to append messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a  particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaTopicConfigMessageFormatVersion : IEquatable<KafkaTopicConfigMessageFormatVersion>
+    {
+        private readonly string _value;
+
+        private KafkaTopicConfigMessageFormatVersion(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_080 { get; } = new KafkaTopicConfigMessageFormatVersion("0.8.0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_081 { get; } = new KafkaTopicConfigMessageFormatVersion("0.8.1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_082 { get; } = new KafkaTopicConfigMessageFormatVersion("0.8.2");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_090 { get; } = new KafkaTopicConfigMessageFormatVersion("0.9.0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0100Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("0.10.0-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0100Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("0.10.0-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0101Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("0.10.1-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0101Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("0.10.1-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0101Iv2 { get; } = new KafkaTopicConfigMessageFormatVersion("0.10.1-IV2");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0102Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("0.10.2-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0110Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("0.11.0-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0110Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("0.11.0-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_0110Iv2 { get; } = new KafkaTopicConfigMessageFormatVersion("0.11.0-IV2");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_10Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("1.0-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_11Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("1.1-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_20Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.0-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_20Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.0-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_21Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.1-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_21Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.1-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_21Iv2 { get; } = new KafkaTopicConfigMessageFormatVersion("2.1-IV2");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_22Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.2-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_22Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.2-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_23Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.3-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_23Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.3-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_24Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.4-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_24Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.4-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_25Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.5-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_26Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.6-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_27Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.7-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_27Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.7-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_27Iv2 { get; } = new KafkaTopicConfigMessageFormatVersion("2.7-IV2");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_28Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("2.8-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_28Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("2.8-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_30Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("3.0-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_30Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("3.0-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_31Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("3.1-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_32Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("3.2-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_33Iv0 { get; } = new KafkaTopicConfigMessageFormatVersion("3.3-IV0");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_33Iv1 { get; } = new KafkaTopicConfigMessageFormatVersion("3.3-IV1");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_33Iv2 { get; } = new KafkaTopicConfigMessageFormatVersion("3.3-IV2");
+        public static KafkaTopicConfigMessageFormatVersion KafkaTopicConfigMessageFormatVersion_33Iv3 { get; } = new KafkaTopicConfigMessageFormatVersion("3.3-IV3");
+
+        public static bool operator ==(KafkaTopicConfigMessageFormatVersion left, KafkaTopicConfigMessageFormatVersion right) => left.Equals(right);
+        public static bool operator !=(KafkaTopicConfigMessageFormatVersion left, KafkaTopicConfigMessageFormatVersion right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaTopicConfigMessageFormatVersion value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaTopicConfigMessageFormatVersion other && Equals(other);
+        public bool Equals(KafkaTopicConfigMessageFormatVersion other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a message.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaTopicConfigMessageTimestampType : IEquatable<KafkaTopicConfigMessageTimestampType>
+    {
+        private readonly string _value;
+
+        private KafkaTopicConfigMessageTimestampType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaTopicConfigMessageTimestampType CreateTime { get; } = new KafkaTopicConfigMessageTimestampType("create_time");
+        public static KafkaTopicConfigMessageTimestampType LogAppendTime { get; } = new KafkaTopicConfigMessageTimestampType("log_append_time");
+
+        public static bool operator ==(KafkaTopicConfigMessageTimestampType left, KafkaTopicConfigMessageTimestampType right) => left.Equals(right);
+        public static bool operator !=(KafkaTopicConfigMessageTimestampType left, KafkaTopicConfigMessageTimestampType right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaTopicConfigMessageTimestampType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaTopicConfigMessageTimestampType other && Equals(other);
+        public bool Equals(KafkaTopicConfigMessageTimestampType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The state of the Kafka topic.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaTopicPropertiesState : IEquatable<KafkaTopicPropertiesState>
+    {
+        private readonly string _value;
+
+        private KafkaTopicPropertiesState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaTopicPropertiesState Active { get; } = new KafkaTopicPropertiesState("active");
+        public static KafkaTopicPropertiesState Configuring { get; } = new KafkaTopicPropertiesState("configuring");
+        public static KafkaTopicPropertiesState Deleting { get; } = new KafkaTopicPropertiesState("deleting");
+        public static KafkaTopicPropertiesState Unknown { get; } = new KafkaTopicPropertiesState("unknown");
+
+        public static bool operator ==(KafkaTopicPropertiesState left, KafkaTopicPropertiesState right) => left.Equals(right);
+        public static bool operator !=(KafkaTopicPropertiesState left, KafkaTopicPropertiesState right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaTopicPropertiesState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaTopicPropertiesState other && Equals(other);
+        public bool Equals(KafkaTopicPropertiesState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The state of the Kafka topic.
+    /// </summary>
+    [EnumType]
+    public readonly struct KafkaTopicVerboseState : IEquatable<KafkaTopicVerboseState>
+    {
+        private readonly string _value;
+
+        private KafkaTopicVerboseState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KafkaTopicVerboseState Active { get; } = new KafkaTopicVerboseState("active");
+        public static KafkaTopicVerboseState Configuring { get; } = new KafkaTopicVerboseState("configuring");
+        public static KafkaTopicVerboseState Deleting { get; } = new KafkaTopicVerboseState("deleting");
+        public static KafkaTopicVerboseState Unknown { get; } = new KafkaTopicVerboseState("unknown");
+
+        public static bool operator ==(KafkaTopicVerboseState left, KafkaTopicVerboseState right) => left.Equals(right);
+        public static bool operator !=(KafkaTopicVerboseState left, KafkaTopicVerboseState right) => !left.Equals(right);
+
+        public static explicit operator string(KafkaTopicVerboseState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KafkaTopicVerboseState other && Equals(other);
+        public bool Equals(KafkaTopicVerboseState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Type of logsink integration.
+    /// 
+    /// - Use `datadog` for Datadog integration **only with MongoDB clusters**.
+    /// - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding.
+    /// - Other supported types include `elasticsearch` and `opensearch`.
+    /// 
+    /// More details about the configuration can be found in the `config` property.
+    /// </summary>
+    [EnumType]
+    public readonly struct LogsinkBaseSinkType : IEquatable<LogsinkBaseSinkType>
+    {
+        private readonly string _value;
+
+        private LogsinkBaseSinkType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LogsinkBaseSinkType Rsyslog { get; } = new LogsinkBaseSinkType("rsyslog");
+        public static LogsinkBaseSinkType Elasticsearch { get; } = new LogsinkBaseSinkType("elasticsearch");
+        public static LogsinkBaseSinkType Opensearch { get; } = new LogsinkBaseSinkType("opensearch");
+        public static LogsinkBaseSinkType Datadog { get; } = new LogsinkBaseSinkType("datadog");
+
+        public static bool operator ==(LogsinkBaseSinkType left, LogsinkBaseSinkType right) => left.Equals(right);
+        public static bool operator !=(LogsinkBaseSinkType left, LogsinkBaseSinkType right) => !left.Equals(right);
+
+        public static explicit operator string(LogsinkBaseSinkType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LogsinkBaseSinkType other && Equals(other);
+        public bool Equals(LogsinkBaseSinkType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct LogsinkBaseVerboseSinkType : IEquatable<LogsinkBaseVerboseSinkType>
+    {
+        private readonly string _value;
+
+        private LogsinkBaseVerboseSinkType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LogsinkBaseVerboseSinkType Rsyslog { get; } = new LogsinkBaseVerboseSinkType("rsyslog");
+        public static LogsinkBaseVerboseSinkType Elasticsearch { get; } = new LogsinkBaseVerboseSinkType("elasticsearch");
+        public static LogsinkBaseVerboseSinkType Opensearch { get; } = new LogsinkBaseVerboseSinkType("opensearch");
+
+        public static bool operator ==(LogsinkBaseVerboseSinkType left, LogsinkBaseVerboseSinkType right) => left.Equals(right);
+        public static bool operator !=(LogsinkBaseVerboseSinkType left, LogsinkBaseVerboseSinkType right) => !left.Equals(right);
+
+        public static explicit operator string(LogsinkBaseVerboseSinkType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LogsinkBaseVerboseSinkType other && Equals(other);
+        public bool Equals(LogsinkBaseVerboseSinkType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Specifies the default consistency behavior of reads from the database. Data that is returned from the query with may or may not have been acknowledged by all nodes in the replicaset depending on this value.  Learn more [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
+    /// </summary>
+    [EnumType]
+    public readonly struct MongoAdvancedConfigDefaultReadConcern : IEquatable<MongoAdvancedConfigDefaultReadConcern>
+    {
+        private readonly string _value;
+
+        private MongoAdvancedConfigDefaultReadConcern(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static MongoAdvancedConfigDefaultReadConcern Local { get; } = new MongoAdvancedConfigDefaultReadConcern("local");
+        public static MongoAdvancedConfigDefaultReadConcern Available { get; } = new MongoAdvancedConfigDefaultReadConcern("available");
+        public static MongoAdvancedConfigDefaultReadConcern Majority { get; } = new MongoAdvancedConfigDefaultReadConcern("majority");
+
+        public static bool operator ==(MongoAdvancedConfigDefaultReadConcern left, MongoAdvancedConfigDefaultReadConcern right) => left.Equals(right);
+        public static bool operator !=(MongoAdvancedConfigDefaultReadConcern left, MongoAdvancedConfigDefaultReadConcern right) => !left.Equals(right);
+
+        public static explicit operator string(MongoAdvancedConfigDefaultReadConcern value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is MongoAdvancedConfigDefaultReadConcern other && Equals(other);
+        public bool Equals(MongoAdvancedConfigDefaultReadConcern other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+    ///   - 0 &amp;mdash; disables this functionality, dirty pages in the same extent are not flushed.
+    ///   - 1 &amp;mdash; flushes contiguous dirty pages in the same extent.
+    ///   - 2 &amp;mdash; flushes dirty pages in the same extent.
+    /// </summary>
+    public enum MysqlAdvancedConfigInnodbFlushNeighbors
+    {
+        Zero = 0,
+        One = 1,
+        Two = 2,
+    }
+
+    /// <summary>
+    /// The storage engine for in-memory internal temporary tables.
+    /// </summary>
+    [EnumType]
+    public readonly struct MysqlAdvancedConfigInternalTmpMemStorageEngine : IEquatable<MysqlAdvancedConfigInternalTmpMemStorageEngine>
+    {
+        private readonly string _value;
+
+        private MysqlAdvancedConfigInternalTmpMemStorageEngine(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static MysqlAdvancedConfigInternalTmpMemStorageEngine TempTable { get; } = new MysqlAdvancedConfigInternalTmpMemStorageEngine("TempTable");
+        public static MysqlAdvancedConfigInternalTmpMemStorageEngine Memory { get; } = new MysqlAdvancedConfigInternalTmpMemStorageEngine("MEMORY");
+
+        public static bool operator ==(MysqlAdvancedConfigInternalTmpMemStorageEngine left, MysqlAdvancedConfigInternalTmpMemStorageEngine right) => left.Equals(right);
+        public static bool operator !=(MysqlAdvancedConfigInternalTmpMemStorageEngine left, MysqlAdvancedConfigInternalTmpMemStorageEngine right) => !left.Equals(right);
+
+        public static explicit operator string(MysqlAdvancedConfigInternalTmpMemStorageEngine value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is MysqlAdvancedConfigInternalTmpMemStorageEngine other && Equals(other);
+        public bool Equals(MysqlAdvancedConfigInternalTmpMemStorageEngine other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Defines the destination for logs. Can be `INSIGHTS`, `TABLE`, or both (`INSIGHTS,TABLE`), or `NONE` to disable logs. To specify both destinations, use `INSIGHTS,TABLE` (order matters). Default is NONE.
+    /// </summary>
+    [EnumType]
+    public readonly struct MysqlAdvancedConfigLogOutput : IEquatable<MysqlAdvancedConfigLogOutput>
+    {
+        private readonly string _value;
+
+        private MysqlAdvancedConfigLogOutput(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static MysqlAdvancedConfigLogOutput Insights { get; } = new MysqlAdvancedConfigLogOutput("INSIGHTS");
+        public static MysqlAdvancedConfigLogOutput Table { get; } = new MysqlAdvancedConfigLogOutput("TABLE");
+        public static MysqlAdvancedConfigLogOutput Insightstable { get; } = new MysqlAdvancedConfigLogOutput("INSIGHTS,TABLE");
+        public static MysqlAdvancedConfigLogOutput None { get; } = new MysqlAdvancedConfigLogOutput("NONE");
+
+        public static bool operator ==(MysqlAdvancedConfigLogOutput left, MysqlAdvancedConfigLogOutput right) => left.Equals(right);
+        public static bool operator !=(MysqlAdvancedConfigLogOutput left, MysqlAdvancedConfigLogOutput right) => !left.Equals(right);
+
+        public static explicit operator string(MysqlAdvancedConfigLogOutput value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is MysqlAdvancedConfigLogOutput other && Equals(other);
+        public bool Equals(MysqlAdvancedConfigLogOutput other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -338,6 +1170,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         }
 
         public static OnlineMigrationStatus Running { get; } = new OnlineMigrationStatus("running");
+        public static OnlineMigrationStatus Syncing { get; } = new OnlineMigrationStatus("syncing");
         public static OnlineMigrationStatus Canceled { get; } = new OnlineMigrationStatus("canceled");
         public static OnlineMigrationStatus Error { get; } = new OnlineMigrationStatus("error");
         public static OnlineMigrationStatus Done { get; } = new OnlineMigrationStatus("done");
@@ -358,30 +1191,96 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// PGBouncer pool mode
+    /// The health of the OpenSearch index.
     /// </summary>
     [EnumType]
-    public readonly struct PgbouncerAutodbPoolMode : IEquatable<PgbouncerAutodbPoolMode>
+    public readonly struct OpensearchIndexPropertiesHealth : IEquatable<OpensearchIndexPropertiesHealth>
     {
         private readonly string _value;
 
-        private PgbouncerAutodbPoolMode(string value)
+        private OpensearchIndexPropertiesHealth(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PgbouncerAutodbPoolMode Session { get; } = new PgbouncerAutodbPoolMode("session");
-        public static PgbouncerAutodbPoolMode Transaction { get; } = new PgbouncerAutodbPoolMode("transaction");
-        public static PgbouncerAutodbPoolMode Statement { get; } = new PgbouncerAutodbPoolMode("statement");
+        public static OpensearchIndexPropertiesHealth Unknown { get; } = new OpensearchIndexPropertiesHealth("unknown");
+        public static OpensearchIndexPropertiesHealth Green { get; } = new OpensearchIndexPropertiesHealth("green");
+        public static OpensearchIndexPropertiesHealth Yellow { get; } = new OpensearchIndexPropertiesHealth("yellow");
+        public static OpensearchIndexPropertiesHealth Red { get; } = new OpensearchIndexPropertiesHealth("red");
 
-        public static bool operator ==(PgbouncerAutodbPoolMode left, PgbouncerAutodbPoolMode right) => left.Equals(right);
-        public static bool operator !=(PgbouncerAutodbPoolMode left, PgbouncerAutodbPoolMode right) => !left.Equals(right);
+        public static bool operator ==(OpensearchIndexPropertiesHealth left, OpensearchIndexPropertiesHealth right) => left.Equals(right);
+        public static bool operator !=(OpensearchIndexPropertiesHealth left, OpensearchIndexPropertiesHealth right) => !left.Equals(right);
 
-        public static explicit operator string(PgbouncerAutodbPoolMode value) => value._value;
+        public static explicit operator string(OpensearchIndexPropertiesHealth value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PgbouncerAutodbPoolMode other && Equals(other);
-        public bool Equals(PgbouncerAutodbPoolMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is OpensearchIndexPropertiesHealth other && Equals(other);
+        public bool Equals(OpensearchIndexPropertiesHealth other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The status of the OpenSearch index.
+    /// </summary>
+    [EnumType]
+    public readonly struct OpensearchIndexPropertiesStatus : IEquatable<OpensearchIndexPropertiesStatus>
+    {
+        private readonly string _value;
+
+        private OpensearchIndexPropertiesStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static OpensearchIndexPropertiesStatus Unknown { get; } = new OpensearchIndexPropertiesStatus("unknown");
+        public static OpensearchIndexPropertiesStatus Open { get; } = new OpensearchIndexPropertiesStatus("open");
+        public static OpensearchIndexPropertiesStatus Close { get; } = new OpensearchIndexPropertiesStatus("close");
+        public static OpensearchIndexPropertiesStatus None { get; } = new OpensearchIndexPropertiesStatus("none");
+
+        public static bool operator ==(OpensearchIndexPropertiesStatus left, OpensearchIndexPropertiesStatus right) => left.Equals(right);
+        public static bool operator !=(OpensearchIndexPropertiesStatus left, OpensearchIndexPropertiesStatus right) => !left.Equals(right);
+
+        public static explicit operator string(OpensearchIndexPropertiesStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is OpensearchIndexPropertiesStatus other && Equals(other);
+        public bool Equals(OpensearchIndexPropertiesStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// PGBouncer pool mode
+    /// </summary>
+    [EnumType]
+    public readonly struct PgbouncerAdvancedConfigAutodbPoolMode : IEquatable<PgbouncerAdvancedConfigAutodbPoolMode>
+    {
+        private readonly string _value;
+
+        private PgbouncerAdvancedConfigAutodbPoolMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PgbouncerAdvancedConfigAutodbPoolMode Session { get; } = new PgbouncerAdvancedConfigAutodbPoolMode("session");
+        public static PgbouncerAdvancedConfigAutodbPoolMode Transaction { get; } = new PgbouncerAdvancedConfigAutodbPoolMode("transaction");
+        public static PgbouncerAdvancedConfigAutodbPoolMode Statement { get; } = new PgbouncerAdvancedConfigAutodbPoolMode("statement");
+
+        public static bool operator ==(PgbouncerAdvancedConfigAutodbPoolMode left, PgbouncerAdvancedConfigAutodbPoolMode right) => left.Equals(right);
+        public static bool operator !=(PgbouncerAdvancedConfigAutodbPoolMode left, PgbouncerAdvancedConfigAutodbPoolMode right) => !left.Equals(right);
+
+        public static explicit operator string(PgbouncerAdvancedConfigAutodbPoolMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PgbouncerAdvancedConfigAutodbPoolMode other && Equals(other);
+        public bool Equals(PgbouncerAdvancedConfigAutodbPoolMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -393,26 +1292,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Enum of parameters to ignore when given in startup packet.
     /// </summary>
     [EnumType]
-    public readonly struct PgbouncerIgnoreStartupParametersItem : IEquatable<PgbouncerIgnoreStartupParametersItem>
+    public readonly struct PgbouncerAdvancedConfigIgnoreStartupParametersItem : IEquatable<PgbouncerAdvancedConfigIgnoreStartupParametersItem>
     {
         private readonly string _value;
 
-        private PgbouncerIgnoreStartupParametersItem(string value)
+        private PgbouncerAdvancedConfigIgnoreStartupParametersItem(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PgbouncerIgnoreStartupParametersItem ExtraFloatDigits { get; } = new PgbouncerIgnoreStartupParametersItem("extra_float_digits");
-        public static PgbouncerIgnoreStartupParametersItem SearchPath { get; } = new PgbouncerIgnoreStartupParametersItem("search_path");
+        public static PgbouncerAdvancedConfigIgnoreStartupParametersItem ExtraFloatDigits { get; } = new PgbouncerAdvancedConfigIgnoreStartupParametersItem("extra_float_digits");
+        public static PgbouncerAdvancedConfigIgnoreStartupParametersItem SearchPath { get; } = new PgbouncerAdvancedConfigIgnoreStartupParametersItem("search_path");
 
-        public static bool operator ==(PgbouncerIgnoreStartupParametersItem left, PgbouncerIgnoreStartupParametersItem right) => left.Equals(right);
-        public static bool operator !=(PgbouncerIgnoreStartupParametersItem left, PgbouncerIgnoreStartupParametersItem right) => !left.Equals(right);
+        public static bool operator ==(PgbouncerAdvancedConfigIgnoreStartupParametersItem left, PgbouncerAdvancedConfigIgnoreStartupParametersItem right) => left.Equals(right);
+        public static bool operator !=(PgbouncerAdvancedConfigIgnoreStartupParametersItem left, PgbouncerAdvancedConfigIgnoreStartupParametersItem right) => !left.Equals(right);
 
-        public static explicit operator string(PgbouncerIgnoreStartupParametersItem value) => value._value;
+        public static explicit operator string(PgbouncerAdvancedConfigIgnoreStartupParametersItem value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PgbouncerIgnoreStartupParametersItem other && Equals(other);
-        public bool Equals(PgbouncerIgnoreStartupParametersItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PgbouncerAdvancedConfigIgnoreStartupParametersItem other && Equals(other);
+        public bool Equals(PgbouncerAdvancedConfigIgnoreStartupParametersItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -424,26 +1323,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
     /// </summary>
     [EnumType]
-    public readonly struct PostgresDefaultToastCompression : IEquatable<PostgresDefaultToastCompression>
+    public readonly struct PostgresAdvancedConfigDefaultToastCompression : IEquatable<PostgresAdvancedConfigDefaultToastCompression>
     {
         private readonly string _value;
 
-        private PostgresDefaultToastCompression(string value)
+        private PostgresAdvancedConfigDefaultToastCompression(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresDefaultToastCompression Lz4 { get; } = new PostgresDefaultToastCompression("lz4");
-        public static PostgresDefaultToastCompression Pglz { get; } = new PostgresDefaultToastCompression("pglz");
+        public static PostgresAdvancedConfigDefaultToastCompression Lz4 { get; } = new PostgresAdvancedConfigDefaultToastCompression("lz4");
+        public static PostgresAdvancedConfigDefaultToastCompression Pglz { get; } = new PostgresAdvancedConfigDefaultToastCompression("pglz");
 
-        public static bool operator ==(PostgresDefaultToastCompression left, PostgresDefaultToastCompression right) => left.Equals(right);
-        public static bool operator !=(PostgresDefaultToastCompression left, PostgresDefaultToastCompression right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigDefaultToastCompression left, PostgresAdvancedConfigDefaultToastCompression right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigDefaultToastCompression left, PostgresAdvancedConfigDefaultToastCompression right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresDefaultToastCompression value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigDefaultToastCompression value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresDefaultToastCompression other && Equals(other);
-        public bool Equals(PostgresDefaultToastCompression other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigDefaultToastCompression other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigDefaultToastCompression other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -455,27 +1354,27 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Controls the amount of detail written in the server log for each message that is logged.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresLogErrorVerbosity : IEquatable<PostgresLogErrorVerbosity>
+    public readonly struct PostgresAdvancedConfigLogErrorVerbosity : IEquatable<PostgresAdvancedConfigLogErrorVerbosity>
     {
         private readonly string _value;
 
-        private PostgresLogErrorVerbosity(string value)
+        private PostgresAdvancedConfigLogErrorVerbosity(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresLogErrorVerbosity Terse { get; } = new PostgresLogErrorVerbosity("TERSE");
-        public static PostgresLogErrorVerbosity Default { get; } = new PostgresLogErrorVerbosity("DEFAULT");
-        public static PostgresLogErrorVerbosity Verbose { get; } = new PostgresLogErrorVerbosity("VERBOSE");
+        public static PostgresAdvancedConfigLogErrorVerbosity Terse { get; } = new PostgresAdvancedConfigLogErrorVerbosity("TERSE");
+        public static PostgresAdvancedConfigLogErrorVerbosity Default { get; } = new PostgresAdvancedConfigLogErrorVerbosity("DEFAULT");
+        public static PostgresAdvancedConfigLogErrorVerbosity Verbose { get; } = new PostgresAdvancedConfigLogErrorVerbosity("VERBOSE");
 
-        public static bool operator ==(PostgresLogErrorVerbosity left, PostgresLogErrorVerbosity right) => left.Equals(right);
-        public static bool operator !=(PostgresLogErrorVerbosity left, PostgresLogErrorVerbosity right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigLogErrorVerbosity left, PostgresAdvancedConfigLogErrorVerbosity right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigLogErrorVerbosity left, PostgresAdvancedConfigLogErrorVerbosity right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresLogErrorVerbosity value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigLogErrorVerbosity value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresLogErrorVerbosity other && Equals(other);
-        public bool Equals(PostgresLogErrorVerbosity other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigLogErrorVerbosity other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigLogErrorVerbosity other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -487,27 +1386,27 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresLogLinePrefix : IEquatable<PostgresLogLinePrefix>
+    public readonly struct PostgresAdvancedConfigLogLinePrefix : IEquatable<PostgresAdvancedConfigLogLinePrefix>
     {
         private readonly string _value;
 
-        private PostgresLogLinePrefix(string value)
+        private PostgresAdvancedConfigLogLinePrefix(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresLogLinePrefix Pidpuserudbdappaclienth { get; } = new PostgresLogLinePrefix("pid=%p,user=%u,db=%d,app=%a,client=%h");
-        public static PostgresLogLinePrefix Mpquserudbdappa { get; } = new PostgresLogLinePrefix("%m [%p] %q[user=%u,db=%d,app=%a]");
-        public static PostgresLogLinePrefix Tpl1Userudbdappaclienth { get; } = new PostgresLogLinePrefix("%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h");
+        public static PostgresAdvancedConfigLogLinePrefix Pidpuserudbdappaclienth { get; } = new PostgresAdvancedConfigLogLinePrefix("pid=%p,user=%u,db=%d,app=%a,client=%h");
+        public static PostgresAdvancedConfigLogLinePrefix Mpquserudbdappa { get; } = new PostgresAdvancedConfigLogLinePrefix("%m [%p] %q[user=%u,db=%d,app=%a]");
+        public static PostgresAdvancedConfigLogLinePrefix Tpl1Userudbdappaclienth { get; } = new PostgresAdvancedConfigLogLinePrefix("%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h");
 
-        public static bool operator ==(PostgresLogLinePrefix left, PostgresLogLinePrefix right) => left.Equals(right);
-        public static bool operator !=(PostgresLogLinePrefix left, PostgresLogLinePrefix right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigLogLinePrefix left, PostgresAdvancedConfigLogLinePrefix right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigLogLinePrefix left, PostgresAdvancedConfigLogLinePrefix right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresLogLinePrefix value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigLogLinePrefix value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresLogLinePrefix other && Equals(other);
-        public bool Equals(PostgresLogLinePrefix other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigLogLinePrefix other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigLogLinePrefix other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -519,27 +1418,61 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresPgStatStatementsTrack : IEquatable<PostgresPgStatStatementsTrack>
+    public readonly struct PostgresAdvancedConfigPgStatStatementsTrack : IEquatable<PostgresAdvancedConfigPgStatStatementsTrack>
     {
         private readonly string _value;
 
-        private PostgresPgStatStatementsTrack(string value)
+        private PostgresAdvancedConfigPgStatStatementsTrack(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresPgStatStatementsTrack All { get; } = new PostgresPgStatStatementsTrack("all");
-        public static PostgresPgStatStatementsTrack Top { get; } = new PostgresPgStatStatementsTrack("top");
-        public static PostgresPgStatStatementsTrack None { get; } = new PostgresPgStatStatementsTrack("none");
+        public static PostgresAdvancedConfigPgStatStatementsTrack All { get; } = new PostgresAdvancedConfigPgStatStatementsTrack("all");
+        public static PostgresAdvancedConfigPgStatStatementsTrack Top { get; } = new PostgresAdvancedConfigPgStatStatementsTrack("top");
+        public static PostgresAdvancedConfigPgStatStatementsTrack None { get; } = new PostgresAdvancedConfigPgStatStatementsTrack("none");
 
-        public static bool operator ==(PostgresPgStatStatementsTrack left, PostgresPgStatStatementsTrack right) => left.Equals(right);
-        public static bool operator !=(PostgresPgStatStatementsTrack left, PostgresPgStatStatementsTrack right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigPgStatStatementsTrack left, PostgresAdvancedConfigPgStatStatementsTrack right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigPgStatStatementsTrack left, PostgresAdvancedConfigPgStatStatementsTrack right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresPgStatStatementsTrack value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigPgStatStatementsTrack value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresPgStatStatementsTrack other && Equals(other);
-        public bool Equals(PostgresPgStatStatementsTrack other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigPgStatStatementsTrack other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigPgStatStatementsTrack other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct PostgresAdvancedConfigPgauditPropertiesLogItem : IEquatable<PostgresAdvancedConfigPgauditPropertiesLogItem>
+    {
+        private readonly string _value;
+
+        private PostgresAdvancedConfigPgauditPropertiesLogItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem Read { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("read");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem Write { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("write");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem Function { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("function");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem Role { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("role");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem Ddl { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("ddl");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem Misc { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("misc");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem MiscSet { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("misc_set");
+        public static PostgresAdvancedConfigPgauditPropertiesLogItem All { get; } = new PostgresAdvancedConfigPgauditPropertiesLogItem("all");
+
+        public static bool operator ==(PostgresAdvancedConfigPgauditPropertiesLogItem left, PostgresAdvancedConfigPgauditPropertiesLogItem right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigPgauditPropertiesLogItem left, PostgresAdvancedConfigPgauditPropertiesLogItem right) => !left.Equals(right);
+
+        public static explicit operator string(PostgresAdvancedConfigPgauditPropertiesLogItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigPgauditPropertiesLogItem other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigPgauditPropertiesLogItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -551,26 +1484,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Synchronous replication type. Note that the service plan also needs to support synchronous replication.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresSynchronousReplication : IEquatable<PostgresSynchronousReplication>
+    public readonly struct PostgresAdvancedConfigSynchronousReplication : IEquatable<PostgresAdvancedConfigSynchronousReplication>
     {
         private readonly string _value;
 
-        private PostgresSynchronousReplication(string value)
+        private PostgresAdvancedConfigSynchronousReplication(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresSynchronousReplication Off { get; } = new PostgresSynchronousReplication("off");
-        public static PostgresSynchronousReplication Quorum { get; } = new PostgresSynchronousReplication("quorum");
+        public static PostgresAdvancedConfigSynchronousReplication Off { get; } = new PostgresAdvancedConfigSynchronousReplication("off");
+        public static PostgresAdvancedConfigSynchronousReplication Quorum { get; } = new PostgresAdvancedConfigSynchronousReplication("quorum");
 
-        public static bool operator ==(PostgresSynchronousReplication left, PostgresSynchronousReplication right) => left.Equals(right);
-        public static bool operator !=(PostgresSynchronousReplication left, PostgresSynchronousReplication right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigSynchronousReplication left, PostgresAdvancedConfigSynchronousReplication right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigSynchronousReplication left, PostgresAdvancedConfigSynchronousReplication right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresSynchronousReplication value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigSynchronousReplication value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresSynchronousReplication other && Equals(other);
-        public bool Equals(PostgresSynchronousReplication other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigSynchronousReplication other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigSynchronousReplication other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -582,26 +1515,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Record commit time of transactions.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresTrackCommitTimestamp : IEquatable<PostgresTrackCommitTimestamp>
+    public readonly struct PostgresAdvancedConfigTrackCommitTimestamp : IEquatable<PostgresAdvancedConfigTrackCommitTimestamp>
     {
         private readonly string _value;
 
-        private PostgresTrackCommitTimestamp(string value)
+        private PostgresAdvancedConfigTrackCommitTimestamp(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresTrackCommitTimestamp Off { get; } = new PostgresTrackCommitTimestamp("off");
-        public static PostgresTrackCommitTimestamp On { get; } = new PostgresTrackCommitTimestamp("on");
+        public static PostgresAdvancedConfigTrackCommitTimestamp Off { get; } = new PostgresAdvancedConfigTrackCommitTimestamp("off");
+        public static PostgresAdvancedConfigTrackCommitTimestamp On { get; } = new PostgresAdvancedConfigTrackCommitTimestamp("on");
 
-        public static bool operator ==(PostgresTrackCommitTimestamp left, PostgresTrackCommitTimestamp right) => left.Equals(right);
-        public static bool operator !=(PostgresTrackCommitTimestamp left, PostgresTrackCommitTimestamp right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigTrackCommitTimestamp left, PostgresAdvancedConfigTrackCommitTimestamp right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigTrackCommitTimestamp left, PostgresAdvancedConfigTrackCommitTimestamp right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresTrackCommitTimestamp value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigTrackCommitTimestamp value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresTrackCommitTimestamp other && Equals(other);
-        public bool Equals(PostgresTrackCommitTimestamp other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigTrackCommitTimestamp other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigTrackCommitTimestamp other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -613,27 +1546,27 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Enables tracking of function call counts and time used.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresTrackFunctions : IEquatable<PostgresTrackFunctions>
+    public readonly struct PostgresAdvancedConfigTrackFunctions : IEquatable<PostgresAdvancedConfigTrackFunctions>
     {
         private readonly string _value;
 
-        private PostgresTrackFunctions(string value)
+        private PostgresAdvancedConfigTrackFunctions(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresTrackFunctions All { get; } = new PostgresTrackFunctions("all");
-        public static PostgresTrackFunctions Pl { get; } = new PostgresTrackFunctions("pl");
-        public static PostgresTrackFunctions None { get; } = new PostgresTrackFunctions("none");
+        public static PostgresAdvancedConfigTrackFunctions All { get; } = new PostgresAdvancedConfigTrackFunctions("all");
+        public static PostgresAdvancedConfigTrackFunctions Pl { get; } = new PostgresAdvancedConfigTrackFunctions("pl");
+        public static PostgresAdvancedConfigTrackFunctions None { get; } = new PostgresAdvancedConfigTrackFunctions("none");
 
-        public static bool operator ==(PostgresTrackFunctions left, PostgresTrackFunctions right) => left.Equals(right);
-        public static bool operator !=(PostgresTrackFunctions left, PostgresTrackFunctions right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigTrackFunctions left, PostgresAdvancedConfigTrackFunctions right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigTrackFunctions left, PostgresAdvancedConfigTrackFunctions right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresTrackFunctions value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigTrackFunctions value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresTrackFunctions other && Equals(other);
-        public bool Equals(PostgresTrackFunctions other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigTrackFunctions other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigTrackFunctions other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -645,26 +1578,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     /// Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
     /// </summary>
     [EnumType]
-    public readonly struct PostgresTrackIoTiming : IEquatable<PostgresTrackIoTiming>
+    public readonly struct PostgresAdvancedConfigTrackIoTiming : IEquatable<PostgresAdvancedConfigTrackIoTiming>
     {
         private readonly string _value;
 
-        private PostgresTrackIoTiming(string value)
+        private PostgresAdvancedConfigTrackIoTiming(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PostgresTrackIoTiming Off { get; } = new PostgresTrackIoTiming("off");
-        public static PostgresTrackIoTiming On { get; } = new PostgresTrackIoTiming("on");
+        public static PostgresAdvancedConfigTrackIoTiming Off { get; } = new PostgresAdvancedConfigTrackIoTiming("off");
+        public static PostgresAdvancedConfigTrackIoTiming On { get; } = new PostgresAdvancedConfigTrackIoTiming("on");
 
-        public static bool operator ==(PostgresTrackIoTiming left, PostgresTrackIoTiming right) => left.Equals(right);
-        public static bool operator !=(PostgresTrackIoTiming left, PostgresTrackIoTiming right) => !left.Equals(right);
+        public static bool operator ==(PostgresAdvancedConfigTrackIoTiming left, PostgresAdvancedConfigTrackIoTiming right) => left.Equals(right);
+        public static bool operator !=(PostgresAdvancedConfigTrackIoTiming left, PostgresAdvancedConfigTrackIoTiming right) => !left.Equals(right);
 
-        public static explicit operator string(PostgresTrackIoTiming value) => value._value;
+        public static explicit operator string(PostgresAdvancedConfigTrackIoTiming value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PostgresTrackIoTiming other && Equals(other);
-        public bool Equals(PostgresTrackIoTiming other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PostgresAdvancedConfigTrackIoTiming other && Equals(other);
+        public bool Equals(PostgresAdvancedConfigTrackIoTiming other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -673,29 +1606,29 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Redis configuration acl-pubsub-default.
+    /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration acl-pubsub-default.
     /// </summary>
     [EnumType]
-    public readonly struct RedisRedisAclChannelsDefault : IEquatable<RedisRedisAclChannelsDefault>
+    public readonly struct RedisAdvancedConfigRedisAclChannelsDefault : IEquatable<RedisAdvancedConfigRedisAclChannelsDefault>
     {
         private readonly string _value;
 
-        private RedisRedisAclChannelsDefault(string value)
+        private RedisAdvancedConfigRedisAclChannelsDefault(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static RedisRedisAclChannelsDefault Allchannels { get; } = new RedisRedisAclChannelsDefault("allchannels");
-        public static RedisRedisAclChannelsDefault Resetchannels { get; } = new RedisRedisAclChannelsDefault("resetchannels");
+        public static RedisAdvancedConfigRedisAclChannelsDefault Allchannels { get; } = new RedisAdvancedConfigRedisAclChannelsDefault("allchannels");
+        public static RedisAdvancedConfigRedisAclChannelsDefault Resetchannels { get; } = new RedisAdvancedConfigRedisAclChannelsDefault("resetchannels");
 
-        public static bool operator ==(RedisRedisAclChannelsDefault left, RedisRedisAclChannelsDefault right) => left.Equals(right);
-        public static bool operator !=(RedisRedisAclChannelsDefault left, RedisRedisAclChannelsDefault right) => !left.Equals(right);
+        public static bool operator ==(RedisAdvancedConfigRedisAclChannelsDefault left, RedisAdvancedConfigRedisAclChannelsDefault right) => left.Equals(right);
+        public static bool operator !=(RedisAdvancedConfigRedisAclChannelsDefault left, RedisAdvancedConfigRedisAclChannelsDefault right) => !left.Equals(right);
 
-        public static explicit operator string(RedisRedisAclChannelsDefault value) => value._value;
+        public static explicit operator string(RedisAdvancedConfigRedisAclChannelsDefault value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is RedisRedisAclChannelsDefault other && Equals(other);
-        public bool Equals(RedisRedisAclChannelsDefault other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is RedisAdvancedConfigRedisAclChannelsDefault other && Equals(other);
+        public bool Equals(RedisAdvancedConfigRedisAclChannelsDefault other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -704,40 +1637,40 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// A string specifying the desired eviction policy for the Redis cluster.
+    /// A string specifying the desired eviction policy for the Caching cluster.
     /// 
     /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
-    /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
-    /// - `allkeys_random`: Evict keys in a random order.
-    /// - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
-    /// - `volatile_random`: Evict keys with expiration only in a random order.
-    /// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+    /// - `allkeys-lru:` Evict any key, least recently used (LRU) first.
+    /// - `allkeys-random`: Evict keys in a random order.
+    /// - `volatile-lru`: Evict keys with expiration only, least recently used (LRU) first.
+    /// - `volatile-random`: Evict keys with expiration only in a random order.
+    /// - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
     /// </summary>
     [EnumType]
-    public readonly struct RedisRedisMaxmemoryPolicy : IEquatable<RedisRedisMaxmemoryPolicy>
+    public readonly struct RedisAdvancedConfigRedisMaxmemoryPolicy : IEquatable<RedisAdvancedConfigRedisMaxmemoryPolicy>
     {
         private readonly string _value;
 
-        private RedisRedisMaxmemoryPolicy(string value)
+        private RedisAdvancedConfigRedisMaxmemoryPolicy(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static RedisRedisMaxmemoryPolicy Noeviction { get; } = new RedisRedisMaxmemoryPolicy("noeviction");
-        public static RedisRedisMaxmemoryPolicy AllkeysLru { get; } = new RedisRedisMaxmemoryPolicy("allkeys_lru");
-        public static RedisRedisMaxmemoryPolicy AllkeysRandom { get; } = new RedisRedisMaxmemoryPolicy("allkeys_random");
-        public static RedisRedisMaxmemoryPolicy VolatileLru { get; } = new RedisRedisMaxmemoryPolicy("volatile_lru");
-        public static RedisRedisMaxmemoryPolicy VolatileRandom { get; } = new RedisRedisMaxmemoryPolicy("volatile_random");
-        public static RedisRedisMaxmemoryPolicy VolatileTtl { get; } = new RedisRedisMaxmemoryPolicy("volatile_ttl");
+        public static RedisAdvancedConfigRedisMaxmemoryPolicy Noeviction { get; } = new RedisAdvancedConfigRedisMaxmemoryPolicy("noeviction");
+        public static RedisAdvancedConfigRedisMaxmemoryPolicy AllkeysLru { get; } = new RedisAdvancedConfigRedisMaxmemoryPolicy("allkeys-lru");
+        public static RedisAdvancedConfigRedisMaxmemoryPolicy AllkeysRandom { get; } = new RedisAdvancedConfigRedisMaxmemoryPolicy("allkeys-random");
+        public static RedisAdvancedConfigRedisMaxmemoryPolicy VolatileLru { get; } = new RedisAdvancedConfigRedisMaxmemoryPolicy("volatile-lru");
+        public static RedisAdvancedConfigRedisMaxmemoryPolicy VolatileRandom { get; } = new RedisAdvancedConfigRedisMaxmemoryPolicy("volatile-random");
+        public static RedisAdvancedConfigRedisMaxmemoryPolicy VolatileTtl { get; } = new RedisAdvancedConfigRedisMaxmemoryPolicy("volatile-ttl");
 
-        public static bool operator ==(RedisRedisMaxmemoryPolicy left, RedisRedisMaxmemoryPolicy right) => left.Equals(right);
-        public static bool operator !=(RedisRedisMaxmemoryPolicy left, RedisRedisMaxmemoryPolicy right) => !left.Equals(right);
+        public static bool operator ==(RedisAdvancedConfigRedisMaxmemoryPolicy left, RedisAdvancedConfigRedisMaxmemoryPolicy right) => left.Equals(right);
+        public static bool operator !=(RedisAdvancedConfigRedisMaxmemoryPolicy left, RedisAdvancedConfigRedisMaxmemoryPolicy right) => !left.Equals(right);
 
-        public static explicit operator string(RedisRedisMaxmemoryPolicy value) => value._value;
+        public static explicit operator string(RedisAdvancedConfigRedisMaxmemoryPolicy value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is RedisRedisMaxmemoryPolicy other && Equals(other);
-        public bool Equals(RedisRedisMaxmemoryPolicy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is RedisAdvancedConfigRedisMaxmemoryPolicy other && Equals(other);
+        public bool Equals(RedisAdvancedConfigRedisMaxmemoryPolicy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -746,29 +1679,61 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     }
 
     /// <summary>
-    /// When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+    /// Creates an RDB dump of the database every 10 minutes that can be used  to recover data after a node crash. The database does not create the  dump if no keys have changed since the last dump. When set to `off`,  the database cannot fork services, and data can be lost if a service  is restarted or powered off. DigitalOcean Managed Caching databases  do not support the Append Only File (AOF) persistence method.
     /// </summary>
     [EnumType]
-    public readonly struct RedisRedisPersistence : IEquatable<RedisRedisPersistence>
+    public readonly struct RedisAdvancedConfigRedisPersistence : IEquatable<RedisAdvancedConfigRedisPersistence>
     {
         private readonly string _value;
 
-        private RedisRedisPersistence(string value)
+        private RedisAdvancedConfigRedisPersistence(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static RedisRedisPersistence Off { get; } = new RedisRedisPersistence("off");
-        public static RedisRedisPersistence Rdb { get; } = new RedisRedisPersistence("rdb");
+        public static RedisAdvancedConfigRedisPersistence Off { get; } = new RedisAdvancedConfigRedisPersistence("off");
+        public static RedisAdvancedConfigRedisPersistence Rdb { get; } = new RedisAdvancedConfigRedisPersistence("rdb");
 
-        public static bool operator ==(RedisRedisPersistence left, RedisRedisPersistence right) => left.Equals(right);
-        public static bool operator !=(RedisRedisPersistence left, RedisRedisPersistence right) => !left.Equals(right);
+        public static bool operator ==(RedisAdvancedConfigRedisPersistence left, RedisAdvancedConfigRedisPersistence right) => left.Equals(right);
+        public static bool operator !=(RedisAdvancedConfigRedisPersistence left, RedisAdvancedConfigRedisPersistence right) => !left.Equals(right);
 
-        public static explicit operator string(RedisRedisPersistence value) => value._value;
+        public static explicit operator string(RedisAdvancedConfigRedisPersistence value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is RedisRedisPersistence other && Equals(other);
-        public bool Equals(RedisRedisPersistence other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is RedisAdvancedConfigRedisPersistence other && Equals(other);
+        public bool Equals(RedisAdvancedConfigRedisPersistence other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424` (current syslog message format) or custom
+    /// </summary>
+    [EnumType]
+    public readonly struct RsyslogLogsinkFormat : IEquatable<RsyslogLogsinkFormat>
+    {
+        private readonly string _value;
+
+        private RsyslogLogsinkFormat(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RsyslogLogsinkFormat Rfc5424 { get; } = new RsyslogLogsinkFormat("rfc5424");
+        public static RsyslogLogsinkFormat Rfc3164 { get; } = new RsyslogLogsinkFormat("rfc3164");
+        public static RsyslogLogsinkFormat Custom { get; } = new RsyslogLogsinkFormat("custom");
+
+        public static bool operator ==(RsyslogLogsinkFormat left, RsyslogLogsinkFormat right) => left.Equals(right);
+        public static bool operator !=(RsyslogLogsinkFormat left, RsyslogLogsinkFormat right) => !left.Equals(right);
+
+        public static explicit operator string(RsyslogLogsinkFormat value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RsyslogLogsinkFormat other && Equals(other);
+        public bool Equals(RsyslogLogsinkFormat other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -790,6 +1755,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         }
 
         public static Status Running { get; } = new Status("running");
+        public static Status Syncing { get; } = new Status("syncing");
         public static Status Canceled { get; } = new Status("canceled");
         public static Status Error { get; } = new Status("error");
         public static Status Done { get; } = new Status("done");
@@ -802,6 +1768,209 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is Status other && Equals(other);
         public bool Equals(Status other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
+    /// </summary>
+    [EnumType]
+    public readonly struct UserSettingsAclItemPropertiesPermission : IEquatable<UserSettingsAclItemPropertiesPermission>
+    {
+        private readonly string _value;
+
+        private UserSettingsAclItemPropertiesPermission(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static UserSettingsAclItemPropertiesPermission Admin { get; } = new UserSettingsAclItemPropertiesPermission("admin");
+        public static UserSettingsAclItemPropertiesPermission Consume { get; } = new UserSettingsAclItemPropertiesPermission("consume");
+        public static UserSettingsAclItemPropertiesPermission Produce { get; } = new UserSettingsAclItemPropertiesPermission("produce");
+        public static UserSettingsAclItemPropertiesPermission Produceconsume { get; } = new UserSettingsAclItemPropertiesPermission("produceconsume");
+
+        public static bool operator ==(UserSettingsAclItemPropertiesPermission left, UserSettingsAclItemPropertiesPermission right) => left.Equals(right);
+        public static bool operator !=(UserSettingsAclItemPropertiesPermission left, UserSettingsAclItemPropertiesPermission right) => !left.Equals(right);
+
+        public static explicit operator string(UserSettingsAclItemPropertiesPermission value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is UserSettingsAclItemPropertiesPermission other && Equals(other);
+        public bool Equals(UserSettingsAclItemPropertiesPermission other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
+    /// </summary>
+    [EnumType]
+    public readonly struct UserSettingsMongoUserSettingsPropertiesRole : IEquatable<UserSettingsMongoUserSettingsPropertiesRole>
+    {
+        private readonly string _value;
+
+        private UserSettingsMongoUserSettingsPropertiesRole(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static UserSettingsMongoUserSettingsPropertiesRole ReadOnly { get; } = new UserSettingsMongoUserSettingsPropertiesRole("readOnly");
+        public static UserSettingsMongoUserSettingsPropertiesRole ReadWrite { get; } = new UserSettingsMongoUserSettingsPropertiesRole("readWrite");
+        public static UserSettingsMongoUserSettingsPropertiesRole DbAdmin { get; } = new UserSettingsMongoUserSettingsPropertiesRole("dbAdmin");
+
+        public static bool operator ==(UserSettingsMongoUserSettingsPropertiesRole left, UserSettingsMongoUserSettingsPropertiesRole right) => left.Equals(right);
+        public static bool operator !=(UserSettingsMongoUserSettingsPropertiesRole left, UserSettingsMongoUserSettingsPropertiesRole right) => !left.Equals(right);
+
+        public static explicit operator string(UserSettingsMongoUserSettingsPropertiesRole value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is UserSettingsMongoUserSettingsPropertiesRole other && Equals(other);
+        public bool Equals(UserSettingsMongoUserSettingsPropertiesRole other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
+    /// </summary>
+    [EnumType]
+    public readonly struct UserSettingsOpensearchAclItemPropertiesPermission : IEquatable<UserSettingsOpensearchAclItemPropertiesPermission>
+    {
+        private readonly string _value;
+
+        private UserSettingsOpensearchAclItemPropertiesPermission(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static UserSettingsOpensearchAclItemPropertiesPermission Deny { get; } = new UserSettingsOpensearchAclItemPropertiesPermission("deny");
+        public static UserSettingsOpensearchAclItemPropertiesPermission Admin { get; } = new UserSettingsOpensearchAclItemPropertiesPermission("admin");
+        public static UserSettingsOpensearchAclItemPropertiesPermission Read { get; } = new UserSettingsOpensearchAclItemPropertiesPermission("read");
+        public static UserSettingsOpensearchAclItemPropertiesPermission Readwrite { get; } = new UserSettingsOpensearchAclItemPropertiesPermission("readwrite");
+        public static UserSettingsOpensearchAclItemPropertiesPermission Write { get; } = new UserSettingsOpensearchAclItemPropertiesPermission("write");
+
+        public static bool operator ==(UserSettingsOpensearchAclItemPropertiesPermission left, UserSettingsOpensearchAclItemPropertiesPermission right) => left.Equals(right);
+        public static bool operator !=(UserSettingsOpensearchAclItemPropertiesPermission left, UserSettingsOpensearchAclItemPropertiesPermission right) => !left.Equals(right);
+
+        public static explicit operator string(UserSettingsOpensearchAclItemPropertiesPermission value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is UserSettingsOpensearchAclItemPropertiesPermission other && Equals(other);
+        public bool Equals(UserSettingsOpensearchAclItemPropertiesPermission other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+    /// </summary>
+    [EnumType]
+    public readonly struct ValkeyAdvancedConfigValkeyAclChannelsDefault : IEquatable<ValkeyAdvancedConfigValkeyAclChannelsDefault>
+    {
+        private readonly string _value;
+
+        private ValkeyAdvancedConfigValkeyAclChannelsDefault(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ValkeyAdvancedConfigValkeyAclChannelsDefault Allchannels { get; } = new ValkeyAdvancedConfigValkeyAclChannelsDefault("allchannels");
+        public static ValkeyAdvancedConfigValkeyAclChannelsDefault Resetchannels { get; } = new ValkeyAdvancedConfigValkeyAclChannelsDefault("resetchannels");
+
+        public static bool operator ==(ValkeyAdvancedConfigValkeyAclChannelsDefault left, ValkeyAdvancedConfigValkeyAclChannelsDefault right) => left.Equals(right);
+        public static bool operator !=(ValkeyAdvancedConfigValkeyAclChannelsDefault left, ValkeyAdvancedConfigValkeyAclChannelsDefault right) => !left.Equals(right);
+
+        public static explicit operator string(ValkeyAdvancedConfigValkeyAclChannelsDefault value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ValkeyAdvancedConfigValkeyAclChannelsDefault other && Equals(other);
+        public bool Equals(ValkeyAdvancedConfigValkeyAclChannelsDefault other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
+    /// 
+    /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
+    /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
+    /// - `allkeys_random`: Evict keys in a random order.
+    /// - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
+    /// - `volatile_random`: Evict keys with expiration only in a random order.
+    /// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+    /// </summary>
+    [EnumType]
+    public readonly struct ValkeyAdvancedConfigValkeyMaxmemoryPolicy : IEquatable<ValkeyAdvancedConfigValkeyMaxmemoryPolicy>
+    {
+        private readonly string _value;
+
+        private ValkeyAdvancedConfigValkeyMaxmemoryPolicy(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ValkeyAdvancedConfigValkeyMaxmemoryPolicy Noeviction { get; } = new ValkeyAdvancedConfigValkeyMaxmemoryPolicy("noeviction");
+        public static ValkeyAdvancedConfigValkeyMaxmemoryPolicy AllkeysLru { get; } = new ValkeyAdvancedConfigValkeyMaxmemoryPolicy("allkeys_lru");
+        public static ValkeyAdvancedConfigValkeyMaxmemoryPolicy AllkeysRandom { get; } = new ValkeyAdvancedConfigValkeyMaxmemoryPolicy("allkeys_random");
+        public static ValkeyAdvancedConfigValkeyMaxmemoryPolicy VolatileLru { get; } = new ValkeyAdvancedConfigValkeyMaxmemoryPolicy("volatile_lru");
+        public static ValkeyAdvancedConfigValkeyMaxmemoryPolicy VolatileRandom { get; } = new ValkeyAdvancedConfigValkeyMaxmemoryPolicy("volatile_random");
+        public static ValkeyAdvancedConfigValkeyMaxmemoryPolicy VolatileTtl { get; } = new ValkeyAdvancedConfigValkeyMaxmemoryPolicy("volatile_ttl");
+
+        public static bool operator ==(ValkeyAdvancedConfigValkeyMaxmemoryPolicy left, ValkeyAdvancedConfigValkeyMaxmemoryPolicy right) => left.Equals(right);
+        public static bool operator !=(ValkeyAdvancedConfigValkeyMaxmemoryPolicy left, ValkeyAdvancedConfigValkeyMaxmemoryPolicy right) => !left.Equals(right);
+
+        public static explicit operator string(ValkeyAdvancedConfigValkeyMaxmemoryPolicy value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ValkeyAdvancedConfigValkeyMaxmemoryPolicy other && Equals(other);
+        public bool Equals(ValkeyAdvancedConfigValkeyMaxmemoryPolicy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+    /// </summary>
+    [EnumType]
+    public readonly struct ValkeyAdvancedConfigValkeyPersistence : IEquatable<ValkeyAdvancedConfigValkeyPersistence>
+    {
+        private readonly string _value;
+
+        private ValkeyAdvancedConfigValkeyPersistence(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ValkeyAdvancedConfigValkeyPersistence Off { get; } = new ValkeyAdvancedConfigValkeyPersistence("off");
+        public static ValkeyAdvancedConfigValkeyPersistence Rdb { get; } = new ValkeyAdvancedConfigValkeyPersistence("rdb");
+
+        public static bool operator ==(ValkeyAdvancedConfigValkeyPersistence left, ValkeyAdvancedConfigValkeyPersistence right) => left.Equals(right);
+        public static bool operator !=(ValkeyAdvancedConfigValkeyPersistence left, ValkeyAdvancedConfigValkeyPersistence right) => !left.Equals(right);
+
+        public static explicit operator string(ValkeyAdvancedConfigValkeyPersistence value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ValkeyAdvancedConfigValkeyPersistence other && Equals(other);
+        public bool Equals(ValkeyAdvancedConfigValkeyPersistence other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

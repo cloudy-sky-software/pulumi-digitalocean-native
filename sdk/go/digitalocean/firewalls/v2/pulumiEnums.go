@@ -178,6 +178,172 @@ func (in *firewallPropertiesStatusPtr) ToFirewallPropertiesStatusPtrOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, in).(FirewallPropertiesStatusPtrOutput)
 }
 
+// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+type FirewallRuleBaseAction string
+
+const (
+	FirewallRuleBaseActionAllow = FirewallRuleBaseAction("allow")
+	FirewallRuleBaseActionDeny  = FirewallRuleBaseAction("deny")
+)
+
+func (FirewallRuleBaseAction) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleBaseAction)(nil)).Elem()
+}
+
+func (e FirewallRuleBaseAction) ToFirewallRuleBaseActionOutput() FirewallRuleBaseActionOutput {
+	return pulumi.ToOutput(e).(FirewallRuleBaseActionOutput)
+}
+
+func (e FirewallRuleBaseAction) ToFirewallRuleBaseActionOutputWithContext(ctx context.Context) FirewallRuleBaseActionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FirewallRuleBaseActionOutput)
+}
+
+func (e FirewallRuleBaseAction) ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput {
+	return e.ToFirewallRuleBaseActionPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallRuleBaseAction) ToFirewallRuleBaseActionPtrOutputWithContext(ctx context.Context) FirewallRuleBaseActionPtrOutput {
+	return FirewallRuleBaseAction(e).ToFirewallRuleBaseActionOutputWithContext(ctx).ToFirewallRuleBaseActionPtrOutputWithContext(ctx)
+}
+
+func (e FirewallRuleBaseAction) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallRuleBaseAction) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallRuleBaseAction) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallRuleBaseAction) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FirewallRuleBaseActionOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleBaseActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleBaseAction)(nil)).Elem()
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionOutput() FirewallRuleBaseActionOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionOutputWithContext(ctx context.Context) FirewallRuleBaseActionOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput {
+	return o.ToFirewallRuleBaseActionPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionPtrOutputWithContext(ctx context.Context) FirewallRuleBaseActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallRuleBaseAction) *FirewallRuleBaseAction {
+		return &v
+	}).(FirewallRuleBaseActionPtrOutput)
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleBaseAction) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleBaseAction) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FirewallRuleBaseActionPtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleBaseActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallRuleBaseAction)(nil)).Elem()
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToFirewallRuleBaseActionPtrOutputWithContext(ctx context.Context) FirewallRuleBaseActionPtrOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionPtrOutput) Elem() FirewallRuleBaseActionOutput {
+	return o.ApplyT(func(v *FirewallRuleBaseAction) FirewallRuleBaseAction {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallRuleBaseAction
+		return ret
+	}).(FirewallRuleBaseActionOutput)
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FirewallRuleBaseAction) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FirewallRuleBaseActionInput is an input type that accepts values of the FirewallRuleBaseAction enum
+// A concrete instance of `FirewallRuleBaseActionInput` can be one of the following:
+//
+//	FirewallRuleBaseActionAllow
+//	FirewallRuleBaseActionDeny
+type FirewallRuleBaseActionInput interface {
+	pulumi.Input
+
+	ToFirewallRuleBaseActionOutput() FirewallRuleBaseActionOutput
+	ToFirewallRuleBaseActionOutputWithContext(context.Context) FirewallRuleBaseActionOutput
+}
+
+var firewallRuleBaseActionPtrType = reflect.TypeOf((**FirewallRuleBaseAction)(nil)).Elem()
+
+type FirewallRuleBaseActionPtrInput interface {
+	pulumi.Input
+
+	ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput
+	ToFirewallRuleBaseActionPtrOutputWithContext(context.Context) FirewallRuleBaseActionPtrOutput
+}
+
+type firewallRuleBaseActionPtr string
+
+func FirewallRuleBaseActionPtr(v string) FirewallRuleBaseActionPtrInput {
+	return (*firewallRuleBaseActionPtr)(&v)
+}
+
+func (*firewallRuleBaseActionPtr) ElementType() reflect.Type {
+	return firewallRuleBaseActionPtrType
+}
+
+func (in *firewallRuleBaseActionPtr) ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput {
+	return pulumi.ToOutput(in).(FirewallRuleBaseActionPtrOutput)
+}
+
+func (in *firewallRuleBaseActionPtr) ToFirewallRuleBaseActionPtrOutputWithContext(ctx context.Context) FirewallRuleBaseActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FirewallRuleBaseActionPtrOutput)
+}
+
 // The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 type FirewallRuleBaseProtocol string
 
@@ -349,10 +515,14 @@ func (in *firewallRuleBaseProtocolPtr) ToFirewallRuleBaseProtocolPtrOutputWithCo
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPropertiesStatusInput)(nil)).Elem(), FirewallPropertiesStatus("waiting"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPropertiesStatusPtrInput)(nil)).Elem(), FirewallPropertiesStatus("waiting"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleBaseActionInput)(nil)).Elem(), FirewallRuleBaseAction("allow"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleBaseActionPtrInput)(nil)).Elem(), FirewallRuleBaseAction("allow"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleBaseProtocolInput)(nil)).Elem(), FirewallRuleBaseProtocol("tcp"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleBaseProtocolPtrInput)(nil)).Elem(), FirewallRuleBaseProtocol("tcp"))
 	pulumi.RegisterOutputType(FirewallPropertiesStatusOutput{})
 	pulumi.RegisterOutputType(FirewallPropertiesStatusPtrOutput{})
+	pulumi.RegisterOutputType(FirewallRuleBaseActionOutput{})
+	pulumi.RegisterOutputType(FirewallRuleBaseActionPtrOutput{})
 	pulumi.RegisterOutputType(FirewallRuleBaseProtocolOutput{})
 	pulumi.RegisterOutputType(FirewallRuleBaseProtocolPtrOutput{})
 }

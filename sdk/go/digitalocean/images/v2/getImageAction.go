@@ -34,9 +34,10 @@ type GetImageActionResult struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
-	Id         *int              `pulumi:"id"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	Id     *int    `pulumi:"id"`
+	Region *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -107,8 +108,9 @@ func (o GetImageActionResultOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v GetImageActionResult) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o GetImageActionResultOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v GetImageActionResult) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o GetImageActionResultOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetImageActionResult) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.

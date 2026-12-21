@@ -71,7 +71,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public Output<string?> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         private InputList<string>? _tags;
 
         /// <summary>
-        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         public InputList<string> Tags
         {

@@ -47,10 +47,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Inputs
         public int? PerPage { get; set; }
 
         /// <summary>
-        /// Used to filter Droplets by a specific tag. Can not be combined with `name`.
+        /// Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         [Input("tagName")]
         public string? TagName { get; set; }
+
+        /// <summary>
+        /// When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
+        /// </summary>
+        [Input("type")]
+        public CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.ListDropletsQueryParamsType? Type { get; set; }
 
         public ListDropletsQueryParams()
         {

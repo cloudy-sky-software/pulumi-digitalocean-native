@@ -9,10 +9,15 @@ from enum import Enum
 __all__ = [
     'ForwardingRuleEntryProtocol',
     'ForwardingRuleTargetProtocol',
+    'GlbSettingsTargetProtocol',
     'HealthCheckProtocol',
     'LoadBalancerBaseAlgorithm',
+    'LoadBalancerBaseNetwork',
+    'LoadBalancerBaseNetworkStack',
     'LoadBalancerBaseSize',
     'LoadBalancerBaseStatus',
+    'LoadBalancerBaseTlsCipherPolicy',
+    'LoadBalancerBaseType',
     'LoadBalancerPropertiesRegionEnum',
     'StickySessionsType',
 ]
@@ -43,6 +48,16 @@ class ForwardingRuleTargetProtocol(_builtins.str, Enum):
     UDP = "udp"
 
 
+@pulumi.type_token("digitalocean-native:load_balancers/v2:GlbSettingsTargetProtocol")
+class GlbSettingsTargetProtocol(_builtins.str, Enum):
+    """
+    The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+    """
+    HTTP = "http"
+    HTTPS = "https"
+    HTTP2 = "http2"
+
+
 @pulumi.type_token("digitalocean-native:load_balancers/v2:HealthCheckProtocol")
 class HealthCheckProtocol(_builtins.str, Enum):
     """
@@ -60,6 +75,24 @@ class LoadBalancerBaseAlgorithm(_builtins.str, Enum):
     """
     ROUND_ROBIN = "round_robin"
     LEAST_CONNECTIONS = "least_connections"
+
+
+@pulumi.type_token("digitalocean-native:load_balancers/v2:LoadBalancerBaseNetwork")
+class LoadBalancerBaseNetwork(_builtins.str, Enum):
+    """
+    A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+    """
+    EXTERNAL = "EXTERNAL"
+    INTERNAL = "INTERNAL"
+
+
+@pulumi.type_token("digitalocean-native:load_balancers/v2:LoadBalancerBaseNetworkStack")
+class LoadBalancerBaseNetworkStack(_builtins.str, Enum):
+    """
+    A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+    """
+    IPV4 = "IPV4"
+    DUALSTACK = "DUALSTACK"
 
 
 @pulumi.type_token("digitalocean-native:load_balancers/v2:LoadBalancerBaseSize")
@@ -87,6 +120,25 @@ class LoadBalancerBaseStatus(_builtins.str, Enum):
     ERRORED = "errored"
 
 
+@pulumi.type_token("digitalocean-native:load_balancers/v2:LoadBalancerBaseTlsCipherPolicy")
+class LoadBalancerBaseTlsCipherPolicy(_builtins.str, Enum):
+    """
+    A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+    """
+    DEFAULT = "DEFAULT"
+    STRONG = "STRONG"
+
+
+@pulumi.type_token("digitalocean-native:load_balancers/v2:LoadBalancerBaseType")
+class LoadBalancerBaseType(_builtins.str, Enum):
+    """
+    A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+    """
+    REGIONAL = "REGIONAL"
+    REGIONAL_NETWORK = "REGIONAL_NETWORK"
+    GLOBAL_ = "GLOBAL"
+
+
 @pulumi.type_token("digitalocean-native:load_balancers/v2:LoadBalancerPropertiesRegionEnum")
 class LoadBalancerPropertiesRegionEnum(_builtins.str, Enum):
     """
@@ -106,6 +158,7 @@ class LoadBalancerPropertiesRegionEnum(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:load_balancers/v2:StickySessionsType")

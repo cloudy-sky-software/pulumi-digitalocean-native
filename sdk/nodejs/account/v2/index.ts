@@ -15,6 +15,11 @@ export const getSshKey: typeof import("./getSshKey").getSshKey = null as any;
 export const getSshKeyOutput: typeof import("./getSshKey").getSshKeyOutput = null as any;
 utilities.lazyLoad(exports, ["getSshKey","getSshKeyOutput"], () => require("./getSshKey"));
 
+export { ListAccountResourceLimitsArgs, ListAccountResourceLimitsResult, ListAccountResourceLimitsOutputArgs } from "./listAccountResourceLimits";
+export const listAccountResourceLimits: typeof import("./listAccountResourceLimits").listAccountResourceLimits = null as any;
+export const listAccountResourceLimitsOutput: typeof import("./listAccountResourceLimits").listAccountResourceLimitsOutput = null as any;
+utilities.lazyLoad(exports, ["listAccountResourceLimits","listAccountResourceLimitsOutput"], () => require("./listAccountResourceLimits"));
+
 export { ListSshKeysArgs, ListSshKeysResult, ListSshKeysOutputArgs } from "./listSshKeys";
 export const listSshKeys: typeof import("./listSshKeys").listSshKeys = null as any;
 export const listSshKeysOutput: typeof import("./listSshKeys").listSshKeysOutput = null as any;

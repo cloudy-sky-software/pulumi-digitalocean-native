@@ -27,10 +27,25 @@ export interface ListDropletsAssociatedResourcesArgs {
 }
 
 export interface ListDropletsAssociatedResourcesResult {
+    /**
+     * Floating IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+     */
     readonly floatingIps?: outputs.droplets.v2.AssociatedResource[];
+    /**
+     * Reserved IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+     */
     readonly reservedIps?: outputs.droplets.v2.AssociatedResource[];
+    /**
+     * Snapshots that are associated with this Droplet.<br>Requires `image:read` scope.
+     */
     readonly snapshots?: outputs.droplets.v2.AssociatedResource[];
+    /**
+     * Volume Snapshots that are associated with this Droplet.<br>Requires `block_storage_snapshot:read` scope.
+     */
     readonly volumeSnapshots?: outputs.droplets.v2.AssociatedResource[];
+    /**
+     * Volumes that are associated with this Droplet.<br>Requires `block_storage:read` scope.
+     */
     readonly volumes?: outputs.droplets.v2.AssociatedResource[];
 }
 export function listDropletsAssociatedResourcesOutput(args: ListDropletsAssociatedResourcesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListDropletsAssociatedResourcesResult> {

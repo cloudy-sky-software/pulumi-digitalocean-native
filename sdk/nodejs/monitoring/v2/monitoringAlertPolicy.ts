@@ -55,7 +55,7 @@ export class MonitoringAlertPolicy extends pulumi.CustomResource {
      */
     declare public readonly queryParams: pulumi.Output<outputs.monitoring.v2.MonitoringAlertPolicyQueryParams | undefined>;
     declare public readonly tags: pulumi.Output<string[]>;
-    declare public readonly type: pulumi.Output<enums.monitoring.v2.Type>;
+    declare public readonly type: pulumi.Output<enums.monitoring.v2.MonitoringAlertPolicyType>;
     declare public readonly value: pulumi.Output<number>;
     declare public readonly window: pulumi.Output<enums.monitoring.v2.Window>;
 
@@ -140,7 +140,7 @@ export interface MonitoringAlertPolicyArgs {
      */
     queryParams?: pulumi.Input<inputs.monitoring.v2.MonitoringAlertPolicyQueryParamsArgs | undefined>;
     tags: pulumi.Input<pulumi.Input<string>[]>;
-    type: pulumi.Input<enums.monitoring.v2.Type>;
+    type: pulumi.Input<enums.monitoring.v2.MonitoringAlertPolicyType>;
     value: pulumi.Input<number>;
     window: pulumi.Input<enums.monitoring.v2.Window>;
 }

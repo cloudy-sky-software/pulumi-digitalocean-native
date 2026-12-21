@@ -15,25 +15,28 @@ var _ = internal.GetEnvOrDefault
 
 // An application's configuration and status.
 type AppType struct {
-	ActiveDeployment        *AppsDeploymentType   `pulumi:"activeDeployment"`
-	CreatedAt               *string               `pulumi:"createdAt"`
-	DefaultIngress          *string               `pulumi:"defaultIngress"`
-	Domains                 []AppsDomain          `pulumi:"domains"`
-	Id                      *string               `pulumi:"id"`
-	InProgressDeployment    *AppsDeploymentType   `pulumi:"inProgressDeployment"`
-	LastDeploymentCreatedAt *string               `pulumi:"lastDeploymentCreatedAt"`
-	LiveDomain              *string               `pulumi:"liveDomain"`
-	LiveUrl                 *string               `pulumi:"liveUrl"`
-	LiveUrlBase             *string               `pulumi:"liveUrlBase"`
-	OwnerUuid               *string               `pulumi:"ownerUuid"`
-	PendingDeployment       *AppPendingDeployment `pulumi:"pendingDeployment"`
-	PinnedDeployment        *AppPinnedDeployment  `pulumi:"pinnedDeployment"`
-	ProjectId               *string               `pulumi:"projectId"`
-	Region                  *AppsRegion           `pulumi:"region"`
+	ActiveDeployment        *AppsDeploymentType     `pulumi:"activeDeployment"`
+	CreatedAt               *string                 `pulumi:"createdAt"`
+	DedicatedIps            []AppsDedicatedEgressIp `pulumi:"dedicatedIps"`
+	DefaultIngress          *string                 `pulumi:"defaultIngress"`
+	Domains                 []AppsDomain            `pulumi:"domains"`
+	Id                      *string                 `pulumi:"id"`
+	InProgressDeployment    *AppsDeploymentType     `pulumi:"inProgressDeployment"`
+	LastDeploymentCreatedAt *string                 `pulumi:"lastDeploymentCreatedAt"`
+	LiveDomain              *string                 `pulumi:"liveDomain"`
+	LiveUrl                 *string                 `pulumi:"liveUrl"`
+	LiveUrlBase             *string                 `pulumi:"liveUrlBase"`
+	OwnerUuid               *string                 `pulumi:"ownerUuid"`
+	PendingDeployment       *AppPendingDeployment   `pulumi:"pendingDeployment"`
+	PinnedDeployment        *AppPinnedDeployment    `pulumi:"pinnedDeployment"`
+	// Requires `project:read` scope.
+	ProjectId *string     `pulumi:"projectId"`
+	Region    *AppsRegion `pulumi:"region"`
 	// The desired configuration of an application.
-	Spec      AppSpec `pulumi:"spec"`
-	TierSlug  *string `pulumi:"tierSlug"`
-	UpdatedAt *string `pulumi:"updatedAt"`
+	Spec      AppSpec  `pulumi:"spec"`
+	TierSlug  *string  `pulumi:"tierSlug"`
+	UpdatedAt *string  `pulumi:"updatedAt"`
+	Vpc       *AppsVpc `pulumi:"vpc"`
 }
 
 // Defaults sets the appropriate defaults for AppType
@@ -49,6 +52,8 @@ func (val *AppType) Defaults() *AppType {
 	tmp.PendingDeployment = tmp.PendingDeployment.Defaults()
 
 	tmp.PinnedDeployment = tmp.PinnedDeployment.Defaults()
+
+	tmp.Spec = *tmp.Spec.Defaults()
 
 	return &tmp
 }
@@ -74,6 +79,10 @@ func (o AppTypeOutput) ActiveDeployment() AppsDeploymentTypePtrOutput {
 
 func (o AppTypeOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppType) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o AppTypeOutput) DedicatedIps() AppsDedicatedEgressIpArrayOutput {
+	return o.ApplyT(func(v AppType) []AppsDedicatedEgressIp { return v.DedicatedIps }).(AppsDedicatedEgressIpArrayOutput)
 }
 
 func (o AppTypeOutput) DefaultIngress() pulumi.StringPtrOutput {
@@ -120,6 +129,7 @@ func (o AppTypeOutput) PinnedDeployment() AppPinnedDeploymentPtrOutput {
 	return o.ApplyT(func(v AppType) *AppPinnedDeployment { return v.PinnedDeployment }).(AppPinnedDeploymentPtrOutput)
 }
 
+// Requires `project:read` scope.
 func (o AppTypeOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppType) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
 }
@@ -139,6 +149,10 @@ func (o AppTypeOutput) TierSlug() pulumi.StringPtrOutput {
 
 func (o AppTypeOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppType) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o AppTypeOutput) Vpc() AppsVpcPtrOutput {
+	return o.ApplyT(func(v AppType) *AppsVpc { return v.Vpc }).(AppsVpcPtrOutput)
 }
 
 type AppTypePtrOutput struct{ *pulumi.OutputState }
@@ -181,6 +195,15 @@ func (o AppTypePtrOutput) CreatedAt() pulumi.StringPtrOutput {
 		}
 		return v.CreatedAt
 	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppTypePtrOutput) DedicatedIps() AppsDedicatedEgressIpArrayOutput {
+	return o.ApplyT(func(v *AppType) []AppsDedicatedEgressIp {
+		if v == nil {
+			return nil
+		}
+		return v.DedicatedIps
+	}).(AppsDedicatedEgressIpArrayOutput)
 }
 
 func (o AppTypePtrOutput) DefaultIngress() pulumi.StringPtrOutput {
@@ -282,6 +305,7 @@ func (o AppTypePtrOutput) PinnedDeployment() AppPinnedDeploymentPtrOutput {
 	}).(AppPinnedDeploymentPtrOutput)
 }
 
+// Requires `project:read` scope.
 func (o AppTypePtrOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppType) *string {
 		if v == nil {
@@ -326,6 +350,15 @@ func (o AppTypePtrOutput) UpdatedAt() pulumi.StringPtrOutput {
 		}
 		return v.UpdatedAt
 	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppTypePtrOutput) Vpc() AppsVpcPtrOutput {
+	return o.ApplyT(func(v *AppType) *AppsVpc {
+		if v == nil {
+			return nil
+		}
+		return v.Vpc
+	}).(AppsVpcPtrOutput)
 }
 
 type AppTypeArrayOutput struct{ *pulumi.OutputState }
@@ -1054,6 +1087,1227 @@ func (o AppAlertSpecArrayOutput) Index(i pulumi.IntInput) AppAlertSpecOutput {
 	}).(AppAlertSpecOutput)
 }
 
+// Configuration for automatically scaling this component based on metrics.
+type AppAutoscalingSpec struct {
+	// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+	MaxInstanceCount *int `pulumi:"maxInstanceCount"`
+	// The metrics that the component is scaled on.
+	Metrics *AppAutoscalingSpecMetricsProperties `pulumi:"metrics"`
+	// The minimum amount of instances for this component.
+	MinInstanceCount *int `pulumi:"minInstanceCount"`
+}
+
+// Defaults sets the appropriate defaults for AppAutoscalingSpec
+func (val *AppAutoscalingSpec) Defaults() *AppAutoscalingSpec {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Metrics = tmp.Metrics.Defaults()
+
+	return &tmp
+}
+
+// AppAutoscalingSpecInput is an input type that accepts AppAutoscalingSpecArgs and AppAutoscalingSpecOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecInput` via:
+//
+//	AppAutoscalingSpecArgs{...}
+type AppAutoscalingSpecInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecOutput() AppAutoscalingSpecOutput
+	ToAppAutoscalingSpecOutputWithContext(context.Context) AppAutoscalingSpecOutput
+}
+
+// Configuration for automatically scaling this component based on metrics.
+type AppAutoscalingSpecArgs struct {
+	// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+	MaxInstanceCount pulumi.IntPtrInput `pulumi:"maxInstanceCount"`
+	// The metrics that the component is scaled on.
+	Metrics AppAutoscalingSpecMetricsPropertiesPtrInput `pulumi:"metrics"`
+	// The minimum amount of instances for this component.
+	MinInstanceCount pulumi.IntPtrInput `pulumi:"minInstanceCount"`
+}
+
+// Defaults sets the appropriate defaults for AppAutoscalingSpecArgs
+func (val *AppAutoscalingSpecArgs) Defaults() *AppAutoscalingSpecArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+
+	return &tmp
+}
+func (AppAutoscalingSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpec)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecArgs) ToAppAutoscalingSpecOutput() AppAutoscalingSpecOutput {
+	return i.ToAppAutoscalingSpecOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecArgs) ToAppAutoscalingSpecOutputWithContext(ctx context.Context) AppAutoscalingSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecOutput)
+}
+
+func (i AppAutoscalingSpecArgs) ToAppAutoscalingSpecPtrOutput() AppAutoscalingSpecPtrOutput {
+	return i.ToAppAutoscalingSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecArgs) ToAppAutoscalingSpecPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecOutput).ToAppAutoscalingSpecPtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecPtrInput is an input type that accepts AppAutoscalingSpecArgs, AppAutoscalingSpecPtr and AppAutoscalingSpecPtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecPtrInput` via:
+//
+//	        AppAutoscalingSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecPtrOutput() AppAutoscalingSpecPtrOutput
+	ToAppAutoscalingSpecPtrOutputWithContext(context.Context) AppAutoscalingSpecPtrOutput
+}
+
+type appAutoscalingSpecPtrType AppAutoscalingSpecArgs
+
+func AppAutoscalingSpecPtr(v *AppAutoscalingSpecArgs) AppAutoscalingSpecPtrInput {
+	return (*appAutoscalingSpecPtrType)(v)
+}
+
+func (*appAutoscalingSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpec)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecPtrType) ToAppAutoscalingSpecPtrOutput() AppAutoscalingSpecPtrOutput {
+	return i.ToAppAutoscalingSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecPtrType) ToAppAutoscalingSpecPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecPtrOutput)
+}
+
+// Configuration for automatically scaling this component based on metrics.
+type AppAutoscalingSpecOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpec)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecOutput) ToAppAutoscalingSpecOutput() AppAutoscalingSpecOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecOutput) ToAppAutoscalingSpecOutputWithContext(ctx context.Context) AppAutoscalingSpecOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecOutput) ToAppAutoscalingSpecPtrOutput() AppAutoscalingSpecPtrOutput {
+	return o.ToAppAutoscalingSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecOutput) ToAppAutoscalingSpecPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpec) *AppAutoscalingSpec {
+		return &v
+	}).(AppAutoscalingSpecPtrOutput)
+}
+
+// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+func (o AppAutoscalingSpecOutput) MaxInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpec) *int { return v.MaxInstanceCount }).(pulumi.IntPtrOutput)
+}
+
+// The metrics that the component is scaled on.
+func (o AppAutoscalingSpecOutput) Metrics() AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpec) *AppAutoscalingSpecMetricsProperties { return v.Metrics }).(AppAutoscalingSpecMetricsPropertiesPtrOutput)
+}
+
+// The minimum amount of instances for this component.
+func (o AppAutoscalingSpecOutput) MinInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpec) *int { return v.MinInstanceCount }).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpec)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecPtrOutput) ToAppAutoscalingSpecPtrOutput() AppAutoscalingSpecPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecPtrOutput) ToAppAutoscalingSpecPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecPtrOutput) Elem() AppAutoscalingSpecOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpec) AppAutoscalingSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpec
+		return ret
+	}).(AppAutoscalingSpecOutput)
+}
+
+// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+func (o AppAutoscalingSpecPtrOutput) MaxInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxInstanceCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The metrics that the component is scaled on.
+func (o AppAutoscalingSpecPtrOutput) Metrics() AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpec) *AppAutoscalingSpecMetricsProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Metrics
+	}).(AppAutoscalingSpecMetricsPropertiesPtrOutput)
+}
+
+// The minimum amount of instances for this component.
+func (o AppAutoscalingSpecPtrOutput) MinInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinInstanceCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The metrics that the component is scaled on.
+type AppAutoscalingSpecMetricsProperties struct {
+	// Settings for scaling the component based on CPU utilization.
+	Cpu *AppAutoscalingSpecMetricsPropertiesCpuProperties `pulumi:"cpu"`
+}
+
+// Defaults sets the appropriate defaults for AppAutoscalingSpecMetricsProperties
+func (val *AppAutoscalingSpecMetricsProperties) Defaults() *AppAutoscalingSpecMetricsProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Cpu = tmp.Cpu.Defaults()
+
+	return &tmp
+}
+
+// AppAutoscalingSpecMetricsPropertiesInput is an input type that accepts AppAutoscalingSpecMetricsPropertiesArgs and AppAutoscalingSpecMetricsPropertiesOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecMetricsPropertiesInput` via:
+//
+//	AppAutoscalingSpecMetricsPropertiesArgs{...}
+type AppAutoscalingSpecMetricsPropertiesInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecMetricsPropertiesOutput() AppAutoscalingSpecMetricsPropertiesOutput
+	ToAppAutoscalingSpecMetricsPropertiesOutputWithContext(context.Context) AppAutoscalingSpecMetricsPropertiesOutput
+}
+
+// The metrics that the component is scaled on.
+type AppAutoscalingSpecMetricsPropertiesArgs struct {
+	// Settings for scaling the component based on CPU utilization.
+	Cpu AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrInput `pulumi:"cpu"`
+}
+
+// Defaults sets the appropriate defaults for AppAutoscalingSpecMetricsPropertiesArgs
+func (val *AppAutoscalingSpecMetricsPropertiesArgs) Defaults() *AppAutoscalingSpecMetricsPropertiesArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+
+	return &tmp
+}
+func (AppAutoscalingSpecMetricsPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecMetricsProperties)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesOutput() AppAutoscalingSpecMetricsPropertiesOutput {
+	return i.ToAppAutoscalingSpecMetricsPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecMetricsPropertiesOutput)
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecMetricsPropertiesOutput).ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecMetricsPropertiesPtrInput is an input type that accepts AppAutoscalingSpecMetricsPropertiesArgs, AppAutoscalingSpecMetricsPropertiesPtr and AppAutoscalingSpecMetricsPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecMetricsPropertiesPtrInput` via:
+//
+//	        AppAutoscalingSpecMetricsPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecMetricsPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecMetricsPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesPtrOutput
+	ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(context.Context) AppAutoscalingSpecMetricsPropertiesPtrOutput
+}
+
+type appAutoscalingSpecMetricsPropertiesPtrType AppAutoscalingSpecMetricsPropertiesArgs
+
+func AppAutoscalingSpecMetricsPropertiesPtr(v *AppAutoscalingSpecMetricsPropertiesArgs) AppAutoscalingSpecMetricsPropertiesPtrInput {
+	return (*appAutoscalingSpecMetricsPropertiesPtrType)(v)
+}
+
+func (*appAutoscalingSpecMetricsPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecMetricsProperties)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecMetricsPropertiesPtrType) ToAppAutoscalingSpecMetricsPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecMetricsPropertiesPtrType) ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecMetricsPropertiesPtrOutput)
+}
+
+// The metrics that the component is scaled on.
+type AppAutoscalingSpecMetricsPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecMetricsPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecMetricsProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesOutput() AppAutoscalingSpecMetricsPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return o.ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpecMetricsProperties) *AppAutoscalingSpecMetricsProperties {
+		return &v
+	}).(AppAutoscalingSpecMetricsPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on CPU utilization.
+func (o AppAutoscalingSpecMetricsPropertiesOutput) Cpu() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecMetricsProperties) *AppAutoscalingSpecMetricsPropertiesCpuProperties {
+		return v.Cpu
+	}).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput)
+}
+
+type AppAutoscalingSpecMetricsPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecMetricsPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecMetricsProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesPtrOutput) ToAppAutoscalingSpecMetricsPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesPtrOutput) ToAppAutoscalingSpecMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesPtrOutput) Elem() AppAutoscalingSpecMetricsPropertiesOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecMetricsProperties) AppAutoscalingSpecMetricsProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpecMetricsProperties
+		return ret
+	}).(AppAutoscalingSpecMetricsPropertiesOutput)
+}
+
+// Settings for scaling the component based on CPU utilization.
+func (o AppAutoscalingSpecMetricsPropertiesPtrOutput) Cpu() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecMetricsProperties) *AppAutoscalingSpecMetricsPropertiesCpuProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Cpu
+	}).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on CPU utilization.
+type AppAutoscalingSpecMetricsPropertiesCpuProperties struct {
+	// The average target CPU utilization for the component.
+	Percent *int `pulumi:"percent"`
+}
+
+// Defaults sets the appropriate defaults for AppAutoscalingSpecMetricsPropertiesCpuProperties
+func (val *AppAutoscalingSpecMetricsPropertiesCpuProperties) Defaults() *AppAutoscalingSpecMetricsPropertiesCpuProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Percent == nil {
+		percent_ := 80
+		tmp.Percent = &percent_
+	}
+	return &tmp
+}
+
+// AppAutoscalingSpecMetricsPropertiesCpuPropertiesInput is an input type that accepts AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs and AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecMetricsPropertiesCpuPropertiesInput` via:
+//
+//	AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs{...}
+type AppAutoscalingSpecMetricsPropertiesCpuPropertiesInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput
+	ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutputWithContext(context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput
+}
+
+// Settings for scaling the component based on CPU utilization.
+type AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs struct {
+	// The average target CPU utilization for the component.
+	Percent pulumi.IntPtrInput `pulumi:"percent"`
+}
+
+// Defaults sets the appropriate defaults for AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs
+func (val *AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) Defaults() *AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Percent == nil {
+		tmp.Percent = pulumi.IntPtr(80)
+	}
+	return &tmp
+}
+func (AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecMetricsPropertiesCpuProperties)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput {
+	return i.ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput)
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput).ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrInput is an input type that accepts AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs, AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtr and AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrInput` via:
+//
+//	        AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput
+	ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput
+}
+
+type appAutoscalingSpecMetricsPropertiesCpuPropertiesPtrType AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs
+
+func AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtr(v *AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs) AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrInput {
+	return (*appAutoscalingSpecMetricsPropertiesCpuPropertiesPtrType)(v)
+}
+
+func (*appAutoscalingSpecMetricsPropertiesCpuPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecMetricsPropertiesCpuProperties)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecMetricsPropertiesCpuPropertiesPtrType) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecMetricsPropertiesCpuPropertiesPtrType) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on CPU utilization.
+type AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecMetricsPropertiesCpuProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return o.ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpecMetricsPropertiesCpuProperties) *AppAutoscalingSpecMetricsPropertiesCpuProperties {
+		return &v
+	}).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput)
+}
+
+// The average target CPU utilization for the component.
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput) Percent() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecMetricsPropertiesCpuProperties) *int { return v.Percent }).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecMetricsPropertiesCpuProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput() AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput) ToAppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput) Elem() AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecMetricsPropertiesCpuProperties) AppAutoscalingSpecMetricsPropertiesCpuProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpecMetricsPropertiesCpuProperties
+		return ret
+	}).(AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput)
+}
+
+// The average target CPU utilization for the component.
+func (o AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput) Percent() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecMetricsPropertiesCpuProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Percent
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecService struct {
+	// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+	MaxInstanceCount *int                                                  `pulumi:"maxInstanceCount"`
+	Metrics          *AppAutoscalingSpecServicePropertiesMetricsProperties `pulumi:"metrics"`
+	// The minimum amount of instances for this component.
+	MinInstanceCount *int `pulumi:"minInstanceCount"`
+}
+
+// AppAutoscalingSpecServiceInput is an input type that accepts AppAutoscalingSpecServiceArgs and AppAutoscalingSpecServiceOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServiceInput` via:
+//
+//	AppAutoscalingSpecServiceArgs{...}
+type AppAutoscalingSpecServiceInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServiceOutput() AppAutoscalingSpecServiceOutput
+	ToAppAutoscalingSpecServiceOutputWithContext(context.Context) AppAutoscalingSpecServiceOutput
+}
+
+type AppAutoscalingSpecServiceArgs struct {
+	// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+	MaxInstanceCount pulumi.IntPtrInput                                           `pulumi:"maxInstanceCount"`
+	Metrics          AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrInput `pulumi:"metrics"`
+	// The minimum amount of instances for this component.
+	MinInstanceCount pulumi.IntPtrInput `pulumi:"minInstanceCount"`
+}
+
+func (AppAutoscalingSpecServiceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecService)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecServiceArgs) ToAppAutoscalingSpecServiceOutput() AppAutoscalingSpecServiceOutput {
+	return i.ToAppAutoscalingSpecServiceOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServiceArgs) ToAppAutoscalingSpecServiceOutputWithContext(ctx context.Context) AppAutoscalingSpecServiceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServiceOutput)
+}
+
+func (i AppAutoscalingSpecServiceArgs) ToAppAutoscalingSpecServicePtrOutput() AppAutoscalingSpecServicePtrOutput {
+	return i.ToAppAutoscalingSpecServicePtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServiceArgs) ToAppAutoscalingSpecServicePtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServiceOutput).ToAppAutoscalingSpecServicePtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecServicePtrInput is an input type that accepts AppAutoscalingSpecServiceArgs, AppAutoscalingSpecServicePtr and AppAutoscalingSpecServicePtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePtrInput` via:
+//
+//	        AppAutoscalingSpecServiceArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecServicePtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePtrOutput() AppAutoscalingSpecServicePtrOutput
+	ToAppAutoscalingSpecServicePtrOutputWithContext(context.Context) AppAutoscalingSpecServicePtrOutput
+}
+
+type appAutoscalingSpecServicePtrType AppAutoscalingSpecServiceArgs
+
+func AppAutoscalingSpecServicePtr(v *AppAutoscalingSpecServiceArgs) AppAutoscalingSpecServicePtrInput {
+	return (*appAutoscalingSpecServicePtrType)(v)
+}
+
+func (*appAutoscalingSpecServicePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecService)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecServicePtrType) ToAppAutoscalingSpecServicePtrOutput() AppAutoscalingSpecServicePtrOutput {
+	return i.ToAppAutoscalingSpecServicePtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecServicePtrType) ToAppAutoscalingSpecServicePtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePtrOutput)
+}
+
+type AppAutoscalingSpecServiceOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServiceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecService)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServiceOutput) ToAppAutoscalingSpecServiceOutput() AppAutoscalingSpecServiceOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServiceOutput) ToAppAutoscalingSpecServiceOutputWithContext(ctx context.Context) AppAutoscalingSpecServiceOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServiceOutput) ToAppAutoscalingSpecServicePtrOutput() AppAutoscalingSpecServicePtrOutput {
+	return o.ToAppAutoscalingSpecServicePtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecServiceOutput) ToAppAutoscalingSpecServicePtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpecService) *AppAutoscalingSpecService {
+		return &v
+	}).(AppAutoscalingSpecServicePtrOutput)
+}
+
+// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+func (o AppAutoscalingSpecServiceOutput) MaxInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecService) *int { return v.MaxInstanceCount }).(pulumi.IntPtrOutput)
+}
+
+func (o AppAutoscalingSpecServiceOutput) Metrics() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecService) *AppAutoscalingSpecServicePropertiesMetricsProperties {
+		return v.Metrics
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput)
+}
+
+// The minimum amount of instances for this component.
+func (o AppAutoscalingSpecServiceOutput) MinInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecService) *int { return v.MinInstanceCount }).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecServicePtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecService)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePtrOutput) ToAppAutoscalingSpecServicePtrOutput() AppAutoscalingSpecServicePtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePtrOutput) ToAppAutoscalingSpecServicePtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePtrOutput) Elem() AppAutoscalingSpecServiceOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecService) AppAutoscalingSpecService {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpecService
+		return ret
+	}).(AppAutoscalingSpecServiceOutput)
+}
+
+// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+func (o AppAutoscalingSpecServicePtrOutput) MaxInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecService) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxInstanceCount
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o AppAutoscalingSpecServicePtrOutput) Metrics() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecService) *AppAutoscalingSpecServicePropertiesMetricsProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Metrics
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput)
+}
+
+// The minimum amount of instances for this component.
+func (o AppAutoscalingSpecServicePtrOutput) MinInstanceCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecService) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinInstanceCount
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecServicePropertiesMetricsProperties struct {
+	// Settings for scaling the component based on request duration.
+	RequestDuration *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties `pulumi:"requestDuration"`
+	// Settings for scaling the component based on requests per second.
+	RequestsPerSecond *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties `pulumi:"requestsPerSecond"`
+}
+
+// AppAutoscalingSpecServicePropertiesMetricsPropertiesInput is an input type that accepts AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs and AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePropertiesMetricsPropertiesInput` via:
+//
+//	AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs{...}
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutputWithContext(context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput
+}
+
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs struct {
+	// Settings for scaling the component based on request duration.
+	RequestDuration AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrInput `pulumi:"requestDuration"`
+	// Settings for scaling the component based on requests per second.
+	RequestsPerSecond AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrInput `pulumi:"requestsPerSecond"`
+}
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsProperties)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput)
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput).ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrInput is an input type that accepts AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs, AppAutoscalingSpecServicePropertiesMetricsPropertiesPtr and AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrInput` via:
+//
+//	        AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput
+}
+
+type appAutoscalingSpecServicePropertiesMetricsPropertiesPtrType AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs
+
+func AppAutoscalingSpecServicePropertiesMetricsPropertiesPtr(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs) AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrInput {
+	return (*appAutoscalingSpecServicePropertiesMetricsPropertiesPtrType)(v)
+}
+
+func (*appAutoscalingSpecServicePropertiesMetricsPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecServicePropertiesMetricsProperties)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecServicePropertiesMetricsPropertiesPtrType) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecServicePropertiesMetricsPropertiesPtrType) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput)
+}
+
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return o.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpecServicePropertiesMetricsProperties) *AppAutoscalingSpecServicePropertiesMetricsProperties {
+		return &v
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on request duration.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) RequestDuration() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecServicePropertiesMetricsProperties) *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties {
+		return v.RequestDuration
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on requests per second.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput) RequestsPerSecond() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecServicePropertiesMetricsProperties) *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties {
+		return v.RequestsPerSecond
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput)
+}
+
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecServicePropertiesMetricsProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput) Elem() AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsProperties) AppAutoscalingSpecServicePropertiesMetricsProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpecServicePropertiesMetricsProperties
+		return ret
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput)
+}
+
+// Settings for scaling the component based on request duration.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput) RequestDuration() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsProperties) *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties {
+		if v == nil {
+			return nil
+		}
+		return v.RequestDuration
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on requests per second.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput) RequestsPerSecond() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsProperties) *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties {
+		if v == nil {
+			return nil
+		}
+		return v.RequestsPerSecond
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on request duration.
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties struct {
+	// The p95 target request duration in milliseconds for the component.
+	P95Milliseconds *int `pulumi:"p95Milliseconds"`
+}
+
+// AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesInput is an input type that accepts AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs and AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesInput` via:
+//
+//	AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs{...}
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutputWithContext(context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput
+}
+
+// Settings for scaling the component based on request duration.
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs struct {
+	// The p95 target request duration in milliseconds for the component.
+	P95Milliseconds pulumi.IntPtrInput `pulumi:"p95Milliseconds"`
+}
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput)
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput).ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrInput is an input type that accepts AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs, AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtr and AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrInput` via:
+//
+//	        AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput
+}
+
+type appAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrType AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs
+
+func AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtr(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrInput {
+	return (*appAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrType)(v)
+}
+
+func (*appAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrType) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrType) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on request duration.
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return o.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties) *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties {
+		return &v
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput)
+}
+
+// The p95 target request duration in milliseconds for the component.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput) P95Milliseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties) *int {
+		return v.P95Milliseconds
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput) Elem() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties
+		return ret
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput)
+}
+
+// The p95 target request duration in milliseconds for the component.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput) P95Milliseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.P95Milliseconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Settings for scaling the component based on requests per second.
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties struct {
+	// The target number of requests per second per instance for the component.
+	PerInstance *int `pulumi:"perInstance"`
+}
+
+// AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesInput is an input type that accepts AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs and AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesInput` via:
+//
+//	AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs{...}
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutputWithContext(context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput
+}
+
+// Settings for scaling the component based on requests per second.
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs struct {
+	// The target number of requests per second per instance for the component.
+	PerInstance pulumi.IntPtrInput `pulumi:"perInstance"`
+}
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties)(nil)).Elem()
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput)
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput).ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrInput is an input type that accepts AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs, AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtr and AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrInput` via:
+//
+//	        AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput
+	ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput
+}
+
+type appAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrType AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs
+
+func AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtr(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrInput {
+	return (*appAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrType)(v)
+}
+
+func (*appAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties)(nil)).Elem()
+}
+
+func (i *appAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrType) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return i.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrType) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput)
+}
+
+// Settings for scaling the component based on requests per second.
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return o.ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties) *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties {
+		return &v
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput)
+}
+
+// The target number of requests per second per instance for the component.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput) PerInstance() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties) *int {
+		return v.PerInstance
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties)(nil)).Elem()
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput) ToAppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutputWithContext(ctx context.Context) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput {
+	return o
+}
+
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput) Elem() AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties) AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties
+		return ret
+	}).(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput)
+}
+
+// The target number of requests per second per instance for the component.
+func (o AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput) PerInstance() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerInstance
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppComponentHealth struct {
+	CpuUsagePercent    *float64                 `pulumi:"cpuUsagePercent"`
+	MemoryUsagePercent *float64                 `pulumi:"memoryUsagePercent"`
+	Name               *string                  `pulumi:"name"`
+	ReplicasDesired    *int                     `pulumi:"replicasDesired"`
+	ReplicasReady      *int                     `pulumi:"replicasReady"`
+	State              *AppComponentHealthState `pulumi:"state"`
+}
+
+// Defaults sets the appropriate defaults for AppComponentHealth
+func (val *AppComponentHealth) Defaults() *AppComponentHealth {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.State == nil {
+		state_ := AppComponentHealthState("UNKNOWN")
+		tmp.State = &state_
+	}
+	return &tmp
+}
+
+type AppComponentHealthOutput struct{ *pulumi.OutputState }
+
+func (AppComponentHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppComponentHealth)(nil)).Elem()
+}
+
+func (o AppComponentHealthOutput) ToAppComponentHealthOutput() AppComponentHealthOutput {
+	return o
+}
+
+func (o AppComponentHealthOutput) ToAppComponentHealthOutputWithContext(ctx context.Context) AppComponentHealthOutput {
+	return o
+}
+
+func (o AppComponentHealthOutput) CpuUsagePercent() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AppComponentHealth) *float64 { return v.CpuUsagePercent }).(pulumi.Float64PtrOutput)
+}
+
+func (o AppComponentHealthOutput) MemoryUsagePercent() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AppComponentHealth) *float64 { return v.MemoryUsagePercent }).(pulumi.Float64PtrOutput)
+}
+
+func (o AppComponentHealthOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppComponentHealth) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o AppComponentHealthOutput) ReplicasDesired() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppComponentHealth) *int { return v.ReplicasDesired }).(pulumi.IntPtrOutput)
+}
+
+func (o AppComponentHealthOutput) ReplicasReady() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppComponentHealth) *int { return v.ReplicasReady }).(pulumi.IntPtrOutput)
+}
+
+func (o AppComponentHealthOutput) State() AppComponentHealthStatePtrOutput {
+	return o.ApplyT(func(v AppComponentHealth) *AppComponentHealthState { return v.State }).(AppComponentHealthStatePtrOutput)
+}
+
+type AppComponentHealthArrayOutput struct{ *pulumi.OutputState }
+
+func (AppComponentHealthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppComponentHealth)(nil)).Elem()
+}
+
+func (o AppComponentHealthArrayOutput) ToAppComponentHealthArrayOutput() AppComponentHealthArrayOutput {
+	return o
+}
+
+func (o AppComponentHealthArrayOutput) ToAppComponentHealthArrayOutputWithContext(ctx context.Context) AppComponentHealthArrayOutput {
+	return o
+}
+
+func (o AppComponentHealthArrayOutput) Index(i pulumi.IntInput) AppComponentHealthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppComponentHealth {
+		return vs[0].([]AppComponentHealth)[vs[1].(int)]
+	}).(AppComponentHealthOutput)
+}
+
 // Query params for the API request.
 type AppCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -1203,9 +2457,13 @@ type AppDatabaseSpec struct {
 	DbUser *string `pulumi:"dbUser"`
 	// - MYSQL: MySQL
 	// - PG: PostgreSQL
-	// - REDIS: Redis
+	// - REDIS: Caching
+	// - MONGODB: MongoDB
+	// - KAFKA: Kafka
+	// - OPENSEARCH: OpenSearch
+	// - VALKEY: ValKey
 	Engine *AppDatabaseSpecEngine `pulumi:"engine"`
-	// The name. Must be unique across all components within the same app.
+	// The database's name. The name must be unique across all components within the same app and cannot use capital letters.
 	Name string `pulumi:"name"`
 	// Whether this is a production or dev database.
 	Production *bool `pulumi:"production"`
@@ -1246,9 +2504,13 @@ type AppDatabaseSpecArgs struct {
 	DbUser pulumi.StringPtrInput `pulumi:"dbUser"`
 	// - MYSQL: MySQL
 	// - PG: PostgreSQL
-	// - REDIS: Redis
+	// - REDIS: Caching
+	// - MONGODB: MongoDB
+	// - KAFKA: Kafka
+	// - OPENSEARCH: OpenSearch
+	// - VALKEY: ValKey
 	Engine AppDatabaseSpecEnginePtrInput `pulumi:"engine"`
-	// The name. Must be unique across all components within the same app.
+	// The database's name. The name must be unique across all components within the same app and cannot use capital letters.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Whether this is a production or dev database.
 	Production pulumi.BoolPtrInput `pulumi:"production"`
@@ -1335,12 +2597,16 @@ func (o AppDatabaseSpecOutput) DbUser() pulumi.StringPtrOutput {
 
 // - MYSQL: MySQL
 // - PG: PostgreSQL
-// - REDIS: Redis
+// - REDIS: Caching
+// - MONGODB: MongoDB
+// - KAFKA: Kafka
+// - OPENSEARCH: OpenSearch
+// - VALKEY: ValKey
 func (o AppDatabaseSpecOutput) Engine() AppDatabaseSpecEnginePtrOutput {
 	return o.ApplyT(func(v AppDatabaseSpec) *AppDatabaseSpecEngine { return v.Engine }).(AppDatabaseSpecEnginePtrOutput)
 }
 
-// The name. Must be unique across all components within the same app.
+// The database's name. The name must be unique across all components within the same app and cannot use capital letters.
 func (o AppDatabaseSpecOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v AppDatabaseSpec) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1821,18 +3087,596 @@ func (o AppDomainValidationArrayOutput) Index(i pulumi.IntInput) AppDomainValida
 	}).(AppDomainValidationOutput)
 }
 
+// Specification for app egress configurations.
+type AppEgressSpec struct {
+	Type *AppEgressSpecType `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for AppEgressSpec
+func (val *AppEgressSpec) Defaults() *AppEgressSpec {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Type == nil {
+		type_ := AppEgressSpecType("AUTOASSIGN")
+		tmp.Type = &type_
+	}
+	return &tmp
+}
+
+// AppEgressSpecInput is an input type that accepts AppEgressSpecArgs and AppEgressSpecOutput values.
+// You can construct a concrete instance of `AppEgressSpecInput` via:
+//
+//	AppEgressSpecArgs{...}
+type AppEgressSpecInput interface {
+	pulumi.Input
+
+	ToAppEgressSpecOutput() AppEgressSpecOutput
+	ToAppEgressSpecOutputWithContext(context.Context) AppEgressSpecOutput
+}
+
+// Specification for app egress configurations.
+type AppEgressSpecArgs struct {
+	Type AppEgressSpecTypePtrInput `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for AppEgressSpecArgs
+func (val *AppEgressSpecArgs) Defaults() *AppEgressSpecArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Type == nil {
+		tmp.Type = AppEgressSpecType("AUTOASSIGN")
+	}
+	return &tmp
+}
+func (AppEgressSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppEgressSpec)(nil)).Elem()
+}
+
+func (i AppEgressSpecArgs) ToAppEgressSpecOutput() AppEgressSpecOutput {
+	return i.ToAppEgressSpecOutputWithContext(context.Background())
+}
+
+func (i AppEgressSpecArgs) ToAppEgressSpecOutputWithContext(ctx context.Context) AppEgressSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppEgressSpecOutput)
+}
+
+func (i AppEgressSpecArgs) ToAppEgressSpecPtrOutput() AppEgressSpecPtrOutput {
+	return i.ToAppEgressSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppEgressSpecArgs) ToAppEgressSpecPtrOutputWithContext(ctx context.Context) AppEgressSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppEgressSpecOutput).ToAppEgressSpecPtrOutputWithContext(ctx)
+}
+
+// AppEgressSpecPtrInput is an input type that accepts AppEgressSpecArgs, AppEgressSpecPtr and AppEgressSpecPtrOutput values.
+// You can construct a concrete instance of `AppEgressSpecPtrInput` via:
+//
+//	        AppEgressSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppEgressSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppEgressSpecPtrOutput() AppEgressSpecPtrOutput
+	ToAppEgressSpecPtrOutputWithContext(context.Context) AppEgressSpecPtrOutput
+}
+
+type appEgressSpecPtrType AppEgressSpecArgs
+
+func AppEgressSpecPtr(v *AppEgressSpecArgs) AppEgressSpecPtrInput {
+	return (*appEgressSpecPtrType)(v)
+}
+
+func (*appEgressSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppEgressSpec)(nil)).Elem()
+}
+
+func (i *appEgressSpecPtrType) ToAppEgressSpecPtrOutput() AppEgressSpecPtrOutput {
+	return i.ToAppEgressSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appEgressSpecPtrType) ToAppEgressSpecPtrOutputWithContext(ctx context.Context) AppEgressSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppEgressSpecPtrOutput)
+}
+
+// Specification for app egress configurations.
+type AppEgressSpecOutput struct{ *pulumi.OutputState }
+
+func (AppEgressSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppEgressSpec)(nil)).Elem()
+}
+
+func (o AppEgressSpecOutput) ToAppEgressSpecOutput() AppEgressSpecOutput {
+	return o
+}
+
+func (o AppEgressSpecOutput) ToAppEgressSpecOutputWithContext(ctx context.Context) AppEgressSpecOutput {
+	return o
+}
+
+func (o AppEgressSpecOutput) ToAppEgressSpecPtrOutput() AppEgressSpecPtrOutput {
+	return o.ToAppEgressSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppEgressSpecOutput) ToAppEgressSpecPtrOutputWithContext(ctx context.Context) AppEgressSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppEgressSpec) *AppEgressSpec {
+		return &v
+	}).(AppEgressSpecPtrOutput)
+}
+
+func (o AppEgressSpecOutput) Type() AppEgressSpecTypePtrOutput {
+	return o.ApplyT(func(v AppEgressSpec) *AppEgressSpecType { return v.Type }).(AppEgressSpecTypePtrOutput)
+}
+
+type AppEgressSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppEgressSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppEgressSpec)(nil)).Elem()
+}
+
+func (o AppEgressSpecPtrOutput) ToAppEgressSpecPtrOutput() AppEgressSpecPtrOutput {
+	return o
+}
+
+func (o AppEgressSpecPtrOutput) ToAppEgressSpecPtrOutputWithContext(ctx context.Context) AppEgressSpecPtrOutput {
+	return o
+}
+
+func (o AppEgressSpecPtrOutput) Elem() AppEgressSpecOutput {
+	return o.ApplyT(func(v *AppEgressSpec) AppEgressSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppEgressSpec
+		return ret
+	}).(AppEgressSpecOutput)
+}
+
+func (o AppEgressSpecPtrOutput) Type() AppEgressSpecTypePtrOutput {
+	return o.ApplyT(func(v *AppEgressSpec) *AppEgressSpecType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(AppEgressSpecTypePtrOutput)
+}
+
+type AppEvent struct {
+	// Autoscaling event details. Only present for autoscaling events.
+	Autoscaling *AppEventAutoscalingProperties `pulumi:"autoscaling"`
+	CreatedAt   *string                        `pulumi:"createdAt"`
+	Deployment  *AppsDeploymentType            `pulumi:"deployment"`
+	// For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the deployment that was autoscaled.
+	DeploymentId *string `pulumi:"deploymentId"`
+	Id           *string `pulumi:"id"`
+	// The type of event
+	Type *AppEventType `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for AppEvent
+func (val *AppEvent) Defaults() *AppEvent {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Deployment = tmp.Deployment.Defaults()
+
+	return &tmp
+}
+
+type AppEventOutput struct{ *pulumi.OutputState }
+
+func (AppEventOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppEvent)(nil)).Elem()
+}
+
+func (o AppEventOutput) ToAppEventOutput() AppEventOutput {
+	return o
+}
+
+func (o AppEventOutput) ToAppEventOutputWithContext(ctx context.Context) AppEventOutput {
+	return o
+}
+
+// Autoscaling event details. Only present for autoscaling events.
+func (o AppEventOutput) Autoscaling() AppEventAutoscalingPropertiesPtrOutput {
+	return o.ApplyT(func(v AppEvent) *AppEventAutoscalingProperties { return v.Autoscaling }).(AppEventAutoscalingPropertiesPtrOutput)
+}
+
+func (o AppEventOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppEvent) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o AppEventOutput) Deployment() AppsDeploymentTypePtrOutput {
+	return o.ApplyT(func(v AppEvent) *AppsDeploymentType { return v.Deployment }).(AppsDeploymentTypePtrOutput)
+}
+
+// For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the deployment that was autoscaled.
+func (o AppEventOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppEvent) *string { return v.DeploymentId }).(pulumi.StringPtrOutput)
+}
+
+func (o AppEventOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppEvent) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The type of event
+func (o AppEventOutput) Type() AppEventTypePtrOutput {
+	return o.ApplyT(func(v AppEvent) *AppEventType { return v.Type }).(AppEventTypePtrOutput)
+}
+
+type AppEventPtrOutput struct{ *pulumi.OutputState }
+
+func (AppEventPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppEvent)(nil)).Elem()
+}
+
+func (o AppEventPtrOutput) ToAppEventPtrOutput() AppEventPtrOutput {
+	return o
+}
+
+func (o AppEventPtrOutput) ToAppEventPtrOutputWithContext(ctx context.Context) AppEventPtrOutput {
+	return o
+}
+
+func (o AppEventPtrOutput) Elem() AppEventOutput {
+	return o.ApplyT(func(v *AppEvent) AppEvent {
+		if v != nil {
+			return *v
+		}
+		var ret AppEvent
+		return ret
+	}).(AppEventOutput)
+}
+
+// Autoscaling event details. Only present for autoscaling events.
+func (o AppEventPtrOutput) Autoscaling() AppEventAutoscalingPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppEvent) *AppEventAutoscalingProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Autoscaling
+	}).(AppEventAutoscalingPropertiesPtrOutput)
+}
+
+func (o AppEventPtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppEvent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppEventPtrOutput) Deployment() AppsDeploymentTypePtrOutput {
+	return o.ApplyT(func(v *AppEvent) *AppsDeploymentType {
+		if v == nil {
+			return nil
+		}
+		return v.Deployment
+	}).(AppsDeploymentTypePtrOutput)
+}
+
+// For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the deployment that was autoscaled.
+func (o AppEventPtrOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppEvent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeploymentId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppEventPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppEvent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The type of event
+func (o AppEventPtrOutput) Type() AppEventTypePtrOutput {
+	return o.ApplyT(func(v *AppEvent) *AppEventType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(AppEventTypePtrOutput)
+}
+
+type AppEventArrayOutput struct{ *pulumi.OutputState }
+
+func (AppEventArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppEvent)(nil)).Elem()
+}
+
+func (o AppEventArrayOutput) ToAppEventArrayOutput() AppEventArrayOutput {
+	return o
+}
+
+func (o AppEventArrayOutput) ToAppEventArrayOutputWithContext(ctx context.Context) AppEventArrayOutput {
+	return o
+}
+
+func (o AppEventArrayOutput) Index(i pulumi.IntInput) AppEventOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppEvent {
+		return vs[0].([]AppEvent)[vs[1].(int)]
+	}).(AppEventOutput)
+}
+
+// Autoscaling event details. Only present for autoscaling events.
+type AppEventAutoscalingProperties struct {
+	// Map of component names to their scale changes
+	Components map[string]AppEventAutoscalingPropertiesComponentsProperties `pulumi:"components"`
+	// The current phase of the autoscaling event
+	Phase *AppEventAutoscalingPropertiesPhase `pulumi:"phase"`
+}
+
+// Autoscaling event details. Only present for autoscaling events.
+type AppEventAutoscalingPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppEventAutoscalingPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppEventAutoscalingProperties)(nil)).Elem()
+}
+
+func (o AppEventAutoscalingPropertiesOutput) ToAppEventAutoscalingPropertiesOutput() AppEventAutoscalingPropertiesOutput {
+	return o
+}
+
+func (o AppEventAutoscalingPropertiesOutput) ToAppEventAutoscalingPropertiesOutputWithContext(ctx context.Context) AppEventAutoscalingPropertiesOutput {
+	return o
+}
+
+// Map of component names to their scale changes
+func (o AppEventAutoscalingPropertiesOutput) Components() AppEventAutoscalingPropertiesComponentsPropertiesMapOutput {
+	return o.ApplyT(func(v AppEventAutoscalingProperties) map[string]AppEventAutoscalingPropertiesComponentsProperties {
+		return v.Components
+	}).(AppEventAutoscalingPropertiesComponentsPropertiesMapOutput)
+}
+
+// The current phase of the autoscaling event
+func (o AppEventAutoscalingPropertiesOutput) Phase() AppEventAutoscalingPropertiesPhasePtrOutput {
+	return o.ApplyT(func(v AppEventAutoscalingProperties) *AppEventAutoscalingPropertiesPhase { return v.Phase }).(AppEventAutoscalingPropertiesPhasePtrOutput)
+}
+
+type AppEventAutoscalingPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppEventAutoscalingPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppEventAutoscalingProperties)(nil)).Elem()
+}
+
+func (o AppEventAutoscalingPropertiesPtrOutput) ToAppEventAutoscalingPropertiesPtrOutput() AppEventAutoscalingPropertiesPtrOutput {
+	return o
+}
+
+func (o AppEventAutoscalingPropertiesPtrOutput) ToAppEventAutoscalingPropertiesPtrOutputWithContext(ctx context.Context) AppEventAutoscalingPropertiesPtrOutput {
+	return o
+}
+
+func (o AppEventAutoscalingPropertiesPtrOutput) Elem() AppEventAutoscalingPropertiesOutput {
+	return o.ApplyT(func(v *AppEventAutoscalingProperties) AppEventAutoscalingProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppEventAutoscalingProperties
+		return ret
+	}).(AppEventAutoscalingPropertiesOutput)
+}
+
+// Map of component names to their scale changes
+func (o AppEventAutoscalingPropertiesPtrOutput) Components() AppEventAutoscalingPropertiesComponentsPropertiesMapOutput {
+	return o.ApplyT(func(v *AppEventAutoscalingProperties) map[string]AppEventAutoscalingPropertiesComponentsProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Components
+	}).(AppEventAutoscalingPropertiesComponentsPropertiesMapOutput)
+}
+
+// The current phase of the autoscaling event
+func (o AppEventAutoscalingPropertiesPtrOutput) Phase() AppEventAutoscalingPropertiesPhasePtrOutput {
+	return o.ApplyT(func(v *AppEventAutoscalingProperties) *AppEventAutoscalingPropertiesPhase {
+		if v == nil {
+			return nil
+		}
+		return v.Phase
+	}).(AppEventAutoscalingPropertiesPhasePtrOutput)
+}
+
+// Map of component names to their scale changes
+type AppEventAutoscalingPropertiesComponentsProperties struct {
+	// The number of replicas before scaling
+	From *int `pulumi:"from"`
+	// The number of replicas after scaling
+	To *int `pulumi:"to"`
+	// The metric that triggered the scale change. Known values are "cpu", "requests_per_second", "request_duration". For inactivity sleep, "scale_from_zero" and "scale_to_zero" are used.
+	TriggeringMetric *string `pulumi:"triggeringMetric"`
+}
+
+// Map of component names to their scale changes
+type AppEventAutoscalingPropertiesComponentsPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppEventAutoscalingPropertiesComponentsPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppEventAutoscalingPropertiesComponentsProperties)(nil)).Elem()
+}
+
+func (o AppEventAutoscalingPropertiesComponentsPropertiesOutput) ToAppEventAutoscalingPropertiesComponentsPropertiesOutput() AppEventAutoscalingPropertiesComponentsPropertiesOutput {
+	return o
+}
+
+func (o AppEventAutoscalingPropertiesComponentsPropertiesOutput) ToAppEventAutoscalingPropertiesComponentsPropertiesOutputWithContext(ctx context.Context) AppEventAutoscalingPropertiesComponentsPropertiesOutput {
+	return o
+}
+
+// The number of replicas before scaling
+func (o AppEventAutoscalingPropertiesComponentsPropertiesOutput) From() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppEventAutoscalingPropertiesComponentsProperties) *int { return v.From }).(pulumi.IntPtrOutput)
+}
+
+// The number of replicas after scaling
+func (o AppEventAutoscalingPropertiesComponentsPropertiesOutput) To() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppEventAutoscalingPropertiesComponentsProperties) *int { return v.To }).(pulumi.IntPtrOutput)
+}
+
+// The metric that triggered the scale change. Known values are "cpu", "requests_per_second", "request_duration". For inactivity sleep, "scale_from_zero" and "scale_to_zero" are used.
+func (o AppEventAutoscalingPropertiesComponentsPropertiesOutput) TriggeringMetric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppEventAutoscalingPropertiesComponentsProperties) *string { return v.TriggeringMetric }).(pulumi.StringPtrOutput)
+}
+
+type AppEventAutoscalingPropertiesComponentsPropertiesMapOutput struct{ *pulumi.OutputState }
+
+func (AppEventAutoscalingPropertiesComponentsPropertiesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]AppEventAutoscalingPropertiesComponentsProperties)(nil)).Elem()
+}
+
+func (o AppEventAutoscalingPropertiesComponentsPropertiesMapOutput) ToAppEventAutoscalingPropertiesComponentsPropertiesMapOutput() AppEventAutoscalingPropertiesComponentsPropertiesMapOutput {
+	return o
+}
+
+func (o AppEventAutoscalingPropertiesComponentsPropertiesMapOutput) ToAppEventAutoscalingPropertiesComponentsPropertiesMapOutputWithContext(ctx context.Context) AppEventAutoscalingPropertiesComponentsPropertiesMapOutput {
+	return o
+}
+
+func (o AppEventAutoscalingPropertiesComponentsPropertiesMapOutput) MapIndex(k pulumi.StringInput) AppEventAutoscalingPropertiesComponentsPropertiesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) AppEventAutoscalingPropertiesComponentsProperties {
+		return vs[0].(map[string]AppEventAutoscalingPropertiesComponentsProperties)[vs[1].(string)]
+	}).(AppEventAutoscalingPropertiesComponentsPropertiesOutput)
+}
+
+type AppEvents struct {
+	Events []AppEvent `pulumi:"events"`
+	Links  *PageLinks `pulumi:"links"`
+}
+
+type AppFunctionsComponentHealth struct {
+	FunctionsComponentHealthMetrics []AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties `pulumi:"functionsComponentHealthMetrics"`
+	Name                            *string                                                                    `pulumi:"name"`
+}
+
+type AppFunctionsComponentHealthOutput struct{ *pulumi.OutputState }
+
+func (AppFunctionsComponentHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppFunctionsComponentHealth)(nil)).Elem()
+}
+
+func (o AppFunctionsComponentHealthOutput) ToAppFunctionsComponentHealthOutput() AppFunctionsComponentHealthOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthOutput) ToAppFunctionsComponentHealthOutputWithContext(ctx context.Context) AppFunctionsComponentHealthOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthOutput) FunctionsComponentHealthMetrics() AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput {
+	return o.ApplyT(func(v AppFunctionsComponentHealth) []AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties {
+		return v.FunctionsComponentHealthMetrics
+	}).(AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput)
+}
+
+func (o AppFunctionsComponentHealthOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppFunctionsComponentHealth) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type AppFunctionsComponentHealthArrayOutput struct{ *pulumi.OutputState }
+
+func (AppFunctionsComponentHealthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppFunctionsComponentHealth)(nil)).Elem()
+}
+
+func (o AppFunctionsComponentHealthArrayOutput) ToAppFunctionsComponentHealthArrayOutput() AppFunctionsComponentHealthArrayOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthArrayOutput) ToAppFunctionsComponentHealthArrayOutputWithContext(ctx context.Context) AppFunctionsComponentHealthArrayOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthArrayOutput) Index(i pulumi.IntInput) AppFunctionsComponentHealthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppFunctionsComponentHealth {
+		return vs[0].([]AppFunctionsComponentHealth)[vs[1].(int)]
+	}).(AppFunctionsComponentHealthOutput)
+}
+
+type AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties struct {
+	MetricLabel *string  `pulumi:"metricLabel"`
+	MetricValue *float64 `pulumi:"metricValue"`
+	TimeWindow  *string  `pulumi:"timeWindow"`
+}
+
+type AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties)(nil)).Elem()
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput) ToAppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput() AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput) ToAppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutputWithContext(ctx context.Context) AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput) MetricLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties) *string {
+		return v.MetricLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput) MetricValue() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties) *float64 {
+		return v.MetricValue
+	}).(pulumi.Float64PtrOutput)
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput) TimeWindow() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties) *string {
+		return v.TimeWindow
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput struct{ *pulumi.OutputState }
+
+func (AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties)(nil)).Elem()
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput) ToAppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput() AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput) ToAppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutputWithContext(ctx context.Context) AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput {
+	return o
+}
+
+func (o AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput) Index(i pulumi.IntInput) AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties {
+		return vs[0].([]AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemProperties)[vs[1].(int)]
+	}).(AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput)
+}
+
 type AppFunctionsSpec struct {
-	Alerts []AppAlertSpec  `pulumi:"alerts"`
-	Cors   *AppsCorsPolicy `pulumi:"cors"`
+	Alerts    []AppAlertSpec           `pulumi:"alerts"`
+	Bitbucket *AppsBitbucketSourceSpec `pulumi:"bitbucket"`
+	Cors      *AppFunctionsSpecCors    `pulumi:"cors"`
 	// A list of environment variables made available to the component.
-	Envs            []AppVariableDefinition      `pulumi:"envs"`
-	Git             *AppsGitSourceSpec           `pulumi:"git"`
-	Github          *AppsGithubSourceSpec        `pulumi:"github"`
-	Gitlab          *AppsGitlabSourceSpec        `pulumi:"gitlab"`
-	LogDestinations *AppLogDestinationDefinition `pulumi:"logDestinations"`
+	Envs   []AppVariableDefinition `pulumi:"envs"`
+	Git    *AppsGitSourceSpec      `pulumi:"git"`
+	Github *AppsGithubSourceSpec   `pulumi:"github"`
+	Gitlab *AppsGitlabSourceSpec   `pulumi:"gitlab"`
+	// A list of configured log forwarding destinations.
+	LogDestinations []AppLogDestinationDefinition `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name string `pulumi:"name"`
-	// A list of HTTP routes that should be routed to this component.
+	// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 	Routes []AppRouteSpec `pulumi:"routes"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
 	SourceDir *string `pulumi:"sourceDir"`
@@ -1850,17 +3694,19 @@ type AppFunctionsSpecInput interface {
 }
 
 type AppFunctionsSpecArgs struct {
-	Alerts AppAlertSpecArrayInput `pulumi:"alerts"`
-	Cors   AppsCorsPolicyPtrInput `pulumi:"cors"`
+	Alerts    AppAlertSpecArrayInput          `pulumi:"alerts"`
+	Bitbucket AppsBitbucketSourceSpecPtrInput `pulumi:"bitbucket"`
+	Cors      AppFunctionsSpecCorsPtrInput    `pulumi:"cors"`
 	// A list of environment variables made available to the component.
-	Envs            AppVariableDefinitionArrayInput     `pulumi:"envs"`
-	Git             AppsGitSourceSpecPtrInput           `pulumi:"git"`
-	Github          AppsGithubSourceSpecPtrInput        `pulumi:"github"`
-	Gitlab          AppsGitlabSourceSpecPtrInput        `pulumi:"gitlab"`
-	LogDestinations AppLogDestinationDefinitionPtrInput `pulumi:"logDestinations"`
+	Envs   AppVariableDefinitionArrayInput `pulumi:"envs"`
+	Git    AppsGitSourceSpecPtrInput       `pulumi:"git"`
+	Github AppsGithubSourceSpecPtrInput    `pulumi:"github"`
+	Gitlab AppsGitlabSourceSpecPtrInput    `pulumi:"gitlab"`
+	// A list of configured log forwarding destinations.
+	LogDestinations AppLogDestinationDefinitionArrayInput `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name pulumi.StringInput `pulumi:"name"`
-	// A list of HTTP routes that should be routed to this component.
+	// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 	Routes AppRouteSpecArrayInput `pulumi:"routes"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
 	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
@@ -1921,8 +3767,12 @@ func (o AppFunctionsSpecOutput) Alerts() AppAlertSpecArrayOutput {
 	return o.ApplyT(func(v AppFunctionsSpec) []AppAlertSpec { return v.Alerts }).(AppAlertSpecArrayOutput)
 }
 
-func (o AppFunctionsSpecOutput) Cors() AppsCorsPolicyPtrOutput {
-	return o.ApplyT(func(v AppFunctionsSpec) *AppsCorsPolicy { return v.Cors }).(AppsCorsPolicyPtrOutput)
+func (o AppFunctionsSpecOutput) Bitbucket() AppsBitbucketSourceSpecPtrOutput {
+	return o.ApplyT(func(v AppFunctionsSpec) *AppsBitbucketSourceSpec { return v.Bitbucket }).(AppsBitbucketSourceSpecPtrOutput)
+}
+
+func (o AppFunctionsSpecOutput) Cors() AppFunctionsSpecCorsPtrOutput {
+	return o.ApplyT(func(v AppFunctionsSpec) *AppFunctionsSpecCors { return v.Cors }).(AppFunctionsSpecCorsPtrOutput)
 }
 
 // A list of environment variables made available to the component.
@@ -1942,8 +3792,9 @@ func (o AppFunctionsSpecOutput) Gitlab() AppsGitlabSourceSpecPtrOutput {
 	return o.ApplyT(func(v AppFunctionsSpec) *AppsGitlabSourceSpec { return v.Gitlab }).(AppsGitlabSourceSpecPtrOutput)
 }
 
-func (o AppFunctionsSpecOutput) LogDestinations() AppLogDestinationDefinitionPtrOutput {
-	return o.ApplyT(func(v AppFunctionsSpec) *AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionPtrOutput)
+// A list of configured log forwarding destinations.
+func (o AppFunctionsSpecOutput) LogDestinations() AppLogDestinationDefinitionArrayOutput {
+	return o.ApplyT(func(v AppFunctionsSpec) []AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionArrayOutput)
 }
 
 // The name. Must be unique across all components within the same app.
@@ -1951,7 +3802,7 @@ func (o AppFunctionsSpecOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v AppFunctionsSpec) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// A list of HTTP routes that should be routed to this component.
+// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 func (o AppFunctionsSpecOutput) Routes() AppRouteSpecArrayOutput {
 	return o.ApplyT(func(v AppFunctionsSpec) []AppRouteSpec { return v.Routes }).(AppRouteSpecArrayOutput)
 }
@@ -1981,8 +3832,569 @@ func (o AppFunctionsSpecArrayOutput) Index(i pulumi.IntInput) AppFunctionsSpecOu
 	}).(AppFunctionsSpecOutput)
 }
 
+type AppFunctionsSpecCors struct {
+	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+	AllowCredentials *bool `pulumi:"allowCredentials"`
+	// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+	AllowHeaders []string `pulumi:"allowHeaders"`
+	// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+	AllowMethods []string `pulumi:"allowMethods"`
+	// The set of allowed CORS origins.
+	AllowOrigins []AppsStringMatch `pulumi:"allowOrigins"`
+	// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+	MaxAge *string `pulumi:"maxAge"`
+}
+
+// AppFunctionsSpecCorsInput is an input type that accepts AppFunctionsSpecCorsArgs and AppFunctionsSpecCorsOutput values.
+// You can construct a concrete instance of `AppFunctionsSpecCorsInput` via:
+//
+//	AppFunctionsSpecCorsArgs{...}
+type AppFunctionsSpecCorsInput interface {
+	pulumi.Input
+
+	ToAppFunctionsSpecCorsOutput() AppFunctionsSpecCorsOutput
+	ToAppFunctionsSpecCorsOutputWithContext(context.Context) AppFunctionsSpecCorsOutput
+}
+
+type AppFunctionsSpecCorsArgs struct {
+	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+	AllowCredentials pulumi.BoolPtrInput `pulumi:"allowCredentials"`
+	// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+	AllowHeaders pulumi.StringArrayInput `pulumi:"allowHeaders"`
+	// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+	AllowMethods pulumi.StringArrayInput `pulumi:"allowMethods"`
+	// The set of allowed CORS origins.
+	AllowOrigins AppsStringMatchArrayInput `pulumi:"allowOrigins"`
+	// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+	MaxAge pulumi.StringPtrInput `pulumi:"maxAge"`
+}
+
+func (AppFunctionsSpecCorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppFunctionsSpecCors)(nil)).Elem()
+}
+
+func (i AppFunctionsSpecCorsArgs) ToAppFunctionsSpecCorsOutput() AppFunctionsSpecCorsOutput {
+	return i.ToAppFunctionsSpecCorsOutputWithContext(context.Background())
+}
+
+func (i AppFunctionsSpecCorsArgs) ToAppFunctionsSpecCorsOutputWithContext(ctx context.Context) AppFunctionsSpecCorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppFunctionsSpecCorsOutput)
+}
+
+func (i AppFunctionsSpecCorsArgs) ToAppFunctionsSpecCorsPtrOutput() AppFunctionsSpecCorsPtrOutput {
+	return i.ToAppFunctionsSpecCorsPtrOutputWithContext(context.Background())
+}
+
+func (i AppFunctionsSpecCorsArgs) ToAppFunctionsSpecCorsPtrOutputWithContext(ctx context.Context) AppFunctionsSpecCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppFunctionsSpecCorsOutput).ToAppFunctionsSpecCorsPtrOutputWithContext(ctx)
+}
+
+// AppFunctionsSpecCorsPtrInput is an input type that accepts AppFunctionsSpecCorsArgs, AppFunctionsSpecCorsPtr and AppFunctionsSpecCorsPtrOutput values.
+// You can construct a concrete instance of `AppFunctionsSpecCorsPtrInput` via:
+//
+//	        AppFunctionsSpecCorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppFunctionsSpecCorsPtrInput interface {
+	pulumi.Input
+
+	ToAppFunctionsSpecCorsPtrOutput() AppFunctionsSpecCorsPtrOutput
+	ToAppFunctionsSpecCorsPtrOutputWithContext(context.Context) AppFunctionsSpecCorsPtrOutput
+}
+
+type appFunctionsSpecCorsPtrType AppFunctionsSpecCorsArgs
+
+func AppFunctionsSpecCorsPtr(v *AppFunctionsSpecCorsArgs) AppFunctionsSpecCorsPtrInput {
+	return (*appFunctionsSpecCorsPtrType)(v)
+}
+
+func (*appFunctionsSpecCorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppFunctionsSpecCors)(nil)).Elem()
+}
+
+func (i *appFunctionsSpecCorsPtrType) ToAppFunctionsSpecCorsPtrOutput() AppFunctionsSpecCorsPtrOutput {
+	return i.ToAppFunctionsSpecCorsPtrOutputWithContext(context.Background())
+}
+
+func (i *appFunctionsSpecCorsPtrType) ToAppFunctionsSpecCorsPtrOutputWithContext(ctx context.Context) AppFunctionsSpecCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppFunctionsSpecCorsPtrOutput)
+}
+
+type AppFunctionsSpecCorsOutput struct{ *pulumi.OutputState }
+
+func (AppFunctionsSpecCorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppFunctionsSpecCors)(nil)).Elem()
+}
+
+func (o AppFunctionsSpecCorsOutput) ToAppFunctionsSpecCorsOutput() AppFunctionsSpecCorsOutput {
+	return o
+}
+
+func (o AppFunctionsSpecCorsOutput) ToAppFunctionsSpecCorsOutputWithContext(ctx context.Context) AppFunctionsSpecCorsOutput {
+	return o
+}
+
+func (o AppFunctionsSpecCorsOutput) ToAppFunctionsSpecCorsPtrOutput() AppFunctionsSpecCorsPtrOutput {
+	return o.ToAppFunctionsSpecCorsPtrOutputWithContext(context.Background())
+}
+
+func (o AppFunctionsSpecCorsOutput) ToAppFunctionsSpecCorsPtrOutputWithContext(ctx context.Context) AppFunctionsSpecCorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppFunctionsSpecCors) *AppFunctionsSpecCors {
+		return &v
+	}).(AppFunctionsSpecCorsPtrOutput)
+}
+
+// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+func (o AppFunctionsSpecCorsOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppFunctionsSpecCors) *bool { return v.AllowCredentials }).(pulumi.BoolPtrOutput)
+}
+
+// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+func (o AppFunctionsSpecCorsOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppFunctionsSpecCors) []string { return v.AllowHeaders }).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+func (o AppFunctionsSpecCorsOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppFunctionsSpecCors) []string { return v.AllowMethods }).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed CORS origins.
+func (o AppFunctionsSpecCorsOutput) AllowOrigins() AppsStringMatchArrayOutput {
+	return o.ApplyT(func(v AppFunctionsSpecCors) []AppsStringMatch { return v.AllowOrigins }).(AppsStringMatchArrayOutput)
+}
+
+// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+func (o AppFunctionsSpecCorsOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppFunctionsSpecCors) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+func (o AppFunctionsSpecCorsOutput) MaxAge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppFunctionsSpecCors) *string { return v.MaxAge }).(pulumi.StringPtrOutput)
+}
+
+type AppFunctionsSpecCorsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppFunctionsSpecCorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppFunctionsSpecCors)(nil)).Elem()
+}
+
+func (o AppFunctionsSpecCorsPtrOutput) ToAppFunctionsSpecCorsPtrOutput() AppFunctionsSpecCorsPtrOutput {
+	return o
+}
+
+func (o AppFunctionsSpecCorsPtrOutput) ToAppFunctionsSpecCorsPtrOutputWithContext(ctx context.Context) AppFunctionsSpecCorsPtrOutput {
+	return o
+}
+
+func (o AppFunctionsSpecCorsPtrOutput) Elem() AppFunctionsSpecCorsOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) AppFunctionsSpecCors {
+		if v != nil {
+			return *v
+		}
+		var ret AppFunctionsSpecCors
+		return ret
+	}).(AppFunctionsSpecCorsOutput)
+}
+
+// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+func (o AppFunctionsSpecCorsPtrOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+func (o AppFunctionsSpecCorsPtrOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+func (o AppFunctionsSpecCorsPtrOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowMethods
+	}).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed CORS origins.
+func (o AppFunctionsSpecCorsPtrOutput) AllowOrigins() AppsStringMatchArrayOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) []AppsStringMatch {
+		if v == nil {
+			return nil
+		}
+		return v.AllowOrigins
+	}).(AppsStringMatchArrayOutput)
+}
+
+// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+func (o AppFunctionsSpecCorsPtrOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ExposeHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+func (o AppFunctionsSpecCorsPtrOutput) MaxAge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppFunctionsSpecCors) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxAge
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppHealth struct {
+	Components          []AppComponentHealth          `pulumi:"components"`
+	FunctionsComponents []AppFunctionsComponentHealth `pulumi:"functionsComponents"`
+}
+
+type AppHealthOutput struct{ *pulumi.OutputState }
+
+func (AppHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppHealth)(nil)).Elem()
+}
+
+func (o AppHealthOutput) ToAppHealthOutput() AppHealthOutput {
+	return o
+}
+
+func (o AppHealthOutput) ToAppHealthOutputWithContext(ctx context.Context) AppHealthOutput {
+	return o
+}
+
+func (o AppHealthOutput) Components() AppComponentHealthArrayOutput {
+	return o.ApplyT(func(v AppHealth) []AppComponentHealth { return v.Components }).(AppComponentHealthArrayOutput)
+}
+
+func (o AppHealthOutput) FunctionsComponents() AppFunctionsComponentHealthArrayOutput {
+	return o.ApplyT(func(v AppHealth) []AppFunctionsComponentHealth { return v.FunctionsComponents }).(AppFunctionsComponentHealthArrayOutput)
+}
+
+type AppHealthPtrOutput struct{ *pulumi.OutputState }
+
+func (AppHealthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppHealth)(nil)).Elem()
+}
+
+func (o AppHealthPtrOutput) ToAppHealthPtrOutput() AppHealthPtrOutput {
+	return o
+}
+
+func (o AppHealthPtrOutput) ToAppHealthPtrOutputWithContext(ctx context.Context) AppHealthPtrOutput {
+	return o
+}
+
+func (o AppHealthPtrOutput) Elem() AppHealthOutput {
+	return o.ApplyT(func(v *AppHealth) AppHealth {
+		if v != nil {
+			return *v
+		}
+		var ret AppHealth
+		return ret
+	}).(AppHealthOutput)
+}
+
+func (o AppHealthPtrOutput) Components() AppComponentHealthArrayOutput {
+	return o.ApplyT(func(v *AppHealth) []AppComponentHealth {
+		if v == nil {
+			return nil
+		}
+		return v.Components
+	}).(AppComponentHealthArrayOutput)
+}
+
+func (o AppHealthPtrOutput) FunctionsComponents() AppFunctionsComponentHealthArrayOutput {
+	return o.ApplyT(func(v *AppHealth) []AppFunctionsComponentHealth {
+		if v == nil {
+			return nil
+		}
+		return v.FunctionsComponents
+	}).(AppFunctionsComponentHealthArrayOutput)
+}
+
+type AppHealthCheckSpec struct {
+	// The number of failed health checks before considered unhealthy.
+	FailureThreshold *int `pulumi:"failureThreshold"`
+	// The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+	HttpPath *string `pulumi:"httpPath"`
+	// The number of seconds to wait before beginning health checks.
+	InitialDelaySeconds *int `pulumi:"initialDelaySeconds"`
+	// The number of seconds to wait between health checks.
+	PeriodSeconds *int `pulumi:"periodSeconds"`
+	// The port on which the health check will be performed.
+	Port *int `pulumi:"port"`
+	// The number of successful health checks before considered healthy.
+	SuccessThreshold *int `pulumi:"successThreshold"`
+	// The number of seconds after which the check times out.
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
+}
+
+// AppHealthCheckSpecInput is an input type that accepts AppHealthCheckSpecArgs and AppHealthCheckSpecOutput values.
+// You can construct a concrete instance of `AppHealthCheckSpecInput` via:
+//
+//	AppHealthCheckSpecArgs{...}
+type AppHealthCheckSpecInput interface {
+	pulumi.Input
+
+	ToAppHealthCheckSpecOutput() AppHealthCheckSpecOutput
+	ToAppHealthCheckSpecOutputWithContext(context.Context) AppHealthCheckSpecOutput
+}
+
+type AppHealthCheckSpecArgs struct {
+	// The number of failed health checks before considered unhealthy.
+	FailureThreshold pulumi.IntPtrInput `pulumi:"failureThreshold"`
+	// The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+	HttpPath pulumi.StringPtrInput `pulumi:"httpPath"`
+	// The number of seconds to wait before beginning health checks.
+	InitialDelaySeconds pulumi.IntPtrInput `pulumi:"initialDelaySeconds"`
+	// The number of seconds to wait between health checks.
+	PeriodSeconds pulumi.IntPtrInput `pulumi:"periodSeconds"`
+	// The port on which the health check will be performed.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// The number of successful health checks before considered healthy.
+	SuccessThreshold pulumi.IntPtrInput `pulumi:"successThreshold"`
+	// The number of seconds after which the check times out.
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
+}
+
+func (AppHealthCheckSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppHealthCheckSpec)(nil)).Elem()
+}
+
+func (i AppHealthCheckSpecArgs) ToAppHealthCheckSpecOutput() AppHealthCheckSpecOutput {
+	return i.ToAppHealthCheckSpecOutputWithContext(context.Background())
+}
+
+func (i AppHealthCheckSpecArgs) ToAppHealthCheckSpecOutputWithContext(ctx context.Context) AppHealthCheckSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppHealthCheckSpecOutput)
+}
+
+func (i AppHealthCheckSpecArgs) ToAppHealthCheckSpecPtrOutput() AppHealthCheckSpecPtrOutput {
+	return i.ToAppHealthCheckSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppHealthCheckSpecArgs) ToAppHealthCheckSpecPtrOutputWithContext(ctx context.Context) AppHealthCheckSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppHealthCheckSpecOutput).ToAppHealthCheckSpecPtrOutputWithContext(ctx)
+}
+
+// AppHealthCheckSpecPtrInput is an input type that accepts AppHealthCheckSpecArgs, AppHealthCheckSpecPtr and AppHealthCheckSpecPtrOutput values.
+// You can construct a concrete instance of `AppHealthCheckSpecPtrInput` via:
+//
+//	        AppHealthCheckSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppHealthCheckSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppHealthCheckSpecPtrOutput() AppHealthCheckSpecPtrOutput
+	ToAppHealthCheckSpecPtrOutputWithContext(context.Context) AppHealthCheckSpecPtrOutput
+}
+
+type appHealthCheckSpecPtrType AppHealthCheckSpecArgs
+
+func AppHealthCheckSpecPtr(v *AppHealthCheckSpecArgs) AppHealthCheckSpecPtrInput {
+	return (*appHealthCheckSpecPtrType)(v)
+}
+
+func (*appHealthCheckSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppHealthCheckSpec)(nil)).Elem()
+}
+
+func (i *appHealthCheckSpecPtrType) ToAppHealthCheckSpecPtrOutput() AppHealthCheckSpecPtrOutput {
+	return i.ToAppHealthCheckSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appHealthCheckSpecPtrType) ToAppHealthCheckSpecPtrOutputWithContext(ctx context.Context) AppHealthCheckSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppHealthCheckSpecPtrOutput)
+}
+
+type AppHealthCheckSpecOutput struct{ *pulumi.OutputState }
+
+func (AppHealthCheckSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppHealthCheckSpec)(nil)).Elem()
+}
+
+func (o AppHealthCheckSpecOutput) ToAppHealthCheckSpecOutput() AppHealthCheckSpecOutput {
+	return o
+}
+
+func (o AppHealthCheckSpecOutput) ToAppHealthCheckSpecOutputWithContext(ctx context.Context) AppHealthCheckSpecOutput {
+	return o
+}
+
+func (o AppHealthCheckSpecOutput) ToAppHealthCheckSpecPtrOutput() AppHealthCheckSpecPtrOutput {
+	return o.ToAppHealthCheckSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppHealthCheckSpecOutput) ToAppHealthCheckSpecPtrOutputWithContext(ctx context.Context) AppHealthCheckSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppHealthCheckSpec) *AppHealthCheckSpec {
+		return &v
+	}).(AppHealthCheckSpecPtrOutput)
+}
+
+// The number of failed health checks before considered unhealthy.
+func (o AppHealthCheckSpecOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *int { return v.FailureThreshold }).(pulumi.IntPtrOutput)
+}
+
+// The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+func (o AppHealthCheckSpecOutput) HttpPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *string { return v.HttpPath }).(pulumi.StringPtrOutput)
+}
+
+// The number of seconds to wait before beginning health checks.
+func (o AppHealthCheckSpecOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *int { return v.InitialDelaySeconds }).(pulumi.IntPtrOutput)
+}
+
+// The number of seconds to wait between health checks.
+func (o AppHealthCheckSpecOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *int { return v.PeriodSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The port on which the health check will be performed.
+func (o AppHealthCheckSpecOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// The number of successful health checks before considered healthy.
+func (o AppHealthCheckSpecOutput) SuccessThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *int { return v.SuccessThreshold }).(pulumi.IntPtrOutput)
+}
+
+// The number of seconds after which the check times out.
+func (o AppHealthCheckSpecOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppHealthCheckSpec) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AppHealthCheckSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppHealthCheckSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppHealthCheckSpec)(nil)).Elem()
+}
+
+func (o AppHealthCheckSpecPtrOutput) ToAppHealthCheckSpecPtrOutput() AppHealthCheckSpecPtrOutput {
+	return o
+}
+
+func (o AppHealthCheckSpecPtrOutput) ToAppHealthCheckSpecPtrOutputWithContext(ctx context.Context) AppHealthCheckSpecPtrOutput {
+	return o
+}
+
+func (o AppHealthCheckSpecPtrOutput) Elem() AppHealthCheckSpecOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) AppHealthCheckSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppHealthCheckSpec
+		return ret
+	}).(AppHealthCheckSpecOutput)
+}
+
+// The number of failed health checks before considered unhealthy.
+func (o AppHealthCheckSpecPtrOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailureThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+func (o AppHealthCheckSpecPtrOutput) HttpPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HttpPath
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of seconds to wait before beginning health checks.
+func (o AppHealthCheckSpecPtrOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InitialDelaySeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of seconds to wait between health checks.
+func (o AppHealthCheckSpecPtrOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The port on which the health check will be performed.
+func (o AppHealthCheckSpecPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of successful health checks before considered healthy.
+func (o AppHealthCheckSpecPtrOutput) SuccessThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SuccessThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of seconds after which the check times out.
+func (o AppHealthCheckSpecPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppHealthCheckSpec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+type AppHealthResponse struct {
+	AppHealth *AppHealth `pulumi:"appHealth"`
+}
+
 // Specification for app ingress configurations.
 type AppIngressSpec struct {
+	// Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+	// page is shown in a full-viewport iframe. The target must allow framing: avoid
+	// `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+	// that blocks the platform. If omitted, the default platform error page is used.
+	CustomErrorPageUrl *string `pulumi:"customErrorPageUrl"`
 	// Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
 	Rules []AppIngressSpecRule `pulumi:"rules"`
 }
@@ -2000,6 +4412,11 @@ type AppIngressSpecInput interface {
 
 // Specification for app ingress configurations.
 type AppIngressSpecArgs struct {
+	// Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+	// page is shown in a full-viewport iframe. The target must allow framing: avoid
+	// `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+	// that blocks the platform. If omitted, the default platform error page is used.
+	CustomErrorPageUrl pulumi.StringPtrInput `pulumi:"customErrorPageUrl"`
 	// Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
 	Rules AppIngressSpecRuleArrayInput `pulumi:"rules"`
 }
@@ -2082,6 +4499,14 @@ func (o AppIngressSpecOutput) ToAppIngressSpecPtrOutputWithContext(ctx context.C
 	}).(AppIngressSpecPtrOutput)
 }
 
+// Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+// page is shown in a full-viewport iframe. The target must allow framing: avoid
+// `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+// that blocks the platform. If omitted, the default platform error page is used.
+func (o AppIngressSpecOutput) CustomErrorPageUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppIngressSpec) *string { return v.CustomErrorPageUrl }).(pulumi.StringPtrOutput)
+}
+
 // Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
 func (o AppIngressSpecOutput) Rules() AppIngressSpecRuleArrayOutput {
 	return o.ApplyT(func(v AppIngressSpec) []AppIngressSpecRule { return v.Rules }).(AppIngressSpecRuleArrayOutput)
@@ -2109,6 +4534,19 @@ func (o AppIngressSpecPtrOutput) Elem() AppIngressSpecOutput {
 		var ret AppIngressSpec
 		return ret
 	}).(AppIngressSpecOutput)
+}
+
+// Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+// page is shown in a full-viewport iframe. The target must allow framing: avoid
+// `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+// that blocks the platform. If omitted, the default platform error page is used.
+func (o AppIngressSpecPtrOutput) CustomErrorPageUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppIngressSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CustomErrorPageUrl
+	}).(pulumi.StringPtrOutput)
 }
 
 // Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
@@ -2244,8 +4682,10 @@ func (o AppIngressSpecRuleArrayOutput) Index(i pulumi.IntInput) AppIngressSpecRu
 
 // The match configuration for the rule.
 type AppIngressSpecRuleMatch struct {
+	// The authority to match on.
+	Authority *AppIngressSpecRuleStringMatchExact `pulumi:"authority"`
 	// The path to match on.
-	Path AppIngressSpecRuleStringMatch `pulumi:"path"`
+	Path *AppIngressSpecRuleStringMatchPrefix `pulumi:"path"`
 }
 
 // AppIngressSpecRuleMatchInput is an input type that accepts AppIngressSpecRuleMatchArgs and AppIngressSpecRuleMatchOutput values.
@@ -2261,8 +4701,10 @@ type AppIngressSpecRuleMatchInput interface {
 
 // The match configuration for the rule.
 type AppIngressSpecRuleMatchArgs struct {
+	// The authority to match on.
+	Authority AppIngressSpecRuleStringMatchExactPtrInput `pulumi:"authority"`
 	// The path to match on.
-	Path AppIngressSpecRuleStringMatchInput `pulumi:"path"`
+	Path AppIngressSpecRuleStringMatchPrefixPtrInput `pulumi:"path"`
 }
 
 func (AppIngressSpecRuleMatchArgs) ElementType() reflect.Type {
@@ -2343,9 +4785,14 @@ func (o AppIngressSpecRuleMatchOutput) ToAppIngressSpecRuleMatchPtrOutputWithCon
 	}).(AppIngressSpecRuleMatchPtrOutput)
 }
 
+// The authority to match on.
+func (o AppIngressSpecRuleMatchOutput) Authority() AppIngressSpecRuleStringMatchExactPtrOutput {
+	return o.ApplyT(func(v AppIngressSpecRuleMatch) *AppIngressSpecRuleStringMatchExact { return v.Authority }).(AppIngressSpecRuleStringMatchExactPtrOutput)
+}
+
 // The path to match on.
-func (o AppIngressSpecRuleMatchOutput) Path() AppIngressSpecRuleStringMatchOutput {
-	return o.ApplyT(func(v AppIngressSpecRuleMatch) AppIngressSpecRuleStringMatch { return v.Path }).(AppIngressSpecRuleStringMatchOutput)
+func (o AppIngressSpecRuleMatchOutput) Path() AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return o.ApplyT(func(v AppIngressSpecRuleMatch) *AppIngressSpecRuleStringMatchPrefix { return v.Path }).(AppIngressSpecRuleStringMatchPrefixPtrOutput)
 }
 
 type AppIngressSpecRuleMatchPtrOutput struct{ *pulumi.OutputState }
@@ -2372,14 +4819,24 @@ func (o AppIngressSpecRuleMatchPtrOutput) Elem() AppIngressSpecRuleMatchOutput {
 	}).(AppIngressSpecRuleMatchOutput)
 }
 
-// The path to match on.
-func (o AppIngressSpecRuleMatchPtrOutput) Path() AppIngressSpecRuleStringMatchPtrOutput {
-	return o.ApplyT(func(v *AppIngressSpecRuleMatch) *AppIngressSpecRuleStringMatch {
+// The authority to match on.
+func (o AppIngressSpecRuleMatchPtrOutput) Authority() AppIngressSpecRuleStringMatchExactPtrOutput {
+	return o.ApplyT(func(v *AppIngressSpecRuleMatch) *AppIngressSpecRuleStringMatchExact {
 		if v == nil {
 			return nil
 		}
-		return &v.Path
-	}).(AppIngressSpecRuleStringMatchPtrOutput)
+		return v.Authority
+	}).(AppIngressSpecRuleStringMatchExactPtrOutput)
+}
+
+// The path to match on.
+func (o AppIngressSpecRuleMatchPtrOutput) Path() AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return o.ApplyT(func(v *AppIngressSpecRuleMatch) *AppIngressSpecRuleStringMatchPrefix {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(AppIngressSpecRuleStringMatchPrefixPtrOutput)
 }
 
 // The component to route to. Only one of `component` or `redirect` may be set.
@@ -2776,139 +5233,279 @@ func (o AppIngressSpecRuleRoutingRedirectPtrOutput) Uri() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The path to match on.
-type AppIngressSpecRuleStringMatch struct {
-	// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
-	Prefix string `pulumi:"prefix"`
+// The authority to match on.
+type AppIngressSpecRuleStringMatchExact struct {
+	// Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+	Exact string `pulumi:"exact"`
 }
 
-// AppIngressSpecRuleStringMatchInput is an input type that accepts AppIngressSpecRuleStringMatchArgs and AppIngressSpecRuleStringMatchOutput values.
-// You can construct a concrete instance of `AppIngressSpecRuleStringMatchInput` via:
+// AppIngressSpecRuleStringMatchExactInput is an input type that accepts AppIngressSpecRuleStringMatchExactArgs and AppIngressSpecRuleStringMatchExactOutput values.
+// You can construct a concrete instance of `AppIngressSpecRuleStringMatchExactInput` via:
 //
-//	AppIngressSpecRuleStringMatchArgs{...}
-type AppIngressSpecRuleStringMatchInput interface {
+//	AppIngressSpecRuleStringMatchExactArgs{...}
+type AppIngressSpecRuleStringMatchExactInput interface {
 	pulumi.Input
 
-	ToAppIngressSpecRuleStringMatchOutput() AppIngressSpecRuleStringMatchOutput
-	ToAppIngressSpecRuleStringMatchOutputWithContext(context.Context) AppIngressSpecRuleStringMatchOutput
+	ToAppIngressSpecRuleStringMatchExactOutput() AppIngressSpecRuleStringMatchExactOutput
+	ToAppIngressSpecRuleStringMatchExactOutputWithContext(context.Context) AppIngressSpecRuleStringMatchExactOutput
 }
 
-// The path to match on.
-type AppIngressSpecRuleStringMatchArgs struct {
-	// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
-	Prefix pulumi.StringInput `pulumi:"prefix"`
+// The authority to match on.
+type AppIngressSpecRuleStringMatchExactArgs struct {
+	// Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+	Exact pulumi.StringInput `pulumi:"exact"`
 }
 
-func (AppIngressSpecRuleStringMatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*AppIngressSpecRuleStringMatch)(nil)).Elem()
+func (AppIngressSpecRuleStringMatchExactArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppIngressSpecRuleStringMatchExact)(nil)).Elem()
 }
 
-func (i AppIngressSpecRuleStringMatchArgs) ToAppIngressSpecRuleStringMatchOutput() AppIngressSpecRuleStringMatchOutput {
-	return i.ToAppIngressSpecRuleStringMatchOutputWithContext(context.Background())
+func (i AppIngressSpecRuleStringMatchExactArgs) ToAppIngressSpecRuleStringMatchExactOutput() AppIngressSpecRuleStringMatchExactOutput {
+	return i.ToAppIngressSpecRuleStringMatchExactOutputWithContext(context.Background())
 }
 
-func (i AppIngressSpecRuleStringMatchArgs) ToAppIngressSpecRuleStringMatchOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchOutput)
+func (i AppIngressSpecRuleStringMatchExactArgs) ToAppIngressSpecRuleStringMatchExactOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchExactOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchExactOutput)
 }
 
-func (i AppIngressSpecRuleStringMatchArgs) ToAppIngressSpecRuleStringMatchPtrOutput() AppIngressSpecRuleStringMatchPtrOutput {
-	return i.ToAppIngressSpecRuleStringMatchPtrOutputWithContext(context.Background())
+func (i AppIngressSpecRuleStringMatchExactArgs) ToAppIngressSpecRuleStringMatchExactPtrOutput() AppIngressSpecRuleStringMatchExactPtrOutput {
+	return i.ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(context.Background())
 }
 
-func (i AppIngressSpecRuleStringMatchArgs) ToAppIngressSpecRuleStringMatchPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchOutput).ToAppIngressSpecRuleStringMatchPtrOutputWithContext(ctx)
+func (i AppIngressSpecRuleStringMatchExactArgs) ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchExactPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchExactOutput).ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(ctx)
 }
 
-// AppIngressSpecRuleStringMatchPtrInput is an input type that accepts AppIngressSpecRuleStringMatchArgs, AppIngressSpecRuleStringMatchPtr and AppIngressSpecRuleStringMatchPtrOutput values.
-// You can construct a concrete instance of `AppIngressSpecRuleStringMatchPtrInput` via:
+// AppIngressSpecRuleStringMatchExactPtrInput is an input type that accepts AppIngressSpecRuleStringMatchExactArgs, AppIngressSpecRuleStringMatchExactPtr and AppIngressSpecRuleStringMatchExactPtrOutput values.
+// You can construct a concrete instance of `AppIngressSpecRuleStringMatchExactPtrInput` via:
 //
-//	        AppIngressSpecRuleStringMatchArgs{...}
+//	        AppIngressSpecRuleStringMatchExactArgs{...}
 //
 //	or:
 //
 //	        nil
-type AppIngressSpecRuleStringMatchPtrInput interface {
+type AppIngressSpecRuleStringMatchExactPtrInput interface {
 	pulumi.Input
 
-	ToAppIngressSpecRuleStringMatchPtrOutput() AppIngressSpecRuleStringMatchPtrOutput
-	ToAppIngressSpecRuleStringMatchPtrOutputWithContext(context.Context) AppIngressSpecRuleStringMatchPtrOutput
+	ToAppIngressSpecRuleStringMatchExactPtrOutput() AppIngressSpecRuleStringMatchExactPtrOutput
+	ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(context.Context) AppIngressSpecRuleStringMatchExactPtrOutput
 }
 
-type appIngressSpecRuleStringMatchPtrType AppIngressSpecRuleStringMatchArgs
+type appIngressSpecRuleStringMatchExactPtrType AppIngressSpecRuleStringMatchExactArgs
 
-func AppIngressSpecRuleStringMatchPtr(v *AppIngressSpecRuleStringMatchArgs) AppIngressSpecRuleStringMatchPtrInput {
-	return (*appIngressSpecRuleStringMatchPtrType)(v)
+func AppIngressSpecRuleStringMatchExactPtr(v *AppIngressSpecRuleStringMatchExactArgs) AppIngressSpecRuleStringMatchExactPtrInput {
+	return (*appIngressSpecRuleStringMatchExactPtrType)(v)
 }
 
-func (*appIngressSpecRuleStringMatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**AppIngressSpecRuleStringMatch)(nil)).Elem()
+func (*appIngressSpecRuleStringMatchExactPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppIngressSpecRuleStringMatchExact)(nil)).Elem()
 }
 
-func (i *appIngressSpecRuleStringMatchPtrType) ToAppIngressSpecRuleStringMatchPtrOutput() AppIngressSpecRuleStringMatchPtrOutput {
-	return i.ToAppIngressSpecRuleStringMatchPtrOutputWithContext(context.Background())
+func (i *appIngressSpecRuleStringMatchExactPtrType) ToAppIngressSpecRuleStringMatchExactPtrOutput() AppIngressSpecRuleStringMatchExactPtrOutput {
+	return i.ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(context.Background())
 }
 
-func (i *appIngressSpecRuleStringMatchPtrType) ToAppIngressSpecRuleStringMatchPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchPtrOutput)
+func (i *appIngressSpecRuleStringMatchExactPtrType) ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchExactPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchExactPtrOutput)
 }
 
-// The path to match on.
-type AppIngressSpecRuleStringMatchOutput struct{ *pulumi.OutputState }
+// The authority to match on.
+type AppIngressSpecRuleStringMatchExactOutput struct{ *pulumi.OutputState }
 
-func (AppIngressSpecRuleStringMatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*AppIngressSpecRuleStringMatch)(nil)).Elem()
+func (AppIngressSpecRuleStringMatchExactOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppIngressSpecRuleStringMatchExact)(nil)).Elem()
 }
 
-func (o AppIngressSpecRuleStringMatchOutput) ToAppIngressSpecRuleStringMatchOutput() AppIngressSpecRuleStringMatchOutput {
+func (o AppIngressSpecRuleStringMatchExactOutput) ToAppIngressSpecRuleStringMatchExactOutput() AppIngressSpecRuleStringMatchExactOutput {
 	return o
 }
 
-func (o AppIngressSpecRuleStringMatchOutput) ToAppIngressSpecRuleStringMatchOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchOutput {
+func (o AppIngressSpecRuleStringMatchExactOutput) ToAppIngressSpecRuleStringMatchExactOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchExactOutput {
 	return o
 }
 
-func (o AppIngressSpecRuleStringMatchOutput) ToAppIngressSpecRuleStringMatchPtrOutput() AppIngressSpecRuleStringMatchPtrOutput {
-	return o.ToAppIngressSpecRuleStringMatchPtrOutputWithContext(context.Background())
+func (o AppIngressSpecRuleStringMatchExactOutput) ToAppIngressSpecRuleStringMatchExactPtrOutput() AppIngressSpecRuleStringMatchExactPtrOutput {
+	return o.ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(context.Background())
 }
 
-func (o AppIngressSpecRuleStringMatchOutput) ToAppIngressSpecRuleStringMatchPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppIngressSpecRuleStringMatch) *AppIngressSpecRuleStringMatch {
+func (o AppIngressSpecRuleStringMatchExactOutput) ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchExactPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppIngressSpecRuleStringMatchExact) *AppIngressSpecRuleStringMatchExact {
 		return &v
-	}).(AppIngressSpecRuleStringMatchPtrOutput)
+	}).(AppIngressSpecRuleStringMatchExactPtrOutput)
 }
 
-// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
-func (o AppIngressSpecRuleStringMatchOutput) Prefix() pulumi.StringOutput {
-	return o.ApplyT(func(v AppIngressSpecRuleStringMatch) string { return v.Prefix }).(pulumi.StringOutput)
+// Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+func (o AppIngressSpecRuleStringMatchExactOutput) Exact() pulumi.StringOutput {
+	return o.ApplyT(func(v AppIngressSpecRuleStringMatchExact) string { return v.Exact }).(pulumi.StringOutput)
 }
 
-type AppIngressSpecRuleStringMatchPtrOutput struct{ *pulumi.OutputState }
+type AppIngressSpecRuleStringMatchExactPtrOutput struct{ *pulumi.OutputState }
 
-func (AppIngressSpecRuleStringMatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**AppIngressSpecRuleStringMatch)(nil)).Elem()
+func (AppIngressSpecRuleStringMatchExactPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppIngressSpecRuleStringMatchExact)(nil)).Elem()
 }
 
-func (o AppIngressSpecRuleStringMatchPtrOutput) ToAppIngressSpecRuleStringMatchPtrOutput() AppIngressSpecRuleStringMatchPtrOutput {
+func (o AppIngressSpecRuleStringMatchExactPtrOutput) ToAppIngressSpecRuleStringMatchExactPtrOutput() AppIngressSpecRuleStringMatchExactPtrOutput {
 	return o
 }
 
-func (o AppIngressSpecRuleStringMatchPtrOutput) ToAppIngressSpecRuleStringMatchPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPtrOutput {
+func (o AppIngressSpecRuleStringMatchExactPtrOutput) ToAppIngressSpecRuleStringMatchExactPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchExactPtrOutput {
 	return o
 }
 
-func (o AppIngressSpecRuleStringMatchPtrOutput) Elem() AppIngressSpecRuleStringMatchOutput {
-	return o.ApplyT(func(v *AppIngressSpecRuleStringMatch) AppIngressSpecRuleStringMatch {
+func (o AppIngressSpecRuleStringMatchExactPtrOutput) Elem() AppIngressSpecRuleStringMatchExactOutput {
+	return o.ApplyT(func(v *AppIngressSpecRuleStringMatchExact) AppIngressSpecRuleStringMatchExact {
 		if v != nil {
 			return *v
 		}
-		var ret AppIngressSpecRuleStringMatch
+		var ret AppIngressSpecRuleStringMatchExact
 		return ret
-	}).(AppIngressSpecRuleStringMatchOutput)
+	}).(AppIngressSpecRuleStringMatchExactOutput)
+}
+
+// Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+func (o AppIngressSpecRuleStringMatchExactPtrOutput) Exact() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppIngressSpecRuleStringMatchExact) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Exact
+	}).(pulumi.StringPtrOutput)
+}
+
+// The path to match on.
+type AppIngressSpecRuleStringMatchPrefix struct {
+	// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
+	Prefix string `pulumi:"prefix"`
+}
+
+// AppIngressSpecRuleStringMatchPrefixInput is an input type that accepts AppIngressSpecRuleStringMatchPrefixArgs and AppIngressSpecRuleStringMatchPrefixOutput values.
+// You can construct a concrete instance of `AppIngressSpecRuleStringMatchPrefixInput` via:
+//
+//	AppIngressSpecRuleStringMatchPrefixArgs{...}
+type AppIngressSpecRuleStringMatchPrefixInput interface {
+	pulumi.Input
+
+	ToAppIngressSpecRuleStringMatchPrefixOutput() AppIngressSpecRuleStringMatchPrefixOutput
+	ToAppIngressSpecRuleStringMatchPrefixOutputWithContext(context.Context) AppIngressSpecRuleStringMatchPrefixOutput
+}
+
+// The path to match on.
+type AppIngressSpecRuleStringMatchPrefixArgs struct {
+	// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
+	Prefix pulumi.StringInput `pulumi:"prefix"`
+}
+
+func (AppIngressSpecRuleStringMatchPrefixArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppIngressSpecRuleStringMatchPrefix)(nil)).Elem()
+}
+
+func (i AppIngressSpecRuleStringMatchPrefixArgs) ToAppIngressSpecRuleStringMatchPrefixOutput() AppIngressSpecRuleStringMatchPrefixOutput {
+	return i.ToAppIngressSpecRuleStringMatchPrefixOutputWithContext(context.Background())
+}
+
+func (i AppIngressSpecRuleStringMatchPrefixArgs) ToAppIngressSpecRuleStringMatchPrefixOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPrefixOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchPrefixOutput)
+}
+
+func (i AppIngressSpecRuleStringMatchPrefixArgs) ToAppIngressSpecRuleStringMatchPrefixPtrOutput() AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return i.ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(context.Background())
+}
+
+func (i AppIngressSpecRuleStringMatchPrefixArgs) ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchPrefixOutput).ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(ctx)
+}
+
+// AppIngressSpecRuleStringMatchPrefixPtrInput is an input type that accepts AppIngressSpecRuleStringMatchPrefixArgs, AppIngressSpecRuleStringMatchPrefixPtr and AppIngressSpecRuleStringMatchPrefixPtrOutput values.
+// You can construct a concrete instance of `AppIngressSpecRuleStringMatchPrefixPtrInput` via:
+//
+//	        AppIngressSpecRuleStringMatchPrefixArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppIngressSpecRuleStringMatchPrefixPtrInput interface {
+	pulumi.Input
+
+	ToAppIngressSpecRuleStringMatchPrefixPtrOutput() AppIngressSpecRuleStringMatchPrefixPtrOutput
+	ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(context.Context) AppIngressSpecRuleStringMatchPrefixPtrOutput
+}
+
+type appIngressSpecRuleStringMatchPrefixPtrType AppIngressSpecRuleStringMatchPrefixArgs
+
+func AppIngressSpecRuleStringMatchPrefixPtr(v *AppIngressSpecRuleStringMatchPrefixArgs) AppIngressSpecRuleStringMatchPrefixPtrInput {
+	return (*appIngressSpecRuleStringMatchPrefixPtrType)(v)
+}
+
+func (*appIngressSpecRuleStringMatchPrefixPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppIngressSpecRuleStringMatchPrefix)(nil)).Elem()
+}
+
+func (i *appIngressSpecRuleStringMatchPrefixPtrType) ToAppIngressSpecRuleStringMatchPrefixPtrOutput() AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return i.ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(context.Background())
+}
+
+func (i *appIngressSpecRuleStringMatchPrefixPtrType) ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppIngressSpecRuleStringMatchPrefixPtrOutput)
+}
+
+// The path to match on.
+type AppIngressSpecRuleStringMatchPrefixOutput struct{ *pulumi.OutputState }
+
+func (AppIngressSpecRuleStringMatchPrefixOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppIngressSpecRuleStringMatchPrefix)(nil)).Elem()
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixOutput) ToAppIngressSpecRuleStringMatchPrefixOutput() AppIngressSpecRuleStringMatchPrefixOutput {
+	return o
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixOutput) ToAppIngressSpecRuleStringMatchPrefixOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPrefixOutput {
+	return o
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixOutput) ToAppIngressSpecRuleStringMatchPrefixPtrOutput() AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return o.ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(context.Background())
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixOutput) ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppIngressSpecRuleStringMatchPrefix) *AppIngressSpecRuleStringMatchPrefix {
+		return &v
+	}).(AppIngressSpecRuleStringMatchPrefixPtrOutput)
 }
 
 // Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
-func (o AppIngressSpecRuleStringMatchPtrOutput) Prefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppIngressSpecRuleStringMatch) *string {
+func (o AppIngressSpecRuleStringMatchPrefixOutput) Prefix() pulumi.StringOutput {
+	return o.ApplyT(func(v AppIngressSpecRuleStringMatchPrefix) string { return v.Prefix }).(pulumi.StringOutput)
+}
+
+type AppIngressSpecRuleStringMatchPrefixPtrOutput struct{ *pulumi.OutputState }
+
+func (AppIngressSpecRuleStringMatchPrefixPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppIngressSpecRuleStringMatchPrefix)(nil)).Elem()
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixPtrOutput) ToAppIngressSpecRuleStringMatchPrefixPtrOutput() AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return o
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixPtrOutput) ToAppIngressSpecRuleStringMatchPrefixPtrOutputWithContext(ctx context.Context) AppIngressSpecRuleStringMatchPrefixPtrOutput {
+	return o
+}
+
+func (o AppIngressSpecRuleStringMatchPrefixPtrOutput) Elem() AppIngressSpecRuleStringMatchPrefixOutput {
+	return o.ApplyT(func(v *AppIngressSpecRuleStringMatchPrefix) AppIngressSpecRuleStringMatchPrefix {
+		if v != nil {
+			return *v
+		}
+		var ret AppIngressSpecRuleStringMatchPrefix
+		return ret
+	}).(AppIngressSpecRuleStringMatchPrefixOutput)
+}
+
+// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
+func (o AppIngressSpecRuleStringMatchPrefixPtrOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppIngressSpecRuleStringMatchPrefix) *string {
 		if v == nil {
 			return nil
 		}
@@ -2916,12 +5513,849 @@ func (o AppIngressSpecRuleStringMatchPtrOutput) Prefix() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
+// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+type AppInsightsSpec struct {
+	// Runtime logs shipped to Insights.
+	Logs *AppInsightsSpecLogsProperties `pulumi:"logs"`
+}
+
+// AppInsightsSpecInput is an input type that accepts AppInsightsSpecArgs and AppInsightsSpecOutput values.
+// You can construct a concrete instance of `AppInsightsSpecInput` via:
+//
+//	AppInsightsSpecArgs{...}
+type AppInsightsSpecInput interface {
+	pulumi.Input
+
+	ToAppInsightsSpecOutput() AppInsightsSpecOutput
+	ToAppInsightsSpecOutputWithContext(context.Context) AppInsightsSpecOutput
+}
+
+// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+type AppInsightsSpecArgs struct {
+	// Runtime logs shipped to Insights.
+	Logs AppInsightsSpecLogsPropertiesPtrInput `pulumi:"logs"`
+}
+
+func (AppInsightsSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppInsightsSpec)(nil)).Elem()
+}
+
+func (i AppInsightsSpecArgs) ToAppInsightsSpecOutput() AppInsightsSpecOutput {
+	return i.ToAppInsightsSpecOutputWithContext(context.Background())
+}
+
+func (i AppInsightsSpecArgs) ToAppInsightsSpecOutputWithContext(ctx context.Context) AppInsightsSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppInsightsSpecOutput)
+}
+
+func (i AppInsightsSpecArgs) ToAppInsightsSpecPtrOutput() AppInsightsSpecPtrOutput {
+	return i.ToAppInsightsSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppInsightsSpecArgs) ToAppInsightsSpecPtrOutputWithContext(ctx context.Context) AppInsightsSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppInsightsSpecOutput).ToAppInsightsSpecPtrOutputWithContext(ctx)
+}
+
+// AppInsightsSpecPtrInput is an input type that accepts AppInsightsSpecArgs, AppInsightsSpecPtr and AppInsightsSpecPtrOutput values.
+// You can construct a concrete instance of `AppInsightsSpecPtrInput` via:
+//
+//	        AppInsightsSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppInsightsSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppInsightsSpecPtrOutput() AppInsightsSpecPtrOutput
+	ToAppInsightsSpecPtrOutputWithContext(context.Context) AppInsightsSpecPtrOutput
+}
+
+type appInsightsSpecPtrType AppInsightsSpecArgs
+
+func AppInsightsSpecPtr(v *AppInsightsSpecArgs) AppInsightsSpecPtrInput {
+	return (*appInsightsSpecPtrType)(v)
+}
+
+func (*appInsightsSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppInsightsSpec)(nil)).Elem()
+}
+
+func (i *appInsightsSpecPtrType) ToAppInsightsSpecPtrOutput() AppInsightsSpecPtrOutput {
+	return i.ToAppInsightsSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appInsightsSpecPtrType) ToAppInsightsSpecPtrOutputWithContext(ctx context.Context) AppInsightsSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppInsightsSpecPtrOutput)
+}
+
+// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+type AppInsightsSpecOutput struct{ *pulumi.OutputState }
+
+func (AppInsightsSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppInsightsSpec)(nil)).Elem()
+}
+
+func (o AppInsightsSpecOutput) ToAppInsightsSpecOutput() AppInsightsSpecOutput {
+	return o
+}
+
+func (o AppInsightsSpecOutput) ToAppInsightsSpecOutputWithContext(ctx context.Context) AppInsightsSpecOutput {
+	return o
+}
+
+func (o AppInsightsSpecOutput) ToAppInsightsSpecPtrOutput() AppInsightsSpecPtrOutput {
+	return o.ToAppInsightsSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppInsightsSpecOutput) ToAppInsightsSpecPtrOutputWithContext(ctx context.Context) AppInsightsSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppInsightsSpec) *AppInsightsSpec {
+		return &v
+	}).(AppInsightsSpecPtrOutput)
+}
+
+// Runtime logs shipped to Insights.
+func (o AppInsightsSpecOutput) Logs() AppInsightsSpecLogsPropertiesPtrOutput {
+	return o.ApplyT(func(v AppInsightsSpec) *AppInsightsSpecLogsProperties { return v.Logs }).(AppInsightsSpecLogsPropertiesPtrOutput)
+}
+
+type AppInsightsSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppInsightsSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppInsightsSpec)(nil)).Elem()
+}
+
+func (o AppInsightsSpecPtrOutput) ToAppInsightsSpecPtrOutput() AppInsightsSpecPtrOutput {
+	return o
+}
+
+func (o AppInsightsSpecPtrOutput) ToAppInsightsSpecPtrOutputWithContext(ctx context.Context) AppInsightsSpecPtrOutput {
+	return o
+}
+
+func (o AppInsightsSpecPtrOutput) Elem() AppInsightsSpecOutput {
+	return o.ApplyT(func(v *AppInsightsSpec) AppInsightsSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppInsightsSpec
+		return ret
+	}).(AppInsightsSpecOutput)
+}
+
+// Runtime logs shipped to Insights.
+func (o AppInsightsSpecPtrOutput) Logs() AppInsightsSpecLogsPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppInsightsSpec) *AppInsightsSpecLogsProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Logs
+	}).(AppInsightsSpecLogsPropertiesPtrOutput)
+}
+
+// Runtime logs shipped to Insights.
+type AppInsightsSpecLogsProperties struct {
+	// Whether these logs are collected for the component.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// AppInsightsSpecLogsPropertiesInput is an input type that accepts AppInsightsSpecLogsPropertiesArgs and AppInsightsSpecLogsPropertiesOutput values.
+// You can construct a concrete instance of `AppInsightsSpecLogsPropertiesInput` via:
+//
+//	AppInsightsSpecLogsPropertiesArgs{...}
+type AppInsightsSpecLogsPropertiesInput interface {
+	pulumi.Input
+
+	ToAppInsightsSpecLogsPropertiesOutput() AppInsightsSpecLogsPropertiesOutput
+	ToAppInsightsSpecLogsPropertiesOutputWithContext(context.Context) AppInsightsSpecLogsPropertiesOutput
+}
+
+// Runtime logs shipped to Insights.
+type AppInsightsSpecLogsPropertiesArgs struct {
+	// Whether these logs are collected for the component.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (AppInsightsSpecLogsPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppInsightsSpecLogsProperties)(nil)).Elem()
+}
+
+func (i AppInsightsSpecLogsPropertiesArgs) ToAppInsightsSpecLogsPropertiesOutput() AppInsightsSpecLogsPropertiesOutput {
+	return i.ToAppInsightsSpecLogsPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppInsightsSpecLogsPropertiesArgs) ToAppInsightsSpecLogsPropertiesOutputWithContext(ctx context.Context) AppInsightsSpecLogsPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppInsightsSpecLogsPropertiesOutput)
+}
+
+func (i AppInsightsSpecLogsPropertiesArgs) ToAppInsightsSpecLogsPropertiesPtrOutput() AppInsightsSpecLogsPropertiesPtrOutput {
+	return i.ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppInsightsSpecLogsPropertiesArgs) ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(ctx context.Context) AppInsightsSpecLogsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppInsightsSpecLogsPropertiesOutput).ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppInsightsSpecLogsPropertiesPtrInput is an input type that accepts AppInsightsSpecLogsPropertiesArgs, AppInsightsSpecLogsPropertiesPtr and AppInsightsSpecLogsPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppInsightsSpecLogsPropertiesPtrInput` via:
+//
+//	        AppInsightsSpecLogsPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppInsightsSpecLogsPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppInsightsSpecLogsPropertiesPtrOutput() AppInsightsSpecLogsPropertiesPtrOutput
+	ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(context.Context) AppInsightsSpecLogsPropertiesPtrOutput
+}
+
+type appInsightsSpecLogsPropertiesPtrType AppInsightsSpecLogsPropertiesArgs
+
+func AppInsightsSpecLogsPropertiesPtr(v *AppInsightsSpecLogsPropertiesArgs) AppInsightsSpecLogsPropertiesPtrInput {
+	return (*appInsightsSpecLogsPropertiesPtrType)(v)
+}
+
+func (*appInsightsSpecLogsPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppInsightsSpecLogsProperties)(nil)).Elem()
+}
+
+func (i *appInsightsSpecLogsPropertiesPtrType) ToAppInsightsSpecLogsPropertiesPtrOutput() AppInsightsSpecLogsPropertiesPtrOutput {
+	return i.ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appInsightsSpecLogsPropertiesPtrType) ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(ctx context.Context) AppInsightsSpecLogsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppInsightsSpecLogsPropertiesPtrOutput)
+}
+
+// Runtime logs shipped to Insights.
+type AppInsightsSpecLogsPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppInsightsSpecLogsPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppInsightsSpecLogsProperties)(nil)).Elem()
+}
+
+func (o AppInsightsSpecLogsPropertiesOutput) ToAppInsightsSpecLogsPropertiesOutput() AppInsightsSpecLogsPropertiesOutput {
+	return o
+}
+
+func (o AppInsightsSpecLogsPropertiesOutput) ToAppInsightsSpecLogsPropertiesOutputWithContext(ctx context.Context) AppInsightsSpecLogsPropertiesOutput {
+	return o
+}
+
+func (o AppInsightsSpecLogsPropertiesOutput) ToAppInsightsSpecLogsPropertiesPtrOutput() AppInsightsSpecLogsPropertiesPtrOutput {
+	return o.ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppInsightsSpecLogsPropertiesOutput) ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(ctx context.Context) AppInsightsSpecLogsPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppInsightsSpecLogsProperties) *AppInsightsSpecLogsProperties {
+		return &v
+	}).(AppInsightsSpecLogsPropertiesPtrOutput)
+}
+
+// Whether these logs are collected for the component.
+func (o AppInsightsSpecLogsPropertiesOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppInsightsSpecLogsProperties) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type AppInsightsSpecLogsPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppInsightsSpecLogsPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppInsightsSpecLogsProperties)(nil)).Elem()
+}
+
+func (o AppInsightsSpecLogsPropertiesPtrOutput) ToAppInsightsSpecLogsPropertiesPtrOutput() AppInsightsSpecLogsPropertiesPtrOutput {
+	return o
+}
+
+func (o AppInsightsSpecLogsPropertiesPtrOutput) ToAppInsightsSpecLogsPropertiesPtrOutputWithContext(ctx context.Context) AppInsightsSpecLogsPropertiesPtrOutput {
+	return o
+}
+
+func (o AppInsightsSpecLogsPropertiesPtrOutput) Elem() AppInsightsSpecLogsPropertiesOutput {
+	return o.ApplyT(func(v *AppInsightsSpecLogsProperties) AppInsightsSpecLogsProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppInsightsSpecLogsProperties
+		return ret
+	}).(AppInsightsSpecLogsPropertiesOutput)
+}
+
+// Whether these logs are collected for the component.
+func (o AppInsightsSpecLogsPropertiesPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppInsightsSpecLogsProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type AppInstance struct {
+	// Name of the component, from the app spec.
+	ComponentName *string `pulumi:"componentName"`
+	// Supported compute component by DigitalOcean App Platform.
+	ComponentType *AppInstanceComponentType `pulumi:"componentType"`
+	// Readable identifier, an alias of the instance name, reference for mapping insights to instance names.
+	InstanceAlias *string `pulumi:"instanceAlias"`
+	// Name of the instance, which is a unique identifier for the instance.
+	InstanceName *string `pulumi:"instanceName"`
+}
+
+type AppInstanceOutput struct{ *pulumi.OutputState }
+
+func (AppInstanceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppInstance)(nil)).Elem()
+}
+
+func (o AppInstanceOutput) ToAppInstanceOutput() AppInstanceOutput {
+	return o
+}
+
+func (o AppInstanceOutput) ToAppInstanceOutputWithContext(ctx context.Context) AppInstanceOutput {
+	return o
+}
+
+// Name of the component, from the app spec.
+func (o AppInstanceOutput) ComponentName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppInstance) *string { return v.ComponentName }).(pulumi.StringPtrOutput)
+}
+
+// Supported compute component by DigitalOcean App Platform.
+func (o AppInstanceOutput) ComponentType() AppInstanceComponentTypePtrOutput {
+	return o.ApplyT(func(v AppInstance) *AppInstanceComponentType { return v.ComponentType }).(AppInstanceComponentTypePtrOutput)
+}
+
+// Readable identifier, an alias of the instance name, reference for mapping insights to instance names.
+func (o AppInstanceOutput) InstanceAlias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppInstance) *string { return v.InstanceAlias }).(pulumi.StringPtrOutput)
+}
+
+// Name of the instance, which is a unique identifier for the instance.
+func (o AppInstanceOutput) InstanceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppInstance) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
+}
+
+type AppInstanceArrayOutput struct{ *pulumi.OutputState }
+
+func (AppInstanceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppInstance)(nil)).Elem()
+}
+
+func (o AppInstanceArrayOutput) ToAppInstanceArrayOutput() AppInstanceArrayOutput {
+	return o
+}
+
+func (o AppInstanceArrayOutput) ToAppInstanceArrayOutputWithContext(ctx context.Context) AppInstanceArrayOutput {
+	return o
+}
+
+func (o AppInstanceArrayOutput) Index(i pulumi.IntInput) AppInstanceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppInstance {
+		return vs[0].([]AppInstance)[vs[1].(int)]
+	}).(AppInstanceOutput)
+}
+
+type AppInstances struct {
+	Instances []AppInstance `pulumi:"instances"`
+}
+
+type AppJobInvocation struct {
+	CompletedAt  *string `pulumi:"completedAt"`
+	CreatedAt    *string `pulumi:"createdAt"`
+	DeploymentId *string `pulumi:"deploymentId"`
+	Id           *string `pulumi:"id"`
+	JobName      *string `pulumi:"jobName"`
+	// The phase of the job invocation
+	Phase     *AppJobInvocationPhase             `pulumi:"phase"`
+	StartedAt *string                            `pulumi:"startedAt"`
+	Trigger   *AppJobInvocationTriggerProperties `pulumi:"trigger"`
+}
+
+// Defaults sets the appropriate defaults for AppJobInvocation
+func (val *AppJobInvocation) Defaults() *AppJobInvocation {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Trigger = tmp.Trigger.Defaults()
+
+	return &tmp
+}
+
+type AppJobInvocationOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobInvocation)(nil)).Elem()
+}
+
+func (o AppJobInvocationOutput) ToAppJobInvocationOutput() AppJobInvocationOutput {
+	return o
+}
+
+func (o AppJobInvocationOutput) ToAppJobInvocationOutputWithContext(ctx context.Context) AppJobInvocationOutput {
+	return o
+}
+
+func (o AppJobInvocationOutput) CompletedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *string { return v.CompletedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *string { return v.DeploymentId }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationOutput) JobName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *string { return v.JobName }).(pulumi.StringPtrOutput)
+}
+
+// The phase of the job invocation
+func (o AppJobInvocationOutput) Phase() AppJobInvocationPhasePtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *AppJobInvocationPhase { return v.Phase }).(AppJobInvocationPhasePtrOutput)
+}
+
+func (o AppJobInvocationOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *string { return v.StartedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationOutput) Trigger() AppJobInvocationTriggerPropertiesPtrOutput {
+	return o.ApplyT(func(v AppJobInvocation) *AppJobInvocationTriggerProperties { return v.Trigger }).(AppJobInvocationTriggerPropertiesPtrOutput)
+}
+
+type AppJobInvocationArrayOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppJobInvocation)(nil)).Elem()
+}
+
+func (o AppJobInvocationArrayOutput) ToAppJobInvocationArrayOutput() AppJobInvocationArrayOutput {
+	return o
+}
+
+func (o AppJobInvocationArrayOutput) ToAppJobInvocationArrayOutputWithContext(ctx context.Context) AppJobInvocationArrayOutput {
+	return o
+}
+
+func (o AppJobInvocationArrayOutput) Index(i pulumi.IntInput) AppJobInvocationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppJobInvocation {
+		return vs[0].([]AppJobInvocation)[vs[1].(int)]
+	}).(AppJobInvocationOutput)
+}
+
+type AppJobInvocationTriggerProperties struct {
+	// Details about the manual trigger, if applicable
+	Manual *AppJobInvocationTriggerPropertiesManualProperties `pulumi:"manual"`
+	// The schedule for the job
+	Scheduled *AppJobInvocationTriggerPropertiesScheduledProperties `pulumi:"scheduled"`
+	// The type of trigger that initiated the job invocation.
+	Type *AppJobInvocationTriggerPropertiesType `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for AppJobInvocationTriggerProperties
+func (val *AppJobInvocationTriggerProperties) Defaults() *AppJobInvocationTriggerProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Type == nil {
+		type_ := AppJobInvocationTriggerPropertiesType("UNKNOWN")
+		tmp.Type = &type_
+	}
+	return &tmp
+}
+
+type AppJobInvocationTriggerPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobInvocationTriggerProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesOutput) ToAppJobInvocationTriggerPropertiesOutput() AppJobInvocationTriggerPropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesOutput) ToAppJobInvocationTriggerPropertiesOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesOutput {
+	return o
+}
+
+// Details about the manual trigger, if applicable
+func (o AppJobInvocationTriggerPropertiesOutput) Manual() AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerProperties) *AppJobInvocationTriggerPropertiesManualProperties {
+		return v.Manual
+	}).(AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput)
+}
+
+// The schedule for the job
+func (o AppJobInvocationTriggerPropertiesOutput) Scheduled() AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerProperties) *AppJobInvocationTriggerPropertiesScheduledProperties {
+		return v.Scheduled
+	}).(AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput)
+}
+
+// The type of trigger that initiated the job invocation.
+func (o AppJobInvocationTriggerPropertiesOutput) Type() AppJobInvocationTriggerPropertiesTypePtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerProperties) *AppJobInvocationTriggerPropertiesType { return v.Type }).(AppJobInvocationTriggerPropertiesTypePtrOutput)
+}
+
+type AppJobInvocationTriggerPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobInvocationTriggerProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesPtrOutput() AppJobInvocationTriggerPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesPtrOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesPtrOutput) Elem() AppJobInvocationTriggerPropertiesOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerProperties) AppJobInvocationTriggerProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppJobInvocationTriggerProperties
+		return ret
+	}).(AppJobInvocationTriggerPropertiesOutput)
+}
+
+// Details about the manual trigger, if applicable
+func (o AppJobInvocationTriggerPropertiesPtrOutput) Manual() AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerProperties) *AppJobInvocationTriggerPropertiesManualProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Manual
+	}).(AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput)
+}
+
+// The schedule for the job
+func (o AppJobInvocationTriggerPropertiesPtrOutput) Scheduled() AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerProperties) *AppJobInvocationTriggerPropertiesScheduledProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Scheduled
+	}).(AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput)
+}
+
+// The type of trigger that initiated the job invocation.
+func (o AppJobInvocationTriggerPropertiesPtrOutput) Type() AppJobInvocationTriggerPropertiesTypePtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerProperties) *AppJobInvocationTriggerPropertiesType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(AppJobInvocationTriggerPropertiesTypePtrOutput)
+}
+
+// Details about the manual trigger, if applicable
+type AppJobInvocationTriggerPropertiesManualProperties struct {
+	// The user who triggered the job
+	User *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties `pulumi:"user"`
+}
+
+// Details about the manual trigger, if applicable
+type AppJobInvocationTriggerPropertiesManualPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesManualPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobInvocationTriggerPropertiesManualProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesOutput() AppJobInvocationTriggerPropertiesManualPropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesManualPropertiesOutput {
+	return o
+}
+
+// The user who triggered the job
+func (o AppJobInvocationTriggerPropertiesManualPropertiesOutput) User() AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesManualProperties) *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties {
+		return v.User
+	}).(AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput)
+}
+
+type AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobInvocationTriggerPropertiesManualProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesPtrOutput() AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesPtrOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput) Elem() AppJobInvocationTriggerPropertiesManualPropertiesOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesManualProperties) AppJobInvocationTriggerPropertiesManualProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppJobInvocationTriggerPropertiesManualProperties
+		return ret
+	}).(AppJobInvocationTriggerPropertiesManualPropertiesOutput)
+}
+
+// The user who triggered the job
+func (o AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput) User() AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesManualProperties) *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties {
+		if v == nil {
+			return nil
+		}
+		return v.User
+	}).(AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput)
+}
+
+// The user who triggered the job
+type AppJobInvocationTriggerPropertiesManualPropertiesUserProperties struct {
+	Email    *string `pulumi:"email"`
+	FullName *string `pulumi:"fullName"`
+	Uuid     *string `pulumi:"uuid"`
+}
+
+// The user who triggered the job
+type AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobInvocationTriggerPropertiesManualPropertiesUserProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput() AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) *string { return v.Email }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput) FullName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) *string { return v.FullName }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) *string { return v.Uuid }).(pulumi.StringPtrOutput)
+}
+
+type AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobInvocationTriggerPropertiesManualPropertiesUserProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput() AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) Elem() AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) AppJobInvocationTriggerPropertiesManualPropertiesUserProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppJobInvocationTriggerPropertiesManualPropertiesUserProperties
+		return ret
+	}).(AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput)
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Email
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) FullName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FullName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesManualPropertiesUserProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Uuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The schedule for the job
+type AppJobInvocationTriggerPropertiesScheduledProperties struct {
+	Schedule *AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties `pulumi:"schedule"`
+}
+
+// The schedule for the job
+type AppJobInvocationTriggerPropertiesScheduledPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesScheduledPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobInvocationTriggerPropertiesScheduledProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesOutput() AppJobInvocationTriggerPropertiesScheduledPropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesScheduledPropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesOutput) Schedule() AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesScheduledProperties) *AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties {
+		return v.Schedule
+	}).(AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput)
+}
+
+type AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobInvocationTriggerPropertiesScheduledProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput() AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput) Elem() AppJobInvocationTriggerPropertiesScheduledPropertiesOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesScheduledProperties) AppJobInvocationTriggerPropertiesScheduledProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppJobInvocationTriggerPropertiesScheduledProperties
+		return ret
+	}).(AppJobInvocationTriggerPropertiesScheduledPropertiesOutput)
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput) Schedule() AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesScheduledProperties) *AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Schedule
+	}).(AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput)
+}
+
+type AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties struct {
+	// The cron expression defining the schedule
+	Cron *string `pulumi:"cron"`
+	// The time zone for the schedule
+	TimeZone *string `pulumi:"timeZone"`
+}
+
+type AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput() AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput {
+	return o
+}
+
+// The cron expression defining the schedule
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) Cron() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties) *string { return v.Cron }).(pulumi.StringPtrOutput)
+}
+
+// The time zone for the schedule
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) TimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties) *string {
+		return v.TimeZone
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties)(nil)).Elem()
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput() AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) ToAppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutputWithContext(ctx context.Context) AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o
+}
+
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) Elem() AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties) AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties
+		return ret
+	}).(AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput)
+}
+
+// The cron expression defining the schedule
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) Cron() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cron
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time zone for the schedule
+func (o AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) TimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppJobInvocationTriggerPropertiesScheduledPropertiesScheduleProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TimeZone
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppJobInvocations struct {
+	JobInvocations []AppJobInvocation `pulumi:"jobInvocations"`
+	Links          *PageLinks         `pulumi:"links"`
+}
+
 type AppJobSpec struct {
+	Bitbucket *AppsBitbucketSourceSpec `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
 	BuildCommand *string `pulumi:"buildCommand"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath *string `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug *string `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs   []AppVariableDefinition `pulumi:"envs"`
@@ -2929,22 +6363,26 @@ type AppJobSpec struct {
 	Github *AppsGithubSourceSpec   `pulumi:"github"`
 	Gitlab *AppsGitlabSourceSpec   `pulumi:"gitlab"`
 	Image  *AppsImageSourceSpec    `pulumi:"image"`
-	// The amount of instances that this component should be scaled to. Default: 1
+	// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+	Insights *AppInsightsSpec `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 	InstanceCount *int `pulumi:"instanceCount"`
-	// The instance size to use for this component. Default: `basic-xxs`
-	InstanceSizeSlug *AppComponentInstanceBaseInstanceSizeSlug `pulumi:"instanceSizeSlug"`
+	// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+	InstanceSizeSlug *string `pulumi:"instanceSizeSlug"`
 	// - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
 	// - PRE_DEPLOY: Indicates a job that runs before an app deployment.
 	// - POST_DEPLOY: Indicates a job that runs after an app deployment.
 	// - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
-	Kind            *AppJobSpecPropertiesKind    `pulumi:"kind"`
-	LogDestinations *AppLogDestinationDefinition `pulumi:"logDestinations"`
+	Kind *AppJobSpecPropertiesKind `pulumi:"kind"`
+	// A list of configured log forwarding destinations.
+	LogDestinations []AppLogDestinationDefinition `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name *string `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
-	SourceDir *string `pulumi:"sourceDir"`
+	SourceDir   *string                `pulumi:"sourceDir"`
+	Termination *AppJobSpecTermination `pulumi:"termination"`
 }
 
 // Defaults sets the appropriate defaults for AppJobSpec
@@ -2958,10 +6396,6 @@ func (val *AppJobSpec) Defaults() *AppJobSpec {
 	if tmp.InstanceCount == nil {
 		instanceCount_ := 1
 		tmp.InstanceCount = &instanceCount_
-	}
-	if tmp.InstanceSizeSlug == nil {
-		instanceSizeSlug_ := AppComponentInstanceBaseInstanceSizeSlug("basic-xxs")
-		tmp.InstanceSizeSlug = &instanceSizeSlug_
 	}
 	if tmp.Kind == nil {
 		kind_ := AppJobSpecPropertiesKind("UNSPECIFIED")
@@ -2982,11 +6416,12 @@ type AppJobSpecInput interface {
 }
 
 type AppJobSpecArgs struct {
+	Bitbucket AppsBitbucketSourceSpecPtrInput `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
 	BuildCommand pulumi.StringPtrInput `pulumi:"buildCommand"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath pulumi.StringPtrInput `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug pulumi.StringPtrInput `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs   AppVariableDefinitionArrayInput `pulumi:"envs"`
@@ -2994,22 +6429,26 @@ type AppJobSpecArgs struct {
 	Github AppsGithubSourceSpecPtrInput    `pulumi:"github"`
 	Gitlab AppsGitlabSourceSpecPtrInput    `pulumi:"gitlab"`
 	Image  AppsImageSourceSpecPtrInput     `pulumi:"image"`
-	// The amount of instances that this component should be scaled to. Default: 1
+	// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+	Insights AppInsightsSpecPtrInput `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
-	// The instance size to use for this component. Default: `basic-xxs`
-	InstanceSizeSlug AppComponentInstanceBaseInstanceSizeSlugPtrInput `pulumi:"instanceSizeSlug"`
+	// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+	InstanceSizeSlug pulumi.StringPtrInput `pulumi:"instanceSizeSlug"`
 	// - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
 	// - PRE_DEPLOY: Indicates a job that runs before an app deployment.
 	// - POST_DEPLOY: Indicates a job that runs after an app deployment.
 	// - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
-	Kind            AppJobSpecPropertiesKindPtrInput    `pulumi:"kind"`
-	LogDestinations AppLogDestinationDefinitionPtrInput `pulumi:"logDestinations"`
+	Kind AppJobSpecPropertiesKindPtrInput `pulumi:"kind"`
+	// A list of configured log forwarding destinations.
+	LogDestinations AppLogDestinationDefinitionArrayInput `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
-	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
+	SourceDir   pulumi.StringPtrInput         `pulumi:"sourceDir"`
+	Termination AppJobSpecTerminationPtrInput `pulumi:"termination"`
 }
 
 // Defaults sets the appropriate defaults for AppJobSpecArgs
@@ -3021,9 +6460,6 @@ func (val *AppJobSpecArgs) Defaults() *AppJobSpecArgs {
 
 	if tmp.InstanceCount == nil {
 		tmp.InstanceCount = pulumi.IntPtr(1)
-	}
-	if tmp.InstanceSizeSlug == nil {
-		tmp.InstanceSizeSlug = AppComponentInstanceBaseInstanceSizeSlug("basic-xxs")
 	}
 	if tmp.Kind == nil {
 		tmp.Kind = AppJobSpecPropertiesKind("UNSPECIFIED")
@@ -3081,6 +6517,10 @@ func (o AppJobSpecOutput) ToAppJobSpecOutputWithContext(ctx context.Context) App
 	return o
 }
 
+func (o AppJobSpecOutput) Bitbucket() AppsBitbucketSourceSpecPtrOutput {
+	return o.ApplyT(func(v AppJobSpec) *AppsBitbucketSourceSpec { return v.Bitbucket }).(AppsBitbucketSourceSpecPtrOutput)
+}
+
 // An optional build command to run while building this component from source.
 func (o AppJobSpecOutput) BuildCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *string { return v.BuildCommand }).(pulumi.StringPtrOutput)
@@ -3091,7 +6531,7 @@ func (o AppJobSpecOutput) DockerfilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *string { return v.DockerfilePath }).(pulumi.StringPtrOutput)
 }
 
-// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 func (o AppJobSpecOutput) EnvironmentSlug() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *string { return v.EnvironmentSlug }).(pulumi.StringPtrOutput)
 }
@@ -3117,14 +6557,19 @@ func (o AppJobSpecOutput) Image() AppsImageSourceSpecPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *AppsImageSourceSpec { return v.Image }).(AppsImageSourceSpecPtrOutput)
 }
 
-// The amount of instances that this component should be scaled to. Default: 1
+// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+func (o AppJobSpecOutput) Insights() AppInsightsSpecPtrOutput {
+	return o.ApplyT(func(v AppJobSpec) *AppInsightsSpec { return v.Insights }).(AppInsightsSpecPtrOutput)
+}
+
+// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 func (o AppJobSpecOutput) InstanceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *int { return v.InstanceCount }).(pulumi.IntPtrOutput)
 }
 
-// The instance size to use for this component. Default: `basic-xxs`
-func (o AppJobSpecOutput) InstanceSizeSlug() AppComponentInstanceBaseInstanceSizeSlugPtrOutput {
-	return o.ApplyT(func(v AppJobSpec) *AppComponentInstanceBaseInstanceSizeSlug { return v.InstanceSizeSlug }).(AppComponentInstanceBaseInstanceSizeSlugPtrOutput)
+// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+func (o AppJobSpecOutput) InstanceSizeSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppJobSpec) *string { return v.InstanceSizeSlug }).(pulumi.StringPtrOutput)
 }
 
 // - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
@@ -3135,8 +6580,9 @@ func (o AppJobSpecOutput) Kind() AppJobSpecPropertiesKindPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *AppJobSpecPropertiesKind { return v.Kind }).(AppJobSpecPropertiesKindPtrOutput)
 }
 
-func (o AppJobSpecOutput) LogDestinations() AppLogDestinationDefinitionPtrOutput {
-	return o.ApplyT(func(v AppJobSpec) *AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionPtrOutput)
+// A list of configured log forwarding destinations.
+func (o AppJobSpecOutput) LogDestinations() AppLogDestinationDefinitionArrayOutput {
+	return o.ApplyT(func(v AppJobSpec) []AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionArrayOutput)
 }
 
 // The name. Must be unique across all components within the same app.
@@ -3152,6 +6598,10 @@ func (o AppJobSpecOutput) RunCommand() pulumi.StringPtrOutput {
 // An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
 func (o AppJobSpecOutput) SourceDir() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppJobSpec) *string { return v.SourceDir }).(pulumi.StringPtrOutput)
+}
+
+func (o AppJobSpecOutput) Termination() AppJobSpecTerminationPtrOutput {
+	return o.ApplyT(func(v AppJobSpec) *AppJobSpecTermination { return v.Termination }).(AppJobSpecTerminationPtrOutput)
 }
 
 type AppJobSpecArrayOutput struct{ *pulumi.OutputState }
@@ -3172,6 +6622,143 @@ func (o AppJobSpecArrayOutput) Index(i pulumi.IntInput) AppJobSpecOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppJobSpec {
 		return vs[0].([]AppJobSpec)[vs[1].(int)]
 	}).(AppJobSpecOutput)
+}
+
+type AppJobSpecTermination struct {
+	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+	GracePeriodSeconds *int `pulumi:"gracePeriodSeconds"`
+}
+
+// AppJobSpecTerminationInput is an input type that accepts AppJobSpecTerminationArgs and AppJobSpecTerminationOutput values.
+// You can construct a concrete instance of `AppJobSpecTerminationInput` via:
+//
+//	AppJobSpecTerminationArgs{...}
+type AppJobSpecTerminationInput interface {
+	pulumi.Input
+
+	ToAppJobSpecTerminationOutput() AppJobSpecTerminationOutput
+	ToAppJobSpecTerminationOutputWithContext(context.Context) AppJobSpecTerminationOutput
+}
+
+type AppJobSpecTerminationArgs struct {
+	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+	GracePeriodSeconds pulumi.IntPtrInput `pulumi:"gracePeriodSeconds"`
+}
+
+func (AppJobSpecTerminationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobSpecTermination)(nil)).Elem()
+}
+
+func (i AppJobSpecTerminationArgs) ToAppJobSpecTerminationOutput() AppJobSpecTerminationOutput {
+	return i.ToAppJobSpecTerminationOutputWithContext(context.Background())
+}
+
+func (i AppJobSpecTerminationArgs) ToAppJobSpecTerminationOutputWithContext(ctx context.Context) AppJobSpecTerminationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppJobSpecTerminationOutput)
+}
+
+func (i AppJobSpecTerminationArgs) ToAppJobSpecTerminationPtrOutput() AppJobSpecTerminationPtrOutput {
+	return i.ToAppJobSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (i AppJobSpecTerminationArgs) ToAppJobSpecTerminationPtrOutputWithContext(ctx context.Context) AppJobSpecTerminationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppJobSpecTerminationOutput).ToAppJobSpecTerminationPtrOutputWithContext(ctx)
+}
+
+// AppJobSpecTerminationPtrInput is an input type that accepts AppJobSpecTerminationArgs, AppJobSpecTerminationPtr and AppJobSpecTerminationPtrOutput values.
+// You can construct a concrete instance of `AppJobSpecTerminationPtrInput` via:
+//
+//	        AppJobSpecTerminationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppJobSpecTerminationPtrInput interface {
+	pulumi.Input
+
+	ToAppJobSpecTerminationPtrOutput() AppJobSpecTerminationPtrOutput
+	ToAppJobSpecTerminationPtrOutputWithContext(context.Context) AppJobSpecTerminationPtrOutput
+}
+
+type appJobSpecTerminationPtrType AppJobSpecTerminationArgs
+
+func AppJobSpecTerminationPtr(v *AppJobSpecTerminationArgs) AppJobSpecTerminationPtrInput {
+	return (*appJobSpecTerminationPtrType)(v)
+}
+
+func (*appJobSpecTerminationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobSpecTermination)(nil)).Elem()
+}
+
+func (i *appJobSpecTerminationPtrType) ToAppJobSpecTerminationPtrOutput() AppJobSpecTerminationPtrOutput {
+	return i.ToAppJobSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (i *appJobSpecTerminationPtrType) ToAppJobSpecTerminationPtrOutputWithContext(ctx context.Context) AppJobSpecTerminationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppJobSpecTerminationPtrOutput)
+}
+
+type AppJobSpecTerminationOutput struct{ *pulumi.OutputState }
+
+func (AppJobSpecTerminationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppJobSpecTermination)(nil)).Elem()
+}
+
+func (o AppJobSpecTerminationOutput) ToAppJobSpecTerminationOutput() AppJobSpecTerminationOutput {
+	return o
+}
+
+func (o AppJobSpecTerminationOutput) ToAppJobSpecTerminationOutputWithContext(ctx context.Context) AppJobSpecTerminationOutput {
+	return o
+}
+
+func (o AppJobSpecTerminationOutput) ToAppJobSpecTerminationPtrOutput() AppJobSpecTerminationPtrOutput {
+	return o.ToAppJobSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (o AppJobSpecTerminationOutput) ToAppJobSpecTerminationPtrOutputWithContext(ctx context.Context) AppJobSpecTerminationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppJobSpecTermination) *AppJobSpecTermination {
+		return &v
+	}).(AppJobSpecTerminationPtrOutput)
+}
+
+// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+func (o AppJobSpecTerminationOutput) GracePeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppJobSpecTermination) *int { return v.GracePeriodSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AppJobSpecTerminationPtrOutput struct{ *pulumi.OutputState }
+
+func (AppJobSpecTerminationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppJobSpecTermination)(nil)).Elem()
+}
+
+func (o AppJobSpecTerminationPtrOutput) ToAppJobSpecTerminationPtrOutput() AppJobSpecTerminationPtrOutput {
+	return o
+}
+
+func (o AppJobSpecTerminationPtrOutput) ToAppJobSpecTerminationPtrOutputWithContext(ctx context.Context) AppJobSpecTerminationPtrOutput {
+	return o
+}
+
+func (o AppJobSpecTerminationPtrOutput) Elem() AppJobSpecTerminationOutput {
+	return o.ApplyT(func(v *AppJobSpecTermination) AppJobSpecTermination {
+		if v != nil {
+			return *v
+		}
+		var ret AppJobSpecTermination
+		return ret
+	}).(AppJobSpecTerminationOutput)
+}
+
+// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+func (o AppJobSpecTerminationPtrOutput) GracePeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppJobSpecTermination) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GracePeriodSeconds
+	}).(pulumi.IntPtrOutput)
 }
 
 // DataDog configuration.
@@ -3339,8 +6926,21 @@ type AppLogDestinationDefinition struct {
 	// Logtail configuration.
 	Logtail *AppLogDestinationLogtailSpec `pulumi:"logtail"`
 	Name    string                        `pulumi:"name"`
+	// OpenSearch configuration.
+	OpenSearch *AppLogDestinationOpenSearchSpec `pulumi:"openSearch"`
 	// Papertrail configuration.
 	Papertrail *AppLogDestinationPapertrailSpec `pulumi:"papertrail"`
+}
+
+// Defaults sets the appropriate defaults for AppLogDestinationDefinition
+func (val *AppLogDestinationDefinition) Defaults() *AppLogDestinationDefinition {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.OpenSearch = tmp.OpenSearch.Defaults()
+
+	return &tmp
 }
 
 // AppLogDestinationDefinitionInput is an input type that accepts AppLogDestinationDefinitionArgs and AppLogDestinationDefinitionOutput values.
@@ -3360,10 +6960,21 @@ type AppLogDestinationDefinitionArgs struct {
 	// Logtail configuration.
 	Logtail AppLogDestinationLogtailSpecPtrInput `pulumi:"logtail"`
 	Name    pulumi.StringInput                   `pulumi:"name"`
+	// OpenSearch configuration.
+	OpenSearch AppLogDestinationOpenSearchSpecPtrInput `pulumi:"openSearch"`
 	// Papertrail configuration.
 	Papertrail AppLogDestinationPapertrailSpecPtrInput `pulumi:"papertrail"`
 }
 
+// Defaults sets the appropriate defaults for AppLogDestinationDefinitionArgs
+func (val *AppLogDestinationDefinitionArgs) Defaults() *AppLogDestinationDefinitionArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+
+	return &tmp
+}
 func (AppLogDestinationDefinitionArgs) ElementType() reflect.Type {
 	return reflect.TypeOf((*AppLogDestinationDefinition)(nil)).Elem()
 }
@@ -3376,45 +6987,29 @@ func (i AppLogDestinationDefinitionArgs) ToAppLogDestinationDefinitionOutputWith
 	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationDefinitionOutput)
 }
 
-func (i AppLogDestinationDefinitionArgs) ToAppLogDestinationDefinitionPtrOutput() AppLogDestinationDefinitionPtrOutput {
-	return i.ToAppLogDestinationDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (i AppLogDestinationDefinitionArgs) ToAppLogDestinationDefinitionPtrOutputWithContext(ctx context.Context) AppLogDestinationDefinitionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationDefinitionOutput).ToAppLogDestinationDefinitionPtrOutputWithContext(ctx)
-}
-
-// AppLogDestinationDefinitionPtrInput is an input type that accepts AppLogDestinationDefinitionArgs, AppLogDestinationDefinitionPtr and AppLogDestinationDefinitionPtrOutput values.
-// You can construct a concrete instance of `AppLogDestinationDefinitionPtrInput` via:
+// AppLogDestinationDefinitionArrayInput is an input type that accepts AppLogDestinationDefinitionArray and AppLogDestinationDefinitionArrayOutput values.
+// You can construct a concrete instance of `AppLogDestinationDefinitionArrayInput` via:
 //
-//	        AppLogDestinationDefinitionArgs{...}
-//
-//	or:
-//
-//	        nil
-type AppLogDestinationDefinitionPtrInput interface {
+//	AppLogDestinationDefinitionArray{ AppLogDestinationDefinitionArgs{...} }
+type AppLogDestinationDefinitionArrayInput interface {
 	pulumi.Input
 
-	ToAppLogDestinationDefinitionPtrOutput() AppLogDestinationDefinitionPtrOutput
-	ToAppLogDestinationDefinitionPtrOutputWithContext(context.Context) AppLogDestinationDefinitionPtrOutput
+	ToAppLogDestinationDefinitionArrayOutput() AppLogDestinationDefinitionArrayOutput
+	ToAppLogDestinationDefinitionArrayOutputWithContext(context.Context) AppLogDestinationDefinitionArrayOutput
 }
 
-type appLogDestinationDefinitionPtrType AppLogDestinationDefinitionArgs
+type AppLogDestinationDefinitionArray []AppLogDestinationDefinitionInput
 
-func AppLogDestinationDefinitionPtr(v *AppLogDestinationDefinitionArgs) AppLogDestinationDefinitionPtrInput {
-	return (*appLogDestinationDefinitionPtrType)(v)
+func (AppLogDestinationDefinitionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppLogDestinationDefinition)(nil)).Elem()
 }
 
-func (*appLogDestinationDefinitionPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**AppLogDestinationDefinition)(nil)).Elem()
+func (i AppLogDestinationDefinitionArray) ToAppLogDestinationDefinitionArrayOutput() AppLogDestinationDefinitionArrayOutput {
+	return i.ToAppLogDestinationDefinitionArrayOutputWithContext(context.Background())
 }
 
-func (i *appLogDestinationDefinitionPtrType) ToAppLogDestinationDefinitionPtrOutput() AppLogDestinationDefinitionPtrOutput {
-	return i.ToAppLogDestinationDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (i *appLogDestinationDefinitionPtrType) ToAppLogDestinationDefinitionPtrOutputWithContext(ctx context.Context) AppLogDestinationDefinitionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationDefinitionPtrOutput)
+func (i AppLogDestinationDefinitionArray) ToAppLogDestinationDefinitionArrayOutputWithContext(ctx context.Context) AppLogDestinationDefinitionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationDefinitionArrayOutput)
 }
 
 type AppLogDestinationDefinitionOutput struct{ *pulumi.OutputState }
@@ -3431,16 +7026,6 @@ func (o AppLogDestinationDefinitionOutput) ToAppLogDestinationDefinitionOutputWi
 	return o
 }
 
-func (o AppLogDestinationDefinitionOutput) ToAppLogDestinationDefinitionPtrOutput() AppLogDestinationDefinitionPtrOutput {
-	return o.ToAppLogDestinationDefinitionPtrOutputWithContext(context.Background())
-}
-
-func (o AppLogDestinationDefinitionOutput) ToAppLogDestinationDefinitionPtrOutputWithContext(ctx context.Context) AppLogDestinationDefinitionPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppLogDestinationDefinition) *AppLogDestinationDefinition {
-		return &v
-	}).(AppLogDestinationDefinitionPtrOutput)
-}
-
 // DataDog configuration.
 func (o AppLogDestinationDefinitionOutput) Datadog() AppLogDestinationDatadogSpecPtrOutput {
 	return o.ApplyT(func(v AppLogDestinationDefinition) *AppLogDestinationDatadogSpec { return v.Datadog }).(AppLogDestinationDatadogSpecPtrOutput)
@@ -3455,72 +7040,34 @@ func (o AppLogDestinationDefinitionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v AppLogDestinationDefinition) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// OpenSearch configuration.
+func (o AppLogDestinationDefinitionOutput) OpenSearch() AppLogDestinationOpenSearchSpecPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationDefinition) *AppLogDestinationOpenSearchSpec { return v.OpenSearch }).(AppLogDestinationOpenSearchSpecPtrOutput)
+}
+
 // Papertrail configuration.
 func (o AppLogDestinationDefinitionOutput) Papertrail() AppLogDestinationPapertrailSpecPtrOutput {
 	return o.ApplyT(func(v AppLogDestinationDefinition) *AppLogDestinationPapertrailSpec { return v.Papertrail }).(AppLogDestinationPapertrailSpecPtrOutput)
 }
 
-type AppLogDestinationDefinitionPtrOutput struct{ *pulumi.OutputState }
+type AppLogDestinationDefinitionArrayOutput struct{ *pulumi.OutputState }
 
-func (AppLogDestinationDefinitionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**AppLogDestinationDefinition)(nil)).Elem()
+func (AppLogDestinationDefinitionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppLogDestinationDefinition)(nil)).Elem()
 }
 
-func (o AppLogDestinationDefinitionPtrOutput) ToAppLogDestinationDefinitionPtrOutput() AppLogDestinationDefinitionPtrOutput {
+func (o AppLogDestinationDefinitionArrayOutput) ToAppLogDestinationDefinitionArrayOutput() AppLogDestinationDefinitionArrayOutput {
 	return o
 }
 
-func (o AppLogDestinationDefinitionPtrOutput) ToAppLogDestinationDefinitionPtrOutputWithContext(ctx context.Context) AppLogDestinationDefinitionPtrOutput {
+func (o AppLogDestinationDefinitionArrayOutput) ToAppLogDestinationDefinitionArrayOutputWithContext(ctx context.Context) AppLogDestinationDefinitionArrayOutput {
 	return o
 }
 
-func (o AppLogDestinationDefinitionPtrOutput) Elem() AppLogDestinationDefinitionOutput {
-	return o.ApplyT(func(v *AppLogDestinationDefinition) AppLogDestinationDefinition {
-		if v != nil {
-			return *v
-		}
-		var ret AppLogDestinationDefinition
-		return ret
+func (o AppLogDestinationDefinitionArrayOutput) Index(i pulumi.IntInput) AppLogDestinationDefinitionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppLogDestinationDefinition {
+		return vs[0].([]AppLogDestinationDefinition)[vs[1].(int)]
 	}).(AppLogDestinationDefinitionOutput)
-}
-
-// DataDog configuration.
-func (o AppLogDestinationDefinitionPtrOutput) Datadog() AppLogDestinationDatadogSpecPtrOutput {
-	return o.ApplyT(func(v *AppLogDestinationDefinition) *AppLogDestinationDatadogSpec {
-		if v == nil {
-			return nil
-		}
-		return v.Datadog
-	}).(AppLogDestinationDatadogSpecPtrOutput)
-}
-
-// Logtail configuration.
-func (o AppLogDestinationDefinitionPtrOutput) Logtail() AppLogDestinationLogtailSpecPtrOutput {
-	return o.ApplyT(func(v *AppLogDestinationDefinition) *AppLogDestinationLogtailSpec {
-		if v == nil {
-			return nil
-		}
-		return v.Logtail
-	}).(AppLogDestinationLogtailSpecPtrOutput)
-}
-
-func (o AppLogDestinationDefinitionPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppLogDestinationDefinition) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Papertrail configuration.
-func (o AppLogDestinationDefinitionPtrOutput) Papertrail() AppLogDestinationPapertrailSpecPtrOutput {
-	return o.ApplyT(func(v *AppLogDestinationDefinition) *AppLogDestinationPapertrailSpec {
-		if v == nil {
-			return nil
-		}
-		return v.Papertrail
-	}).(AppLogDestinationPapertrailSpecPtrOutput)
 }
 
 // Logtail configuration.
@@ -3660,6 +7207,402 @@ func (o AppLogDestinationLogtailSpecPtrOutput) Token() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Token
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch configuration.
+type AppLogDestinationOpenSearchSpec struct {
+	// Configure Username and/or Password for Basic authentication.
+	BasicAuth *AppLogDestinationOpenSearchSpecBasicAuth `pulumi:"basicAuth"`
+	// The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
+	// Cannot be specified if `endpoint` is also specified.
+	ClusterName *string `pulumi:"clusterName"`
+	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+	// Cannot be specified if `cluster_name` is also specified.
+	Endpoint *string `pulumi:"endpoint"`
+	// The index name to use for the logs. If not set, the default index name is "logs".
+	IndexName *string `pulumi:"indexName"`
+}
+
+// Defaults sets the appropriate defaults for AppLogDestinationOpenSearchSpec
+func (val *AppLogDestinationOpenSearchSpec) Defaults() *AppLogDestinationOpenSearchSpec {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.IndexName == nil {
+		indexName_ := "logs"
+		tmp.IndexName = &indexName_
+	}
+	return &tmp
+}
+
+// AppLogDestinationOpenSearchSpecInput is an input type that accepts AppLogDestinationOpenSearchSpecArgs and AppLogDestinationOpenSearchSpecOutput values.
+// You can construct a concrete instance of `AppLogDestinationOpenSearchSpecInput` via:
+//
+//	AppLogDestinationOpenSearchSpecArgs{...}
+type AppLogDestinationOpenSearchSpecInput interface {
+	pulumi.Input
+
+	ToAppLogDestinationOpenSearchSpecOutput() AppLogDestinationOpenSearchSpecOutput
+	ToAppLogDestinationOpenSearchSpecOutputWithContext(context.Context) AppLogDestinationOpenSearchSpecOutput
+}
+
+// OpenSearch configuration.
+type AppLogDestinationOpenSearchSpecArgs struct {
+	// Configure Username and/or Password for Basic authentication.
+	BasicAuth AppLogDestinationOpenSearchSpecBasicAuthPtrInput `pulumi:"basicAuth"`
+	// The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
+	// Cannot be specified if `endpoint` is also specified.
+	ClusterName pulumi.StringPtrInput `pulumi:"clusterName"`
+	// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+	// Cannot be specified if `cluster_name` is also specified.
+	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
+	// The index name to use for the logs. If not set, the default index name is "logs".
+	IndexName pulumi.StringPtrInput `pulumi:"indexName"`
+}
+
+// Defaults sets the appropriate defaults for AppLogDestinationOpenSearchSpecArgs
+func (val *AppLogDestinationOpenSearchSpecArgs) Defaults() *AppLogDestinationOpenSearchSpecArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.IndexName == nil {
+		tmp.IndexName = pulumi.StringPtr("logs")
+	}
+	return &tmp
+}
+func (AppLogDestinationOpenSearchSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppLogDestinationOpenSearchSpec)(nil)).Elem()
+}
+
+func (i AppLogDestinationOpenSearchSpecArgs) ToAppLogDestinationOpenSearchSpecOutput() AppLogDestinationOpenSearchSpecOutput {
+	return i.ToAppLogDestinationOpenSearchSpecOutputWithContext(context.Background())
+}
+
+func (i AppLogDestinationOpenSearchSpecArgs) ToAppLogDestinationOpenSearchSpecOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationOpenSearchSpecOutput)
+}
+
+func (i AppLogDestinationOpenSearchSpecArgs) ToAppLogDestinationOpenSearchSpecPtrOutput() AppLogDestinationOpenSearchSpecPtrOutput {
+	return i.ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppLogDestinationOpenSearchSpecArgs) ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationOpenSearchSpecOutput).ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(ctx)
+}
+
+// AppLogDestinationOpenSearchSpecPtrInput is an input type that accepts AppLogDestinationOpenSearchSpecArgs, AppLogDestinationOpenSearchSpecPtr and AppLogDestinationOpenSearchSpecPtrOutput values.
+// You can construct a concrete instance of `AppLogDestinationOpenSearchSpecPtrInput` via:
+//
+//	        AppLogDestinationOpenSearchSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppLogDestinationOpenSearchSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppLogDestinationOpenSearchSpecPtrOutput() AppLogDestinationOpenSearchSpecPtrOutput
+	ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(context.Context) AppLogDestinationOpenSearchSpecPtrOutput
+}
+
+type appLogDestinationOpenSearchSpecPtrType AppLogDestinationOpenSearchSpecArgs
+
+func AppLogDestinationOpenSearchSpecPtr(v *AppLogDestinationOpenSearchSpecArgs) AppLogDestinationOpenSearchSpecPtrInput {
+	return (*appLogDestinationOpenSearchSpecPtrType)(v)
+}
+
+func (*appLogDestinationOpenSearchSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppLogDestinationOpenSearchSpec)(nil)).Elem()
+}
+
+func (i *appLogDestinationOpenSearchSpecPtrType) ToAppLogDestinationOpenSearchSpecPtrOutput() AppLogDestinationOpenSearchSpecPtrOutput {
+	return i.ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appLogDestinationOpenSearchSpecPtrType) ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationOpenSearchSpecPtrOutput)
+}
+
+// OpenSearch configuration.
+type AppLogDestinationOpenSearchSpecOutput struct{ *pulumi.OutputState }
+
+func (AppLogDestinationOpenSearchSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppLogDestinationOpenSearchSpec)(nil)).Elem()
+}
+
+func (o AppLogDestinationOpenSearchSpecOutput) ToAppLogDestinationOpenSearchSpecOutput() AppLogDestinationOpenSearchSpecOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecOutput) ToAppLogDestinationOpenSearchSpecOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecOutput) ToAppLogDestinationOpenSearchSpecPtrOutput() AppLogDestinationOpenSearchSpecPtrOutput {
+	return o.ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppLogDestinationOpenSearchSpecOutput) ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppLogDestinationOpenSearchSpec) *AppLogDestinationOpenSearchSpec {
+		return &v
+	}).(AppLogDestinationOpenSearchSpecPtrOutput)
+}
+
+// Configure Username and/or Password for Basic authentication.
+func (o AppLogDestinationOpenSearchSpecOutput) BasicAuth() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationOpenSearchSpec) *AppLogDestinationOpenSearchSpecBasicAuth { return v.BasicAuth }).(AppLogDestinationOpenSearchSpecBasicAuthPtrOutput)
+}
+
+// The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
+// Cannot be specified if `endpoint` is also specified.
+func (o AppLogDestinationOpenSearchSpecOutput) ClusterName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationOpenSearchSpec) *string { return v.ClusterName }).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+// Cannot be specified if `cluster_name` is also specified.
+func (o AppLogDestinationOpenSearchSpecOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationOpenSearchSpec) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
+}
+
+// The index name to use for the logs. If not set, the default index name is "logs".
+func (o AppLogDestinationOpenSearchSpecOutput) IndexName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationOpenSearchSpec) *string { return v.IndexName }).(pulumi.StringPtrOutput)
+}
+
+type AppLogDestinationOpenSearchSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppLogDestinationOpenSearchSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppLogDestinationOpenSearchSpec)(nil)).Elem()
+}
+
+func (o AppLogDestinationOpenSearchSpecPtrOutput) ToAppLogDestinationOpenSearchSpecPtrOutput() AppLogDestinationOpenSearchSpecPtrOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecPtrOutput) ToAppLogDestinationOpenSearchSpecPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecPtrOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecPtrOutput) Elem() AppLogDestinationOpenSearchSpecOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpec) AppLogDestinationOpenSearchSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppLogDestinationOpenSearchSpec
+		return ret
+	}).(AppLogDestinationOpenSearchSpecOutput)
+}
+
+// Configure Username and/or Password for Basic authentication.
+func (o AppLogDestinationOpenSearchSpecPtrOutput) BasicAuth() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpec) *AppLogDestinationOpenSearchSpecBasicAuth {
+		if v == nil {
+			return nil
+		}
+		return v.BasicAuth
+	}).(AppLogDestinationOpenSearchSpecBasicAuthPtrOutput)
+}
+
+// The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
+// Cannot be specified if `endpoint` is also specified.
+func (o AppLogDestinationOpenSearchSpecPtrOutput) ClusterName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterName
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+// Cannot be specified if `cluster_name` is also specified.
+func (o AppLogDestinationOpenSearchSpecPtrOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Endpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+// The index name to use for the logs. If not set, the default index name is "logs".
+func (o AppLogDestinationOpenSearchSpecPtrOutput) IndexName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IndexName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configure Username and/or Password for Basic authentication.
+type AppLogDestinationOpenSearchSpecBasicAuth struct {
+	// Password for user defined in User. Is required when `endpoint` is set.
+	// Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
+	Password *string `pulumi:"password"`
+	// Username to authenticate with. Only required when `endpoint` is set.
+	// Defaults to `doadmin` when `cluster_name` is set.
+	User *string `pulumi:"user"`
+}
+
+// AppLogDestinationOpenSearchSpecBasicAuthInput is an input type that accepts AppLogDestinationOpenSearchSpecBasicAuthArgs and AppLogDestinationOpenSearchSpecBasicAuthOutput values.
+// You can construct a concrete instance of `AppLogDestinationOpenSearchSpecBasicAuthInput` via:
+//
+//	AppLogDestinationOpenSearchSpecBasicAuthArgs{...}
+type AppLogDestinationOpenSearchSpecBasicAuthInput interface {
+	pulumi.Input
+
+	ToAppLogDestinationOpenSearchSpecBasicAuthOutput() AppLogDestinationOpenSearchSpecBasicAuthOutput
+	ToAppLogDestinationOpenSearchSpecBasicAuthOutputWithContext(context.Context) AppLogDestinationOpenSearchSpecBasicAuthOutput
+}
+
+// Configure Username and/or Password for Basic authentication.
+type AppLogDestinationOpenSearchSpecBasicAuthArgs struct {
+	// Password for user defined in User. Is required when `endpoint` is set.
+	// Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Username to authenticate with. Only required when `endpoint` is set.
+	// Defaults to `doadmin` when `cluster_name` is set.
+	User pulumi.StringPtrInput `pulumi:"user"`
+}
+
+func (AppLogDestinationOpenSearchSpecBasicAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppLogDestinationOpenSearchSpecBasicAuth)(nil)).Elem()
+}
+
+func (i AppLogDestinationOpenSearchSpecBasicAuthArgs) ToAppLogDestinationOpenSearchSpecBasicAuthOutput() AppLogDestinationOpenSearchSpecBasicAuthOutput {
+	return i.ToAppLogDestinationOpenSearchSpecBasicAuthOutputWithContext(context.Background())
+}
+
+func (i AppLogDestinationOpenSearchSpecBasicAuthArgs) ToAppLogDestinationOpenSearchSpecBasicAuthOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecBasicAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationOpenSearchSpecBasicAuthOutput)
+}
+
+func (i AppLogDestinationOpenSearchSpecBasicAuthArgs) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutput() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return i.ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(context.Background())
+}
+
+func (i AppLogDestinationOpenSearchSpecBasicAuthArgs) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationOpenSearchSpecBasicAuthOutput).ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(ctx)
+}
+
+// AppLogDestinationOpenSearchSpecBasicAuthPtrInput is an input type that accepts AppLogDestinationOpenSearchSpecBasicAuthArgs, AppLogDestinationOpenSearchSpecBasicAuthPtr and AppLogDestinationOpenSearchSpecBasicAuthPtrOutput values.
+// You can construct a concrete instance of `AppLogDestinationOpenSearchSpecBasicAuthPtrInput` via:
+//
+//	        AppLogDestinationOpenSearchSpecBasicAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppLogDestinationOpenSearchSpecBasicAuthPtrInput interface {
+	pulumi.Input
+
+	ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutput() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput
+	ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(context.Context) AppLogDestinationOpenSearchSpecBasicAuthPtrOutput
+}
+
+type appLogDestinationOpenSearchSpecBasicAuthPtrType AppLogDestinationOpenSearchSpecBasicAuthArgs
+
+func AppLogDestinationOpenSearchSpecBasicAuthPtr(v *AppLogDestinationOpenSearchSpecBasicAuthArgs) AppLogDestinationOpenSearchSpecBasicAuthPtrInput {
+	return (*appLogDestinationOpenSearchSpecBasicAuthPtrType)(v)
+}
+
+func (*appLogDestinationOpenSearchSpecBasicAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppLogDestinationOpenSearchSpecBasicAuth)(nil)).Elem()
+}
+
+func (i *appLogDestinationOpenSearchSpecBasicAuthPtrType) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutput() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return i.ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *appLogDestinationOpenSearchSpecBasicAuthPtrType) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppLogDestinationOpenSearchSpecBasicAuthPtrOutput)
+}
+
+// Configure Username and/or Password for Basic authentication.
+type AppLogDestinationOpenSearchSpecBasicAuthOutput struct{ *pulumi.OutputState }
+
+func (AppLogDestinationOpenSearchSpecBasicAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppLogDestinationOpenSearchSpecBasicAuth)(nil)).Elem()
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthOutput) ToAppLogDestinationOpenSearchSpecBasicAuthOutput() AppLogDestinationOpenSearchSpecBasicAuthOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthOutput) ToAppLogDestinationOpenSearchSpecBasicAuthOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecBasicAuthOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthOutput) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutput() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return o.ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(context.Background())
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthOutput) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppLogDestinationOpenSearchSpecBasicAuth) *AppLogDestinationOpenSearchSpecBasicAuth {
+		return &v
+	}).(AppLogDestinationOpenSearchSpecBasicAuthPtrOutput)
+}
+
+// Password for user defined in User. Is required when `endpoint` is set.
+// Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
+func (o AppLogDestinationOpenSearchSpecBasicAuthOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationOpenSearchSpecBasicAuth) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Username to authenticate with. Only required when `endpoint` is set.
+// Defaults to `doadmin` when `cluster_name` is set.
+func (o AppLogDestinationOpenSearchSpecBasicAuthOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppLogDestinationOpenSearchSpecBasicAuth) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+type AppLogDestinationOpenSearchSpecBasicAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (AppLogDestinationOpenSearchSpecBasicAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppLogDestinationOpenSearchSpecBasicAuth)(nil)).Elem()
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthPtrOutput) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutput() AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthPtrOutput) ToAppLogDestinationOpenSearchSpecBasicAuthPtrOutputWithContext(ctx context.Context) AppLogDestinationOpenSearchSpecBasicAuthPtrOutput {
+	return o
+}
+
+func (o AppLogDestinationOpenSearchSpecBasicAuthPtrOutput) Elem() AppLogDestinationOpenSearchSpecBasicAuthOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpecBasicAuth) AppLogDestinationOpenSearchSpecBasicAuth {
+		if v != nil {
+			return *v
+		}
+		var ret AppLogDestinationOpenSearchSpecBasicAuth
+		return ret
+	}).(AppLogDestinationOpenSearchSpecBasicAuthOutput)
+}
+
+// Password for user defined in User. Is required when `endpoint` is set.
+// Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
+func (o AppLogDestinationOpenSearchSpecBasicAuthPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpecBasicAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username to authenticate with. Only required when `endpoint` is set.
+// Defaults to `doadmin` when `cluster_name` is set.
+func (o AppLogDestinationOpenSearchSpecBasicAuthPtrOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppLogDestinationOpenSearchSpecBasicAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.User
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -3803,6 +7746,184 @@ func (o AppLogDestinationPapertrailSpecPtrOutput) Endpoint() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
+// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+type AppMaintenanceSpec struct {
+	// Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+	Archive *bool `pulumi:"archive"`
+	// Indicates whether maintenance mode should be enabled for the app.
+	Enabled *bool `pulumi:"enabled"`
+	// A custom offline page to display when maintenance mode is enabled or the app is archived.
+	OfflinePageUrl *string `pulumi:"offlinePageUrl"`
+}
+
+// AppMaintenanceSpecInput is an input type that accepts AppMaintenanceSpecArgs and AppMaintenanceSpecOutput values.
+// You can construct a concrete instance of `AppMaintenanceSpecInput` via:
+//
+//	AppMaintenanceSpecArgs{...}
+type AppMaintenanceSpecInput interface {
+	pulumi.Input
+
+	ToAppMaintenanceSpecOutput() AppMaintenanceSpecOutput
+	ToAppMaintenanceSpecOutputWithContext(context.Context) AppMaintenanceSpecOutput
+}
+
+// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+type AppMaintenanceSpecArgs struct {
+	// Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+	Archive pulumi.BoolPtrInput `pulumi:"archive"`
+	// Indicates whether maintenance mode should be enabled for the app.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// A custom offline page to display when maintenance mode is enabled or the app is archived.
+	OfflinePageUrl pulumi.StringPtrInput `pulumi:"offlinePageUrl"`
+}
+
+func (AppMaintenanceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppMaintenanceSpec)(nil)).Elem()
+}
+
+func (i AppMaintenanceSpecArgs) ToAppMaintenanceSpecOutput() AppMaintenanceSpecOutput {
+	return i.ToAppMaintenanceSpecOutputWithContext(context.Background())
+}
+
+func (i AppMaintenanceSpecArgs) ToAppMaintenanceSpecOutputWithContext(ctx context.Context) AppMaintenanceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppMaintenanceSpecOutput)
+}
+
+func (i AppMaintenanceSpecArgs) ToAppMaintenanceSpecPtrOutput() AppMaintenanceSpecPtrOutput {
+	return i.ToAppMaintenanceSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppMaintenanceSpecArgs) ToAppMaintenanceSpecPtrOutputWithContext(ctx context.Context) AppMaintenanceSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppMaintenanceSpecOutput).ToAppMaintenanceSpecPtrOutputWithContext(ctx)
+}
+
+// AppMaintenanceSpecPtrInput is an input type that accepts AppMaintenanceSpecArgs, AppMaintenanceSpecPtr and AppMaintenanceSpecPtrOutput values.
+// You can construct a concrete instance of `AppMaintenanceSpecPtrInput` via:
+//
+//	        AppMaintenanceSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppMaintenanceSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppMaintenanceSpecPtrOutput() AppMaintenanceSpecPtrOutput
+	ToAppMaintenanceSpecPtrOutputWithContext(context.Context) AppMaintenanceSpecPtrOutput
+}
+
+type appMaintenanceSpecPtrType AppMaintenanceSpecArgs
+
+func AppMaintenanceSpecPtr(v *AppMaintenanceSpecArgs) AppMaintenanceSpecPtrInput {
+	return (*appMaintenanceSpecPtrType)(v)
+}
+
+func (*appMaintenanceSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppMaintenanceSpec)(nil)).Elem()
+}
+
+func (i *appMaintenanceSpecPtrType) ToAppMaintenanceSpecPtrOutput() AppMaintenanceSpecPtrOutput {
+	return i.ToAppMaintenanceSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appMaintenanceSpecPtrType) ToAppMaintenanceSpecPtrOutputWithContext(ctx context.Context) AppMaintenanceSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppMaintenanceSpecPtrOutput)
+}
+
+// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+type AppMaintenanceSpecOutput struct{ *pulumi.OutputState }
+
+func (AppMaintenanceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppMaintenanceSpec)(nil)).Elem()
+}
+
+func (o AppMaintenanceSpecOutput) ToAppMaintenanceSpecOutput() AppMaintenanceSpecOutput {
+	return o
+}
+
+func (o AppMaintenanceSpecOutput) ToAppMaintenanceSpecOutputWithContext(ctx context.Context) AppMaintenanceSpecOutput {
+	return o
+}
+
+func (o AppMaintenanceSpecOutput) ToAppMaintenanceSpecPtrOutput() AppMaintenanceSpecPtrOutput {
+	return o.ToAppMaintenanceSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppMaintenanceSpecOutput) ToAppMaintenanceSpecPtrOutputWithContext(ctx context.Context) AppMaintenanceSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppMaintenanceSpec) *AppMaintenanceSpec {
+		return &v
+	}).(AppMaintenanceSpecPtrOutput)
+}
+
+// Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+func (o AppMaintenanceSpecOutput) Archive() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppMaintenanceSpec) *bool { return v.Archive }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether maintenance mode should be enabled for the app.
+func (o AppMaintenanceSpecOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppMaintenanceSpec) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// A custom offline page to display when maintenance mode is enabled or the app is archived.
+func (o AppMaintenanceSpecOutput) OfflinePageUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppMaintenanceSpec) *string { return v.OfflinePageUrl }).(pulumi.StringPtrOutput)
+}
+
+type AppMaintenanceSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppMaintenanceSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppMaintenanceSpec)(nil)).Elem()
+}
+
+func (o AppMaintenanceSpecPtrOutput) ToAppMaintenanceSpecPtrOutput() AppMaintenanceSpecPtrOutput {
+	return o
+}
+
+func (o AppMaintenanceSpecPtrOutput) ToAppMaintenanceSpecPtrOutputWithContext(ctx context.Context) AppMaintenanceSpecPtrOutput {
+	return o
+}
+
+func (o AppMaintenanceSpecPtrOutput) Elem() AppMaintenanceSpecOutput {
+	return o.ApplyT(func(v *AppMaintenanceSpec) AppMaintenanceSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppMaintenanceSpec
+		return ret
+	}).(AppMaintenanceSpecOutput)
+}
+
+// Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+func (o AppMaintenanceSpecPtrOutput) Archive() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppMaintenanceSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Archive
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether maintenance mode should be enabled for the app.
+func (o AppMaintenanceSpecPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppMaintenanceSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A custom offline page to display when maintenance mode is enabled or the app is archived.
+func (o AppMaintenanceSpecPtrOutput) OfflinePageUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppMaintenanceSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OfflinePageUrl
+	}).(pulumi.StringPtrOutput)
+}
+
 type AppMetricsBandwidthUsage struct {
 	// A list of bandwidth usage details by app.
 	AppBandwidthUsage []AppMetricsBandwidthUsageDetails `pulumi:"appBandwidthUsage"`
@@ -3892,6 +8013,8 @@ func (val *AppPendingDeployment) Defaults() *AppPendingDeployment {
 		phase_ := AppsDeploymentPhase("UNKNOWN")
 		tmp.Phase = &phase_
 	}
+	tmp.Spec = tmp.Spec.Defaults()
+
 	return &tmp
 }
 
@@ -4159,6 +8282,8 @@ func (val *AppPinnedDeployment) Defaults() *AppPinnedDeployment {
 		phase_ := AppsDeploymentPhase("UNKNOWN")
 		tmp.Phase = &phase_
 	}
+	tmp.Spec = tmp.Spec.Defaults()
+
 	return &tmp
 }
 
@@ -4397,12 +8522,154 @@ func (o AppPinnedDeploymentPtrOutput) Workers() AppsDeploymentWorkerArrayOutput 
 	}).(AppsDeploymentWorkerArrayOutput)
 }
 
+// Query params for the API request.
+type AppPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AppPutQueryParamsInput is an input type that accepts AppPutQueryParamsArgs and AppPutQueryParamsOutput values.
+// You can construct a concrete instance of `AppPutQueryParamsInput` via:
+//
+//	AppPutQueryParamsArgs{...}
+type AppPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppPutQueryParamsOutput() AppPutQueryParamsOutput
+	ToAppPutQueryParamsOutputWithContext(context.Context) AppPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AppPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppPutQueryParams)(nil)).Elem()
+}
+
+func (i AppPutQueryParamsArgs) ToAppPutQueryParamsOutput() AppPutQueryParamsOutput {
+	return i.ToAppPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppPutQueryParamsArgs) ToAppPutQueryParamsOutputWithContext(ctx context.Context) AppPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppPutQueryParamsOutput)
+}
+
+func (i AppPutQueryParamsArgs) ToAppPutQueryParamsPtrOutput() AppPutQueryParamsPtrOutput {
+	return i.ToAppPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppPutQueryParamsArgs) ToAppPutQueryParamsPtrOutputWithContext(ctx context.Context) AppPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppPutQueryParamsOutput).ToAppPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppPutQueryParamsPtrInput is an input type that accepts AppPutQueryParamsArgs, AppPutQueryParamsPtr and AppPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppPutQueryParamsPtrInput` via:
+//
+//	        AppPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppPutQueryParamsPtrOutput() AppPutQueryParamsPtrOutput
+	ToAppPutQueryParamsPtrOutputWithContext(context.Context) AppPutQueryParamsPtrOutput
+}
+
+type appPutQueryParamsPtrType AppPutQueryParamsArgs
+
+func AppPutQueryParamsPtr(v *AppPutQueryParamsArgs) AppPutQueryParamsPtrInput {
+	return (*appPutQueryParamsPtrType)(v)
+}
+
+func (*appPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppPutQueryParams)(nil)).Elem()
+}
+
+func (i *appPutQueryParamsPtrType) ToAppPutQueryParamsPtrOutput() AppPutQueryParamsPtrOutput {
+	return i.ToAppPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appPutQueryParamsPtrType) ToAppPutQueryParamsPtrOutputWithContext(ctx context.Context) AppPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppPutQueryParams)(nil)).Elem()
+}
+
+func (o AppPutQueryParamsOutput) ToAppPutQueryParamsOutput() AppPutQueryParamsOutput {
+	return o
+}
+
+func (o AppPutQueryParamsOutput) ToAppPutQueryParamsOutputWithContext(ctx context.Context) AppPutQueryParamsOutput {
+	return o
+}
+
+func (o AppPutQueryParamsOutput) ToAppPutQueryParamsPtrOutput() AppPutQueryParamsPtrOutput {
+	return o.ToAppPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppPutQueryParamsOutput) ToAppPutQueryParamsPtrOutputWithContext(ctx context.Context) AppPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppPutQueryParams) *AppPutQueryParams {
+		return &v
+	}).(AppPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AppPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppPutQueryParams)(nil)).Elem()
+}
+
+func (o AppPutQueryParamsPtrOutput) ToAppPutQueryParamsPtrOutput() AppPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppPutQueryParamsPtrOutput) ToAppPutQueryParamsPtrOutputWithContext(ctx context.Context) AppPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppPutQueryParamsPtrOutput) Elem() AppPutQueryParamsOutput {
+	return o.ApplyT(func(v *AppPutQueryParams) AppPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppPutQueryParams
+		return ret
+	}).(AppPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for each of the operations of the resource.
 type AppQueryParams struct {
 	// Query params for the create operation.
 	Create *AppCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *AppDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *AppPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *AppReadQueryParams `pulumi:"read"`
 }
@@ -4424,6 +8691,8 @@ type AppQueryParamsArgs struct {
 	Create AppCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete AppDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put AppPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read AppReadQueryParamsPtrInput `pulumi:"read"`
 }
@@ -4516,6 +8785,11 @@ func (o AppQueryParamsOutput) Delete() AppDeleteQueryParamsPtrOutput {
 	return o.ApplyT(func(v AppQueryParams) *AppDeleteQueryParams { return v.Delete }).(AppDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o AppQueryParamsOutput) Put() AppPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppQueryParams) *AppPutQueryParams { return v.Put }).(AppPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o AppQueryParamsOutput) Read() AppReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v AppQueryParams) *AppReadQueryParams { return v.Read }).(AppReadQueryParamsPtrOutput)
@@ -4563,6 +8837,16 @@ func (o AppQueryParamsPtrOutput) Delete() AppDeleteQueryParamsPtrOutput {
 		}
 		return v.Delete
 	}).(AppDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o AppQueryParamsPtrOutput) Put() AppPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppQueryParams) *AppPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(AppPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -4831,7 +9115,7 @@ func (o AppRollbackValidationConditionArrayOutput) Index(i pulumi.IntInput) AppR
 }
 
 type AppRouteSpec struct {
-	// An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+	// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
 	Path *string `pulumi:"path"`
 	// An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
 	PreservePathPrefix *bool `pulumi:"preservePathPrefix"`
@@ -4849,7 +9133,7 @@ type AppRouteSpecInput interface {
 }
 
 type AppRouteSpecArgs struct {
-	// An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+	// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
 	Path pulumi.StringPtrInput `pulumi:"path"`
 	// An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
 	PreservePathPrefix pulumi.BoolPtrInput `pulumi:"preservePathPrefix"`
@@ -4906,7 +9190,7 @@ func (o AppRouteSpecOutput) ToAppRouteSpecOutputWithContext(ctx context.Context)
 	return o
 }
 
-// An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
 func (o AppRouteSpecOutput) Path() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppRouteSpec) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
@@ -4937,12 +9221,14 @@ func (o AppRouteSpecArrayOutput) Index(i pulumi.IntInput) AppRouteSpecOutput {
 }
 
 type AppServiceSpec struct {
+	Autoscaling *AppAutoscalingSpecService `pulumi:"autoscaling"`
+	Bitbucket   *AppsBitbucketSourceSpec   `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
-	BuildCommand *string         `pulumi:"buildCommand"`
-	Cors         *AppsCorsPolicy `pulumi:"cors"`
+	BuildCommand *string                       `pulumi:"buildCommand"`
+	Cors         *AppServiceSpecPropertiesCors `pulumi:"cors"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath *string `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug *string `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs        []AppVariableDefinition    `pulumi:"envs"`
@@ -4954,21 +9240,31 @@ type AppServiceSpec struct {
 	// If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.
 	HttpPort *int                 `pulumi:"httpPort"`
 	Image    *AppsImageSourceSpec `pulumi:"image"`
-	// The amount of instances that this component should be scaled to. Default: 1
+	// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+	Insights *AppInsightsSpec `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 	InstanceCount *int `pulumi:"instanceCount"`
-	// The instance size to use for this component. Default: `basic-xxs`
-	InstanceSizeSlug *AppComponentInstanceBaseInstanceSizeSlug `pulumi:"instanceSizeSlug"`
+	// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+	InstanceSizeSlug *string `pulumi:"instanceSizeSlug"`
 	// The ports on which this service will listen for internal traffic.
-	InternalPorts   []int                        `pulumi:"internalPorts"`
-	LogDestinations *AppLogDestinationDefinition `pulumi:"logDestinations"`
+	InternalPorts       []int               `pulumi:"internalPorts"`
+	LivenessHealthCheck *AppHealthCheckSpec `pulumi:"livenessHealthCheck"`
+	// A list of configured log forwarding destinations.
+	LogDestinations []AppLogDestinationDefinition `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name *string `pulumi:"name"`
-	// A list of HTTP routes that should be routed to this component.
+	// The protocol which the service uses to serve traffic on the http_port.
+	//
+	// - `HTTP`: The app is serving the HTTP protocol. Default.
+	// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+	Protocol *AppServiceSpecPropertiesProtocol `pulumi:"protocol"`
+	// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 	Routes []AppRouteSpec `pulumi:"routes"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
-	SourceDir *string `pulumi:"sourceDir"`
+	SourceDir   *string                    `pulumi:"sourceDir"`
+	Termination *AppServiceSpecTermination `pulumi:"termination"`
 }
 
 // Defaults sets the appropriate defaults for AppServiceSpec
@@ -4982,10 +9278,6 @@ func (val *AppServiceSpec) Defaults() *AppServiceSpec {
 	if tmp.InstanceCount == nil {
 		instanceCount_ := 1
 		tmp.InstanceCount = &instanceCount_
-	}
-	if tmp.InstanceSizeSlug == nil {
-		instanceSizeSlug_ := AppComponentInstanceBaseInstanceSizeSlug("basic-xxs")
-		tmp.InstanceSizeSlug = &instanceSizeSlug_
 	}
 	return &tmp
 }
@@ -5002,12 +9294,14 @@ type AppServiceSpecInput interface {
 }
 
 type AppServiceSpecArgs struct {
+	Autoscaling AppAutoscalingSpecServicePtrInput `pulumi:"autoscaling"`
+	Bitbucket   AppsBitbucketSourceSpecPtrInput   `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
-	BuildCommand pulumi.StringPtrInput  `pulumi:"buildCommand"`
-	Cors         AppsCorsPolicyPtrInput `pulumi:"cors"`
+	BuildCommand pulumi.StringPtrInput                `pulumi:"buildCommand"`
+	Cors         AppServiceSpecPropertiesCorsPtrInput `pulumi:"cors"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath pulumi.StringPtrInput `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug pulumi.StringPtrInput `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs        AppVariableDefinitionArrayInput   `pulumi:"envs"`
@@ -5019,21 +9313,31 @@ type AppServiceSpecArgs struct {
 	// If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.
 	HttpPort pulumi.IntPtrInput          `pulumi:"httpPort"`
 	Image    AppsImageSourceSpecPtrInput `pulumi:"image"`
-	// The amount of instances that this component should be scaled to. Default: 1
+	// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+	Insights AppInsightsSpecPtrInput `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
-	// The instance size to use for this component. Default: `basic-xxs`
-	InstanceSizeSlug AppComponentInstanceBaseInstanceSizeSlugPtrInput `pulumi:"instanceSizeSlug"`
+	// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+	InstanceSizeSlug pulumi.StringPtrInput `pulumi:"instanceSizeSlug"`
 	// The ports on which this service will listen for internal traffic.
-	InternalPorts   pulumi.IntArrayInput                `pulumi:"internalPorts"`
-	LogDestinations AppLogDestinationDefinitionPtrInput `pulumi:"logDestinations"`
+	InternalPorts       pulumi.IntArrayInput       `pulumi:"internalPorts"`
+	LivenessHealthCheck AppHealthCheckSpecPtrInput `pulumi:"livenessHealthCheck"`
+	// A list of configured log forwarding destinations.
+	LogDestinations AppLogDestinationDefinitionArrayInput `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// A list of HTTP routes that should be routed to this component.
+	// The protocol which the service uses to serve traffic on the http_port.
+	//
+	// - `HTTP`: The app is serving the HTTP protocol. Default.
+	// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+	Protocol AppServiceSpecPropertiesProtocolPtrInput `pulumi:"protocol"`
+	// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 	Routes AppRouteSpecArrayInput `pulumi:"routes"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
-	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
+	SourceDir   pulumi.StringPtrInput             `pulumi:"sourceDir"`
+	Termination AppServiceSpecTerminationPtrInput `pulumi:"termination"`
 }
 
 // Defaults sets the appropriate defaults for AppServiceSpecArgs
@@ -5045,9 +9349,6 @@ func (val *AppServiceSpecArgs) Defaults() *AppServiceSpecArgs {
 
 	if tmp.InstanceCount == nil {
 		tmp.InstanceCount = pulumi.IntPtr(1)
-	}
-	if tmp.InstanceSizeSlug == nil {
-		tmp.InstanceSizeSlug = AppComponentInstanceBaseInstanceSizeSlug("basic-xxs")
 	}
 	return &tmp
 }
@@ -5102,13 +9403,21 @@ func (o AppServiceSpecOutput) ToAppServiceSpecOutputWithContext(ctx context.Cont
 	return o
 }
 
+func (o AppServiceSpecOutput) Autoscaling() AppAutoscalingSpecServicePtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppAutoscalingSpecService { return v.Autoscaling }).(AppAutoscalingSpecServicePtrOutput)
+}
+
+func (o AppServiceSpecOutput) Bitbucket() AppsBitbucketSourceSpecPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppsBitbucketSourceSpec { return v.Bitbucket }).(AppsBitbucketSourceSpecPtrOutput)
+}
+
 // An optional build command to run while building this component from source.
 func (o AppServiceSpecOutput) BuildCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *string { return v.BuildCommand }).(pulumi.StringPtrOutput)
 }
 
-func (o AppServiceSpecOutput) Cors() AppsCorsPolicyPtrOutput {
-	return o.ApplyT(func(v AppServiceSpec) *AppsCorsPolicy { return v.Cors }).(AppsCorsPolicyPtrOutput)
+func (o AppServiceSpecOutput) Cors() AppServiceSpecPropertiesCorsPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppServiceSpecPropertiesCors { return v.Cors }).(AppServiceSpecPropertiesCorsPtrOutput)
 }
 
 // The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -5116,7 +9425,7 @@ func (o AppServiceSpecOutput) DockerfilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *string { return v.DockerfilePath }).(pulumi.StringPtrOutput)
 }
 
-// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 func (o AppServiceSpecOutput) EnvironmentSlug() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *string { return v.EnvironmentSlug }).(pulumi.StringPtrOutput)
 }
@@ -5152,14 +9461,19 @@ func (o AppServiceSpecOutput) Image() AppsImageSourceSpecPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *AppsImageSourceSpec { return v.Image }).(AppsImageSourceSpecPtrOutput)
 }
 
-// The amount of instances that this component should be scaled to. Default: 1
+// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+func (o AppServiceSpecOutput) Insights() AppInsightsSpecPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppInsightsSpec { return v.Insights }).(AppInsightsSpecPtrOutput)
+}
+
+// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 func (o AppServiceSpecOutput) InstanceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *int { return v.InstanceCount }).(pulumi.IntPtrOutput)
 }
 
-// The instance size to use for this component. Default: `basic-xxs`
-func (o AppServiceSpecOutput) InstanceSizeSlug() AppComponentInstanceBaseInstanceSizeSlugPtrOutput {
-	return o.ApplyT(func(v AppServiceSpec) *AppComponentInstanceBaseInstanceSizeSlug { return v.InstanceSizeSlug }).(AppComponentInstanceBaseInstanceSizeSlugPtrOutput)
+// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+func (o AppServiceSpecOutput) InstanceSizeSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *string { return v.InstanceSizeSlug }).(pulumi.StringPtrOutput)
 }
 
 // The ports on which this service will listen for internal traffic.
@@ -5167,8 +9481,13 @@ func (o AppServiceSpecOutput) InternalPorts() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v AppServiceSpec) []int { return v.InternalPorts }).(pulumi.IntArrayOutput)
 }
 
-func (o AppServiceSpecOutput) LogDestinations() AppLogDestinationDefinitionPtrOutput {
-	return o.ApplyT(func(v AppServiceSpec) *AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionPtrOutput)
+func (o AppServiceSpecOutput) LivenessHealthCheck() AppHealthCheckSpecPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppHealthCheckSpec { return v.LivenessHealthCheck }).(AppHealthCheckSpecPtrOutput)
+}
+
+// A list of configured log forwarding destinations.
+func (o AppServiceSpecOutput) LogDestinations() AppLogDestinationDefinitionArrayOutput {
+	return o.ApplyT(func(v AppServiceSpec) []AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionArrayOutput)
 }
 
 // The name. Must be unique across all components within the same app.
@@ -5176,7 +9495,15 @@ func (o AppServiceSpecOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// A list of HTTP routes that should be routed to this component.
+// The protocol which the service uses to serve traffic on the http_port.
+//
+// - `HTTP`: The app is serving the HTTP protocol. Default.
+// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+func (o AppServiceSpecOutput) Protocol() AppServiceSpecPropertiesProtocolPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppServiceSpecPropertiesProtocol { return v.Protocol }).(AppServiceSpecPropertiesProtocolPtrOutput)
+}
+
+// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 func (o AppServiceSpecOutput) Routes() AppRouteSpecArrayOutput {
 	return o.ApplyT(func(v AppServiceSpec) []AppRouteSpec { return v.Routes }).(AppRouteSpecArrayOutput)
 }
@@ -5189,6 +9516,10 @@ func (o AppServiceSpecOutput) RunCommand() pulumi.StringPtrOutput {
 // An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
 func (o AppServiceSpecOutput) SourceDir() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppServiceSpec) *string { return v.SourceDir }).(pulumi.StringPtrOutput)
+}
+
+func (o AppServiceSpecOutput) Termination() AppServiceSpecTerminationPtrOutput {
+	return o.ApplyT(func(v AppServiceSpec) *AppServiceSpecTermination { return v.Termination }).(AppServiceSpecTerminationPtrOutput)
 }
 
 type AppServiceSpecArrayOutput struct{ *pulumi.OutputState }
@@ -5462,19 +9793,420 @@ func (o AppServiceSpecHealthCheckPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
+type AppServiceSpecPropertiesCors struct {
+	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+	AllowCredentials *bool `pulumi:"allowCredentials"`
+	// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+	AllowHeaders []string `pulumi:"allowHeaders"`
+	// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+	AllowMethods []string `pulumi:"allowMethods"`
+	// The set of allowed CORS origins.
+	AllowOrigins []AppsStringMatch `pulumi:"allowOrigins"`
+	// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+	MaxAge *string `pulumi:"maxAge"`
+}
+
+// AppServiceSpecPropertiesCorsInput is an input type that accepts AppServiceSpecPropertiesCorsArgs and AppServiceSpecPropertiesCorsOutput values.
+// You can construct a concrete instance of `AppServiceSpecPropertiesCorsInput` via:
+//
+//	AppServiceSpecPropertiesCorsArgs{...}
+type AppServiceSpecPropertiesCorsInput interface {
+	pulumi.Input
+
+	ToAppServiceSpecPropertiesCorsOutput() AppServiceSpecPropertiesCorsOutput
+	ToAppServiceSpecPropertiesCorsOutputWithContext(context.Context) AppServiceSpecPropertiesCorsOutput
+}
+
+type AppServiceSpecPropertiesCorsArgs struct {
+	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+	AllowCredentials pulumi.BoolPtrInput `pulumi:"allowCredentials"`
+	// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+	AllowHeaders pulumi.StringArrayInput `pulumi:"allowHeaders"`
+	// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+	AllowMethods pulumi.StringArrayInput `pulumi:"allowMethods"`
+	// The set of allowed CORS origins.
+	AllowOrigins AppsStringMatchArrayInput `pulumi:"allowOrigins"`
+	// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+	MaxAge pulumi.StringPtrInput `pulumi:"maxAge"`
+}
+
+func (AppServiceSpecPropertiesCorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSpecPropertiesCors)(nil)).Elem()
+}
+
+func (i AppServiceSpecPropertiesCorsArgs) ToAppServiceSpecPropertiesCorsOutput() AppServiceSpecPropertiesCorsOutput {
+	return i.ToAppServiceSpecPropertiesCorsOutputWithContext(context.Background())
+}
+
+func (i AppServiceSpecPropertiesCorsArgs) ToAppServiceSpecPropertiesCorsOutputWithContext(ctx context.Context) AppServiceSpecPropertiesCorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSpecPropertiesCorsOutput)
+}
+
+func (i AppServiceSpecPropertiesCorsArgs) ToAppServiceSpecPropertiesCorsPtrOutput() AppServiceSpecPropertiesCorsPtrOutput {
+	return i.ToAppServiceSpecPropertiesCorsPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSpecPropertiesCorsArgs) ToAppServiceSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppServiceSpecPropertiesCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSpecPropertiesCorsOutput).ToAppServiceSpecPropertiesCorsPtrOutputWithContext(ctx)
+}
+
+// AppServiceSpecPropertiesCorsPtrInput is an input type that accepts AppServiceSpecPropertiesCorsArgs, AppServiceSpecPropertiesCorsPtr and AppServiceSpecPropertiesCorsPtrOutput values.
+// You can construct a concrete instance of `AppServiceSpecPropertiesCorsPtrInput` via:
+//
+//	        AppServiceSpecPropertiesCorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSpecPropertiesCorsPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSpecPropertiesCorsPtrOutput() AppServiceSpecPropertiesCorsPtrOutput
+	ToAppServiceSpecPropertiesCorsPtrOutputWithContext(context.Context) AppServiceSpecPropertiesCorsPtrOutput
+}
+
+type appServiceSpecPropertiesCorsPtrType AppServiceSpecPropertiesCorsArgs
+
+func AppServiceSpecPropertiesCorsPtr(v *AppServiceSpecPropertiesCorsArgs) AppServiceSpecPropertiesCorsPtrInput {
+	return (*appServiceSpecPropertiesCorsPtrType)(v)
+}
+
+func (*appServiceSpecPropertiesCorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSpecPropertiesCors)(nil)).Elem()
+}
+
+func (i *appServiceSpecPropertiesCorsPtrType) ToAppServiceSpecPropertiesCorsPtrOutput() AppServiceSpecPropertiesCorsPtrOutput {
+	return i.ToAppServiceSpecPropertiesCorsPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSpecPropertiesCorsPtrType) ToAppServiceSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppServiceSpecPropertiesCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSpecPropertiesCorsPtrOutput)
+}
+
+type AppServiceSpecPropertiesCorsOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSpecPropertiesCorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSpecPropertiesCors)(nil)).Elem()
+}
+
+func (o AppServiceSpecPropertiesCorsOutput) ToAppServiceSpecPropertiesCorsOutput() AppServiceSpecPropertiesCorsOutput {
+	return o
+}
+
+func (o AppServiceSpecPropertiesCorsOutput) ToAppServiceSpecPropertiesCorsOutputWithContext(ctx context.Context) AppServiceSpecPropertiesCorsOutput {
+	return o
+}
+
+func (o AppServiceSpecPropertiesCorsOutput) ToAppServiceSpecPropertiesCorsPtrOutput() AppServiceSpecPropertiesCorsPtrOutput {
+	return o.ToAppServiceSpecPropertiesCorsPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSpecPropertiesCorsOutput) ToAppServiceSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppServiceSpecPropertiesCorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSpecPropertiesCors) *AppServiceSpecPropertiesCors {
+		return &v
+	}).(AppServiceSpecPropertiesCorsPtrOutput)
+}
+
+// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+func (o AppServiceSpecPropertiesCorsOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppServiceSpecPropertiesCors) *bool { return v.AllowCredentials }).(pulumi.BoolPtrOutput)
+}
+
+// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+func (o AppServiceSpecPropertiesCorsOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSpecPropertiesCors) []string { return v.AllowHeaders }).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+func (o AppServiceSpecPropertiesCorsOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSpecPropertiesCors) []string { return v.AllowMethods }).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed CORS origins.
+func (o AppServiceSpecPropertiesCorsOutput) AllowOrigins() AppsStringMatchArrayOutput {
+	return o.ApplyT(func(v AppServiceSpecPropertiesCors) []AppsStringMatch { return v.AllowOrigins }).(AppsStringMatchArrayOutput)
+}
+
+// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+func (o AppServiceSpecPropertiesCorsOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppServiceSpecPropertiesCors) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+func (o AppServiceSpecPropertiesCorsOutput) MaxAge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppServiceSpecPropertiesCors) *string { return v.MaxAge }).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSpecPropertiesCorsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSpecPropertiesCorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSpecPropertiesCors)(nil)).Elem()
+}
+
+func (o AppServiceSpecPropertiesCorsPtrOutput) ToAppServiceSpecPropertiesCorsPtrOutput() AppServiceSpecPropertiesCorsPtrOutput {
+	return o
+}
+
+func (o AppServiceSpecPropertiesCorsPtrOutput) ToAppServiceSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppServiceSpecPropertiesCorsPtrOutput {
+	return o
+}
+
+func (o AppServiceSpecPropertiesCorsPtrOutput) Elem() AppServiceSpecPropertiesCorsOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) AppServiceSpecPropertiesCors {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSpecPropertiesCors
+		return ret
+	}).(AppServiceSpecPropertiesCorsOutput)
+}
+
+// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+func (o AppServiceSpecPropertiesCorsPtrOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+func (o AppServiceSpecPropertiesCorsPtrOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+func (o AppServiceSpecPropertiesCorsPtrOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowMethods
+	}).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed CORS origins.
+func (o AppServiceSpecPropertiesCorsPtrOutput) AllowOrigins() AppsStringMatchArrayOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) []AppsStringMatch {
+		if v == nil {
+			return nil
+		}
+		return v.AllowOrigins
+	}).(AppsStringMatchArrayOutput)
+}
+
+// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+func (o AppServiceSpecPropertiesCorsPtrOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ExposeHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+func (o AppServiceSpecPropertiesCorsPtrOutput) MaxAge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppServiceSpecPropertiesCors) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxAge
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppServiceSpecTermination struct {
+	// The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
+	DrainSeconds *int `pulumi:"drainSeconds"`
+	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+	GracePeriodSeconds *int `pulumi:"gracePeriodSeconds"`
+}
+
+// AppServiceSpecTerminationInput is an input type that accepts AppServiceSpecTerminationArgs and AppServiceSpecTerminationOutput values.
+// You can construct a concrete instance of `AppServiceSpecTerminationInput` via:
+//
+//	AppServiceSpecTerminationArgs{...}
+type AppServiceSpecTerminationInput interface {
+	pulumi.Input
+
+	ToAppServiceSpecTerminationOutput() AppServiceSpecTerminationOutput
+	ToAppServiceSpecTerminationOutputWithContext(context.Context) AppServiceSpecTerminationOutput
+}
+
+type AppServiceSpecTerminationArgs struct {
+	// The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
+	DrainSeconds pulumi.IntPtrInput `pulumi:"drainSeconds"`
+	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+	GracePeriodSeconds pulumi.IntPtrInput `pulumi:"gracePeriodSeconds"`
+}
+
+func (AppServiceSpecTerminationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSpecTermination)(nil)).Elem()
+}
+
+func (i AppServiceSpecTerminationArgs) ToAppServiceSpecTerminationOutput() AppServiceSpecTerminationOutput {
+	return i.ToAppServiceSpecTerminationOutputWithContext(context.Background())
+}
+
+func (i AppServiceSpecTerminationArgs) ToAppServiceSpecTerminationOutputWithContext(ctx context.Context) AppServiceSpecTerminationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSpecTerminationOutput)
+}
+
+func (i AppServiceSpecTerminationArgs) ToAppServiceSpecTerminationPtrOutput() AppServiceSpecTerminationPtrOutput {
+	return i.ToAppServiceSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (i AppServiceSpecTerminationArgs) ToAppServiceSpecTerminationPtrOutputWithContext(ctx context.Context) AppServiceSpecTerminationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSpecTerminationOutput).ToAppServiceSpecTerminationPtrOutputWithContext(ctx)
+}
+
+// AppServiceSpecTerminationPtrInput is an input type that accepts AppServiceSpecTerminationArgs, AppServiceSpecTerminationPtr and AppServiceSpecTerminationPtrOutput values.
+// You can construct a concrete instance of `AppServiceSpecTerminationPtrInput` via:
+//
+//	        AppServiceSpecTerminationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppServiceSpecTerminationPtrInput interface {
+	pulumi.Input
+
+	ToAppServiceSpecTerminationPtrOutput() AppServiceSpecTerminationPtrOutput
+	ToAppServiceSpecTerminationPtrOutputWithContext(context.Context) AppServiceSpecTerminationPtrOutput
+}
+
+type appServiceSpecTerminationPtrType AppServiceSpecTerminationArgs
+
+func AppServiceSpecTerminationPtr(v *AppServiceSpecTerminationArgs) AppServiceSpecTerminationPtrInput {
+	return (*appServiceSpecTerminationPtrType)(v)
+}
+
+func (*appServiceSpecTerminationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSpecTermination)(nil)).Elem()
+}
+
+func (i *appServiceSpecTerminationPtrType) ToAppServiceSpecTerminationPtrOutput() AppServiceSpecTerminationPtrOutput {
+	return i.ToAppServiceSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (i *appServiceSpecTerminationPtrType) ToAppServiceSpecTerminationPtrOutputWithContext(ctx context.Context) AppServiceSpecTerminationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppServiceSpecTerminationPtrOutput)
+}
+
+type AppServiceSpecTerminationOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSpecTerminationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppServiceSpecTermination)(nil)).Elem()
+}
+
+func (o AppServiceSpecTerminationOutput) ToAppServiceSpecTerminationOutput() AppServiceSpecTerminationOutput {
+	return o
+}
+
+func (o AppServiceSpecTerminationOutput) ToAppServiceSpecTerminationOutputWithContext(ctx context.Context) AppServiceSpecTerminationOutput {
+	return o
+}
+
+func (o AppServiceSpecTerminationOutput) ToAppServiceSpecTerminationPtrOutput() AppServiceSpecTerminationPtrOutput {
+	return o.ToAppServiceSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (o AppServiceSpecTerminationOutput) ToAppServiceSpecTerminationPtrOutputWithContext(ctx context.Context) AppServiceSpecTerminationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppServiceSpecTermination) *AppServiceSpecTermination {
+		return &v
+	}).(AppServiceSpecTerminationPtrOutput)
+}
+
+// The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
+func (o AppServiceSpecTerminationOutput) DrainSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppServiceSpecTermination) *int { return v.DrainSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+func (o AppServiceSpecTerminationOutput) GracePeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppServiceSpecTermination) *int { return v.GracePeriodSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AppServiceSpecTerminationPtrOutput struct{ *pulumi.OutputState }
+
+func (AppServiceSpecTerminationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppServiceSpecTermination)(nil)).Elem()
+}
+
+func (o AppServiceSpecTerminationPtrOutput) ToAppServiceSpecTerminationPtrOutput() AppServiceSpecTerminationPtrOutput {
+	return o
+}
+
+func (o AppServiceSpecTerminationPtrOutput) ToAppServiceSpecTerminationPtrOutputWithContext(ctx context.Context) AppServiceSpecTerminationPtrOutput {
+	return o
+}
+
+func (o AppServiceSpecTerminationPtrOutput) Elem() AppServiceSpecTerminationOutput {
+	return o.ApplyT(func(v *AppServiceSpecTermination) AppServiceSpecTermination {
+		if v != nil {
+			return *v
+		}
+		var ret AppServiceSpecTermination
+		return ret
+	}).(AppServiceSpecTerminationOutput)
+}
+
+// The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
+func (o AppServiceSpecTerminationPtrOutput) DrainSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceSpecTermination) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DrainSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+func (o AppServiceSpecTerminationPtrOutput) GracePeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppServiceSpecTermination) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GracePeriodSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
 // The desired configuration of an application.
 type AppSpec struct {
 	// Database instances which can provide persistence to workloads within the
 	// application.
 	Databases []AppDatabaseSpec `pulumi:"databases"`
+	// If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+	// **Note:** This feature is not available for static site components.\
+	// For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+	DisableEdgeCache *bool `pulumi:"disableEdgeCache"`
+	// If set to `true`, email addresses in the app will not be obfuscated. This is
+	// useful for apps that require email addresses to be visible (in the HTML markup).
+	DisableEmailObfuscation *bool `pulumi:"disableEmailObfuscation"`
 	// A set of hostnames where the application will be available.
 	Domains []AppDomainSpec `pulumi:"domains"`
+	// Specification for app egress configurations.
+	Egress *AppEgressSpec `pulumi:"egress"`
+	// If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+	EnhancedThreatControlEnabled *bool `pulumi:"enhancedThreatControlEnabled"`
 	// Workloads which expose publicly-accessible HTTP services via Functions Components.
 	Functions []AppFunctionsSpec `pulumi:"functions"`
 	// Specification for app ingress configurations.
 	Ingress *AppIngressSpec `pulumi:"ingress"`
 	// Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
 	Jobs []AppJobSpec `pulumi:"jobs"`
+	// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+	Maintenance *AppMaintenanceSpec `pulumi:"maintenance"`
 	// The name of the app. Must be unique across all apps in the same account.
 	Name string `pulumi:"name"`
 	// The slug form of the geographical origin of the app. Default: `nearest available`
@@ -5483,8 +10215,32 @@ type AppSpec struct {
 	Services []AppServiceSpec `pulumi:"services"`
 	// Content which can be rendered to static web assets.
 	StaticSites []AppStaticSiteSpec `pulumi:"staticSites"`
+	Vpc         *AppsVpc            `pulumi:"vpc"`
 	// Workloads which do not expose publicly-accessible HTTP services.
 	Workers []AppWorkerSpec `pulumi:"workers"`
+}
+
+// Defaults sets the appropriate defaults for AppSpec
+func (val *AppSpec) Defaults() *AppSpec {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.DisableEdgeCache == nil {
+		disableEdgeCache_ := false
+		tmp.DisableEdgeCache = &disableEdgeCache_
+	}
+	if tmp.DisableEmailObfuscation == nil {
+		disableEmailObfuscation_ := false
+		tmp.DisableEmailObfuscation = &disableEmailObfuscation_
+	}
+	tmp.Egress = tmp.Egress.Defaults()
+
+	if tmp.EnhancedThreatControlEnabled == nil {
+		enhancedThreatControlEnabled_ := false
+		tmp.EnhancedThreatControlEnabled = &enhancedThreatControlEnabled_
+	}
+	return &tmp
 }
 
 // AppSpecInput is an input type that accepts AppSpecArgs and AppSpecOutput values.
@@ -5503,14 +10259,27 @@ type AppSpecArgs struct {
 	// Database instances which can provide persistence to workloads within the
 	// application.
 	Databases AppDatabaseSpecArrayInput `pulumi:"databases"`
+	// If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+	// **Note:** This feature is not available for static site components.\
+	// For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+	DisableEdgeCache pulumi.BoolPtrInput `pulumi:"disableEdgeCache"`
+	// If set to `true`, email addresses in the app will not be obfuscated. This is
+	// useful for apps that require email addresses to be visible (in the HTML markup).
+	DisableEmailObfuscation pulumi.BoolPtrInput `pulumi:"disableEmailObfuscation"`
 	// A set of hostnames where the application will be available.
 	Domains AppDomainSpecArrayInput `pulumi:"domains"`
+	// Specification for app egress configurations.
+	Egress AppEgressSpecPtrInput `pulumi:"egress"`
+	// If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+	EnhancedThreatControlEnabled pulumi.BoolPtrInput `pulumi:"enhancedThreatControlEnabled"`
 	// Workloads which expose publicly-accessible HTTP services via Functions Components.
 	Functions AppFunctionsSpecArrayInput `pulumi:"functions"`
 	// Specification for app ingress configurations.
 	Ingress AppIngressSpecPtrInput `pulumi:"ingress"`
 	// Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
 	Jobs AppJobSpecArrayInput `pulumi:"jobs"`
+	// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+	Maintenance AppMaintenanceSpecPtrInput `pulumi:"maintenance"`
 	// The name of the app. Must be unique across all apps in the same account.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The slug form of the geographical origin of the app. Default: `nearest available`
@@ -5519,10 +10288,29 @@ type AppSpecArgs struct {
 	Services AppServiceSpecArrayInput `pulumi:"services"`
 	// Content which can be rendered to static web assets.
 	StaticSites AppStaticSiteSpecArrayInput `pulumi:"staticSites"`
+	Vpc         AppsVpcPtrInput             `pulumi:"vpc"`
 	// Workloads which do not expose publicly-accessible HTTP services.
 	Workers AppWorkerSpecArrayInput `pulumi:"workers"`
 }
 
+// Defaults sets the appropriate defaults for AppSpecArgs
+func (val *AppSpecArgs) Defaults() *AppSpecArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.DisableEdgeCache == nil {
+		tmp.DisableEdgeCache = pulumi.BoolPtr(false)
+	}
+	if tmp.DisableEmailObfuscation == nil {
+		tmp.DisableEmailObfuscation = pulumi.BoolPtr(false)
+	}
+
+	if tmp.EnhancedThreatControlEnabled == nil {
+		tmp.EnhancedThreatControlEnabled = pulumi.BoolPtr(false)
+	}
+	return &tmp
+}
 func (AppSpecArgs) ElementType() reflect.Type {
 	return reflect.TypeOf((*AppSpec)(nil)).Elem()
 }
@@ -5556,9 +10344,32 @@ func (o AppSpecOutput) Databases() AppDatabaseSpecArrayOutput {
 	return o.ApplyT(func(v AppSpec) []AppDatabaseSpec { return v.Databases }).(AppDatabaseSpecArrayOutput)
 }
 
+// If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+// **Note:** This feature is not available for static site components.\
+// For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+func (o AppSpecOutput) DisableEdgeCache() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppSpec) *bool { return v.DisableEdgeCache }).(pulumi.BoolPtrOutput)
+}
+
+// If set to `true`, email addresses in the app will not be obfuscated. This is
+// useful for apps that require email addresses to be visible (in the HTML markup).
+func (o AppSpecOutput) DisableEmailObfuscation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppSpec) *bool { return v.DisableEmailObfuscation }).(pulumi.BoolPtrOutput)
+}
+
 // A set of hostnames where the application will be available.
 func (o AppSpecOutput) Domains() AppDomainSpecArrayOutput {
 	return o.ApplyT(func(v AppSpec) []AppDomainSpec { return v.Domains }).(AppDomainSpecArrayOutput)
+}
+
+// Specification for app egress configurations.
+func (o AppSpecOutput) Egress() AppEgressSpecPtrOutput {
+	return o.ApplyT(func(v AppSpec) *AppEgressSpec { return v.Egress }).(AppEgressSpecPtrOutput)
+}
+
+// If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+func (o AppSpecOutput) EnhancedThreatControlEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppSpec) *bool { return v.EnhancedThreatControlEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // Workloads which expose publicly-accessible HTTP services via Functions Components.
@@ -5574,6 +10385,11 @@ func (o AppSpecOutput) Ingress() AppIngressSpecPtrOutput {
 // Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
 func (o AppSpecOutput) Jobs() AppJobSpecArrayOutput {
 	return o.ApplyT(func(v AppSpec) []AppJobSpec { return v.Jobs }).(AppJobSpecArrayOutput)
+}
+
+// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+func (o AppSpecOutput) Maintenance() AppMaintenanceSpecPtrOutput {
+	return o.ApplyT(func(v AppSpec) *AppMaintenanceSpec { return v.Maintenance }).(AppMaintenanceSpecPtrOutput)
 }
 
 // The name of the app. Must be unique across all apps in the same account.
@@ -5594,6 +10410,10 @@ func (o AppSpecOutput) Services() AppServiceSpecArrayOutput {
 // Content which can be rendered to static web assets.
 func (o AppSpecOutput) StaticSites() AppStaticSiteSpecArrayOutput {
 	return o.ApplyT(func(v AppSpec) []AppStaticSiteSpec { return v.StaticSites }).(AppStaticSiteSpecArrayOutput)
+}
+
+func (o AppSpecOutput) Vpc() AppsVpcPtrOutput {
+	return o.ApplyT(func(v AppSpec) *AppsVpc { return v.Vpc }).(AppsVpcPtrOutput)
 }
 
 // Workloads which do not expose publicly-accessible HTTP services.
@@ -5636,6 +10456,29 @@ func (o AppSpecPtrOutput) Databases() AppDatabaseSpecArrayOutput {
 	}).(AppDatabaseSpecArrayOutput)
 }
 
+// If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+// **Note:** This feature is not available for static site components.\
+// For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+func (o AppSpecPtrOutput) DisableEdgeCache() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableEdgeCache
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If set to `true`, email addresses in the app will not be obfuscated. This is
+// useful for apps that require email addresses to be visible (in the HTML markup).
+func (o AppSpecPtrOutput) DisableEmailObfuscation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableEmailObfuscation
+	}).(pulumi.BoolPtrOutput)
+}
+
 // A set of hostnames where the application will be available.
 func (o AppSpecPtrOutput) Domains() AppDomainSpecArrayOutput {
 	return o.ApplyT(func(v *AppSpec) []AppDomainSpec {
@@ -5644,6 +10487,26 @@ func (o AppSpecPtrOutput) Domains() AppDomainSpecArrayOutput {
 		}
 		return v.Domains
 	}).(AppDomainSpecArrayOutput)
+}
+
+// Specification for app egress configurations.
+func (o AppSpecPtrOutput) Egress() AppEgressSpecPtrOutput {
+	return o.ApplyT(func(v *AppSpec) *AppEgressSpec {
+		if v == nil {
+			return nil
+		}
+		return v.Egress
+	}).(AppEgressSpecPtrOutput)
+}
+
+// If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+func (o AppSpecPtrOutput) EnhancedThreatControlEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnhancedThreatControlEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Workloads which expose publicly-accessible HTTP services via Functions Components.
@@ -5674,6 +10537,16 @@ func (o AppSpecPtrOutput) Jobs() AppJobSpecArrayOutput {
 		}
 		return v.Jobs
 	}).(AppJobSpecArrayOutput)
+}
+
+// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+func (o AppSpecPtrOutput) Maintenance() AppMaintenanceSpecPtrOutput {
+	return o.ApplyT(func(v *AppSpec) *AppMaintenanceSpec {
+		if v == nil {
+			return nil
+		}
+		return v.Maintenance
+	}).(AppMaintenanceSpecPtrOutput)
 }
 
 // The name of the app. Must be unique across all apps in the same account.
@@ -5716,6 +10589,15 @@ func (o AppSpecPtrOutput) StaticSites() AppStaticSiteSpecArrayOutput {
 	}).(AppStaticSiteSpecArrayOutput)
 }
 
+func (o AppSpecPtrOutput) Vpc() AppsVpcPtrOutput {
+	return o.ApplyT(func(v *AppSpec) *AppsVpc {
+		if v == nil {
+			return nil
+		}
+		return v.Vpc
+	}).(AppsVpcPtrOutput)
+}
+
 // Workloads which do not expose publicly-accessible HTTP services.
 func (o AppSpecPtrOutput) Workers() AppWorkerSpecArrayOutput {
 	return o.ApplyT(func(v *AppSpec) []AppWorkerSpec {
@@ -5727,14 +10609,15 @@ func (o AppSpecPtrOutput) Workers() AppWorkerSpecArrayOutput {
 }
 
 type AppStaticSiteSpec struct {
+	Bitbucket *AppsBitbucketSourceSpec `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
 	BuildCommand *string `pulumi:"buildCommand"`
 	// The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
-	CatchallDocument *string         `pulumi:"catchallDocument"`
-	Cors             *AppsCorsPolicy `pulumi:"cors"`
+	CatchallDocument *string                          `pulumi:"catchallDocument"`
+	Cors             *AppStaticSiteSpecPropertiesCors `pulumi:"cors"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath *string `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug *string `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs []AppVariableDefinition `pulumi:"envs"`
@@ -5745,13 +10628,14 @@ type AppStaticSiteSpec struct {
 	Gitlab        *AppsGitlabSourceSpec `pulumi:"gitlab"`
 	Image         *AppsImageSourceSpec  `pulumi:"image"`
 	// The name of the index document to use when serving this static site. Default: index.html
-	IndexDocument   *string                      `pulumi:"indexDocument"`
-	LogDestinations *AppLogDestinationDefinition `pulumi:"logDestinations"`
+	IndexDocument *string `pulumi:"indexDocument"`
+	// A list of configured log forwarding destinations.
+	LogDestinations []AppLogDestinationDefinition `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name *string `pulumi:"name"`
 	// An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
 	OutputDir *string `pulumi:"outputDir"`
-	// A list of HTTP routes that should be routed to this component.
+	// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 	Routes []AppRouteSpec `pulumi:"routes"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
@@ -5790,14 +10674,15 @@ type AppStaticSiteSpecInput interface {
 }
 
 type AppStaticSiteSpecArgs struct {
+	Bitbucket AppsBitbucketSourceSpecPtrInput `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
 	BuildCommand pulumi.StringPtrInput `pulumi:"buildCommand"`
 	// The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
-	CatchallDocument pulumi.StringPtrInput  `pulumi:"catchallDocument"`
-	Cors             AppsCorsPolicyPtrInput `pulumi:"cors"`
+	CatchallDocument pulumi.StringPtrInput                   `pulumi:"catchallDocument"`
+	Cors             AppStaticSiteSpecPropertiesCorsPtrInput `pulumi:"cors"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath pulumi.StringPtrInput `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug pulumi.StringPtrInput `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs AppVariableDefinitionArrayInput `pulumi:"envs"`
@@ -5808,13 +10693,14 @@ type AppStaticSiteSpecArgs struct {
 	Gitlab        AppsGitlabSourceSpecPtrInput `pulumi:"gitlab"`
 	Image         AppsImageSourceSpecPtrInput  `pulumi:"image"`
 	// The name of the index document to use when serving this static site. Default: index.html
-	IndexDocument   pulumi.StringPtrInput               `pulumi:"indexDocument"`
-	LogDestinations AppLogDestinationDefinitionPtrInput `pulumi:"logDestinations"`
+	IndexDocument pulumi.StringPtrInput `pulumi:"indexDocument"`
+	// A list of configured log forwarding destinations.
+	LogDestinations AppLogDestinationDefinitionArrayInput `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
 	OutputDir pulumi.StringPtrInput `pulumi:"outputDir"`
-	// A list of HTTP routes that should be routed to this component.
+	// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 	Routes AppRouteSpecArrayInput `pulumi:"routes"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
@@ -5888,6 +10774,10 @@ func (o AppStaticSiteSpecOutput) ToAppStaticSiteSpecOutputWithContext(ctx contex
 	return o
 }
 
+func (o AppStaticSiteSpecOutput) Bitbucket() AppsBitbucketSourceSpecPtrOutput {
+	return o.ApplyT(func(v AppStaticSiteSpec) *AppsBitbucketSourceSpec { return v.Bitbucket }).(AppsBitbucketSourceSpecPtrOutput)
+}
+
 // An optional build command to run while building this component from source.
 func (o AppStaticSiteSpecOutput) BuildCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) *string { return v.BuildCommand }).(pulumi.StringPtrOutput)
@@ -5898,8 +10788,8 @@ func (o AppStaticSiteSpecOutput) CatchallDocument() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) *string { return v.CatchallDocument }).(pulumi.StringPtrOutput)
 }
 
-func (o AppStaticSiteSpecOutput) Cors() AppsCorsPolicyPtrOutput {
-	return o.ApplyT(func(v AppStaticSiteSpec) *AppsCorsPolicy { return v.Cors }).(AppsCorsPolicyPtrOutput)
+func (o AppStaticSiteSpecOutput) Cors() AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return o.ApplyT(func(v AppStaticSiteSpec) *AppStaticSiteSpecPropertiesCors { return v.Cors }).(AppStaticSiteSpecPropertiesCorsPtrOutput)
 }
 
 // The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -5907,7 +10797,7 @@ func (o AppStaticSiteSpecOutput) DockerfilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) *string { return v.DockerfilePath }).(pulumi.StringPtrOutput)
 }
 
-// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 func (o AppStaticSiteSpecOutput) EnvironmentSlug() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) *string { return v.EnvironmentSlug }).(pulumi.StringPtrOutput)
 }
@@ -5943,8 +10833,9 @@ func (o AppStaticSiteSpecOutput) IndexDocument() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) *string { return v.IndexDocument }).(pulumi.StringPtrOutput)
 }
 
-func (o AppStaticSiteSpecOutput) LogDestinations() AppLogDestinationDefinitionPtrOutput {
-	return o.ApplyT(func(v AppStaticSiteSpec) *AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionPtrOutput)
+// A list of configured log forwarding destinations.
+func (o AppStaticSiteSpecOutput) LogDestinations() AppLogDestinationDefinitionArrayOutput {
+	return o.ApplyT(func(v AppStaticSiteSpec) []AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionArrayOutput)
 }
 
 // The name. Must be unique across all components within the same app.
@@ -5957,7 +10848,7 @@ func (o AppStaticSiteSpecOutput) OutputDir() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) *string { return v.OutputDir }).(pulumi.StringPtrOutput)
 }
 
-// A list of HTTP routes that should be routed to this component.
+// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
 func (o AppStaticSiteSpecOutput) Routes() AppRouteSpecArrayOutput {
 	return o.ApplyT(func(v AppStaticSiteSpec) []AppRouteSpec { return v.Routes }).(AppRouteSpecArrayOutput)
 }
@@ -5990,6 +10881,238 @@ func (o AppStaticSiteSpecArrayOutput) Index(i pulumi.IntInput) AppStaticSiteSpec
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppStaticSiteSpec {
 		return vs[0].([]AppStaticSiteSpec)[vs[1].(int)]
 	}).(AppStaticSiteSpecOutput)
+}
+
+type AppStaticSiteSpecPropertiesCors struct {
+	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+	AllowCredentials *bool `pulumi:"allowCredentials"`
+	// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+	AllowHeaders []string `pulumi:"allowHeaders"`
+	// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+	AllowMethods []string `pulumi:"allowMethods"`
+	// The set of allowed CORS origins.
+	AllowOrigins []AppsStringMatch `pulumi:"allowOrigins"`
+	// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+	ExposeHeaders []string `pulumi:"exposeHeaders"`
+	// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+	MaxAge *string `pulumi:"maxAge"`
+}
+
+// AppStaticSiteSpecPropertiesCorsInput is an input type that accepts AppStaticSiteSpecPropertiesCorsArgs and AppStaticSiteSpecPropertiesCorsOutput values.
+// You can construct a concrete instance of `AppStaticSiteSpecPropertiesCorsInput` via:
+//
+//	AppStaticSiteSpecPropertiesCorsArgs{...}
+type AppStaticSiteSpecPropertiesCorsInput interface {
+	pulumi.Input
+
+	ToAppStaticSiteSpecPropertiesCorsOutput() AppStaticSiteSpecPropertiesCorsOutput
+	ToAppStaticSiteSpecPropertiesCorsOutputWithContext(context.Context) AppStaticSiteSpecPropertiesCorsOutput
+}
+
+type AppStaticSiteSpecPropertiesCorsArgs struct {
+	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+	AllowCredentials pulumi.BoolPtrInput `pulumi:"allowCredentials"`
+	// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+	AllowHeaders pulumi.StringArrayInput `pulumi:"allowHeaders"`
+	// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+	AllowMethods pulumi.StringArrayInput `pulumi:"allowMethods"`
+	// The set of allowed CORS origins.
+	AllowOrigins AppsStringMatchArrayInput `pulumi:"allowOrigins"`
+	// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+	ExposeHeaders pulumi.StringArrayInput `pulumi:"exposeHeaders"`
+	// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+	MaxAge pulumi.StringPtrInput `pulumi:"maxAge"`
+}
+
+func (AppStaticSiteSpecPropertiesCorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppStaticSiteSpecPropertiesCors)(nil)).Elem()
+}
+
+func (i AppStaticSiteSpecPropertiesCorsArgs) ToAppStaticSiteSpecPropertiesCorsOutput() AppStaticSiteSpecPropertiesCorsOutput {
+	return i.ToAppStaticSiteSpecPropertiesCorsOutputWithContext(context.Background())
+}
+
+func (i AppStaticSiteSpecPropertiesCorsArgs) ToAppStaticSiteSpecPropertiesCorsOutputWithContext(ctx context.Context) AppStaticSiteSpecPropertiesCorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppStaticSiteSpecPropertiesCorsOutput)
+}
+
+func (i AppStaticSiteSpecPropertiesCorsArgs) ToAppStaticSiteSpecPropertiesCorsPtrOutput() AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return i.ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(context.Background())
+}
+
+func (i AppStaticSiteSpecPropertiesCorsArgs) ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppStaticSiteSpecPropertiesCorsOutput).ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(ctx)
+}
+
+// AppStaticSiteSpecPropertiesCorsPtrInput is an input type that accepts AppStaticSiteSpecPropertiesCorsArgs, AppStaticSiteSpecPropertiesCorsPtr and AppStaticSiteSpecPropertiesCorsPtrOutput values.
+// You can construct a concrete instance of `AppStaticSiteSpecPropertiesCorsPtrInput` via:
+//
+//	        AppStaticSiteSpecPropertiesCorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppStaticSiteSpecPropertiesCorsPtrInput interface {
+	pulumi.Input
+
+	ToAppStaticSiteSpecPropertiesCorsPtrOutput() AppStaticSiteSpecPropertiesCorsPtrOutput
+	ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(context.Context) AppStaticSiteSpecPropertiesCorsPtrOutput
+}
+
+type appStaticSiteSpecPropertiesCorsPtrType AppStaticSiteSpecPropertiesCorsArgs
+
+func AppStaticSiteSpecPropertiesCorsPtr(v *AppStaticSiteSpecPropertiesCorsArgs) AppStaticSiteSpecPropertiesCorsPtrInput {
+	return (*appStaticSiteSpecPropertiesCorsPtrType)(v)
+}
+
+func (*appStaticSiteSpecPropertiesCorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppStaticSiteSpecPropertiesCors)(nil)).Elem()
+}
+
+func (i *appStaticSiteSpecPropertiesCorsPtrType) ToAppStaticSiteSpecPropertiesCorsPtrOutput() AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return i.ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(context.Background())
+}
+
+func (i *appStaticSiteSpecPropertiesCorsPtrType) ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppStaticSiteSpecPropertiesCorsPtrOutput)
+}
+
+type AppStaticSiteSpecPropertiesCorsOutput struct{ *pulumi.OutputState }
+
+func (AppStaticSiteSpecPropertiesCorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppStaticSiteSpecPropertiesCors)(nil)).Elem()
+}
+
+func (o AppStaticSiteSpecPropertiesCorsOutput) ToAppStaticSiteSpecPropertiesCorsOutput() AppStaticSiteSpecPropertiesCorsOutput {
+	return o
+}
+
+func (o AppStaticSiteSpecPropertiesCorsOutput) ToAppStaticSiteSpecPropertiesCorsOutputWithContext(ctx context.Context) AppStaticSiteSpecPropertiesCorsOutput {
+	return o
+}
+
+func (o AppStaticSiteSpecPropertiesCorsOutput) ToAppStaticSiteSpecPropertiesCorsPtrOutput() AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return o.ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(context.Background())
+}
+
+func (o AppStaticSiteSpecPropertiesCorsOutput) ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppStaticSiteSpecPropertiesCors) *AppStaticSiteSpecPropertiesCors {
+		return &v
+	}).(AppStaticSiteSpecPropertiesCorsPtrOutput)
+}
+
+// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+func (o AppStaticSiteSpecPropertiesCorsOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppStaticSiteSpecPropertiesCors) *bool { return v.AllowCredentials }).(pulumi.BoolPtrOutput)
+}
+
+// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+func (o AppStaticSiteSpecPropertiesCorsOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppStaticSiteSpecPropertiesCors) []string { return v.AllowHeaders }).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+func (o AppStaticSiteSpecPropertiesCorsOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppStaticSiteSpecPropertiesCors) []string { return v.AllowMethods }).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed CORS origins.
+func (o AppStaticSiteSpecPropertiesCorsOutput) AllowOrigins() AppsStringMatchArrayOutput {
+	return o.ApplyT(func(v AppStaticSiteSpecPropertiesCors) []AppsStringMatch { return v.AllowOrigins }).(AppsStringMatchArrayOutput)
+}
+
+// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+func (o AppStaticSiteSpecPropertiesCorsOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AppStaticSiteSpecPropertiesCors) []string { return v.ExposeHeaders }).(pulumi.StringArrayOutput)
+}
+
+// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+func (o AppStaticSiteSpecPropertiesCorsOutput) MaxAge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppStaticSiteSpecPropertiesCors) *string { return v.MaxAge }).(pulumi.StringPtrOutput)
+}
+
+type AppStaticSiteSpecPropertiesCorsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppStaticSiteSpecPropertiesCorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppStaticSiteSpecPropertiesCors)(nil)).Elem()
+}
+
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) ToAppStaticSiteSpecPropertiesCorsPtrOutput() AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return o
+}
+
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) ToAppStaticSiteSpecPropertiesCorsPtrOutputWithContext(ctx context.Context) AppStaticSiteSpecPropertiesCorsPtrOutput {
+	return o
+}
+
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) Elem() AppStaticSiteSpecPropertiesCorsOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) AppStaticSiteSpecPropertiesCors {
+		if v != nil {
+			return *v
+		}
+		var ret AppStaticSiteSpecPropertiesCors
+		return ret
+	}).(AppStaticSiteSpecPropertiesCorsOutput)
+}
+
+// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) AllowCredentials() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowCredentials
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) AllowHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) AllowMethods() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowMethods
+	}).(pulumi.StringArrayOutput)
+}
+
+// The set of allowed CORS origins.
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) AllowOrigins() AppsStringMatchArrayOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) []AppsStringMatch {
+		if v == nil {
+			return nil
+		}
+		return v.AllowOrigins
+	}).(AppsStringMatchArrayOutput)
+}
+
+// The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) ExposeHeaders() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ExposeHeaders
+	}).(pulumi.StringArrayOutput)
+}
+
+// An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+func (o AppStaticSiteSpecPropertiesCorsPtrOutput) MaxAge() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppStaticSiteSpecPropertiesCors) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxAge
+	}).(pulumi.StringPtrOutput)
 }
 
 type AppVariableDefinition struct {
@@ -6157,11 +11280,14 @@ func (o AppVariableDefinitionArrayOutput) Index(i pulumi.IntInput) AppVariableDe
 }
 
 type AppWorkerSpec struct {
+	// Configuration for automatically scaling this component based on metrics.
+	Autoscaling *AppAutoscalingSpec      `pulumi:"autoscaling"`
+	Bitbucket   *AppsBitbucketSourceSpec `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
 	BuildCommand *string `pulumi:"buildCommand"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath *string `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug *string `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs   []AppVariableDefinition `pulumi:"envs"`
@@ -6169,17 +11295,22 @@ type AppWorkerSpec struct {
 	Github *AppsGithubSourceSpec   `pulumi:"github"`
 	Gitlab *AppsGitlabSourceSpec   `pulumi:"gitlab"`
 	Image  *AppsImageSourceSpec    `pulumi:"image"`
-	// The amount of instances that this component should be scaled to. Default: 1
+	// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+	Insights *AppInsightsSpec `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 	InstanceCount *int `pulumi:"instanceCount"`
-	// The instance size to use for this component. Default: `basic-xxs`
-	InstanceSizeSlug *AppComponentInstanceBaseInstanceSizeSlug `pulumi:"instanceSizeSlug"`
-	LogDestinations  *AppLogDestinationDefinition              `pulumi:"logDestinations"`
+	// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+	InstanceSizeSlug    *string             `pulumi:"instanceSizeSlug"`
+	LivenessHealthCheck *AppHealthCheckSpec `pulumi:"livenessHealthCheck"`
+	// A list of configured log forwarding destinations.
+	LogDestinations []AppLogDestinationDefinition `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name *string `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand *string `pulumi:"runCommand"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
-	SourceDir *string `pulumi:"sourceDir"`
+	SourceDir   *string                   `pulumi:"sourceDir"`
+	Termination *AppWorkerSpecTermination `pulumi:"termination"`
 }
 
 // Defaults sets the appropriate defaults for AppWorkerSpec
@@ -6188,15 +11319,13 @@ func (val *AppWorkerSpec) Defaults() *AppWorkerSpec {
 		return nil
 	}
 	tmp := *val
+	tmp.Autoscaling = tmp.Autoscaling.Defaults()
+
 	tmp.Image = tmp.Image.Defaults()
 
 	if tmp.InstanceCount == nil {
 		instanceCount_ := 1
 		tmp.InstanceCount = &instanceCount_
-	}
-	if tmp.InstanceSizeSlug == nil {
-		instanceSizeSlug_ := AppComponentInstanceBaseInstanceSizeSlug("basic-xxs")
-		tmp.InstanceSizeSlug = &instanceSizeSlug_
 	}
 	return &tmp
 }
@@ -6213,11 +11342,14 @@ type AppWorkerSpecInput interface {
 }
 
 type AppWorkerSpecArgs struct {
+	// Configuration for automatically scaling this component based on metrics.
+	Autoscaling AppAutoscalingSpecPtrInput      `pulumi:"autoscaling"`
+	Bitbucket   AppsBitbucketSourceSpecPtrInput `pulumi:"bitbucket"`
 	// An optional build command to run while building this component from source.
 	BuildCommand pulumi.StringPtrInput `pulumi:"buildCommand"`
 	// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
 	DockerfilePath pulumi.StringPtrInput `pulumi:"dockerfilePath"`
-	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+	// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 	EnvironmentSlug pulumi.StringPtrInput `pulumi:"environmentSlug"`
 	// A list of environment variables made available to the component.
 	Envs   AppVariableDefinitionArrayInput `pulumi:"envs"`
@@ -6225,17 +11357,22 @@ type AppWorkerSpecArgs struct {
 	Github AppsGithubSourceSpecPtrInput    `pulumi:"github"`
 	Gitlab AppsGitlabSourceSpecPtrInput    `pulumi:"gitlab"`
 	Image  AppsImageSourceSpecPtrInput     `pulumi:"image"`
-	// The amount of instances that this component should be scaled to. Default: 1
+	// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+	Insights AppInsightsSpecPtrInput `pulumi:"insights"`
+	// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 	InstanceCount pulumi.IntPtrInput `pulumi:"instanceCount"`
-	// The instance size to use for this component. Default: `basic-xxs`
-	InstanceSizeSlug AppComponentInstanceBaseInstanceSizeSlugPtrInput `pulumi:"instanceSizeSlug"`
-	LogDestinations  AppLogDestinationDefinitionPtrInput              `pulumi:"logDestinations"`
+	// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+	InstanceSizeSlug    pulumi.StringPtrInput      `pulumi:"instanceSizeSlug"`
+	LivenessHealthCheck AppHealthCheckSpecPtrInput `pulumi:"livenessHealthCheck"`
+	// A list of configured log forwarding destinations.
+	LogDestinations AppLogDestinationDefinitionArrayInput `pulumi:"logDestinations"`
 	// The name. Must be unique across all components within the same app.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// An optional run command to override the component's default.
 	RunCommand pulumi.StringPtrInput `pulumi:"runCommand"`
 	// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
-	SourceDir pulumi.StringPtrInput `pulumi:"sourceDir"`
+	SourceDir   pulumi.StringPtrInput            `pulumi:"sourceDir"`
+	Termination AppWorkerSpecTerminationPtrInput `pulumi:"termination"`
 }
 
 // Defaults sets the appropriate defaults for AppWorkerSpecArgs
@@ -6247,9 +11384,6 @@ func (val *AppWorkerSpecArgs) Defaults() *AppWorkerSpecArgs {
 
 	if tmp.InstanceCount == nil {
 		tmp.InstanceCount = pulumi.IntPtr(1)
-	}
-	if tmp.InstanceSizeSlug == nil {
-		tmp.InstanceSizeSlug = AppComponentInstanceBaseInstanceSizeSlug("basic-xxs")
 	}
 	return &tmp
 }
@@ -6304,6 +11438,15 @@ func (o AppWorkerSpecOutput) ToAppWorkerSpecOutputWithContext(ctx context.Contex
 	return o
 }
 
+// Configuration for automatically scaling this component based on metrics.
+func (o AppWorkerSpecOutput) Autoscaling() AppAutoscalingSpecPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpec) *AppAutoscalingSpec { return v.Autoscaling }).(AppAutoscalingSpecPtrOutput)
+}
+
+func (o AppWorkerSpecOutput) Bitbucket() AppsBitbucketSourceSpecPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpec) *AppsBitbucketSourceSpec { return v.Bitbucket }).(AppsBitbucketSourceSpecPtrOutput)
+}
+
 // An optional build command to run while building this component from source.
 func (o AppWorkerSpecOutput) BuildCommand() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppWorkerSpec) *string { return v.BuildCommand }).(pulumi.StringPtrOutput)
@@ -6314,7 +11457,7 @@ func (o AppWorkerSpecOutput) DockerfilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppWorkerSpec) *string { return v.DockerfilePath }).(pulumi.StringPtrOutput)
 }
 
-// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
 func (o AppWorkerSpecOutput) EnvironmentSlug() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppWorkerSpec) *string { return v.EnvironmentSlug }).(pulumi.StringPtrOutput)
 }
@@ -6340,18 +11483,28 @@ func (o AppWorkerSpecOutput) Image() AppsImageSourceSpecPtrOutput {
 	return o.ApplyT(func(v AppWorkerSpec) *AppsImageSourceSpec { return v.Image }).(AppsImageSourceSpecPtrOutput)
 }
 
-// The amount of instances that this component should be scaled to. Default: 1
+// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+func (o AppWorkerSpecOutput) Insights() AppInsightsSpecPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpec) *AppInsightsSpec { return v.Insights }).(AppInsightsSpecPtrOutput)
+}
+
+// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
 func (o AppWorkerSpecOutput) InstanceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AppWorkerSpec) *int { return v.InstanceCount }).(pulumi.IntPtrOutput)
 }
 
-// The instance size to use for this component. Default: `basic-xxs`
-func (o AppWorkerSpecOutput) InstanceSizeSlug() AppComponentInstanceBaseInstanceSizeSlugPtrOutput {
-	return o.ApplyT(func(v AppWorkerSpec) *AppComponentInstanceBaseInstanceSizeSlug { return v.InstanceSizeSlug }).(AppComponentInstanceBaseInstanceSizeSlugPtrOutput)
+// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+func (o AppWorkerSpecOutput) InstanceSizeSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpec) *string { return v.InstanceSizeSlug }).(pulumi.StringPtrOutput)
 }
 
-func (o AppWorkerSpecOutput) LogDestinations() AppLogDestinationDefinitionPtrOutput {
-	return o.ApplyT(func(v AppWorkerSpec) *AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionPtrOutput)
+func (o AppWorkerSpecOutput) LivenessHealthCheck() AppHealthCheckSpecPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpec) *AppHealthCheckSpec { return v.LivenessHealthCheck }).(AppHealthCheckSpecPtrOutput)
+}
+
+// A list of configured log forwarding destinations.
+func (o AppWorkerSpecOutput) LogDestinations() AppLogDestinationDefinitionArrayOutput {
+	return o.ApplyT(func(v AppWorkerSpec) []AppLogDestinationDefinition { return v.LogDestinations }).(AppLogDestinationDefinitionArrayOutput)
 }
 
 // The name. Must be unique across all components within the same app.
@@ -6367,6 +11520,10 @@ func (o AppWorkerSpecOutput) RunCommand() pulumi.StringPtrOutput {
 // An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
 func (o AppWorkerSpecOutput) SourceDir() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppWorkerSpec) *string { return v.SourceDir }).(pulumi.StringPtrOutput)
+}
+
+func (o AppWorkerSpecOutput) Termination() AppWorkerSpecTerminationPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpec) *AppWorkerSpecTermination { return v.Termination }).(AppWorkerSpecTerminationPtrOutput)
 }
 
 type AppWorkerSpecArrayOutput struct{ *pulumi.OutputState }
@@ -6387,6 +11544,143 @@ func (o AppWorkerSpecArrayOutput) Index(i pulumi.IntInput) AppWorkerSpecOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppWorkerSpec {
 		return vs[0].([]AppWorkerSpec)[vs[1].(int)]
 	}).(AppWorkerSpecOutput)
+}
+
+type AppWorkerSpecTermination struct {
+	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+	GracePeriodSeconds *int `pulumi:"gracePeriodSeconds"`
+}
+
+// AppWorkerSpecTerminationInput is an input type that accepts AppWorkerSpecTerminationArgs and AppWorkerSpecTerminationOutput values.
+// You can construct a concrete instance of `AppWorkerSpecTerminationInput` via:
+//
+//	AppWorkerSpecTerminationArgs{...}
+type AppWorkerSpecTerminationInput interface {
+	pulumi.Input
+
+	ToAppWorkerSpecTerminationOutput() AppWorkerSpecTerminationOutput
+	ToAppWorkerSpecTerminationOutputWithContext(context.Context) AppWorkerSpecTerminationOutput
+}
+
+type AppWorkerSpecTerminationArgs struct {
+	// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+	GracePeriodSeconds pulumi.IntPtrInput `pulumi:"gracePeriodSeconds"`
+}
+
+func (AppWorkerSpecTerminationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppWorkerSpecTermination)(nil)).Elem()
+}
+
+func (i AppWorkerSpecTerminationArgs) ToAppWorkerSpecTerminationOutput() AppWorkerSpecTerminationOutput {
+	return i.ToAppWorkerSpecTerminationOutputWithContext(context.Background())
+}
+
+func (i AppWorkerSpecTerminationArgs) ToAppWorkerSpecTerminationOutputWithContext(ctx context.Context) AppWorkerSpecTerminationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppWorkerSpecTerminationOutput)
+}
+
+func (i AppWorkerSpecTerminationArgs) ToAppWorkerSpecTerminationPtrOutput() AppWorkerSpecTerminationPtrOutput {
+	return i.ToAppWorkerSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (i AppWorkerSpecTerminationArgs) ToAppWorkerSpecTerminationPtrOutputWithContext(ctx context.Context) AppWorkerSpecTerminationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppWorkerSpecTerminationOutput).ToAppWorkerSpecTerminationPtrOutputWithContext(ctx)
+}
+
+// AppWorkerSpecTerminationPtrInput is an input type that accepts AppWorkerSpecTerminationArgs, AppWorkerSpecTerminationPtr and AppWorkerSpecTerminationPtrOutput values.
+// You can construct a concrete instance of `AppWorkerSpecTerminationPtrInput` via:
+//
+//	        AppWorkerSpecTerminationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppWorkerSpecTerminationPtrInput interface {
+	pulumi.Input
+
+	ToAppWorkerSpecTerminationPtrOutput() AppWorkerSpecTerminationPtrOutput
+	ToAppWorkerSpecTerminationPtrOutputWithContext(context.Context) AppWorkerSpecTerminationPtrOutput
+}
+
+type appWorkerSpecTerminationPtrType AppWorkerSpecTerminationArgs
+
+func AppWorkerSpecTerminationPtr(v *AppWorkerSpecTerminationArgs) AppWorkerSpecTerminationPtrInput {
+	return (*appWorkerSpecTerminationPtrType)(v)
+}
+
+func (*appWorkerSpecTerminationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppWorkerSpecTermination)(nil)).Elem()
+}
+
+func (i *appWorkerSpecTerminationPtrType) ToAppWorkerSpecTerminationPtrOutput() AppWorkerSpecTerminationPtrOutput {
+	return i.ToAppWorkerSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (i *appWorkerSpecTerminationPtrType) ToAppWorkerSpecTerminationPtrOutputWithContext(ctx context.Context) AppWorkerSpecTerminationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppWorkerSpecTerminationPtrOutput)
+}
+
+type AppWorkerSpecTerminationOutput struct{ *pulumi.OutputState }
+
+func (AppWorkerSpecTerminationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppWorkerSpecTermination)(nil)).Elem()
+}
+
+func (o AppWorkerSpecTerminationOutput) ToAppWorkerSpecTerminationOutput() AppWorkerSpecTerminationOutput {
+	return o
+}
+
+func (o AppWorkerSpecTerminationOutput) ToAppWorkerSpecTerminationOutputWithContext(ctx context.Context) AppWorkerSpecTerminationOutput {
+	return o
+}
+
+func (o AppWorkerSpecTerminationOutput) ToAppWorkerSpecTerminationPtrOutput() AppWorkerSpecTerminationPtrOutput {
+	return o.ToAppWorkerSpecTerminationPtrOutputWithContext(context.Background())
+}
+
+func (o AppWorkerSpecTerminationOutput) ToAppWorkerSpecTerminationPtrOutputWithContext(ctx context.Context) AppWorkerSpecTerminationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppWorkerSpecTermination) *AppWorkerSpecTermination {
+		return &v
+	}).(AppWorkerSpecTerminationPtrOutput)
+}
+
+// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+func (o AppWorkerSpecTerminationOutput) GracePeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AppWorkerSpecTermination) *int { return v.GracePeriodSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AppWorkerSpecTerminationPtrOutput struct{ *pulumi.OutputState }
+
+func (AppWorkerSpecTerminationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppWorkerSpecTermination)(nil)).Elem()
+}
+
+func (o AppWorkerSpecTerminationPtrOutput) ToAppWorkerSpecTerminationPtrOutput() AppWorkerSpecTerminationPtrOutput {
+	return o
+}
+
+func (o AppWorkerSpecTerminationPtrOutput) ToAppWorkerSpecTerminationPtrOutputWithContext(ctx context.Context) AppWorkerSpecTerminationPtrOutput {
+	return o
+}
+
+func (o AppWorkerSpecTerminationPtrOutput) Elem() AppWorkerSpecTerminationOutput {
+	return o.ApplyT(func(v *AppWorkerSpecTermination) AppWorkerSpecTermination {
+		if v != nil {
+			return *v
+		}
+		var ret AppWorkerSpecTermination
+		return ret
+	}).(AppWorkerSpecTerminationOutput)
+}
+
+// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+func (o AppWorkerSpecTerminationPtrOutput) GracePeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AppWorkerSpecTermination) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GracePeriodSeconds
+	}).(pulumi.IntPtrOutput)
 }
 
 // Query params for the API request.
@@ -6671,6 +11965,760 @@ func (o AppsAssignAlertDestinationQueryParamsPtrOutput) Create() AppsAssignAlert
 	}).(AppsAssignAlertDestinationCreateQueryParamsPtrOutput)
 }
 
+type AppsBitbucketSourceSpec struct {
+	// The name of the branch to use
+	Branch *string `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo
+	DeployOnPush *bool `pulumi:"deployOnPush"`
+	// The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+	Repo *string `pulumi:"repo"`
+}
+
+// AppsBitbucketSourceSpecInput is an input type that accepts AppsBitbucketSourceSpecArgs and AppsBitbucketSourceSpecOutput values.
+// You can construct a concrete instance of `AppsBitbucketSourceSpecInput` via:
+//
+//	AppsBitbucketSourceSpecArgs{...}
+type AppsBitbucketSourceSpecInput interface {
+	pulumi.Input
+
+	ToAppsBitbucketSourceSpecOutput() AppsBitbucketSourceSpecOutput
+	ToAppsBitbucketSourceSpecOutputWithContext(context.Context) AppsBitbucketSourceSpecOutput
+}
+
+type AppsBitbucketSourceSpecArgs struct {
+	// The name of the branch to use
+	Branch pulumi.StringPtrInput `pulumi:"branch"`
+	// Whether to automatically deploy new commits made to the repo
+	DeployOnPush pulumi.BoolPtrInput `pulumi:"deployOnPush"`
+	// The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+	Repo pulumi.StringPtrInput `pulumi:"repo"`
+}
+
+func (AppsBitbucketSourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsBitbucketSourceSpec)(nil)).Elem()
+}
+
+func (i AppsBitbucketSourceSpecArgs) ToAppsBitbucketSourceSpecOutput() AppsBitbucketSourceSpecOutput {
+	return i.ToAppsBitbucketSourceSpecOutputWithContext(context.Background())
+}
+
+func (i AppsBitbucketSourceSpecArgs) ToAppsBitbucketSourceSpecOutputWithContext(ctx context.Context) AppsBitbucketSourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsBitbucketSourceSpecOutput)
+}
+
+func (i AppsBitbucketSourceSpecArgs) ToAppsBitbucketSourceSpecPtrOutput() AppsBitbucketSourceSpecPtrOutput {
+	return i.ToAppsBitbucketSourceSpecPtrOutputWithContext(context.Background())
+}
+
+func (i AppsBitbucketSourceSpecArgs) ToAppsBitbucketSourceSpecPtrOutputWithContext(ctx context.Context) AppsBitbucketSourceSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsBitbucketSourceSpecOutput).ToAppsBitbucketSourceSpecPtrOutputWithContext(ctx)
+}
+
+// AppsBitbucketSourceSpecPtrInput is an input type that accepts AppsBitbucketSourceSpecArgs, AppsBitbucketSourceSpecPtr and AppsBitbucketSourceSpecPtrOutput values.
+// You can construct a concrete instance of `AppsBitbucketSourceSpecPtrInput` via:
+//
+//	        AppsBitbucketSourceSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsBitbucketSourceSpecPtrInput interface {
+	pulumi.Input
+
+	ToAppsBitbucketSourceSpecPtrOutput() AppsBitbucketSourceSpecPtrOutput
+	ToAppsBitbucketSourceSpecPtrOutputWithContext(context.Context) AppsBitbucketSourceSpecPtrOutput
+}
+
+type appsBitbucketSourceSpecPtrType AppsBitbucketSourceSpecArgs
+
+func AppsBitbucketSourceSpecPtr(v *AppsBitbucketSourceSpecArgs) AppsBitbucketSourceSpecPtrInput {
+	return (*appsBitbucketSourceSpecPtrType)(v)
+}
+
+func (*appsBitbucketSourceSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsBitbucketSourceSpec)(nil)).Elem()
+}
+
+func (i *appsBitbucketSourceSpecPtrType) ToAppsBitbucketSourceSpecPtrOutput() AppsBitbucketSourceSpecPtrOutput {
+	return i.ToAppsBitbucketSourceSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *appsBitbucketSourceSpecPtrType) ToAppsBitbucketSourceSpecPtrOutputWithContext(ctx context.Context) AppsBitbucketSourceSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsBitbucketSourceSpecPtrOutput)
+}
+
+type AppsBitbucketSourceSpecOutput struct{ *pulumi.OutputState }
+
+func (AppsBitbucketSourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsBitbucketSourceSpec)(nil)).Elem()
+}
+
+func (o AppsBitbucketSourceSpecOutput) ToAppsBitbucketSourceSpecOutput() AppsBitbucketSourceSpecOutput {
+	return o
+}
+
+func (o AppsBitbucketSourceSpecOutput) ToAppsBitbucketSourceSpecOutputWithContext(ctx context.Context) AppsBitbucketSourceSpecOutput {
+	return o
+}
+
+func (o AppsBitbucketSourceSpecOutput) ToAppsBitbucketSourceSpecPtrOutput() AppsBitbucketSourceSpecPtrOutput {
+	return o.ToAppsBitbucketSourceSpecPtrOutputWithContext(context.Background())
+}
+
+func (o AppsBitbucketSourceSpecOutput) ToAppsBitbucketSourceSpecPtrOutputWithContext(ctx context.Context) AppsBitbucketSourceSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsBitbucketSourceSpec) *AppsBitbucketSourceSpec {
+		return &v
+	}).(AppsBitbucketSourceSpecPtrOutput)
+}
+
+// The name of the branch to use
+func (o AppsBitbucketSourceSpecOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsBitbucketSourceSpec) *string { return v.Branch }).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo
+func (o AppsBitbucketSourceSpecOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppsBitbucketSourceSpec) *bool { return v.DeployOnPush }).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+func (o AppsBitbucketSourceSpecOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsBitbucketSourceSpec) *string { return v.Repo }).(pulumi.StringPtrOutput)
+}
+
+type AppsBitbucketSourceSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsBitbucketSourceSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsBitbucketSourceSpec)(nil)).Elem()
+}
+
+func (o AppsBitbucketSourceSpecPtrOutput) ToAppsBitbucketSourceSpecPtrOutput() AppsBitbucketSourceSpecPtrOutput {
+	return o
+}
+
+func (o AppsBitbucketSourceSpecPtrOutput) ToAppsBitbucketSourceSpecPtrOutputWithContext(ctx context.Context) AppsBitbucketSourceSpecPtrOutput {
+	return o
+}
+
+func (o AppsBitbucketSourceSpecPtrOutput) Elem() AppsBitbucketSourceSpecOutput {
+	return o.ApplyT(func(v *AppsBitbucketSourceSpec) AppsBitbucketSourceSpec {
+		if v != nil {
+			return *v
+		}
+		var ret AppsBitbucketSourceSpec
+		return ret
+	}).(AppsBitbucketSourceSpecOutput)
+}
+
+// The name of the branch to use
+func (o AppsBitbucketSourceSpecPtrOutput) Branch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsBitbucketSourceSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Branch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to automatically deploy new commits made to the repo
+func (o AppsBitbucketSourceSpecPtrOutput) DeployOnPush() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppsBitbucketSourceSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DeployOnPush
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+func (o AppsBitbucketSourceSpecPtrOutput) Repo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsBitbucketSourceSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Repo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCancelEventCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AppsCancelEventCreateQueryParamsInput is an input type that accepts AppsCancelEventCreateQueryParamsArgs and AppsCancelEventCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCancelEventCreateQueryParamsInput` via:
+//
+//	AppsCancelEventCreateQueryParamsArgs{...}
+type AppsCancelEventCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCancelEventCreateQueryParamsOutput() AppsCancelEventCreateQueryParamsOutput
+	ToAppsCancelEventCreateQueryParamsOutputWithContext(context.Context) AppsCancelEventCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppsCancelEventCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AppsCancelEventCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelEventCreateQueryParams)(nil)).Elem()
+}
+
+func (i AppsCancelEventCreateQueryParamsArgs) ToAppsCancelEventCreateQueryParamsOutput() AppsCancelEventCreateQueryParamsOutput {
+	return i.ToAppsCancelEventCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCancelEventCreateQueryParamsArgs) ToAppsCancelEventCreateQueryParamsOutputWithContext(ctx context.Context) AppsCancelEventCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelEventCreateQueryParamsOutput)
+}
+
+func (i AppsCancelEventCreateQueryParamsArgs) ToAppsCancelEventCreateQueryParamsPtrOutput() AppsCancelEventCreateQueryParamsPtrOutput {
+	return i.ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCancelEventCreateQueryParamsArgs) ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelEventCreateQueryParamsOutput).ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCancelEventCreateQueryParamsPtrInput is an input type that accepts AppsCancelEventCreateQueryParamsArgs, AppsCancelEventCreateQueryParamsPtr and AppsCancelEventCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCancelEventCreateQueryParamsPtrInput` via:
+//
+//	        AppsCancelEventCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCancelEventCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCancelEventCreateQueryParamsPtrOutput() AppsCancelEventCreateQueryParamsPtrOutput
+	ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(context.Context) AppsCancelEventCreateQueryParamsPtrOutput
+}
+
+type appsCancelEventCreateQueryParamsPtrType AppsCancelEventCreateQueryParamsArgs
+
+func AppsCancelEventCreateQueryParamsPtr(v *AppsCancelEventCreateQueryParamsArgs) AppsCancelEventCreateQueryParamsPtrInput {
+	return (*appsCancelEventCreateQueryParamsPtrType)(v)
+}
+
+func (*appsCancelEventCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelEventCreateQueryParams)(nil)).Elem()
+}
+
+func (i *appsCancelEventCreateQueryParamsPtrType) ToAppsCancelEventCreateQueryParamsPtrOutput() AppsCancelEventCreateQueryParamsPtrOutput {
+	return i.ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCancelEventCreateQueryParamsPtrType) ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelEventCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCancelEventCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelEventCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelEventCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelEventCreateQueryParamsOutput) ToAppsCancelEventCreateQueryParamsOutput() AppsCancelEventCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelEventCreateQueryParamsOutput) ToAppsCancelEventCreateQueryParamsOutputWithContext(ctx context.Context) AppsCancelEventCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelEventCreateQueryParamsOutput) ToAppsCancelEventCreateQueryParamsPtrOutput() AppsCancelEventCreateQueryParamsPtrOutput {
+	return o.ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCancelEventCreateQueryParamsOutput) ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCancelEventCreateQueryParams) *AppsCancelEventCreateQueryParams {
+		return &v
+	}).(AppsCancelEventCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCancelEventCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppsCancelEventCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AppsCancelEventCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelEventCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelEventCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelEventCreateQueryParamsPtrOutput) ToAppsCancelEventCreateQueryParamsPtrOutput() AppsCancelEventCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelEventCreateQueryParamsPtrOutput) ToAppsCancelEventCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelEventCreateQueryParamsPtrOutput) Elem() AppsCancelEventCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCancelEventCreateQueryParams) AppsCancelEventCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCancelEventCreateQueryParams
+		return ret
+	}).(AppsCancelEventCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCancelEventCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppsCancelEventCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelEventQueryParams struct {
+	// Query params for the create operation.
+	Create *AppsCancelEventCreateQueryParams `pulumi:"create"`
+}
+
+// AppsCancelEventQueryParamsInput is an input type that accepts AppsCancelEventQueryParamsArgs and AppsCancelEventQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCancelEventQueryParamsInput` via:
+//
+//	AppsCancelEventQueryParamsArgs{...}
+type AppsCancelEventQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCancelEventQueryParamsOutput() AppsCancelEventQueryParamsOutput
+	ToAppsCancelEventQueryParamsOutputWithContext(context.Context) AppsCancelEventQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelEventQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AppsCancelEventCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (AppsCancelEventQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelEventQueryParams)(nil)).Elem()
+}
+
+func (i AppsCancelEventQueryParamsArgs) ToAppsCancelEventQueryParamsOutput() AppsCancelEventQueryParamsOutput {
+	return i.ToAppsCancelEventQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCancelEventQueryParamsArgs) ToAppsCancelEventQueryParamsOutputWithContext(ctx context.Context) AppsCancelEventQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelEventQueryParamsOutput)
+}
+
+func (i AppsCancelEventQueryParamsArgs) ToAppsCancelEventQueryParamsPtrOutput() AppsCancelEventQueryParamsPtrOutput {
+	return i.ToAppsCancelEventQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCancelEventQueryParamsArgs) ToAppsCancelEventQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelEventQueryParamsOutput).ToAppsCancelEventQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCancelEventQueryParamsPtrInput is an input type that accepts AppsCancelEventQueryParamsArgs, AppsCancelEventQueryParamsPtr and AppsCancelEventQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCancelEventQueryParamsPtrInput` via:
+//
+//	        AppsCancelEventQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCancelEventQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCancelEventQueryParamsPtrOutput() AppsCancelEventQueryParamsPtrOutput
+	ToAppsCancelEventQueryParamsPtrOutputWithContext(context.Context) AppsCancelEventQueryParamsPtrOutput
+}
+
+type appsCancelEventQueryParamsPtrType AppsCancelEventQueryParamsArgs
+
+func AppsCancelEventQueryParamsPtr(v *AppsCancelEventQueryParamsArgs) AppsCancelEventQueryParamsPtrInput {
+	return (*appsCancelEventQueryParamsPtrType)(v)
+}
+
+func (*appsCancelEventQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelEventQueryParams)(nil)).Elem()
+}
+
+func (i *appsCancelEventQueryParamsPtrType) ToAppsCancelEventQueryParamsPtrOutput() AppsCancelEventQueryParamsPtrOutput {
+	return i.ToAppsCancelEventQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCancelEventQueryParamsPtrType) ToAppsCancelEventQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelEventQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelEventQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelEventQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelEventQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelEventQueryParamsOutput) ToAppsCancelEventQueryParamsOutput() AppsCancelEventQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelEventQueryParamsOutput) ToAppsCancelEventQueryParamsOutputWithContext(ctx context.Context) AppsCancelEventQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelEventQueryParamsOutput) ToAppsCancelEventQueryParamsPtrOutput() AppsCancelEventQueryParamsPtrOutput {
+	return o.ToAppsCancelEventQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCancelEventQueryParamsOutput) ToAppsCancelEventQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCancelEventQueryParams) *AppsCancelEventQueryParams {
+		return &v
+	}).(AppsCancelEventQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCancelEventQueryParamsOutput) Create() AppsCancelEventCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppsCancelEventQueryParams) *AppsCancelEventCreateQueryParams { return v.Create }).(AppsCancelEventCreateQueryParamsPtrOutput)
+}
+
+type AppsCancelEventQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelEventQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelEventQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelEventQueryParamsPtrOutput) ToAppsCancelEventQueryParamsPtrOutput() AppsCancelEventQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelEventQueryParamsPtrOutput) ToAppsCancelEventQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelEventQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelEventQueryParamsPtrOutput) Elem() AppsCancelEventQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCancelEventQueryParams) AppsCancelEventQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCancelEventQueryParams
+		return ret
+	}).(AppsCancelEventQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCancelEventQueryParamsPtrOutput) Create() AppsCancelEventCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppsCancelEventQueryParams) *AppsCancelEventCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AppsCancelEventCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCancelJobInvocationCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The job name to list job invocations for.
+	JobName *string `pulumi:"jobName"`
+}
+
+// AppsCancelJobInvocationCreateQueryParamsInput is an input type that accepts AppsCancelJobInvocationCreateQueryParamsArgs and AppsCancelJobInvocationCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCancelJobInvocationCreateQueryParamsInput` via:
+//
+//	AppsCancelJobInvocationCreateQueryParamsArgs{...}
+type AppsCancelJobInvocationCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCancelJobInvocationCreateQueryParamsOutput() AppsCancelJobInvocationCreateQueryParamsOutput
+	ToAppsCancelJobInvocationCreateQueryParamsOutputWithContext(context.Context) AppsCancelJobInvocationCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppsCancelJobInvocationCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The job name to list job invocations for.
+	JobName pulumi.StringPtrInput `pulumi:"jobName"`
+}
+
+func (AppsCancelJobInvocationCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelJobInvocationCreateQueryParams)(nil)).Elem()
+}
+
+func (i AppsCancelJobInvocationCreateQueryParamsArgs) ToAppsCancelJobInvocationCreateQueryParamsOutput() AppsCancelJobInvocationCreateQueryParamsOutput {
+	return i.ToAppsCancelJobInvocationCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCancelJobInvocationCreateQueryParamsArgs) ToAppsCancelJobInvocationCreateQueryParamsOutputWithContext(ctx context.Context) AppsCancelJobInvocationCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelJobInvocationCreateQueryParamsOutput)
+}
+
+func (i AppsCancelJobInvocationCreateQueryParamsArgs) ToAppsCancelJobInvocationCreateQueryParamsPtrOutput() AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return i.ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCancelJobInvocationCreateQueryParamsArgs) ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelJobInvocationCreateQueryParamsOutput).ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCancelJobInvocationCreateQueryParamsPtrInput is an input type that accepts AppsCancelJobInvocationCreateQueryParamsArgs, AppsCancelJobInvocationCreateQueryParamsPtr and AppsCancelJobInvocationCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCancelJobInvocationCreateQueryParamsPtrInput` via:
+//
+//	        AppsCancelJobInvocationCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCancelJobInvocationCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCancelJobInvocationCreateQueryParamsPtrOutput() AppsCancelJobInvocationCreateQueryParamsPtrOutput
+	ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(context.Context) AppsCancelJobInvocationCreateQueryParamsPtrOutput
+}
+
+type appsCancelJobInvocationCreateQueryParamsPtrType AppsCancelJobInvocationCreateQueryParamsArgs
+
+func AppsCancelJobInvocationCreateQueryParamsPtr(v *AppsCancelJobInvocationCreateQueryParamsArgs) AppsCancelJobInvocationCreateQueryParamsPtrInput {
+	return (*appsCancelJobInvocationCreateQueryParamsPtrType)(v)
+}
+
+func (*appsCancelJobInvocationCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelJobInvocationCreateQueryParams)(nil)).Elem()
+}
+
+func (i *appsCancelJobInvocationCreateQueryParamsPtrType) ToAppsCancelJobInvocationCreateQueryParamsPtrOutput() AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return i.ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCancelJobInvocationCreateQueryParamsPtrType) ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelJobInvocationCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCancelJobInvocationCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelJobInvocationCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelJobInvocationCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsOutput) ToAppsCancelJobInvocationCreateQueryParamsOutput() AppsCancelJobInvocationCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsOutput) ToAppsCancelJobInvocationCreateQueryParamsOutputWithContext(ctx context.Context) AppsCancelJobInvocationCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsOutput) ToAppsCancelJobInvocationCreateQueryParamsPtrOutput() AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return o.ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsOutput) ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCancelJobInvocationCreateQueryParams) *AppsCancelJobInvocationCreateQueryParams {
+		return &v
+	}).(AppsCancelJobInvocationCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCancelJobInvocationCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppsCancelJobInvocationCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The job name to list job invocations for.
+func (o AppsCancelJobInvocationCreateQueryParamsOutput) JobName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsCancelJobInvocationCreateQueryParams) *string { return v.JobName }).(pulumi.StringPtrOutput)
+}
+
+type AppsCancelJobInvocationCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelJobInvocationCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelJobInvocationCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsPtrOutput) ToAppsCancelJobInvocationCreateQueryParamsPtrOutput() AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsPtrOutput) ToAppsCancelJobInvocationCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationCreateQueryParamsPtrOutput) Elem() AppsCancelJobInvocationCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCancelJobInvocationCreateQueryParams) AppsCancelJobInvocationCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCancelJobInvocationCreateQueryParams
+		return ret
+	}).(AppsCancelJobInvocationCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCancelJobInvocationCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppsCancelJobInvocationCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The job name to list job invocations for.
+func (o AppsCancelJobInvocationCreateQueryParamsPtrOutput) JobName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsCancelJobInvocationCreateQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.JobName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelJobInvocationQueryParams struct {
+	// Query params for the create operation.
+	Create *AppsCancelJobInvocationCreateQueryParams `pulumi:"create"`
+}
+
+// AppsCancelJobInvocationQueryParamsInput is an input type that accepts AppsCancelJobInvocationQueryParamsArgs and AppsCancelJobInvocationQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCancelJobInvocationQueryParamsInput` via:
+//
+//	AppsCancelJobInvocationQueryParamsArgs{...}
+type AppsCancelJobInvocationQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCancelJobInvocationQueryParamsOutput() AppsCancelJobInvocationQueryParamsOutput
+	ToAppsCancelJobInvocationQueryParamsOutputWithContext(context.Context) AppsCancelJobInvocationQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelJobInvocationQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AppsCancelJobInvocationCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (AppsCancelJobInvocationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (i AppsCancelJobInvocationQueryParamsArgs) ToAppsCancelJobInvocationQueryParamsOutput() AppsCancelJobInvocationQueryParamsOutput {
+	return i.ToAppsCancelJobInvocationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCancelJobInvocationQueryParamsArgs) ToAppsCancelJobInvocationQueryParamsOutputWithContext(ctx context.Context) AppsCancelJobInvocationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelJobInvocationQueryParamsOutput)
+}
+
+func (i AppsCancelJobInvocationQueryParamsArgs) ToAppsCancelJobInvocationQueryParamsPtrOutput() AppsCancelJobInvocationQueryParamsPtrOutput {
+	return i.ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCancelJobInvocationQueryParamsArgs) ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelJobInvocationQueryParamsOutput).ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCancelJobInvocationQueryParamsPtrInput is an input type that accepts AppsCancelJobInvocationQueryParamsArgs, AppsCancelJobInvocationQueryParamsPtr and AppsCancelJobInvocationQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCancelJobInvocationQueryParamsPtrInput` via:
+//
+//	        AppsCancelJobInvocationQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCancelJobInvocationQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCancelJobInvocationQueryParamsPtrOutput() AppsCancelJobInvocationQueryParamsPtrOutput
+	ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(context.Context) AppsCancelJobInvocationQueryParamsPtrOutput
+}
+
+type appsCancelJobInvocationQueryParamsPtrType AppsCancelJobInvocationQueryParamsArgs
+
+func AppsCancelJobInvocationQueryParamsPtr(v *AppsCancelJobInvocationQueryParamsArgs) AppsCancelJobInvocationQueryParamsPtrInput {
+	return (*appsCancelJobInvocationQueryParamsPtrType)(v)
+}
+
+func (*appsCancelJobInvocationQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (i *appsCancelJobInvocationQueryParamsPtrType) ToAppsCancelJobInvocationQueryParamsPtrOutput() AppsCancelJobInvocationQueryParamsPtrOutput {
+	return i.ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCancelJobInvocationQueryParamsPtrType) ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelJobInvocationQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelJobInvocationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelJobInvocationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelJobInvocationQueryParamsOutput) ToAppsCancelJobInvocationQueryParamsOutput() AppsCancelJobInvocationQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationQueryParamsOutput) ToAppsCancelJobInvocationQueryParamsOutputWithContext(ctx context.Context) AppsCancelJobInvocationQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationQueryParamsOutput) ToAppsCancelJobInvocationQueryParamsPtrOutput() AppsCancelJobInvocationQueryParamsPtrOutput {
+	return o.ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCancelJobInvocationQueryParamsOutput) ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCancelJobInvocationQueryParams) *AppsCancelJobInvocationQueryParams {
+		return &v
+	}).(AppsCancelJobInvocationQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCancelJobInvocationQueryParamsOutput) Create() AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppsCancelJobInvocationQueryParams) *AppsCancelJobInvocationCreateQueryParams { return v.Create }).(AppsCancelJobInvocationCreateQueryParamsPtrOutput)
+}
+
+type AppsCancelJobInvocationQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelJobInvocationQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelJobInvocationQueryParamsPtrOutput) ToAppsCancelJobInvocationQueryParamsPtrOutput() AppsCancelJobInvocationQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationQueryParamsPtrOutput) ToAppsCancelJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelJobInvocationQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelJobInvocationQueryParamsPtrOutput) Elem() AppsCancelJobInvocationQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCancelJobInvocationQueryParams) AppsCancelJobInvocationQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCancelJobInvocationQueryParams
+		return ret
+	}).(AppsCancelJobInvocationQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCancelJobInvocationQueryParamsPtrOutput) Create() AppsCancelJobInvocationCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppsCancelJobInvocationQueryParams) *AppsCancelJobInvocationCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AppsCancelJobInvocationCreateQueryParamsPtrOutput)
+}
+
 type AppsCorsPolicy struct {
 	// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
 	AllowCredentials *bool `pulumi:"allowCredentials"`
@@ -6903,6 +12951,71 @@ func (o AppsCorsPolicyPtrOutput) MaxAge() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type AppsDedicatedEgressIp struct {
+	Id     *string                      `pulumi:"id"`
+	Ip     *string                      `pulumi:"ip"`
+	Status *AppsDedicatedEgressIpStatus `pulumi:"status"`
+}
+
+// Defaults sets the appropriate defaults for AppsDedicatedEgressIp
+func (val *AppsDedicatedEgressIp) Defaults() *AppsDedicatedEgressIp {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Status == nil {
+		status_ := AppsDedicatedEgressIpStatus("UNKNOWN")
+		tmp.Status = &status_
+	}
+	return &tmp
+}
+
+type AppsDedicatedEgressIpOutput struct{ *pulumi.OutputState }
+
+func (AppsDedicatedEgressIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsDedicatedEgressIp)(nil)).Elem()
+}
+
+func (o AppsDedicatedEgressIpOutput) ToAppsDedicatedEgressIpOutput() AppsDedicatedEgressIpOutput {
+	return o
+}
+
+func (o AppsDedicatedEgressIpOutput) ToAppsDedicatedEgressIpOutputWithContext(ctx context.Context) AppsDedicatedEgressIpOutput {
+	return o
+}
+
+func (o AppsDedicatedEgressIpOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsDedicatedEgressIp) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o AppsDedicatedEgressIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsDedicatedEgressIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+func (o AppsDedicatedEgressIpOutput) Status() AppsDedicatedEgressIpStatusPtrOutput {
+	return o.ApplyT(func(v AppsDedicatedEgressIp) *AppsDedicatedEgressIpStatus { return v.Status }).(AppsDedicatedEgressIpStatusPtrOutput)
+}
+
+type AppsDedicatedEgressIpArrayOutput struct{ *pulumi.OutputState }
+
+func (AppsDedicatedEgressIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppsDedicatedEgressIp)(nil)).Elem()
+}
+
+func (o AppsDedicatedEgressIpArrayOutput) ToAppsDedicatedEgressIpArrayOutput() AppsDedicatedEgressIpArrayOutput {
+	return o
+}
+
+func (o AppsDedicatedEgressIpArrayOutput) ToAppsDedicatedEgressIpArrayOutputWithContext(ctx context.Context) AppsDedicatedEgressIpArrayOutput {
+	return o
+}
+
+func (o AppsDedicatedEgressIpArrayOutput) Index(i pulumi.IntInput) AppsDedicatedEgressIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppsDedicatedEgressIp {
+		return vs[0].([]AppsDedicatedEgressIp)[vs[1].(int)]
+	}).(AppsDedicatedEgressIpOutput)
+}
+
 type AppsDeploymentType struct {
 	Cause              *string                   `pulumi:"cause"`
 	ClonedFrom         *string                   `pulumi:"clonedFrom"`
@@ -6932,6 +13045,8 @@ func (val *AppsDeploymentType) Defaults() *AppsDeploymentType {
 		phase_ := AppsDeploymentPhase("UNKNOWN")
 		tmp.Phase = &phase_
 	}
+	tmp.Spec = tmp.Spec.Defaults()
+
 	return &tmp
 }
 
@@ -8342,6 +14457,11 @@ func (o AppsDomainProgressPtrOutput) Steps() pulumi.ArrayOutput {
 	}).(pulumi.ArrayOutput)
 }
 
+type AppsGetExecResponse struct {
+	// A websocket URL that allows sending/receiving console input and receiving console output.
+	Url *string `pulumi:"url"`
+}
+
 type AppsGetInstanceSizeResponse struct {
 	InstanceSize *AppsInstanceSize `pulumi:"instanceSize"`
 }
@@ -8361,10 +14481,6 @@ type AppsGetLogsResponse struct {
 	HistoricUrls []string `pulumi:"historicUrls"`
 	// A URL of the real-time live logs. This URL may use either the `https://` or `wss://` protocols and will keep pushing live logs as they become available.
 	LiveUrl *string `pulumi:"liveUrl"`
-}
-
-type AppsGetTierResponse struct {
-	Tier *AppsTier `pulumi:"tier"`
 }
 
 type AppsGitSourceSpec struct {
@@ -8874,14 +14990,22 @@ func (o AppsGitlabSourceSpecPtrOutput) Repo() pulumi.StringPtrOutput {
 }
 
 type AppsImageSourceSpec struct {
+	DeployOnPush *AppsImageSourceSpecDeployOnPushProperties `pulumi:"deployOnPush"`
+	// The image digest. Cannot be specified if tag is provided.
+	Digest *string `pulumi:"digest"`
 	// The registry name. Must be left empty for the `DOCR` registry type.
 	Registry *string `pulumi:"registry"`
+	// The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+	// - "$username:$access_token" for registries of type `DOCKER_HUB`.
+	// - "$username:$access_token" for registries of type `GHCR`.
+	RegistryCredentials *string `pulumi:"registryCredentials"`
 	// - DOCKER_HUB: The DockerHub container registry type.
 	// - DOCR: The DigitalOcean container registry type.
+	// - GHCR: The Github container registry type.
 	RegistryType *AppsImageSourceSpecRegistryType `pulumi:"registryType"`
 	// The repository name.
 	Repository *string `pulumi:"repository"`
-	// The repository tag. Defaults to `latest` if not provided.
+	// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
 	Tag *string `pulumi:"tag"`
 }
 
@@ -8910,14 +15034,22 @@ type AppsImageSourceSpecInput interface {
 }
 
 type AppsImageSourceSpecArgs struct {
+	DeployOnPush AppsImageSourceSpecDeployOnPushPropertiesPtrInput `pulumi:"deployOnPush"`
+	// The image digest. Cannot be specified if tag is provided.
+	Digest pulumi.StringPtrInput `pulumi:"digest"`
 	// The registry name. Must be left empty for the `DOCR` registry type.
 	Registry pulumi.StringPtrInput `pulumi:"registry"`
+	// The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+	// - "$username:$access_token" for registries of type `DOCKER_HUB`.
+	// - "$username:$access_token" for registries of type `GHCR`.
+	RegistryCredentials pulumi.StringPtrInput `pulumi:"registryCredentials"`
 	// - DOCKER_HUB: The DockerHub container registry type.
 	// - DOCR: The DigitalOcean container registry type.
+	// - GHCR: The Github container registry type.
 	RegistryType AppsImageSourceSpecRegistryTypePtrInput `pulumi:"registryType"`
 	// The repository name.
 	Repository pulumi.StringPtrInput `pulumi:"repository"`
-	// The repository tag. Defaults to `latest` if not provided.
+	// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
 	Tag pulumi.StringPtrInput `pulumi:"tag"`
 }
 
@@ -9009,13 +15141,30 @@ func (o AppsImageSourceSpecOutput) ToAppsImageSourceSpecPtrOutputWithContext(ctx
 	}).(AppsImageSourceSpecPtrOutput)
 }
 
+func (o AppsImageSourceSpecOutput) DeployOnPush() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return o.ApplyT(func(v AppsImageSourceSpec) *AppsImageSourceSpecDeployOnPushProperties { return v.DeployOnPush }).(AppsImageSourceSpecDeployOnPushPropertiesPtrOutput)
+}
+
+// The image digest. Cannot be specified if tag is provided.
+func (o AppsImageSourceSpecOutput) Digest() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsImageSourceSpec) *string { return v.Digest }).(pulumi.StringPtrOutput)
+}
+
 // The registry name. Must be left empty for the `DOCR` registry type.
 func (o AppsImageSourceSpecOutput) Registry() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsImageSourceSpec) *string { return v.Registry }).(pulumi.StringPtrOutput)
 }
 
+// The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+// - "$username:$access_token" for registries of type `DOCKER_HUB`.
+// - "$username:$access_token" for registries of type `GHCR`.
+func (o AppsImageSourceSpecOutput) RegistryCredentials() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsImageSourceSpec) *string { return v.RegistryCredentials }).(pulumi.StringPtrOutput)
+}
+
 // - DOCKER_HUB: The DockerHub container registry type.
 // - DOCR: The DigitalOcean container registry type.
+// - GHCR: The Github container registry type.
 func (o AppsImageSourceSpecOutput) RegistryType() AppsImageSourceSpecRegistryTypePtrOutput {
 	return o.ApplyT(func(v AppsImageSourceSpec) *AppsImageSourceSpecRegistryType { return v.RegistryType }).(AppsImageSourceSpecRegistryTypePtrOutput)
 }
@@ -9025,7 +15174,7 @@ func (o AppsImageSourceSpecOutput) Repository() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsImageSourceSpec) *string { return v.Repository }).(pulumi.StringPtrOutput)
 }
 
-// The repository tag. Defaults to `latest` if not provided.
+// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
 func (o AppsImageSourceSpecOutput) Tag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsImageSourceSpec) *string { return v.Tag }).(pulumi.StringPtrOutput)
 }
@@ -9054,6 +15203,25 @@ func (o AppsImageSourceSpecPtrOutput) Elem() AppsImageSourceSpecOutput {
 	}).(AppsImageSourceSpecOutput)
 }
 
+func (o AppsImageSourceSpecPtrOutput) DeployOnPush() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return o.ApplyT(func(v *AppsImageSourceSpec) *AppsImageSourceSpecDeployOnPushProperties {
+		if v == nil {
+			return nil
+		}
+		return v.DeployOnPush
+	}).(AppsImageSourceSpecDeployOnPushPropertiesPtrOutput)
+}
+
+// The image digest. Cannot be specified if tag is provided.
+func (o AppsImageSourceSpecPtrOutput) Digest() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsImageSourceSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Digest
+	}).(pulumi.StringPtrOutput)
+}
+
 // The registry name. Must be left empty for the `DOCR` registry type.
 func (o AppsImageSourceSpecPtrOutput) Registry() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppsImageSourceSpec) *string {
@@ -9064,8 +15232,21 @@ func (o AppsImageSourceSpecPtrOutput) Registry() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+// - "$username:$access_token" for registries of type `DOCKER_HUB`.
+// - "$username:$access_token" for registries of type `GHCR`.
+func (o AppsImageSourceSpecPtrOutput) RegistryCredentials() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsImageSourceSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryCredentials
+	}).(pulumi.StringPtrOutput)
+}
+
 // - DOCKER_HUB: The DockerHub container registry type.
 // - DOCR: The DigitalOcean container registry type.
+// - GHCR: The Github container registry type.
 func (o AppsImageSourceSpecPtrOutput) RegistryType() AppsImageSourceSpecRegistryTypePtrOutput {
 	return o.ApplyT(func(v *AppsImageSourceSpec) *AppsImageSourceSpecRegistryType {
 		if v == nil {
@@ -9085,7 +15266,7 @@ func (o AppsImageSourceSpecPtrOutput) Repository() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The repository tag. Defaults to `latest` if not provided.
+// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
 func (o AppsImageSourceSpecPtrOutput) Tag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppsImageSourceSpec) *string {
 		if v == nil {
@@ -9095,17 +15276,158 @@ func (o AppsImageSourceSpecPtrOutput) Tag() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type AppsImageSourceSpecDeployOnPushProperties struct {
+	// Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// AppsImageSourceSpecDeployOnPushPropertiesInput is an input type that accepts AppsImageSourceSpecDeployOnPushPropertiesArgs and AppsImageSourceSpecDeployOnPushPropertiesOutput values.
+// You can construct a concrete instance of `AppsImageSourceSpecDeployOnPushPropertiesInput` via:
+//
+//	AppsImageSourceSpecDeployOnPushPropertiesArgs{...}
+type AppsImageSourceSpecDeployOnPushPropertiesInput interface {
+	pulumi.Input
+
+	ToAppsImageSourceSpecDeployOnPushPropertiesOutput() AppsImageSourceSpecDeployOnPushPropertiesOutput
+	ToAppsImageSourceSpecDeployOnPushPropertiesOutputWithContext(context.Context) AppsImageSourceSpecDeployOnPushPropertiesOutput
+}
+
+type AppsImageSourceSpecDeployOnPushPropertiesArgs struct {
+	// Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (AppsImageSourceSpecDeployOnPushPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsImageSourceSpecDeployOnPushProperties)(nil)).Elem()
+}
+
+func (i AppsImageSourceSpecDeployOnPushPropertiesArgs) ToAppsImageSourceSpecDeployOnPushPropertiesOutput() AppsImageSourceSpecDeployOnPushPropertiesOutput {
+	return i.ToAppsImageSourceSpecDeployOnPushPropertiesOutputWithContext(context.Background())
+}
+
+func (i AppsImageSourceSpecDeployOnPushPropertiesArgs) ToAppsImageSourceSpecDeployOnPushPropertiesOutputWithContext(ctx context.Context) AppsImageSourceSpecDeployOnPushPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsImageSourceSpecDeployOnPushPropertiesOutput)
+}
+
+func (i AppsImageSourceSpecDeployOnPushPropertiesArgs) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutput() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return i.ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i AppsImageSourceSpecDeployOnPushPropertiesArgs) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(ctx context.Context) AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsImageSourceSpecDeployOnPushPropertiesOutput).ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(ctx)
+}
+
+// AppsImageSourceSpecDeployOnPushPropertiesPtrInput is an input type that accepts AppsImageSourceSpecDeployOnPushPropertiesArgs, AppsImageSourceSpecDeployOnPushPropertiesPtr and AppsImageSourceSpecDeployOnPushPropertiesPtrOutput values.
+// You can construct a concrete instance of `AppsImageSourceSpecDeployOnPushPropertiesPtrInput` via:
+//
+//	        AppsImageSourceSpecDeployOnPushPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsImageSourceSpecDeployOnPushPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutput() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput
+	ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(context.Context) AppsImageSourceSpecDeployOnPushPropertiesPtrOutput
+}
+
+type appsImageSourceSpecDeployOnPushPropertiesPtrType AppsImageSourceSpecDeployOnPushPropertiesArgs
+
+func AppsImageSourceSpecDeployOnPushPropertiesPtr(v *AppsImageSourceSpecDeployOnPushPropertiesArgs) AppsImageSourceSpecDeployOnPushPropertiesPtrInput {
+	return (*appsImageSourceSpecDeployOnPushPropertiesPtrType)(v)
+}
+
+func (*appsImageSourceSpecDeployOnPushPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsImageSourceSpecDeployOnPushProperties)(nil)).Elem()
+}
+
+func (i *appsImageSourceSpecDeployOnPushPropertiesPtrType) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutput() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return i.ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *appsImageSourceSpecDeployOnPushPropertiesPtrType) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(ctx context.Context) AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsImageSourceSpecDeployOnPushPropertiesPtrOutput)
+}
+
+type AppsImageSourceSpecDeployOnPushPropertiesOutput struct{ *pulumi.OutputState }
+
+func (AppsImageSourceSpecDeployOnPushPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsImageSourceSpecDeployOnPushProperties)(nil)).Elem()
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesOutput) ToAppsImageSourceSpecDeployOnPushPropertiesOutput() AppsImageSourceSpecDeployOnPushPropertiesOutput {
+	return o
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesOutput) ToAppsImageSourceSpecDeployOnPushPropertiesOutputWithContext(ctx context.Context) AppsImageSourceSpecDeployOnPushPropertiesOutput {
+	return o
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesOutput) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutput() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return o.ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesOutput) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(ctx context.Context) AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsImageSourceSpecDeployOnPushProperties) *AppsImageSourceSpecDeployOnPushProperties {
+		return &v
+	}).(AppsImageSourceSpecDeployOnPushPropertiesPtrOutput)
+}
+
+// Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
+func (o AppsImageSourceSpecDeployOnPushPropertiesOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppsImageSourceSpecDeployOnPushProperties) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type AppsImageSourceSpecDeployOnPushPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsImageSourceSpecDeployOnPushPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsImageSourceSpecDeployOnPushProperties)(nil)).Elem()
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesPtrOutput) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutput() AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return o
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesPtrOutput) ToAppsImageSourceSpecDeployOnPushPropertiesPtrOutputWithContext(ctx context.Context) AppsImageSourceSpecDeployOnPushPropertiesPtrOutput {
+	return o
+}
+
+func (o AppsImageSourceSpecDeployOnPushPropertiesPtrOutput) Elem() AppsImageSourceSpecDeployOnPushPropertiesOutput {
+	return o.ApplyT(func(v *AppsImageSourceSpecDeployOnPushProperties) AppsImageSourceSpecDeployOnPushProperties {
+		if v != nil {
+			return *v
+		}
+		var ret AppsImageSourceSpecDeployOnPushProperties
+		return ret
+	}).(AppsImageSourceSpecDeployOnPushPropertiesOutput)
+}
+
+// Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
+func (o AppsImageSourceSpecDeployOnPushPropertiesPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppsImageSourceSpecDeployOnPushProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type AppsInstanceSize struct {
-	CpuType         *AppsInstanceSizeCpuType `pulumi:"cpuType"`
-	Cpus            *string                  `pulumi:"cpus"`
-	MemoryBytes     *string                  `pulumi:"memoryBytes"`
-	Name            *string                  `pulumi:"name"`
-	Slug            *string                  `pulumi:"slug"`
-	TierDowngradeTo *string                  `pulumi:"tierDowngradeTo"`
-	TierSlug        *string                  `pulumi:"tierSlug"`
-	TierUpgradeTo   *string                  `pulumi:"tierUpgradeTo"`
-	UsdPerMonth     *string                  `pulumi:"usdPerMonth"`
-	UsdPerSecond    *string                  `pulumi:"usdPerSecond"`
+	BandwidthAllowanceGib *string                  `pulumi:"bandwidthAllowanceGib"`
+	CpuType               *AppsInstanceSizeCpuType `pulumi:"cpuType"`
+	Cpus                  *string                  `pulumi:"cpus"`
+	DeprecationIntent     *bool                    `pulumi:"deprecationIntent"`
+	MemoryBytes           *string                  `pulumi:"memoryBytes"`
+	Name                  *string                  `pulumi:"name"`
+	Scalable              *bool                    `pulumi:"scalable"`
+	SingleInstanceOnly    *bool                    `pulumi:"singleInstanceOnly"`
+	Slug                  *string                  `pulumi:"slug"`
+	TierDowngradeTo       *string                  `pulumi:"tierDowngradeTo"`
+	TierSlug              *string                  `pulumi:"tierSlug"`
+	TierUpgradeTo         *string                  `pulumi:"tierUpgradeTo"`
+	UsdPerMonth           *string                  `pulumi:"usdPerMonth"`
+	UsdPerSecond          *string                  `pulumi:"usdPerSecond"`
 }
 
 // Defaults sets the appropriate defaults for AppsInstanceSize
@@ -9135,6 +15457,10 @@ func (o AppsInstanceSizeOutput) ToAppsInstanceSizeOutputWithContext(ctx context.
 	return o
 }
 
+func (o AppsInstanceSizeOutput) BandwidthAllowanceGib() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsInstanceSize) *string { return v.BandwidthAllowanceGib }).(pulumi.StringPtrOutput)
+}
+
 func (o AppsInstanceSizeOutput) CpuType() AppsInstanceSizeCpuTypePtrOutput {
 	return o.ApplyT(func(v AppsInstanceSize) *AppsInstanceSizeCpuType { return v.CpuType }).(AppsInstanceSizeCpuTypePtrOutput)
 }
@@ -9143,12 +15469,24 @@ func (o AppsInstanceSizeOutput) Cpus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsInstanceSize) *string { return v.Cpus }).(pulumi.StringPtrOutput)
 }
 
+func (o AppsInstanceSizeOutput) DeprecationIntent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppsInstanceSize) *bool { return v.DeprecationIntent }).(pulumi.BoolPtrOutput)
+}
+
 func (o AppsInstanceSizeOutput) MemoryBytes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsInstanceSize) *string { return v.MemoryBytes }).(pulumi.StringPtrOutput)
 }
 
 func (o AppsInstanceSizeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsInstanceSize) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o AppsInstanceSizeOutput) Scalable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppsInstanceSize) *bool { return v.Scalable }).(pulumi.BoolPtrOutput)
+}
+
+func (o AppsInstanceSizeOutput) SingleInstanceOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AppsInstanceSize) *bool { return v.SingleInstanceOnly }).(pulumi.BoolPtrOutput)
 }
 
 func (o AppsInstanceSizeOutput) Slug() pulumi.StringPtrOutput {
@@ -9199,6 +15537,15 @@ func (o AppsInstanceSizePtrOutput) Elem() AppsInstanceSizeOutput {
 	}).(AppsInstanceSizeOutput)
 }
 
+func (o AppsInstanceSizePtrOutput) BandwidthAllowanceGib() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsInstanceSize) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BandwidthAllowanceGib
+	}).(pulumi.StringPtrOutput)
+}
+
 func (o AppsInstanceSizePtrOutput) CpuType() AppsInstanceSizeCpuTypePtrOutput {
 	return o.ApplyT(func(v *AppsInstanceSize) *AppsInstanceSizeCpuType {
 		if v == nil {
@@ -9217,6 +15564,15 @@ func (o AppsInstanceSizePtrOutput) Cpus() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+func (o AppsInstanceSizePtrOutput) DeprecationIntent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppsInstanceSize) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DeprecationIntent
+	}).(pulumi.BoolPtrOutput)
+}
+
 func (o AppsInstanceSizePtrOutput) MemoryBytes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppsInstanceSize) *string {
 		if v == nil {
@@ -9233,6 +15589,24 @@ func (o AppsInstanceSizePtrOutput) Name() pulumi.StringPtrOutput {
 		}
 		return v.Name
 	}).(pulumi.StringPtrOutput)
+}
+
+func (o AppsInstanceSizePtrOutput) Scalable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppsInstanceSize) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Scalable
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o AppsInstanceSizePtrOutput) SingleInstanceOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AppsInstanceSize) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SingleInstanceOnly
+	}).(pulumi.BoolPtrOutput)
 }
 
 func (o AppsInstanceSizePtrOutput) Slug() pulumi.StringPtrOutput {
@@ -9604,10 +15978,6 @@ type AppsListRegionsResponse struct {
 	Regions []AppsRegion `pulumi:"regions"`
 }
 
-type AppsListTiersResponse struct {
-	Tiers []AppsTier `pulumi:"tiers"`
-}
-
 type AppsRegion struct {
 	Continent   *string  `pulumi:"continent"`
 	DataCenters []string `pulumi:"dataCenters"`
@@ -9788,6 +16158,286 @@ type AppsResponse struct {
 	Apps  []AppType  `pulumi:"apps"`
 	Links *PageLinks `pulumi:"links"`
 	Meta  MetaMeta   `pulumi:"meta"`
+}
+
+// Query params for the API request.
+type AppsRestartCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AppsRestartCreateQueryParamsInput is an input type that accepts AppsRestartCreateQueryParamsArgs and AppsRestartCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AppsRestartCreateQueryParamsInput` via:
+//
+//	AppsRestartCreateQueryParamsArgs{...}
+type AppsRestartCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsRestartCreateQueryParamsOutput() AppsRestartCreateQueryParamsOutput
+	ToAppsRestartCreateQueryParamsOutputWithContext(context.Context) AppsRestartCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppsRestartCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AppsRestartCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRestartCreateQueryParams)(nil)).Elem()
+}
+
+func (i AppsRestartCreateQueryParamsArgs) ToAppsRestartCreateQueryParamsOutput() AppsRestartCreateQueryParamsOutput {
+	return i.ToAppsRestartCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsRestartCreateQueryParamsArgs) ToAppsRestartCreateQueryParamsOutputWithContext(ctx context.Context) AppsRestartCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRestartCreateQueryParamsOutput)
+}
+
+func (i AppsRestartCreateQueryParamsArgs) ToAppsRestartCreateQueryParamsPtrOutput() AppsRestartCreateQueryParamsPtrOutput {
+	return i.ToAppsRestartCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsRestartCreateQueryParamsArgs) ToAppsRestartCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRestartCreateQueryParamsOutput).ToAppsRestartCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsRestartCreateQueryParamsPtrInput is an input type that accepts AppsRestartCreateQueryParamsArgs, AppsRestartCreateQueryParamsPtr and AppsRestartCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsRestartCreateQueryParamsPtrInput` via:
+//
+//	        AppsRestartCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsRestartCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsRestartCreateQueryParamsPtrOutput() AppsRestartCreateQueryParamsPtrOutput
+	ToAppsRestartCreateQueryParamsPtrOutputWithContext(context.Context) AppsRestartCreateQueryParamsPtrOutput
+}
+
+type appsRestartCreateQueryParamsPtrType AppsRestartCreateQueryParamsArgs
+
+func AppsRestartCreateQueryParamsPtr(v *AppsRestartCreateQueryParamsArgs) AppsRestartCreateQueryParamsPtrInput {
+	return (*appsRestartCreateQueryParamsPtrType)(v)
+}
+
+func (*appsRestartCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRestartCreateQueryParams)(nil)).Elem()
+}
+
+func (i *appsRestartCreateQueryParamsPtrType) ToAppsRestartCreateQueryParamsPtrOutput() AppsRestartCreateQueryParamsPtrOutput {
+	return i.ToAppsRestartCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsRestartCreateQueryParamsPtrType) ToAppsRestartCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRestartCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsRestartCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsRestartCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRestartCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsRestartCreateQueryParamsOutput) ToAppsRestartCreateQueryParamsOutput() AppsRestartCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsRestartCreateQueryParamsOutput) ToAppsRestartCreateQueryParamsOutputWithContext(ctx context.Context) AppsRestartCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsRestartCreateQueryParamsOutput) ToAppsRestartCreateQueryParamsPtrOutput() AppsRestartCreateQueryParamsPtrOutput {
+	return o.ToAppsRestartCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsRestartCreateQueryParamsOutput) ToAppsRestartCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsRestartCreateQueryParams) *AppsRestartCreateQueryParams {
+		return &v
+	}).(AppsRestartCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsRestartCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppsRestartCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AppsRestartCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsRestartCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRestartCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsRestartCreateQueryParamsPtrOutput) ToAppsRestartCreateQueryParamsPtrOutput() AppsRestartCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRestartCreateQueryParamsPtrOutput) ToAppsRestartCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRestartCreateQueryParamsPtrOutput) Elem() AppsRestartCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AppsRestartCreateQueryParams) AppsRestartCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsRestartCreateQueryParams
+		return ret
+	}).(AppsRestartCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsRestartCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppsRestartCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsRestartQueryParams struct {
+	// Query params for the create operation.
+	Create *AppsRestartCreateQueryParams `pulumi:"create"`
+}
+
+// AppsRestartQueryParamsInput is an input type that accepts AppsRestartQueryParamsArgs and AppsRestartQueryParamsOutput values.
+// You can construct a concrete instance of `AppsRestartQueryParamsInput` via:
+//
+//	AppsRestartQueryParamsArgs{...}
+type AppsRestartQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsRestartQueryParamsOutput() AppsRestartQueryParamsOutput
+	ToAppsRestartQueryParamsOutputWithContext(context.Context) AppsRestartQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AppsRestartQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AppsRestartCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (AppsRestartQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRestartQueryParams)(nil)).Elem()
+}
+
+func (i AppsRestartQueryParamsArgs) ToAppsRestartQueryParamsOutput() AppsRestartQueryParamsOutput {
+	return i.ToAppsRestartQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsRestartQueryParamsArgs) ToAppsRestartQueryParamsOutputWithContext(ctx context.Context) AppsRestartQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRestartQueryParamsOutput)
+}
+
+func (i AppsRestartQueryParamsArgs) ToAppsRestartQueryParamsPtrOutput() AppsRestartQueryParamsPtrOutput {
+	return i.ToAppsRestartQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsRestartQueryParamsArgs) ToAppsRestartQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRestartQueryParamsOutput).ToAppsRestartQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsRestartQueryParamsPtrInput is an input type that accepts AppsRestartQueryParamsArgs, AppsRestartQueryParamsPtr and AppsRestartQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsRestartQueryParamsPtrInput` via:
+//
+//	        AppsRestartQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsRestartQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsRestartQueryParamsPtrOutput() AppsRestartQueryParamsPtrOutput
+	ToAppsRestartQueryParamsPtrOutputWithContext(context.Context) AppsRestartQueryParamsPtrOutput
+}
+
+type appsRestartQueryParamsPtrType AppsRestartQueryParamsArgs
+
+func AppsRestartQueryParamsPtr(v *AppsRestartQueryParamsArgs) AppsRestartQueryParamsPtrInput {
+	return (*appsRestartQueryParamsPtrType)(v)
+}
+
+func (*appsRestartQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRestartQueryParams)(nil)).Elem()
+}
+
+func (i *appsRestartQueryParamsPtrType) ToAppsRestartQueryParamsPtrOutput() AppsRestartQueryParamsPtrOutput {
+	return i.ToAppsRestartQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsRestartQueryParamsPtrType) ToAppsRestartQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRestartQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsRestartQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsRestartQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRestartQueryParams)(nil)).Elem()
+}
+
+func (o AppsRestartQueryParamsOutput) ToAppsRestartQueryParamsOutput() AppsRestartQueryParamsOutput {
+	return o
+}
+
+func (o AppsRestartQueryParamsOutput) ToAppsRestartQueryParamsOutputWithContext(ctx context.Context) AppsRestartQueryParamsOutput {
+	return o
+}
+
+func (o AppsRestartQueryParamsOutput) ToAppsRestartQueryParamsPtrOutput() AppsRestartQueryParamsPtrOutput {
+	return o.ToAppsRestartQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsRestartQueryParamsOutput) ToAppsRestartQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsRestartQueryParams) *AppsRestartQueryParams {
+		return &v
+	}).(AppsRestartQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AppsRestartQueryParamsOutput) Create() AppsRestartCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppsRestartQueryParams) *AppsRestartCreateQueryParams { return v.Create }).(AppsRestartCreateQueryParamsPtrOutput)
+}
+
+type AppsRestartQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsRestartQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRestartQueryParams)(nil)).Elem()
+}
+
+func (o AppsRestartQueryParamsPtrOutput) ToAppsRestartQueryParamsPtrOutput() AppsRestartQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRestartQueryParamsPtrOutput) ToAppsRestartQueryParamsPtrOutputWithContext(ctx context.Context) AppsRestartQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRestartQueryParamsPtrOutput) Elem() AppsRestartQueryParamsOutput {
+	return o.ApplyT(func(v *AppsRestartQueryParams) AppsRestartQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsRestartQueryParams
+		return ret
+	}).(AppsRestartQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AppsRestartQueryParamsPtrOutput) Create() AppsRestartCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppsRestartQueryParams) *AppsRestartCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AppsRestartCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -10071,7 +16721,7 @@ func (o AppsRollbackQueryParamsPtrOutput) Create() AppsRollbackCreateQueryParams
 }
 
 type AppsStringMatch struct {
-	// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+	// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
 	Exact *string `pulumi:"exact"`
 	// Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
 	Prefix *string `pulumi:"prefix"`
@@ -10091,7 +16741,7 @@ type AppsStringMatchInput interface {
 }
 
 type AppsStringMatchArgs struct {
-	// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+	// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
 	Exact pulumi.StringPtrInput `pulumi:"exact"`
 	// Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
 	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
@@ -10150,7 +16800,7 @@ func (o AppsStringMatchOutput) ToAppsStringMatchOutputWithContext(ctx context.Co
 	return o
 }
 
-// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
 func (o AppsStringMatchOutput) Exact() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AppsStringMatch) *string { return v.Exact }).(pulumi.StringPtrOutput)
 }
@@ -10183,137 +16833,6 @@ func (o AppsStringMatchArrayOutput) Index(i pulumi.IntInput) AppsStringMatchOutp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppsStringMatch {
 		return vs[0].([]AppsStringMatch)[vs[1].(int)]
 	}).(AppsStringMatchOutput)
-}
-
-type AppsTier struct {
-	BuildSeconds         *string `pulumi:"buildSeconds"`
-	EgressBandwidthBytes *string `pulumi:"egressBandwidthBytes"`
-	Name                 *string `pulumi:"name"`
-	Slug                 *string `pulumi:"slug"`
-	StorageBytes         *string `pulumi:"storageBytes"`
-}
-
-type AppsTierOutput struct{ *pulumi.OutputState }
-
-func (AppsTierOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*AppsTier)(nil)).Elem()
-}
-
-func (o AppsTierOutput) ToAppsTierOutput() AppsTierOutput {
-	return o
-}
-
-func (o AppsTierOutput) ToAppsTierOutputWithContext(ctx context.Context) AppsTierOutput {
-	return o
-}
-
-func (o AppsTierOutput) BuildSeconds() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AppsTier) *string { return v.BuildSeconds }).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierOutput) EgressBandwidthBytes() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AppsTier) *string { return v.EgressBandwidthBytes }).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AppsTier) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierOutput) Slug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AppsTier) *string { return v.Slug }).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierOutput) StorageBytes() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AppsTier) *string { return v.StorageBytes }).(pulumi.StringPtrOutput)
-}
-
-type AppsTierPtrOutput struct{ *pulumi.OutputState }
-
-func (AppsTierPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**AppsTier)(nil)).Elem()
-}
-
-func (o AppsTierPtrOutput) ToAppsTierPtrOutput() AppsTierPtrOutput {
-	return o
-}
-
-func (o AppsTierPtrOutput) ToAppsTierPtrOutputWithContext(ctx context.Context) AppsTierPtrOutput {
-	return o
-}
-
-func (o AppsTierPtrOutput) Elem() AppsTierOutput {
-	return o.ApplyT(func(v *AppsTier) AppsTier {
-		if v != nil {
-			return *v
-		}
-		var ret AppsTier
-		return ret
-	}).(AppsTierOutput)
-}
-
-func (o AppsTierPtrOutput) BuildSeconds() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppsTier) *string {
-		if v == nil {
-			return nil
-		}
-		return v.BuildSeconds
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierPtrOutput) EgressBandwidthBytes() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppsTier) *string {
-		if v == nil {
-			return nil
-		}
-		return v.EgressBandwidthBytes
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppsTier) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierPtrOutput) Slug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppsTier) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Slug
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o AppsTierPtrOutput) StorageBytes() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *AppsTier) *string {
-		if v == nil {
-			return nil
-		}
-		return v.StorageBytes
-	}).(pulumi.StringPtrOutput)
-}
-
-type AppsTierArrayOutput struct{ *pulumi.OutputState }
-
-func (AppsTierArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]AppsTier)(nil)).Elem()
-}
-
-func (o AppsTierArrayOutput) ToAppsTierArrayOutput() AppsTierArrayOutput {
-	return o
-}
-
-func (o AppsTierArrayOutput) ToAppsTierArrayOutputWithContext(ctx context.Context) AppsTierArrayOutput {
-	return o
-}
-
-func (o AppsTierArrayOutput) Index(i pulumi.IntInput) AppsTierOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppsTier {
-		return vs[0].([]AppsTier)[vs[1].(int)]
-	}).(AppsTierOutput)
 }
 
 // Query params for the API request.
@@ -11001,6 +17520,248 @@ func (o AppsValidateRollbackQueryParamsPtrOutput) Create() AppsValidateRollbackC
 	}).(AppsValidateRollbackCreateQueryParamsPtrOutput)
 }
 
+type AppsVpc struct {
+	EgressIps []AppsVpcEgressIp `pulumi:"egressIps"`
+	Id        *string           `pulumi:"id"`
+}
+
+// AppsVpcInput is an input type that accepts AppsVpcArgs and AppsVpcOutput values.
+// You can construct a concrete instance of `AppsVpcInput` via:
+//
+//	AppsVpcArgs{...}
+type AppsVpcInput interface {
+	pulumi.Input
+
+	ToAppsVpcOutput() AppsVpcOutput
+	ToAppsVpcOutputWithContext(context.Context) AppsVpcOutput
+}
+
+type AppsVpcArgs struct {
+	EgressIps AppsVpcEgressIpArrayInput `pulumi:"egressIps"`
+	Id        pulumi.StringPtrInput     `pulumi:"id"`
+}
+
+func (AppsVpcArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsVpc)(nil)).Elem()
+}
+
+func (i AppsVpcArgs) ToAppsVpcOutput() AppsVpcOutput {
+	return i.ToAppsVpcOutputWithContext(context.Background())
+}
+
+func (i AppsVpcArgs) ToAppsVpcOutputWithContext(ctx context.Context) AppsVpcOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsVpcOutput)
+}
+
+func (i AppsVpcArgs) ToAppsVpcPtrOutput() AppsVpcPtrOutput {
+	return i.ToAppsVpcPtrOutputWithContext(context.Background())
+}
+
+func (i AppsVpcArgs) ToAppsVpcPtrOutputWithContext(ctx context.Context) AppsVpcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsVpcOutput).ToAppsVpcPtrOutputWithContext(ctx)
+}
+
+// AppsVpcPtrInput is an input type that accepts AppsVpcArgs, AppsVpcPtr and AppsVpcPtrOutput values.
+// You can construct a concrete instance of `AppsVpcPtrInput` via:
+//
+//	        AppsVpcArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsVpcPtrInput interface {
+	pulumi.Input
+
+	ToAppsVpcPtrOutput() AppsVpcPtrOutput
+	ToAppsVpcPtrOutputWithContext(context.Context) AppsVpcPtrOutput
+}
+
+type appsVpcPtrType AppsVpcArgs
+
+func AppsVpcPtr(v *AppsVpcArgs) AppsVpcPtrInput {
+	return (*appsVpcPtrType)(v)
+}
+
+func (*appsVpcPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsVpc)(nil)).Elem()
+}
+
+func (i *appsVpcPtrType) ToAppsVpcPtrOutput() AppsVpcPtrOutput {
+	return i.ToAppsVpcPtrOutputWithContext(context.Background())
+}
+
+func (i *appsVpcPtrType) ToAppsVpcPtrOutputWithContext(ctx context.Context) AppsVpcPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsVpcPtrOutput)
+}
+
+type AppsVpcOutput struct{ *pulumi.OutputState }
+
+func (AppsVpcOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsVpc)(nil)).Elem()
+}
+
+func (o AppsVpcOutput) ToAppsVpcOutput() AppsVpcOutput {
+	return o
+}
+
+func (o AppsVpcOutput) ToAppsVpcOutputWithContext(ctx context.Context) AppsVpcOutput {
+	return o
+}
+
+func (o AppsVpcOutput) ToAppsVpcPtrOutput() AppsVpcPtrOutput {
+	return o.ToAppsVpcPtrOutputWithContext(context.Background())
+}
+
+func (o AppsVpcOutput) ToAppsVpcPtrOutputWithContext(ctx context.Context) AppsVpcPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsVpc) *AppsVpc {
+		return &v
+	}).(AppsVpcPtrOutput)
+}
+
+func (o AppsVpcOutput) EgressIps() AppsVpcEgressIpArrayOutput {
+	return o.ApplyT(func(v AppsVpc) []AppsVpcEgressIp { return v.EgressIps }).(AppsVpcEgressIpArrayOutput)
+}
+
+func (o AppsVpcOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsVpc) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+type AppsVpcPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsVpcPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsVpc)(nil)).Elem()
+}
+
+func (o AppsVpcPtrOutput) ToAppsVpcPtrOutput() AppsVpcPtrOutput {
+	return o
+}
+
+func (o AppsVpcPtrOutput) ToAppsVpcPtrOutputWithContext(ctx context.Context) AppsVpcPtrOutput {
+	return o
+}
+
+func (o AppsVpcPtrOutput) Elem() AppsVpcOutput {
+	return o.ApplyT(func(v *AppsVpc) AppsVpc {
+		if v != nil {
+			return *v
+		}
+		var ret AppsVpc
+		return ret
+	}).(AppsVpcOutput)
+}
+
+func (o AppsVpcPtrOutput) EgressIps() AppsVpcEgressIpArrayOutput {
+	return o.ApplyT(func(v *AppsVpc) []AppsVpcEgressIp {
+		if v == nil {
+			return nil
+		}
+		return v.EgressIps
+	}).(AppsVpcEgressIpArrayOutput)
+}
+
+func (o AppsVpcPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AppsVpc) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+type AppsVpcEgressIp struct {
+	Ip *string `pulumi:"ip"`
+}
+
+// AppsVpcEgressIpInput is an input type that accepts AppsVpcEgressIpArgs and AppsVpcEgressIpOutput values.
+// You can construct a concrete instance of `AppsVpcEgressIpInput` via:
+//
+//	AppsVpcEgressIpArgs{...}
+type AppsVpcEgressIpInput interface {
+	pulumi.Input
+
+	ToAppsVpcEgressIpOutput() AppsVpcEgressIpOutput
+	ToAppsVpcEgressIpOutputWithContext(context.Context) AppsVpcEgressIpOutput
+}
+
+type AppsVpcEgressIpArgs struct {
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+}
+
+func (AppsVpcEgressIpArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsVpcEgressIp)(nil)).Elem()
+}
+
+func (i AppsVpcEgressIpArgs) ToAppsVpcEgressIpOutput() AppsVpcEgressIpOutput {
+	return i.ToAppsVpcEgressIpOutputWithContext(context.Background())
+}
+
+func (i AppsVpcEgressIpArgs) ToAppsVpcEgressIpOutputWithContext(ctx context.Context) AppsVpcEgressIpOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsVpcEgressIpOutput)
+}
+
+// AppsVpcEgressIpArrayInput is an input type that accepts AppsVpcEgressIpArray and AppsVpcEgressIpArrayOutput values.
+// You can construct a concrete instance of `AppsVpcEgressIpArrayInput` via:
+//
+//	AppsVpcEgressIpArray{ AppsVpcEgressIpArgs{...} }
+type AppsVpcEgressIpArrayInput interface {
+	pulumi.Input
+
+	ToAppsVpcEgressIpArrayOutput() AppsVpcEgressIpArrayOutput
+	ToAppsVpcEgressIpArrayOutputWithContext(context.Context) AppsVpcEgressIpArrayOutput
+}
+
+type AppsVpcEgressIpArray []AppsVpcEgressIpInput
+
+func (AppsVpcEgressIpArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppsVpcEgressIp)(nil)).Elem()
+}
+
+func (i AppsVpcEgressIpArray) ToAppsVpcEgressIpArrayOutput() AppsVpcEgressIpArrayOutput {
+	return i.ToAppsVpcEgressIpArrayOutputWithContext(context.Background())
+}
+
+func (i AppsVpcEgressIpArray) ToAppsVpcEgressIpArrayOutputWithContext(ctx context.Context) AppsVpcEgressIpArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsVpcEgressIpArrayOutput)
+}
+
+type AppsVpcEgressIpOutput struct{ *pulumi.OutputState }
+
+func (AppsVpcEgressIpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsVpcEgressIp)(nil)).Elem()
+}
+
+func (o AppsVpcEgressIpOutput) ToAppsVpcEgressIpOutput() AppsVpcEgressIpOutput {
+	return o
+}
+
+func (o AppsVpcEgressIpOutput) ToAppsVpcEgressIpOutputWithContext(ctx context.Context) AppsVpcEgressIpOutput {
+	return o
+}
+
+func (o AppsVpcEgressIpOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AppsVpcEgressIp) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+type AppsVpcEgressIpArrayOutput struct{ *pulumi.OutputState }
+
+func (AppsVpcEgressIpArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AppsVpcEgressIp)(nil)).Elem()
+}
+
+func (o AppsVpcEgressIpArrayOutput) ToAppsVpcEgressIpArrayOutput() AppsVpcEgressIpArrayOutput {
+	return o
+}
+
+func (o AppsVpcEgressIpArrayOutput) ToAppsVpcEgressIpArrayOutputWithContext(ctx context.Context) AppsVpcEgressIpArrayOutput {
+	return o
+}
+
+func (o AppsVpcEgressIpArrayOutput) Index(i pulumi.IntInput) AppsVpcEgressIpOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AppsVpcEgressIp {
+		return vs[0].([]AppsVpcEgressIp)[vs[1].(int)]
+	}).(AppsVpcEgressIpOutput)
+}
+
 // Query params for the API request.
 type GetAppQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -11301,6 +18062,879 @@ func (o GetAppsDeploymentQueryParamsPtrOutput) AdditionalParams() pulumi.StringM
 }
 
 // Query params for the API request.
+type GetAppsEventLogQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Whether the logs should follow live updates.
+	Follow *bool `pulumi:"follow"`
+	// An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+	PodConnectionTimeout *string `pulumi:"podConnectionTimeout"`
+	// The type of logs to retrieve
+	// - BUILD: Build-time logs
+	// - DEPLOY: Deploy-time logs
+	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
+	Type GetAppsEventLogQueryParamsType `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for GetAppsEventLogQueryParams
+func (val *GetAppsEventLogQueryParams) Defaults() *GetAppsEventLogQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if internal.IsZero(tmp.Type) {
+		tmp.Type = GetAppsEventLogQueryParamsType("UNSPECIFIED")
+	}
+	return &tmp
+}
+
+// GetAppsEventLogQueryParamsInput is an input type that accepts GetAppsEventLogQueryParamsArgs and GetAppsEventLogQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsEventLogQueryParamsInput` via:
+//
+//	GetAppsEventLogQueryParamsArgs{...}
+type GetAppsEventLogQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsEventLogQueryParamsOutput() GetAppsEventLogQueryParamsOutput
+	ToGetAppsEventLogQueryParamsOutputWithContext(context.Context) GetAppsEventLogQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsEventLogQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Whether the logs should follow live updates.
+	Follow pulumi.BoolPtrInput `pulumi:"follow"`
+	// An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+	PodConnectionTimeout pulumi.StringPtrInput `pulumi:"podConnectionTimeout"`
+	// The type of logs to retrieve
+	// - BUILD: Build-time logs
+	// - DEPLOY: Deploy-time logs
+	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
+	Type GetAppsEventLogQueryParamsTypeInput `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for GetAppsEventLogQueryParamsArgs
+func (val *GetAppsEventLogQueryParamsArgs) Defaults() *GetAppsEventLogQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Type == nil {
+		tmp.Type = GetAppsEventLogQueryParamsType("UNSPECIFIED")
+	}
+	return &tmp
+}
+func (GetAppsEventLogQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsEventLogQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsEventLogQueryParamsArgs) ToGetAppsEventLogQueryParamsOutput() GetAppsEventLogQueryParamsOutput {
+	return i.ToGetAppsEventLogQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsEventLogQueryParamsArgs) ToGetAppsEventLogQueryParamsOutputWithContext(ctx context.Context) GetAppsEventLogQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsEventLogQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetAppsEventLogQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsEventLogQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsEventLogQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsEventLogQueryParamsOutput) ToGetAppsEventLogQueryParamsOutput() GetAppsEventLogQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsEventLogQueryParamsOutput) ToGetAppsEventLogQueryParamsOutputWithContext(ctx context.Context) GetAppsEventLogQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsEventLogQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsEventLogQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Whether the logs should follow live updates.
+func (o GetAppsEventLogQueryParamsOutput) Follow() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppsEventLogQueryParams) *bool { return v.Follow }).(pulumi.BoolPtrOutput)
+}
+
+// An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+func (o GetAppsEventLogQueryParamsOutput) PodConnectionTimeout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsEventLogQueryParams) *string { return v.PodConnectionTimeout }).(pulumi.StringPtrOutput)
+}
+
+// The type of logs to retrieve
+// - BUILD: Build-time logs
+// - DEPLOY: Deploy-time logs
+// - RUN: Live run-time logs
+// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
+func (o GetAppsEventLogQueryParamsOutput) Type() GetAppsEventLogQueryParamsTypeOutput {
+	return o.ApplyT(func(v GetAppsEventLogQueryParams) GetAppsEventLogQueryParamsType { return v.Type }).(GetAppsEventLogQueryParamsTypeOutput)
+}
+
+type GetAppsEventProperties struct {
+	Event *AppEvent `pulumi:"event"`
+}
+
+// Defaults sets the appropriate defaults for GetAppsEventProperties
+func (val *GetAppsEventProperties) Defaults() *GetAppsEventProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Event = tmp.Event.Defaults()
+
+	return &tmp
+}
+
+// Query params for the API request.
+type GetAppsEventQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetAppsEventQueryParamsInput is an input type that accepts GetAppsEventQueryParamsArgs and GetAppsEventQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsEventQueryParamsInput` via:
+//
+//	GetAppsEventQueryParamsArgs{...}
+type GetAppsEventQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsEventQueryParamsOutput() GetAppsEventQueryParamsOutput
+	ToGetAppsEventQueryParamsOutputWithContext(context.Context) GetAppsEventQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsEventQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetAppsEventQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsEventQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsEventQueryParamsArgs) ToGetAppsEventQueryParamsOutput() GetAppsEventQueryParamsOutput {
+	return i.ToGetAppsEventQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsEventQueryParamsArgs) ToGetAppsEventQueryParamsOutputWithContext(ctx context.Context) GetAppsEventQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsEventQueryParamsOutput)
+}
+
+func (i GetAppsEventQueryParamsArgs) ToGetAppsEventQueryParamsPtrOutput() GetAppsEventQueryParamsPtrOutput {
+	return i.ToGetAppsEventQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppsEventQueryParamsArgs) ToGetAppsEventQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsEventQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsEventQueryParamsOutput).ToGetAppsEventQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAppsEventQueryParamsPtrInput is an input type that accepts GetAppsEventQueryParamsArgs, GetAppsEventQueryParamsPtr and GetAppsEventQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppsEventQueryParamsPtrInput` via:
+//
+//	        GetAppsEventQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppsEventQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppsEventQueryParamsPtrOutput() GetAppsEventQueryParamsPtrOutput
+	ToGetAppsEventQueryParamsPtrOutputWithContext(context.Context) GetAppsEventQueryParamsPtrOutput
+}
+
+type getAppsEventQueryParamsPtrType GetAppsEventQueryParamsArgs
+
+func GetAppsEventQueryParamsPtr(v *GetAppsEventQueryParamsArgs) GetAppsEventQueryParamsPtrInput {
+	return (*getAppsEventQueryParamsPtrType)(v)
+}
+
+func (*getAppsEventQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsEventQueryParams)(nil)).Elem()
+}
+
+func (i *getAppsEventQueryParamsPtrType) ToGetAppsEventQueryParamsPtrOutput() GetAppsEventQueryParamsPtrOutput {
+	return i.ToGetAppsEventQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppsEventQueryParamsPtrType) ToGetAppsEventQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsEventQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsEventQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsEventQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsEventQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsEventQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsEventQueryParamsOutput) ToGetAppsEventQueryParamsOutput() GetAppsEventQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsEventQueryParamsOutput) ToGetAppsEventQueryParamsOutputWithContext(ctx context.Context) GetAppsEventQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsEventQueryParamsOutput) ToGetAppsEventQueryParamsPtrOutput() GetAppsEventQueryParamsPtrOutput {
+	return o.ToGetAppsEventQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppsEventQueryParamsOutput) ToGetAppsEventQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsEventQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsEventQueryParams) *GetAppsEventQueryParams {
+		return &v
+	}).(GetAppsEventQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsEventQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsEventQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetAppsEventQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppsEventQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsEventQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsEventQueryParamsPtrOutput) ToGetAppsEventQueryParamsPtrOutput() GetAppsEventQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsEventQueryParamsPtrOutput) ToGetAppsEventQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsEventQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsEventQueryParamsPtrOutput) Elem() GetAppsEventQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppsEventQueryParams) GetAppsEventQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppsEventQueryParams
+		return ret
+	}).(GetAppsEventQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsEventQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppsEventQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type GetAppsExecActiveDeploymentQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The name of the actively running ephemeral compute instance
+	InstanceName *string `pulumi:"instanceName"`
+}
+
+// GetAppsExecActiveDeploymentQueryParamsInput is an input type that accepts GetAppsExecActiveDeploymentQueryParamsArgs and GetAppsExecActiveDeploymentQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsExecActiveDeploymentQueryParamsInput` via:
+//
+//	GetAppsExecActiveDeploymentQueryParamsArgs{...}
+type GetAppsExecActiveDeploymentQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsExecActiveDeploymentQueryParamsOutput() GetAppsExecActiveDeploymentQueryParamsOutput
+	ToGetAppsExecActiveDeploymentQueryParamsOutputWithContext(context.Context) GetAppsExecActiveDeploymentQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsExecActiveDeploymentQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The name of the actively running ephemeral compute instance
+	InstanceName pulumi.StringPtrInput `pulumi:"instanceName"`
+}
+
+func (GetAppsExecActiveDeploymentQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsExecActiveDeploymentQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsExecActiveDeploymentQueryParamsArgs) ToGetAppsExecActiveDeploymentQueryParamsOutput() GetAppsExecActiveDeploymentQueryParamsOutput {
+	return i.ToGetAppsExecActiveDeploymentQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsExecActiveDeploymentQueryParamsArgs) ToGetAppsExecActiveDeploymentQueryParamsOutputWithContext(ctx context.Context) GetAppsExecActiveDeploymentQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsExecActiveDeploymentQueryParamsOutput)
+}
+
+func (i GetAppsExecActiveDeploymentQueryParamsArgs) ToGetAppsExecActiveDeploymentQueryParamsPtrOutput() GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return i.ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppsExecActiveDeploymentQueryParamsArgs) ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsExecActiveDeploymentQueryParamsOutput).ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAppsExecActiveDeploymentQueryParamsPtrInput is an input type that accepts GetAppsExecActiveDeploymentQueryParamsArgs, GetAppsExecActiveDeploymentQueryParamsPtr and GetAppsExecActiveDeploymentQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppsExecActiveDeploymentQueryParamsPtrInput` via:
+//
+//	        GetAppsExecActiveDeploymentQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppsExecActiveDeploymentQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppsExecActiveDeploymentQueryParamsPtrOutput() GetAppsExecActiveDeploymentQueryParamsPtrOutput
+	ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(context.Context) GetAppsExecActiveDeploymentQueryParamsPtrOutput
+}
+
+type getAppsExecActiveDeploymentQueryParamsPtrType GetAppsExecActiveDeploymentQueryParamsArgs
+
+func GetAppsExecActiveDeploymentQueryParamsPtr(v *GetAppsExecActiveDeploymentQueryParamsArgs) GetAppsExecActiveDeploymentQueryParamsPtrInput {
+	return (*getAppsExecActiveDeploymentQueryParamsPtrType)(v)
+}
+
+func (*getAppsExecActiveDeploymentQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsExecActiveDeploymentQueryParams)(nil)).Elem()
+}
+
+func (i *getAppsExecActiveDeploymentQueryParamsPtrType) ToGetAppsExecActiveDeploymentQueryParamsPtrOutput() GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return i.ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppsExecActiveDeploymentQueryParamsPtrType) ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsExecActiveDeploymentQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsExecActiveDeploymentQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsExecActiveDeploymentQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsExecActiveDeploymentQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsOutput) ToGetAppsExecActiveDeploymentQueryParamsOutput() GetAppsExecActiveDeploymentQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsOutput) ToGetAppsExecActiveDeploymentQueryParamsOutputWithContext(ctx context.Context) GetAppsExecActiveDeploymentQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsOutput) ToGetAppsExecActiveDeploymentQueryParamsPtrOutput() GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return o.ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsOutput) ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsExecActiveDeploymentQueryParams) *GetAppsExecActiveDeploymentQueryParams {
+		return &v
+	}).(GetAppsExecActiveDeploymentQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsExecActiveDeploymentQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsExecActiveDeploymentQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The name of the actively running ephemeral compute instance
+func (o GetAppsExecActiveDeploymentQueryParamsOutput) InstanceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsExecActiveDeploymentQueryParams) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
+}
+
+type GetAppsExecActiveDeploymentQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppsExecActiveDeploymentQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsExecActiveDeploymentQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsPtrOutput) ToGetAppsExecActiveDeploymentQueryParamsPtrOutput() GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsPtrOutput) ToGetAppsExecActiveDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecActiveDeploymentQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsExecActiveDeploymentQueryParamsPtrOutput) Elem() GetAppsExecActiveDeploymentQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppsExecActiveDeploymentQueryParams) GetAppsExecActiveDeploymentQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppsExecActiveDeploymentQueryParams
+		return ret
+	}).(GetAppsExecActiveDeploymentQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsExecActiveDeploymentQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppsExecActiveDeploymentQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The name of the actively running ephemeral compute instance
+func (o GetAppsExecActiveDeploymentQueryParamsPtrOutput) InstanceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppsExecActiveDeploymentQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsExecQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The name of the actively running ephemeral compute instance
+	InstanceName *string `pulumi:"instanceName"`
+}
+
+// GetAppsExecQueryParamsInput is an input type that accepts GetAppsExecQueryParamsArgs and GetAppsExecQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsExecQueryParamsInput` via:
+//
+//	GetAppsExecQueryParamsArgs{...}
+type GetAppsExecQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsExecQueryParamsOutput() GetAppsExecQueryParamsOutput
+	ToGetAppsExecQueryParamsOutputWithContext(context.Context) GetAppsExecQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsExecQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The name of the actively running ephemeral compute instance
+	InstanceName pulumi.StringPtrInput `pulumi:"instanceName"`
+}
+
+func (GetAppsExecQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsExecQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsExecQueryParamsArgs) ToGetAppsExecQueryParamsOutput() GetAppsExecQueryParamsOutput {
+	return i.ToGetAppsExecQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsExecQueryParamsArgs) ToGetAppsExecQueryParamsOutputWithContext(ctx context.Context) GetAppsExecQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsExecQueryParamsOutput)
+}
+
+func (i GetAppsExecQueryParamsArgs) ToGetAppsExecQueryParamsPtrOutput() GetAppsExecQueryParamsPtrOutput {
+	return i.ToGetAppsExecQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppsExecQueryParamsArgs) ToGetAppsExecQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsExecQueryParamsOutput).ToGetAppsExecQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAppsExecQueryParamsPtrInput is an input type that accepts GetAppsExecQueryParamsArgs, GetAppsExecQueryParamsPtr and GetAppsExecQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppsExecQueryParamsPtrInput` via:
+//
+//	        GetAppsExecQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppsExecQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppsExecQueryParamsPtrOutput() GetAppsExecQueryParamsPtrOutput
+	ToGetAppsExecQueryParamsPtrOutputWithContext(context.Context) GetAppsExecQueryParamsPtrOutput
+}
+
+type getAppsExecQueryParamsPtrType GetAppsExecQueryParamsArgs
+
+func GetAppsExecQueryParamsPtr(v *GetAppsExecQueryParamsArgs) GetAppsExecQueryParamsPtrInput {
+	return (*getAppsExecQueryParamsPtrType)(v)
+}
+
+func (*getAppsExecQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsExecQueryParams)(nil)).Elem()
+}
+
+func (i *getAppsExecQueryParamsPtrType) ToGetAppsExecQueryParamsPtrOutput() GetAppsExecQueryParamsPtrOutput {
+	return i.ToGetAppsExecQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppsExecQueryParamsPtrType) ToGetAppsExecQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsExecQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsExecQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsExecQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsExecQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsExecQueryParamsOutput) ToGetAppsExecQueryParamsOutput() GetAppsExecQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsExecQueryParamsOutput) ToGetAppsExecQueryParamsOutputWithContext(ctx context.Context) GetAppsExecQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsExecQueryParamsOutput) ToGetAppsExecQueryParamsPtrOutput() GetAppsExecQueryParamsPtrOutput {
+	return o.ToGetAppsExecQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppsExecQueryParamsOutput) ToGetAppsExecQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsExecQueryParams) *GetAppsExecQueryParams {
+		return &v
+	}).(GetAppsExecQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsExecQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsExecQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The name of the actively running ephemeral compute instance
+func (o GetAppsExecQueryParamsOutput) InstanceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsExecQueryParams) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
+}
+
+type GetAppsExecQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppsExecQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsExecQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsExecQueryParamsPtrOutput) ToGetAppsExecQueryParamsPtrOutput() GetAppsExecQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsExecQueryParamsPtrOutput) ToGetAppsExecQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsExecQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsExecQueryParamsPtrOutput) Elem() GetAppsExecQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppsExecQueryParams) GetAppsExecQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppsExecQueryParams
+		return ret
+	}).(GetAppsExecQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsExecQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppsExecQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The name of the actively running ephemeral compute instance
+func (o GetAppsExecQueryParamsPtrOutput) InstanceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppsExecQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsHealthQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetAppsHealthQueryParamsInput is an input type that accepts GetAppsHealthQueryParamsArgs and GetAppsHealthQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsHealthQueryParamsInput` via:
+//
+//	GetAppsHealthQueryParamsArgs{...}
+type GetAppsHealthQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsHealthQueryParamsOutput() GetAppsHealthQueryParamsOutput
+	ToGetAppsHealthQueryParamsOutputWithContext(context.Context) GetAppsHealthQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsHealthQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetAppsHealthQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsHealthQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsHealthQueryParamsArgs) ToGetAppsHealthQueryParamsOutput() GetAppsHealthQueryParamsOutput {
+	return i.ToGetAppsHealthQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsHealthQueryParamsArgs) ToGetAppsHealthQueryParamsOutputWithContext(ctx context.Context) GetAppsHealthQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsHealthQueryParamsOutput)
+}
+
+func (i GetAppsHealthQueryParamsArgs) ToGetAppsHealthQueryParamsPtrOutput() GetAppsHealthQueryParamsPtrOutput {
+	return i.ToGetAppsHealthQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppsHealthQueryParamsArgs) ToGetAppsHealthQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsHealthQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsHealthQueryParamsOutput).ToGetAppsHealthQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAppsHealthQueryParamsPtrInput is an input type that accepts GetAppsHealthQueryParamsArgs, GetAppsHealthQueryParamsPtr and GetAppsHealthQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppsHealthQueryParamsPtrInput` via:
+//
+//	        GetAppsHealthQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppsHealthQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppsHealthQueryParamsPtrOutput() GetAppsHealthQueryParamsPtrOutput
+	ToGetAppsHealthQueryParamsPtrOutputWithContext(context.Context) GetAppsHealthQueryParamsPtrOutput
+}
+
+type getAppsHealthQueryParamsPtrType GetAppsHealthQueryParamsArgs
+
+func GetAppsHealthQueryParamsPtr(v *GetAppsHealthQueryParamsArgs) GetAppsHealthQueryParamsPtrInput {
+	return (*getAppsHealthQueryParamsPtrType)(v)
+}
+
+func (*getAppsHealthQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsHealthQueryParams)(nil)).Elem()
+}
+
+func (i *getAppsHealthQueryParamsPtrType) ToGetAppsHealthQueryParamsPtrOutput() GetAppsHealthQueryParamsPtrOutput {
+	return i.ToGetAppsHealthQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppsHealthQueryParamsPtrType) ToGetAppsHealthQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsHealthQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsHealthQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsHealthQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsHealthQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsHealthQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsHealthQueryParamsOutput) ToGetAppsHealthQueryParamsOutput() GetAppsHealthQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsHealthQueryParamsOutput) ToGetAppsHealthQueryParamsOutputWithContext(ctx context.Context) GetAppsHealthQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsHealthQueryParamsOutput) ToGetAppsHealthQueryParamsPtrOutput() GetAppsHealthQueryParamsPtrOutput {
+	return o.ToGetAppsHealthQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppsHealthQueryParamsOutput) ToGetAppsHealthQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsHealthQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsHealthQueryParams) *GetAppsHealthQueryParams {
+		return &v
+	}).(GetAppsHealthQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsHealthQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsHealthQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetAppsHealthQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppsHealthQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsHealthQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsHealthQueryParamsPtrOutput) ToGetAppsHealthQueryParamsPtrOutput() GetAppsHealthQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsHealthQueryParamsPtrOutput) ToGetAppsHealthQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsHealthQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsHealthQueryParamsPtrOutput) Elem() GetAppsHealthQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppsHealthQueryParams) GetAppsHealthQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppsHealthQueryParams
+		return ret
+	}).(GetAppsHealthQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsHealthQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppsHealthQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type GetAppsInstanceQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetAppsInstanceQueryParamsInput is an input type that accepts GetAppsInstanceQueryParamsArgs and GetAppsInstanceQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsInstanceQueryParamsInput` via:
+//
+//	GetAppsInstanceQueryParamsArgs{...}
+type GetAppsInstanceQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsInstanceQueryParamsOutput() GetAppsInstanceQueryParamsOutput
+	ToGetAppsInstanceQueryParamsOutputWithContext(context.Context) GetAppsInstanceQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsInstanceQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetAppsInstanceQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsInstanceQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsInstanceQueryParamsArgs) ToGetAppsInstanceQueryParamsOutput() GetAppsInstanceQueryParamsOutput {
+	return i.ToGetAppsInstanceQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsInstanceQueryParamsArgs) ToGetAppsInstanceQueryParamsOutputWithContext(ctx context.Context) GetAppsInstanceQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsInstanceQueryParamsOutput)
+}
+
+func (i GetAppsInstanceQueryParamsArgs) ToGetAppsInstanceQueryParamsPtrOutput() GetAppsInstanceQueryParamsPtrOutput {
+	return i.ToGetAppsInstanceQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppsInstanceQueryParamsArgs) ToGetAppsInstanceQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsInstanceQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsInstanceQueryParamsOutput).ToGetAppsInstanceQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAppsInstanceQueryParamsPtrInput is an input type that accepts GetAppsInstanceQueryParamsArgs, GetAppsInstanceQueryParamsPtr and GetAppsInstanceQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppsInstanceQueryParamsPtrInput` via:
+//
+//	        GetAppsInstanceQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppsInstanceQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppsInstanceQueryParamsPtrOutput() GetAppsInstanceQueryParamsPtrOutput
+	ToGetAppsInstanceQueryParamsPtrOutputWithContext(context.Context) GetAppsInstanceQueryParamsPtrOutput
+}
+
+type getAppsInstanceQueryParamsPtrType GetAppsInstanceQueryParamsArgs
+
+func GetAppsInstanceQueryParamsPtr(v *GetAppsInstanceQueryParamsArgs) GetAppsInstanceQueryParamsPtrInput {
+	return (*getAppsInstanceQueryParamsPtrType)(v)
+}
+
+func (*getAppsInstanceQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsInstanceQueryParams)(nil)).Elem()
+}
+
+func (i *getAppsInstanceQueryParamsPtrType) ToGetAppsInstanceQueryParamsPtrOutput() GetAppsInstanceQueryParamsPtrOutput {
+	return i.ToGetAppsInstanceQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppsInstanceQueryParamsPtrType) ToGetAppsInstanceQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsInstanceQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsInstanceQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsInstanceQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsInstanceQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsInstanceQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsInstanceQueryParamsOutput) ToGetAppsInstanceQueryParamsOutput() GetAppsInstanceQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsInstanceQueryParamsOutput) ToGetAppsInstanceQueryParamsOutputWithContext(ctx context.Context) GetAppsInstanceQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsInstanceQueryParamsOutput) ToGetAppsInstanceQueryParamsPtrOutput() GetAppsInstanceQueryParamsPtrOutput {
+	return o.ToGetAppsInstanceQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppsInstanceQueryParamsOutput) ToGetAppsInstanceQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsInstanceQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsInstanceQueryParams) *GetAppsInstanceQueryParams {
+		return &v
+	}).(GetAppsInstanceQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsInstanceQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsInstanceQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetAppsInstanceQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppsInstanceQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsInstanceQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsInstanceQueryParamsPtrOutput) ToGetAppsInstanceQueryParamsPtrOutput() GetAppsInstanceQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsInstanceQueryParamsPtrOutput) ToGetAppsInstanceQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsInstanceQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsInstanceQueryParamsPtrOutput) Elem() GetAppsInstanceQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppsInstanceQueryParams) GetAppsInstanceQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppsInstanceQueryParams
+		return ret
+	}).(GetAppsInstanceQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsInstanceQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppsInstanceQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
 type GetAppsInstanceSizeQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -11441,6 +19075,265 @@ func (o GetAppsInstanceSizeQueryParamsPtrOutput) AdditionalParams() pulumi.Strin
 }
 
 // Query params for the API request.
+type GetAppsJobInvocationLogQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The deployment ID
+	DeploymentId *string `pulumi:"deploymentId"`
+	// Whether the logs should follow live updates.
+	Follow *bool `pulumi:"follow"`
+	// An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+	PodConnectionTimeout *string `pulumi:"podConnectionTimeout"`
+	// The number of lines from the end of the logs to retrieve.
+	TailLines *string `pulumi:"tailLines"`
+	// The type of logs to retrieve
+	Type GetAppsJobInvocationLogQueryParamsType `pulumi:"type"`
+}
+
+// GetAppsJobInvocationLogQueryParamsInput is an input type that accepts GetAppsJobInvocationLogQueryParamsArgs and GetAppsJobInvocationLogQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsJobInvocationLogQueryParamsInput` via:
+//
+//	GetAppsJobInvocationLogQueryParamsArgs{...}
+type GetAppsJobInvocationLogQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsJobInvocationLogQueryParamsOutput() GetAppsJobInvocationLogQueryParamsOutput
+	ToGetAppsJobInvocationLogQueryParamsOutputWithContext(context.Context) GetAppsJobInvocationLogQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsJobInvocationLogQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The deployment ID
+	DeploymentId pulumi.StringPtrInput `pulumi:"deploymentId"`
+	// Whether the logs should follow live updates.
+	Follow pulumi.BoolPtrInput `pulumi:"follow"`
+	// An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+	PodConnectionTimeout pulumi.StringPtrInput `pulumi:"podConnectionTimeout"`
+	// The number of lines from the end of the logs to retrieve.
+	TailLines pulumi.StringPtrInput `pulumi:"tailLines"`
+	// The type of logs to retrieve
+	Type GetAppsJobInvocationLogQueryParamsTypeInput `pulumi:"type"`
+}
+
+func (GetAppsJobInvocationLogQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsJobInvocationLogQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsJobInvocationLogQueryParamsArgs) ToGetAppsJobInvocationLogQueryParamsOutput() GetAppsJobInvocationLogQueryParamsOutput {
+	return i.ToGetAppsJobInvocationLogQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsJobInvocationLogQueryParamsArgs) ToGetAppsJobInvocationLogQueryParamsOutputWithContext(ctx context.Context) GetAppsJobInvocationLogQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsJobInvocationLogQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetAppsJobInvocationLogQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsJobInvocationLogQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsJobInvocationLogQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsJobInvocationLogQueryParamsOutput) ToGetAppsJobInvocationLogQueryParamsOutput() GetAppsJobInvocationLogQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsJobInvocationLogQueryParamsOutput) ToGetAppsJobInvocationLogQueryParamsOutputWithContext(ctx context.Context) GetAppsJobInvocationLogQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsJobInvocationLogQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationLogQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The deployment ID
+func (o GetAppsJobInvocationLogQueryParamsOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationLogQueryParams) *string { return v.DeploymentId }).(pulumi.StringPtrOutput)
+}
+
+// Whether the logs should follow live updates.
+func (o GetAppsJobInvocationLogQueryParamsOutput) Follow() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationLogQueryParams) *bool { return v.Follow }).(pulumi.BoolPtrOutput)
+}
+
+// An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+func (o GetAppsJobInvocationLogQueryParamsOutput) PodConnectionTimeout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationLogQueryParams) *string { return v.PodConnectionTimeout }).(pulumi.StringPtrOutput)
+}
+
+// The number of lines from the end of the logs to retrieve.
+func (o GetAppsJobInvocationLogQueryParamsOutput) TailLines() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationLogQueryParams) *string { return v.TailLines }).(pulumi.StringPtrOutput)
+}
+
+// The type of logs to retrieve
+func (o GetAppsJobInvocationLogQueryParamsOutput) Type() GetAppsJobInvocationLogQueryParamsTypeOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationLogQueryParams) GetAppsJobInvocationLogQueryParamsType { return v.Type }).(GetAppsJobInvocationLogQueryParamsTypeOutput)
+}
+
+// Query params for the API request.
+type GetAppsJobInvocationQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The job name to list job invocations for.
+	JobName *string `pulumi:"jobName"`
+}
+
+// GetAppsJobInvocationQueryParamsInput is an input type that accepts GetAppsJobInvocationQueryParamsArgs and GetAppsJobInvocationQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppsJobInvocationQueryParamsInput` via:
+//
+//	GetAppsJobInvocationQueryParamsArgs{...}
+type GetAppsJobInvocationQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAppsJobInvocationQueryParamsOutput() GetAppsJobInvocationQueryParamsOutput
+	ToGetAppsJobInvocationQueryParamsOutputWithContext(context.Context) GetAppsJobInvocationQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAppsJobInvocationQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The job name to list job invocations for.
+	JobName pulumi.StringPtrInput `pulumi:"jobName"`
+}
+
+func (GetAppsJobInvocationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (i GetAppsJobInvocationQueryParamsArgs) ToGetAppsJobInvocationQueryParamsOutput() GetAppsJobInvocationQueryParamsOutput {
+	return i.ToGetAppsJobInvocationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAppsJobInvocationQueryParamsArgs) ToGetAppsJobInvocationQueryParamsOutputWithContext(ctx context.Context) GetAppsJobInvocationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsJobInvocationQueryParamsOutput)
+}
+
+func (i GetAppsJobInvocationQueryParamsArgs) ToGetAppsJobInvocationQueryParamsPtrOutput() GetAppsJobInvocationQueryParamsPtrOutput {
+	return i.ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAppsJobInvocationQueryParamsArgs) ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsJobInvocationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsJobInvocationQueryParamsOutput).ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAppsJobInvocationQueryParamsPtrInput is an input type that accepts GetAppsJobInvocationQueryParamsArgs, GetAppsJobInvocationQueryParamsPtr and GetAppsJobInvocationQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppsJobInvocationQueryParamsPtrInput` via:
+//
+//	        GetAppsJobInvocationQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAppsJobInvocationQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAppsJobInvocationQueryParamsPtrOutput() GetAppsJobInvocationQueryParamsPtrOutput
+	ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(context.Context) GetAppsJobInvocationQueryParamsPtrOutput
+}
+
+type getAppsJobInvocationQueryParamsPtrType GetAppsJobInvocationQueryParamsArgs
+
+func GetAppsJobInvocationQueryParamsPtr(v *GetAppsJobInvocationQueryParamsArgs) GetAppsJobInvocationQueryParamsPtrInput {
+	return (*getAppsJobInvocationQueryParamsPtrType)(v)
+}
+
+func (*getAppsJobInvocationQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (i *getAppsJobInvocationQueryParamsPtrType) ToGetAppsJobInvocationQueryParamsPtrOutput() GetAppsJobInvocationQueryParamsPtrOutput {
+	return i.ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAppsJobInvocationQueryParamsPtrType) ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsJobInvocationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppsJobInvocationQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAppsJobInvocationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAppsJobInvocationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppsJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsJobInvocationQueryParamsOutput) ToGetAppsJobInvocationQueryParamsOutput() GetAppsJobInvocationQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsJobInvocationQueryParamsOutput) ToGetAppsJobInvocationQueryParamsOutputWithContext(ctx context.Context) GetAppsJobInvocationQueryParamsOutput {
+	return o
+}
+
+func (o GetAppsJobInvocationQueryParamsOutput) ToGetAppsJobInvocationQueryParamsPtrOutput() GetAppsJobInvocationQueryParamsPtrOutput {
+	return o.ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAppsJobInvocationQueryParamsOutput) ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsJobInvocationQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsJobInvocationQueryParams) *GetAppsJobInvocationQueryParams {
+		return &v
+	}).(GetAppsJobInvocationQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsJobInvocationQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The job name to list job invocations for.
+func (o GetAppsJobInvocationQueryParamsOutput) JobName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAppsJobInvocationQueryParams) *string { return v.JobName }).(pulumi.StringPtrOutput)
+}
+
+type GetAppsJobInvocationQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAppsJobInvocationQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppsJobInvocationQueryParams)(nil)).Elem()
+}
+
+func (o GetAppsJobInvocationQueryParamsPtrOutput) ToGetAppsJobInvocationQueryParamsPtrOutput() GetAppsJobInvocationQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsJobInvocationQueryParamsPtrOutput) ToGetAppsJobInvocationQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsJobInvocationQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAppsJobInvocationQueryParamsPtrOutput) Elem() GetAppsJobInvocationQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppsJobInvocationQueryParams) GetAppsJobInvocationQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAppsJobInvocationQueryParams
+		return ret
+	}).(GetAppsJobInvocationQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAppsJobInvocationQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppsJobInvocationQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The job name to list job invocations for.
+func (o GetAppsJobInvocationQueryParamsPtrOutput) JobName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetAppsJobInvocationQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.JobName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for the API request.
 type GetAppsLogQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -11452,6 +19345,8 @@ type GetAppsLogQueryParams struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogQueryParamsType `pulumi:"type"`
 }
 
@@ -11490,6 +19385,8 @@ type GetAppsLogQueryParamsArgs struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogQueryParamsTypeInput `pulumi:"type"`
 }
 
@@ -11550,6 +19447,8 @@ func (o GetAppsLogQueryParamsOutput) PodConnectionTimeout() pulumi.StringPtrOutp
 // - BUILD: Build-time logs
 // - DEPLOY: Deploy-time logs
 // - RUN: Live run-time logs
+// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 func (o GetAppsLogQueryParamsOutput) Type() GetAppsLogQueryParamsTypeOutput {
 	return o.ApplyT(func(v GetAppsLogQueryParams) GetAppsLogQueryParamsType { return v.Type }).(GetAppsLogQueryParamsTypeOutput)
 }
@@ -11566,6 +19465,8 @@ type GetAppsLogsActiveDeploymentAggregateQueryParams struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogsActiveDeploymentAggregateQueryParamsType `pulumi:"type"`
 }
 
@@ -11604,6 +19505,8 @@ type GetAppsLogsActiveDeploymentAggregateQueryParamsArgs struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogsActiveDeploymentAggregateQueryParamsTypeInput `pulumi:"type"`
 }
 
@@ -11664,6 +19567,8 @@ func (o GetAppsLogsActiveDeploymentAggregateQueryParamsOutput) PodConnectionTime
 // - BUILD: Build-time logs
 // - DEPLOY: Deploy-time logs
 // - RUN: Live run-time logs
+// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 func (o GetAppsLogsActiveDeploymentAggregateQueryParamsOutput) Type() GetAppsLogsActiveDeploymentAggregateQueryParamsTypeOutput {
 	return o.ApplyT(func(v GetAppsLogsActiveDeploymentAggregateQueryParams) GetAppsLogsActiveDeploymentAggregateQueryParamsType {
 		return v.Type
@@ -11682,6 +19587,8 @@ type GetAppsLogsActiveDeploymentQueryParams struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogsActiveDeploymentQueryParamsType `pulumi:"type"`
 }
 
@@ -11720,6 +19627,8 @@ type GetAppsLogsActiveDeploymentQueryParamsArgs struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogsActiveDeploymentQueryParamsTypeInput `pulumi:"type"`
 }
 
@@ -11780,6 +19689,8 @@ func (o GetAppsLogsActiveDeploymentQueryParamsOutput) PodConnectionTimeout() pul
 // - BUILD: Build-time logs
 // - DEPLOY: Deploy-time logs
 // - RUN: Live run-time logs
+// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 func (o GetAppsLogsActiveDeploymentQueryParamsOutput) Type() GetAppsLogsActiveDeploymentQueryParamsTypeOutput {
 	return o.ApplyT(func(v GetAppsLogsActiveDeploymentQueryParams) GetAppsLogsActiveDeploymentQueryParamsType {
 		return v.Type
@@ -11798,6 +19709,8 @@ type GetAppsLogsAggregateQueryParams struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogsAggregateQueryParamsType `pulumi:"type"`
 }
 
@@ -11836,6 +19749,8 @@ type GetAppsLogsAggregateQueryParamsArgs struct {
 	// - BUILD: Build-time logs
 	// - DEPLOY: Deploy-time logs
 	// - RUN: Live run-time logs
+	// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+	// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 	Type GetAppsLogsAggregateQueryParamsTypeInput `pulumi:"type"`
 }
 
@@ -11896,6 +19811,8 @@ func (o GetAppsLogsAggregateQueryParamsOutput) PodConnectionTimeout() pulumi.Str
 // - BUILD: Build-time logs
 // - DEPLOY: Deploy-time logs
 // - RUN: Live run-time logs
+// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
 func (o GetAppsLogsAggregateQueryParamsOutput) Type() GetAppsLogsAggregateQueryParamsTypeOutput {
 	return o.ApplyT(func(v GetAppsLogsAggregateQueryParams) GetAppsLogsAggregateQueryParamsType { return v.Type }).(GetAppsLogsAggregateQueryParamsTypeOutput)
 }
@@ -12060,146 +19977,6 @@ func (o GetAppsMetricsBandwidthDailyQueryParamsPtrOutput) Date() pulumi.StringPt
 }
 
 // Query params for the API request.
-type GetAppsTierQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// GetAppsTierQueryParamsInput is an input type that accepts GetAppsTierQueryParamsArgs and GetAppsTierQueryParamsOutput values.
-// You can construct a concrete instance of `GetAppsTierQueryParamsInput` via:
-//
-//	GetAppsTierQueryParamsArgs{...}
-type GetAppsTierQueryParamsInput interface {
-	pulumi.Input
-
-	ToGetAppsTierQueryParamsOutput() GetAppsTierQueryParamsOutput
-	ToGetAppsTierQueryParamsOutputWithContext(context.Context) GetAppsTierQueryParamsOutput
-}
-
-// Query params for the API request.
-type GetAppsTierQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (GetAppsTierQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppsTierQueryParams)(nil)).Elem()
-}
-
-func (i GetAppsTierQueryParamsArgs) ToGetAppsTierQueryParamsOutput() GetAppsTierQueryParamsOutput {
-	return i.ToGetAppsTierQueryParamsOutputWithContext(context.Background())
-}
-
-func (i GetAppsTierQueryParamsArgs) ToGetAppsTierQueryParamsOutputWithContext(ctx context.Context) GetAppsTierQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppsTierQueryParamsOutput)
-}
-
-func (i GetAppsTierQueryParamsArgs) ToGetAppsTierQueryParamsPtrOutput() GetAppsTierQueryParamsPtrOutput {
-	return i.ToGetAppsTierQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i GetAppsTierQueryParamsArgs) ToGetAppsTierQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsTierQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppsTierQueryParamsOutput).ToGetAppsTierQueryParamsPtrOutputWithContext(ctx)
-}
-
-// GetAppsTierQueryParamsPtrInput is an input type that accepts GetAppsTierQueryParamsArgs, GetAppsTierQueryParamsPtr and GetAppsTierQueryParamsPtrOutput values.
-// You can construct a concrete instance of `GetAppsTierQueryParamsPtrInput` via:
-//
-//	        GetAppsTierQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetAppsTierQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToGetAppsTierQueryParamsPtrOutput() GetAppsTierQueryParamsPtrOutput
-	ToGetAppsTierQueryParamsPtrOutputWithContext(context.Context) GetAppsTierQueryParamsPtrOutput
-}
-
-type getAppsTierQueryParamsPtrType GetAppsTierQueryParamsArgs
-
-func GetAppsTierQueryParamsPtr(v *GetAppsTierQueryParamsArgs) GetAppsTierQueryParamsPtrInput {
-	return (*getAppsTierQueryParamsPtrType)(v)
-}
-
-func (*getAppsTierQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppsTierQueryParams)(nil)).Elem()
-}
-
-func (i *getAppsTierQueryParamsPtrType) ToGetAppsTierQueryParamsPtrOutput() GetAppsTierQueryParamsPtrOutput {
-	return i.ToGetAppsTierQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *getAppsTierQueryParamsPtrType) ToGetAppsTierQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsTierQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppsTierQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type GetAppsTierQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (GetAppsTierQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppsTierQueryParams)(nil)).Elem()
-}
-
-func (o GetAppsTierQueryParamsOutput) ToGetAppsTierQueryParamsOutput() GetAppsTierQueryParamsOutput {
-	return o
-}
-
-func (o GetAppsTierQueryParamsOutput) ToGetAppsTierQueryParamsOutputWithContext(ctx context.Context) GetAppsTierQueryParamsOutput {
-	return o
-}
-
-func (o GetAppsTierQueryParamsOutput) ToGetAppsTierQueryParamsPtrOutput() GetAppsTierQueryParamsPtrOutput {
-	return o.ToGetAppsTierQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o GetAppsTierQueryParamsOutput) ToGetAppsTierQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsTierQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppsTierQueryParams) *GetAppsTierQueryParams {
-		return &v
-	}).(GetAppsTierQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o GetAppsTierQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetAppsTierQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type GetAppsTierQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetAppsTierQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppsTierQueryParams)(nil)).Elem()
-}
-
-func (o GetAppsTierQueryParamsPtrOutput) ToGetAppsTierQueryParamsPtrOutput() GetAppsTierQueryParamsPtrOutput {
-	return o
-}
-
-func (o GetAppsTierQueryParamsPtrOutput) ToGetAppsTierQueryParamsPtrOutputWithContext(ctx context.Context) GetAppsTierQueryParamsPtrOutput {
-	return o
-}
-
-func (o GetAppsTierQueryParamsPtrOutput) Elem() GetAppsTierQueryParamsOutput {
-	return o.ApplyT(func(v *GetAppsTierQueryParams) GetAppsTierQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret GetAppsTierQueryParams
-		return ret
-	}).(GetAppsTierQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o GetAppsTierQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *GetAppsTierQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Query params for the API request.
 type ListAppsAlertsQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -12343,6 +20120,15 @@ func (o ListAppsAlertsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapO
 type ListAppsDeploymentsQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Optional. Filter deployments by deployment_type
+	//   - MANUAL: manual deployment
+	//   - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository
+	//   - MAINTENANCE: deployment for maintenance purposes
+	//   - MANUAL_ROLLBACK: manual revert to a previous deployment
+	//   - AUTO_ROLLBACK: automatic revert to a previous deployment
+	//   - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
+	//   - AUTOSCALED: deployment that has been autoscaled
+	DeploymentTypes []ListAppsDeploymentsQueryParamsDeploymentTypesItem `pulumi:"deploymentTypes"`
 	// Which 'page' of paginated results to return.
 	Page *int `pulumi:"page"`
 	// Number of items returned per page
@@ -12381,6 +20167,15 @@ type ListAppsDeploymentsQueryParamsInput interface {
 type ListAppsDeploymentsQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Optional. Filter deployments by deployment_type
+	//   - MANUAL: manual deployment
+	//   - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository
+	//   - MAINTENANCE: deployment for maintenance purposes
+	//   - MANUAL_ROLLBACK: manual revert to a previous deployment
+	//   - AUTO_ROLLBACK: automatic revert to a previous deployment
+	//   - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
+	//   - AUTOSCALED: deployment that has been autoscaled
+	DeploymentTypes ListAppsDeploymentsQueryParamsDeploymentTypesItemArrayInput `pulumi:"deploymentTypes"`
 	// Which 'page' of paginated results to return.
 	Page pulumi.IntPtrInput `pulumi:"page"`
 	// Number of items returned per page
@@ -12484,6 +20279,20 @@ func (o ListAppsDeploymentsQueryParamsOutput) AdditionalParams() pulumi.StringMa
 	return o.ApplyT(func(v ListAppsDeploymentsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
+// Optional. Filter deployments by deployment_type
+//   - MANUAL: manual deployment
+//   - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository
+//   - MAINTENANCE: deployment for maintenance purposes
+//   - MANUAL_ROLLBACK: manual revert to a previous deployment
+//   - AUTO_ROLLBACK: automatic revert to a previous deployment
+//   - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
+//   - AUTOSCALED: deployment that has been autoscaled
+func (o ListAppsDeploymentsQueryParamsOutput) DeploymentTypes() ListAppsDeploymentsQueryParamsDeploymentTypesItemArrayOutput {
+	return o.ApplyT(func(v ListAppsDeploymentsQueryParams) []ListAppsDeploymentsQueryParamsDeploymentTypesItem {
+		return v.DeploymentTypes
+	}).(ListAppsDeploymentsQueryParamsDeploymentTypesItemArrayOutput)
+}
+
 // Which 'page' of paginated results to return.
 func (o ListAppsDeploymentsQueryParamsOutput) Page() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ListAppsDeploymentsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
@@ -12528,6 +20337,23 @@ func (o ListAppsDeploymentsQueryParamsPtrOutput) AdditionalParams() pulumi.Strin
 	}).(pulumi.StringMapOutput)
 }
 
+// Optional. Filter deployments by deployment_type
+//   - MANUAL: manual deployment
+//   - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository
+//   - MAINTENANCE: deployment for maintenance purposes
+//   - MANUAL_ROLLBACK: manual revert to a previous deployment
+//   - AUTO_ROLLBACK: automatic revert to a previous deployment
+//   - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
+//   - AUTOSCALED: deployment that has been autoscaled
+func (o ListAppsDeploymentsQueryParamsPtrOutput) DeploymentTypes() ListAppsDeploymentsQueryParamsDeploymentTypesItemArrayOutput {
+	return o.ApplyT(func(v *ListAppsDeploymentsQueryParams) []ListAppsDeploymentsQueryParamsDeploymentTypesItem {
+		if v == nil {
+			return nil
+		}
+		return v.DeploymentTypes
+	}).(ListAppsDeploymentsQueryParamsDeploymentTypesItemArrayOutput)
+}
+
 // Which 'page' of paginated results to return.
 func (o ListAppsDeploymentsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ListAppsDeploymentsQueryParams) *int {
@@ -12541,6 +20367,234 @@ func (o ListAppsDeploymentsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
 // Number of items returned per page
 func (o ListAppsDeploymentsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ListAppsDeploymentsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+// Query params for the API request.
+type ListAppsEventsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Filter events by event type.
+	EventTypes []ListAppsEventsQueryParamsEventTypesItem `pulumi:"eventTypes"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAppsEventsQueryParams
+func (val *ListAppsEventsQueryParams) Defaults() *ListAppsEventsQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListAppsEventsQueryParamsInput is an input type that accepts ListAppsEventsQueryParamsArgs and ListAppsEventsQueryParamsOutput values.
+// You can construct a concrete instance of `ListAppsEventsQueryParamsInput` via:
+//
+//	ListAppsEventsQueryParamsArgs{...}
+type ListAppsEventsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListAppsEventsQueryParamsOutput() ListAppsEventsQueryParamsOutput
+	ToListAppsEventsQueryParamsOutputWithContext(context.Context) ListAppsEventsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListAppsEventsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Filter events by event type.
+	EventTypes ListAppsEventsQueryParamsEventTypesItemArrayInput `pulumi:"eventTypes"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAppsEventsQueryParamsArgs
+func (val *ListAppsEventsQueryParamsArgs) Defaults() *ListAppsEventsQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListAppsEventsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAppsEventsQueryParams)(nil)).Elem()
+}
+
+func (i ListAppsEventsQueryParamsArgs) ToListAppsEventsQueryParamsOutput() ListAppsEventsQueryParamsOutput {
+	return i.ToListAppsEventsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListAppsEventsQueryParamsArgs) ToListAppsEventsQueryParamsOutputWithContext(ctx context.Context) ListAppsEventsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAppsEventsQueryParamsOutput)
+}
+
+func (i ListAppsEventsQueryParamsArgs) ToListAppsEventsQueryParamsPtrOutput() ListAppsEventsQueryParamsPtrOutput {
+	return i.ToListAppsEventsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListAppsEventsQueryParamsArgs) ToListAppsEventsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsEventsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAppsEventsQueryParamsOutput).ToListAppsEventsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListAppsEventsQueryParamsPtrInput is an input type that accepts ListAppsEventsQueryParamsArgs, ListAppsEventsQueryParamsPtr and ListAppsEventsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListAppsEventsQueryParamsPtrInput` via:
+//
+//	        ListAppsEventsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListAppsEventsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListAppsEventsQueryParamsPtrOutput() ListAppsEventsQueryParamsPtrOutput
+	ToListAppsEventsQueryParamsPtrOutputWithContext(context.Context) ListAppsEventsQueryParamsPtrOutput
+}
+
+type listAppsEventsQueryParamsPtrType ListAppsEventsQueryParamsArgs
+
+func ListAppsEventsQueryParamsPtr(v *ListAppsEventsQueryParamsArgs) ListAppsEventsQueryParamsPtrInput {
+	return (*listAppsEventsQueryParamsPtrType)(v)
+}
+
+func (*listAppsEventsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAppsEventsQueryParams)(nil)).Elem()
+}
+
+func (i *listAppsEventsQueryParamsPtrType) ToListAppsEventsQueryParamsPtrOutput() ListAppsEventsQueryParamsPtrOutput {
+	return i.ToListAppsEventsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listAppsEventsQueryParamsPtrType) ToListAppsEventsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsEventsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAppsEventsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListAppsEventsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListAppsEventsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAppsEventsQueryParams)(nil)).Elem()
+}
+
+func (o ListAppsEventsQueryParamsOutput) ToListAppsEventsQueryParamsOutput() ListAppsEventsQueryParamsOutput {
+	return o
+}
+
+func (o ListAppsEventsQueryParamsOutput) ToListAppsEventsQueryParamsOutputWithContext(ctx context.Context) ListAppsEventsQueryParamsOutput {
+	return o
+}
+
+func (o ListAppsEventsQueryParamsOutput) ToListAppsEventsQueryParamsPtrOutput() ListAppsEventsQueryParamsPtrOutput {
+	return o.ToListAppsEventsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListAppsEventsQueryParamsOutput) ToListAppsEventsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsEventsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAppsEventsQueryParams) *ListAppsEventsQueryParams {
+		return &v
+	}).(ListAppsEventsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAppsEventsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListAppsEventsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Filter events by event type.
+func (o ListAppsEventsQueryParamsOutput) EventTypes() ListAppsEventsQueryParamsEventTypesItemArrayOutput {
+	return o.ApplyT(func(v ListAppsEventsQueryParams) []ListAppsEventsQueryParamsEventTypesItem { return v.EventTypes }).(ListAppsEventsQueryParamsEventTypesItemArrayOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAppsEventsQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAppsEventsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAppsEventsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAppsEventsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListAppsEventsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListAppsEventsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAppsEventsQueryParams)(nil)).Elem()
+}
+
+func (o ListAppsEventsQueryParamsPtrOutput) ToListAppsEventsQueryParamsPtrOutput() ListAppsEventsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAppsEventsQueryParamsPtrOutput) ToListAppsEventsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsEventsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAppsEventsQueryParamsPtrOutput) Elem() ListAppsEventsQueryParamsOutput {
+	return o.ApplyT(func(v *ListAppsEventsQueryParams) ListAppsEventsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListAppsEventsQueryParams
+		return ret
+	}).(ListAppsEventsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAppsEventsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListAppsEventsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Filter events by event type.
+func (o ListAppsEventsQueryParamsPtrOutput) EventTypes() ListAppsEventsQueryParamsEventTypesItemArrayOutput {
+	return o.ApplyT(func(v *ListAppsEventsQueryParams) []ListAppsEventsQueryParamsEventTypesItem {
+		if v == nil {
+			return nil
+		}
+		return v.EventTypes
+	}).(ListAppsEventsQueryParamsEventTypesItemArrayOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAppsEventsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAppsEventsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAppsEventsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAppsEventsQueryParams) *int {
 		if v == nil {
 			return nil
 		}
@@ -12686,6 +20740,253 @@ func (o ListAppsInstanceSizesQueryParamsPtrOutput) AdditionalParams() pulumi.Str
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type ListAppsJobInvocationsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The deployment ID
+	DeploymentId *string `pulumi:"deploymentId"`
+	// The job names to list job invocations for.
+	JobNames []string `pulumi:"jobNames"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAppsJobInvocationsQueryParams
+func (val *ListAppsJobInvocationsQueryParams) Defaults() *ListAppsJobInvocationsQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListAppsJobInvocationsQueryParamsInput is an input type that accepts ListAppsJobInvocationsQueryParamsArgs and ListAppsJobInvocationsQueryParamsOutput values.
+// You can construct a concrete instance of `ListAppsJobInvocationsQueryParamsInput` via:
+//
+//	ListAppsJobInvocationsQueryParamsArgs{...}
+type ListAppsJobInvocationsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListAppsJobInvocationsQueryParamsOutput() ListAppsJobInvocationsQueryParamsOutput
+	ToListAppsJobInvocationsQueryParamsOutputWithContext(context.Context) ListAppsJobInvocationsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListAppsJobInvocationsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The deployment ID
+	DeploymentId pulumi.StringPtrInput `pulumi:"deploymentId"`
+	// The job names to list job invocations for.
+	JobNames pulumi.StringArrayInput `pulumi:"jobNames"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAppsJobInvocationsQueryParamsArgs
+func (val *ListAppsJobInvocationsQueryParamsArgs) Defaults() *ListAppsJobInvocationsQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListAppsJobInvocationsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAppsJobInvocationsQueryParams)(nil)).Elem()
+}
+
+func (i ListAppsJobInvocationsQueryParamsArgs) ToListAppsJobInvocationsQueryParamsOutput() ListAppsJobInvocationsQueryParamsOutput {
+	return i.ToListAppsJobInvocationsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListAppsJobInvocationsQueryParamsArgs) ToListAppsJobInvocationsQueryParamsOutputWithContext(ctx context.Context) ListAppsJobInvocationsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAppsJobInvocationsQueryParamsOutput)
+}
+
+func (i ListAppsJobInvocationsQueryParamsArgs) ToListAppsJobInvocationsQueryParamsPtrOutput() ListAppsJobInvocationsQueryParamsPtrOutput {
+	return i.ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListAppsJobInvocationsQueryParamsArgs) ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsJobInvocationsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAppsJobInvocationsQueryParamsOutput).ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListAppsJobInvocationsQueryParamsPtrInput is an input type that accepts ListAppsJobInvocationsQueryParamsArgs, ListAppsJobInvocationsQueryParamsPtr and ListAppsJobInvocationsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListAppsJobInvocationsQueryParamsPtrInput` via:
+//
+//	        ListAppsJobInvocationsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListAppsJobInvocationsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListAppsJobInvocationsQueryParamsPtrOutput() ListAppsJobInvocationsQueryParamsPtrOutput
+	ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(context.Context) ListAppsJobInvocationsQueryParamsPtrOutput
+}
+
+type listAppsJobInvocationsQueryParamsPtrType ListAppsJobInvocationsQueryParamsArgs
+
+func ListAppsJobInvocationsQueryParamsPtr(v *ListAppsJobInvocationsQueryParamsArgs) ListAppsJobInvocationsQueryParamsPtrInput {
+	return (*listAppsJobInvocationsQueryParamsPtrType)(v)
+}
+
+func (*listAppsJobInvocationsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAppsJobInvocationsQueryParams)(nil)).Elem()
+}
+
+func (i *listAppsJobInvocationsQueryParamsPtrType) ToListAppsJobInvocationsQueryParamsPtrOutput() ListAppsJobInvocationsQueryParamsPtrOutput {
+	return i.ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listAppsJobInvocationsQueryParamsPtrType) ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsJobInvocationsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAppsJobInvocationsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListAppsJobInvocationsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListAppsJobInvocationsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAppsJobInvocationsQueryParams)(nil)).Elem()
+}
+
+func (o ListAppsJobInvocationsQueryParamsOutput) ToListAppsJobInvocationsQueryParamsOutput() ListAppsJobInvocationsQueryParamsOutput {
+	return o
+}
+
+func (o ListAppsJobInvocationsQueryParamsOutput) ToListAppsJobInvocationsQueryParamsOutputWithContext(ctx context.Context) ListAppsJobInvocationsQueryParamsOutput {
+	return o
+}
+
+func (o ListAppsJobInvocationsQueryParamsOutput) ToListAppsJobInvocationsQueryParamsPtrOutput() ListAppsJobInvocationsQueryParamsPtrOutput {
+	return o.ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListAppsJobInvocationsQueryParamsOutput) ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsJobInvocationsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAppsJobInvocationsQueryParams) *ListAppsJobInvocationsQueryParams {
+		return &v
+	}).(ListAppsJobInvocationsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAppsJobInvocationsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListAppsJobInvocationsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The deployment ID
+func (o ListAppsJobInvocationsQueryParamsOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListAppsJobInvocationsQueryParams) *string { return v.DeploymentId }).(pulumi.StringPtrOutput)
+}
+
+// The job names to list job invocations for.
+func (o ListAppsJobInvocationsQueryParamsOutput) JobNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ListAppsJobInvocationsQueryParams) []string { return v.JobNames }).(pulumi.StringArrayOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAppsJobInvocationsQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAppsJobInvocationsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAppsJobInvocationsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAppsJobInvocationsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListAppsJobInvocationsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListAppsJobInvocationsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAppsJobInvocationsQueryParams)(nil)).Elem()
+}
+
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) ToListAppsJobInvocationsQueryParamsPtrOutput() ListAppsJobInvocationsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) ToListAppsJobInvocationsQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsJobInvocationsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) Elem() ListAppsJobInvocationsQueryParamsOutput {
+	return o.ApplyT(func(v *ListAppsJobInvocationsQueryParams) ListAppsJobInvocationsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListAppsJobInvocationsQueryParams
+		return ret
+	}).(ListAppsJobInvocationsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListAppsJobInvocationsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The deployment ID
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) DeploymentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListAppsJobInvocationsQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeploymentId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The job names to list job invocations for.
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) JobNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ListAppsJobInvocationsQueryParams) []string {
+		if v == nil {
+			return nil
+		}
+		return v.JobNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAppsJobInvocationsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAppsJobInvocationsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAppsJobInvocationsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
 }
 
 // Query params for the API request.
@@ -13056,146 +21357,6 @@ func (o ListAppsRegionsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMap
 	}).(pulumi.StringMapOutput)
 }
 
-// Query params for the API request.
-type ListAppsTiersQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// ListAppsTiersQueryParamsInput is an input type that accepts ListAppsTiersQueryParamsArgs and ListAppsTiersQueryParamsOutput values.
-// You can construct a concrete instance of `ListAppsTiersQueryParamsInput` via:
-//
-//	ListAppsTiersQueryParamsArgs{...}
-type ListAppsTiersQueryParamsInput interface {
-	pulumi.Input
-
-	ToListAppsTiersQueryParamsOutput() ListAppsTiersQueryParamsOutput
-	ToListAppsTiersQueryParamsOutputWithContext(context.Context) ListAppsTiersQueryParamsOutput
-}
-
-// Query params for the API request.
-type ListAppsTiersQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (ListAppsTiersQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ListAppsTiersQueryParams)(nil)).Elem()
-}
-
-func (i ListAppsTiersQueryParamsArgs) ToListAppsTiersQueryParamsOutput() ListAppsTiersQueryParamsOutput {
-	return i.ToListAppsTiersQueryParamsOutputWithContext(context.Background())
-}
-
-func (i ListAppsTiersQueryParamsArgs) ToListAppsTiersQueryParamsOutputWithContext(ctx context.Context) ListAppsTiersQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ListAppsTiersQueryParamsOutput)
-}
-
-func (i ListAppsTiersQueryParamsArgs) ToListAppsTiersQueryParamsPtrOutput() ListAppsTiersQueryParamsPtrOutput {
-	return i.ToListAppsTiersQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i ListAppsTiersQueryParamsArgs) ToListAppsTiersQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsTiersQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ListAppsTiersQueryParamsOutput).ToListAppsTiersQueryParamsPtrOutputWithContext(ctx)
-}
-
-// ListAppsTiersQueryParamsPtrInput is an input type that accepts ListAppsTiersQueryParamsArgs, ListAppsTiersQueryParamsPtr and ListAppsTiersQueryParamsPtrOutput values.
-// You can construct a concrete instance of `ListAppsTiersQueryParamsPtrInput` via:
-//
-//	        ListAppsTiersQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type ListAppsTiersQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToListAppsTiersQueryParamsPtrOutput() ListAppsTiersQueryParamsPtrOutput
-	ToListAppsTiersQueryParamsPtrOutputWithContext(context.Context) ListAppsTiersQueryParamsPtrOutput
-}
-
-type listAppsTiersQueryParamsPtrType ListAppsTiersQueryParamsArgs
-
-func ListAppsTiersQueryParamsPtr(v *ListAppsTiersQueryParamsArgs) ListAppsTiersQueryParamsPtrInput {
-	return (*listAppsTiersQueryParamsPtrType)(v)
-}
-
-func (*listAppsTiersQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ListAppsTiersQueryParams)(nil)).Elem()
-}
-
-func (i *listAppsTiersQueryParamsPtrType) ToListAppsTiersQueryParamsPtrOutput() ListAppsTiersQueryParamsPtrOutput {
-	return i.ToListAppsTiersQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *listAppsTiersQueryParamsPtrType) ToListAppsTiersQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsTiersQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ListAppsTiersQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type ListAppsTiersQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (ListAppsTiersQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ListAppsTiersQueryParams)(nil)).Elem()
-}
-
-func (o ListAppsTiersQueryParamsOutput) ToListAppsTiersQueryParamsOutput() ListAppsTiersQueryParamsOutput {
-	return o
-}
-
-func (o ListAppsTiersQueryParamsOutput) ToListAppsTiersQueryParamsOutputWithContext(ctx context.Context) ListAppsTiersQueryParamsOutput {
-	return o
-}
-
-func (o ListAppsTiersQueryParamsOutput) ToListAppsTiersQueryParamsPtrOutput() ListAppsTiersQueryParamsPtrOutput {
-	return o.ToListAppsTiersQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o ListAppsTiersQueryParamsOutput) ToListAppsTiersQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsTiersQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAppsTiersQueryParams) *ListAppsTiersQueryParams {
-		return &v
-	}).(ListAppsTiersQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o ListAppsTiersQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v ListAppsTiersQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type ListAppsTiersQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (ListAppsTiersQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ListAppsTiersQueryParams)(nil)).Elem()
-}
-
-func (o ListAppsTiersQueryParamsPtrOutput) ToListAppsTiersQueryParamsPtrOutput() ListAppsTiersQueryParamsPtrOutput {
-	return o
-}
-
-func (o ListAppsTiersQueryParamsPtrOutput) ToListAppsTiersQueryParamsPtrOutputWithContext(ctx context.Context) ListAppsTiersQueryParamsPtrOutput {
-	return o
-}
-
-func (o ListAppsTiersQueryParamsPtrOutput) Elem() ListAppsTiersQueryParamsOutput {
-	return o.ApplyT(func(v *ListAppsTiersQueryParams) ListAppsTiersQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret ListAppsTiersQueryParams
-		return ret
-	}).(ListAppsTiersQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o ListAppsTiersQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *ListAppsTiersQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
 type MetaMeta struct {
 	// Number of objects returned by the request.
 	Total *int `pulumi:"total"`
@@ -13372,11 +21533,411 @@ func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type TriggerProperties struct {
+	// Details about the manual trigger, if applicable
+	Manual *TriggerPropertiesManualProperties `pulumi:"manual"`
+	// The schedule for the job
+	Scheduled *TriggerPropertiesScheduledProperties `pulumi:"scheduled"`
+	// The type of trigger that initiated the job invocation.
+	Type *TriggerPropertiesType `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for TriggerProperties
+func (val *TriggerProperties) Defaults() *TriggerProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Type == nil {
+		type_ := TriggerPropertiesType("UNKNOWN")
+		tmp.Type = &type_
+	}
+	return &tmp
+}
+
+type TriggerPropertiesOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggerProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesOutput) ToTriggerPropertiesOutput() TriggerPropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesOutput) ToTriggerPropertiesOutputWithContext(ctx context.Context) TriggerPropertiesOutput {
+	return o
+}
+
+// Details about the manual trigger, if applicable
+func (o TriggerPropertiesOutput) Manual() TriggerPropertiesManualPropertiesPtrOutput {
+	return o.ApplyT(func(v TriggerProperties) *TriggerPropertiesManualProperties { return v.Manual }).(TriggerPropertiesManualPropertiesPtrOutput)
+}
+
+// The schedule for the job
+func (o TriggerPropertiesOutput) Scheduled() TriggerPropertiesScheduledPropertiesPtrOutput {
+	return o.ApplyT(func(v TriggerProperties) *TriggerPropertiesScheduledProperties { return v.Scheduled }).(TriggerPropertiesScheduledPropertiesPtrOutput)
+}
+
+// The type of trigger that initiated the job invocation.
+func (o TriggerPropertiesOutput) Type() TriggerPropertiesTypePtrOutput {
+	return o.ApplyT(func(v TriggerProperties) *TriggerPropertiesType { return v.Type }).(TriggerPropertiesTypePtrOutput)
+}
+
+type TriggerPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggerProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesPtrOutput) ToTriggerPropertiesPtrOutput() TriggerPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesPtrOutput) ToTriggerPropertiesPtrOutputWithContext(ctx context.Context) TriggerPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesPtrOutput) Elem() TriggerPropertiesOutput {
+	return o.ApplyT(func(v *TriggerProperties) TriggerProperties {
+		if v != nil {
+			return *v
+		}
+		var ret TriggerProperties
+		return ret
+	}).(TriggerPropertiesOutput)
+}
+
+// Details about the manual trigger, if applicable
+func (o TriggerPropertiesPtrOutput) Manual() TriggerPropertiesManualPropertiesPtrOutput {
+	return o.ApplyT(func(v *TriggerProperties) *TriggerPropertiesManualProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Manual
+	}).(TriggerPropertiesManualPropertiesPtrOutput)
+}
+
+// The schedule for the job
+func (o TriggerPropertiesPtrOutput) Scheduled() TriggerPropertiesScheduledPropertiesPtrOutput {
+	return o.ApplyT(func(v *TriggerProperties) *TriggerPropertiesScheduledProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Scheduled
+	}).(TriggerPropertiesScheduledPropertiesPtrOutput)
+}
+
+// The type of trigger that initiated the job invocation.
+func (o TriggerPropertiesPtrOutput) Type() TriggerPropertiesTypePtrOutput {
+	return o.ApplyT(func(v *TriggerProperties) *TriggerPropertiesType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(TriggerPropertiesTypePtrOutput)
+}
+
+// Details about the manual trigger, if applicable
+type TriggerPropertiesManualProperties struct {
+	// The user who triggered the job
+	User *TriggerPropertiesManualPropertiesUserProperties `pulumi:"user"`
+}
+
+// Details about the manual trigger, if applicable
+type TriggerPropertiesManualPropertiesOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesManualPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggerPropertiesManualProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesManualPropertiesOutput) ToTriggerPropertiesManualPropertiesOutput() TriggerPropertiesManualPropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesOutput) ToTriggerPropertiesManualPropertiesOutputWithContext(ctx context.Context) TriggerPropertiesManualPropertiesOutput {
+	return o
+}
+
+// The user who triggered the job
+func (o TriggerPropertiesManualPropertiesOutput) User() TriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesManualProperties) *TriggerPropertiesManualPropertiesUserProperties {
+		return v.User
+	}).(TriggerPropertiesManualPropertiesUserPropertiesPtrOutput)
+}
+
+type TriggerPropertiesManualPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesManualPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggerPropertiesManualProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesManualPropertiesPtrOutput) ToTriggerPropertiesManualPropertiesPtrOutput() TriggerPropertiesManualPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesPtrOutput) ToTriggerPropertiesManualPropertiesPtrOutputWithContext(ctx context.Context) TriggerPropertiesManualPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesPtrOutput) Elem() TriggerPropertiesManualPropertiesOutput {
+	return o.ApplyT(func(v *TriggerPropertiesManualProperties) TriggerPropertiesManualProperties {
+		if v != nil {
+			return *v
+		}
+		var ret TriggerPropertiesManualProperties
+		return ret
+	}).(TriggerPropertiesManualPropertiesOutput)
+}
+
+// The user who triggered the job
+func (o TriggerPropertiesManualPropertiesPtrOutput) User() TriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesManualProperties) *TriggerPropertiesManualPropertiesUserProperties {
+		if v == nil {
+			return nil
+		}
+		return v.User
+	}).(TriggerPropertiesManualPropertiesUserPropertiesPtrOutput)
+}
+
+// The user who triggered the job
+type TriggerPropertiesManualPropertiesUserProperties struct {
+	Email    *string `pulumi:"email"`
+	FullName *string `pulumi:"fullName"`
+	Uuid     *string `pulumi:"uuid"`
+}
+
+// The user who triggered the job
+type TriggerPropertiesManualPropertiesUserPropertiesOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesManualPropertiesUserPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggerPropertiesManualPropertiesUserProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesOutput) ToTriggerPropertiesManualPropertiesUserPropertiesOutput() TriggerPropertiesManualPropertiesUserPropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesOutput) ToTriggerPropertiesManualPropertiesUserPropertiesOutputWithContext(ctx context.Context) TriggerPropertiesManualPropertiesUserPropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesManualPropertiesUserProperties) *string { return v.Email }).(pulumi.StringPtrOutput)
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesOutput) FullName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesManualPropertiesUserProperties) *string { return v.FullName }).(pulumi.StringPtrOutput)
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesManualPropertiesUserProperties) *string { return v.Uuid }).(pulumi.StringPtrOutput)
+}
+
+type TriggerPropertiesManualPropertiesUserPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggerPropertiesManualPropertiesUserProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) ToTriggerPropertiesManualPropertiesUserPropertiesPtrOutput() TriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) ToTriggerPropertiesManualPropertiesUserPropertiesPtrOutputWithContext(ctx context.Context) TriggerPropertiesManualPropertiesUserPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) Elem() TriggerPropertiesManualPropertiesUserPropertiesOutput {
+	return o.ApplyT(func(v *TriggerPropertiesManualPropertiesUserProperties) TriggerPropertiesManualPropertiesUserProperties {
+		if v != nil {
+			return *v
+		}
+		var ret TriggerPropertiesManualPropertiesUserProperties
+		return ret
+	}).(TriggerPropertiesManualPropertiesUserPropertiesOutput)
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesManualPropertiesUserProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Email
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) FullName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesManualPropertiesUserProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FullName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o TriggerPropertiesManualPropertiesUserPropertiesPtrOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesManualPropertiesUserProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Uuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The schedule for the job
+type TriggerPropertiesScheduledProperties struct {
+	Schedule *TriggerPropertiesScheduledPropertiesScheduleProperties `pulumi:"schedule"`
+}
+
+// The schedule for the job
+type TriggerPropertiesScheduledPropertiesOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesScheduledPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggerPropertiesScheduledProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesScheduledPropertiesOutput) ToTriggerPropertiesScheduledPropertiesOutput() TriggerPropertiesScheduledPropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesOutput) ToTriggerPropertiesScheduledPropertiesOutputWithContext(ctx context.Context) TriggerPropertiesScheduledPropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesOutput) Schedule() TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesScheduledProperties) *TriggerPropertiesScheduledPropertiesScheduleProperties {
+		return v.Schedule
+	}).(TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput)
+}
+
+type TriggerPropertiesScheduledPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesScheduledPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggerPropertiesScheduledProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesScheduledPropertiesPtrOutput) ToTriggerPropertiesScheduledPropertiesPtrOutput() TriggerPropertiesScheduledPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesPtrOutput) ToTriggerPropertiesScheduledPropertiesPtrOutputWithContext(ctx context.Context) TriggerPropertiesScheduledPropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesPtrOutput) Elem() TriggerPropertiesScheduledPropertiesOutput {
+	return o.ApplyT(func(v *TriggerPropertiesScheduledProperties) TriggerPropertiesScheduledProperties {
+		if v != nil {
+			return *v
+		}
+		var ret TriggerPropertiesScheduledProperties
+		return ret
+	}).(TriggerPropertiesScheduledPropertiesOutput)
+}
+
+func (o TriggerPropertiesScheduledPropertiesPtrOutput) Schedule() TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesScheduledProperties) *TriggerPropertiesScheduledPropertiesScheduleProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Schedule
+	}).(TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput)
+}
+
+type TriggerPropertiesScheduledPropertiesScheduleProperties struct {
+	// The cron expression defining the schedule
+	Cron *string `pulumi:"cron"`
+	// The time zone for the schedule
+	TimeZone *string `pulumi:"timeZone"`
+}
+
+type TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggerPropertiesScheduledPropertiesScheduleProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) ToTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput() TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) ToTriggerPropertiesScheduledPropertiesSchedulePropertiesOutputWithContext(ctx context.Context) TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput {
+	return o
+}
+
+// The cron expression defining the schedule
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) Cron() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesScheduledPropertiesScheduleProperties) *string { return v.Cron }).(pulumi.StringPtrOutput)
+}
+
+// The time zone for the schedule
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput) TimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggerPropertiesScheduledPropertiesScheduleProperties) *string { return v.TimeZone }).(pulumi.StringPtrOutput)
+}
+
+type TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggerPropertiesScheduledPropertiesScheduleProperties)(nil)).Elem()
+}
+
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) ToTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput() TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) ToTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutputWithContext(ctx context.Context) TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput {
+	return o
+}
+
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) Elem() TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput {
+	return o.ApplyT(func(v *TriggerPropertiesScheduledPropertiesScheduleProperties) TriggerPropertiesScheduledPropertiesScheduleProperties {
+		if v != nil {
+			return *v
+		}
+		var ret TriggerPropertiesScheduledPropertiesScheduleProperties
+		return ret
+	}).(TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput)
+}
+
+// The cron expression defining the schedule
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) Cron() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesScheduledPropertiesScheduleProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cron
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time zone for the schedule
+func (o TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput) TimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggerPropertiesScheduledPropertiesScheduleProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TimeZone
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppAlertSlackWebhookInput)(nil)).Elem(), AppAlertSlackWebhookArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppAlertSlackWebhookArrayInput)(nil)).Elem(), AppAlertSlackWebhookArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppAlertSpecInput)(nil)).Elem(), AppAlertSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppAlertSpecArrayInput)(nil)).Elem(), AppAlertSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecInput)(nil)).Elem(), AppAutoscalingSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecPtrInput)(nil)).Elem(), AppAutoscalingSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecMetricsPropertiesInput)(nil)).Elem(), AppAutoscalingSpecMetricsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecMetricsPropertiesPtrInput)(nil)).Elem(), AppAutoscalingSpecMetricsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecMetricsPropertiesCpuPropertiesInput)(nil)).Elem(), AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrInput)(nil)).Elem(), AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServiceInput)(nil)).Elem(), AppAutoscalingSpecServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePtrInput)(nil)).Elem(), AppAutoscalingSpecServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesInput)(nil)).Elem(), AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrInput)(nil)).Elem(), AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesInput)(nil)).Elem(), AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrInput)(nil)).Elem(), AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesInput)(nil)).Elem(), AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrInput)(nil)).Elem(), AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppCreateQueryParamsInput)(nil)).Elem(), AppCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppCreateQueryParamsPtrInput)(nil)).Elem(), AppCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppDatabaseSpecInput)(nil)).Elem(), AppDatabaseSpecArgs{})
@@ -13385,8 +21946,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppDeleteQueryParamsPtrInput)(nil)).Elem(), AppDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppDomainSpecInput)(nil)).Elem(), AppDomainSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppDomainSpecArrayInput)(nil)).Elem(), AppDomainSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppEgressSpecInput)(nil)).Elem(), AppEgressSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppEgressSpecPtrInput)(nil)).Elem(), AppEgressSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppFunctionsSpecInput)(nil)).Elem(), AppFunctionsSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppFunctionsSpecArrayInput)(nil)).Elem(), AppFunctionsSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppFunctionsSpecCorsInput)(nil)).Elem(), AppFunctionsSpecCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppFunctionsSpecCorsPtrInput)(nil)).Elem(), AppFunctionsSpecCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppHealthCheckSpecInput)(nil)).Elem(), AppHealthCheckSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppHealthCheckSpecPtrInput)(nil)).Elem(), AppHealthCheckSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecInput)(nil)).Elem(), AppIngressSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecPtrInput)(nil)).Elem(), AppIngressSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleInput)(nil)).Elem(), AppIngressSpecRuleArgs{})
@@ -13397,18 +21964,34 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleRoutingComponentPtrInput)(nil)).Elem(), AppIngressSpecRuleRoutingComponentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleRoutingRedirectInput)(nil)).Elem(), AppIngressSpecRuleRoutingRedirectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleRoutingRedirectPtrInput)(nil)).Elem(), AppIngressSpecRuleRoutingRedirectArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleStringMatchInput)(nil)).Elem(), AppIngressSpecRuleStringMatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleStringMatchPtrInput)(nil)).Elem(), AppIngressSpecRuleStringMatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleStringMatchExactInput)(nil)).Elem(), AppIngressSpecRuleStringMatchExactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleStringMatchExactPtrInput)(nil)).Elem(), AppIngressSpecRuleStringMatchExactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleStringMatchPrefixInput)(nil)).Elem(), AppIngressSpecRuleStringMatchPrefixArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppIngressSpecRuleStringMatchPrefixPtrInput)(nil)).Elem(), AppIngressSpecRuleStringMatchPrefixArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppInsightsSpecInput)(nil)).Elem(), AppInsightsSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppInsightsSpecPtrInput)(nil)).Elem(), AppInsightsSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppInsightsSpecLogsPropertiesInput)(nil)).Elem(), AppInsightsSpecLogsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppInsightsSpecLogsPropertiesPtrInput)(nil)).Elem(), AppInsightsSpecLogsPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppJobSpecInput)(nil)).Elem(), AppJobSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppJobSpecArrayInput)(nil)).Elem(), AppJobSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppJobSpecTerminationInput)(nil)).Elem(), AppJobSpecTerminationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppJobSpecTerminationPtrInput)(nil)).Elem(), AppJobSpecTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationDatadogSpecInput)(nil)).Elem(), AppLogDestinationDatadogSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationDatadogSpecPtrInput)(nil)).Elem(), AppLogDestinationDatadogSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationDefinitionInput)(nil)).Elem(), AppLogDestinationDefinitionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationDefinitionPtrInput)(nil)).Elem(), AppLogDestinationDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationDefinitionArrayInput)(nil)).Elem(), AppLogDestinationDefinitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationLogtailSpecInput)(nil)).Elem(), AppLogDestinationLogtailSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationLogtailSpecPtrInput)(nil)).Elem(), AppLogDestinationLogtailSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationOpenSearchSpecInput)(nil)).Elem(), AppLogDestinationOpenSearchSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationOpenSearchSpecPtrInput)(nil)).Elem(), AppLogDestinationOpenSearchSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationOpenSearchSpecBasicAuthInput)(nil)).Elem(), AppLogDestinationOpenSearchSpecBasicAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationOpenSearchSpecBasicAuthPtrInput)(nil)).Elem(), AppLogDestinationOpenSearchSpecBasicAuthArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationPapertrailSpecInput)(nil)).Elem(), AppLogDestinationPapertrailSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppLogDestinationPapertrailSpecPtrInput)(nil)).Elem(), AppLogDestinationPapertrailSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppMaintenanceSpecInput)(nil)).Elem(), AppMaintenanceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppMaintenanceSpecPtrInput)(nil)).Elem(), AppMaintenanceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppPutQueryParamsInput)(nil)).Elem(), AppPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppPutQueryParamsPtrInput)(nil)).Elem(), AppPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppQueryParamsInput)(nil)).Elem(), AppQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppQueryParamsPtrInput)(nil)).Elem(), AppQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppReadQueryParamsInput)(nil)).Elem(), AppReadQueryParamsArgs{})
@@ -13419,17 +22002,35 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecArrayInput)(nil)).Elem(), AppServiceSpecArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecHealthCheckInput)(nil)).Elem(), AppServiceSpecHealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecHealthCheckPtrInput)(nil)).Elem(), AppServiceSpecHealthCheckArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecPropertiesCorsInput)(nil)).Elem(), AppServiceSpecPropertiesCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecPropertiesCorsPtrInput)(nil)).Elem(), AppServiceSpecPropertiesCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecTerminationInput)(nil)).Elem(), AppServiceSpecTerminationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppServiceSpecTerminationPtrInput)(nil)).Elem(), AppServiceSpecTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppSpecInput)(nil)).Elem(), AppSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppStaticSiteSpecInput)(nil)).Elem(), AppStaticSiteSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppStaticSiteSpecArrayInput)(nil)).Elem(), AppStaticSiteSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppStaticSiteSpecPropertiesCorsInput)(nil)).Elem(), AppStaticSiteSpecPropertiesCorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppStaticSiteSpecPropertiesCorsPtrInput)(nil)).Elem(), AppStaticSiteSpecPropertiesCorsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppVariableDefinitionInput)(nil)).Elem(), AppVariableDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppVariableDefinitionArrayInput)(nil)).Elem(), AppVariableDefinitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppWorkerSpecInput)(nil)).Elem(), AppWorkerSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppWorkerSpecArrayInput)(nil)).Elem(), AppWorkerSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppWorkerSpecTerminationInput)(nil)).Elem(), AppWorkerSpecTerminationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppWorkerSpecTerminationPtrInput)(nil)).Elem(), AppWorkerSpecTerminationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsAssignAlertDestinationCreateQueryParamsInput)(nil)).Elem(), AppsAssignAlertDestinationCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsAssignAlertDestinationCreateQueryParamsPtrInput)(nil)).Elem(), AppsAssignAlertDestinationCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsAssignAlertDestinationQueryParamsInput)(nil)).Elem(), AppsAssignAlertDestinationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsAssignAlertDestinationQueryParamsPtrInput)(nil)).Elem(), AppsAssignAlertDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsBitbucketSourceSpecInput)(nil)).Elem(), AppsBitbucketSourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsBitbucketSourceSpecPtrInput)(nil)).Elem(), AppsBitbucketSourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventCreateQueryParamsInput)(nil)).Elem(), AppsCancelEventCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventCreateQueryParamsPtrInput)(nil)).Elem(), AppsCancelEventCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventQueryParamsInput)(nil)).Elem(), AppsCancelEventQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventQueryParamsPtrInput)(nil)).Elem(), AppsCancelEventQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationCreateQueryParamsInput)(nil)).Elem(), AppsCancelJobInvocationCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationCreateQueryParamsPtrInput)(nil)).Elem(), AppsCancelJobInvocationCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationQueryParamsInput)(nil)).Elem(), AppsCancelJobInvocationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationQueryParamsPtrInput)(nil)).Elem(), AppsCancelJobInvocationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCorsPolicyInput)(nil)).Elem(), AppsCorsPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCorsPolicyPtrInput)(nil)).Elem(), AppsCorsPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsDeploymentCreateQueryParamsInput)(nil)).Elem(), AppsDeploymentCreateQueryParamsArgs{})
@@ -13446,10 +22047,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsGitlabSourceSpecPtrInput)(nil)).Elem(), AppsGitlabSourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsImageSourceSpecInput)(nil)).Elem(), AppsImageSourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsImageSourceSpecPtrInput)(nil)).Elem(), AppsImageSourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsImageSourceSpecDeployOnPushPropertiesInput)(nil)).Elem(), AppsImageSourceSpecDeployOnPushPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsImageSourceSpecDeployOnPushPropertiesPtrInput)(nil)).Elem(), AppsImageSourceSpecDeployOnPushPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsListMetricsBandwidthDailyCreateQueryParamsInput)(nil)).Elem(), AppsListMetricsBandwidthDailyCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsListMetricsBandwidthDailyCreateQueryParamsPtrInput)(nil)).Elem(), AppsListMetricsBandwidthDailyCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsListMetricsBandwidthDailyQueryParamsInput)(nil)).Elem(), AppsListMetricsBandwidthDailyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsListMetricsBandwidthDailyQueryParamsPtrInput)(nil)).Elem(), AppsListMetricsBandwidthDailyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartCreateQueryParamsInput)(nil)).Elem(), AppsRestartCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartCreateQueryParamsPtrInput)(nil)).Elem(), AppsRestartCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartQueryParamsInput)(nil)).Elem(), AppsRestartQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartQueryParamsPtrInput)(nil)).Elem(), AppsRestartQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRollbackCreateQueryParamsInput)(nil)).Elem(), AppsRollbackCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRollbackCreateQueryParamsPtrInput)(nil)).Elem(), AppsRollbackCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRollbackQueryParamsInput)(nil)).Elem(), AppsRollbackQueryParamsArgs{})
@@ -13464,32 +22071,50 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsValidateRollbackCreateQueryParamsPtrInput)(nil)).Elem(), AppsValidateRollbackCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsValidateRollbackQueryParamsInput)(nil)).Elem(), AppsValidateRollbackQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsValidateRollbackQueryParamsPtrInput)(nil)).Elem(), AppsValidateRollbackQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsVpcInput)(nil)).Elem(), AppsVpcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsVpcPtrInput)(nil)).Elem(), AppsVpcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsVpcEgressIpInput)(nil)).Elem(), AppsVpcEgressIpArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsVpcEgressIpArrayInput)(nil)).Elem(), AppsVpcEgressIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppQueryParamsInput)(nil)).Elem(), GetAppQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppQueryParamsPtrInput)(nil)).Elem(), GetAppQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsDeploymentQueryParamsInput)(nil)).Elem(), GetAppsDeploymentQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsDeploymentQueryParamsPtrInput)(nil)).Elem(), GetAppsDeploymentQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsEventLogQueryParamsInput)(nil)).Elem(), GetAppsEventLogQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsEventQueryParamsInput)(nil)).Elem(), GetAppsEventQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsEventQueryParamsPtrInput)(nil)).Elem(), GetAppsEventQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsExecActiveDeploymentQueryParamsInput)(nil)).Elem(), GetAppsExecActiveDeploymentQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsExecActiveDeploymentQueryParamsPtrInput)(nil)).Elem(), GetAppsExecActiveDeploymentQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsExecQueryParamsInput)(nil)).Elem(), GetAppsExecQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsExecQueryParamsPtrInput)(nil)).Elem(), GetAppsExecQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsHealthQueryParamsInput)(nil)).Elem(), GetAppsHealthQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsHealthQueryParamsPtrInput)(nil)).Elem(), GetAppsHealthQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsInstanceQueryParamsInput)(nil)).Elem(), GetAppsInstanceQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsInstanceQueryParamsPtrInput)(nil)).Elem(), GetAppsInstanceQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsInstanceSizeQueryParamsInput)(nil)).Elem(), GetAppsInstanceSizeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsInstanceSizeQueryParamsPtrInput)(nil)).Elem(), GetAppsInstanceSizeQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsJobInvocationLogQueryParamsInput)(nil)).Elem(), GetAppsJobInvocationLogQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsJobInvocationQueryParamsInput)(nil)).Elem(), GetAppsJobInvocationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsJobInvocationQueryParamsPtrInput)(nil)).Elem(), GetAppsJobInvocationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsLogQueryParamsInput)(nil)).Elem(), GetAppsLogQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsLogsActiveDeploymentAggregateQueryParamsInput)(nil)).Elem(), GetAppsLogsActiveDeploymentAggregateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsLogsActiveDeploymentQueryParamsInput)(nil)).Elem(), GetAppsLogsActiveDeploymentQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsLogsAggregateQueryParamsInput)(nil)).Elem(), GetAppsLogsAggregateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsMetricsBandwidthDailyQueryParamsInput)(nil)).Elem(), GetAppsMetricsBandwidthDailyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsMetricsBandwidthDailyQueryParamsPtrInput)(nil)).Elem(), GetAppsMetricsBandwidthDailyQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsTierQueryParamsInput)(nil)).Elem(), GetAppsTierQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsTierQueryParamsPtrInput)(nil)).Elem(), GetAppsTierQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsAlertsQueryParamsInput)(nil)).Elem(), ListAppsAlertsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsAlertsQueryParamsPtrInput)(nil)).Elem(), ListAppsAlertsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsDeploymentsQueryParamsInput)(nil)).Elem(), ListAppsDeploymentsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsDeploymentsQueryParamsPtrInput)(nil)).Elem(), ListAppsDeploymentsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsEventsQueryParamsInput)(nil)).Elem(), ListAppsEventsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsEventsQueryParamsPtrInput)(nil)).Elem(), ListAppsEventsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsInstanceSizesQueryParamsInput)(nil)).Elem(), ListAppsInstanceSizesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsInstanceSizesQueryParamsPtrInput)(nil)).Elem(), ListAppsInstanceSizesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsJobInvocationsQueryParamsInput)(nil)).Elem(), ListAppsJobInvocationsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsJobInvocationsQueryParamsPtrInput)(nil)).Elem(), ListAppsJobInvocationsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsQueryParamsInput)(nil)).Elem(), ListAppsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsQueryParamsPtrInput)(nil)).Elem(), ListAppsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsRegionsQueryParamsInput)(nil)).Elem(), ListAppsRegionsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsRegionsQueryParamsPtrInput)(nil)).Elem(), ListAppsRegionsQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsTiersQueryParamsInput)(nil)).Elem(), ListAppsTiersQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ListAppsTiersQueryParamsPtrInput)(nil)).Elem(), ListAppsTiersQueryParamsArgs{})
 	pulumi.RegisterOutputType(AppTypeOutput{})
 	pulumi.RegisterOutputType(AppTypePtrOutput{})
 	pulumi.RegisterOutputType(AppTypeArrayOutput{})
@@ -13507,6 +22132,22 @@ func init() {
 	pulumi.RegisterOutputType(AppAlertSpecOutput{})
 	pulumi.RegisterOutputType(AppAlertSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppAlertSpecArrayOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecMetricsPropertiesOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecMetricsPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecMetricsPropertiesCpuPropertiesOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecMetricsPropertiesCpuPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServiceOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePtrOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePropertiesMetricsPropertiesOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePropertiesMetricsPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesOutput{})
+	pulumi.RegisterOutputType(AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppComponentHealthOutput{})
+	pulumi.RegisterOutputType(AppComponentHealthArrayOutput{})
 	pulumi.RegisterOutputType(AppCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppDatabaseSpecOutput{})
@@ -13518,8 +22159,27 @@ func init() {
 	pulumi.RegisterOutputType(AppDomainSpecArrayOutput{})
 	pulumi.RegisterOutputType(AppDomainValidationOutput{})
 	pulumi.RegisterOutputType(AppDomainValidationArrayOutput{})
+	pulumi.RegisterOutputType(AppEgressSpecOutput{})
+	pulumi.RegisterOutputType(AppEgressSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppEventOutput{})
+	pulumi.RegisterOutputType(AppEventPtrOutput{})
+	pulumi.RegisterOutputType(AppEventArrayOutput{})
+	pulumi.RegisterOutputType(AppEventAutoscalingPropertiesOutput{})
+	pulumi.RegisterOutputType(AppEventAutoscalingPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppEventAutoscalingPropertiesComponentsPropertiesOutput{})
+	pulumi.RegisterOutputType(AppEventAutoscalingPropertiesComponentsPropertiesMapOutput{})
+	pulumi.RegisterOutputType(AppFunctionsComponentHealthOutput{})
+	pulumi.RegisterOutputType(AppFunctionsComponentHealthArrayOutput{})
+	pulumi.RegisterOutputType(AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesOutput{})
+	pulumi.RegisterOutputType(AppFunctionsComponentHealthFunctionsComponentHealthMetricsItemPropertiesArrayOutput{})
 	pulumi.RegisterOutputType(AppFunctionsSpecOutput{})
 	pulumi.RegisterOutputType(AppFunctionsSpecArrayOutput{})
+	pulumi.RegisterOutputType(AppFunctionsSpecCorsOutput{})
+	pulumi.RegisterOutputType(AppFunctionsSpecCorsPtrOutput{})
+	pulumi.RegisterOutputType(AppHealthOutput{})
+	pulumi.RegisterOutputType(AppHealthPtrOutput{})
+	pulumi.RegisterOutputType(AppHealthCheckSpecOutput{})
+	pulumi.RegisterOutputType(AppHealthCheckSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppIngressSpecOutput{})
 	pulumi.RegisterOutputType(AppIngressSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppIngressSpecRuleOutput{})
@@ -13530,24 +22190,54 @@ func init() {
 	pulumi.RegisterOutputType(AppIngressSpecRuleRoutingComponentPtrOutput{})
 	pulumi.RegisterOutputType(AppIngressSpecRuleRoutingRedirectOutput{})
 	pulumi.RegisterOutputType(AppIngressSpecRuleRoutingRedirectPtrOutput{})
-	pulumi.RegisterOutputType(AppIngressSpecRuleStringMatchOutput{})
-	pulumi.RegisterOutputType(AppIngressSpecRuleStringMatchPtrOutput{})
+	pulumi.RegisterOutputType(AppIngressSpecRuleStringMatchExactOutput{})
+	pulumi.RegisterOutputType(AppIngressSpecRuleStringMatchExactPtrOutput{})
+	pulumi.RegisterOutputType(AppIngressSpecRuleStringMatchPrefixOutput{})
+	pulumi.RegisterOutputType(AppIngressSpecRuleStringMatchPrefixPtrOutput{})
+	pulumi.RegisterOutputType(AppInsightsSpecOutput{})
+	pulumi.RegisterOutputType(AppInsightsSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppInsightsSpecLogsPropertiesOutput{})
+	pulumi.RegisterOutputType(AppInsightsSpecLogsPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppInstanceOutput{})
+	pulumi.RegisterOutputType(AppInstanceArrayOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationArrayOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesManualPropertiesOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesManualPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesManualPropertiesUserPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesScheduledPropertiesOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesScheduledPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesOutput{})
+	pulumi.RegisterOutputType(AppJobInvocationTriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput{})
 	pulumi.RegisterOutputType(AppJobSpecOutput{})
 	pulumi.RegisterOutputType(AppJobSpecArrayOutput{})
+	pulumi.RegisterOutputType(AppJobSpecTerminationOutput{})
+	pulumi.RegisterOutputType(AppJobSpecTerminationPtrOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationDatadogSpecOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationDatadogSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationDefinitionOutput{})
-	pulumi.RegisterOutputType(AppLogDestinationDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(AppLogDestinationDefinitionArrayOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationLogtailSpecOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationLogtailSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppLogDestinationOpenSearchSpecOutput{})
+	pulumi.RegisterOutputType(AppLogDestinationOpenSearchSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppLogDestinationOpenSearchSpecBasicAuthOutput{})
+	pulumi.RegisterOutputType(AppLogDestinationOpenSearchSpecBasicAuthPtrOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationPapertrailSpecOutput{})
 	pulumi.RegisterOutputType(AppLogDestinationPapertrailSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppMaintenanceSpecOutput{})
+	pulumi.RegisterOutputType(AppMaintenanceSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppMetricsBandwidthUsageDetailsOutput{})
 	pulumi.RegisterOutputType(AppMetricsBandwidthUsageDetailsArrayOutput{})
 	pulumi.RegisterOutputType(AppPendingDeploymentOutput{})
 	pulumi.RegisterOutputType(AppPendingDeploymentPtrOutput{})
 	pulumi.RegisterOutputType(AppPinnedDeploymentOutput{})
 	pulumi.RegisterOutputType(AppPinnedDeploymentPtrOutput{})
+	pulumi.RegisterOutputType(AppPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppReadQueryParamsOutput{})
@@ -13560,20 +22250,40 @@ func init() {
 	pulumi.RegisterOutputType(AppServiceSpecArrayOutput{})
 	pulumi.RegisterOutputType(AppServiceSpecHealthCheckOutput{})
 	pulumi.RegisterOutputType(AppServiceSpecHealthCheckPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSpecPropertiesCorsOutput{})
+	pulumi.RegisterOutputType(AppServiceSpecPropertiesCorsPtrOutput{})
+	pulumi.RegisterOutputType(AppServiceSpecTerminationOutput{})
+	pulumi.RegisterOutputType(AppServiceSpecTerminationPtrOutput{})
 	pulumi.RegisterOutputType(AppSpecOutput{})
 	pulumi.RegisterOutputType(AppSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppStaticSiteSpecOutput{})
 	pulumi.RegisterOutputType(AppStaticSiteSpecArrayOutput{})
+	pulumi.RegisterOutputType(AppStaticSiteSpecPropertiesCorsOutput{})
+	pulumi.RegisterOutputType(AppStaticSiteSpecPropertiesCorsPtrOutput{})
 	pulumi.RegisterOutputType(AppVariableDefinitionOutput{})
 	pulumi.RegisterOutputType(AppVariableDefinitionArrayOutput{})
 	pulumi.RegisterOutputType(AppWorkerSpecOutput{})
 	pulumi.RegisterOutputType(AppWorkerSpecArrayOutput{})
+	pulumi.RegisterOutputType(AppWorkerSpecTerminationOutput{})
+	pulumi.RegisterOutputType(AppWorkerSpecTerminationPtrOutput{})
 	pulumi.RegisterOutputType(AppsAssignAlertDestinationCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsAssignAlertDestinationCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsAssignAlertDestinationQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsAssignAlertDestinationQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsBitbucketSourceSpecOutput{})
+	pulumi.RegisterOutputType(AppsBitbucketSourceSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppsCancelEventCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCancelEventCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsCancelEventQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCancelEventQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsCancelJobInvocationCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCancelJobInvocationCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsCancelJobInvocationQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCancelJobInvocationQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsCorsPolicyOutput{})
 	pulumi.RegisterOutputType(AppsCorsPolicyPtrOutput{})
+	pulumi.RegisterOutputType(AppsDedicatedEgressIpOutput{})
+	pulumi.RegisterOutputType(AppsDedicatedEgressIpArrayOutput{})
 	pulumi.RegisterOutputType(AppsDeploymentTypeOutput{})
 	pulumi.RegisterOutputType(AppsDeploymentTypePtrOutput{})
 	pulumi.RegisterOutputType(AppsDeploymentTypeArrayOutput{})
@@ -13611,6 +22321,8 @@ func init() {
 	pulumi.RegisterOutputType(AppsGitlabSourceSpecPtrOutput{})
 	pulumi.RegisterOutputType(AppsImageSourceSpecOutput{})
 	pulumi.RegisterOutputType(AppsImageSourceSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppsImageSourceSpecDeployOnPushPropertiesOutput{})
+	pulumi.RegisterOutputType(AppsImageSourceSpecDeployOnPushPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(AppsInstanceSizeOutput{})
 	pulumi.RegisterOutputType(AppsInstanceSizePtrOutput{})
 	pulumi.RegisterOutputType(AppsInstanceSizeArrayOutput{})
@@ -13621,15 +22333,16 @@ func init() {
 	pulumi.RegisterOutputType(AppsRegionOutput{})
 	pulumi.RegisterOutputType(AppsRegionPtrOutput{})
 	pulumi.RegisterOutputType(AppsRegionArrayOutput{})
+	pulumi.RegisterOutputType(AppsRestartCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsRestartCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsRestartQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsRestartQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsRollbackCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsRollbackCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsRollbackQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsRollbackQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsStringMatchOutput{})
 	pulumi.RegisterOutputType(AppsStringMatchArrayOutput{})
-	pulumi.RegisterOutputType(AppsTierOutput{})
-	pulumi.RegisterOutputType(AppsTierPtrOutput{})
-	pulumi.RegisterOutputType(AppsTierArrayOutput{})
 	pulumi.RegisterOutputType(AppsValidateAppSpecCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsValidateAppSpecCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsValidateAppSpecQueryParamsOutput{})
@@ -13640,35 +22353,63 @@ func init() {
 	pulumi.RegisterOutputType(AppsValidateRollbackErrorPtrOutput{})
 	pulumi.RegisterOutputType(AppsValidateRollbackQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsValidateRollbackQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsVpcOutput{})
+	pulumi.RegisterOutputType(AppsVpcPtrOutput{})
+	pulumi.RegisterOutputType(AppsVpcEgressIpOutput{})
+	pulumi.RegisterOutputType(AppsVpcEgressIpArrayOutput{})
 	pulumi.RegisterOutputType(GetAppQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetAppsDeploymentQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsDeploymentQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppsEventLogQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsEventQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsEventQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppsExecActiveDeploymentQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsExecActiveDeploymentQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppsExecQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsExecQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppsHealthQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsHealthQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppsInstanceQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsInstanceQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetAppsInstanceSizeQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsInstanceSizeQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppsJobInvocationLogQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsJobInvocationQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppsJobInvocationQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetAppsLogQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsLogsActiveDeploymentAggregateQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsLogsActiveDeploymentQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsLogsAggregateQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsMetricsBandwidthDailyQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppsMetricsBandwidthDailyQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(GetAppsTierQueryParamsOutput{})
-	pulumi.RegisterOutputType(GetAppsTierQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListAppsAlertsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListAppsAlertsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListAppsDeploymentsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListAppsDeploymentsQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListAppsEventsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListAppsEventsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListAppsInstanceSizesQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListAppsInstanceSizesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListAppsJobInvocationsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListAppsJobInvocationsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListAppsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListAppsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListAppsRegionsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListAppsRegionsQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(ListAppsTiersQueryParamsOutput{})
-	pulumi.RegisterOutputType(ListAppsTiersQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})
 	pulumi.RegisterOutputType(PageLinksOutput{})
 	pulumi.RegisterOutputType(PageLinksPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesManualPropertiesOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesManualPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesManualPropertiesUserPropertiesOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesManualPropertiesUserPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesScheduledPropertiesOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesScheduledPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesScheduledPropertiesSchedulePropertiesOutput{})
+	pulumi.RegisterOutputType(TriggerPropertiesScheduledPropertiesSchedulePropertiesPtrOutput{})
 }

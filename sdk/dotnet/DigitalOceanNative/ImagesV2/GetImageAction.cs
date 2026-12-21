@@ -88,7 +88,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2
         /// </summary>
         public readonly int? Id;
         public readonly Outputs.Region? Region;
-        public readonly Outputs.ActionRegionSlug? RegionSlug;
+        /// <summary>
+        /// A human-readable string that is used as a unique identifier for each region.
+        /// </summary>
+        public readonly string? RegionSlug;
         /// <summary>
         /// A unique identifier for the resource that the action is associated with.
         /// </summary>
@@ -118,7 +121,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2
 
             Outputs.Region? region,
 
-            Outputs.ActionRegionSlug? regionSlug,
+            string? regionSlug,
 
             int? resourceId,
 

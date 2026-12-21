@@ -14,10 +14,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     [OutputType]
     public sealed class AppsInstanceSize
     {
+        public readonly string? BandwidthAllowanceGib;
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsInstanceSizeCpuType? CpuType;
         public readonly string? Cpus;
+        public readonly bool? DeprecationIntent;
         public readonly string? MemoryBytes;
         public readonly string? Name;
+        public readonly bool? Scalable;
+        public readonly bool? SingleInstanceOnly;
         public readonly string? Slug;
         public readonly string? TierDowngradeTo;
         public readonly string? TierSlug;
@@ -27,13 +31,21 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
         [OutputConstructor]
         private AppsInstanceSize(
+            string? bandwidthAllowanceGib,
+
             CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsInstanceSizeCpuType? cpuType,
 
             string? cpus,
 
+            bool? deprecationIntent,
+
             string? memoryBytes,
 
             string? name,
+
+            bool? scalable,
+
+            bool? singleInstanceOnly,
 
             string? slug,
 
@@ -47,10 +59,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             string? usdPerSecond)
         {
+            BandwidthAllowanceGib = bandwidthAllowanceGib;
             CpuType = cpuType;
             Cpus = cpus;
+            DeprecationIntent = deprecationIntent;
             MemoryBytes = memoryBytes;
             Name = name;
+            Scalable = scalable;
+            SingleInstanceOnly = singleInstanceOnly;
             Slug = slug;
             TierDowngradeTo = tierDowngradeTo;
             TierSlug = tierSlug;

@@ -10,6 +10,498 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+type ClusterAutoscalerConfigurationExpandersItem string
+
+const (
+	ClusterAutoscalerConfigurationExpandersItemRandom     = ClusterAutoscalerConfigurationExpandersItem("random")
+	ClusterAutoscalerConfigurationExpandersItemPriority   = ClusterAutoscalerConfigurationExpandersItem("priority")
+	ClusterAutoscalerConfigurationExpandersItemLeastWaste = ClusterAutoscalerConfigurationExpandersItem("least_waste")
+)
+
+func (ClusterAutoscalerConfigurationExpandersItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterAutoscalerConfigurationExpandersItem)(nil)).Elem()
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToClusterAutoscalerConfigurationExpandersItemOutput() ClusterAutoscalerConfigurationExpandersItemOutput {
+	return pulumi.ToOutput(e).(ClusterAutoscalerConfigurationExpandersItemOutput)
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToClusterAutoscalerConfigurationExpandersItemOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ClusterAutoscalerConfigurationExpandersItemOutput)
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToClusterAutoscalerConfigurationExpandersItemPtrOutput() ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return e.ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(context.Background())
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return ClusterAutoscalerConfigurationExpandersItem(e).ToClusterAutoscalerConfigurationExpandersItemOutputWithContext(ctx).ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(ctx)
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ClusterAutoscalerConfigurationExpandersItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ClusterAutoscalerConfigurationExpandersItemOutput struct{ *pulumi.OutputState }
+
+func (ClusterAutoscalerConfigurationExpandersItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterAutoscalerConfigurationExpandersItem)(nil)).Elem()
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToClusterAutoscalerConfigurationExpandersItemOutput() ClusterAutoscalerConfigurationExpandersItemOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToClusterAutoscalerConfigurationExpandersItemOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToClusterAutoscalerConfigurationExpandersItemPtrOutput() ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return o.ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterAutoscalerConfigurationExpandersItem) *ClusterAutoscalerConfigurationExpandersItem {
+		return &v
+	}).(ClusterAutoscalerConfigurationExpandersItemPtrOutput)
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterAutoscalerConfigurationExpandersItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterAutoscalerConfigurationExpandersItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClusterAutoscalerConfigurationExpandersItemPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterAutoscalerConfigurationExpandersItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterAutoscalerConfigurationExpandersItem)(nil)).Elem()
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemPtrOutput) ToClusterAutoscalerConfigurationExpandersItemPtrOutput() ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemPtrOutput) ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemPtrOutput) Elem() ClusterAutoscalerConfigurationExpandersItemOutput {
+	return o.ApplyT(func(v *ClusterAutoscalerConfigurationExpandersItem) ClusterAutoscalerConfigurationExpandersItem {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterAutoscalerConfigurationExpandersItem
+		return ret
+	}).(ClusterAutoscalerConfigurationExpandersItemOutput)
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClusterAutoscalerConfigurationExpandersItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ClusterAutoscalerConfigurationExpandersItemInput is an input type that accepts values of the ClusterAutoscalerConfigurationExpandersItem enum
+// A concrete instance of `ClusterAutoscalerConfigurationExpandersItemInput` can be one of the following:
+//
+//	ClusterAutoscalerConfigurationExpandersItemRandom
+//	ClusterAutoscalerConfigurationExpandersItemPriority
+//	ClusterAutoscalerConfigurationExpandersItemLeastWaste
+type ClusterAutoscalerConfigurationExpandersItemInput interface {
+	pulumi.Input
+
+	ToClusterAutoscalerConfigurationExpandersItemOutput() ClusterAutoscalerConfigurationExpandersItemOutput
+	ToClusterAutoscalerConfigurationExpandersItemOutputWithContext(context.Context) ClusterAutoscalerConfigurationExpandersItemOutput
+}
+
+var clusterAutoscalerConfigurationExpandersItemPtrType = reflect.TypeOf((**ClusterAutoscalerConfigurationExpandersItem)(nil)).Elem()
+
+type ClusterAutoscalerConfigurationExpandersItemPtrInput interface {
+	pulumi.Input
+
+	ToClusterAutoscalerConfigurationExpandersItemPtrOutput() ClusterAutoscalerConfigurationExpandersItemPtrOutput
+	ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(context.Context) ClusterAutoscalerConfigurationExpandersItemPtrOutput
+}
+
+type clusterAutoscalerConfigurationExpandersItemPtr string
+
+func ClusterAutoscalerConfigurationExpandersItemPtr(v string) ClusterAutoscalerConfigurationExpandersItemPtrInput {
+	return (*clusterAutoscalerConfigurationExpandersItemPtr)(&v)
+}
+
+func (*clusterAutoscalerConfigurationExpandersItemPtr) ElementType() reflect.Type {
+	return clusterAutoscalerConfigurationExpandersItemPtrType
+}
+
+func (in *clusterAutoscalerConfigurationExpandersItemPtr) ToClusterAutoscalerConfigurationExpandersItemPtrOutput() ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return pulumi.ToOutput(in).(ClusterAutoscalerConfigurationExpandersItemPtrOutput)
+}
+
+func (in *clusterAutoscalerConfigurationExpandersItemPtr) ToClusterAutoscalerConfigurationExpandersItemPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ClusterAutoscalerConfigurationExpandersItemPtrOutput)
+}
+
+// ClusterAutoscalerConfigurationExpandersItemArrayInput is an input type that accepts ClusterAutoscalerConfigurationExpandersItemArray and ClusterAutoscalerConfigurationExpandersItemArrayOutput values.
+// You can construct a concrete instance of `ClusterAutoscalerConfigurationExpandersItemArrayInput` via:
+//
+//	ClusterAutoscalerConfigurationExpandersItemArray{ ClusterAutoscalerConfigurationExpandersItemArgs{...} }
+type ClusterAutoscalerConfigurationExpandersItemArrayInput interface {
+	pulumi.Input
+
+	ToClusterAutoscalerConfigurationExpandersItemArrayOutput() ClusterAutoscalerConfigurationExpandersItemArrayOutput
+	ToClusterAutoscalerConfigurationExpandersItemArrayOutputWithContext(context.Context) ClusterAutoscalerConfigurationExpandersItemArrayOutput
+}
+
+type ClusterAutoscalerConfigurationExpandersItemArray []ClusterAutoscalerConfigurationExpandersItem
+
+func (ClusterAutoscalerConfigurationExpandersItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterAutoscalerConfigurationExpandersItem)(nil)).Elem()
+}
+
+func (i ClusterAutoscalerConfigurationExpandersItemArray) ToClusterAutoscalerConfigurationExpandersItemArrayOutput() ClusterAutoscalerConfigurationExpandersItemArrayOutput {
+	return i.ToClusterAutoscalerConfigurationExpandersItemArrayOutputWithContext(context.Background())
+}
+
+func (i ClusterAutoscalerConfigurationExpandersItemArray) ToClusterAutoscalerConfigurationExpandersItemArrayOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAutoscalerConfigurationExpandersItemArrayOutput)
+}
+
+type ClusterAutoscalerConfigurationExpandersItemArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterAutoscalerConfigurationExpandersItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterAutoscalerConfigurationExpandersItem)(nil)).Elem()
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemArrayOutput) ToClusterAutoscalerConfigurationExpandersItemArrayOutput() ClusterAutoscalerConfigurationExpandersItemArrayOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemArrayOutput) ToClusterAutoscalerConfigurationExpandersItemArrayOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationExpandersItemArrayOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationExpandersItemArrayOutput) Index(i pulumi.IntInput) ClusterAutoscalerConfigurationExpandersItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterAutoscalerConfigurationExpandersItem {
+		return vs[0].([]ClusterAutoscalerConfigurationExpandersItem)[vs[1].(int)]
+	}).(ClusterAutoscalerConfigurationExpandersItemOutput)
+}
+
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+type ClusterMaxPodsPerNode int
+
+const (
+	ClusterMaxPodsPerNode_110 = ClusterMaxPodsPerNode(110)
+	ClusterMaxPodsPerNode_220 = ClusterMaxPodsPerNode(220)
+	ClusterMaxPodsPerNode_450 = ClusterMaxPodsPerNode(450)
+)
+
+type ClusterMaxPodsPerNodeOutput struct{ *pulumi.OutputState }
+
+func (ClusterMaxPodsPerNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterMaxPodsPerNode)(nil)).Elem()
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToClusterMaxPodsPerNodeOutput() ClusterMaxPodsPerNodeOutput {
+	return o
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToClusterMaxPodsPerNodeOutputWithContext(ctx context.Context) ClusterMaxPodsPerNodeOutput {
+	return o
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToClusterMaxPodsPerNodePtrOutput() ClusterMaxPodsPerNodePtrOutput {
+	return o.ToClusterMaxPodsPerNodePtrOutputWithContext(context.Background())
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToClusterMaxPodsPerNodePtrOutputWithContext(ctx context.Context) ClusterMaxPodsPerNodePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterMaxPodsPerNode) *ClusterMaxPodsPerNode {
+		return &v
+	}).(ClusterMaxPodsPerNodePtrOutput)
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToIntOutput() pulumi.IntOutput {
+	return o.ToIntOutputWithContext(context.Background())
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterMaxPodsPerNode) int {
+		return int(e)
+	}).(pulumi.IntOutput)
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterMaxPodsPerNodeOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterMaxPodsPerNode) *int {
+		v := int(e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+type ClusterMaxPodsPerNodePtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterMaxPodsPerNodePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterMaxPodsPerNode)(nil)).Elem()
+}
+
+func (o ClusterMaxPodsPerNodePtrOutput) ToClusterMaxPodsPerNodePtrOutput() ClusterMaxPodsPerNodePtrOutput {
+	return o
+}
+
+func (o ClusterMaxPodsPerNodePtrOutput) ToClusterMaxPodsPerNodePtrOutputWithContext(ctx context.Context) ClusterMaxPodsPerNodePtrOutput {
+	return o
+}
+
+func (o ClusterMaxPodsPerNodePtrOutput) Elem() ClusterMaxPodsPerNodeOutput {
+	return o.ApplyT(func(v *ClusterMaxPodsPerNode) ClusterMaxPodsPerNode {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterMaxPodsPerNode
+		return ret
+	}).(ClusterMaxPodsPerNodeOutput)
+}
+
+func (o ClusterMaxPodsPerNodePtrOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterMaxPodsPerNodePtrOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClusterMaxPodsPerNode) *int {
+		if e == nil {
+			return nil
+		}
+		v := int(*e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+type ClusterReadMaxPodsPerNode int
+
+const (
+	ClusterReadMaxPodsPerNode_110 = ClusterReadMaxPodsPerNode(110)
+	ClusterReadMaxPodsPerNode_220 = ClusterReadMaxPodsPerNode(220)
+	ClusterReadMaxPodsPerNode_450 = ClusterReadMaxPodsPerNode(450)
+)
+
+type ClusterReadMaxPodsPerNodeOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadMaxPodsPerNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterReadMaxPodsPerNode)(nil)).Elem()
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToClusterReadMaxPodsPerNodeOutput() ClusterReadMaxPodsPerNodeOutput {
+	return o
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToClusterReadMaxPodsPerNodeOutputWithContext(ctx context.Context) ClusterReadMaxPodsPerNodeOutput {
+	return o
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToClusterReadMaxPodsPerNodePtrOutput() ClusterReadMaxPodsPerNodePtrOutput {
+	return o.ToClusterReadMaxPodsPerNodePtrOutputWithContext(context.Background())
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToClusterReadMaxPodsPerNodePtrOutputWithContext(ctx context.Context) ClusterReadMaxPodsPerNodePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterReadMaxPodsPerNode) *ClusterReadMaxPodsPerNode {
+		return &v
+	}).(ClusterReadMaxPodsPerNodePtrOutput)
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToIntOutput() pulumi.IntOutput {
+	return o.ToIntOutputWithContext(context.Background())
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterReadMaxPodsPerNode) int {
+		return int(e)
+	}).(pulumi.IntOutput)
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterReadMaxPodsPerNodeOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterReadMaxPodsPerNode) *int {
+		v := int(e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+type ClusterReadMaxPodsPerNodePtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadMaxPodsPerNodePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterReadMaxPodsPerNode)(nil)).Elem()
+}
+
+func (o ClusterReadMaxPodsPerNodePtrOutput) ToClusterReadMaxPodsPerNodePtrOutput() ClusterReadMaxPodsPerNodePtrOutput {
+	return o
+}
+
+func (o ClusterReadMaxPodsPerNodePtrOutput) ToClusterReadMaxPodsPerNodePtrOutputWithContext(ctx context.Context) ClusterReadMaxPodsPerNodePtrOutput {
+	return o
+}
+
+func (o ClusterReadMaxPodsPerNodePtrOutput) Elem() ClusterReadMaxPodsPerNodeOutput {
+	return o.ApplyT(func(v *ClusterReadMaxPodsPerNode) ClusterReadMaxPodsPerNode {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterReadMaxPodsPerNode
+		return ret
+	}).(ClusterReadMaxPodsPerNodeOutput)
+}
+
+func (o ClusterReadMaxPodsPerNodePtrOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterReadMaxPodsPerNodePtrOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClusterReadMaxPodsPerNode) *int {
+		if e == nil {
+			return nil
+		}
+		v := int(*e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+// A string indicating the current status of the cluster.
+type ClusterReadStatusPropertiesState string
+
+const (
+	ClusterReadStatusPropertiesStateRunning      = ClusterReadStatusPropertiesState("running")
+	ClusterReadStatusPropertiesStateProvisioning = ClusterReadStatusPropertiesState("provisioning")
+	ClusterReadStatusPropertiesStateDegraded     = ClusterReadStatusPropertiesState("degraded")
+	ClusterReadStatusPropertiesStateError        = ClusterReadStatusPropertiesState("error")
+	ClusterReadStatusPropertiesStateDeleted      = ClusterReadStatusPropertiesState("deleted")
+	ClusterReadStatusPropertiesStateUpgrading    = ClusterReadStatusPropertiesState("upgrading")
+	ClusterReadStatusPropertiesStateDeleting     = ClusterReadStatusPropertiesState("deleting")
+)
+
+type ClusterReadStatusPropertiesStateOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadStatusPropertiesStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterReadStatusPropertiesState)(nil)).Elem()
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToClusterReadStatusPropertiesStateOutput() ClusterReadStatusPropertiesStateOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToClusterReadStatusPropertiesStateOutputWithContext(ctx context.Context) ClusterReadStatusPropertiesStateOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToClusterReadStatusPropertiesStatePtrOutput() ClusterReadStatusPropertiesStatePtrOutput {
+	return o.ToClusterReadStatusPropertiesStatePtrOutputWithContext(context.Background())
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToClusterReadStatusPropertiesStatePtrOutputWithContext(ctx context.Context) ClusterReadStatusPropertiesStatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterReadStatusPropertiesState) *ClusterReadStatusPropertiesState {
+		return &v
+	}).(ClusterReadStatusPropertiesStatePtrOutput)
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterReadStatusPropertiesState) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterReadStatusPropertiesStateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterReadStatusPropertiesState) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClusterReadStatusPropertiesStatePtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadStatusPropertiesStatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterReadStatusPropertiesState)(nil)).Elem()
+}
+
+func (o ClusterReadStatusPropertiesStatePtrOutput) ToClusterReadStatusPropertiesStatePtrOutput() ClusterReadStatusPropertiesStatePtrOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesStatePtrOutput) ToClusterReadStatusPropertiesStatePtrOutputWithContext(ctx context.Context) ClusterReadStatusPropertiesStatePtrOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesStatePtrOutput) Elem() ClusterReadStatusPropertiesStateOutput {
+	return o.ApplyT(func(v *ClusterReadStatusPropertiesState) ClusterReadStatusPropertiesState {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterReadStatusPropertiesState
+		return ret
+	}).(ClusterReadStatusPropertiesStateOutput)
+}
+
+func (o ClusterReadStatusPropertiesStatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterReadStatusPropertiesStatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClusterReadStatusPropertiesState) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // A string indicating the current status of the cluster.
 type ClusterStatusPropertiesState string
 
@@ -104,6 +596,172 @@ func (o ClusterStatusPropertiesStatePtrOutput) ToStringPtrOutputWithContext(ctx 
 		v := string(*e)
 		return &v
 	}).(pulumi.StringPtrOutput)
+}
+
+// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+type KubernetesNodePoolGpuPartitionGpuPartitionMode string
+
+const (
+	KubernetesNodePoolGpuPartitionGpuPartitionModeAmdPartitionModeSpxNps1 = KubernetesNodePoolGpuPartitionGpuPartitionMode("AMD_PARTITION_MODE_SPX_NPS1")
+	KubernetesNodePoolGpuPartitionGpuPartitionModeAmdPartitionModeDpxNps2 = KubernetesNodePoolGpuPartitionGpuPartitionMode("AMD_PARTITION_MODE_DPX_NPS2")
+)
+
+func (KubernetesNodePoolGpuPartitionGpuPartitionMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolGpuPartitionGpuPartitionMode)(nil)).Elem()
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutput() KubernetesNodePoolGpuPartitionGpuPartitionModeOutput {
+	return pulumi.ToOutput(e).(KubernetesNodePoolGpuPartitionGpuPartitionModeOutput)
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutputWithContext(ctx context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KubernetesNodePoolGpuPartitionGpuPartitionModeOutput)
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return e.ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(context.Background())
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(ctx context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return KubernetesNodePoolGpuPartitionGpuPartitionMode(e).ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutputWithContext(ctx).ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(ctx)
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KubernetesNodePoolGpuPartitionGpuPartitionMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KubernetesNodePoolGpuPartitionGpuPartitionModeOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesNodePoolGpuPartitionGpuPartitionMode)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutput() KubernetesNodePoolGpuPartitionGpuPartitionModeOutput {
+	return o
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutputWithContext(ctx context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModeOutput {
+	return o
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o.ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(ctx context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesNodePoolGpuPartitionGpuPartitionMode) *KubernetesNodePoolGpuPartitionGpuPartitionMode {
+		return &v
+	}).(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput)
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KubernetesNodePoolGpuPartitionGpuPartitionMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KubernetesNodePoolGpuPartitionGpuPartitionMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesNodePoolGpuPartitionGpuPartitionMode)(nil)).Elem()
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(ctx context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput) Elem() KubernetesNodePoolGpuPartitionGpuPartitionModeOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolGpuPartitionGpuPartitionMode) KubernetesNodePoolGpuPartitionGpuPartitionMode {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesNodePoolGpuPartitionGpuPartitionMode
+		return ret
+	}).(KubernetesNodePoolGpuPartitionGpuPartitionModeOutput)
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KubernetesNodePoolGpuPartitionGpuPartitionMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KubernetesNodePoolGpuPartitionGpuPartitionModeInput is an input type that accepts values of the KubernetesNodePoolGpuPartitionGpuPartitionMode enum
+// A concrete instance of `KubernetesNodePoolGpuPartitionGpuPartitionModeInput` can be one of the following:
+//
+//	KubernetesNodePoolGpuPartitionGpuPartitionModeAmdPartitionModeSpxNps1
+//	KubernetesNodePoolGpuPartitionGpuPartitionModeAmdPartitionModeDpxNps2
+type KubernetesNodePoolGpuPartitionGpuPartitionModeInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutput() KubernetesNodePoolGpuPartitionGpuPartitionModeOutput
+	ToKubernetesNodePoolGpuPartitionGpuPartitionModeOutputWithContext(context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModeOutput
+}
+
+var kubernetesNodePoolGpuPartitionGpuPartitionModePtrType = reflect.TypeOf((**KubernetesNodePoolGpuPartitionGpuPartitionMode)(nil)).Elem()
+
+type KubernetesNodePoolGpuPartitionGpuPartitionModePtrInput interface {
+	pulumi.Input
+
+	ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput
+	ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput
+}
+
+type kubernetesNodePoolGpuPartitionGpuPartitionModePtr string
+
+func KubernetesNodePoolGpuPartitionGpuPartitionModePtr(v string) KubernetesNodePoolGpuPartitionGpuPartitionModePtrInput {
+	return (*kubernetesNodePoolGpuPartitionGpuPartitionModePtr)(&v)
+}
+
+func (*kubernetesNodePoolGpuPartitionGpuPartitionModePtr) ElementType() reflect.Type {
+	return kubernetesNodePoolGpuPartitionGpuPartitionModePtrType
+}
+
+func (in *kubernetesNodePoolGpuPartitionGpuPartitionModePtr) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return pulumi.ToOutput(in).(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput)
+}
+
+func (in *kubernetesNodePoolGpuPartitionGpuPartitionModePtr) ToKubernetesNodePoolGpuPartitionGpuPartitionModePtrOutputWithContext(ctx context.Context) KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput)
 }
 
 // How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`, `PreferNoSchedule`, and `NoExecute`.
@@ -452,6 +1110,174 @@ func (in *maintenancePolicyDayPtr) ToMaintenancePolicyDayPtrOutputWithContext(ct
 	return pulumi.ToOutputWithContext(ctx, in).(MaintenancePolicyDayPtrOutput)
 }
 
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+type MaxPodsPerNode int
+
+const (
+	MaxPodsPerNode_110 = MaxPodsPerNode(110)
+	MaxPodsPerNode_220 = MaxPodsPerNode(220)
+	MaxPodsPerNode_450 = MaxPodsPerNode(450)
+)
+
+func (MaxPodsPerNode) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaxPodsPerNode)(nil)).Elem()
+}
+
+func (e MaxPodsPerNode) ToMaxPodsPerNodeOutput() MaxPodsPerNodeOutput {
+	return pulumi.ToOutput(e).(MaxPodsPerNodeOutput)
+}
+
+func (e MaxPodsPerNode) ToMaxPodsPerNodeOutputWithContext(ctx context.Context) MaxPodsPerNodeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(MaxPodsPerNodeOutput)
+}
+
+func (e MaxPodsPerNode) ToMaxPodsPerNodePtrOutput() MaxPodsPerNodePtrOutput {
+	return e.ToMaxPodsPerNodePtrOutputWithContext(context.Background())
+}
+
+func (e MaxPodsPerNode) ToMaxPodsPerNodePtrOutputWithContext(ctx context.Context) MaxPodsPerNodePtrOutput {
+	return MaxPodsPerNode(e).ToMaxPodsPerNodeOutputWithContext(ctx).ToMaxPodsPerNodePtrOutputWithContext(ctx)
+}
+
+func (e MaxPodsPerNode) ToIntOutput() pulumi.IntOutput {
+	return pulumi.ToOutput(pulumi.Int(e)).(pulumi.IntOutput)
+}
+
+func (e MaxPodsPerNode) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.Int(e)).(pulumi.IntOutput)
+}
+
+func (e MaxPodsPerNode) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return pulumi.Int(e).ToIntPtrOutputWithContext(context.Background())
+}
+
+func (e MaxPodsPerNode) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return pulumi.Int(e).ToIntOutputWithContext(ctx).ToIntPtrOutputWithContext(ctx)
+}
+
+type MaxPodsPerNodeOutput struct{ *pulumi.OutputState }
+
+func (MaxPodsPerNodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaxPodsPerNode)(nil)).Elem()
+}
+
+func (o MaxPodsPerNodeOutput) ToMaxPodsPerNodeOutput() MaxPodsPerNodeOutput {
+	return o
+}
+
+func (o MaxPodsPerNodeOutput) ToMaxPodsPerNodeOutputWithContext(ctx context.Context) MaxPodsPerNodeOutput {
+	return o
+}
+
+func (o MaxPodsPerNodeOutput) ToMaxPodsPerNodePtrOutput() MaxPodsPerNodePtrOutput {
+	return o.ToMaxPodsPerNodePtrOutputWithContext(context.Background())
+}
+
+func (o MaxPodsPerNodeOutput) ToMaxPodsPerNodePtrOutputWithContext(ctx context.Context) MaxPodsPerNodePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MaxPodsPerNode) *MaxPodsPerNode {
+		return &v
+	}).(MaxPodsPerNodePtrOutput)
+}
+
+func (o MaxPodsPerNodeOutput) ToIntOutput() pulumi.IntOutput {
+	return o.ToIntOutputWithContext(context.Background())
+}
+
+func (o MaxPodsPerNodeOutput) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MaxPodsPerNode) int {
+		return int(e)
+	}).(pulumi.IntOutput)
+}
+
+func (o MaxPodsPerNodeOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o MaxPodsPerNodeOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MaxPodsPerNode) *int {
+		v := int(e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+type MaxPodsPerNodePtrOutput struct{ *pulumi.OutputState }
+
+func (MaxPodsPerNodePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MaxPodsPerNode)(nil)).Elem()
+}
+
+func (o MaxPodsPerNodePtrOutput) ToMaxPodsPerNodePtrOutput() MaxPodsPerNodePtrOutput {
+	return o
+}
+
+func (o MaxPodsPerNodePtrOutput) ToMaxPodsPerNodePtrOutputWithContext(ctx context.Context) MaxPodsPerNodePtrOutput {
+	return o
+}
+
+func (o MaxPodsPerNodePtrOutput) Elem() MaxPodsPerNodeOutput {
+	return o.ApplyT(func(v *MaxPodsPerNode) MaxPodsPerNode {
+		if v != nil {
+			return *v
+		}
+		var ret MaxPodsPerNode
+		return ret
+	}).(MaxPodsPerNodeOutput)
+}
+
+func (o MaxPodsPerNodePtrOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o MaxPodsPerNodePtrOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MaxPodsPerNode) *int {
+		if e == nil {
+			return nil
+		}
+		v := int(*e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+// MaxPodsPerNodeInput is an input type that accepts values of the MaxPodsPerNode enum
+// A concrete instance of `MaxPodsPerNodeInput` can be one of the following:
+//
+//	MaxPodsPerNode_110
+//	MaxPodsPerNode_220
+//	MaxPodsPerNode_450
+type MaxPodsPerNodeInput interface {
+	pulumi.Input
+
+	ToMaxPodsPerNodeOutput() MaxPodsPerNodeOutput
+	ToMaxPodsPerNodeOutputWithContext(context.Context) MaxPodsPerNodeOutput
+}
+
+var maxPodsPerNodePtrType = reflect.TypeOf((**MaxPodsPerNode)(nil)).Elem()
+
+type MaxPodsPerNodePtrInput interface {
+	pulumi.Input
+
+	ToMaxPodsPerNodePtrOutput() MaxPodsPerNodePtrOutput
+	ToMaxPodsPerNodePtrOutputWithContext(context.Context) MaxPodsPerNodePtrOutput
+}
+
+type maxPodsPerNodePtr int
+
+func MaxPodsPerNodePtr(v int) MaxPodsPerNodePtrInput {
+	return (*maxPodsPerNodePtr)(&v)
+}
+
+func (*maxPodsPerNodePtr) ElementType() reflect.Type {
+	return maxPodsPerNodePtrType
+}
+
+func (in *maxPodsPerNodePtr) ToMaxPodsPerNodePtrOutput() MaxPodsPerNodePtrOutput {
+	return pulumi.ToOutput(in).(MaxPodsPerNodePtrOutput)
+}
+
+func (in *maxPodsPerNodePtr) ToMaxPodsPerNodePtrOutputWithContext(ctx context.Context) MaxPodsPerNodePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(MaxPodsPerNodePtrOutput)
+}
+
 // A string indicating the current status of the node.
 type NodeStatusPropertiesState string
 
@@ -719,18 +1545,38 @@ func (o StatusPropertiesStatePtrOutput) ToStringPtrOutputWithContext(ctx context
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAutoscalerConfigurationExpandersItemInput)(nil)).Elem(), ClusterAutoscalerConfigurationExpandersItem("random"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAutoscalerConfigurationExpandersItemPtrInput)(nil)).Elem(), ClusterAutoscalerConfigurationExpandersItem("random"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAutoscalerConfigurationExpandersItemArrayInput)(nil)).Elem(), ClusterAutoscalerConfigurationExpandersItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolGpuPartitionGpuPartitionModeInput)(nil)).Elem(), KubernetesNodePoolGpuPartitionGpuPartitionMode("AMD_PARTITION_MODE_SPX_NPS1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolGpuPartitionGpuPartitionModePtrInput)(nil)).Elem(), KubernetesNodePoolGpuPartitionGpuPartitionMode("AMD_PARTITION_MODE_SPX_NPS1"))
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolTaintEffectInput)(nil)).Elem(), KubernetesNodePoolTaintEffect("NoSchedule"))
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesNodePoolTaintEffectPtrInput)(nil)).Elem(), KubernetesNodePoolTaintEffect("NoSchedule"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyDayInput)(nil)).Elem(), MaintenancePolicyDay("any"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyDayPtrInput)(nil)).Elem(), MaintenancePolicyDay("any"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MaxPodsPerNodeInput)(nil)).Elem(), MaxPodsPerNode(110))
+	pulumi.RegisterInputType(reflect.TypeOf((*MaxPodsPerNodePtrInput)(nil)).Elem(), MaxPodsPerNode(110))
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeStatusPropertiesStateInput)(nil)).Elem(), NodeStatusPropertiesState("provisioning"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeStatusPropertiesStatePtrInput)(nil)).Elem(), NodeStatusPropertiesState("provisioning"))
+	pulumi.RegisterOutputType(ClusterAutoscalerConfigurationExpandersItemOutput{})
+	pulumi.RegisterOutputType(ClusterAutoscalerConfigurationExpandersItemPtrOutput{})
+	pulumi.RegisterOutputType(ClusterAutoscalerConfigurationExpandersItemArrayOutput{})
+	pulumi.RegisterOutputType(ClusterMaxPodsPerNodeOutput{})
+	pulumi.RegisterOutputType(ClusterMaxPodsPerNodePtrOutput{})
+	pulumi.RegisterOutputType(ClusterReadMaxPodsPerNodeOutput{})
+	pulumi.RegisterOutputType(ClusterReadMaxPodsPerNodePtrOutput{})
+	pulumi.RegisterOutputType(ClusterReadStatusPropertiesStateOutput{})
+	pulumi.RegisterOutputType(ClusterReadStatusPropertiesStatePtrOutput{})
 	pulumi.RegisterOutputType(ClusterStatusPropertiesStateOutput{})
 	pulumi.RegisterOutputType(ClusterStatusPropertiesStatePtrOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolGpuPartitionGpuPartitionModeOutput{})
+	pulumi.RegisterOutputType(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput{})
 	pulumi.RegisterOutputType(KubernetesNodePoolTaintEffectOutput{})
 	pulumi.RegisterOutputType(KubernetesNodePoolTaintEffectPtrOutput{})
 	pulumi.RegisterOutputType(MaintenancePolicyDayOutput{})
 	pulumi.RegisterOutputType(MaintenancePolicyDayPtrOutput{})
+	pulumi.RegisterOutputType(MaxPodsPerNodeOutput{})
+	pulumi.RegisterOutputType(MaxPodsPerNodePtrOutput{})
 	pulumi.RegisterOutputType(NodeStatusPropertiesStateOutput{})
 	pulumi.RegisterOutputType(NodeStatusPropertiesStatePtrOutput{})
 	pulumi.RegisterOutputType(StatusPropertiesStateOutput{})

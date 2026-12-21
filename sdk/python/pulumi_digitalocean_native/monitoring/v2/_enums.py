@@ -11,10 +11,20 @@ __all__ = [
     'AlertPolicyType',
     'AlertPolicyWindow',
     'Compare',
+    'DestinationOmitCredentialsType',
+    'GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate',
+    'GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate',
+    'GetMonitoringDatabaseMysqlLoadQueryParamsAggregate',
+    'GetMonitoringDatabaseMysqlLoadQueryParamsMetric',
+    'GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate',
+    'GetMonitoringDatabaseMysqlOpRateQueryParamsMetric',
+    'GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric',
+    'GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric',
     'GetMonitoringDropletBandwidthMetricQueryParamsDirection',
     'GetMonitoringDropletBandwidthMetricQueryParamsInterface',
+    'Metrics2Status',
     'MetricsDataResultType',
-    'MetricsStatus',
+    'MonitoringAlertPolicyType',
     'Type',
     'Window',
 ]
@@ -56,6 +66,14 @@ class AlertPolicyType(_builtins.str, Enum):
     V1DBAASALERTSMEMORY_UTILIZATION_ALERTS = "v1/dbaas/alerts/memory_utilization_alerts"
     V1DBAASALERTSDISK_UTILIZATION_ALERTS = "v1/dbaas/alerts/disk_utilization_alerts"
     V1DBAASALERTSCPU_ALERTS = "v1/dbaas/alerts/cpu_alerts"
+    V1DROPLETAUTOSCALE_ALERTSCURRENT_INSTANCES = "v1/droplet/autoscale_alerts/current_instances"
+    V1DROPLETAUTOSCALE_ALERTSTARGET_INSTANCES = "v1/droplet/autoscale_alerts/target_instances"
+    V1DROPLETAUTOSCALE_ALERTSCURRENT_CPU_UTILIZATION = "v1/droplet/autoscale_alerts/current_cpu_utilization"
+    V1DROPLETAUTOSCALE_ALERTSTARGET_CPU_UTILIZATION = "v1/droplet/autoscale_alerts/target_cpu_utilization"
+    V1DROPLETAUTOSCALE_ALERTSCURRENT_MEMORY_UTILIZATION = "v1/droplet/autoscale_alerts/current_memory_utilization"
+    V1DROPLETAUTOSCALE_ALERTSTARGET_MEMORY_UTILIZATION = "v1/droplet/autoscale_alerts/target_memory_utilization"
+    V1DROPLETAUTOSCALE_ALERTSSCALE_UP = "v1/droplet/autoscale_alerts/scale_up"
+    V1DROPLETAUTOSCALE_ALERTSSCALE_DOWN = "v1/droplet/autoscale_alerts/scale_down"
 
 
 @pulumi.type_token("digitalocean-native:monitoring/v2:AlertPolicyWindow")
@@ -72,6 +90,74 @@ class Compare(_builtins.str, Enum):
     LESS_THAN = "LessThan"
 
 
+@pulumi.type_token("digitalocean-native:monitoring/v2:DestinationOmitCredentialsType")
+class DestinationOmitCredentialsType(_builtins.str, Enum):
+    """
+    The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+    cluster or `opensearch_ext` for an externally managed one.
+    """
+    OPENSEARCH_DBAAS = "opensearch_dbaas"
+    OPENSEARCH_EXT = "opensearch_ext"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate")
+class GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate(_builtins.str, Enum):
+    AVG = "avg"
+    MAX = "max"
+    MIN = "min"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate")
+class GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate(_builtins.str, Enum):
+    AVG = "avg"
+    MAX = "max"
+    MIN = "min"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlLoadQueryParamsAggregate")
+class GetMonitoringDatabaseMysqlLoadQueryParamsAggregate(_builtins.str, Enum):
+    AVG = "avg"
+    MAX = "max"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlLoadQueryParamsMetric")
+class GetMonitoringDatabaseMysqlLoadQueryParamsMetric(_builtins.str, Enum):
+    LOAD1 = "load1"
+    LOAD5 = "load5"
+    LOAD15 = "load15"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate")
+class GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate(_builtins.str, Enum):
+    AVG = "avg"
+    MAX = "max"
+    MIN = "min"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlOpRateQueryParamsMetric")
+class GetMonitoringDatabaseMysqlOpRateQueryParamsMetric(_builtins.str, Enum):
+    SELECT = "select"
+    INSERT = "insert"
+    UPDATE = "update"
+    DELETE = "delete"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric")
+class GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric(_builtins.str, Enum):
+    INSERT = "insert"
+    FETCH = "fetch"
+    UPDATE = "update"
+    DELETE = "delete"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric")
+class GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric(_builtins.str, Enum):
+    INSERT = "insert"
+    FETCH = "fetch"
+    UPDATE = "update"
+    DELETE = "delete"
+
+
 @pulumi.type_token("digitalocean-native:monitoring/v2:GetMonitoringDropletBandwidthMetricQueryParamsDirection")
 class GetMonitoringDropletBandwidthMetricQueryParamsDirection(_builtins.str, Enum):
     INBOUND = "inbound"
@@ -84,19 +170,19 @@ class GetMonitoringDropletBandwidthMetricQueryParamsInterface(_builtins.str, Enu
     PUBLIC = "public"
 
 
+@pulumi.type_token("digitalocean-native:monitoring/v2:Metrics2Status")
+class Metrics2Status(_builtins.str, Enum):
+    SUCCESS = "success"
+    ERROR = "error"
+
+
 @pulumi.type_token("digitalocean-native:monitoring/v2:MetricsDataResultType")
 class MetricsDataResultType(_builtins.str, Enum):
     MATRIX = "matrix"
 
 
-@pulumi.type_token("digitalocean-native:monitoring/v2:MetricsStatus")
-class MetricsStatus(_builtins.str, Enum):
-    SUCCESS = "success"
-    ERROR = "error"
-
-
-@pulumi.type_token("digitalocean-native:monitoring/v2:Type")
-class Type(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:monitoring/v2:MonitoringAlertPolicyType")
+class MonitoringAlertPolicyType(_builtins.str, Enum):
     V1INSIGHTSDROPLETLOAD1 = "v1/insights/droplet/load_1"
     V1INSIGHTSDROPLETLOAD5 = "v1/insights/droplet/load_5"
     V1INSIGHTSDROPLETLOAD15 = "v1/insights/droplet/load_15"
@@ -125,6 +211,24 @@ class Type(_builtins.str, Enum):
     V1DBAASALERTSMEMORY_UTILIZATION_ALERTS = "v1/dbaas/alerts/memory_utilization_alerts"
     V1DBAASALERTSDISK_UTILIZATION_ALERTS = "v1/dbaas/alerts/disk_utilization_alerts"
     V1DBAASALERTSCPU_ALERTS = "v1/dbaas/alerts/cpu_alerts"
+    V1DROPLETAUTOSCALE_ALERTSCURRENT_INSTANCES = "v1/droplet/autoscale_alerts/current_instances"
+    V1DROPLETAUTOSCALE_ALERTSTARGET_INSTANCES = "v1/droplet/autoscale_alerts/target_instances"
+    V1DROPLETAUTOSCALE_ALERTSCURRENT_CPU_UTILIZATION = "v1/droplet/autoscale_alerts/current_cpu_utilization"
+    V1DROPLETAUTOSCALE_ALERTSTARGET_CPU_UTILIZATION = "v1/droplet/autoscale_alerts/target_cpu_utilization"
+    V1DROPLETAUTOSCALE_ALERTSCURRENT_MEMORY_UTILIZATION = "v1/droplet/autoscale_alerts/current_memory_utilization"
+    V1DROPLETAUTOSCALE_ALERTSTARGET_MEMORY_UTILIZATION = "v1/droplet/autoscale_alerts/target_memory_utilization"
+    V1DROPLETAUTOSCALE_ALERTSSCALE_UP = "v1/droplet/autoscale_alerts/scale_up"
+    V1DROPLETAUTOSCALE_ALERTSSCALE_DOWN = "v1/droplet/autoscale_alerts/scale_down"
+
+
+@pulumi.type_token("digitalocean-native:monitoring/v2:Type")
+class Type(_builtins.str, Enum):
+    """
+    The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+    cluster or `opensearch_ext` for an externally managed one.
+    """
+    OPENSEARCH_DBAAS = "opensearch_dbaas"
+    OPENSEARCH_EXT = "opensearch_ext"
 
 
 @pulumi.type_token("digitalocean-native:monitoring/v2:Window")

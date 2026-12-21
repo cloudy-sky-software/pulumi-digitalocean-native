@@ -24,7 +24,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
         /// </summary>
         public readonly bool? Locked;
         /// <summary>
-        /// The UUID of the project to which the reserved IP currently belongs.
+        /// The UUID of the project to which the reserved IP currently belongs.&lt;br&gt;&lt;br&gt;Requires `project:read` scope.
         /// </summary>
         public readonly string? ProjectId;
         public readonly Outputs.ReservedIpRegion? Region;

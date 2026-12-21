@@ -24,6 +24,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         public readonly Outputs.AppLogDestinationLogtailSpec? Logtail;
         public readonly string Name;
         /// <summary>
+        /// OpenSearch configuration.
+        /// </summary>
+        public readonly Outputs.AppLogDestinationOpenSearchSpec? OpenSearch;
+        /// <summary>
         /// Papertrail configuration.
         /// </summary>
         public readonly Outputs.AppLogDestinationPapertrailSpec? Papertrail;
@@ -36,11 +40,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             string name,
 
+            Outputs.AppLogDestinationOpenSearchSpec? openSearch,
+
             Outputs.AppLogDestinationPapertrailSpec? papertrail)
         {
             Datadog = datadog;
             Logtail = logtail;
             Name = name;
+            OpenSearch = openSearch;
             Papertrail = papertrail;
         }
     }

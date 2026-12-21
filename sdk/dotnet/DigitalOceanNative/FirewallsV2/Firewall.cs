@@ -20,7 +20,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2
         public Output<string?> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// An array containing the IDs of the Droplets assigned to the firewall.
+        /// An array containing the IDs of the Droplets assigned to the firewall. &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
         /// </summary>
         [Output("dropletIds")]
         public Output<ImmutableArray<int>> DropletIds { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2
         private InputList<int>? _dropletIds;
 
         /// <summary>
-        /// An array containing the IDs of the Droplets assigned to the firewall.
+        /// An array containing the IDs of the Droplets assigned to the firewall. &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
         /// </summary>
         public InputList<int> DropletIds
         {

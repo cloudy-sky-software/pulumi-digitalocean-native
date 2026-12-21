@@ -15,45 +15,86 @@ import (
 type KubernetesCluster struct {
 	pulumi.CustomResourceState
 
+	// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+	AmdGpuDeviceMetricsExporterPlugin AmdGpuDeviceMetricsExporterPluginPtrOutput `pulumi:"amdGpuDeviceMetricsExporterPlugin"`
+	// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+	AmdGpuDevicePlugin AmdGpuDevicePluginPtrOutput `pulumi:"amdGpuDevicePlugin"`
+	// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+	AmdGpuDraDriver AmdGpuDraDriverPtrOutput `pulumi:"amdGpuDraDriver"`
 	// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 	AutoUpgrade pulumi.BoolPtrOutput `pulumi:"autoUpgrade"`
-	// The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+	// An object specifying custom cluster autoscaler configuration.
+	ClusterAutoscalerConfiguration ClusterAutoscalerConfigurationPtrOutput `pulumi:"clusterAutoscalerConfiguration"`
+	// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
 	ClusterSubnet pulumi.StringPtrOutput `pulumi:"clusterSubnet"`
+	// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+	ControlPlaneFirewall ControlPlaneFirewallPtrOutput `pulumi:"controlPlaneFirewall"`
+	// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+	CorednsAutoscaler CorednsAutoscalerPtrOutput `pulumi:"corednsAutoscaler"`
 	// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
 	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
 	// The base URL of the API server on the Kubernetes master node.
 	Endpoint pulumi.StringPtrOutput `pulumi:"endpoint"`
-	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+	GpuOperatorReady pulumi.BoolPtrOutput `pulumi:"gpuOperatorReady"`
+	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 	Ha pulumi.BoolPtrOutput `pulumi:"ha"`
+	// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+	Insights InsightsOptIn2PtrOutput `pulumi:"insights"`
 	// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
-	Ipv4              pulumi.StringPtrOutput `pulumi:"ipv4"`
-	KubernetesCluster ClusterPtrOutput       `pulumi:"kubernetesCluster"`
+	Ipv4 pulumi.StringPtrOutput `pulumi:"ipv4"`
+	// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+	IsolatedWorkers   pulumi.BoolPtrOutput `pulumi:"isolatedWorkers"`
+	KubernetesCluster ClusterPtrOutput     `pulumi:"kubernetesCluster"`
 	// An object specifying the maintenance window policy for the Kubernetes cluster.
 	MaintenancePolicy MaintenancePolicyPtrOutput `pulumi:"maintenancePolicy"`
+	// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+	MaxPodsPerNode MaxPodsPerNodePtrOutput `pulumi:"maxPodsPerNode"`
 	// A human-readable name for a Kubernetes cluster.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+	NfsCsiPlugin NfsCsiPluginPtrOutput `pulumi:"nfsCsiPlugin"`
 	// An object specifying the details of the worker nodes available to the Kubernetes cluster.
 	NodePools KubernetesNodePoolTypeArrayOutput `pulumi:"nodePools"`
+	// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+	NvidiaGpuDevicePlugin NvidiaGpuDevicePluginPtrOutput `pulumi:"nvidiaGpuDevicePlugin"`
+	// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+	NvidiaGpuDraDriver NvidiaGpuDraDriverPtrOutput `pulumi:"nvidiaGpuDraDriver"`
+	// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+	P2pOciRegistryPlugin P2pOciRegistryPluginPtrOutput `pulumi:"p2pOciRegistryPlugin"`
 	// Query params to send with the API requests for this resource.
 	QueryParams KubernetesClusterQueryParamsPtrOutput `pulumi:"queryParams"`
+	// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+	RdmaSharedDevPlugin RdmaSharedDevPluginPtrOutput `pulumi:"rdmaSharedDevPlugin"`
 	// The slug identifier for the region where the Kubernetes cluster is located.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// A read-only boolean value indicating if a container registry is integrated with the cluster.
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
 	RegistryEnabled pulumi.BoolPtrOutput `pulumi:"registryEnabled"`
+	// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+	RoutingAgent RoutingAgentPtrOutput `pulumi:"routingAgent"`
 	// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
 	ServiceSubnet pulumi.StringPtrOutput `pulumi:"serviceSubnet"`
+	// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+	Sso SsoPtrOutput `pulumi:"sso"`
 	// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
 	Status StatusPropertiesPtrOutput `pulumi:"status"`
 	// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
 	SurgeUpgrade pulumi.BoolPtrOutput `pulumi:"surgeUpgrade"`
-	// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+	// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last updated.
 	UpdatedAt pulumi.StringPtrOutput `pulumi:"updatedAt"`
 	// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
 	Version pulumi.StringOutput `pulumi:"version"`
-	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 	VpcUuid pulumi.StringPtrOutput `pulumi:"vpcUuid"`
+	// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+	// create, the default subnet for the VPC is used. This value cannot be changed
+	// after the cluster is created.
+	//
+	// `vpc_uuid` must also be set.
+	// <br><br>Requires `vpc:read` scope.
+	WorkerSubnetUuid pulumi.StringPtrOutput `pulumi:"workerSubnetUuid"`
 }
 
 // NewKubernetesCluster registers a new resource with the given unique name, arguments, and options.
@@ -75,8 +116,17 @@ func NewKubernetesCluster(ctx *pulumi.Context,
 	if args.AutoUpgrade == nil {
 		args.AutoUpgrade = pulumi.BoolPtr(false)
 	}
-	if args.Ha == nil {
-		args.Ha = pulumi.BoolPtr(false)
+	if args.GpuOperatorReady == nil {
+		args.GpuOperatorReady = pulumi.BoolPtr(false)
+	}
+	if args.IsolatedWorkers == nil {
+		args.IsolatedWorkers = pulumi.BoolPtr(false)
+	}
+	if args.MaxPodsPerNode == nil {
+		args.MaxPodsPerNode = MaxPodsPerNode(110)
+	}
+	if args.Sso != nil {
+		args.Sso = args.Sso.ToSsoPtrOutput().ApplyT(func(v *Sso) *Sso { return v.Defaults() }).(SsoPtrOutput)
 	}
 	if args.SurgeUpgrade == nil {
 		args.SurgeUpgrade = pulumi.BoolPtr(false)
@@ -120,54 +170,144 @@ func KubernetesClusterExists(ctx *pulumi.Context,
 }
 
 type kubernetesClusterArgs struct {
+	// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+	AmdGpuDeviceMetricsExporterPlugin *AmdGpuDeviceMetricsExporterPlugin `pulumi:"amdGpuDeviceMetricsExporterPlugin"`
+	// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+	AmdGpuDevicePlugin *AmdGpuDevicePlugin `pulumi:"amdGpuDevicePlugin"`
+	// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+	AmdGpuDraDriver *AmdGpuDraDriver `pulumi:"amdGpuDraDriver"`
 	// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 	AutoUpgrade *bool `pulumi:"autoUpgrade"`
-	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+	// An object specifying custom cluster autoscaler configuration.
+	ClusterAutoscalerConfiguration *ClusterAutoscalerConfiguration `pulumi:"clusterAutoscalerConfiguration"`
+	// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+	ClusterSubnet *string `pulumi:"clusterSubnet"`
+	// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+	ControlPlaneFirewall *ControlPlaneFirewall `pulumi:"controlPlaneFirewall"`
+	// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+	CorednsAutoscaler *CorednsAutoscaler `pulumi:"corednsAutoscaler"`
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+	GpuOperatorReady *bool `pulumi:"gpuOperatorReady"`
+	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 	Ha *bool `pulumi:"ha"`
+	// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+	Insights *InsightsOptIn2 `pulumi:"insights"`
+	// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+	IsolatedWorkers *bool `pulumi:"isolatedWorkers"`
 	// An object specifying the maintenance window policy for the Kubernetes cluster.
 	MaintenancePolicy *MaintenancePolicy `pulumi:"maintenancePolicy"`
+	// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+	MaxPodsPerNode *MaxPodsPerNode `pulumi:"maxPodsPerNode"`
 	// A human-readable name for a Kubernetes cluster.
 	Name *string `pulumi:"name"`
+	// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+	NfsCsiPlugin *NfsCsiPlugin `pulumi:"nfsCsiPlugin"`
 	// An object specifying the details of the worker nodes available to the Kubernetes cluster.
 	NodePools []KubernetesNodePoolType `pulumi:"nodePools"`
+	// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+	NvidiaGpuDevicePlugin *NvidiaGpuDevicePlugin `pulumi:"nvidiaGpuDevicePlugin"`
+	// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+	NvidiaGpuDraDriver *NvidiaGpuDraDriver `pulumi:"nvidiaGpuDraDriver"`
+	// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+	P2pOciRegistryPlugin *P2pOciRegistryPlugin `pulumi:"p2pOciRegistryPlugin"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *KubernetesClusterQueryParams `pulumi:"queryParams"`
+	// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+	RdmaSharedDevPlugin *RdmaSharedDevPlugin `pulumi:"rdmaSharedDevPlugin"`
 	// The slug identifier for the region where the Kubernetes cluster is located.
 	Region string `pulumi:"region"`
+	// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+	RoutingAgent *RoutingAgent `pulumi:"routingAgent"`
+	// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+	ServiceSubnet *string `pulumi:"serviceSubnet"`
+	// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+	Sso *Sso `pulumi:"sso"`
 	// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
 	SurgeUpgrade *bool `pulumi:"surgeUpgrade"`
-	// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+	// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 	Tags []string `pulumi:"tags"`
 	// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
 	Version string `pulumi:"version"`
-	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 	VpcUuid *string `pulumi:"vpcUuid"`
+	// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+	// create, the default subnet for the VPC is used. This value cannot be changed
+	// after the cluster is created.
+	//
+	// `vpc_uuid` must also be set.
+	// <br><br>Requires `vpc:read` scope.
+	WorkerSubnetUuid *string `pulumi:"workerSubnetUuid"`
 }
 
 // The set of arguments for constructing a KubernetesCluster resource.
 type KubernetesClusterArgs struct {
+	// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+	AmdGpuDeviceMetricsExporterPlugin AmdGpuDeviceMetricsExporterPluginPtrInput
+	// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+	AmdGpuDevicePlugin AmdGpuDevicePluginPtrInput
+	// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+	AmdGpuDraDriver AmdGpuDraDriverPtrInput
 	// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 	AutoUpgrade pulumi.BoolPtrInput
-	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+	// An object specifying custom cluster autoscaler configuration.
+	ClusterAutoscalerConfiguration ClusterAutoscalerConfigurationPtrInput
+	// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+	ClusterSubnet pulumi.StringPtrInput
+	// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+	ControlPlaneFirewall ControlPlaneFirewallPtrInput
+	// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+	CorednsAutoscaler CorednsAutoscalerPtrInput
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+	GpuOperatorReady pulumi.BoolPtrInput
+	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 	Ha pulumi.BoolPtrInput
+	// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+	Insights InsightsOptIn2PtrInput
+	// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+	IsolatedWorkers pulumi.BoolPtrInput
 	// An object specifying the maintenance window policy for the Kubernetes cluster.
 	MaintenancePolicy MaintenancePolicyPtrInput
+	// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+	MaxPodsPerNode MaxPodsPerNodePtrInput
 	// A human-readable name for a Kubernetes cluster.
 	Name pulumi.StringPtrInput
+	// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+	NfsCsiPlugin NfsCsiPluginPtrInput
 	// An object specifying the details of the worker nodes available to the Kubernetes cluster.
 	NodePools KubernetesNodePoolTypeArrayInput
+	// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+	NvidiaGpuDevicePlugin NvidiaGpuDevicePluginPtrInput
+	// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+	NvidiaGpuDraDriver NvidiaGpuDraDriverPtrInput
+	// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+	P2pOciRegistryPlugin P2pOciRegistryPluginPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams KubernetesClusterQueryParamsPtrInput
+	// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+	RdmaSharedDevPlugin RdmaSharedDevPluginPtrInput
 	// The slug identifier for the region where the Kubernetes cluster is located.
 	Region pulumi.StringInput
+	// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+	RoutingAgent RoutingAgentPtrInput
+	// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+	ServiceSubnet pulumi.StringPtrInput
+	// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+	Sso SsoPtrInput
 	// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
 	SurgeUpgrade pulumi.BoolPtrInput
-	// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+	// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 	Tags pulumi.StringArrayInput
 	// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
 	Version pulumi.StringInput
-	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 	VpcUuid pulumi.StringPtrInput
+	// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+	// create, the default subnet for the VPC is used. This value cannot be changed
+	// after the cluster is created.
+	//
+	// `vpc_uuid` must also be set.
+	// <br><br>Requires `vpc:read` scope.
+	WorkerSubnetUuid pulumi.StringPtrInput
 }
 
 func (KubernetesClusterArgs) ElementType() reflect.Type {
@@ -207,14 +347,48 @@ func (o KubernetesClusterOutput) ToKubernetesClusterOutputWithContext(ctx contex
 	return o
 }
 
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+func (o KubernetesClusterOutput) AmdGpuDeviceMetricsExporterPlugin() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) AmdGpuDeviceMetricsExporterPluginPtrOutput {
+		return v.AmdGpuDeviceMetricsExporterPlugin
+	}).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+func (o KubernetesClusterOutput) AmdGpuDevicePlugin() AmdGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) AmdGpuDevicePluginPtrOutput { return v.AmdGpuDevicePlugin }).(AmdGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+func (o KubernetesClusterOutput) AmdGpuDraDriver() AmdGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) AmdGpuDraDriverPtrOutput { return v.AmdGpuDraDriver }).(AmdGpuDraDriverPtrOutput)
+}
+
 // A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 func (o KubernetesClusterOutput) AutoUpgrade() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.AutoUpgrade }).(pulumi.BoolPtrOutput)
 }
 
-// The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+// An object specifying custom cluster autoscaler configuration.
+func (o KubernetesClusterOutput) ClusterAutoscalerConfiguration() ClusterAutoscalerConfigurationPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) ClusterAutoscalerConfigurationPtrOutput {
+		return v.ClusterAutoscalerConfiguration
+	}).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
 func (o KubernetesClusterOutput) ClusterSubnet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.ClusterSubnet }).(pulumi.StringPtrOutput)
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+func (o KubernetesClusterOutput) ControlPlaneFirewall() ControlPlaneFirewallPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) ControlPlaneFirewallPtrOutput { return v.ControlPlaneFirewall }).(ControlPlaneFirewallPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+func (o KubernetesClusterOutput) CorednsAutoscaler() CorednsAutoscalerPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) CorednsAutoscalerPtrOutput { return v.CorednsAutoscaler }).(CorednsAutoscalerPtrOutput)
 }
 
 // A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
@@ -227,14 +401,29 @@ func (o KubernetesClusterOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
-// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o KubernetesClusterOutput) GpuOperatorReady() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.GpuOperatorReady }).(pulumi.BoolPtrOutput)
+}
+
+// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 func (o KubernetesClusterOutput) Ha() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.Ha }).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+func (o KubernetesClusterOutput) Insights() InsightsOptIn2PtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) InsightsOptIn2PtrOutput { return v.Insights }).(InsightsOptIn2PtrOutput)
 }
 
 // The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
 func (o KubernetesClusterOutput) Ipv4() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.Ipv4 }).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+func (o KubernetesClusterOutput) IsolatedWorkers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.IsolatedWorkers }).(pulumi.BoolPtrOutput)
 }
 
 func (o KubernetesClusterOutput) KubernetesCluster() ClusterPtrOutput {
@@ -246,9 +435,19 @@ func (o KubernetesClusterOutput) MaintenancePolicy() MaintenancePolicyPtrOutput 
 	return o.ApplyT(func(v *KubernetesCluster) MaintenancePolicyPtrOutput { return v.MaintenancePolicy }).(MaintenancePolicyPtrOutput)
 }
 
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+func (o KubernetesClusterOutput) MaxPodsPerNode() MaxPodsPerNodePtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) MaxPodsPerNodePtrOutput { return v.MaxPodsPerNode }).(MaxPodsPerNodePtrOutput)
+}
+
 // A human-readable name for a Kubernetes cluster.
 func (o KubernetesClusterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+func (o KubernetesClusterOutput) NfsCsiPlugin() NfsCsiPluginPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) NfsCsiPluginPtrOutput { return v.NfsCsiPlugin }).(NfsCsiPluginPtrOutput)
 }
 
 // An object specifying the details of the worker nodes available to the Kubernetes cluster.
@@ -256,9 +455,29 @@ func (o KubernetesClusterOutput) NodePools() KubernetesNodePoolTypeArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) KubernetesNodePoolTypeArrayOutput { return v.NodePools }).(KubernetesNodePoolTypeArrayOutput)
 }
 
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+func (o KubernetesClusterOutput) NvidiaGpuDevicePlugin() NvidiaGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) NvidiaGpuDevicePluginPtrOutput { return v.NvidiaGpuDevicePlugin }).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+func (o KubernetesClusterOutput) NvidiaGpuDraDriver() NvidiaGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) NvidiaGpuDraDriverPtrOutput { return v.NvidiaGpuDraDriver }).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+func (o KubernetesClusterOutput) P2pOciRegistryPlugin() P2pOciRegistryPluginPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) P2pOciRegistryPluginPtrOutput { return v.P2pOciRegistryPlugin }).(P2pOciRegistryPluginPtrOutput)
+}
+
 // Query params to send with the API requests for this resource.
 func (o KubernetesClusterOutput) QueryParams() KubernetesClusterQueryParamsPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) KubernetesClusterQueryParamsPtrOutput { return v.QueryParams }).(KubernetesClusterQueryParamsPtrOutput)
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+func (o KubernetesClusterOutput) RdmaSharedDevPlugin() RdmaSharedDevPluginPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) RdmaSharedDevPluginPtrOutput { return v.RdmaSharedDevPlugin }).(RdmaSharedDevPluginPtrOutput)
 }
 
 // The slug identifier for the region where the Kubernetes cluster is located.
@@ -266,14 +485,24 @@ func (o KubernetesClusterOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// A read-only boolean value indicating if a container registry is integrated with the cluster.
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
 func (o KubernetesClusterOutput) RegistryEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.RegistryEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+func (o KubernetesClusterOutput) RoutingAgent() RoutingAgentPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) RoutingAgentPtrOutput { return v.RoutingAgent }).(RoutingAgentPtrOutput)
 }
 
 // The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
 func (o KubernetesClusterOutput) ServiceSubnet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.ServiceSubnet }).(pulumi.StringPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+func (o KubernetesClusterOutput) Sso() SsoPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) SsoPtrOutput { return v.Sso }).(SsoPtrOutput)
 }
 
 // An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
@@ -286,7 +515,7 @@ func (o KubernetesClusterOutput) SurgeUpgrade() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.BoolPtrOutput { return v.SurgeUpgrade }).(pulumi.BoolPtrOutput)
 }
 
-// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 func (o KubernetesClusterOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -301,9 +530,19 @@ func (o KubernetesClusterOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 func (o KubernetesClusterOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.VpcUuid }).(pulumi.StringPtrOutput)
+}
+
+// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+// create, the default subnet for the VPC is used. This value cannot be changed
+// after the cluster is created.
+//
+// `vpc_uuid` must also be set.
+// <br><br>Requires `vpc:read` scope.
+func (o KubernetesClusterOutput) WorkerSubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesCluster) pulumi.StringPtrOutput { return v.WorkerSubnetUuid }).(pulumi.StringPtrOutput)
 }
 
 func init() {

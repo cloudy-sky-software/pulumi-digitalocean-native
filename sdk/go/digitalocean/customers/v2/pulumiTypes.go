@@ -247,6 +247,8 @@ func (o GetBalanceQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutpu
 type InvoicePreview struct {
 	// Total amount of the invoice, in USD.  This will reflect month-to-date usage in the invoice preview.
 	Amount *string `pulumi:"amount"`
+	// ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
+	InvoiceId *string `pulumi:"invoiceId"`
 	// Billing period of usage for which the invoice is issued, in `YYYY-MM`  format.
 	InvoicePeriod *string `pulumi:"invoicePeriod"`
 	// The UUID of the invoice. The canonical reference for the invoice.
@@ -273,6 +275,11 @@ func (o InvoicePreviewOutput) ToInvoicePreviewOutputWithContext(ctx context.Cont
 // Total amount of the invoice, in USD.  This will reflect month-to-date usage in the invoice preview.
 func (o InvoicePreviewOutput) Amount() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InvoicePreview) *string { return v.Amount }).(pulumi.StringPtrOutput)
+}
+
+// ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
+func (o InvoicePreviewOutput) InvoiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InvoicePreview) *string { return v.InvoiceId }).(pulumi.StringPtrOutput)
 }
 
 // Billing period of usage for which the invoice is issued, in `YYYY-MM`  format.
@@ -321,6 +328,16 @@ func (o InvoicePreviewPtrOutput) Amount() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Amount
+	}).(pulumi.StringPtrOutput)
+}
+
+// ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
+func (o InvoicePreviewPtrOutput) InvoiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InvoicePreview) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InvoiceId
 	}).(pulumi.StringPtrOutput)
 }
 

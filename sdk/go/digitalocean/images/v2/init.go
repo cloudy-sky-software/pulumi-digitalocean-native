@@ -23,6 +23,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:images/v2:Convert":
 		r = &Convert{}
+	case "digitalocean-native:images/v2:ImagesAccountTransfer":
+		r = &ImagesAccountTransfer{}
+	case "digitalocean-native:images/v2:ImagesAccountTransferAccept":
+		r = &ImagesAccountTransferAccept{}
+	case "digitalocean-native:images/v2:ImagesAccountTransferCancel":
+		r = &ImagesAccountTransferCancel{}
+	case "digitalocean-native:images/v2:ImagesAccountTransferDecline":
+		r = &ImagesAccountTransferDecline{}
 	case "digitalocean-native:images/v2:ImagesCustom":
 		r = &ImagesCustom{}
 	case "digitalocean-native:images/v2:Transfer":

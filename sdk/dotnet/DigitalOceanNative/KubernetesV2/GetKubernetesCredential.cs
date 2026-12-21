@@ -78,7 +78,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         /// 
         /// Newly created Kubernetes clusters do not return credentials using
         /// certificate-based authentication. For additional information,
-        /// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+        /// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
         /// </summary>
         public readonly string? ClientCertificateData;
         /// <summary>
@@ -88,7 +88,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         /// 
         /// Newly created Kubernetes clusters do not return credentials using
         /// certificate-based authentication. For additional information,
-        /// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+        /// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
         /// </summary>
         public readonly string? ClientKeyData;
         /// <summary>

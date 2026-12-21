@@ -35,7 +35,7 @@ class FirewallArgs:
         The set of arguments for constructing a Firewall resource.
 
         :param pulumi.Input[_builtins.str] created_at: A time value given in ISO8601 combined date and time format that represents when the firewall was created.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] droplet_ids: An array containing the IDs of the Droplets assigned to the firewall.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] droplet_ids: An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
         :param pulumi.Input[_builtins.str] name: A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
         :param pulumi.Input[Sequence[pulumi.Input['FirewallPropertiesPendingChangesItemPropertiesArgs']]] pending_changes: An array of objects each containing the fields "droplet_id", "removing", and "status". It is provided to detail exactly which Droplets are having their security policies updated. When empty, all changes have been successfully applied.
         :param pulumi.Input['FirewallQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
@@ -76,7 +76,7 @@ class FirewallArgs:
     @pulumi.getter(name="dropletIds")
     def droplet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        An array containing the IDs of the Droplets assigned to the firewall.
+        An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
         """
         return pulumi.get(self, "droplet_ids")
 
@@ -182,7 +182,7 @@ class Firewall(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_at: A time value given in ISO8601 combined date and time format that represents when the firewall was created.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] droplet_ids: An array containing the IDs of the Droplets assigned to the firewall.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] droplet_ids: An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
         :param pulumi.Input[_builtins.str] name: A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
         :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallPropertiesPendingChangesItemPropertiesArgs', 'FirewallPropertiesPendingChangesItemPropertiesArgsDict', 'outputs.FirewallPropertiesPendingChangesItemProperties']]]] pending_changes: An array of objects each containing the fields "droplet_id", "removing", and "status". It is provided to detail exactly which Droplets are having their security policies updated. When empty, all changes have been successfully applied.
         :param pulumi.Input[Union['FirewallQueryParamsArgs', 'FirewallQueryParamsArgsDict', 'outputs.FirewallQueryParams']] query_params: Query params to send with the API requests for this resource.
@@ -292,7 +292,7 @@ class Firewall(pulumi.CustomResource):
     @pulumi.getter(name="dropletIds")
     def droplet_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.int]]]:
         """
-        An array containing the IDs of the Droplets assigned to the firewall.
+        An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
         """
         return pulumi.get(self, "droplet_ids")
 

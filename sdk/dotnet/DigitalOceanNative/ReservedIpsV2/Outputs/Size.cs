@@ -27,6 +27,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
         /// </summary>
         public readonly int Disk;
         /// <summary>
+        /// An array of objects containing information about the disks available to Droplets created with this size.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DiskInfo> DiskInfo;
+        /// <summary>
+        /// An object containing information about the GPU capabilities of Droplets created with this size.
+        /// </summary>
+        public readonly Outputs.GpuInfo? GpuInfo;
+        /// <summary>
         /// The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
         /// </summary>
         public readonly int Memory;
@@ -51,7 +59,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
         /// </summary>
         public readonly double Transfer;
         /// <summary>
-        /// The integer of number CPUs allocated to Droplets of this size.
+        /// The number of CPUs allocated to Droplets of this size.
         /// </summary>
         public readonly int Vcpus;
 
@@ -62,6 +70,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
             string description,
 
             int disk,
+
+            ImmutableArray<Outputs.DiskInfo> diskInfo,
+
+            Outputs.GpuInfo? gpuInfo,
 
             int memory,
 
@@ -80,6 +92,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
             Available = available;
             Description = description;
             Disk = disk;
+            DiskInfo = diskInfo;
+            GpuInfo = gpuInfo;
             Memory = memory;
             PriceHourly = priceHourly;
             PriceMonthly = priceMonthly;

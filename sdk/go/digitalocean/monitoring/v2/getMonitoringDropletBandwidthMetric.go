@@ -27,8 +27,8 @@ type GetMonitoringDropletBandwidthMetricArgs struct {
 }
 
 type GetMonitoringDropletBandwidthMetricResult struct {
-	Data   MetricsData   `pulumi:"data"`
-	Status MetricsStatus `pulumi:"status"`
+	Data   MetricsData    `pulumi:"data"`
+	Status Metrics2Status `pulumi:"status"`
 }
 
 func GetMonitoringDropletBandwidthMetricOutput(ctx *pulumi.Context, args GetMonitoringDropletBandwidthMetricOutputArgs, opts ...pulumi.InvokeOption) GetMonitoringDropletBandwidthMetricResultOutput {
@@ -63,8 +63,8 @@ func (o GetMonitoringDropletBandwidthMetricResultOutput) Data() MetricsDataOutpu
 	return o.ApplyT(func(v GetMonitoringDropletBandwidthMetricResult) MetricsData { return v.Data }).(MetricsDataOutput)
 }
 
-func (o GetMonitoringDropletBandwidthMetricResultOutput) Status() MetricsStatusOutput {
-	return o.ApplyT(func(v GetMonitoringDropletBandwidthMetricResult) MetricsStatus { return v.Status }).(MetricsStatusOutput)
+func (o GetMonitoringDropletBandwidthMetricResultOutput) Status() Metrics2StatusOutput {
+	return o.ApplyT(func(v GetMonitoringDropletBandwidthMetricResult) Metrics2Status { return v.Status }).(Metrics2StatusOutput)
 }
 
 func init() {

@@ -517,8 +517,9 @@ func (o ListProjectsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 }
 
 type ListProjectsResourcesDefaultItems struct {
-	Links     *PageLinks `pulumi:"links"`
-	Meta      MetaMeta   `pulumi:"meta"`
+	Links *PageLinks `pulumi:"links"`
+	Meta  MetaMeta   `pulumi:"meta"`
+	// The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
 	Resources []Resource `pulumi:"resources"`
 }
 
@@ -663,8 +664,9 @@ func (o ListProjectsResourcesDefaultQueryParamsPtrOutput) AdditionalParams() pul
 }
 
 type ListProjectsResourcesItems struct {
-	Links     *PageLinks `pulumi:"links"`
-	Meta      MetaMeta   `pulumi:"meta"`
+	Links *PageLinks `pulumi:"links"`
+	Meta  MetaMeta   `pulumi:"meta"`
+	// The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
 	Resources []Resource `pulumi:"resources"`
 }
 
@@ -1606,12 +1608,154 @@ func (o ProjectDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOu
 	}).(pulumi.StringMapOutput)
 }
 
+// Query params for the API request.
+type ProjectPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ProjectPutQueryParamsInput is an input type that accepts ProjectPutQueryParamsArgs and ProjectPutQueryParamsOutput values.
+// You can construct a concrete instance of `ProjectPutQueryParamsInput` via:
+//
+//	ProjectPutQueryParamsArgs{...}
+type ProjectPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToProjectPutQueryParamsOutput() ProjectPutQueryParamsOutput
+	ToProjectPutQueryParamsOutputWithContext(context.Context) ProjectPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type ProjectPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ProjectPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectPutQueryParams)(nil)).Elem()
+}
+
+func (i ProjectPutQueryParamsArgs) ToProjectPutQueryParamsOutput() ProjectPutQueryParamsOutput {
+	return i.ToProjectPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ProjectPutQueryParamsArgs) ToProjectPutQueryParamsOutputWithContext(ctx context.Context) ProjectPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectPutQueryParamsOutput)
+}
+
+func (i ProjectPutQueryParamsArgs) ToProjectPutQueryParamsPtrOutput() ProjectPutQueryParamsPtrOutput {
+	return i.ToProjectPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ProjectPutQueryParamsArgs) ToProjectPutQueryParamsPtrOutputWithContext(ctx context.Context) ProjectPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectPutQueryParamsOutput).ToProjectPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ProjectPutQueryParamsPtrInput is an input type that accepts ProjectPutQueryParamsArgs, ProjectPutQueryParamsPtr and ProjectPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ProjectPutQueryParamsPtrInput` via:
+//
+//	        ProjectPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProjectPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToProjectPutQueryParamsPtrOutput() ProjectPutQueryParamsPtrOutput
+	ToProjectPutQueryParamsPtrOutputWithContext(context.Context) ProjectPutQueryParamsPtrOutput
+}
+
+type projectPutQueryParamsPtrType ProjectPutQueryParamsArgs
+
+func ProjectPutQueryParamsPtr(v *ProjectPutQueryParamsArgs) ProjectPutQueryParamsPtrInput {
+	return (*projectPutQueryParamsPtrType)(v)
+}
+
+func (*projectPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectPutQueryParams)(nil)).Elem()
+}
+
+func (i *projectPutQueryParamsPtrType) ToProjectPutQueryParamsPtrOutput() ProjectPutQueryParamsPtrOutput {
+	return i.ToProjectPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *projectPutQueryParamsPtrType) ToProjectPutQueryParamsPtrOutputWithContext(ctx context.Context) ProjectPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ProjectPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ProjectPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectPutQueryParams)(nil)).Elem()
+}
+
+func (o ProjectPutQueryParamsOutput) ToProjectPutQueryParamsOutput() ProjectPutQueryParamsOutput {
+	return o
+}
+
+func (o ProjectPutQueryParamsOutput) ToProjectPutQueryParamsOutputWithContext(ctx context.Context) ProjectPutQueryParamsOutput {
+	return o
+}
+
+func (o ProjectPutQueryParamsOutput) ToProjectPutQueryParamsPtrOutput() ProjectPutQueryParamsPtrOutput {
+	return o.ToProjectPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ProjectPutQueryParamsOutput) ToProjectPutQueryParamsPtrOutputWithContext(ctx context.Context) ProjectPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProjectPutQueryParams) *ProjectPutQueryParams {
+		return &v
+	}).(ProjectPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ProjectPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ProjectPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ProjectPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ProjectPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectPutQueryParams)(nil)).Elem()
+}
+
+func (o ProjectPutQueryParamsPtrOutput) ToProjectPutQueryParamsPtrOutput() ProjectPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o ProjectPutQueryParamsPtrOutput) ToProjectPutQueryParamsPtrOutputWithContext(ctx context.Context) ProjectPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o ProjectPutQueryParamsPtrOutput) Elem() ProjectPutQueryParamsOutput {
+	return o.ApplyT(func(v *ProjectPutQueryParams) ProjectPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ProjectPutQueryParams
+		return ret
+	}).(ProjectPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ProjectPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ProjectPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for each of the operations of the resource.
 type ProjectQueryParams struct {
 	// Query params for the create operation.
 	Create *ProjectCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *ProjectDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *ProjectPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *ProjectReadQueryParams `pulumi:"read"`
 	// Query params for the update operation.
@@ -1635,6 +1779,8 @@ type ProjectQueryParamsArgs struct {
 	Create ProjectCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete ProjectDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put ProjectPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read ProjectReadQueryParamsPtrInput `pulumi:"read"`
 	// Query params for the update operation.
@@ -1729,6 +1875,11 @@ func (o ProjectQueryParamsOutput) Delete() ProjectDeleteQueryParamsPtrOutput {
 	return o.ApplyT(func(v ProjectQueryParams) *ProjectDeleteQueryParams { return v.Delete }).(ProjectDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o ProjectQueryParamsOutput) Put() ProjectPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v ProjectQueryParams) *ProjectPutQueryParams { return v.Put }).(ProjectPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o ProjectQueryParamsOutput) Read() ProjectReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v ProjectQueryParams) *ProjectReadQueryParams { return v.Read }).(ProjectReadQueryParamsPtrOutput)
@@ -1781,6 +1932,16 @@ func (o ProjectQueryParamsPtrOutput) Delete() ProjectDeleteQueryParamsPtrOutput 
 		}
 		return v.Delete
 	}).(ProjectDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o ProjectQueryParamsPtrOutput) Put() ProjectPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *ProjectQueryParams) *ProjectPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(ProjectPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -3542,6 +3703,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectCreateQueryParamsPtrInput)(nil)).Elem(), ProjectCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectDeleteQueryParamsInput)(nil)).Elem(), ProjectDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectDeleteQueryParamsPtrInput)(nil)).Elem(), ProjectDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectPutQueryParamsInput)(nil)).Elem(), ProjectPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectPutQueryParamsPtrInput)(nil)).Elem(), ProjectPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectQueryParamsInput)(nil)).Elem(), ProjectQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectQueryParamsPtrInput)(nil)).Elem(), ProjectQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectReadQueryParamsInput)(nil)).Elem(), ProjectReadQueryParamsArgs{})
@@ -3588,6 +3751,8 @@ func init() {
 	pulumi.RegisterOutputType(ProjectCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ProjectDeleteQueryParamsOutput{})
 	pulumi.RegisterOutputType(ProjectDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ProjectPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(ProjectPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ProjectQueryParamsOutput{})
 	pulumi.RegisterOutputType(ProjectQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ProjectReadQueryParamsOutput{})

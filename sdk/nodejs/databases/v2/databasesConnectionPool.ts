@@ -44,7 +44,7 @@ export class DatabasesConnectionPool extends pulumi.CustomResource {
         return obj['__pulumiType'] === DatabasesConnectionPool.__pulumiType;
     }
 
-    declare public readonly connection: pulumi.Output<outputs.databases.v2.Connection | undefined>;
+    declare public readonly connection: pulumi.Output<outputs.databases.v2.DatabasesConnectionPoolConnection | undefined>;
     /**
      * The database for use with the connection pool.
      */
@@ -67,6 +67,8 @@ export class DatabasesConnectionPool extends pulumi.CustomResource {
      * The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
      */
     declare public readonly size: pulumi.Output<number>;
+    declare public readonly standbyConnection: pulumi.Output<outputs.databases.v2.StandbyConnection | undefined>;
+    declare public readonly standbyPrivateConnection: pulumi.Output<outputs.databases.v2.StandbyPrivateConnection | undefined>;
     /**
      * The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
      */
@@ -100,6 +102,8 @@ export class DatabasesConnectionPool extends pulumi.CustomResource {
             resourceInputs["privateConnection"] = args?.privateConnection;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["size"] = args?.size;
+            resourceInputs["standbyConnection"] = args?.standbyConnection;
+            resourceInputs["standbyPrivateConnection"] = args?.standbyPrivateConnection;
             resourceInputs["user"] = args?.user;
             resourceInputs["pool"] = undefined /*out*/;
         } else {
@@ -111,6 +115,8 @@ export class DatabasesConnectionPool extends pulumi.CustomResource {
             resourceInputs["privateConnection"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
+            resourceInputs["standbyConnection"] = undefined /*out*/;
+            resourceInputs["standbyPrivateConnection"] = undefined /*out*/;
             resourceInputs["user"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -122,7 +128,7 @@ export class DatabasesConnectionPool extends pulumi.CustomResource {
  * The set of arguments for constructing a DatabasesConnectionPool resource.
  */
 export interface DatabasesConnectionPoolArgs {
-    connection?: pulumi.Input<inputs.databases.v2.ConnectionArgs | undefined>;
+    connection?: pulumi.Input<inputs.databases.v2.DatabasesConnectionPoolConnectionArgs | undefined>;
     /**
      * A unique identifier for a database cluster.
      */
@@ -148,6 +154,8 @@ export interface DatabasesConnectionPoolArgs {
      * The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
      */
     size: pulumi.Input<number>;
+    standbyConnection?: pulumi.Input<inputs.databases.v2.StandbyConnectionArgs | undefined>;
+    standbyPrivateConnection?: pulumi.Input<inputs.databases.v2.StandbyPrivateConnectionArgs | undefined>;
     /**
      * The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
      */

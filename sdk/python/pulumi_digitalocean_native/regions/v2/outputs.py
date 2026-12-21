@@ -103,7 +103,7 @@ class Region(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -140,7 +140,7 @@ class Region(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 

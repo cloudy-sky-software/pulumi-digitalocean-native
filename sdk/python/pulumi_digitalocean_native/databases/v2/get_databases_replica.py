@@ -33,7 +33,7 @@ class GetDatabasesReplicaResult:
 
     @_builtins.property
     @pulumi.getter
-    def replica(self) -> Optional['outputs.DatabaseReplica']:
+    def replica(self) -> Optional['outputs.DatabaseReplicaRead']:
         return pulumi.get(self, "replica")
 
 

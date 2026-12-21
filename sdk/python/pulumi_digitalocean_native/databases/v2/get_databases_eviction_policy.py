@@ -34,7 +34,7 @@ class GetDatabasesEvictionPolicyResult:
     @pulumi.getter(name="evictionPolicy")
     def eviction_policy(self) -> 'GetDatabasesEvictionPolicyPropertiesEvictionPolicy':
         """
-        A string specifying the desired eviction policy for the Redis cluster.
+        A string specifying the desired eviction policy for a Caching or Valkey cluster.
 
         - `noeviction`: Don't evict any data, returns error when memory limit is reached.
         - `allkeys_lru:` Evict any key, least recently used (LRU) first.

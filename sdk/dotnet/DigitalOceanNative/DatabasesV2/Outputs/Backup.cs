@@ -19,6 +19,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
+        /// Indicates if this backup is a full or an incremental one (available only for MySQL).
+        /// </summary>
+        public readonly bool? Incremental;
+        /// <summary>
         /// The size of the database backup in GBs.
         /// </summary>
         public readonly double SizeGigabytes;
@@ -27,9 +31,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         private Backup(
             string createdAt,
 
+            bool? incremental,
+
             double sizeGigabytes)
         {
             CreatedAt = createdAt;
+            Incremental = incremental;
             SizeGigabytes = sizeGigabytes;
         }
     }

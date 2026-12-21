@@ -19,15 +19,17 @@ from ._enums import *
 __all__ = [
     'Action',
     'ActionLink',
-    'ActionRegionSlug',
     'AssignAction',
     'AssignCreateQueryParams',
     'AssignQueryParams',
+    'DiskInfo',
+    'DiskInfoSizeProperties',
     'Droplet',
+    'DropletImage',
     'DropletNetworksProperties',
-    'DropletNextBackupWindowProperties',
     'GetReservedIPsActionPropertiesAction',
-    'Image',
+    'GpuInfo',
+    'GpuInfoVramProperties',
     'Kernel',
     'LinksProperties',
     'MetaMeta',
@@ -40,6 +42,7 @@ __all__ = [
     'ReservedIPDeleteQueryParams',
     'ReservedIPQueryParams',
     'ReservedIPReadQueryParams',
+    'ReservedIPsDropletNextBackupWindow',
     'ReservedIp',
     'ReservedIpRegion',
     'Size',
@@ -54,7 +57,7 @@ class Action(dict):
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
                  region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
+                 region_slug: Optional[_builtins.str] = None,
                  resource_id: Optional[_builtins.int] = None,
                  resource_type: Optional[_builtins.str] = None,
                  started_at: Optional[_builtins.str] = None,
@@ -63,6 +66,7 @@ class Action(dict):
         """
         :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
         :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
         :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
         :param _builtins.str resource_type: The type of resource that the action is associated with.
         :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
@@ -113,7 +117,10 @@ class Action(dict):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property
@@ -206,12 +213,6 @@ class ActionLink(dict):
 
 
 @pulumi.output_type
-class ActionRegionSlug(dict):
-    def __init__(__self__):
-        pass
-
-
-@pulumi.output_type
 class AssignAction(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -245,7 +246,7 @@ class AssignAction(dict):
                  id: Optional[_builtins.int] = None,
                  project_id: Optional[_builtins.str] = None,
                  region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
+                 region_slug: Optional[_builtins.str] = None,
                  resource_id: Optional[_builtins.int] = None,
                  resource_type: Optional[_builtins.str] = None,
                  started_at: Optional[_builtins.str] = None,
@@ -255,6 +256,7 @@ class AssignAction(dict):
         :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
         :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
         :param _builtins.str project_id: The UUID of the project to which the reserved IP currently belongs.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
         :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
         :param _builtins.str resource_type: The type of resource that the action is associated with.
         :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
@@ -315,7 +317,10 @@ class AssignAction(dict):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property
@@ -425,6 +430,76 @@ class AssignQueryParams(dict):
 
 
 @pulumi.output_type
+class DiskInfo(dict):
+    def __init__(__self__, *,
+                 ephemeral: Optional[_builtins.bool] = None,
+                 size: Optional['outputs.DiskInfoSizeProperties'] = None,
+                 type: Optional['DiskInfoType'] = None):
+        """
+        :param _builtins.bool ephemeral: Indicates an ephemeral (non-persistent) disk.
+        :param 'DiskInfoType' type: The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+        """
+        if ephemeral is not None:
+            pulumi.set(__self__, "ephemeral", ephemeral)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ephemeral(self) -> Optional[_builtins.bool]:
+        """
+        Indicates an ephemeral (non-persistent) disk.
+        """
+        return pulumi.get(self, "ephemeral")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional['outputs.DiskInfoSizeProperties']:
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['DiskInfoType']:
+        """
+        The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DiskInfoSizeProperties(dict):
+    def __init__(__self__, *,
+                 amount: Optional[_builtins.int] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int amount: The amount of space allocated to the disk.
+        :param _builtins.str unit: The unit of measure for the disk size.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        The amount of space allocated to the disk.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        The unit of measure for the disk size.
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
 class Droplet(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -441,6 +516,12 @@ class Droplet(dict):
             suggest = "snapshot_ids"
         elif key == "volumeIds":
             suggest = "volume_ids"
+        elif key == "diskInfo":
+            suggest = "disk_info"
+        elif key == "gpuInfo":
+            suggest = "gpu_info"
+        elif key == "subnetUuid":
+            suggest = "subnet_uuid"
         elif key == "vpcUuid":
             suggest = "vpc_uuid"
 
@@ -461,12 +542,12 @@ class Droplet(dict):
                  disk: _builtins.int,
                  features: Sequence[_builtins.str],
                  id: _builtins.int,
-                 image: 'outputs.Image',
+                 image: 'outputs.DropletImage',
                  locked: _builtins.bool,
                  memory: _builtins.int,
                  name: _builtins.str,
                  networks: 'outputs.DropletNetworksProperties',
-                 next_backup_window: 'outputs.DropletNextBackupWindowProperties',
+                 next_backup_window: 'outputs.ReservedIPsDropletNextBackupWindow',
                  region: 'outputs.Region',
                  size: 'outputs.Size',
                  size_slug: _builtins.str,
@@ -475,10 +556,13 @@ class Droplet(dict):
                  tags: Sequence[_builtins.str],
                  vcpus: _builtins.int,
                  volume_ids: Sequence[_builtins.str],
+                 disk_info: Optional[Sequence['outputs.DiskInfo']] = None,
+                 gpu_info: Optional['outputs.GpuInfo'] = None,
                  kernel: Optional['outputs.Kernel'] = None,
+                 subnet_uuid: Optional[_builtins.str] = None,
                  vpc_uuid: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.int] backup_ids: An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+        :param Sequence[_builtins.int] backup_ids: An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the Droplet was created.
         :param _builtins.int disk: The size of the Droplet's disk in gigabytes.
         :param Sequence[_builtins.str] features: An array of features enabled on this Droplet.
@@ -487,20 +571,22 @@ class Droplet(dict):
         :param _builtins.int memory: Memory of the Droplet in megabytes.
         :param _builtins.str name: The human-readable name set for the Droplet instance.
         :param 'DropletNetworksProperties' networks: The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
-        :param 'DropletNextBackupWindowProperties' next_backup_window: The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
         :param _builtins.str size_slug: The unique slug identifier for the size of this Droplet.
-        :param Sequence[_builtins.int] snapshot_ids: An array of snapshot IDs of any snapshots created from the Droplet instance.
+        :param Sequence[_builtins.int] snapshot_ids: An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
         :param 'DropletStatus' status: A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
-        :param Sequence[_builtins.str] tags: An array of Tags the Droplet has been tagged with.
+        :param Sequence[_builtins.str] tags: An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
         :param _builtins.int vcpus: The number of virtual CPUs.
-        :param Sequence[_builtins.str] volume_ids: A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+        :param Sequence[_builtins.str] volume_ids: A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
+        :param Sequence['DiskInfo'] disk_info: An array of objects containing information about the disks available to the Droplet.
+        :param 'GpuInfo' gpu_info: An object containing information about the GPU capabilities of Droplets created with this size.
         :param 'Kernel' kernel: **Note**: All Droplets created after March 2017 use internal kernels by default.
                These Droplets will have this attribute set to `null`.
                
-               The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+               The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
                for Droplets with externally managed kernels. This will initially be set to
                the kernel of the base image when the Droplet is created.
-        :param _builtins.str vpc_uuid: A string specifying the UUID of the VPC to which the Droplet is assigned.
+        :param _builtins.str subnet_uuid: A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+        :param _builtins.str vpc_uuid: A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
         """
         pulumi.set(__self__, "backup_ids", backup_ids)
         pulumi.set(__self__, "created_at", created_at)
@@ -521,8 +607,14 @@ class Droplet(dict):
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "vcpus", vcpus)
         pulumi.set(__self__, "volume_ids", volume_ids)
+        if disk_info is not None:
+            pulumi.set(__self__, "disk_info", disk_info)
+        if gpu_info is not None:
+            pulumi.set(__self__, "gpu_info", gpu_info)
         if kernel is not None:
             pulumi.set(__self__, "kernel", kernel)
+        if subnet_uuid is not None:
+            pulumi.set(__self__, "subnet_uuid", subnet_uuid)
         if vpc_uuid is not None:
             pulumi.set(__self__, "vpc_uuid", vpc_uuid)
 
@@ -530,7 +622,7 @@ class Droplet(dict):
     @pulumi.getter(name="backupIds")
     def backup_ids(self) -> Sequence[_builtins.int]:
         """
-        An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+        An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
         """
         return pulumi.get(self, "backup_ids")
 
@@ -568,7 +660,7 @@ class Droplet(dict):
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> 'outputs.Image':
+    def image(self) -> 'outputs.DropletImage':
         return pulumi.get(self, "image")
 
     @_builtins.property
@@ -605,10 +697,7 @@ class Droplet(dict):
 
     @_builtins.property
     @pulumi.getter(name="nextBackupWindow")
-    def next_backup_window(self) -> 'outputs.DropletNextBackupWindowProperties':
-        """
-        The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-        """
+    def next_backup_window(self) -> 'outputs.ReservedIPsDropletNextBackupWindow':
         return pulumi.get(self, "next_backup_window")
 
     @_builtins.property
@@ -633,7 +722,7 @@ class Droplet(dict):
     @pulumi.getter(name="snapshotIds")
     def snapshot_ids(self) -> Sequence[_builtins.int]:
         """
-        An array of snapshot IDs of any snapshots created from the Droplet instance.
+        An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
         """
         return pulumi.get(self, "snapshot_ids")
 
@@ -649,7 +738,7 @@ class Droplet(dict):
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
-        An array of Tags the Droplet has been tagged with.
+        An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -665,9 +754,25 @@ class Droplet(dict):
     @pulumi.getter(name="volumeIds")
     def volume_ids(self) -> Sequence[_builtins.str]:
         """
-        A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+        A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
         """
         return pulumi.get(self, "volume_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="diskInfo")
+    def disk_info(self) -> Optional[Sequence['outputs.DiskInfo']]:
+        """
+        An array of objects containing information about the disks available to the Droplet.
+        """
+        return pulumi.get(self, "disk_info")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuInfo")
+    def gpu_info(self) -> Optional['outputs.GpuInfo']:
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+        """
+        return pulumi.get(self, "gpu_info")
 
     @_builtins.property
     @pulumi.getter
@@ -676,207 +781,31 @@ class Droplet(dict):
         **Note**: All Droplets created after March 2017 use internal kernels by default.
         These Droplets will have this attribute set to `null`.
 
-        The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+        The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
         for Droplets with externally managed kernels. This will initially be set to
         the kernel of the base image when the Droplet is created.
         """
         return pulumi.get(self, "kernel")
 
     @_builtins.property
+    @pulumi.getter(name="subnetUuid")
+    def subnet_uuid(self) -> Optional[_builtins.str]:
+        """
+        A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "subnet_uuid")
+
+    @_builtins.property
     @pulumi.getter(name="vpcUuid")
     def vpc_uuid(self) -> Optional[_builtins.str]:
         """
-        A string specifying the UUID of the VPC to which the Droplet is assigned.
+        A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "vpc_uuid")
 
 
 @pulumi.output_type
-class DropletNetworksProperties(dict):
-    """
-    The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
-    """
-    def __init__(__self__, *,
-                 v4: Optional[Sequence['outputs.NetworkV4']] = None,
-                 v6: Optional[Sequence['outputs.NetworkV6']] = None):
-        """
-        The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
-        """
-        if v4 is not None:
-            pulumi.set(__self__, "v4", v4)
-        if v6 is not None:
-            pulumi.set(__self__, "v6", v6)
-
-    @_builtins.property
-    @pulumi.getter
-    def v4(self) -> Optional[Sequence['outputs.NetworkV4']]:
-        return pulumi.get(self, "v4")
-
-    @_builtins.property
-    @pulumi.getter
-    def v6(self) -> Optional[Sequence['outputs.NetworkV6']]:
-        return pulumi.get(self, "v6")
-
-
-@pulumi.output_type
-class DropletNextBackupWindowProperties(dict):
-    """
-    The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-    """
-    def __init__(__self__, *,
-                 end: Optional[_builtins.str] = None,
-                 start: Optional[_builtins.str] = None):
-        """
-        The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-
-        :param _builtins.str end: A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-        :param _builtins.str start: A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-        """
-        if end is not None:
-            pulumi.set(__self__, "end", end)
-        if start is not None:
-            pulumi.set(__self__, "start", start)
-
-    @_builtins.property
-    @pulumi.getter
-    def end(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-        """
-        return pulumi.get(self, "end")
-
-    @_builtins.property
-    @pulumi.getter
-    def start(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-        """
-        return pulumi.get(self, "start")
-
-
-@pulumi.output_type
-class GetReservedIPsActionPropertiesAction(dict):
-    def __init__(__self__, *,
-                 completed_at: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.int] = None,
-                 project_id: Optional[_builtins.str] = None,
-                 region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
-                 resource_id: Optional[_builtins.int] = None,
-                 resource_type: Optional[_builtins.str] = None,
-                 started_at: Optional[_builtins.str] = None,
-                 status: Optional['ActionStatus'] = None,
-                 type: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
-        :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
-        :param _builtins.str project_id: The UUID of the project to which the reserved IP currently belongs.
-        :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
-        :param _builtins.str resource_type: The type of resource that the action is associated with.
-        :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
-        :param 'ActionStatus' status: The current status of the action. This can be "in-progress", "completed", or "errored".
-        :param _builtins.str type: This is the type of action that the object represents. For example, this could be "transfer" to represent the state of an image transfer action.
-        """
-        if completed_at is not None:
-            pulumi.set(__self__, "completed_at", completed_at)
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if project_id is not None:
-            pulumi.set(__self__, "project_id", project_id)
-        if region is not None:
-            pulumi.set(__self__, "region", region)
-        if region_slug is not None:
-            pulumi.set(__self__, "region_slug", region_slug)
-        if resource_id is not None:
-            pulumi.set(__self__, "resource_id", resource_id)
-        if resource_type is not None:
-            pulumi.set(__self__, "resource_type", resource_type)
-        if started_at is not None:
-            pulumi.set(__self__, "started_at", started_at)
-        if status is None:
-            status = 'in-progress'
-        if status is not None:
-            pulumi.set(__self__, "status", status)
-        if type is not None:
-            pulumi.set(__self__, "type", type)
-
-    @_builtins.property
-    @pulumi.getter(name="completedAt")
-    def completed_at(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format that represents when the action was completed.
-        """
-        return pulumi.get(self, "completed_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.int]:
-        """
-        A unique numeric ID that can be used to identify and reference an action.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[_builtins.str]:
-        """
-        The UUID of the project to which the reserved IP currently belongs.
-        """
-        return pulumi.get(self, "project_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> Optional['outputs.Region']:
-        return pulumi.get(self, "region")
-
-    @_builtins.property
-    @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
-        return pulumi.get(self, "region_slug")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceId")
-    def resource_id(self) -> Optional[_builtins.int]:
-        """
-        A unique identifier for the resource that the action is associated with.
-        """
-        return pulumi.get(self, "resource_id")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceType")
-    def resource_type(self) -> Optional[_builtins.str]:
-        """
-        The type of resource that the action is associated with.
-        """
-        return pulumi.get(self, "resource_type")
-
-    @_builtins.property
-    @pulumi.getter(name="startedAt")
-    def started_at(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format that represents when the action was initiated.
-        """
-        return pulumi.get(self, "started_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def status(self) -> Optional['ActionStatus']:
-        """
-        The current status of the action. This can be "in-progress", "completed", or "errored".
-        """
-        return pulumi.get(self, "status")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
-        """
-        This is the type of action that the object represents. For example, this could be "transfer" to represent the state of an image transfer action.
-        """
-        return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class Image(dict):
+class DropletImage(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -890,14 +819,14 @@ class Image(dict):
             suggest = "size_gigabytes"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Image. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in DropletImage. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        Image.__key_warning(key)
+        DropletImage.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        Image.__key_warning(key)
+        DropletImage.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -930,7 +859,7 @@ class Image(dict):
         :param _builtins.str slug: A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
         :param 'ImageStatus' status: A status string indicating the state of a custom image. This may be `NEW`,
                 `available`, `pending`, `deleted`, or `retired`.
-        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param 'ImageType' type: Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
         """
         if created_at is not None:
@@ -1064,7 +993,7 @@ class Image(dict):
     @pulumi.getter
     def tags(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -1078,12 +1007,251 @@ class Image(dict):
 
 
 @pulumi.output_type
+class DropletNetworksProperties(dict):
+    """
+    The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
+    """
+    def __init__(__self__, *,
+                 v4: Optional[Sequence['outputs.NetworkV4']] = None,
+                 v6: Optional[Sequence['outputs.NetworkV6']] = None):
+        """
+        The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
+        """
+        if v4 is not None:
+            pulumi.set(__self__, "v4", v4)
+        if v6 is not None:
+            pulumi.set(__self__, "v6", v6)
+
+    @_builtins.property
+    @pulumi.getter
+    def v4(self) -> Optional[Sequence['outputs.NetworkV4']]:
+        return pulumi.get(self, "v4")
+
+    @_builtins.property
+    @pulumi.getter
+    def v6(self) -> Optional[Sequence['outputs.NetworkV6']]:
+        return pulumi.get(self, "v6")
+
+
+@pulumi.output_type
+class GetReservedIPsActionPropertiesAction(dict):
+    def __init__(__self__, *,
+                 completed_at: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.int] = None,
+                 project_id: Optional[_builtins.str] = None,
+                 region: Optional['outputs.Region'] = None,
+                 region_slug: Optional[_builtins.str] = None,
+                 resource_id: Optional[_builtins.int] = None,
+                 resource_type: Optional[_builtins.str] = None,
+                 started_at: Optional[_builtins.str] = None,
+                 status: Optional['ActionStatus'] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
+        :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
+        :param _builtins.str project_id: The UUID of the project to which the reserved IP currently belongs.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
+        :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
+        :param _builtins.str resource_type: The type of resource that the action is associated with.
+        :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+        :param 'ActionStatus' status: The current status of the action. This can be "in-progress", "completed", or "errored".
+        :param _builtins.str type: This is the type of action that the object represents. For example, this could be "transfer" to represent the state of an image transfer action.
+        """
+        if completed_at is not None:
+            pulumi.set(__self__, "completed_at", completed_at)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+        if region_slug is not None:
+            pulumi.set(__self__, "region_slug", region_slug)
+        if resource_id is not None:
+            pulumi.set(__self__, "resource_id", resource_id)
+        if resource_type is not None:
+            pulumi.set(__self__, "resource_type", resource_type)
+        if started_at is not None:
+            pulumi.set(__self__, "started_at", started_at)
+        if status is None:
+            status = 'in-progress'
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="completedAt")
+    def completed_at(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format that represents when the action was completed.
+        """
+        return pulumi.get(self, "completed_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.int]:
+        """
+        A unique numeric ID that can be used to identify and reference an action.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        The UUID of the project to which the reserved IP currently belongs.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> Optional['outputs.Region']:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="regionSlug")
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
+        return pulumi.get(self, "region_slug")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> Optional[_builtins.int]:
+        """
+        A unique identifier for the resource that the action is associated with.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> Optional[_builtins.str]:
+        """
+        The type of resource that the action is associated with.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="startedAt")
+    def started_at(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format that represents when the action was initiated.
+        """
+        return pulumi.get(self, "started_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ActionStatus']:
+        """
+        The current status of the action. This can be "in-progress", "completed", or "errored".
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        This is the type of action that the object represents. For example, this could be "transfer" to represent the state of an image transfer action.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GpuInfo(dict):
+    """
+    An object containing information about the GPU capabilities of Droplets created with this size.
+    """
+    def __init__(__self__, *,
+                 count: Optional[_builtins.int] = None,
+                 fabric: Optional[_builtins.bool] = None,
+                 model: Optional[_builtins.str] = None,
+                 vram: Optional['outputs.GpuInfoVramProperties'] = None):
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+
+        :param _builtins.int count: The number of GPUs allocated to the Droplet.
+        :param _builtins.bool fabric: If GPU fabric networking is enabled.
+        :param _builtins.str model: The model of the GPU.
+        """
+        if count is not None:
+            pulumi.set(__self__, "count", count)
+        if fabric is not None:
+            pulumi.set(__self__, "fabric", fabric)
+        if model is not None:
+            pulumi.set(__self__, "model", model)
+        if vram is not None:
+            pulumi.set(__self__, "vram", vram)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> Optional[_builtins.int]:
+        """
+        The number of GPUs allocated to the Droplet.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def fabric(self) -> Optional[_builtins.bool]:
+        """
+        If GPU fabric networking is enabled.
+        """
+        return pulumi.get(self, "fabric")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> Optional[_builtins.str]:
+        """
+        The model of the GPU.
+        """
+        return pulumi.get(self, "model")
+
+    @_builtins.property
+    @pulumi.getter
+    def vram(self) -> Optional['outputs.GpuInfoVramProperties']:
+        return pulumi.get(self, "vram")
+
+
+@pulumi.output_type
+class GpuInfoVramProperties(dict):
+    def __init__(__self__, *,
+                 amount: Optional[_builtins.int] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int amount: The amount of VRAM allocated to the GPU.
+        :param _builtins.str unit: The unit of measure for the VRAM.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        The amount of VRAM allocated to the GPU.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        The unit of measure for the VRAM.
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
 class Kernel(dict):
     """
     **Note**: All Droplets created after March 2017 use internal kernels by default.
     These Droplets will have this attribute set to `null`.
 
-    The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+    The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
     for Droplets with externally managed kernels. This will initially be set to
     the kernel of the base image when the Droplet is created.
     """
@@ -1095,7 +1263,7 @@ class Kernel(dict):
         **Note**: All Droplets created after March 2017 use internal kernels by default.
         These Droplets will have this attribute set to `null`.
 
-        The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+        The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
         for Droplets with externally managed kernels. This will initially be set to
         the kernel of the base image when the Droplet is created.
 
@@ -1392,7 +1560,7 @@ class Region(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -1429,7 +1597,7 @@ class Region(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 
@@ -1614,6 +1782,37 @@ class ReservedIPReadQueryParams(dict):
 
 
 @pulumi.output_type
+class ReservedIPsDropletNextBackupWindow(dict):
+    def __init__(__self__, *,
+                 end: Optional[_builtins.str] = None,
+                 start: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str end: A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        :param _builtins.str start: A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        """
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        return pulumi.get(self, "start")
+
+
+@pulumi.output_type
 class ReservedIp(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1641,7 +1840,7 @@ class ReservedIp(dict):
         """
         :param _builtins.str ip: The public IP address of the reserved IP. It also serves as its identifier.
         :param _builtins.bool locked: A boolean value indicating whether or not the reserved IP has pending actions preventing new ones from being submitted.
-        :param _builtins.str project_id: The UUID of the project to which the reserved IP currently belongs.
+        :param _builtins.str project_id: The UUID of the project to which the reserved IP currently belongs.<br><br>Requires `project:read` scope.
         """
         if droplet is not None:
             pulumi.set(__self__, "droplet", droplet)
@@ -1679,7 +1878,7 @@ class ReservedIp(dict):
     @pulumi.getter(name="projectId")
     def project_id(self) -> Optional[_builtins.str]:
         """
-        The UUID of the project to which the reserved IP currently belongs.
+        The UUID of the project to which the reserved IP currently belongs.<br><br>Requires `project:read` scope.
         """
         return pulumi.get(self, "project_id")
 
@@ -1701,7 +1900,7 @@ class ReservedIpRegion(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -1738,7 +1937,7 @@ class ReservedIpRegion(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 
@@ -1760,6 +1959,10 @@ class Size(dict):
             suggest = "price_hourly"
         elif key == "priceMonthly":
             suggest = "price_monthly"
+        elif key == "diskInfo":
+            suggest = "disk_info"
+        elif key == "gpuInfo":
+            suggest = "gpu_info"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in Size. Access the value via the '{suggest}' property getter instead.")
@@ -1782,7 +1985,9 @@ class Size(dict):
                  regions: Sequence[_builtins.str],
                  slug: _builtins.str,
                  transfer: _builtins.float,
-                 vcpus: _builtins.int):
+                 vcpus: _builtins.int,
+                 disk_info: Optional[Sequence['outputs.DiskInfo']] = None,
+                 gpu_info: Optional['outputs.GpuInfo'] = None):
         """
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created with this size.
         :param _builtins.str description: A string describing the class of Droplets created from this size. For example: Basic, General Purpose, CPU-Optimized, Memory-Optimized, or Storage-Optimized.
@@ -1793,7 +1998,9 @@ class Size(dict):
         :param Sequence[_builtins.str] regions: An array containing the region slugs where this size is available for Droplet creates.
         :param _builtins.str slug: A human-readable string that is used to uniquely identify each size.
         :param _builtins.float transfer: The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes.
-        :param _builtins.int vcpus: The integer of number CPUs allocated to Droplets of this size.
+        :param _builtins.int vcpus: The number of CPUs allocated to Droplets of this size.
+        :param Sequence['DiskInfo'] disk_info: An array of objects containing information about the disks available to Droplets created with this size.
+        :param 'GpuInfo' gpu_info: An object containing information about the GPU capabilities of Droplets created with this size.
         """
         if available is None:
             available = True
@@ -1807,6 +2014,10 @@ class Size(dict):
         pulumi.set(__self__, "slug", slug)
         pulumi.set(__self__, "transfer", transfer)
         pulumi.set(__self__, "vcpus", vcpus)
+        if disk_info is not None:
+            pulumi.set(__self__, "disk_info", disk_info)
+        if gpu_info is not None:
+            pulumi.set(__self__, "gpu_info", gpu_info)
 
     @_builtins.property
     @pulumi.getter
@@ -1884,9 +2095,25 @@ class Size(dict):
     @pulumi.getter
     def vcpus(self) -> _builtins.int:
         """
-        The integer of number CPUs allocated to Droplets of this size.
+        The number of CPUs allocated to Droplets of this size.
         """
         return pulumi.get(self, "vcpus")
+
+    @_builtins.property
+    @pulumi.getter(name="diskInfo")
+    def disk_info(self) -> Optional[Sequence['outputs.DiskInfo']]:
+        """
+        An array of objects containing information about the disks available to Droplets created with this size.
+        """
+        return pulumi.get(self, "disk_info")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuInfo")
+    def gpu_info(self) -> Optional['outputs.GpuInfo']:
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+        """
+        return pulumi.get(self, "gpu_info")
 
 
 @pulumi.output_type
@@ -1923,7 +2150,7 @@ class UnassignAction(dict):
                  id: Optional[_builtins.int] = None,
                  project_id: Optional[_builtins.str] = None,
                  region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
+                 region_slug: Optional[_builtins.str] = None,
                  resource_id: Optional[_builtins.int] = None,
                  resource_type: Optional[_builtins.str] = None,
                  started_at: Optional[_builtins.str] = None,
@@ -1933,6 +2160,7 @@ class UnassignAction(dict):
         :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
         :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
         :param _builtins.str project_id: The UUID of the project to which the reserved IP currently belongs.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
         :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
         :param _builtins.str resource_type: The type of resource that the action is associated with.
         :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
@@ -1993,7 +2221,10 @@ class UnassignAction(dict):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property

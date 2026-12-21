@@ -29,6 +29,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VpcsV2.Inputs
         public Input<Inputs.VpcDeleteQueryParamsArgs>? Delete { get; set; }
 
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        [Input("put")]
+        public Input<Inputs.VpcPutQueryParamsArgs>? Put { get; set; }
+
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         [Input("read")]

@@ -7,46 +7,149 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'CompatibilityLevel',
     'DatabaseClusterEngine',
+    'DatabaseClusterReadEngine',
+    'DatabaseClusterReadStatus',
     'DatabaseClusterStatus',
+    'DatabaseKafkaSchemaCreateSchemaType',
+    'DatabaseReplicaReadStatus',
     'DatabaseReplicaStatus',
     'DatabaseUserRole',
+    'EventsLogsEventType',
     'EvictionPolicy',
     'FirewallRuleType',
     'GetDatabasesEvictionPolicyPropertiesEvictionPolicy',
-    'MysqlInternalTmpMemStorageEngine',
+    'GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel',
+    'GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel',
+    'KafkaAdvancedConfigCompressionType',
+    'KafkaAdvancedConfigLogCleanupPolicy',
+    'KafkaAdvancedConfigLogMessageTimestampType',
+    'KafkaSchemaVerboseSchemaType',
+    'KafkaSchemaVersionVerboseSchemaType',
+    'KafkaTopicConfigCleanupPolicy',
+    'KafkaTopicConfigCompressionType',
+    'KafkaTopicConfigMessageFormatVersion',
+    'KafkaTopicConfigMessageTimestampType',
+    'KafkaTopicPropertiesState',
+    'KafkaTopicVerboseState',
+    'LogsinkBaseSinkType',
+    'LogsinkBaseVerboseSinkType',
+    'MongoAdvancedConfigDefaultReadConcern',
+    'MysqlAdvancedConfigInnodbFlushNeighbors',
+    'MysqlAdvancedConfigInternalTmpMemStorageEngine',
+    'MysqlAdvancedConfigLogOutput',
     'MysqlSettingsAuthPlugin',
     'OnlineMigrationStatus',
-    'PgbouncerAutodbPoolMode',
-    'PgbouncerIgnoreStartupParametersItem',
-    'PostgresDefaultToastCompression',
-    'PostgresLogErrorVerbosity',
-    'PostgresLogLinePrefix',
-    'PostgresPgStatStatementsTrack',
-    'PostgresSynchronousReplication',
-    'PostgresTrackCommitTimestamp',
-    'PostgresTrackFunctions',
-    'PostgresTrackIoTiming',
-    'RedisRedisAclChannelsDefault',
-    'RedisRedisMaxmemoryPolicy',
-    'RedisRedisPersistence',
+    'OpensearchIndexPropertiesHealth',
+    'OpensearchIndexPropertiesStatus',
+    'PgbouncerAdvancedConfigAutodbPoolMode',
+    'PgbouncerAdvancedConfigIgnoreStartupParametersItem',
+    'PostgresAdvancedConfigDefaultToastCompression',
+    'PostgresAdvancedConfigLogErrorVerbosity',
+    'PostgresAdvancedConfigLogLinePrefix',
+    'PostgresAdvancedConfigPgStatStatementsTrack',
+    'PostgresAdvancedConfigPgauditPropertiesLogItem',
+    'PostgresAdvancedConfigSynchronousReplication',
+    'PostgresAdvancedConfigTrackCommitTimestamp',
+    'PostgresAdvancedConfigTrackFunctions',
+    'PostgresAdvancedConfigTrackIoTiming',
+    'RedisAdvancedConfigRedisAclChannelsDefault',
+    'RedisAdvancedConfigRedisMaxmemoryPolicy',
+    'RedisAdvancedConfigRedisPersistence',
+    'RsyslogLogsinkFormat',
     'Status',
+    'UserSettingsAclItemPropertiesPermission',
+    'UserSettingsMongoUserSettingsPropertiesRole',
+    'UserSettingsOpensearchAclItemPropertiesPermission',
+    'ValkeyAdvancedConfigValkeyAclChannelsDefault',
+    'ValkeyAdvancedConfigValkeyMaxmemoryPolicy',
+    'ValkeyAdvancedConfigValkeyPersistence',
 ]
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:CompatibilityLevel")
+class CompatibilityLevel(_builtins.str, Enum):
+    """
+    The compatibility level of the schema registry.
+    """
+    NONE = "NONE"
+    BACKWARD = "BACKWARD"
+    BACKWARD_TRANSITIVE = "BACKWARD_TRANSITIVE"
+    FORWARD = "FORWARD"
+    FORWARD_TRANSITIVE = "FORWARD_TRANSITIVE"
+    FULL = "FULL"
+    FULL_TRANSITIVE = "FULL_TRANSITIVE"
 
 
 @pulumi.type_token("digitalocean-native:databases/v2:DatabaseClusterEngine")
 class DatabaseClusterEngine(_builtins.str, Enum):
     """
-    A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+    A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
     """
     PG = "pg"
     MYSQL = "mysql"
     REDIS = "redis"
+    VALKEY = "valkey"
     MONGODB = "mongodb"
+    KAFKA = "kafka"
+    OPENSEARCH = "opensearch"
+    ADVANCED_PG = "advanced_pg"
+    ADVANCED_MYSQL = "advanced_mysql"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:DatabaseClusterReadEngine")
+class DatabaseClusterReadEngine(_builtins.str, Enum):
+    """
+    A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+    """
+    PG = "pg"
+    MYSQL = "mysql"
+    REDIS = "redis"
+    VALKEY = "valkey"
+    MONGODB = "mongodb"
+    KAFKA = "kafka"
+    OPENSEARCH = "opensearch"
+    ADVANCED_PG = "advanced_pg"
+    ADVANCED_MYSQL = "advanced_mysql"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:DatabaseClusterReadStatus")
+class DatabaseClusterReadStatus(_builtins.str, Enum):
+    """
+    A string representing the current status of the database cluster.
+    """
+    CREATING = "creating"
+    ONLINE = "online"
+    RESIZING = "resizing"
+    MIGRATING = "migrating"
+    FORKING = "forking"
 
 
 @pulumi.type_token("digitalocean-native:databases/v2:DatabaseClusterStatus")
 class DatabaseClusterStatus(_builtins.str, Enum):
+    """
+    A string representing the current status of the database cluster.
+    """
+    CREATING = "creating"
+    ONLINE = "online"
+    RESIZING = "resizing"
+    MIGRATING = "migrating"
+    FORKING = "forking"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:DatabaseKafkaSchemaCreateSchemaType")
+class DatabaseKafkaSchemaCreateSchemaType(_builtins.str, Enum):
+    """
+    The type of the schema.
+    """
+    AVRO = "AVRO"
+    JSON = "JSON"
+    PROTOBUF = "PROTOBUF"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:DatabaseReplicaReadStatus")
+class DatabaseReplicaReadStatus(_builtins.str, Enum):
     """
     A string representing the current status of the database cluster.
     """
@@ -72,17 +175,34 @@ class DatabaseReplicaStatus(_builtins.str, Enum):
 @pulumi.type_token("digitalocean-native:databases/v2:DatabaseUserRole")
 class DatabaseUserRole(_builtins.str, Enum):
     """
-    A string representing the database user's role. The value will be either
-    "primary" or "normal".
+    A string representing the database user's role. For Valkey clusters, the
+    value will be either "default" or "regular". For all other engines, the
+    value will be either "primary" or "normal".
     """
     PRIMARY = "primary"
     NORMAL = "normal"
+    DEFAULT = "default"
+    REGULAR = "regular"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:EventsLogsEventType")
+class EventsLogsEventType(_builtins.str, Enum):
+    """
+    Type of the event.
+    """
+    CLUSTER_MAINTENANCE_PERFORM = "cluster_maintenance_perform"
+    CLUSTER_MASTER_PROMOTION = "cluster_master_promotion"
+    CLUSTER_CREATE = "cluster_create"
+    CLUSTER_UPDATE = "cluster_update"
+    CLUSTER_DELETE = "cluster_delete"
+    CLUSTER_POWERON = "cluster_poweron"
+    CLUSTER_POWEROFF = "cluster_poweroff"
 
 
 @pulumi.type_token("digitalocean-native:databases/v2:EvictionPolicy")
 class EvictionPolicy(_builtins.str, Enum):
     """
-    A string specifying the desired eviction policy for the Redis cluster.
+    A string specifying the desired eviction policy for a Caching or Valkey cluster.
 
     - `noeviction`: Don't evict any data, returns error when memory limit is reached.
     - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -114,7 +234,7 @@ class FirewallRuleType(_builtins.str, Enum):
 @pulumi.type_token("digitalocean-native:databases/v2:GetDatabasesEvictionPolicyPropertiesEvictionPolicy")
 class GetDatabasesEvictionPolicyPropertiesEvictionPolicy(_builtins.str, Enum):
     """
-    A string specifying the desired eviction policy for the Redis cluster.
+    A string specifying the desired eviction policy for a Caching or Valkey cluster.
 
     - `noeviction`: Don't evict any data, returns error when memory limit is reached.
     - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -131,13 +251,253 @@ class GetDatabasesEvictionPolicyPropertiesEvictionPolicy(_builtins.str, Enum):
     VOLATILE_TTL = "volatile_ttl"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:MysqlInternalTmpMemStorageEngine")
-class MysqlInternalTmpMemStorageEngine(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel")
+class GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel(_builtins.str, Enum):
+    """
+    The compatibility level of the schema registry.
+    """
+    NONE = "NONE"
+    BACKWARD = "BACKWARD"
+    BACKWARD_TRANSITIVE = "BACKWARD_TRANSITIVE"
+    FORWARD = "FORWARD"
+    FORWARD_TRANSITIVE = "FORWARD_TRANSITIVE"
+    FULL = "FULL"
+    FULL_TRANSITIVE = "FULL_TRANSITIVE"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel")
+class GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel(_builtins.str, Enum):
+    """
+    The compatibility level of the schema registry.
+    """
+    NONE = "NONE"
+    BACKWARD = "BACKWARD"
+    BACKWARD_TRANSITIVE = "BACKWARD_TRANSITIVE"
+    FORWARD = "FORWARD"
+    FORWARD_TRANSITIVE = "FORWARD_TRANSITIVE"
+    FULL = "FULL"
+    FULL_TRANSITIVE = "FULL_TRANSITIVE"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaAdvancedConfigCompressionType")
+class KafkaAdvancedConfigCompressionType(_builtins.str, Enum):
+    """
+    Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer.
+    """
+    GZIP = "gzip"
+    SNAPPY = "snappy"
+    LZ4 = "lz4"
+    ZSTD = "zstd"
+    UNCOMPRESSED = "uncompressed"
+    PRODUCER = "producer"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaAdvancedConfigLogCleanupPolicy")
+class KafkaAdvancedConfigLogCleanupPolicy(_builtins.str, Enum):
+    """
+    The default cleanup policy for segments beyond the retention window
+    """
+    DELETE = "delete"
+    COMPACT = "compact"
+    COMPACTDELETE = "compact,delete"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaAdvancedConfigLogMessageTimestampType")
+class KafkaAdvancedConfigLogMessageTimestampType(_builtins.str, Enum):
+    """
+    Define whether the timestamp in the message is message create time or log append time.
+    """
+    CREATE_TIME = "CreateTime"
+    LOG_APPEND_TIME = "LogAppendTime"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaSchemaVerboseSchemaType")
+class KafkaSchemaVerboseSchemaType(_builtins.str, Enum):
+    """
+    The type of the schema.
+    """
+    AVRO = "AVRO"
+    JSON = "JSON"
+    PROTOBUF = "PROTOBUF"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaSchemaVersionVerboseSchemaType")
+class KafkaSchemaVersionVerboseSchemaType(_builtins.str, Enum):
+    """
+    The type of the schema.
+    """
+    AVRO = "AVRO"
+    JSON = "JSON"
+    PROTOBUF = "PROTOBUF"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaTopicConfigCleanupPolicy")
+class KafkaTopicConfigCleanupPolicy(_builtins.str, Enum):
+    """
+    The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest value for each key.
+    """
+    DELETE = "delete"
+    COMPACT = "compact"
+    COMPACT_DELETE = "compact_delete"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaTopicConfigCompressionType")
+class KafkaTopicConfigCompressionType(_builtins.str, Enum):
+    """
+    The compression_type specifies the compression type of the topic.
+    """
+    PRODUCER = "producer"
+    GZIP = "gzip"
+    SNAPPY = "snappy"
+    IZ4 = "Iz4"
+    ZSTD = "zstd"
+    UNCOMPRESSED = "uncompressed"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaTopicConfigMessageFormatVersion")
+class KafkaTopicConfigMessageFormatVersion(_builtins.str, Enum):
+    """
+    The message_format_version specifies the message format version used by the broker to append messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a  particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+    """
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_080 = "0.8.0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_081 = "0.8.1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_082 = "0.8.2"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_090 = "0.9.0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0100_IV0 = "0.10.0-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0100_IV1 = "0.10.0-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0101_IV0 = "0.10.1-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0101_IV1 = "0.10.1-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0101_IV2 = "0.10.1-IV2"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0102_IV0 = "0.10.2-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0110_IV0 = "0.11.0-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0110_IV1 = "0.11.0-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_0110_IV2 = "0.11.0-IV2"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_10_IV0 = "1.0-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_11_IV0 = "1.1-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_20_IV0 = "2.0-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_20_IV1 = "2.0-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_21_IV0 = "2.1-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_21_IV1 = "2.1-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_21_IV2 = "2.1-IV2"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_22_IV0 = "2.2-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_22_IV1 = "2.2-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_23_IV0 = "2.3-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_23_IV1 = "2.3-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_24_IV0 = "2.4-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_24_IV1 = "2.4-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_25_IV0 = "2.5-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_26_IV0 = "2.6-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_27_IV0 = "2.7-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_27_IV1 = "2.7-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_27_IV2 = "2.7-IV2"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_28_IV0 = "2.8-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_28_IV1 = "2.8-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_30_IV0 = "3.0-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_30_IV1 = "3.0-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_31_IV0 = "3.1-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_32_IV0 = "3.2-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_33_IV0 = "3.3-IV0"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_33_IV1 = "3.3-IV1"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_33_IV2 = "3.3-IV2"
+    KAFKA_TOPIC_CONFIG_MESSAGE_FORMAT_VERSION_33_IV3 = "3.3-IV3"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaTopicConfigMessageTimestampType")
+class KafkaTopicConfigMessageTimestampType(_builtins.str, Enum):
+    """
+    The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a message.
+    """
+    CREATE_TIME = "create_time"
+    LOG_APPEND_TIME = "log_append_time"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaTopicPropertiesState")
+class KafkaTopicPropertiesState(_builtins.str, Enum):
+    """
+    The state of the Kafka topic.
+    """
+    ACTIVE = "active"
+    CONFIGURING = "configuring"
+    DELETING = "deleting"
+    UNKNOWN = "unknown"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:KafkaTopicVerboseState")
+class KafkaTopicVerboseState(_builtins.str, Enum):
+    """
+    The state of the Kafka topic.
+    """
+    ACTIVE = "active"
+    CONFIGURING = "configuring"
+    DELETING = "deleting"
+    UNKNOWN = "unknown"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:LogsinkBaseSinkType")
+class LogsinkBaseSinkType(_builtins.str, Enum):
+    """
+    Type of logsink integration.
+
+    - Use `datadog` for Datadog integration **only with MongoDB clusters**.
+    - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding.
+    - Other supported types include `elasticsearch` and `opensearch`.
+
+    More details about the configuration can be found in the `config` property.
+    """
+    RSYSLOG = "rsyslog"
+    ELASTICSEARCH = "elasticsearch"
+    OPENSEARCH = "opensearch"
+    DATADOG = "datadog"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:LogsinkBaseVerboseSinkType")
+class LogsinkBaseVerboseSinkType(_builtins.str, Enum):
+    RSYSLOG = "rsyslog"
+    ELASTICSEARCH = "elasticsearch"
+    OPENSEARCH = "opensearch"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:MongoAdvancedConfigDefaultReadConcern")
+class MongoAdvancedConfigDefaultReadConcern(_builtins.str, Enum):
+    """
+    Specifies the default consistency behavior of reads from the database. Data that is returned from the query with may or may not have been acknowledged by all nodes in the replicaset depending on this value.  Learn more [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
+    """
+    LOCAL = "local"
+    AVAILABLE = "available"
+    MAJORITY = "majority"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:MysqlAdvancedConfigInnodbFlushNeighbors")
+class MysqlAdvancedConfigInnodbFlushNeighbors(_builtins.int, Enum):
+    """
+    Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+      - 0 &mdash; disables this functionality, dirty pages in the same extent are not flushed.
+      - 1 &mdash; flushes contiguous dirty pages in the same extent.
+      - 2 &mdash; flushes dirty pages in the same extent.
+    """
+    ZERO = 0
+    ONE = 1
+    TWO = 2
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:MysqlAdvancedConfigInternalTmpMemStorageEngine")
+class MysqlAdvancedConfigInternalTmpMemStorageEngine(_builtins.str, Enum):
     """
     The storage engine for in-memory internal temporary tables.
     """
     TEMP_TABLE = "TempTable"
     MEMORY = "MEMORY"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:MysqlAdvancedConfigLogOutput")
+class MysqlAdvancedConfigLogOutput(_builtins.str, Enum):
+    """
+    Defines the destination for logs. Can be `INSIGHTS`, `TABLE`, or both (`INSIGHTS,TABLE`), or `NONE` to disable logs. To specify both destinations, use `INSIGHTS,TABLE` (order matters). Default is NONE.
+    """
+    INSIGHTS = "INSIGHTS"
+    TABLE = "TABLE"
+    INSIGHTSTABLE = "INSIGHTS,TABLE"
+    NONE = "NONE"
 
 
 @pulumi.type_token("digitalocean-native:databases/v2:MysqlSettingsAuthPlugin")
@@ -159,13 +519,36 @@ class OnlineMigrationStatus(_builtins.str, Enum):
     The current status of the migration.
     """
     RUNNING = "running"
+    SYNCING = "syncing"
     CANCELED = "canceled"
     ERROR = "error"
     DONE = "done"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PgbouncerAutodbPoolMode")
-class PgbouncerAutodbPoolMode(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:OpensearchIndexPropertiesHealth")
+class OpensearchIndexPropertiesHealth(_builtins.str, Enum):
+    """
+    The health of the OpenSearch index.
+    """
+    UNKNOWN = "unknown"
+    GREEN = "green"
+    YELLOW = "yellow"
+    RED = "red"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:OpensearchIndexPropertiesStatus")
+class OpensearchIndexPropertiesStatus(_builtins.str, Enum):
+    """
+    The status of the OpenSearch index.
+    """
+    UNKNOWN = "unknown"
+    OPEN = "open"
+    CLOSE = "close"
+    NONE = "none"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:PgbouncerAdvancedConfigAutodbPoolMode")
+class PgbouncerAdvancedConfigAutodbPoolMode(_builtins.str, Enum):
     """
     PGBouncer pool mode
     """
@@ -174,8 +557,8 @@ class PgbouncerAutodbPoolMode(_builtins.str, Enum):
     STATEMENT = "statement"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PgbouncerIgnoreStartupParametersItem")
-class PgbouncerIgnoreStartupParametersItem(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PgbouncerAdvancedConfigIgnoreStartupParametersItem")
+class PgbouncerAdvancedConfigIgnoreStartupParametersItem(_builtins.str, Enum):
     """
     Enum of parameters to ignore when given in startup packet.
     """
@@ -183,8 +566,8 @@ class PgbouncerIgnoreStartupParametersItem(_builtins.str, Enum):
     SEARCH_PATH = "search_path"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresDefaultToastCompression")
-class PostgresDefaultToastCompression(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigDefaultToastCompression")
+class PostgresAdvancedConfigDefaultToastCompression(_builtins.str, Enum):
     """
     Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
     """
@@ -192,8 +575,8 @@ class PostgresDefaultToastCompression(_builtins.str, Enum):
     PGLZ = "pglz"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresLogErrorVerbosity")
-class PostgresLogErrorVerbosity(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigLogErrorVerbosity")
+class PostgresAdvancedConfigLogErrorVerbosity(_builtins.str, Enum):
     """
     Controls the amount of detail written in the server log for each message that is logged.
     """
@@ -202,8 +585,8 @@ class PostgresLogErrorVerbosity(_builtins.str, Enum):
     VERBOSE = "VERBOSE"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresLogLinePrefix")
-class PostgresLogLinePrefix(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigLogLinePrefix")
+class PostgresAdvancedConfigLogLinePrefix(_builtins.str, Enum):
     """
     Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
     """
@@ -212,8 +595,8 @@ class PostgresLogLinePrefix(_builtins.str, Enum):
     TPL1_USERUDBDAPPACLIENTH = "%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresPgStatStatementsTrack")
-class PostgresPgStatStatementsTrack(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigPgStatStatementsTrack")
+class PostgresAdvancedConfigPgStatStatementsTrack(_builtins.str, Enum):
     """
     Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
     """
@@ -222,8 +605,20 @@ class PostgresPgStatStatementsTrack(_builtins.str, Enum):
     NONE = "none"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresSynchronousReplication")
-class PostgresSynchronousReplication(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigPgauditPropertiesLogItem")
+class PostgresAdvancedConfigPgauditPropertiesLogItem(_builtins.str, Enum):
+    READ = "read"
+    WRITE = "write"
+    FUNCTION = "function"
+    ROLE = "role"
+    DDL = "ddl"
+    MISC = "misc"
+    MISC_SET = "misc_set"
+    ALL = "all"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigSynchronousReplication")
+class PostgresAdvancedConfigSynchronousReplication(_builtins.str, Enum):
     """
     Synchronous replication type. Note that the service plan also needs to support synchronous replication.
     """
@@ -231,8 +626,8 @@ class PostgresSynchronousReplication(_builtins.str, Enum):
     QUORUM = "quorum"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresTrackCommitTimestamp")
-class PostgresTrackCommitTimestamp(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigTrackCommitTimestamp")
+class PostgresAdvancedConfigTrackCommitTimestamp(_builtins.str, Enum):
     """
     Record commit time of transactions.
     """
@@ -240,8 +635,8 @@ class PostgresTrackCommitTimestamp(_builtins.str, Enum):
     ON = "on"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresTrackFunctions")
-class PostgresTrackFunctions(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigTrackFunctions")
+class PostgresAdvancedConfigTrackFunctions(_builtins.str, Enum):
     """
     Enables tracking of function call counts and time used.
     """
@@ -250,8 +645,8 @@ class PostgresTrackFunctions(_builtins.str, Enum):
     NONE = "none"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:PostgresTrackIoTiming")
-class PostgresTrackIoTiming(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:PostgresAdvancedConfigTrackIoTiming")
+class PostgresAdvancedConfigTrackIoTiming(_builtins.str, Enum):
     """
     Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
     """
@@ -259,19 +654,112 @@ class PostgresTrackIoTiming(_builtins.str, Enum):
     ON = "on"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:RedisRedisAclChannelsDefault")
-class RedisRedisAclChannelsDefault(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:RedisAdvancedConfigRedisAclChannelsDefault")
+class RedisAdvancedConfigRedisAclChannelsDefault(_builtins.str, Enum):
     """
-    Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Redis configuration acl-pubsub-default.
+    Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration acl-pubsub-default.
     """
     ALLCHANNELS = "allchannels"
     RESETCHANNELS = "resetchannels"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:RedisRedisMaxmemoryPolicy")
-class RedisRedisMaxmemoryPolicy(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:RedisAdvancedConfigRedisMaxmemoryPolicy")
+class RedisAdvancedConfigRedisMaxmemoryPolicy(_builtins.str, Enum):
     """
-    A string specifying the desired eviction policy for the Redis cluster.
+    A string specifying the desired eviction policy for the Caching cluster.
+
+    - `noeviction`: Don't evict any data, returns error when memory limit is reached.
+    - `allkeys-lru:` Evict any key, least recently used (LRU) first.
+    - `allkeys-random`: Evict keys in a random order.
+    - `volatile-lru`: Evict keys with expiration only, least recently used (LRU) first.
+    - `volatile-random`: Evict keys with expiration only in a random order.
+    - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+    """
+    NOEVICTION = "noeviction"
+    ALLKEYS_LRU = "allkeys-lru"
+    ALLKEYS_RANDOM = "allkeys-random"
+    VOLATILE_LRU = "volatile-lru"
+    VOLATILE_RANDOM = "volatile-random"
+    VOLATILE_TTL = "volatile-ttl"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:RedisAdvancedConfigRedisPersistence")
+class RedisAdvancedConfigRedisPersistence(_builtins.str, Enum):
+    """
+    Creates an RDB dump of the database every 10 minutes that can be used  to recover data after a node crash. The database does not create the  dump if no keys have changed since the last dump. When set to `off`,  the database cannot fork services, and data can be lost if a service  is restarted or powered off. DigitalOcean Managed Caching databases  do not support the Append Only File (AOF) persistence method.
+    """
+    OFF = "off"
+    RDB = "rdb"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:RsyslogLogsinkFormat")
+class RsyslogLogsinkFormat(_builtins.str, Enum):
+    """
+    Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424` (current syslog message format) or custom
+    """
+    RFC5424 = "rfc5424"
+    RFC3164 = "rfc3164"
+    CUSTOM = "custom"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:Status")
+class Status(_builtins.str, Enum):
+    """
+    The current status of the migration.
+    """
+    RUNNING = "running"
+    SYNCING = "syncing"
+    CANCELED = "canceled"
+    ERROR = "error"
+    DONE = "done"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:UserSettingsAclItemPropertiesPermission")
+class UserSettingsAclItemPropertiesPermission(_builtins.str, Enum):
+    """
+    Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
+    """
+    ADMIN = "admin"
+    CONSUME = "consume"
+    PRODUCE = "produce"
+    PRODUCECONSUME = "produceconsume"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:UserSettingsMongoUserSettingsPropertiesRole")
+class UserSettingsMongoUserSettingsPropertiesRole(_builtins.str, Enum):
+    """
+    The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
+    """
+    READ_ONLY = "readOnly"
+    READ_WRITE = "readWrite"
+    DB_ADMIN = "dbAdmin"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:UserSettingsOpensearchAclItemPropertiesPermission")
+class UserSettingsOpensearchAclItemPropertiesPermission(_builtins.str, Enum):
+    """
+    Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
+    """
+    DENY = "deny"
+    ADMIN = "admin"
+    READ = "read"
+    READWRITE = "readwrite"
+    WRITE = "write"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:ValkeyAdvancedConfigValkeyAclChannelsDefault")
+class ValkeyAdvancedConfigValkeyAclChannelsDefault(_builtins.str, Enum):
+    """
+    Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+    """
+    ALLCHANNELS = "allchannels"
+    RESETCHANNELS = "resetchannels"
+
+
+@pulumi.type_token("digitalocean-native:databases/v2:ValkeyAdvancedConfigValkeyMaxmemoryPolicy")
+class ValkeyAdvancedConfigValkeyMaxmemoryPolicy(_builtins.str, Enum):
+    """
+    A string specifying the desired eviction policy for a Caching or Valkey cluster.
 
     - `noeviction`: Don't evict any data, returns error when memory limit is reached.
     - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -288,21 +776,10 @@ class RedisRedisMaxmemoryPolicy(_builtins.str, Enum):
     VOLATILE_TTL = "volatile_ttl"
 
 
-@pulumi.type_token("digitalocean-native:databases/v2:RedisRedisPersistence")
-class RedisRedisPersistence(_builtins.str, Enum):
+@pulumi.type_token("digitalocean-native:databases/v2:ValkeyAdvancedConfigValkeyPersistence")
+class ValkeyAdvancedConfigValkeyPersistence(_builtins.str, Enum):
     """
-    When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+    When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
     """
     OFF = "off"
     RDB = "rdb"
-
-
-@pulumi.type_token("digitalocean-native:databases/v2:Status")
-class Status(_builtins.str, Enum):
-    """
-    The current status of the migration.
-    """
-    RUNNING = "running"
-    CANCELED = "canceled"
-    ERROR = "error"
-    DONE = "done"

@@ -10,6 +10,111 @@ export const getMonitoringAlertPolicy: typeof import("./getMonitoringAlertPolicy
 export const getMonitoringAlertPolicyOutput: typeof import("./getMonitoringAlertPolicy").getMonitoringAlertPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["getMonitoringAlertPolicy","getMonitoringAlertPolicyOutput"], () => require("./getMonitoringAlertPolicy"));
 
+export { GetMonitoringAppCPUPercentageMetricArgs, GetMonitoringAppCPUPercentageMetricResult, GetMonitoringAppCPUPercentageMetricOutputArgs } from "./getMonitoringAppCPUPercentageMetric";
+export const getMonitoringAppCPUPercentageMetric: typeof import("./getMonitoringAppCPUPercentageMetric").getMonitoringAppCPUPercentageMetric = null as any;
+export const getMonitoringAppCPUPercentageMetricOutput: typeof import("./getMonitoringAppCPUPercentageMetric").getMonitoringAppCPUPercentageMetricOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringAppCPUPercentageMetric","getMonitoringAppCPUPercentageMetricOutput"], () => require("./getMonitoringAppCPUPercentageMetric"));
+
+export { GetMonitoringAppMemoryPercentageMetricArgs, GetMonitoringAppMemoryPercentageMetricResult, GetMonitoringAppMemoryPercentageMetricOutputArgs } from "./getMonitoringAppMemoryPercentageMetric";
+export const getMonitoringAppMemoryPercentageMetric: typeof import("./getMonitoringAppMemoryPercentageMetric").getMonitoringAppMemoryPercentageMetric = null as any;
+export const getMonitoringAppMemoryPercentageMetricOutput: typeof import("./getMonitoringAppMemoryPercentageMetric").getMonitoringAppMemoryPercentageMetricOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringAppMemoryPercentageMetric","getMonitoringAppMemoryPercentageMetricOutput"], () => require("./getMonitoringAppMemoryPercentageMetric"));
+
+export { GetMonitoringAppRestartCountMetricsYmlArgs, GetMonitoringAppRestartCountMetricsYmlResult, GetMonitoringAppRestartCountMetricsYmlOutputArgs } from "./getMonitoringAppRestartCountMetricsYml";
+export const getMonitoringAppRestartCountMetricsYml: typeof import("./getMonitoringAppRestartCountMetricsYml").getMonitoringAppRestartCountMetricsYml = null as any;
+export const getMonitoringAppRestartCountMetricsYmlOutput: typeof import("./getMonitoringAppRestartCountMetricsYml").getMonitoringAppRestartCountMetricsYmlOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringAppRestartCountMetricsYml","getMonitoringAppRestartCountMetricsYmlOutput"], () => require("./getMonitoringAppRestartCountMetricsYml"));
+
+export { GetMonitoringDatabaseMysqlCpuUsageArgs, GetMonitoringDatabaseMysqlCpuUsageResult, GetMonitoringDatabaseMysqlCpuUsageOutputArgs } from "./getMonitoringDatabaseMysqlCpuUsage";
+export const getMonitoringDatabaseMysqlCpuUsage: typeof import("./getMonitoringDatabaseMysqlCpuUsage").getMonitoringDatabaseMysqlCpuUsage = null as any;
+export const getMonitoringDatabaseMysqlCpuUsageOutput: typeof import("./getMonitoringDatabaseMysqlCpuUsage").getMonitoringDatabaseMysqlCpuUsageOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlCpuUsage","getMonitoringDatabaseMysqlCpuUsageOutput"], () => require("./getMonitoringDatabaseMysqlCpuUsage"));
+
+export { GetMonitoringDatabaseMysqlDiskUsageArgs, GetMonitoringDatabaseMysqlDiskUsageResult, GetMonitoringDatabaseMysqlDiskUsageOutputArgs } from "./getMonitoringDatabaseMysqlDiskUsage";
+export const getMonitoringDatabaseMysqlDiskUsage: typeof import("./getMonitoringDatabaseMysqlDiskUsage").getMonitoringDatabaseMysqlDiskUsage = null as any;
+export const getMonitoringDatabaseMysqlDiskUsageOutput: typeof import("./getMonitoringDatabaseMysqlDiskUsage").getMonitoringDatabaseMysqlDiskUsageOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlDiskUsage","getMonitoringDatabaseMysqlDiskUsageOutput"], () => require("./getMonitoringDatabaseMysqlDiskUsage"));
+
+export { GetMonitoringDatabaseMysqlIndexVsSequentialReadArgs, GetMonitoringDatabaseMysqlIndexVsSequentialReadResult, GetMonitoringDatabaseMysqlIndexVsSequentialReadOutputArgs } from "./getMonitoringDatabaseMysqlIndexVsSequentialRead";
+export const getMonitoringDatabaseMysqlIndexVsSequentialRead: typeof import("./getMonitoringDatabaseMysqlIndexVsSequentialRead").getMonitoringDatabaseMysqlIndexVsSequentialRead = null as any;
+export const getMonitoringDatabaseMysqlIndexVsSequentialReadOutput: typeof import("./getMonitoringDatabaseMysqlIndexVsSequentialRead").getMonitoringDatabaseMysqlIndexVsSequentialReadOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlIndexVsSequentialRead","getMonitoringDatabaseMysqlIndexVsSequentialReadOutput"], () => require("./getMonitoringDatabaseMysqlIndexVsSequentialRead"));
+
+export { GetMonitoringDatabaseMysqlLoadArgs, GetMonitoringDatabaseMysqlLoadResult, GetMonitoringDatabaseMysqlLoadOutputArgs } from "./getMonitoringDatabaseMysqlLoad";
+export const getMonitoringDatabaseMysqlLoad: typeof import("./getMonitoringDatabaseMysqlLoad").getMonitoringDatabaseMysqlLoad = null as any;
+export const getMonitoringDatabaseMysqlLoadOutput: typeof import("./getMonitoringDatabaseMysqlLoad").getMonitoringDatabaseMysqlLoadOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlLoad","getMonitoringDatabaseMysqlLoadOutput"], () => require("./getMonitoringDatabaseMysqlLoad"));
+
+export { GetMonitoringDatabaseMysqlMemoryUsageArgs, GetMonitoringDatabaseMysqlMemoryUsageResult, GetMonitoringDatabaseMysqlMemoryUsageOutputArgs } from "./getMonitoringDatabaseMysqlMemoryUsage";
+export const getMonitoringDatabaseMysqlMemoryUsage: typeof import("./getMonitoringDatabaseMysqlMemoryUsage").getMonitoringDatabaseMysqlMemoryUsage = null as any;
+export const getMonitoringDatabaseMysqlMemoryUsageOutput: typeof import("./getMonitoringDatabaseMysqlMemoryUsage").getMonitoringDatabaseMysqlMemoryUsageOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlMemoryUsage","getMonitoringDatabaseMysqlMemoryUsageOutput"], () => require("./getMonitoringDatabaseMysqlMemoryUsage"));
+
+export { GetMonitoringDatabaseMysqlOpRateArgs, GetMonitoringDatabaseMysqlOpRateResult, GetMonitoringDatabaseMysqlOpRateOutputArgs } from "./getMonitoringDatabaseMysqlOpRate";
+export const getMonitoringDatabaseMysqlOpRate: typeof import("./getMonitoringDatabaseMysqlOpRate").getMonitoringDatabaseMysqlOpRate = null as any;
+export const getMonitoringDatabaseMysqlOpRateOutput: typeof import("./getMonitoringDatabaseMysqlOpRate").getMonitoringDatabaseMysqlOpRateOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlOpRate","getMonitoringDatabaseMysqlOpRateOutput"], () => require("./getMonitoringDatabaseMysqlOpRate"));
+
+export { GetMonitoringDatabaseMysqlSchemaLatencyArgs, GetMonitoringDatabaseMysqlSchemaLatencyResult, GetMonitoringDatabaseMysqlSchemaLatencyOutputArgs } from "./getMonitoringDatabaseMysqlSchemaLatency";
+export const getMonitoringDatabaseMysqlSchemaLatency: typeof import("./getMonitoringDatabaseMysqlSchemaLatency").getMonitoringDatabaseMysqlSchemaLatency = null as any;
+export const getMonitoringDatabaseMysqlSchemaLatencyOutput: typeof import("./getMonitoringDatabaseMysqlSchemaLatency").getMonitoringDatabaseMysqlSchemaLatencyOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlSchemaLatency","getMonitoringDatabaseMysqlSchemaLatencyOutput"], () => require("./getMonitoringDatabaseMysqlSchemaLatency"));
+
+export { GetMonitoringDatabaseMysqlSchemaThroughputArgs, GetMonitoringDatabaseMysqlSchemaThroughputResult, GetMonitoringDatabaseMysqlSchemaThroughputOutputArgs } from "./getMonitoringDatabaseMysqlSchemaThroughput";
+export const getMonitoringDatabaseMysqlSchemaThroughput: typeof import("./getMonitoringDatabaseMysqlSchemaThroughput").getMonitoringDatabaseMysqlSchemaThroughput = null as any;
+export const getMonitoringDatabaseMysqlSchemaThroughputOutput: typeof import("./getMonitoringDatabaseMysqlSchemaThroughput").getMonitoringDatabaseMysqlSchemaThroughputOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlSchemaThroughput","getMonitoringDatabaseMysqlSchemaThroughputOutput"], () => require("./getMonitoringDatabaseMysqlSchemaThroughput"));
+
+export { GetMonitoringDatabaseMysqlThreadsActiveArgs, GetMonitoringDatabaseMysqlThreadsActiveResult, GetMonitoringDatabaseMysqlThreadsActiveOutputArgs } from "./getMonitoringDatabaseMysqlThreadsActive";
+export const getMonitoringDatabaseMysqlThreadsActive: typeof import("./getMonitoringDatabaseMysqlThreadsActive").getMonitoringDatabaseMysqlThreadsActive = null as any;
+export const getMonitoringDatabaseMysqlThreadsActiveOutput: typeof import("./getMonitoringDatabaseMysqlThreadsActive").getMonitoringDatabaseMysqlThreadsActiveOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlThreadsActive","getMonitoringDatabaseMysqlThreadsActiveOutput"], () => require("./getMonitoringDatabaseMysqlThreadsActive"));
+
+export { GetMonitoringDatabaseMysqlThreadsConnectedArgs, GetMonitoringDatabaseMysqlThreadsConnectedResult, GetMonitoringDatabaseMysqlThreadsConnectedOutputArgs } from "./getMonitoringDatabaseMysqlThreadsConnected";
+export const getMonitoringDatabaseMysqlThreadsConnected: typeof import("./getMonitoringDatabaseMysqlThreadsConnected").getMonitoringDatabaseMysqlThreadsConnected = null as any;
+export const getMonitoringDatabaseMysqlThreadsConnectedOutput: typeof import("./getMonitoringDatabaseMysqlThreadsConnected").getMonitoringDatabaseMysqlThreadsConnectedOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlThreadsConnected","getMonitoringDatabaseMysqlThreadsConnectedOutput"], () => require("./getMonitoringDatabaseMysqlThreadsConnected"));
+
+export { GetMonitoringDatabaseMysqlThreadsCreatedRateArgs, GetMonitoringDatabaseMysqlThreadsCreatedRateResult, GetMonitoringDatabaseMysqlThreadsCreatedRateOutputArgs } from "./getMonitoringDatabaseMysqlThreadsCreatedRate";
+export const getMonitoringDatabaseMysqlThreadsCreatedRate: typeof import("./getMonitoringDatabaseMysqlThreadsCreatedRate").getMonitoringDatabaseMysqlThreadsCreatedRate = null as any;
+export const getMonitoringDatabaseMysqlThreadsCreatedRateOutput: typeof import("./getMonitoringDatabaseMysqlThreadsCreatedRate").getMonitoringDatabaseMysqlThreadsCreatedRateOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDatabaseMysqlThreadsCreatedRate","getMonitoringDatabaseMysqlThreadsCreatedRateOutput"], () => require("./getMonitoringDatabaseMysqlThreadsCreatedRate"));
+
+export { GetMonitoringDestinationArgs, GetMonitoringDestinationResult, GetMonitoringDestinationOutputArgs } from "./getMonitoringDestination";
+export const getMonitoringDestination: typeof import("./getMonitoringDestination").getMonitoringDestination = null as any;
+export const getMonitoringDestinationOutput: typeof import("./getMonitoringDestination").getMonitoringDestinationOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDestination","getMonitoringDestinationOutput"], () => require("./getMonitoringDestination"));
+
+export { GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlArgs, GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlResult, GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlOutputArgs } from "./getMonitoringDropletAutoscaleCurrentCpuUtilizationYml";
+export const getMonitoringDropletAutoscaleCurrentCpuUtilizationYml: typeof import("./getMonitoringDropletAutoscaleCurrentCpuUtilizationYml").getMonitoringDropletAutoscaleCurrentCpuUtilizationYml = null as any;
+export const getMonitoringDropletAutoscaleCurrentCpuUtilizationYmlOutput: typeof import("./getMonitoringDropletAutoscaleCurrentCpuUtilizationYml").getMonitoringDropletAutoscaleCurrentCpuUtilizationYmlOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDropletAutoscaleCurrentCpuUtilizationYml","getMonitoringDropletAutoscaleCurrentCpuUtilizationYmlOutput"], () => require("./getMonitoringDropletAutoscaleCurrentCpuUtilizationYml"));
+
+export { GetMonitoringDropletAutoscaleCurrentInstanceArgs, GetMonitoringDropletAutoscaleCurrentInstanceResult, GetMonitoringDropletAutoscaleCurrentInstanceOutputArgs } from "./getMonitoringDropletAutoscaleCurrentInstance";
+export const getMonitoringDropletAutoscaleCurrentInstance: typeof import("./getMonitoringDropletAutoscaleCurrentInstance").getMonitoringDropletAutoscaleCurrentInstance = null as any;
+export const getMonitoringDropletAutoscaleCurrentInstanceOutput: typeof import("./getMonitoringDropletAutoscaleCurrentInstance").getMonitoringDropletAutoscaleCurrentInstanceOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDropletAutoscaleCurrentInstance","getMonitoringDropletAutoscaleCurrentInstanceOutput"], () => require("./getMonitoringDropletAutoscaleCurrentInstance"));
+
+export { GetMonitoringDropletAutoscaleCurrentMemoryUtilizationArgs, GetMonitoringDropletAutoscaleCurrentMemoryUtilizationResult, GetMonitoringDropletAutoscaleCurrentMemoryUtilizationOutputArgs } from "./getMonitoringDropletAutoscaleCurrentMemoryUtilization";
+export const getMonitoringDropletAutoscaleCurrentMemoryUtilization: typeof import("./getMonitoringDropletAutoscaleCurrentMemoryUtilization").getMonitoringDropletAutoscaleCurrentMemoryUtilization = null as any;
+export const getMonitoringDropletAutoscaleCurrentMemoryUtilizationOutput: typeof import("./getMonitoringDropletAutoscaleCurrentMemoryUtilization").getMonitoringDropletAutoscaleCurrentMemoryUtilizationOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDropletAutoscaleCurrentMemoryUtilization","getMonitoringDropletAutoscaleCurrentMemoryUtilizationOutput"], () => require("./getMonitoringDropletAutoscaleCurrentMemoryUtilization"));
+
+export { GetMonitoringDropletAutoscaleTarCpuUtilizationArgs, GetMonitoringDropletAutoscaleTarCpuUtilizationResult, GetMonitoringDropletAutoscaleTarCpuUtilizationOutputArgs } from "./getMonitoringDropletAutoscaleTarCpuUtilization";
+export const getMonitoringDropletAutoscaleTarCpuUtilization: typeof import("./getMonitoringDropletAutoscaleTarCpuUtilization").getMonitoringDropletAutoscaleTarCpuUtilization = null as any;
+export const getMonitoringDropletAutoscaleTarCpuUtilizationOutput: typeof import("./getMonitoringDropletAutoscaleTarCpuUtilization").getMonitoringDropletAutoscaleTarCpuUtilizationOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDropletAutoscaleTarCpuUtilization","getMonitoringDropletAutoscaleTarCpuUtilizationOutput"], () => require("./getMonitoringDropletAutoscaleTarCpuUtilization"));
+
+export { GetMonitoringDropletAutoscaleTarInstanceArgs, GetMonitoringDropletAutoscaleTarInstanceResult, GetMonitoringDropletAutoscaleTarInstanceOutputArgs } from "./getMonitoringDropletAutoscaleTarInstance";
+export const getMonitoringDropletAutoscaleTarInstance: typeof import("./getMonitoringDropletAutoscaleTarInstance").getMonitoringDropletAutoscaleTarInstance = null as any;
+export const getMonitoringDropletAutoscaleTarInstanceOutput: typeof import("./getMonitoringDropletAutoscaleTarInstance").getMonitoringDropletAutoscaleTarInstanceOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDropletAutoscaleTarInstance","getMonitoringDropletAutoscaleTarInstanceOutput"], () => require("./getMonitoringDropletAutoscaleTarInstance"));
+
+export { GetMonitoringDropletAutoscaleTarMemoryUtilizationArgs, GetMonitoringDropletAutoscaleTarMemoryUtilizationResult, GetMonitoringDropletAutoscaleTarMemoryUtilizationOutputArgs } from "./getMonitoringDropletAutoscaleTarMemoryUtilization";
+export const getMonitoringDropletAutoscaleTarMemoryUtilization: typeof import("./getMonitoringDropletAutoscaleTarMemoryUtilization").getMonitoringDropletAutoscaleTarMemoryUtilization = null as any;
+export const getMonitoringDropletAutoscaleTarMemoryUtilizationOutput: typeof import("./getMonitoringDropletAutoscaleTarMemoryUtilization").getMonitoringDropletAutoscaleTarMemoryUtilizationOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringDropletAutoscaleTarMemoryUtilization","getMonitoringDropletAutoscaleTarMemoryUtilizationOutput"], () => require("./getMonitoringDropletAutoscaleTarMemoryUtilization"));
+
 export { GetMonitoringDropletBandwidthMetricArgs, GetMonitoringDropletBandwidthMetricResult, GetMonitoringDropletBandwidthMetricOutputArgs } from "./getMonitoringDropletBandwidthMetric";
 export const getMonitoringDropletBandwidthMetric: typeof import("./getMonitoringDropletBandwidthMetric").getMonitoringDropletBandwidthMetric = null as any;
 export const getMonitoringDropletBandwidthMetricOutput: typeof import("./getMonitoringDropletBandwidthMetric").getMonitoringDropletBandwidthMetricOutput = null as any;
@@ -65,15 +170,180 @@ export const getMonitoringDropletMemoryTotalMetric: typeof import("./getMonitori
 export const getMonitoringDropletMemoryTotalMetricOutput: typeof import("./getMonitoringDropletMemoryTotalMetric").getMonitoringDropletMemoryTotalMetricOutput = null as any;
 utilities.lazyLoad(exports, ["getMonitoringDropletMemoryTotalMetric","getMonitoringDropletMemoryTotalMetricOutput"], () => require("./getMonitoringDropletMemoryTotalMetric"));
 
+export { GetMonitoringLbDropletsConnectionArgs, GetMonitoringLbDropletsConnectionResult, GetMonitoringLbDropletsConnectionOutputArgs } from "./getMonitoringLbDropletsConnection";
+export const getMonitoringLbDropletsConnection: typeof import("./getMonitoringLbDropletsConnection").getMonitoringLbDropletsConnection = null as any;
+export const getMonitoringLbDropletsConnectionOutput: typeof import("./getMonitoringLbDropletsConnection").getMonitoringLbDropletsConnectionOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsConnection","getMonitoringLbDropletsConnectionOutput"], () => require("./getMonitoringLbDropletsConnection"));
+
+export { GetMonitoringLbDropletsDowntimeArgs, GetMonitoringLbDropletsDowntimeResult, GetMonitoringLbDropletsDowntimeOutputArgs } from "./getMonitoringLbDropletsDowntime";
+export const getMonitoringLbDropletsDowntime: typeof import("./getMonitoringLbDropletsDowntime").getMonitoringLbDropletsDowntime = null as any;
+export const getMonitoringLbDropletsDowntimeOutput: typeof import("./getMonitoringLbDropletsDowntime").getMonitoringLbDropletsDowntimeOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsDowntime","getMonitoringLbDropletsDowntimeOutput"], () => require("./getMonitoringLbDropletsDowntime"));
+
+export { GetMonitoringLbDropletsHealthCheckArgs, GetMonitoringLbDropletsHealthCheckResult, GetMonitoringLbDropletsHealthCheckOutputArgs } from "./getMonitoringLbDropletsHealthCheck";
+export const getMonitoringLbDropletsHealthCheck: typeof import("./getMonitoringLbDropletsHealthCheck").getMonitoringLbDropletsHealthCheck = null as any;
+export const getMonitoringLbDropletsHealthCheckOutput: typeof import("./getMonitoringLbDropletsHealthCheck").getMonitoringLbDropletsHealthCheckOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHealthCheck","getMonitoringLbDropletsHealthCheckOutput"], () => require("./getMonitoringLbDropletsHealthCheck"));
+
+export { GetMonitoringLbDropletsHttpResponseArgs, GetMonitoringLbDropletsHttpResponseResult, GetMonitoringLbDropletsHttpResponseOutputArgs } from "./getMonitoringLbDropletsHttpResponse";
+export const getMonitoringLbDropletsHttpResponse: typeof import("./getMonitoringLbDropletsHttpResponse").getMonitoringLbDropletsHttpResponse = null as any;
+export const getMonitoringLbDropletsHttpResponseOutput: typeof import("./getMonitoringLbDropletsHttpResponse").getMonitoringLbDropletsHttpResponseOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpResponse","getMonitoringLbDropletsHttpResponseOutput"], () => require("./getMonitoringLbDropletsHttpResponse"));
+
+export { GetMonitoringLbDropletsHttpResponseTime50pArgs, GetMonitoringLbDropletsHttpResponseTime50pResult, GetMonitoringLbDropletsHttpResponseTime50pOutputArgs } from "./getMonitoringLbDropletsHttpResponseTime50p";
+export const getMonitoringLbDropletsHttpResponseTime50p: typeof import("./getMonitoringLbDropletsHttpResponseTime50p").getMonitoringLbDropletsHttpResponseTime50p = null as any;
+export const getMonitoringLbDropletsHttpResponseTime50pOutput: typeof import("./getMonitoringLbDropletsHttpResponseTime50p").getMonitoringLbDropletsHttpResponseTime50pOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpResponseTime50p","getMonitoringLbDropletsHttpResponseTime50pOutput"], () => require("./getMonitoringLbDropletsHttpResponseTime50p"));
+
+export { GetMonitoringLbDropletsHttpResponseTime95pArgs, GetMonitoringLbDropletsHttpResponseTime95pResult, GetMonitoringLbDropletsHttpResponseTime95pOutputArgs } from "./getMonitoringLbDropletsHttpResponseTime95p";
+export const getMonitoringLbDropletsHttpResponseTime95p: typeof import("./getMonitoringLbDropletsHttpResponseTime95p").getMonitoringLbDropletsHttpResponseTime95p = null as any;
+export const getMonitoringLbDropletsHttpResponseTime95pOutput: typeof import("./getMonitoringLbDropletsHttpResponseTime95p").getMonitoringLbDropletsHttpResponseTime95pOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpResponseTime95p","getMonitoringLbDropletsHttpResponseTime95pOutput"], () => require("./getMonitoringLbDropletsHttpResponseTime95p"));
+
+export { GetMonitoringLbDropletsHttpResponseTime99pArgs, GetMonitoringLbDropletsHttpResponseTime99pResult, GetMonitoringLbDropletsHttpResponseTime99pOutputArgs } from "./getMonitoringLbDropletsHttpResponseTime99p";
+export const getMonitoringLbDropletsHttpResponseTime99p: typeof import("./getMonitoringLbDropletsHttpResponseTime99p").getMonitoringLbDropletsHttpResponseTime99p = null as any;
+export const getMonitoringLbDropletsHttpResponseTime99pOutput: typeof import("./getMonitoringLbDropletsHttpResponseTime99p").getMonitoringLbDropletsHttpResponseTime99pOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpResponseTime99p","getMonitoringLbDropletsHttpResponseTime99pOutput"], () => require("./getMonitoringLbDropletsHttpResponseTime99p"));
+
+export { GetMonitoringLbDropletsHttpResponseTimeAvgArgs, GetMonitoringLbDropletsHttpResponseTimeAvgResult, GetMonitoringLbDropletsHttpResponseTimeAvgOutputArgs } from "./getMonitoringLbDropletsHttpResponseTimeAvg";
+export const getMonitoringLbDropletsHttpResponseTimeAvg: typeof import("./getMonitoringLbDropletsHttpResponseTimeAvg").getMonitoringLbDropletsHttpResponseTimeAvg = null as any;
+export const getMonitoringLbDropletsHttpResponseTimeAvgOutput: typeof import("./getMonitoringLbDropletsHttpResponseTimeAvg").getMonitoringLbDropletsHttpResponseTimeAvgOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpResponseTimeAvg","getMonitoringLbDropletsHttpResponseTimeAvgOutput"], () => require("./getMonitoringLbDropletsHttpResponseTimeAvg"));
+
+export { GetMonitoringLbDropletsHttpSessionDuration50pArgs, GetMonitoringLbDropletsHttpSessionDuration50pResult, GetMonitoringLbDropletsHttpSessionDuration50pOutputArgs } from "./getMonitoringLbDropletsHttpSessionDuration50p";
+export const getMonitoringLbDropletsHttpSessionDuration50p: typeof import("./getMonitoringLbDropletsHttpSessionDuration50p").getMonitoringLbDropletsHttpSessionDuration50p = null as any;
+export const getMonitoringLbDropletsHttpSessionDuration50pOutput: typeof import("./getMonitoringLbDropletsHttpSessionDuration50p").getMonitoringLbDropletsHttpSessionDuration50pOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpSessionDuration50p","getMonitoringLbDropletsHttpSessionDuration50pOutput"], () => require("./getMonitoringLbDropletsHttpSessionDuration50p"));
+
+export { GetMonitoringLbDropletsHttpSessionDuration95pArgs, GetMonitoringLbDropletsHttpSessionDuration95pResult, GetMonitoringLbDropletsHttpSessionDuration95pOutputArgs } from "./getMonitoringLbDropletsHttpSessionDuration95p";
+export const getMonitoringLbDropletsHttpSessionDuration95p: typeof import("./getMonitoringLbDropletsHttpSessionDuration95p").getMonitoringLbDropletsHttpSessionDuration95p = null as any;
+export const getMonitoringLbDropletsHttpSessionDuration95pOutput: typeof import("./getMonitoringLbDropletsHttpSessionDuration95p").getMonitoringLbDropletsHttpSessionDuration95pOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpSessionDuration95p","getMonitoringLbDropletsHttpSessionDuration95pOutput"], () => require("./getMonitoringLbDropletsHttpSessionDuration95p"));
+
+export { GetMonitoringLbDropletsHttpSessionDurationAvgArgs, GetMonitoringLbDropletsHttpSessionDurationAvgResult, GetMonitoringLbDropletsHttpSessionDurationAvgOutputArgs } from "./getMonitoringLbDropletsHttpSessionDurationAvg";
+export const getMonitoringLbDropletsHttpSessionDurationAvg: typeof import("./getMonitoringLbDropletsHttpSessionDurationAvg").getMonitoringLbDropletsHttpSessionDurationAvg = null as any;
+export const getMonitoringLbDropletsHttpSessionDurationAvgOutput: typeof import("./getMonitoringLbDropletsHttpSessionDurationAvg").getMonitoringLbDropletsHttpSessionDurationAvgOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsHttpSessionDurationAvg","getMonitoringLbDropletsHttpSessionDurationAvgOutput"], () => require("./getMonitoringLbDropletsHttpSessionDurationAvg"));
+
+export { GetMonitoringLbDropletsQueueSizeArgs, GetMonitoringLbDropletsQueueSizeResult, GetMonitoringLbDropletsQueueSizeOutputArgs } from "./getMonitoringLbDropletsQueueSize";
+export const getMonitoringLbDropletsQueueSize: typeof import("./getMonitoringLbDropletsQueueSize").getMonitoringLbDropletsQueueSize = null as any;
+export const getMonitoringLbDropletsQueueSizeOutput: typeof import("./getMonitoringLbDropletsQueueSize").getMonitoringLbDropletsQueueSizeOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbDropletsQueueSize","getMonitoringLbDropletsQueueSizeOutput"], () => require("./getMonitoringLbDropletsQueueSize"));
+
+export { GetMonitoringLbFrontendConnectionsCurrentArgs, GetMonitoringLbFrontendConnectionsCurrentResult, GetMonitoringLbFrontendConnectionsCurrentOutputArgs } from "./getMonitoringLbFrontendConnectionsCurrent";
+export const getMonitoringLbFrontendConnectionsCurrent: typeof import("./getMonitoringLbFrontendConnectionsCurrent").getMonitoringLbFrontendConnectionsCurrent = null as any;
+export const getMonitoringLbFrontendConnectionsCurrentOutput: typeof import("./getMonitoringLbFrontendConnectionsCurrent").getMonitoringLbFrontendConnectionsCurrentOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendConnectionsCurrent","getMonitoringLbFrontendConnectionsCurrentOutput"], () => require("./getMonitoringLbFrontendConnectionsCurrent"));
+
+export { GetMonitoringLbFrontendConnectionsLimitArgs, GetMonitoringLbFrontendConnectionsLimitResult, GetMonitoringLbFrontendConnectionsLimitOutputArgs } from "./getMonitoringLbFrontendConnectionsLimit";
+export const getMonitoringLbFrontendConnectionsLimit: typeof import("./getMonitoringLbFrontendConnectionsLimit").getMonitoringLbFrontendConnectionsLimit = null as any;
+export const getMonitoringLbFrontendConnectionsLimitOutput: typeof import("./getMonitoringLbFrontendConnectionsLimit").getMonitoringLbFrontendConnectionsLimitOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendConnectionsLimit","getMonitoringLbFrontendConnectionsLimitOutput"], () => require("./getMonitoringLbFrontendConnectionsLimit"));
+
+export { GetMonitoringLbFrontendCpuUtilizationArgs, GetMonitoringLbFrontendCpuUtilizationResult, GetMonitoringLbFrontendCpuUtilizationOutputArgs } from "./getMonitoringLbFrontendCpuUtilization";
+export const getMonitoringLbFrontendCpuUtilization: typeof import("./getMonitoringLbFrontendCpuUtilization").getMonitoringLbFrontendCpuUtilization = null as any;
+export const getMonitoringLbFrontendCpuUtilizationOutput: typeof import("./getMonitoringLbFrontendCpuUtilization").getMonitoringLbFrontendCpuUtilizationOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendCpuUtilization","getMonitoringLbFrontendCpuUtilizationOutput"], () => require("./getMonitoringLbFrontendCpuUtilization"));
+
+export { GetMonitoringLbFrontendFirewallDroppedByteArgs, GetMonitoringLbFrontendFirewallDroppedByteResult, GetMonitoringLbFrontendFirewallDroppedByteOutputArgs } from "./getMonitoringLbFrontendFirewallDroppedByte";
+export const getMonitoringLbFrontendFirewallDroppedByte: typeof import("./getMonitoringLbFrontendFirewallDroppedByte").getMonitoringLbFrontendFirewallDroppedByte = null as any;
+export const getMonitoringLbFrontendFirewallDroppedByteOutput: typeof import("./getMonitoringLbFrontendFirewallDroppedByte").getMonitoringLbFrontendFirewallDroppedByteOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendFirewallDroppedByte","getMonitoringLbFrontendFirewallDroppedByteOutput"], () => require("./getMonitoringLbFrontendFirewallDroppedByte"));
+
+export { GetMonitoringLbFrontendFirewallDroppedPacketArgs, GetMonitoringLbFrontendFirewallDroppedPacketResult, GetMonitoringLbFrontendFirewallDroppedPacketOutputArgs } from "./getMonitoringLbFrontendFirewallDroppedPacket";
+export const getMonitoringLbFrontendFirewallDroppedPacket: typeof import("./getMonitoringLbFrontendFirewallDroppedPacket").getMonitoringLbFrontendFirewallDroppedPacket = null as any;
+export const getMonitoringLbFrontendFirewallDroppedPacketOutput: typeof import("./getMonitoringLbFrontendFirewallDroppedPacket").getMonitoringLbFrontendFirewallDroppedPacketOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendFirewallDroppedPacket","getMonitoringLbFrontendFirewallDroppedPacketOutput"], () => require("./getMonitoringLbFrontendFirewallDroppedPacket"));
+
+export { GetMonitoringLbFrontendHttpRequestsPerSecondArgs, GetMonitoringLbFrontendHttpRequestsPerSecondResult, GetMonitoringLbFrontendHttpRequestsPerSecondOutputArgs } from "./getMonitoringLbFrontendHttpRequestsPerSecond";
+export const getMonitoringLbFrontendHttpRequestsPerSecond: typeof import("./getMonitoringLbFrontendHttpRequestsPerSecond").getMonitoringLbFrontendHttpRequestsPerSecond = null as any;
+export const getMonitoringLbFrontendHttpRequestsPerSecondOutput: typeof import("./getMonitoringLbFrontendHttpRequestsPerSecond").getMonitoringLbFrontendHttpRequestsPerSecondOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendHttpRequestsPerSecond","getMonitoringLbFrontendHttpRequestsPerSecondOutput"], () => require("./getMonitoringLbFrontendHttpRequestsPerSecond"));
+
+export { GetMonitoringLbFrontendHttpResponseArgs, GetMonitoringLbFrontendHttpResponseResult, GetMonitoringLbFrontendHttpResponseOutputArgs } from "./getMonitoringLbFrontendHttpResponse";
+export const getMonitoringLbFrontendHttpResponse: typeof import("./getMonitoringLbFrontendHttpResponse").getMonitoringLbFrontendHttpResponse = null as any;
+export const getMonitoringLbFrontendHttpResponseOutput: typeof import("./getMonitoringLbFrontendHttpResponse").getMonitoringLbFrontendHttpResponseOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendHttpResponse","getMonitoringLbFrontendHttpResponseOutput"], () => require("./getMonitoringLbFrontendHttpResponse"));
+
+export { GetMonitoringLbFrontendNetworkThroughputHttpArgs, GetMonitoringLbFrontendNetworkThroughputHttpResult, GetMonitoringLbFrontendNetworkThroughputHttpOutputArgs } from "./getMonitoringLbFrontendNetworkThroughputHttp";
+export const getMonitoringLbFrontendNetworkThroughputHttp: typeof import("./getMonitoringLbFrontendNetworkThroughputHttp").getMonitoringLbFrontendNetworkThroughputHttp = null as any;
+export const getMonitoringLbFrontendNetworkThroughputHttpOutput: typeof import("./getMonitoringLbFrontendNetworkThroughputHttp").getMonitoringLbFrontendNetworkThroughputHttpOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendNetworkThroughputHttp","getMonitoringLbFrontendNetworkThroughputHttpOutput"], () => require("./getMonitoringLbFrontendNetworkThroughputHttp"));
+
+export { GetMonitoringLbFrontendNetworkThroughputTcpArgs, GetMonitoringLbFrontendNetworkThroughputTcpResult, GetMonitoringLbFrontendNetworkThroughputTcpOutputArgs } from "./getMonitoringLbFrontendNetworkThroughputTcp";
+export const getMonitoringLbFrontendNetworkThroughputTcp: typeof import("./getMonitoringLbFrontendNetworkThroughputTcp").getMonitoringLbFrontendNetworkThroughputTcp = null as any;
+export const getMonitoringLbFrontendNetworkThroughputTcpOutput: typeof import("./getMonitoringLbFrontendNetworkThroughputTcp").getMonitoringLbFrontendNetworkThroughputTcpOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendNetworkThroughputTcp","getMonitoringLbFrontendNetworkThroughputTcpOutput"], () => require("./getMonitoringLbFrontendNetworkThroughputTcp"));
+
+export { GetMonitoringLbFrontendNetworkThroughputUdpArgs, GetMonitoringLbFrontendNetworkThroughputUdpResult, GetMonitoringLbFrontendNetworkThroughputUdpOutputArgs } from "./getMonitoringLbFrontendNetworkThroughputUdp";
+export const getMonitoringLbFrontendNetworkThroughputUdp: typeof import("./getMonitoringLbFrontendNetworkThroughputUdp").getMonitoringLbFrontendNetworkThroughputUdp = null as any;
+export const getMonitoringLbFrontendNetworkThroughputUdpOutput: typeof import("./getMonitoringLbFrontendNetworkThroughputUdp").getMonitoringLbFrontendNetworkThroughputUdpOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendNetworkThroughputUdp","getMonitoringLbFrontendNetworkThroughputUdpOutput"], () => require("./getMonitoringLbFrontendNetworkThroughputUdp"));
+
+export { GetMonitoringLbFrontendNlbTcpNetworkThroughputArgs, GetMonitoringLbFrontendNlbTcpNetworkThroughputResult, GetMonitoringLbFrontendNlbTcpNetworkThroughputOutputArgs } from "./getMonitoringLbFrontendNlbTcpNetworkThroughput";
+export const getMonitoringLbFrontendNlbTcpNetworkThroughput: typeof import("./getMonitoringLbFrontendNlbTcpNetworkThroughput").getMonitoringLbFrontendNlbTcpNetworkThroughput = null as any;
+export const getMonitoringLbFrontendNlbTcpNetworkThroughputOutput: typeof import("./getMonitoringLbFrontendNlbTcpNetworkThroughput").getMonitoringLbFrontendNlbTcpNetworkThroughputOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendNlbTcpNetworkThroughput","getMonitoringLbFrontendNlbTcpNetworkThroughputOutput"], () => require("./getMonitoringLbFrontendNlbTcpNetworkThroughput"));
+
+export { GetMonitoringLbFrontendNlbUdpNetworkThroughputArgs, GetMonitoringLbFrontendNlbUdpNetworkThroughputResult, GetMonitoringLbFrontendNlbUdpNetworkThroughputOutputArgs } from "./getMonitoringLbFrontendNlbUdpNetworkThroughput";
+export const getMonitoringLbFrontendNlbUdpNetworkThroughput: typeof import("./getMonitoringLbFrontendNlbUdpNetworkThroughput").getMonitoringLbFrontendNlbUdpNetworkThroughput = null as any;
+export const getMonitoringLbFrontendNlbUdpNetworkThroughputOutput: typeof import("./getMonitoringLbFrontendNlbUdpNetworkThroughput").getMonitoringLbFrontendNlbUdpNetworkThroughputOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendNlbUdpNetworkThroughput","getMonitoringLbFrontendNlbUdpNetworkThroughputOutput"], () => require("./getMonitoringLbFrontendNlbUdpNetworkThroughput"));
+
+export { GetMonitoringLbFrontendTlsConnectionsCurrentArgs, GetMonitoringLbFrontendTlsConnectionsCurrentResult, GetMonitoringLbFrontendTlsConnectionsCurrentOutputArgs } from "./getMonitoringLbFrontendTlsConnectionsCurrent";
+export const getMonitoringLbFrontendTlsConnectionsCurrent: typeof import("./getMonitoringLbFrontendTlsConnectionsCurrent").getMonitoringLbFrontendTlsConnectionsCurrent = null as any;
+export const getMonitoringLbFrontendTlsConnectionsCurrentOutput: typeof import("./getMonitoringLbFrontendTlsConnectionsCurrent").getMonitoringLbFrontendTlsConnectionsCurrentOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendTlsConnectionsCurrent","getMonitoringLbFrontendTlsConnectionsCurrentOutput"], () => require("./getMonitoringLbFrontendTlsConnectionsCurrent"));
+
+export { GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitArgs, GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitResult, GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitOutputArgs } from "./getMonitoringLbFrontendTlsConnectionsExceedingRateLimit";
+export const getMonitoringLbFrontendTlsConnectionsExceedingRateLimit: typeof import("./getMonitoringLbFrontendTlsConnectionsExceedingRateLimit").getMonitoringLbFrontendTlsConnectionsExceedingRateLimit = null as any;
+export const getMonitoringLbFrontendTlsConnectionsExceedingRateLimitOutput: typeof import("./getMonitoringLbFrontendTlsConnectionsExceedingRateLimit").getMonitoringLbFrontendTlsConnectionsExceedingRateLimitOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendTlsConnectionsExceedingRateLimit","getMonitoringLbFrontendTlsConnectionsExceedingRateLimitOutput"], () => require("./getMonitoringLbFrontendTlsConnectionsExceedingRateLimit"));
+
+export { GetMonitoringLbFrontendTlsConnectionsLimitArgs, GetMonitoringLbFrontendTlsConnectionsLimitResult, GetMonitoringLbFrontendTlsConnectionsLimitOutputArgs } from "./getMonitoringLbFrontendTlsConnectionsLimit";
+export const getMonitoringLbFrontendTlsConnectionsLimit: typeof import("./getMonitoringLbFrontendTlsConnectionsLimit").getMonitoringLbFrontendTlsConnectionsLimit = null as any;
+export const getMonitoringLbFrontendTlsConnectionsLimitOutput: typeof import("./getMonitoringLbFrontendTlsConnectionsLimit").getMonitoringLbFrontendTlsConnectionsLimitOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringLbFrontendTlsConnectionsLimit","getMonitoringLbFrontendTlsConnectionsLimitOutput"], () => require("./getMonitoringLbFrontendTlsConnectionsLimit"));
+
+export { GetMonitoringSinkArgs, GetMonitoringSinkResult, GetMonitoringSinkOutputArgs } from "./getMonitoringSink";
+export const getMonitoringSink: typeof import("./getMonitoringSink").getMonitoringSink = null as any;
+export const getMonitoringSinkOutput: typeof import("./getMonitoringSink").getMonitoringSinkOutput = null as any;
+utilities.lazyLoad(exports, ["getMonitoringSink","getMonitoringSinkOutput"], () => require("./getMonitoringSink"));
+
 export { ListMonitoringAlertPolicyArgs, ListMonitoringAlertPolicyResult, ListMonitoringAlertPolicyOutputArgs } from "./listMonitoringAlertPolicy";
 export const listMonitoringAlertPolicy: typeof import("./listMonitoringAlertPolicy").listMonitoringAlertPolicy = null as any;
 export const listMonitoringAlertPolicyOutput: typeof import("./listMonitoringAlertPolicy").listMonitoringAlertPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["listMonitoringAlertPolicy","listMonitoringAlertPolicyOutput"], () => require("./listMonitoringAlertPolicy"));
 
+export { ListMonitoringDestinationsArgs, ListMonitoringDestinationsResult, ListMonitoringDestinationsOutputArgs } from "./listMonitoringDestinations";
+export const listMonitoringDestinations: typeof import("./listMonitoringDestinations").listMonitoringDestinations = null as any;
+export const listMonitoringDestinationsOutput: typeof import("./listMonitoringDestinations").listMonitoringDestinationsOutput = null as any;
+utilities.lazyLoad(exports, ["listMonitoringDestinations","listMonitoringDestinationsOutput"], () => require("./listMonitoringDestinations"));
+
+export { ListMonitoringSinksArgs, ListMonitoringSinksResult, ListMonitoringSinksOutputArgs } from "./listMonitoringSinks";
+export const listMonitoringSinks: typeof import("./listMonitoringSinks").listMonitoringSinks = null as any;
+export const listMonitoringSinksOutput: typeof import("./listMonitoringSinks").listMonitoringSinksOutput = null as any;
+utilities.lazyLoad(exports, ["listMonitoringSinks","listMonitoringSinksOutput"], () => require("./listMonitoringSinks"));
+
 export { MonitoringAlertPolicyArgs } from "./monitoringAlertPolicy";
 export type MonitoringAlertPolicy = import("./monitoringAlertPolicy").MonitoringAlertPolicy;
 export const MonitoringAlertPolicy: typeof import("./monitoringAlertPolicy").MonitoringAlertPolicy = null as any;
 utilities.lazyLoad(exports, ["MonitoringAlertPolicy"], () => require("./monitoringAlertPolicy"));
+
+export { MonitoringDestinationArgs } from "./monitoringDestination";
+export type MonitoringDestination = import("./monitoringDestination").MonitoringDestination;
+export const MonitoringDestination: typeof import("./monitoringDestination").MonitoringDestination = null as any;
+utilities.lazyLoad(exports, ["MonitoringDestination"], () => require("./monitoringDestination"));
+
+export { MonitoringSinkArgs } from "./monitoringSink";
+export type MonitoringSink = import("./monitoringSink").MonitoringSink;
+export const MonitoringSink: typeof import("./monitoringSink").MonitoringSink = null as any;
+utilities.lazyLoad(exports, ["MonitoringSink"], () => require("./monitoringSink"));
+
+export { MonitoringUpdateDestinationArgs } from "./monitoringUpdateDestination";
+export type MonitoringUpdateDestination = import("./monitoringUpdateDestination").MonitoringUpdateDestination;
+export const MonitoringUpdateDestination: typeof import("./monitoringUpdateDestination").MonitoringUpdateDestination = null as any;
+utilities.lazyLoad(exports, ["MonitoringUpdateDestination"], () => require("./monitoringUpdateDestination"));
 
 
 // Export enums:
@@ -85,6 +355,12 @@ const _module = {
         switch (type) {
             case "digitalocean-native:monitoring/v2:MonitoringAlertPolicy":
                 return new MonitoringAlertPolicy(name, <any>undefined, { urn })
+            case "digitalocean-native:monitoring/v2:MonitoringDestination":
+                return new MonitoringDestination(name, <any>undefined, { urn })
+            case "digitalocean-native:monitoring/v2:MonitoringSink":
+                return new MonitoringSink(name, <any>undefined, { urn })
+            case "digitalocean-native:monitoring/v2:MonitoringUpdateDestination":
+                return new MonitoringUpdateDestination(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

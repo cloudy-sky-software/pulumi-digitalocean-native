@@ -45,7 +45,7 @@ class Ext4Args:
         :param pulumi.Input['Ext4QueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.int] size_gigabytes: The size of the block storage volume in GiB (1024^3). This field does not apply  when creating a volume from a snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The unique identifier for the volume snapshot from which to create the volume.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         pulumi.set(__self__, "region", region)
         if created_at is not None:
@@ -190,7 +190,7 @@ class Ext4Args:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -231,7 +231,7 @@ class Ext4(pulumi.CustomResource):
         :param pulumi.Input['Ext4PropertiesRegion'] region: The slug identifier for the region where the resource will initially be  available.
         :param pulumi.Input[_builtins.int] size_gigabytes: The size of the block storage volume in GiB (1024^3). This field does not apply  when creating a volume from a snapshot.
         :param pulumi.Input[_builtins.str] snapshot_id: The unique identifier for the volume snapshot from which to create the volume.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         ...
     @overload
@@ -414,7 +414,7 @@ class Ext4(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 

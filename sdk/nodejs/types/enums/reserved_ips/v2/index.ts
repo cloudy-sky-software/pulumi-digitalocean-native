@@ -13,6 +13,17 @@ export const ActionStatus = {
  */
 export type ActionStatus = (typeof ActionStatus)[keyof typeof ActionStatus];
 
+export const DiskInfoType = {
+    Local: "local",
+    Boot: "boot",
+    Scratch: "scratch",
+} as const;
+
+/**
+ * The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+ */
+export type DiskInfoType = (typeof DiskInfoType)[keyof typeof DiskInfoType];
+
 export const DropletStatus = {
     New: "new",
     Active: "active",
@@ -61,6 +72,7 @@ export const ImageRegionsItem = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -94,6 +106,23 @@ export const ImageType = {
  * Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
  */
 export type ImageType = (typeof ImageType)[keyof typeof ImageType];
+
+export const ListReservedIPsQueryParamsSort = {
+    CreatedAt: "created_at",
+    UpdatedAt: "updated_at",
+    Ip: "ip",
+    Id: "id",
+    DropletId: "droplet_id",
+} as const;
+
+export type ListReservedIPsQueryParamsSort = (typeof ListReservedIPsQueryParamsSort)[keyof typeof ListReservedIPsQueryParamsSort];
+
+export const ListReservedIPsQueryParamsSortDirection = {
+    Asc: "asc",
+    Desc: "desc",
+} as const;
+
+export type ListReservedIPsQueryParamsSortDirection = (typeof ListReservedIPsQueryParamsSortDirection)[keyof typeof ListReservedIPsQueryParamsSortDirection];
 
 export const NetworkV4Type = {
     Public: "public",

@@ -45,7 +45,7 @@ export class AppsValidateAppSpec extends pulumi.CustomResource {
     }
 
     /**
-     * The monthly cost of the proposed app in USD using the next pricing plan tier. For example, if you propose an app that uses the Basic tier, the `app_tier_upgrade_cost` field displays the monthly cost of the app if it were to use the Professional tier. If the proposed app already uses the most expensive tier, the field is empty.
+     * The monthly cost of the proposed app in USD.
      */
     declare public /*out*/ readonly appCost: pulumi.Output<number | undefined>;
     /**
@@ -97,7 +97,7 @@ export class AppsValidateAppSpec extends pulumi.CustomResource {
             }
             resourceInputs["appId"] = args?.appId;
             resourceInputs["queryParams"] = args?.queryParams;
-            resourceInputs["spec"] = args?.spec;
+            resourceInputs["spec"] = args ? pulumi.output(args.spec).apply(inputs.apps.v2.appSpecArgsProvideDefaults) : undefined;
             resourceInputs["appCost"] = undefined /*out*/;
             resourceInputs["appIsStatic"] = undefined /*out*/;
             resourceInputs["appNameAvailable"] = undefined /*out*/;

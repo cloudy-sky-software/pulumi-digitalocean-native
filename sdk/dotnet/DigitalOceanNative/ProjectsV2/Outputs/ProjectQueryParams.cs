@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ProjectsV2.Outputs
         /// </summary>
         public readonly Outputs.ProjectDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.ProjectPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.ProjectReadQueryParams? Read;
@@ -40,12 +44,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ProjectsV2.Outputs
 
             Outputs.ProjectDeleteQueryParams? delete,
 
+            Outputs.ProjectPutQueryParams? put,
+
             Outputs.ProjectReadQueryParams? read,
 
             Outputs.ProjectUpdateQueryParams? update)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
             Update = update;
         }

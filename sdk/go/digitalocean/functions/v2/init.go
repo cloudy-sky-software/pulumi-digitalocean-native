@@ -21,6 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "digitalocean-native:functions/v2:FunctionsAccessKey":
+		r = &FunctionsAccessKey{}
 	case "digitalocean-native:functions/v2:FunctionsNamespace":
 		r = &FunctionsNamespace{}
 	case "digitalocean-native:functions/v2:FunctionsTrigger":

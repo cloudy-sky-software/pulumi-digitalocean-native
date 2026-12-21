@@ -17,12 +17,17 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'Domains',
     'ForwardingRule',
+    'GlbSettings',
+    'GlbSettingsCdnProperties',
     'HealthCheck',
     'LbFirewall',
     'LoadBalancer',
     'LoadBalancerCreateQueryParams',
     'LoadBalancerDeleteQueryParams',
+    'LoadBalancerPropertiesRegion',
+    'LoadBalancerPutQueryParams',
     'LoadBalancerQueryParams',
     'LoadBalancerReadQueryParams',
     'LoadBalancersDropletCreateQueryParams',
@@ -36,6 +41,73 @@ __all__ = [
     'PageLinksPagesProperties',
     'StickySessions',
 ]
+
+@pulumi.output_type
+class Domains(dict):
+    """
+    An object specifying domain configurations for a Global load balancer.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "certificateId":
+            suggest = "certificate_id"
+        elif key == "isManaged":
+            suggest = "is_managed"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in Domains. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        Domains.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        Domains.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 certificate_id: Optional[_builtins.str] = None,
+                 is_managed: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        An object specifying domain configurations for a Global load balancer.
+
+        :param _builtins.str certificate_id: The ID of the TLS certificate used for SSL termination.
+        :param _builtins.bool is_managed: A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+        :param _builtins.str name: FQDN to associate with a Global load balancer.
+        """
+        if certificate_id is not None:
+            pulumi.set(__self__, "certificate_id", certificate_id)
+        if is_managed is not None:
+            pulumi.set(__self__, "is_managed", is_managed)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateId")
+    def certificate_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the TLS certificate used for SSL termination.
+        """
+        return pulumi.get(self, "certificate_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isManaged")
+    def is_managed(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+        """
+        return pulumi.get(self, "is_managed")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        FQDN to associate with a Global load balancer.
+        """
+        return pulumi.get(self, "name")
+
 
 @pulumi.output_type
 class ForwardingRule(dict):
@@ -142,6 +214,142 @@ class ForwardingRule(dict):
         A boolean value indicating whether SSL encrypted traffic will be passed through to the backend Droplets.
         """
         return pulumi.get(self, "tls_passthrough")
+
+
+@pulumi.output_type
+class GlbSettings(dict):
+    """
+    An object specifying forwarding configurations for a Global load balancer.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "failoverThreshold":
+            suggest = "failover_threshold"
+        elif key == "regionPriorities":
+            suggest = "region_priorities"
+        elif key == "targetPort":
+            suggest = "target_port"
+        elif key == "targetProtocol":
+            suggest = "target_protocol"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GlbSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GlbSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GlbSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cdn: Optional['outputs.GlbSettingsCdnProperties'] = None,
+                 failover_threshold: Optional[_builtins.int] = None,
+                 region_priorities: Optional[Mapping[str, _builtins.int]] = None,
+                 target_port: Optional[_builtins.int] = None,
+                 target_protocol: Optional['GlbSettingsTargetProtocol'] = None):
+        """
+        An object specifying forwarding configurations for a Global load balancer.
+
+        :param 'GlbSettingsCdnProperties' cdn: An object specifying CDN configurations for a Global load balancer.
+        :param _builtins.int failover_threshold: An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+        :param Mapping[str, _builtins.int] region_priorities: A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+        :param _builtins.int target_port: An integer representing the port on the target backends which the load balancer will forward traffic to.
+        :param 'GlbSettingsTargetProtocol' target_protocol: The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+        """
+        if cdn is not None:
+            pulumi.set(__self__, "cdn", cdn)
+        if failover_threshold is not None:
+            pulumi.set(__self__, "failover_threshold", failover_threshold)
+        if region_priorities is not None:
+            pulumi.set(__self__, "region_priorities", region_priorities)
+        if target_port is not None:
+            pulumi.set(__self__, "target_port", target_port)
+        if target_protocol is not None:
+            pulumi.set(__self__, "target_protocol", target_protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def cdn(self) -> Optional['outputs.GlbSettingsCdnProperties']:
+        """
+        An object specifying CDN configurations for a Global load balancer.
+        """
+        return pulumi.get(self, "cdn")
+
+    @_builtins.property
+    @pulumi.getter(name="failoverThreshold")
+    def failover_threshold(self) -> Optional[_builtins.int]:
+        """
+        An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+        """
+        return pulumi.get(self, "failover_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="regionPriorities")
+    def region_priorities(self) -> Optional[Mapping[str, _builtins.int]]:
+        """
+        A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+        """
+        return pulumi.get(self, "region_priorities")
+
+    @_builtins.property
+    @pulumi.getter(name="targetPort")
+    def target_port(self) -> Optional[_builtins.int]:
+        """
+        An integer representing the port on the target backends which the load balancer will forward traffic to.
+        """
+        return pulumi.get(self, "target_port")
+
+    @_builtins.property
+    @pulumi.getter(name="targetProtocol")
+    def target_protocol(self) -> Optional['GlbSettingsTargetProtocol']:
+        """
+        The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+        """
+        return pulumi.get(self, "target_protocol")
+
+
+@pulumi.output_type
+class GlbSettingsCdnProperties(dict):
+    """
+    An object specifying CDN configurations for a Global load balancer.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GlbSettingsCdnProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GlbSettingsCdnProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GlbSettingsCdnProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_enabled: Optional[_builtins.bool] = None):
+        """
+        An object specifying CDN configurations for a Global load balancer.
+
+        :param _builtins.bool is_enabled: A boolean flag to enable CDN caching.
+        """
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        A boolean flag to enable CDN caching.
+        """
+        return pulumi.get(self, "is_enabled")
 
 
 @pulumi.output_type
@@ -324,14 +532,20 @@ class LoadBalancer(dict):
             suggest = "created_at"
         elif key == "disableLetsEncryptDnsRecords":
             suggest = "disable_lets_encrypt_dns_records"
+        elif key == "dropletIds":
+            suggest = "droplet_ids"
         elif key == "enableBackendKeepalive":
             suggest = "enable_backend_keepalive"
         elif key == "enableProxyProtocol":
             suggest = "enable_proxy_protocol"
+        elif key == "glbSettings":
+            suggest = "glb_settings"
         elif key == "healthCheck":
             suggest = "health_check"
         elif key == "httpIdleTimeoutSeconds":
             suggest = "http_idle_timeout_seconds"
+        elif key == "networkStack":
+            suggest = "network_stack"
         elif key == "projectId":
             suggest = "project_id"
         elif key == "redirectHttpToHttps":
@@ -340,6 +554,12 @@ class LoadBalancer(dict):
             suggest = "size_unit"
         elif key == "stickySessions":
             suggest = "sticky_sessions"
+        elif key == "subnetUuid":
+            suggest = "subnet_uuid"
+        elif key == "targetLoadBalancerIds":
+            suggest = "target_load_balancer_ids"
+        elif key == "tlsCipherPolicy":
+            suggest = "tls_cipher_policy"
         elif key == "vpcUuid":
             suggest = "vpc_uuid"
 
@@ -359,35 +579,50 @@ class LoadBalancer(dict):
                  algorithm: Optional['LoadBalancerBaseAlgorithm'] = None,
                  created_at: Optional[_builtins.str] = None,
                  disable_lets_encrypt_dns_records: Optional[_builtins.bool] = None,
+                 domains: Optional[Sequence['outputs.Domains']] = None,
+                 droplet_ids: Optional[Sequence[_builtins.int]] = None,
                  enable_backend_keepalive: Optional[_builtins.bool] = None,
                  enable_proxy_protocol: Optional[_builtins.bool] = None,
                  firewall: Optional['outputs.LbFirewall'] = None,
+                 glb_settings: Optional['outputs.GlbSettings'] = None,
                  health_check: Optional['outputs.HealthCheck'] = None,
                  http_idle_timeout_seconds: Optional[_builtins.int] = None,
                  id: Optional[_builtins.str] = None,
-                 ip: Optional[_builtins.str] = None,
+                 ipv6: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
+                 network: Optional['LoadBalancerBaseNetwork'] = None,
+                 network_stack: Optional['LoadBalancerBaseNetworkStack'] = None,
                  project_id: Optional[_builtins.str] = None,
                  redirect_http_to_https: Optional[_builtins.bool] = None,
+                 region: Optional['outputs.LoadBalancerPropertiesRegion'] = None,
                  size: Optional['LoadBalancerBaseSize'] = None,
                  size_unit: Optional[_builtins.int] = None,
                  status: Optional['LoadBalancerBaseStatus'] = None,
                  sticky_sessions: Optional['outputs.StickySessions'] = None,
+                 subnet_uuid: Optional[_builtins.str] = None,
                  tag: Optional[_builtins.str] = None,
+                 target_load_balancer_ids: Optional[Sequence[_builtins.str]] = None,
+                 tls_cipher_policy: Optional['LoadBalancerBaseTlsCipherPolicy'] = None,
+                 type: Optional['LoadBalancerBaseType'] = None,
                  vpc_uuid: Optional[_builtins.str] = None):
         """
         :param Sequence['ForwardingRule'] forwarding_rules: An array of objects specifying the forwarding rules for a load balancer.
         :param 'LoadBalancerBaseAlgorithm' algorithm: This field has been deprecated. You can no longer specify an algorithm for load balancers.
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the load balancer was created.
         :param _builtins.bool disable_lets_encrypt_dns_records: A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer.
+        :param Sequence['Domains'] domains: An array of objects specifying the domain configurations for a Global load balancer.
+        :param Sequence[_builtins.int] droplet_ids: An array containing the IDs of the Droplets assigned to the load balancer.
         :param _builtins.bool enable_backend_keepalive: A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
         :param _builtins.bool enable_proxy_protocol: A boolean value indicating whether PROXY Protocol is in use.
         :param 'LbFirewall' firewall: An object specifying allow and deny rules to control traffic to the load balancer.
+        :param 'GlbSettings' glb_settings: An object specifying forwarding configurations for a Global load balancer.
         :param 'HealthCheck' health_check: An object specifying health check settings for the load balancer.
         :param _builtins.int http_idle_timeout_seconds: An integer value which configures the idle timeout for HTTP requests to the target droplets.
         :param _builtins.str id: A unique ID that can be used to identify and reference a load balancer.
-        :param _builtins.str ip: An attribute containing the public-facing IP address of the load balancer.
+        :param _builtins.str ipv6: An attribute containing the public-facing IPv6 address of the load balancer.
         :param _builtins.str name: A human-readable name for a load balancer instance.
+        :param 'LoadBalancerBaseNetwork' network: A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+        :param 'LoadBalancerBaseNetworkStack' network_stack: A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
         :param _builtins.str project_id: The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
         :param _builtins.bool redirect_http_to_https: A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443.
         :param 'LoadBalancerBaseSize' size: This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
@@ -399,7 +634,11 @@ class LoadBalancer(dict):
         :param _builtins.int size_unit: How many nodes the load balancer contains. Each additional node increases the load balancer's ability to manage more connections. Load balancers can be scaled up or down, and you can change the number of nodes after creation up to once per hour. This field is currently not available in the AMS2, NYC2, or SFO1 regions. Use the `size` field to scale load balancers that reside in these regions.
         :param 'LoadBalancerBaseStatus' status: A status string indicating the current state of the load balancer. This can be `new`, `active`, or `errored`.
         :param 'StickySessions' sticky_sessions: An object specifying sticky sessions settings for the load balancer.
+        :param _builtins.str subnet_uuid: A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
         :param _builtins.str tag: The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+        :param Sequence[_builtins.str] target_load_balancer_ids: An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+        :param 'LoadBalancerBaseTlsCipherPolicy' tls_cipher_policy: A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+        :param 'LoadBalancerBaseType' type: A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
         :param _builtins.str vpc_uuid: A string specifying the UUID of the VPC to which the load balancer is assigned.
         """
         pulumi.set(__self__, "forwarding_rules", forwarding_rules)
@@ -413,6 +652,10 @@ class LoadBalancer(dict):
             disable_lets_encrypt_dns_records = False
         if disable_lets_encrypt_dns_records is not None:
             pulumi.set(__self__, "disable_lets_encrypt_dns_records", disable_lets_encrypt_dns_records)
+        if domains is not None:
+            pulumi.set(__self__, "domains", domains)
+        if droplet_ids is not None:
+            pulumi.set(__self__, "droplet_ids", droplet_ids)
         if enable_backend_keepalive is None:
             enable_backend_keepalive = False
         if enable_backend_keepalive is not None:
@@ -423,6 +666,8 @@ class LoadBalancer(dict):
             pulumi.set(__self__, "enable_proxy_protocol", enable_proxy_protocol)
         if firewall is not None:
             pulumi.set(__self__, "firewall", firewall)
+        if glb_settings is not None:
+            pulumi.set(__self__, "glb_settings", glb_settings)
         if health_check is not None:
             pulumi.set(__self__, "health_check", health_check)
         if http_idle_timeout_seconds is None:
@@ -431,16 +676,26 @@ class LoadBalancer(dict):
             pulumi.set(__self__, "http_idle_timeout_seconds", http_idle_timeout_seconds)
         if id is not None:
             pulumi.set(__self__, "id", id)
-        if ip is not None:
-            pulumi.set(__self__, "ip", ip)
+        if ipv6 is not None:
+            pulumi.set(__self__, "ipv6", ipv6)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if network is None:
+            network = 'EXTERNAL'
+        if network is not None:
+            pulumi.set(__self__, "network", network)
+        if network_stack is None:
+            network_stack = 'IPV4'
+        if network_stack is not None:
+            pulumi.set(__self__, "network_stack", network_stack)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
         if redirect_http_to_https is None:
             redirect_http_to_https = False
         if redirect_http_to_https is not None:
             pulumi.set(__self__, "redirect_http_to_https", redirect_http_to_https)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if size is None:
             size = 'lb-small'
         if size is not None:
@@ -453,8 +708,20 @@ class LoadBalancer(dict):
             pulumi.set(__self__, "status", status)
         if sticky_sessions is not None:
             pulumi.set(__self__, "sticky_sessions", sticky_sessions)
+        if subnet_uuid is not None:
+            pulumi.set(__self__, "subnet_uuid", subnet_uuid)
         if tag is not None:
             pulumi.set(__self__, "tag", tag)
+        if target_load_balancer_ids is not None:
+            pulumi.set(__self__, "target_load_balancer_ids", target_load_balancer_ids)
+        if tls_cipher_policy is None:
+            tls_cipher_policy = 'DEFAULT'
+        if tls_cipher_policy is not None:
+            pulumi.set(__self__, "tls_cipher_policy", tls_cipher_policy)
+        if type is None:
+            type = 'REGIONAL'
+        if type is not None:
+            pulumi.set(__self__, "type", type)
         if vpc_uuid is not None:
             pulumi.set(__self__, "vpc_uuid", vpc_uuid)
 
@@ -491,6 +758,22 @@ class LoadBalancer(dict):
         return pulumi.get(self, "disable_lets_encrypt_dns_records")
 
     @_builtins.property
+    @pulumi.getter
+    def domains(self) -> Optional[Sequence['outputs.Domains']]:
+        """
+        An array of objects specifying the domain configurations for a Global load balancer.
+        """
+        return pulumi.get(self, "domains")
+
+    @_builtins.property
+    @pulumi.getter(name="dropletIds")
+    def droplet_ids(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        An array containing the IDs of the Droplets assigned to the load balancer.
+        """
+        return pulumi.get(self, "droplet_ids")
+
+    @_builtins.property
     @pulumi.getter(name="enableBackendKeepalive")
     def enable_backend_keepalive(self) -> Optional[_builtins.bool]:
         """
@@ -513,6 +796,14 @@ class LoadBalancer(dict):
         An object specifying allow and deny rules to control traffic to the load balancer.
         """
         return pulumi.get(self, "firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="glbSettings")
+    def glb_settings(self) -> Optional['outputs.GlbSettings']:
+        """
+        An object specifying forwarding configurations for a Global load balancer.
+        """
+        return pulumi.get(self, "glb_settings")
 
     @_builtins.property
     @pulumi.getter(name="healthCheck")
@@ -540,11 +831,11 @@ class LoadBalancer(dict):
 
     @_builtins.property
     @pulumi.getter
-    def ip(self) -> Optional[_builtins.str]:
+    def ipv6(self) -> Optional[_builtins.str]:
         """
-        An attribute containing the public-facing IP address of the load balancer.
+        An attribute containing the public-facing IPv6 address of the load balancer.
         """
-        return pulumi.get(self, "ip")
+        return pulumi.get(self, "ipv6")
 
     @_builtins.property
     @pulumi.getter
@@ -553,6 +844,22 @@ class LoadBalancer(dict):
         A human-readable name for a load balancer instance.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> Optional['LoadBalancerBaseNetwork']:
+        """
+        A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+        """
+        return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter(name="networkStack")
+    def network_stack(self) -> Optional['LoadBalancerBaseNetworkStack']:
+        """
+        A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+        """
+        return pulumi.get(self, "network_stack")
 
     @_builtins.property
     @pulumi.getter(name="projectId")
@@ -569,6 +876,11 @@ class LoadBalancer(dict):
         A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443.
         """
         return pulumi.get(self, "redirect_http_to_https")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> Optional['outputs.LoadBalancerPropertiesRegion']:
+        return pulumi.get(self, "region")
 
     @_builtins.property
     @pulumi.getter
@@ -608,12 +920,44 @@ class LoadBalancer(dict):
         return pulumi.get(self, "sticky_sessions")
 
     @_builtins.property
+    @pulumi.getter(name="subnetUuid")
+    def subnet_uuid(self) -> Optional[_builtins.str]:
+        """
+        A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+        """
+        return pulumi.get(self, "subnet_uuid")
+
+    @_builtins.property
     @pulumi.getter
     def tag(self) -> Optional[_builtins.str]:
         """
         The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
         """
         return pulumi.get(self, "tag")
+
+    @_builtins.property
+    @pulumi.getter(name="targetLoadBalancerIds")
+    def target_load_balancer_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+        """
+        return pulumi.get(self, "target_load_balancer_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsCipherPolicy")
+    def tls_cipher_policy(self) -> Optional['LoadBalancerBaseTlsCipherPolicy']:
+        """
+        A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+        """
+        return pulumi.get(self, "tls_cipher_policy")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['LoadBalancerBaseType']:
+        """
+        A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+        """
+        return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="vpcUuid")
@@ -707,6 +1051,109 @@ class LoadBalancerDeleteQueryParams(dict):
 
 
 @pulumi.output_type
+class LoadBalancerPropertiesRegion(dict):
+    def __init__(__self__, *,
+                 available: _builtins.bool,
+                 features: Sequence[_builtins.str],
+                 name: _builtins.str,
+                 sizes: Sequence[_builtins.str],
+                 slug: _builtins.str):
+        """
+        :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
+        :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
+        :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
+        :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
+        """
+        pulumi.set(__self__, "available", available)
+        pulumi.set(__self__, "features", features)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "sizes", sizes)
+        pulumi.set(__self__, "slug", slug)
+
+    @_builtins.property
+    @pulumi.getter
+    def available(self) -> _builtins.bool:
+        """
+        This is a boolean value that represents whether new Droplets can be created in this region.
+        """
+        return pulumi.get(self, "available")
+
+    @_builtins.property
+    @pulumi.getter
+    def features(self) -> Sequence[_builtins.str]:
+        """
+        This attribute is set to an array which contains features available in this region
+        """
+        return pulumi.get(self, "features")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def sizes(self) -> Sequence[_builtins.str]:
+        """
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
+        """
+        return pulumi.get(self, "sizes")
+
+    @_builtins.property
+    @pulumi.getter
+    def slug(self) -> _builtins.str:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
+        return pulumi.get(self, "slug")
+
+
+@pulumi.output_type
+class LoadBalancerPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoadBalancerPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoadBalancerPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoadBalancerPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
 class LoadBalancerQueryParams(dict):
     """
     Query params for each of the operations of the resource.
@@ -714,18 +1161,22 @@ class LoadBalancerQueryParams(dict):
     def __init__(__self__, *,
                  create: Optional['outputs.LoadBalancerCreateQueryParams'] = None,
                  delete: Optional['outputs.LoadBalancerDeleteQueryParams'] = None,
+                 put: Optional['outputs.LoadBalancerPutQueryParams'] = None,
                  read: Optional['outputs.LoadBalancerReadQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
         :param 'LoadBalancerCreateQueryParams' create: Query params for the create operation.
         :param 'LoadBalancerDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'LoadBalancerPutQueryParams' put: Query params for the put operation.
         :param 'LoadBalancerReadQueryParams' read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -744,6 +1195,14 @@ class LoadBalancerQueryParams(dict):
         Query params for the delete operation.
         """
         return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.LoadBalancerPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
 
     @_builtins.property
     @pulumi.getter

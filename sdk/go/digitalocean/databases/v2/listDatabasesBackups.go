@@ -29,7 +29,11 @@ type ListDatabasesBackupsArgs struct {
 }
 
 type ListDatabasesBackupsResult struct {
-	Backups []Backup `pulumi:"backups"`
+	// If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden.
+	// **Note**: This attribute is not available for PostgreSQL and MySQL Advanced Edition clusters.
+	BackupProgress      *string                                                      `pulumi:"backupProgress"`
+	Backups             []Backup                                                     `pulumi:"backups"`
+	ScheduledBackupTime *ListDatabasesBackupsPropertiesScheduledBackupTimeProperties `pulumi:"scheduledBackupTime"`
 }
 
 func ListDatabasesBackupsOutput(ctx *pulumi.Context, args ListDatabasesBackupsOutputArgs, opts ...pulumi.InvokeOption) ListDatabasesBackupsResultOutput {
@@ -62,8 +66,20 @@ func (o ListDatabasesBackupsResultOutput) ToListDatabasesBackupsResultOutputWith
 	return o
 }
 
+// If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden.
+// **Note**: This attribute is not available for PostgreSQL and MySQL Advanced Edition clusters.
+func (o ListDatabasesBackupsResultOutput) BackupProgress() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListDatabasesBackupsResult) *string { return v.BackupProgress }).(pulumi.StringPtrOutput)
+}
+
 func (o ListDatabasesBackupsResultOutput) Backups() BackupArrayOutput {
 	return o.ApplyT(func(v ListDatabasesBackupsResult) []Backup { return v.Backups }).(BackupArrayOutput)
+}
+
+func (o ListDatabasesBackupsResultOutput) ScheduledBackupTime() ListDatabasesBackupsPropertiesScheduledBackupTimePropertiesPtrOutput {
+	return o.ApplyT(func(v ListDatabasesBackupsResult) *ListDatabasesBackupsPropertiesScheduledBackupTimeProperties {
+		return v.ScheduledBackupTime
+	}).(ListDatabasesBackupsPropertiesScheduledBackupTimePropertiesPtrOutput)
 }
 
 func init() {

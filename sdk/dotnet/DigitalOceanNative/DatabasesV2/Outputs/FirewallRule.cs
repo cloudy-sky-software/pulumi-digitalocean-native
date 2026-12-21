@@ -23,6 +23,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// </summary>
         public readonly string? CreatedAt;
         /// <summary>
+        /// A human-readable description of the rule.
+        /// </summary>
+        public readonly string? Description;
+        /// <summary>
         /// The type of resource that the firewall rule allows to access the database cluster.
         /// </summary>
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.FirewallRuleType Type;
@@ -41,6 +45,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
 
             string? createdAt,
 
+            string? description,
+
             CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.FirewallRuleType type,
 
             string? uuid,
@@ -49,6 +55,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         {
             ClusterUuid = clusterUuid;
             CreatedAt = createdAt;
+            Description = description;
             Type = type;
             Uuid = uuid;
             Value = value;

@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"errors"
 	"github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -18,9 +19,11 @@ type DatabasesOnlineMigration struct {
 	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
 	// Enables SSL encryption when connecting to the source database.
 	DisableSsl pulumi.BoolPtrOutput `pulumi:"disableSsl"`
+	// List of databases that should be ignored during migration.
+	IgnoreDbs pulumi.StringArrayOutput `pulumi:"ignoreDbs"`
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesOnlineMigrationQueryParamsPtrOutput `pulumi:"queryParams"`
-	Source      SourcePropertiesPtrOutput                    `pulumi:"source"`
+	Source      SourcePropertiesOutput                       `pulumi:"source"`
 	// The current status of the migration.
 	Status StatusPtrOutput `pulumi:"status"`
 }
@@ -29,9 +32,12 @@ type DatabasesOnlineMigration struct {
 func NewDatabasesOnlineMigration(ctx *pulumi.Context,
 	name string, args *DatabasesOnlineMigrationArgs, opts ...pulumi.ResourceOption) (*DatabasesOnlineMigration, error) {
 	if args == nil {
-		args = &DatabasesOnlineMigrationArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Source == nil {
+		return nil, errors.New("invalid value for required argument 'Source'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DatabasesOnlineMigration
 	err := ctx.RegisterResource("digitalocean-native:databases/v2:DatabasesOnlineMigration", name, args, &resource, opts...)
@@ -75,9 +81,11 @@ type databasesOnlineMigrationArgs struct {
 	DatabaseClusterUuid *string `pulumi:"databaseClusterUuid"`
 	// Enables SSL encryption when connecting to the source database.
 	DisableSsl *bool `pulumi:"disableSsl"`
+	// List of databases that should be ignored during migration.
+	IgnoreDbs []string `pulumi:"ignoreDbs"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *DatabasesOnlineMigrationQueryParams `pulumi:"queryParams"`
-	Source      *SourceProperties                    `pulumi:"source"`
+	Source      SourceProperties                     `pulumi:"source"`
 }
 
 // The set of arguments for constructing a DatabasesOnlineMigration resource.
@@ -86,9 +94,11 @@ type DatabasesOnlineMigrationArgs struct {
 	DatabaseClusterUuid pulumi.StringPtrInput
 	// Enables SSL encryption when connecting to the source database.
 	DisableSsl pulumi.BoolPtrInput
+	// List of databases that should be ignored during migration.
+	IgnoreDbs pulumi.StringArrayInput
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesOnlineMigrationQueryParamsPtrInput
-	Source      SourcePropertiesPtrInput
+	Source      SourcePropertiesInput
 }
 
 func (DatabasesOnlineMigrationArgs) ElementType() reflect.Type {
@@ -138,13 +148,18 @@ func (o DatabasesOnlineMigrationOutput) DisableSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DatabasesOnlineMigration) pulumi.BoolPtrOutput { return v.DisableSsl }).(pulumi.BoolPtrOutput)
 }
 
+// List of databases that should be ignored during migration.
+func (o DatabasesOnlineMigrationOutput) IgnoreDbs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DatabasesOnlineMigration) pulumi.StringArrayOutput { return v.IgnoreDbs }).(pulumi.StringArrayOutput)
+}
+
 // Query params to send with the API requests for this resource.
 func (o DatabasesOnlineMigrationOutput) QueryParams() DatabasesOnlineMigrationQueryParamsPtrOutput {
 	return o.ApplyT(func(v *DatabasesOnlineMigration) DatabasesOnlineMigrationQueryParamsPtrOutput { return v.QueryParams }).(DatabasesOnlineMigrationQueryParamsPtrOutput)
 }
 
-func (o DatabasesOnlineMigrationOutput) Source() SourcePropertiesPtrOutput {
-	return o.ApplyT(func(v *DatabasesOnlineMigration) SourcePropertiesPtrOutput { return v.Source }).(SourcePropertiesPtrOutput)
+func (o DatabasesOnlineMigrationOutput) Source() SourcePropertiesOutput {
+	return o.ApplyT(func(v *DatabasesOnlineMigration) SourcePropertiesOutput { return v.Source }).(SourcePropertiesOutput)
 }
 
 // The current status of the migration.

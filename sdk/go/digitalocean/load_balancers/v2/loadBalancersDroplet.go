@@ -7,7 +7,6 @@ import (
 	"context"
 	"reflect"
 
-	"errors"
 	"github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -25,12 +24,9 @@ type LoadBalancersDroplet struct {
 func NewLoadBalancersDroplet(ctx *pulumi.Context,
 	name string, args *LoadBalancersDropletArgs, opts ...pulumi.ResourceOption) (*LoadBalancersDroplet, error) {
 	if args == nil {
-		return nil, errors.New("missing one or more required arguments")
+		args = &LoadBalancersDropletArgs{}
 	}
 
-	if args.DropletIds == nil {
-		return nil, errors.New("invalid value for required argument 'DropletIds'")
-	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource LoadBalancersDroplet
 	err := ctx.RegisterResource("digitalocean-native:load_balancers/v2:LoadBalancersDroplet", name, args, &resource, opts...)

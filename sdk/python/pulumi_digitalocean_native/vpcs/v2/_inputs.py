@@ -13,24 +13,63 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from ... import _utilities
+from ._enums import *
 
 __all__ = [
     'GetVpcQueryParams',
     'GetVpcQueryParamsDict',
+    'GetVpcSubnetQueryParams',
+    'GetVpcSubnetQueryParamsDict',
+    'ListVpcRoutesQueryParams',
+    'ListVpcRoutesQueryParamsDict',
+    'ListVpcSubnetRoutesQueryParams',
+    'ListVpcSubnetRoutesQueryParamsDict',
+    'ListVpcSubnetsMembersQueryParams',
+    'ListVpcSubnetsMembersQueryParamsDict',
+    'ListVpcSubnetsQueryParams',
+    'ListVpcSubnetsQueryParamsDict',
     'ListVpcsMembersQueryParams',
     'ListVpcsMembersQueryParamsDict',
+    'ListVpcsPeeringsQueryParams',
+    'ListVpcsPeeringsQueryParamsDict',
     'ListVpcsQueryParams',
     'ListVpcsQueryParamsDict',
     'VpcCreateQueryParamsArgs',
     'VpcCreateQueryParamsArgsDict',
     'VpcDeleteQueryParamsArgs',
     'VpcDeleteQueryParamsArgsDict',
+    'VpcPutQueryParamsArgs',
+    'VpcPutQueryParamsArgsDict',
     'VpcQueryParamsArgs',
     'VpcQueryParamsArgsDict',
     'VpcReadQueryParamsArgs',
     'VpcReadQueryParamsArgsDict',
+    'VpcSubnetCreateQueryParamsArgs',
+    'VpcSubnetCreateQueryParamsArgsDict',
+    'VpcSubnetDeleteQueryParamsArgs',
+    'VpcSubnetDeleteQueryParamsArgsDict',
+    'VpcSubnetQueryParamsArgs',
+    'VpcSubnetQueryParamsArgsDict',
+    'VpcSubnetReadQueryParamsArgs',
+    'VpcSubnetReadQueryParamsArgsDict',
+    'VpcSubnetRouteCreateQueryParamsArgs',
+    'VpcSubnetRouteCreateQueryParamsArgsDict',
+    'VpcSubnetRouteDeleteQueryParamsArgs',
+    'VpcSubnetRouteDeleteQueryParamsArgsDict',
+    'VpcSubnetRouteQueryParamsArgs',
+    'VpcSubnetRouteQueryParamsArgsDict',
+    'VpcSubnetRouteUpdateQueryParamsArgs',
+    'VpcSubnetRouteUpdateQueryParamsArgsDict',
+    'VpcSubnetUpdateQueryParamsArgs',
+    'VpcSubnetUpdateQueryParamsArgsDict',
     'VpcUpdateQueryParamsArgs',
     'VpcUpdateQueryParamsArgsDict',
+    'VpcsPeeringCreateQueryParamsArgs',
+    'VpcsPeeringCreateQueryParamsArgsDict',
+    'VpcsPeeringQueryParamsArgs',
+    'VpcsPeeringQueryParamsArgsDict',
+    'VpcsPeeringUpdateQueryParamsArgs',
+    'VpcsPeeringUpdateQueryParamsArgsDict',
 ]
 
 class GetVpcQueryParamsDict(TypedDict):
@@ -67,7 +106,41 @@ class GetVpcQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class ListVpcsMembersQueryParamsDict(TypedDict):
+class GetVpcSubnetQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GetVpcSubnetQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class ListVpcRoutesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -83,25 +156,181 @@ class ListVpcsMembersQueryParamsDict(TypedDict):
     """
     Number of items returned per page
     """
-    resource_type: NotRequired[_builtins.str]
-    """
-    Used to filter VPC members by a resource type.
-    """
 
 @pulumi.input_type
-class ListVpcsMembersQueryParams:
+class ListVpcRoutesQueryParams:
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 resource_type: Optional[_builtins.str] = None):
+                 per_page: Optional[_builtins.int] = None):
         """
         Query params for the API request.
 
         :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         :param _builtins.int page: Which 'page' of paginated results to return.
         :param _builtins.int per_page: Number of items returned per page
-        :param _builtins.str resource_type: Used to filter VPC members by a resource type.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+
+class ListVpcSubnetRoutesQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListVpcSubnetRoutesQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+
+class ListVpcSubnetsMembersQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+    resource_type: NotRequired['ListVpcSubnetsMembersQueryParamsResourceType']
+    """
+    Used to filter VPC subnet members by resource type.
+    """
+
+@pulumi.input_type
+class ListVpcSubnetsMembersQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None,
+                 resource_type: Optional['ListVpcSubnetsMembersQueryParamsResourceType'] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        :param 'ListVpcSubnetsMembersQueryParamsResourceType' resource_type: Used to filter VPC subnet members by resource type.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -154,15 +383,269 @@ class ListVpcsMembersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
-    def resource_type(self) -> Optional[_builtins.str]:
+    def resource_type(self) -> Optional['ListVpcSubnetsMembersQueryParamsResourceType']:
+        """
+        Used to filter VPC subnet members by resource type.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @resource_type.setter
+    def resource_type(self, value: Optional['ListVpcSubnetsMembersQueryParamsResourceType']):
+        pulumi.set(self, "resource_type", value)
+
+
+class ListVpcSubnetsQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListVpcSubnetsQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+
+class ListVpcsMembersQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+    resource_type: NotRequired['ListVpcsMembersQueryParamsResourceType']
+    """
+    Used to filter VPC members by a resource type.
+    """
+
+@pulumi.input_type
+class ListVpcsMembersQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None,
+                 resource_type: Optional['ListVpcsMembersQueryParamsResourceType'] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        :param 'ListVpcsMembersQueryParamsResourceType' resource_type: Used to filter VPC members by a resource type.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+        if resource_type is not None:
+            pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> Optional['ListVpcsMembersQueryParamsResourceType']:
         """
         Used to filter VPC members by a resource type.
         """
         return pulumi.get(self, "resource_type")
 
     @resource_type.setter
-    def resource_type(self, value: Optional[_builtins.str]):
+    def resource_type(self, value: Optional['ListVpcsMembersQueryParamsResourceType']):
         pulumi.set(self, "resource_type", value)
+
+
+class ListVpcsPeeringsQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListVpcsPeeringsQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
 
 
 class ListVpcsQueryParamsDict(TypedDict):
@@ -311,6 +794,40 @@ class VpcDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
+class VpcPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class VpcQueryParamsArgsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
@@ -322,6 +839,10 @@ class VpcQueryParamsArgsDict(TypedDict):
     delete: NotRequired[pulumi.Input[Optional['VpcDeleteQueryParamsArgsDict']]]
     """
     Query params for the delete operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['VpcPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
     """
     read: NotRequired[pulumi.Input[Optional['VpcReadQueryParamsArgsDict']]]
     """
@@ -337,6 +858,7 @@ class VpcQueryParamsArgs:
     def __init__(__self__, *,
                  create: pulumi.Input[Optional['VpcCreateQueryParamsArgs']] = None,
                  delete: pulumi.Input[Optional['VpcDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['VpcPutQueryParamsArgs']] = None,
                  read: pulumi.Input[Optional['VpcReadQueryParamsArgs']] = None,
                  update: pulumi.Input[Optional['VpcUpdateQueryParamsArgs']] = None):
         """
@@ -344,6 +866,7 @@ class VpcQueryParamsArgs:
 
         :param pulumi.Input['VpcCreateQueryParamsArgs'] create: Query params for the create operation.
         :param pulumi.Input['VpcDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['VpcPutQueryParamsArgs'] put: Query params for the put operation.
         :param pulumi.Input['VpcReadQueryParamsArgs'] read: Query params for the read operation.
         :param pulumi.Input['VpcUpdateQueryParamsArgs'] update: Query params for the update operation.
         """
@@ -351,6 +874,8 @@ class VpcQueryParamsArgs:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
         if update is not None:
@@ -379,6 +904,18 @@ class VpcQueryParamsArgs:
     @delete.setter
     def delete(self, value: pulumi.Input[Optional['VpcDeleteQueryParamsArgs']]):
         pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['VpcPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['VpcPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
 
     @_builtins.property
     @pulumi.getter
@@ -439,6 +976,412 @@ class VpcReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
+class VpcSubnetCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcSubnetDeleteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetDeleteQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcSubnetQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['VpcSubnetCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['VpcSubnetDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+    read: NotRequired[pulumi.Input[Optional['VpcSubnetReadQueryParamsArgsDict']]]
+    """
+    Query params for the read operation.
+    """
+    update: NotRequired[pulumi.Input[Optional['VpcSubnetUpdateQueryParamsArgsDict']]]
+    """
+    Query params for the update operation.
+    """
+
+@pulumi.input_type
+class VpcSubnetQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['VpcSubnetCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['VpcSubnetDeleteQueryParamsArgs']] = None,
+                 read: pulumi.Input[Optional['VpcSubnetReadQueryParamsArgs']] = None,
+                 update: pulumi.Input[Optional['VpcSubnetUpdateQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['VpcSubnetCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['VpcSubnetDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['VpcSubnetReadQueryParamsArgs'] read: Query params for the read operation.
+        :param pulumi.Input['VpcSubnetUpdateQueryParamsArgs'] update: Query params for the update operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['VpcSubnetCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['VpcSubnetCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['VpcSubnetDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['VpcSubnetDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional['VpcSubnetReadQueryParamsArgs']]:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional['VpcSubnetReadQueryParamsArgs']]):
+        pulumi.set(self, "read", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional['VpcSubnetUpdateQueryParamsArgs']]:
+        """
+        Query params for the update operation.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional['VpcSubnetUpdateQueryParamsArgs']]):
+        pulumi.set(self, "update", value)
+
+
+class VpcSubnetReadQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetReadQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcSubnetRouteCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetRouteCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcSubnetRouteDeleteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetRouteDeleteQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcSubnetRouteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['VpcSubnetRouteCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['VpcSubnetRouteDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+    update: NotRequired[pulumi.Input[Optional['VpcSubnetRouteUpdateQueryParamsArgsDict']]]
+    """
+    Query params for the update operation.
+    """
+
+@pulumi.input_type
+class VpcSubnetRouteQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['VpcSubnetRouteCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['VpcSubnetRouteDeleteQueryParamsArgs']] = None,
+                 update: pulumi.Input[Optional['VpcSubnetRouteUpdateQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['VpcSubnetRouteCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['VpcSubnetRouteDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['VpcSubnetRouteUpdateQueryParamsArgs'] update: Query params for the update operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['VpcSubnetRouteCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['VpcSubnetRouteCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['VpcSubnetRouteDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['VpcSubnetRouteDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional['VpcSubnetRouteUpdateQueryParamsArgs']]:
+        """
+        Query params for the update operation.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional['VpcSubnetRouteUpdateQueryParamsArgs']]):
+        pulumi.set(self, "update", value)
+
+
+class VpcSubnetRouteUpdateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetRouteUpdateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcSubnetUpdateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcSubnetUpdateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class VpcUpdateQueryParamsArgsDict(TypedDict):
     """
     Query params for the API request.
@@ -450,6 +1393,128 @@ class VpcUpdateQueryParamsArgsDict(TypedDict):
 
 @pulumi.input_type
 class VpcUpdateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcsPeeringCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcsPeeringCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class VpcsPeeringQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['VpcsPeeringCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    update: NotRequired[pulumi.Input[Optional['VpcsPeeringUpdateQueryParamsArgsDict']]]
+    """
+    Query params for the update operation.
+    """
+
+@pulumi.input_type
+class VpcsPeeringQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['VpcsPeeringCreateQueryParamsArgs']] = None,
+                 update: pulumi.Input[Optional['VpcsPeeringUpdateQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['VpcsPeeringCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['VpcsPeeringUpdateQueryParamsArgs'] update: Query params for the update operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['VpcsPeeringCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['VpcsPeeringCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional['VpcsPeeringUpdateQueryParamsArgs']]:
+        """
+        Query params for the update operation.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional['VpcsPeeringUpdateQueryParamsArgs']]):
+        pulumi.set(self, "update", value)
+
+
+class VpcsPeeringUpdateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VpcsPeeringUpdateQueryParamsArgs:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """

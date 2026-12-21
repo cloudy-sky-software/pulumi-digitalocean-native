@@ -45,7 +45,7 @@ export class DatabasesEvictionPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * A string specifying the desired eviction policy for the Redis cluster.
+     * A string specifying the desired eviction policy for a Caching or Valkey cluster.
      *
      * - `noeviction`: Don't evict any data, returns error when memory limit is reached.
      * - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -95,7 +95,7 @@ export interface DatabasesEvictionPolicyArgs {
      */
     databaseClusterUuid?: pulumi.Input<string | undefined>;
     /**
-     * A string specifying the desired eviction policy for the Redis cluster.
+     * A string specifying the desired eviction policy for a Caching or Valkey cluster.
      *
      * - `noeviction`: Don't evict any data, returns error when memory limit is reached.
      * - `allkeys_lru:` Evict any key, least recently used (LRU) first.

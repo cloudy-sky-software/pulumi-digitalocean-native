@@ -9,3 +9,8 @@ export const listDropletsNeighborsIds: typeof import("./listDropletsNeighborsIds
 export const listDropletsNeighborsIdsOutput: typeof import("./listDropletsNeighborsIds").listDropletsNeighborsIdsOutput = null as any;
 utilities.lazyLoad(exports, ["listDropletsNeighborsIds","listDropletsNeighborsIdsOutput"], () => require("./listDropletsNeighborsIds"));
 
+export { ListDropletsPendingReclaimArgs, ListDropletsPendingReclaimResult, ListDropletsPendingReclaimOutputArgs } from "./listDropletsPendingReclaim";
+export const listDropletsPendingReclaim: typeof import("./listDropletsPendingReclaim").listDropletsPendingReclaim = null as any;
+export const listDropletsPendingReclaimOutput: typeof import("./listDropletsPendingReclaim").listDropletsPendingReclaimOutput = null as any;
+utilities.lazyLoad(exports, ["listDropletsPendingReclaim","listDropletsPendingReclaimOutput"], () => require("./listDropletsPendingReclaim"));
+

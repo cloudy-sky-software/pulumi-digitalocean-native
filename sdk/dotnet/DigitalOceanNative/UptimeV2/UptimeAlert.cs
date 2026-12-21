@@ -38,7 +38,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.UptimeV2
         /// Period of time the threshold must be exceeded to trigger the alert.
         /// </summary>
         [Output("period")]
-        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.UptimeV2.AlertUpdatablePeriod?> Period { get; private set; } = null!;
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.UptimeV2.AlertUpdatablePeriod> Period { get; private set; } = null!;
 
         /// <summary>
         /// Query params to send with the API requests for this resource.

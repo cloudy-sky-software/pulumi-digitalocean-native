@@ -19,38 +19,75 @@ from ._enums import *
 __all__ = [
     'Backup',
     'Ca',
-    'Connection',
     'ConnectionPool',
     'ConnectionPoolConnection',
     'ConnectionPoolPrivateConnection',
+    'ConnectionPoolStandbyConnection',
+    'ConnectionPoolStandbyPrivateConnection',
     'Database',
+    'DatabaseAutoscaleParamsStorage',
     'DatabaseBackup',
-    'DatabaseCluster',
+    'DatabaseClusterAutoscale',
     'DatabaseClusterConnection',
+    'DatabaseClusterDoSettings',
     'DatabaseClusterMaintenanceWindow',
     'DatabaseClusterPrivateConnection',
+    'DatabaseClusterRead',
+    'DatabaseClusterReadConnection',
+    'DatabaseClusterReadDoSettings',
+    'DatabaseClusterReadMaintenanceWindow',
+    'DatabaseClusterReadPrivateConnection',
+    'DatabaseClusterReadSchemaRegistryConnection',
+    'DatabaseClusterReadStandbyConnection',
+    'DatabaseClusterReadStandbyPrivateConnection',
+    'DatabaseClusterReadUiConnection',
+    'DatabaseClusterSchemaRegistryConnection',
+    'DatabaseClusterStandbyConnection',
+    'DatabaseClusterStandbyPrivateConnection',
+    'DatabaseClusterStorageAutoscale',
+    'DatabaseClusterUiConnection',
     'DatabaseCreateQueryParams',
     'DatabaseDeleteQueryParams',
     'DatabaseLayoutOption',
+    'DatabaseMetricsCredentials',
     'DatabaseQueryParams',
     'DatabaseReadQueryParams',
-    'DatabaseReplica',
     'DatabaseReplicaConnection',
+    'DatabaseReplicaDoSettings',
     'DatabaseReplicaPrivateConnection',
+    'DatabaseReplicaRead',
+    'DatabaseReplicaReadConnection',
+    'DatabaseReplicaReadDoSettings',
+    'DatabaseReplicaReadPrivateConnection',
+    'DatabaseServiceEndpoint',
     'DatabaseUser',
     'DatabaseVersionAvailability',
+    'DatabasesAutoscaleCreateQueryParams',
+    'DatabasesAutoscalePutQueryParams',
+    'DatabasesAutoscaleQueryParams',
+    'DatabasesAutoscaleReadQueryParams',
+    'DatabasesBasicAuthCredentials',
     'DatabasesClusterCreateQueryParams',
     'DatabasesClusterDeleteQueryParams',
+    'DatabasesClusterMetricsCredentialCreateQueryParams',
+    'DatabasesClusterMetricsCredentialPutQueryParams',
+    'DatabasesClusterMetricsCredentialQueryParams',
+    'DatabasesClusterMetricsCredentialReadQueryParams',
     'DatabasesClusterQueryParams',
     'DatabasesClusterReadQueryParams',
     'DatabasesClusterSizeCreateQueryParams',
     'DatabasesClusterSizePutQueryParams',
     'DatabasesClusterSizeQueryParams',
+    'DatabasesConnectionPoolConnection',
     'DatabasesConnectionPoolCreateQueryParams',
     'DatabasesConnectionPoolDeleteQueryParams',
     'DatabasesConnectionPoolPutQueryParams',
     'DatabasesConnectionPoolQueryParams',
     'DatabasesConnectionPoolReadQueryParams',
+    'DatabasesDoSettingCreateQueryParams',
+    'DatabasesDoSettingPutQueryParams',
+    'DatabasesDoSettingQueryParams',
+    'DatabasesDoSettingReadQueryParams',
     'DatabasesEvictionPolicyCreateQueryParams',
     'DatabasesEvictionPolicyPutQueryParams',
     'DatabasesEvictionPolicyQueryParams',
@@ -58,6 +95,28 @@ __all__ = [
     'DatabasesFirewallRulesCreateQueryParams',
     'DatabasesFirewallRulesPutQueryParams',
     'DatabasesFirewallRulesQueryParams',
+    'DatabasesKafkaSchemaConfigCreateQueryParams',
+    'DatabasesKafkaSchemaConfigPutQueryParams',
+    'DatabasesKafkaSchemaConfigQueryParams',
+    'DatabasesKafkaSchemaConfigReadQueryParams',
+    'DatabasesKafkaSchemaCreateQueryParams',
+    'DatabasesKafkaSchemaDeleteQueryParams',
+    'DatabasesKafkaSchemaQueryParams',
+    'DatabasesKafkaSchemaReadQueryParams',
+    'DatabasesKafkaSchemaSubjectConfigCreateQueryParams',
+    'DatabasesKafkaSchemaSubjectConfigPutQueryParams',
+    'DatabasesKafkaSchemaSubjectConfigQueryParams',
+    'DatabasesKafkaSchemaSubjectConfigReadQueryParams',
+    'DatabasesKafkaTopicCreateQueryParams',
+    'DatabasesKafkaTopicDeleteQueryParams',
+    'DatabasesKafkaTopicPutQueryParams',
+    'DatabasesKafkaTopicQueryParams',
+    'DatabasesKafkaTopicReadQueryParams',
+    'DatabasesLogsinkCreateQueryParams',
+    'DatabasesLogsinkDeleteQueryParams',
+    'DatabasesLogsinkPutQueryParams',
+    'DatabasesLogsinkQueryParams',
+    'DatabasesLogsinkReadQueryParams',
     'DatabasesMaintenanceWindowCreateQueryParams',
     'DatabasesMaintenanceWindowPutQueryParams',
     'DatabasesMaintenanceWindowQueryParams',
@@ -83,36 +142,74 @@ __all__ = [
     'DatabasesSqlModeReadQueryParams',
     'DatabasesUserCreateQueryParams',
     'DatabasesUserDeleteQueryParams',
+    'DatabasesUserPutQueryParams',
     'DatabasesUserQueryParams',
     'DatabasesUserReadQueryParams',
+    'DatadogLogsink',
+    'DoSettings',
+    'ElasticsearchLogsink',
+    'EventsLogs',
     'FirewallRule',
-    'Mysql',
+    'KafkaAdvancedConfig',
+    'KafkaSchemaVerbose',
+    'KafkaTopic',
+    'KafkaTopicConfig',
+    'KafkaTopicPartition',
+    'KafkaTopicPartitionConsumerGroupsItemProperties',
+    'KafkaTopicVerbose',
+    'ListDatabasesBackupsPropertiesScheduledBackupTimeProperties',
+    'LogsinkSchema',
+    'MongoAdvancedConfig',
+    'MysqlAdvancedConfig',
+    'MysqlIncrementalBackup',
     'MysqlSettings',
+    'OpensearchAdvancedConfig',
+    'OpensearchIndex',
+    'OpensearchLogsink',
     'OptionsOptionsProperties',
+    'OptionsOptionsPropertiesAdvancedMysql',
+    'OptionsOptionsPropertiesAdvancedPg',
+    'OptionsOptionsPropertiesKafka',
     'OptionsOptionsPropertiesMongodb',
     'OptionsOptionsPropertiesMysql',
+    'OptionsOptionsPropertiesOpensearch',
     'OptionsOptionsPropertiesPg',
     'OptionsOptionsPropertiesRedis',
+    'OptionsOptionsPropertiesValkey',
     'OptionsVersionAvailabilityProperties',
-    'Pgbouncer',
-    'Postgres',
+    'PgbouncerAdvancedConfig',
+    'PostgresAdvancedConfig',
+    'PostgresAdvancedConfigPgauditProperties',
     'PrivateConnection',
-    'Redis',
+    'RedisAdvancedConfig',
+    'RsyslogLogsink',
     'SourceProperties',
-    'Timescaledb',
+    'StandbyConnection',
+    'StandbyPrivateConnection',
+    'Storage',
+    'TimescaledbAdvancedConfig',
+    'UserSettings',
+    'UserSettingsAclItemProperties',
+    'UserSettingsMongoUserSettingsProperties',
+    'UserSettingsOpensearchAclItemProperties',
+    'ValkeyAdvancedConfig',
 ]
 
 @pulumi.output_type
 class Backup(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
-                 size_gigabytes: _builtins.float):
+                 size_gigabytes: _builtins.float,
+                 incremental: Optional[_builtins.bool] = None):
         """
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format at which the backup was created.
         :param _builtins.float size_gigabytes: The size of the database backup in GBs.
+        :param _builtins.bool incremental: Indicates if this backup is a full or an incremental one (available only for MySQL).
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "size_gigabytes", size_gigabytes)
+        if incremental is not None:
+            pulumi.set(__self__, "incremental", incremental)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -129,6 +226,14 @@ class Backup(dict):
         The size of the database backup in GBs.
         """
         return pulumi.get(self, "size_gigabytes")
+
+    @_builtins.property
+    @pulumi.getter
+    def incremental(self) -> Optional[_builtins.bool]:
+        """
+        Indicates if this backup is a full or an incremental one (available only for MySQL).
+        """
+        return pulumi.get(self, "incremental")
 
 
 @pulumi.output_type
@@ -150,103 +255,16 @@ class Ca(dict):
 
 
 @pulumi.output_type
-class Connection(dict):
-    def __init__(__self__, *,
-                 database: Optional[_builtins.str] = None,
-                 host: Optional[_builtins.str] = None,
-                 password: Optional[_builtins.str] = None,
-                 port: Optional[_builtins.int] = None,
-                 ssl: Optional[_builtins.bool] = None,
-                 uri: Optional[_builtins.str] = None,
-                 user: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str database: The name of the default database.
-        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
-        :param _builtins.int port: The port on which the database cluster is listening.
-        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
-        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
-        """
-        if database is not None:
-            pulumi.set(__self__, "database", database)
-        if host is not None:
-            pulumi.set(__self__, "host", host)
-        if password is not None:
-            pulumi.set(__self__, "password", password)
-        if port is not None:
-            pulumi.set(__self__, "port", port)
-        if ssl is not None:
-            pulumi.set(__self__, "ssl", ssl)
-        if uri is not None:
-            pulumi.set(__self__, "uri", uri)
-        if user is not None:
-            pulumi.set(__self__, "user", user)
-
-    @_builtins.property
-    @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
-        """
-        The name of the default database.
-        """
-        return pulumi.get(self, "database")
-
-    @_builtins.property
-    @pulumi.getter
-    def host(self) -> Optional[_builtins.str]:
-        """
-        The FQDN pointing to the database cluster's current primary node.
-        """
-        return pulumi.get(self, "host")
-
-    @_builtins.property
-    @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
-        """
-        The randomly generated password for the default user.
-        """
-        return pulumi.get(self, "password")
-
-    @_builtins.property
-    @pulumi.getter
-    def port(self) -> Optional[_builtins.int]:
-        """
-        The port on which the database cluster is listening.
-        """
-        return pulumi.get(self, "port")
-
-    @_builtins.property
-    @pulumi.getter
-    def ssl(self) -> Optional[_builtins.bool]:
-        """
-        A boolean value indicating if the connection should be made over SSL.
-        """
-        return pulumi.get(self, "ssl")
-
-    @_builtins.property
-    @pulumi.getter
-    def uri(self) -> Optional[_builtins.str]:
-        """
-        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        """
-        return pulumi.get(self, "uri")
-
-    @_builtins.property
-    @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
-        """
-        The default user for the database.
-        """
-        return pulumi.get(self, "user")
-
-
-@pulumi.output_type
 class ConnectionPool(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
         if key == "privateConnection":
             suggest = "private_connection"
+        elif key == "standbyConnection":
+            suggest = "standby_connection"
+        elif key == "standbyPrivateConnection":
+            suggest = "standby_private_connection"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ConnectionPool. Access the value via the '{suggest}' property getter instead.")
@@ -266,6 +284,8 @@ class ConnectionPool(dict):
                  size: _builtins.int,
                  connection: Optional['outputs.ConnectionPoolConnection'] = None,
                  private_connection: Optional['outputs.ConnectionPoolPrivateConnection'] = None,
+                 standby_connection: Optional['outputs.ConnectionPoolStandbyConnection'] = None,
+                 standby_private_connection: Optional['outputs.ConnectionPoolStandbyPrivateConnection'] = None,
                  user: Optional[_builtins.str] = None):
         """
         :param _builtins.str db: The database for use with the connection pool.
@@ -282,6 +302,10 @@ class ConnectionPool(dict):
             pulumi.set(__self__, "connection", connection)
         if private_connection is not None:
             pulumi.set(__self__, "private_connection", private_connection)
+        if standby_connection is not None:
+            pulumi.set(__self__, "standby_connection", standby_connection)
+        if standby_private_connection is not None:
+            pulumi.set(__self__, "standby_private_connection", standby_private_connection)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -328,6 +352,16 @@ class ConnectionPool(dict):
         return pulumi.get(self, "private_connection")
 
     @_builtins.property
+    @pulumi.getter(name="standbyConnection")
+    def standby_connection(self) -> Optional['outputs.ConnectionPoolStandbyConnection']:
+        return pulumi.get(self, "standby_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyPrivateConnection")
+    def standby_private_connection(self) -> Optional['outputs.ConnectionPoolStandbyPrivateConnection']:
+        return pulumi.get(self, "standby_private_connection")
+
+    @_builtins.property
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
@@ -349,11 +383,11 @@ class ConnectionPoolConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -390,7 +424,7 @@ class ConnectionPoolConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -422,7 +456,7 @@ class ConnectionPoolConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
 
@@ -440,11 +474,11 @@ class ConnectionPoolPrivateConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -481,7 +515,7 @@ class ConnectionPoolPrivateConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -513,7 +547,189 @@ class ConnectionPoolPrivateConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class ConnectionPoolStandbyConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class ConnectionPoolStandbyPrivateConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
 
@@ -534,6 +750,67 @@ class Database(dict):
         The name of the database.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class DatabaseAutoscaleParamsStorage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "incrementGib":
+            suggest = "increment_gib"
+        elif key == "thresholdPercent":
+            suggest = "threshold_percent"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseAutoscaleParamsStorage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseAutoscaleParamsStorage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseAutoscaleParamsStorage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 increment_gib: Optional[_builtins.int] = None,
+                 threshold_percent: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: Whether storage autoscaling is enabled for the cluster
+        :param _builtins.int increment_gib: The amount of additional storage to add (in GiB) when autoscaling is triggered
+        :param _builtins.int threshold_percent: The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if increment_gib is not None:
+            pulumi.set(__self__, "increment_gib", increment_gib)
+        if threshold_percent is not None:
+            pulumi.set(__self__, "threshold_percent", threshold_percent)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether storage autoscaling is enabled for the cluster
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="incrementGib")
+    def increment_gib(self) -> Optional[_builtins.int]:
+        """
+        The amount of additional storage to add (in GiB) when autoscaling is triggered
+        """
+        return pulumi.get(self, "increment_gib")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdPercent")
+    def threshold_percent(self) -> Optional[_builtins.int]:
+        """
+        The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
+        """
+        return pulumi.get(self, "threshold_percent")
 
 
 @pulumi.output_type
@@ -586,272 +863,22 @@ class DatabaseBackup(dict):
 
 
 @pulumi.output_type
-class DatabaseCluster(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "numNodes":
-            suggest = "num_nodes"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "dbNames":
-            suggest = "db_names"
-        elif key == "maintenanceWindow":
-            suggest = "maintenance_window"
-        elif key == "privateConnection":
-            suggest = "private_connection"
-        elif key == "privateNetworkUuid":
-            suggest = "private_network_uuid"
-        elif key == "projectId":
-            suggest = "project_id"
-        elif key == "semanticVersion":
-            suggest = "semantic_version"
-        elif key == "versionEndOfAvailability":
-            suggest = "version_end_of_availability"
-        elif key == "versionEndOfLife":
-            suggest = "version_end_of_life"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in DatabaseCluster. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        DatabaseCluster.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        DatabaseCluster.__key_warning(key)
-        return super().get(key, default)
-
+class DatabaseClusterAutoscale(dict):
+    """
+    Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+    """
     def __init__(__self__, *,
-                 engine: 'DatabaseClusterEngine',
-                 name: _builtins.str,
-                 num_nodes: _builtins.int,
-                 region: _builtins.str,
-                 size: _builtins.str,
-                 connection: Optional['outputs.DatabaseClusterConnection'] = None,
-                 created_at: Optional[_builtins.str] = None,
-                 db_names: Optional[Sequence[_builtins.str]] = None,
-                 id: Optional[_builtins.str] = None,
-                 maintenance_window: Optional['outputs.DatabaseClusterMaintenanceWindow'] = None,
-                 private_connection: Optional['outputs.DatabaseClusterPrivateConnection'] = None,
-                 private_network_uuid: Optional[_builtins.str] = None,
-                 project_id: Optional[_builtins.str] = None,
-                 rules: Optional[Sequence['outputs.FirewallRule']] = None,
-                 semantic_version: Optional[_builtins.str] = None,
-                 status: Optional['DatabaseClusterStatus'] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 users: Optional[Sequence['outputs.DatabaseUser']] = None,
-                 version: Optional[_builtins.str] = None,
-                 version_end_of_availability: Optional[_builtins.str] = None,
-                 version_end_of_life: Optional[_builtins.str] = None):
+                 storage: Optional['outputs.DatabaseAutoscaleParamsStorage'] = None):
         """
-        :param 'DatabaseClusterEngine' engine: A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
-        :param _builtins.str name: A unique, human-readable name referring to a database cluster.
-        :param _builtins.int num_nodes: The number of nodes in the database cluster.
-        :param _builtins.str region: The slug identifier for the region where the database cluster is located.
-        :param _builtins.str size: The slug identifier representing the size of the nodes in the database cluster.
-        :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
-        :param Sequence[_builtins.str] db_names: An array of strings containing the names of databases created in the database cluster.
-        :param _builtins.str id: A unique ID that can be used to identify and reference a database cluster.
-        :param _builtins.str private_network_uuid: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
-        :param _builtins.str project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
-        :param _builtins.str semantic_version: A string representing the semantic version of the database engine in use for the cluster.
-        :param 'DatabaseClusterStatus' status: A string representing the current status of the database cluster.
-        :param Sequence[_builtins.str] tags: An array of tags that have been applied to the database cluster.
-        :param _builtins.str version: A string representing the version of the database engine in use for the cluster.
-        :param _builtins.str version_end_of_availability: A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
-        :param _builtins.str version_end_of_life: A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
+        Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
         """
-        pulumi.set(__self__, "engine", engine)
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "num_nodes", num_nodes)
-        pulumi.set(__self__, "region", region)
-        pulumi.set(__self__, "size", size)
-        if connection is not None:
-            pulumi.set(__self__, "connection", connection)
-        if created_at is not None:
-            pulumi.set(__self__, "created_at", created_at)
-        if db_names is not None:
-            pulumi.set(__self__, "db_names", db_names)
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if maintenance_window is not None:
-            pulumi.set(__self__, "maintenance_window", maintenance_window)
-        if private_connection is not None:
-            pulumi.set(__self__, "private_connection", private_connection)
-        if private_network_uuid is not None:
-            pulumi.set(__self__, "private_network_uuid", private_network_uuid)
-        if project_id is not None:
-            pulumi.set(__self__, "project_id", project_id)
-        if rules is not None:
-            pulumi.set(__self__, "rules", rules)
-        if semantic_version is not None:
-            pulumi.set(__self__, "semantic_version", semantic_version)
-        if status is not None:
-            pulumi.set(__self__, "status", status)
-        if tags is not None:
-            pulumi.set(__self__, "tags", tags)
-        if users is not None:
-            pulumi.set(__self__, "users", users)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-        if version_end_of_availability is not None:
-            pulumi.set(__self__, "version_end_of_availability", version_end_of_availability)
-        if version_end_of_life is not None:
-            pulumi.set(__self__, "version_end_of_life", version_end_of_life)
+        if storage is not None:
+            pulumi.set(__self__, "storage", storage)
 
     @_builtins.property
     @pulumi.getter
-    def engine(self) -> 'DatabaseClusterEngine':
-        """
-        A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
-        """
-        return pulumi.get(self, "engine")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        A unique, human-readable name referring to a database cluster.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter(name="numNodes")
-    def num_nodes(self) -> _builtins.int:
-        """
-        The number of nodes in the database cluster.
-        """
-        return pulumi.get(self, "num_nodes")
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> _builtins.str:
-        """
-        The slug identifier for the region where the database cluster is located.
-        """
-        return pulumi.get(self, "region")
-
-    @_builtins.property
-    @pulumi.getter
-    def size(self) -> _builtins.str:
-        """
-        The slug identifier representing the size of the nodes in the database cluster.
-        """
-        return pulumi.get(self, "size")
-
-    @_builtins.property
-    @pulumi.getter
-    def connection(self) -> Optional['outputs.DatabaseClusterConnection']:
-        return pulumi.get(self, "connection")
-
-    @_builtins.property
-    @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
-        """
-        return pulumi.get(self, "created_at")
-
-    @_builtins.property
-    @pulumi.getter(name="dbNames")
-    def db_names(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        An array of strings containing the names of databases created in the database cluster.
-        """
-        return pulumi.get(self, "db_names")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
-        """
-        A unique ID that can be used to identify and reference a database cluster.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="maintenanceWindow")
-    def maintenance_window(self) -> Optional['outputs.DatabaseClusterMaintenanceWindow']:
-        return pulumi.get(self, "maintenance_window")
-
-    @_builtins.property
-    @pulumi.getter(name="privateConnection")
-    def private_connection(self) -> Optional['outputs.DatabaseClusterPrivateConnection']:
-        return pulumi.get(self, "private_connection")
-
-    @_builtins.property
-    @pulumi.getter(name="privateNetworkUuid")
-    def private_network_uuid(self) -> Optional[_builtins.str]:
-        """
-        A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
-        """
-        return pulumi.get(self, "private_network_uuid")
-
-    @_builtins.property
-    @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[_builtins.str]:
-        """
-        The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
-        """
-        return pulumi.get(self, "project_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def rules(self) -> Optional[Sequence['outputs.FirewallRule']]:
-        return pulumi.get(self, "rules")
-
-    @_builtins.property
-    @pulumi.getter(name="semanticVersion")
-    def semantic_version(self) -> Optional[_builtins.str]:
-        """
-        A string representing the semantic version of the database engine in use for the cluster.
-        """
-        return pulumi.get(self, "semantic_version")
-
-    @_builtins.property
-    @pulumi.getter
-    def status(self) -> Optional['DatabaseClusterStatus']:
-        """
-        A string representing the current status of the database cluster.
-        """
-        return pulumi.get(self, "status")
-
-    @_builtins.property
-    @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
-        """
-        An array of tags that have been applied to the database cluster.
-        """
-        return pulumi.get(self, "tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def users(self) -> Optional[Sequence['outputs.DatabaseUser']]:
-        return pulumi.get(self, "users")
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
-        """
-        A string representing the version of the database engine in use for the cluster.
-        """
-        return pulumi.get(self, "version")
-
-    @_builtins.property
-    @pulumi.getter(name="versionEndOfAvailability")
-    def version_end_of_availability(self) -> Optional[_builtins.str]:
-        """
-        A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
-        """
-        return pulumi.get(self, "version_end_of_availability")
-
-    @_builtins.property
-    @pulumi.getter(name="versionEndOfLife")
-    def version_end_of_life(self) -> Optional[_builtins.str]:
-        """
-        A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
-        """
-        return pulumi.get(self, "version_end_of_life")
+    def storage(self) -> Optional['outputs.DatabaseAutoscaleParamsStorage']:
+        return pulumi.get(self, "storage")
 
 
 @pulumi.output_type
@@ -867,11 +894,11 @@ class DatabaseClusterConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -908,7 +935,7 @@ class DatabaseClusterConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -940,9 +967,45 @@ class DatabaseClusterConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterDoSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceCnames":
+            suggest = "service_cnames"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseClusterDoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseClusterDoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseClusterDoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_cnames: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] service_cnames: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        if service_cnames is not None:
+            pulumi.set(__self__, "service_cnames", service_cnames)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCnames")
+    def service_cnames(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        return pulumi.get(self, "service_cnames")
 
 
 @pulumi.output_type
@@ -1011,11 +1074,11 @@ class DatabaseClusterPrivateConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -1052,7 +1115,7 @@ class DatabaseClusterPrivateConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -1084,7 +1147,1399 @@ class DatabaseClusterPrivateConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterRead(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "numNodes":
+            suggest = "num_nodes"
+        elif key == "createdAt":
+            suggest = "created_at"
+        elif key == "dbNames":
+            suggest = "db_names"
+        elif key == "doSettings":
+            suggest = "do_settings"
+        elif key == "maintenanceWindow":
+            suggest = "maintenance_window"
+        elif key == "metricsEndpoints":
+            suggest = "metrics_endpoints"
+        elif key == "privateConnection":
+            suggest = "private_connection"
+        elif key == "privateNetworkUuid":
+            suggest = "private_network_uuid"
+        elif key == "projectId":
+            suggest = "project_id"
+        elif key == "schemaRegistryConnection":
+            suggest = "schema_registry_connection"
+        elif key == "semanticVersion":
+            suggest = "semantic_version"
+        elif key == "standbyConnection":
+            suggest = "standby_connection"
+        elif key == "standbyPrivateConnection":
+            suggest = "standby_private_connection"
+        elif key == "storageSizeMib":
+            suggest = "storage_size_mib"
+        elif key == "uiConnection":
+            suggest = "ui_connection"
+        elif key == "versionEndOfAvailability":
+            suggest = "version_end_of_availability"
+        elif key == "versionEndOfLife":
+            suggest = "version_end_of_life"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseClusterRead. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseClusterRead.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseClusterRead.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 engine: 'DatabaseClusterReadEngine',
+                 name: _builtins.str,
+                 num_nodes: _builtins.int,
+                 region: _builtins.str,
+                 size: _builtins.str,
+                 connection: Optional['outputs.DatabaseClusterReadConnection'] = None,
+                 created_at: Optional[_builtins.str] = None,
+                 db_names: Optional[Sequence[_builtins.str]] = None,
+                 do_settings: Optional['outputs.DatabaseClusterReadDoSettings'] = None,
+                 id: Optional[_builtins.str] = None,
+                 maintenance_window: Optional['outputs.DatabaseClusterReadMaintenanceWindow'] = None,
+                 metrics_endpoints: Optional[Sequence['outputs.DatabaseServiceEndpoint']] = None,
+                 private_connection: Optional['outputs.DatabaseClusterReadPrivateConnection'] = None,
+                 private_network_uuid: Optional[_builtins.str] = None,
+                 project_id: Optional[_builtins.str] = None,
+                 rules: Optional[Sequence['outputs.FirewallRule']] = None,
+                 schema_registry_connection: Optional['outputs.DatabaseClusterReadSchemaRegistryConnection'] = None,
+                 semantic_version: Optional[_builtins.str] = None,
+                 standby_connection: Optional['outputs.DatabaseClusterReadStandbyConnection'] = None,
+                 standby_private_connection: Optional['outputs.DatabaseClusterReadStandbyPrivateConnection'] = None,
+                 status: Optional['DatabaseClusterReadStatus'] = None,
+                 storage_size_mib: Optional[_builtins.int] = None,
+                 tags: Optional[Sequence[_builtins.str]] = None,
+                 ui_connection: Optional['outputs.DatabaseClusterReadUiConnection'] = None,
+                 users: Optional[Sequence['outputs.DatabaseUser']] = None,
+                 version: Optional[_builtins.str] = None,
+                 version_end_of_availability: Optional[_builtins.str] = None,
+                 version_end_of_life: Optional[_builtins.str] = None):
+        """
+        :param 'DatabaseClusterReadEngine' engine: A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+        :param _builtins.str name: A unique, human-readable name referring to a database cluster.
+        :param _builtins.int num_nodes: The number of nodes in the database cluster.
+        :param _builtins.str region: The slug identifier for the region where the database cluster is located.
+        :param _builtins.str size: The slug identifier representing the size of the nodes in the database cluster.
+        :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
+        :param Sequence[_builtins.str] db_names: An array of strings containing the names of databases created in the database cluster.
+        :param _builtins.str id: A unique ID that can be used to identify and reference a database cluster.
+        :param Sequence['DatabaseServiceEndpoint'] metrics_endpoints: Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        :param _builtins.str private_network_uuid: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
+        :param _builtins.str project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:read` scope.
+        :param 'DatabaseClusterReadSchemaRegistryConnection' schema_registry_connection: The connection details for Schema Registry.
+        :param _builtins.str semantic_version: A string representing the semantic version of the database engine in use for the cluster.
+        :param 'DatabaseClusterReadStatus' status: A string representing the current status of the database cluster.
+        :param _builtins.int storage_size_mib: Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        :param Sequence[_builtins.str] tags: An array of tags that have been applied to the database cluster. <br><br>Requires `tag:read` scope.
+        :param 'DatabaseClusterReadUiConnection' ui_connection: The connection details for OpenSearch dashboard.
+        :param _builtins.str version: A string representing the version of the database engine in use for the cluster.
+        :param _builtins.str version_end_of_availability: A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
+        :param _builtins.str version_end_of_life: A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
+        """
+        pulumi.set(__self__, "engine", engine)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "num_nodes", num_nodes)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "size", size)
+        if connection is not None:
+            pulumi.set(__self__, "connection", connection)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if db_names is not None:
+            pulumi.set(__self__, "db_names", db_names)
+        if do_settings is not None:
+            pulumi.set(__self__, "do_settings", do_settings)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if maintenance_window is not None:
+            pulumi.set(__self__, "maintenance_window", maintenance_window)
+        if metrics_endpoints is not None:
+            pulumi.set(__self__, "metrics_endpoints", metrics_endpoints)
+        if private_connection is not None:
+            pulumi.set(__self__, "private_connection", private_connection)
+        if private_network_uuid is not None:
+            pulumi.set(__self__, "private_network_uuid", private_network_uuid)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+        if schema_registry_connection is not None:
+            pulumi.set(__self__, "schema_registry_connection", schema_registry_connection)
+        if semantic_version is not None:
+            pulumi.set(__self__, "semantic_version", semantic_version)
+        if standby_connection is not None:
+            pulumi.set(__self__, "standby_connection", standby_connection)
+        if standby_private_connection is not None:
+            pulumi.set(__self__, "standby_private_connection", standby_private_connection)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if storage_size_mib is not None:
+            pulumi.set(__self__, "storage_size_mib", storage_size_mib)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
+        if ui_connection is not None:
+            pulumi.set(__self__, "ui_connection", ui_connection)
+        if users is not None:
+            pulumi.set(__self__, "users", users)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+        if version_end_of_availability is not None:
+            pulumi.set(__self__, "version_end_of_availability", version_end_of_availability)
+        if version_end_of_life is not None:
+            pulumi.set(__self__, "version_end_of_life", version_end_of_life)
+
+    @_builtins.property
+    @pulumi.getter
+    def engine(self) -> 'DatabaseClusterReadEngine':
+        """
+        A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+        """
+        return pulumi.get(self, "engine")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        A unique, human-readable name referring to a database cluster.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="numNodes")
+    def num_nodes(self) -> _builtins.int:
+        """
+        The number of nodes in the database cluster.
+        """
+        return pulumi.get(self, "num_nodes")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        The slug identifier for the region where the database cluster is located.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.str:
+        """
+        The slug identifier representing the size of the nodes in the database cluster.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def connection(self) -> Optional['outputs.DatabaseClusterReadConnection']:
+        return pulumi.get(self, "connection")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="dbNames")
+    def db_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of databases created in the database cluster.
+        """
+        return pulumi.get(self, "db_names")
+
+    @_builtins.property
+    @pulumi.getter(name="doSettings")
+    def do_settings(self) -> Optional['outputs.DatabaseClusterReadDoSettings']:
+        return pulumi.get(self, "do_settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        A unique ID that can be used to identify and reference a database cluster.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceWindow")
+    def maintenance_window(self) -> Optional['outputs.DatabaseClusterReadMaintenanceWindow']:
+        return pulumi.get(self, "maintenance_window")
+
+    @_builtins.property
+    @pulumi.getter(name="metricsEndpoints")
+    def metrics_endpoints(self) -> Optional[Sequence['outputs.DatabaseServiceEndpoint']]:
+        """
+        Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        """
+        return pulumi.get(self, "metrics_endpoints")
+
+    @_builtins.property
+    @pulumi.getter(name="privateConnection")
+    def private_connection(self) -> Optional['outputs.DatabaseClusterReadPrivateConnection']:
+        return pulumi.get(self, "private_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="privateNetworkUuid")
+    def private_network_uuid(self) -> Optional[_builtins.str]:
+        """
+        A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "private_network_uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:read` scope.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.FirewallRule']]:
+        return pulumi.get(self, "rules")
+
+    @_builtins.property
+    @pulumi.getter(name="schemaRegistryConnection")
+    def schema_registry_connection(self) -> Optional['outputs.DatabaseClusterReadSchemaRegistryConnection']:
+        """
+        The connection details for Schema Registry.
+        """
+        return pulumi.get(self, "schema_registry_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="semanticVersion")
+    def semantic_version(self) -> Optional[_builtins.str]:
+        """
+        A string representing the semantic version of the database engine in use for the cluster.
+        """
+        return pulumi.get(self, "semantic_version")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyConnection")
+    def standby_connection(self) -> Optional['outputs.DatabaseClusterReadStandbyConnection']:
+        return pulumi.get(self, "standby_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyPrivateConnection")
+    def standby_private_connection(self) -> Optional['outputs.DatabaseClusterReadStandbyPrivateConnection']:
+        return pulumi.get(self, "standby_private_connection")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['DatabaseClusterReadStatus']:
+        """
+        A string representing the current status of the database cluster.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> Optional[_builtins.int]:
+        """
+        Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of tags that have been applied to the database cluster. <br><br>Requires `tag:read` scope.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="uiConnection")
+    def ui_connection(self) -> Optional['outputs.DatabaseClusterReadUiConnection']:
+        """
+        The connection details for OpenSearch dashboard.
+        """
+        return pulumi.get(self, "ui_connection")
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> Optional[Sequence['outputs.DatabaseUser']]:
+        return pulumi.get(self, "users")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        A string representing the version of the database engine in use for the cluster.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter(name="versionEndOfAvailability")
+    def version_end_of_availability(self) -> Optional[_builtins.str]:
+        """
+        A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
+        """
+        return pulumi.get(self, "version_end_of_availability")
+
+    @_builtins.property
+    @pulumi.getter(name="versionEndOfLife")
+    def version_end_of_life(self) -> Optional[_builtins.str]:
+        """
+        A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
+        """
+        return pulumi.get(self, "version_end_of_life")
+
+
+@pulumi.output_type
+class DatabaseClusterReadConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterReadDoSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceCnames":
+            suggest = "service_cnames"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseClusterReadDoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseClusterReadDoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseClusterReadDoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_cnames: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] service_cnames: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        if service_cnames is not None:
+            pulumi.set(__self__, "service_cnames", service_cnames)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCnames")
+    def service_cnames(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        return pulumi.get(self, "service_cnames")
+
+
+@pulumi.output_type
+class DatabaseClusterReadMaintenanceWindow(dict):
+    def __init__(__self__, *,
+                 day: _builtins.str,
+                 hour: _builtins.str,
+                 description: Optional[Sequence[_builtins.str]] = None,
+                 pending: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str day: The day of the week on which to apply maintenance updates.
+        :param _builtins.str hour: The hour in UTC at which maintenance updates will be applied in 24 hour format.
+        :param Sequence[_builtins.str] description: A list of strings, each containing information about a pending maintenance update.
+        :param _builtins.bool pending: A boolean value indicating whether any maintenance is scheduled to be performed in the next window.
+        """
+        pulumi.set(__self__, "day", day)
+        pulumi.set(__self__, "hour", hour)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if pending is not None:
+            pulumi.set(__self__, "pending", pending)
+
+    @_builtins.property
+    @pulumi.getter
+    def day(self) -> _builtins.str:
+        """
+        The day of the week on which to apply maintenance updates.
+        """
+        return pulumi.get(self, "day")
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> _builtins.str:
+        """
+        The hour in UTC at which maintenance updates will be applied in 24 hour format.
+        """
+        return pulumi.get(self, "hour")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of strings, each containing information about a pending maintenance update.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def pending(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating whether any maintenance is scheduled to be performed in the next window.
+        """
+        return pulumi.get(self, "pending")
+
+
+@pulumi.output_type
+class DatabaseClusterReadPrivateConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterReadSchemaRegistryConnection(dict):
+    """
+    The connection details for Schema Registry.
+    """
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        The connection details for Schema Registry.
+
+        :param _builtins.str host: The FQDN pointing to the schema registry connection uri.
+        :param _builtins.str password: The randomly generated password for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the schema registry is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the schema registry connection uri.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the schema registry is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterReadStandbyConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterReadStandbyPrivateConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterReadUiConnection(dict):
+    """
+    The connection details for OpenSearch dashboard.
+    """
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        The connection details for OpenSearch dashboard.
+
+        :param _builtins.str host: The FQDN pointing to the opensearch cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the opensearch dashboard is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the opensearch dashboard.<br><br>Requires `database:view_credentials` scope.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the opensearch cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the opensearch dashboard is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the opensearch dashboard.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterSchemaRegistryConnection(dict):
+    """
+    The connection details for Schema Registry.
+    """
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        The connection details for Schema Registry.
+
+        :param _builtins.str host: The FQDN pointing to the schema registry connection uri.
+        :param _builtins.str password: The randomly generated password for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the schema registry is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the schema registry connection uri.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the schema registry is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the schema registry.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterStandbyConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterStandbyPrivateConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseClusterStorageAutoscale(dict):
+    """
+    Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "incrementGib":
+            suggest = "increment_gib"
+        elif key == "thresholdPercent":
+            suggest = "threshold_percent"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseClusterStorageAutoscale. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseClusterStorageAutoscale.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseClusterStorageAutoscale.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 increment_gib: Optional[_builtins.int] = None,
+                 threshold_percent: Optional[_builtins.int] = None):
+        """
+        Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+
+        :param _builtins.bool enabled: Whether storage autoscaling is enabled for the cluster
+        :param _builtins.int increment_gib: The amount of additional storage to add (in GiB) when autoscaling is triggered
+        :param _builtins.int threshold_percent: The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if increment_gib is not None:
+            pulumi.set(__self__, "increment_gib", increment_gib)
+        if threshold_percent is not None:
+            pulumi.set(__self__, "threshold_percent", threshold_percent)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether storage autoscaling is enabled for the cluster
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="incrementGib")
+    def increment_gib(self) -> Optional[_builtins.int]:
+        """
+        The amount of additional storage to add (in GiB) when autoscaling is triggered
+        """
+        return pulumi.get(self, "increment_gib")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdPercent")
+    def threshold_percent(self) -> Optional[_builtins.int]:
+        """
+        The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
+        """
+        return pulumi.get(self, "threshold_percent")
+
+
+@pulumi.output_type
+class DatabaseClusterUiConnection(dict):
+    """
+    The connection details for OpenSearch dashboard.
+    """
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        The connection details for OpenSearch dashboard.
+
+        :param _builtins.str host: The FQDN pointing to the opensearch cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the opensearch dashboard is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the opensearch dashboard.<br><br>Requires `database:view_credentials` scope.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the opensearch cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the opensearch dashboard is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the opensearch dashboard.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
 
@@ -1199,6 +2654,19 @@ class DatabaseLayoutOption(dict):
 
 
 @pulumi.output_type
+class DatabaseMetricsCredentials(dict):
+    def __init__(__self__, *,
+                 credentials: Optional['outputs.DatabasesBasicAuthCredentials'] = None):
+        if credentials is not None:
+            pulumi.set(__self__, "credentials", credentials)
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> Optional['outputs.DatabasesBasicAuthCredentials']:
+        return pulumi.get(self, "credentials")
+
+
+@pulumi.output_type
 class DatabaseQueryParams(dict):
     """
     Query params for each of the operations of the resource.
@@ -1288,54 +2756,281 @@ class DatabaseReadQueryParams(dict):
 
 
 @pulumi.output_type
-class DatabaseReplica(dict):
+class DatabaseReplicaConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseReplicaDoSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceCnames":
+            suggest = "service_cnames"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseReplicaDoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseReplicaDoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseReplicaDoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_cnames: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] service_cnames: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        if service_cnames is not None:
+            pulumi.set(__self__, "service_cnames", service_cnames)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCnames")
+    def service_cnames(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        return pulumi.get(self, "service_cnames")
+
+
+@pulumi.output_type
+class DatabaseReplicaPrivateConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseReplicaRead(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
         if key == "createdAt":
             suggest = "created_at"
+        elif key == "doSettings":
+            suggest = "do_settings"
         elif key == "privateConnection":
             suggest = "private_connection"
         elif key == "privateNetworkUuid":
             suggest = "private_network_uuid"
+        elif key == "storageSizeMib":
+            suggest = "storage_size_mib"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in DatabaseReplica. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseReplicaRead. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        DatabaseReplica.__key_warning(key)
+        DatabaseReplicaRead.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        DatabaseReplica.__key_warning(key)
+        DatabaseReplicaRead.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
                  name: _builtins.str,
-                 connection: Optional['outputs.DatabaseReplicaConnection'] = None,
+                 connection: Optional['outputs.DatabaseReplicaReadConnection'] = None,
                  created_at: Optional[_builtins.str] = None,
+                 do_settings: Optional['outputs.DatabaseReplicaReadDoSettings'] = None,
                  id: Optional[_builtins.str] = None,
-                 private_connection: Optional['outputs.DatabaseReplicaPrivateConnection'] = None,
+                 private_connection: Optional['outputs.DatabaseReplicaReadPrivateConnection'] = None,
                  private_network_uuid: Optional[_builtins.str] = None,
                  region: Optional[_builtins.str] = None,
                  size: Optional[_builtins.str] = None,
-                 status: Optional['DatabaseReplicaStatus'] = None,
+                 status: Optional['DatabaseReplicaReadStatus'] = None,
+                 storage_size_mib: Optional[_builtins.int] = None,
                  tags: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str name: The name to give the read-only replicating
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
         :param _builtins.str id: A unique ID that can be used to identify and reference a database replica.
-        :param _builtins.str private_network_uuid: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        :param _builtins.str private_network_uuid: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         :param _builtins.str region: A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be placed in the same region as the cluster.
         :param _builtins.str size: A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
-        :param 'DatabaseReplicaStatus' status: A string representing the current status of the database cluster.
-        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        :param 'DatabaseReplicaReadStatus' status: A string representing the current status of the database cluster.
+        :param _builtins.int storage_size_mib: Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        :param Sequence[_builtins.str] tags: A flat array of tag names as strings applied to the read-only replica.<br><br>Requires `tag:read` scope.
         """
         pulumi.set(__self__, "name", name)
         if connection is not None:
             pulumi.set(__self__, "connection", connection)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
+        if do_settings is not None:
+            pulumi.set(__self__, "do_settings", do_settings)
         if id is not None:
             pulumi.set(__self__, "id", id)
         if private_connection is not None:
@@ -1348,6 +3043,8 @@ class DatabaseReplica(dict):
             pulumi.set(__self__, "size", size)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if storage_size_mib is not None:
+            pulumi.set(__self__, "storage_size_mib", storage_size_mib)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -1361,7 +3058,7 @@ class DatabaseReplica(dict):
 
     @_builtins.property
     @pulumi.getter
-    def connection(self) -> Optional['outputs.DatabaseReplicaConnection']:
+    def connection(self) -> Optional['outputs.DatabaseReplicaReadConnection']:
         return pulumi.get(self, "connection")
 
     @_builtins.property
@@ -1373,6 +3070,11 @@ class DatabaseReplica(dict):
         return pulumi.get(self, "created_at")
 
     @_builtins.property
+    @pulumi.getter(name="doSettings")
+    def do_settings(self) -> Optional['outputs.DatabaseReplicaReadDoSettings']:
+        return pulumi.get(self, "do_settings")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
@@ -1382,14 +3084,14 @@ class DatabaseReplica(dict):
 
     @_builtins.property
     @pulumi.getter(name="privateConnection")
-    def private_connection(self) -> Optional['outputs.DatabaseReplicaPrivateConnection']:
+    def private_connection(self) -> Optional['outputs.DatabaseReplicaReadPrivateConnection']:
         return pulumi.get(self, "private_connection")
 
     @_builtins.property
     @pulumi.getter(name="privateNetworkUuid")
     def private_network_uuid(self) -> Optional[_builtins.str]:
         """
-        A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "private_network_uuid")
 
@@ -1411,23 +3113,31 @@ class DatabaseReplica(dict):
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['DatabaseReplicaStatus']:
+    def status(self) -> Optional['DatabaseReplicaReadStatus']:
         """
         A string representing the current status of the database cluster.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> Optional[_builtins.int]:
+        """
+        Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        A flat array of tag names as strings applied to the read-only replica.<br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
 
 @pulumi.output_type
-class DatabaseReplicaConnection(dict):
+class DatabaseReplicaReadConnection(dict):
     def __init__(__self__, *,
                  database: Optional[_builtins.str] = None,
                  host: Optional[_builtins.str] = None,
@@ -1439,11 +3149,11 @@ class DatabaseReplicaConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -1480,7 +3190,7 @@ class DatabaseReplicaConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -1512,13 +3222,49 @@ class DatabaseReplicaConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
 
 
 @pulumi.output_type
-class DatabaseReplicaPrivateConnection(dict):
+class DatabaseReplicaReadDoSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceCnames":
+            suggest = "service_cnames"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabaseReplicaReadDoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabaseReplicaReadDoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabaseReplicaReadDoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_cnames: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] service_cnames: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        if service_cnames is not None:
+            pulumi.set(__self__, "service_cnames", service_cnames)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCnames")
+    def service_cnames(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        return pulumi.get(self, "service_cnames")
+
+
+@pulumi.output_type
+class DatabaseReplicaReadPrivateConnection(dict):
     def __init__(__self__, *,
                  database: Optional[_builtins.str] = None,
                  host: Optional[_builtins.str] = None,
@@ -1530,11 +3276,11 @@ class DatabaseReplicaPrivateConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -1571,7 +3317,7 @@ class DatabaseReplicaPrivateConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -1603,9 +3349,40 @@ class DatabaseReplicaPrivateConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class DatabaseServiceEndpoint(dict):
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str host: A FQDN pointing to the database cluster's node(s).
+        :param _builtins.int port: The port on which a service is listening.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        A FQDN pointing to the database cluster's node(s).
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which a service is listening.
+        """
+        return pulumi.get(self, "port")
 
 
 @pulumi.output_type
@@ -1613,7 +3390,11 @@ class DatabaseUser(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "mysqlSettings":
+        if key == "accessCert":
+            suggest = "access_cert"
+        elif key == "accessKey":
+            suggest = "access_key"
+        elif key == "mysqlSettings":
             suggest = "mysql_settings"
 
         if suggest:
@@ -1629,22 +3410,34 @@ class DatabaseUser(dict):
 
     def __init__(__self__, *,
                  name: _builtins.str,
+                 access_cert: Optional[_builtins.str] = None,
+                 access_key: Optional[_builtins.str] = None,
                  mysql_settings: Optional['outputs.MysqlSettings'] = None,
                  password: Optional[_builtins.str] = None,
-                 role: Optional['DatabaseUserRole'] = None):
+                 role: Optional['DatabaseUserRole'] = None,
+                 settings: Optional['outputs.UserSettings'] = None):
         """
         :param _builtins.str name: The name of a database user.
-        :param _builtins.str password: A randomly generated password for the database user.
-        :param 'DatabaseUserRole' role: A string representing the database user's role. The value will be either
-               "primary" or "normal".
+        :param _builtins.str access_cert: Access certificate for TLS client authentication. (Kafka only)
+        :param _builtins.str access_key: Access key for TLS client authentication. (Kafka only)
+        :param _builtins.str password: A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
+        :param 'DatabaseUserRole' role: A string representing the database user's role. For Valkey clusters, the
+               value will be either "default" or "regular". For all other engines, the
+               value will be either "primary" or "normal".
         """
         pulumi.set(__self__, "name", name)
+        if access_cert is not None:
+            pulumi.set(__self__, "access_cert", access_cert)
+        if access_key is not None:
+            pulumi.set(__self__, "access_key", access_key)
         if mysql_settings is not None:
             pulumi.set(__self__, "mysql_settings", mysql_settings)
         if password is not None:
             pulumi.set(__self__, "password", password)
         if role is not None:
             pulumi.set(__self__, "role", role)
+        if settings is not None:
+            pulumi.set(__self__, "settings", settings)
 
     @_builtins.property
     @pulumi.getter
@@ -1655,6 +3448,22 @@ class DatabaseUser(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="accessCert")
+    def access_cert(self) -> Optional[_builtins.str]:
+        """
+        Access certificate for TLS client authentication. (Kafka only)
+        """
+        return pulumi.get(self, "access_cert")
+
+    @_builtins.property
+    @pulumi.getter(name="accessKey")
+    def access_key(self) -> Optional[_builtins.str]:
+        """
+        Access key for TLS client authentication. (Kafka only)
+        """
+        return pulumi.get(self, "access_key")
+
+    @_builtins.property
     @pulumi.getter(name="mysqlSettings")
     def mysql_settings(self) -> Optional['outputs.MysqlSettings']:
         return pulumi.get(self, "mysql_settings")
@@ -1663,7 +3472,7 @@ class DatabaseUser(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        A randomly generated password for the database user.
+        A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -1671,10 +3480,16 @@ class DatabaseUser(dict):
     @pulumi.getter
     def role(self) -> Optional['DatabaseUserRole']:
         """
-        A string representing the database user's role. The value will be either
-        "primary" or "normal".
+        A string representing the database user's role. For Valkey clusters, the
+        value will be either "default" or "regular". For all other engines, the
+        value will be either "primary" or "normal".
         """
         return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def settings(self) -> Optional['outputs.UserSettings']:
+        return pulumi.get(self, "settings")
 
 
 @pulumi.output_type
@@ -1718,6 +3533,227 @@ class DatabaseVersionAvailability(dict):
         The engine version.
         """
         return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class DatabasesAutoscaleCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesAutoscaleCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesAutoscaleCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesAutoscaleCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesAutoscalePutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesAutoscalePutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesAutoscalePutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesAutoscalePutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesAutoscaleQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesAutoscaleCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesAutoscalePutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesAutoscaleReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesAutoscaleCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesAutoscalePutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesAutoscaleReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesAutoscaleCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesAutoscalePutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesAutoscaleReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesAutoscaleReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesAutoscaleReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesAutoscaleReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesAutoscaleReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesBasicAuthCredentials(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "basicAuthPassword":
+            suggest = "basic_auth_password"
+        elif key == "basicAuthUsername":
+            suggest = "basic_auth_username"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesBasicAuthCredentials. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesBasicAuthCredentials.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesBasicAuthCredentials.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 basic_auth_password: Optional[_builtins.str] = None,
+                 basic_auth_username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str basic_auth_password: basic authentication password for metrics HTTP endpoint
+        :param _builtins.str basic_auth_username: basic authentication username for metrics HTTP endpoint
+        """
+        if basic_auth_password is not None:
+            pulumi.set(__self__, "basic_auth_password", basic_auth_password)
+        if basic_auth_username is not None:
+            pulumi.set(__self__, "basic_auth_username", basic_auth_username)
+
+    @_builtins.property
+    @pulumi.getter(name="basicAuthPassword")
+    def basic_auth_password(self) -> Optional[_builtins.str]:
+        """
+        basic authentication password for metrics HTTP endpoint
+        """
+        return pulumi.get(self, "basic_auth_password")
+
+    @_builtins.property
+    @pulumi.getter(name="basicAuthUsername")
+    def basic_auth_username(self) -> Optional[_builtins.str]:
+        """
+        basic authentication username for metrics HTTP endpoint
+        """
+        return pulumi.get(self, "basic_auth_username")
 
 
 @pulumi.output_type
@@ -1781,6 +3817,177 @@ class DatabasesClusterDeleteQueryParams(dict):
 
     def get(self, key: str, default = None) -> Any:
         DatabasesClusterDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesClusterMetricsCredentialCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesClusterMetricsCredentialCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesClusterMetricsCredentialCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesClusterMetricsCredentialCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesClusterMetricsCredentialPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesClusterMetricsCredentialPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesClusterMetricsCredentialPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesClusterMetricsCredentialPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesClusterMetricsCredentialQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesClusterMetricsCredentialCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesClusterMetricsCredentialPutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesClusterMetricsCredentialReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesClusterMetricsCredentialCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesClusterMetricsCredentialPutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesClusterMetricsCredentialReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesClusterMetricsCredentialCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesClusterMetricsCredentialPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesClusterMetricsCredentialReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesClusterMetricsCredentialReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesClusterMetricsCredentialReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesClusterMetricsCredentialReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesClusterMetricsCredentialReadQueryParams.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -2010,6 +4217,97 @@ class DatabasesClusterSizeQueryParams(dict):
 
 
 @pulumi.output_type
+class DatabasesConnectionPoolConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
 class DatabasesConnectionPoolCreateQueryParams(dict):
     """
     Query params for the API request.
@@ -2212,6 +4510,177 @@ class DatabasesConnectionPoolReadQueryParams(dict):
 
     def get(self, key: str, default = None) -> Any:
         DatabasesConnectionPoolReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesDoSettingCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesDoSettingCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesDoSettingCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesDoSettingCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesDoSettingPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesDoSettingPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesDoSettingPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesDoSettingPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesDoSettingQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesDoSettingCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesDoSettingPutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesDoSettingReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesDoSettingCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesDoSettingPutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesDoSettingReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesDoSettingCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesDoSettingPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesDoSettingReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesDoSettingReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesDoSettingReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesDoSettingReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesDoSettingReadQueryParams.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -2520,6 +4989,967 @@ class DatabasesFirewallRulesQueryParams(dict):
         Query params for the put operation.
         """
         return pulumi.get(self, "put")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaConfigCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaConfigCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaConfigCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaConfigCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaConfigPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaConfigPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaConfigPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaConfigPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaConfigQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesKafkaSchemaConfigCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesKafkaSchemaConfigPutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesKafkaSchemaConfigReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesKafkaSchemaConfigCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesKafkaSchemaConfigPutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesKafkaSchemaConfigReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesKafkaSchemaConfigCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesKafkaSchemaConfigPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesKafkaSchemaConfigReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaConfigReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaConfigReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaConfigReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaConfigReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesKafkaSchemaCreateQueryParams'] = None,
+                 delete: Optional['outputs.DatabasesKafkaSchemaDeleteQueryParams'] = None,
+                 read: Optional['outputs.DatabasesKafkaSchemaReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesKafkaSchemaCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesKafkaSchemaDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'DatabasesKafkaSchemaReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesKafkaSchemaCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.DatabasesKafkaSchemaDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesKafkaSchemaReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaSubjectConfigCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaSubjectConfigCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaSubjectConfigCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaSubjectConfigCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaSubjectConfigPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaSubjectConfigPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaSubjectConfigPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaSubjectConfigPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaSubjectConfigQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesKafkaSchemaSubjectConfigCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesKafkaSchemaSubjectConfigPutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesKafkaSchemaSubjectConfigReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesKafkaSchemaSubjectConfigCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesKafkaSchemaSubjectConfigPutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesKafkaSchemaSubjectConfigReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesKafkaSchemaSubjectConfigCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesKafkaSchemaSubjectConfigPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesKafkaSchemaSubjectConfigReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesKafkaSchemaSubjectConfigReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaSchemaSubjectConfigReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaSchemaSubjectConfigReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaSchemaSubjectConfigReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaTopicCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaTopicCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaTopicCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaTopicCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaTopicDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaTopicDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaTopicDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaTopicDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaTopicPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaTopicPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaTopicPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaTopicPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesKafkaTopicQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesKafkaTopicCreateQueryParams'] = None,
+                 delete: Optional['outputs.DatabasesKafkaTopicDeleteQueryParams'] = None,
+                 put: Optional['outputs.DatabasesKafkaTopicPutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesKafkaTopicReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesKafkaTopicCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesKafkaTopicDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'DatabasesKafkaTopicPutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesKafkaTopicReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesKafkaTopicCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.DatabasesKafkaTopicDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesKafkaTopicPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesKafkaTopicReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesKafkaTopicReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesKafkaTopicReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesKafkaTopicReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesKafkaTopicReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesLogsinkCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesLogsinkCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesLogsinkCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesLogsinkCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesLogsinkDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesLogsinkDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesLogsinkDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesLogsinkDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesLogsinkPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesLogsinkPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesLogsinkPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesLogsinkPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesLogsinkQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesLogsinkCreateQueryParams'] = None,
+                 delete: Optional['outputs.DatabasesLogsinkDeleteQueryParams'] = None,
+                 put: Optional['outputs.DatabasesLogsinkPutQueryParams'] = None,
+                 read: Optional['outputs.DatabasesLogsinkReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesLogsinkCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesLogsinkDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'DatabasesLogsinkPutQueryParams' put: Query params for the put operation.
+        :param 'DatabasesLogsinkReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesLogsinkCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.DatabasesLogsinkDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesLogsinkPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.DatabasesLogsinkReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class DatabasesLogsinkReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesLogsinkReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesLogsinkReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesLogsinkReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
 
 
 @pulumi.output_type
@@ -3537,6 +6967,47 @@ class DatabasesUserDeleteQueryParams(dict):
 
 
 @pulumi.output_type
+class DatabasesUserPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesUserPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesUserPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesUserPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
 class DatabasesUserQueryParams(dict):
     """
     Query params for each of the operations of the resource.
@@ -3544,18 +7015,22 @@ class DatabasesUserQueryParams(dict):
     def __init__(__self__, *,
                  create: Optional['outputs.DatabasesUserCreateQueryParams'] = None,
                  delete: Optional['outputs.DatabasesUserDeleteQueryParams'] = None,
+                 put: Optional['outputs.DatabasesUserPutQueryParams'] = None,
                  read: Optional['outputs.DatabasesUserReadQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
         :param 'DatabasesUserCreateQueryParams' create: Query params for the create operation.
         :param 'DatabasesUserDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'DatabasesUserPutQueryParams' put: Query params for the put operation.
         :param 'DatabasesUserReadQueryParams' read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -3574,6 +7049,14 @@ class DatabasesUserQueryParams(dict):
         Query params for the delete operation.
         """
         return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesUserPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
 
     @_builtins.property
     @pulumi.getter
@@ -3626,6 +7109,242 @@ class DatabasesUserReadQueryParams(dict):
 
 
 @pulumi.output_type
+class DatadogLogsink(dict):
+    """
+    Configuration for Datadog integration **applicable only to MongoDB clusters**.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "datadogApiKey":
+            suggest = "datadog_api_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatadogLogsink. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatadogLogsink.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatadogLogsink.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 datadog_api_key: _builtins.str,
+                 site: _builtins.str):
+        """
+        Configuration for Datadog integration **applicable only to MongoDB clusters**.
+
+
+        :param _builtins.str datadog_api_key: Datadog API key
+        :param _builtins.str site: Datadog connection URL
+        """
+        pulumi.set(__self__, "datadog_api_key", datadog_api_key)
+        pulumi.set(__self__, "site", site)
+
+    @_builtins.property
+    @pulumi.getter(name="datadogApiKey")
+    def datadog_api_key(self) -> _builtins.str:
+        """
+        Datadog API key
+        """
+        return pulumi.get(self, "datadog_api_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def site(self) -> _builtins.str:
+        """
+        Datadog connection URL
+        """
+        return pulumi.get(self, "site")
+
+
+@pulumi.output_type
+class DoSettings(dict):
+    """
+    DigitalOcean-specific settings for the database cluster.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceCnames":
+            suggest = "service_cnames"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DoSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DoSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DoSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_cnames: Optional[Sequence[_builtins.str]] = None):
+        """
+        DigitalOcean-specific settings for the database cluster.
+
+        :param Sequence[_builtins.str] service_cnames: An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        if service_cnames is not None:
+            pulumi.set(__self__, "service_cnames", service_cnames)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCnames")
+    def service_cnames(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
+        """
+        return pulumi.get(self, "service_cnames")
+
+
+@pulumi.output_type
+class ElasticsearchLogsink(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "indexPrefix":
+            suggest = "index_prefix"
+        elif key == "indexDaysMax":
+            suggest = "index_days_max"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ElasticsearchLogsink. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ElasticsearchLogsink.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ElasticsearchLogsink.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 index_prefix: _builtins.str,
+                 url: _builtins.str,
+                 ca: Optional[_builtins.str] = None,
+                 index_days_max: Optional[_builtins.int] = None,
+                 timeout: Optional[_builtins.float] = None):
+        """
+        :param _builtins.str index_prefix: Elasticsearch index prefix
+        :param _builtins.str url: Elasticsearch connection URL
+        :param _builtins.str ca: PEM encoded CA certificate
+        :param _builtins.int index_days_max: Maximum number of days of logs to keep
+        :param _builtins.float timeout: Elasticsearch request timeout limit
+        """
+        pulumi.set(__self__, "index_prefix", index_prefix)
+        pulumi.set(__self__, "url", url)
+        if ca is not None:
+            pulumi.set(__self__, "ca", ca)
+        if index_days_max is None:
+            index_days_max = 7
+        if index_days_max is not None:
+            pulumi.set(__self__, "index_days_max", index_days_max)
+        if timeout is None:
+            timeout = 10
+        if timeout is not None:
+            pulumi.set(__self__, "timeout", timeout)
+
+    @_builtins.property
+    @pulumi.getter(name="indexPrefix")
+    def index_prefix(self) -> _builtins.str:
+        """
+        Elasticsearch index prefix
+        """
+        return pulumi.get(self, "index_prefix")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> _builtins.str:
+        """
+        Elasticsearch connection URL
+        """
+        return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter
+    def ca(self) -> Optional[_builtins.str]:
+        """
+        PEM encoded CA certificate
+        """
+        return pulumi.get(self, "ca")
+
+    @_builtins.property
+    @pulumi.getter(name="indexDaysMax")
+    def index_days_max(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of days of logs to keep
+        """
+        return pulumi.get(self, "index_days_max")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeout(self) -> Optional[_builtins.float]:
+        """
+        Elasticsearch request timeout limit
+        """
+        return pulumi.get(self, "timeout")
+
+
+@pulumi.output_type
+class EventsLogs(dict):
+    def __init__(__self__, *,
+                 cluster_name: Optional[_builtins.str] = None,
+                 create_time: Optional[_builtins.str] = None,
+                 event_type: Optional['EventsLogsEventType'] = None,
+                 id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str cluster_name: The name of cluster.
+        :param _builtins.str create_time: The time of the generation of a event.
+        :param 'EventsLogsEventType' event_type: Type of the event.
+        :param _builtins.str id: ID of the particular event.
+        """
+        if cluster_name is not None:
+            pulumi.set(__self__, "cluster_name", cluster_name)
+        if create_time is not None:
+            pulumi.set(__self__, "create_time", create_time)
+        if event_type is not None:
+            pulumi.set(__self__, "event_type", event_type)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterName")
+    def cluster_name(self) -> Optional[_builtins.str]:
+        """
+        The name of cluster.
+        """
+        return pulumi.get(self, "cluster_name")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> Optional[_builtins.str]:
+        """
+        The time of the generation of a event.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="eventType")
+    def event_type(self) -> Optional['EventsLogsEventType']:
+        """
+        Type of the event.
+        """
+        return pulumi.get(self, "event_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        ID of the particular event.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
 class FirewallRule(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -3651,12 +7370,14 @@ class FirewallRule(dict):
                  value: _builtins.str,
                  cluster_uuid: Optional[_builtins.str] = None,
                  created_at: Optional[_builtins.str] = None,
+                 description: Optional[_builtins.str] = None,
                  uuid: Optional[_builtins.str] = None):
         """
         :param 'FirewallRuleType' type: The type of resource that the firewall rule allows to access the database cluster.
         :param _builtins.str value: The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the firewall rule allows to access the database cluster.
         :param _builtins.str cluster_uuid: A unique ID for the database cluster to which the rule is applied.
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the firewall rule was created.
+        :param _builtins.str description: A human-readable description of the rule.
         :param _builtins.str uuid: A unique ID for the firewall rule itself.
         """
         pulumi.set(__self__, "type", type)
@@ -3665,6 +7386,8 @@ class FirewallRule(dict):
             pulumi.set(__self__, "cluster_uuid", cluster_uuid)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if uuid is not None:
             pulumi.set(__self__, "uuid", uuid)
 
@@ -3702,6 +7425,14 @@ class FirewallRule(dict):
 
     @_builtins.property
     @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        A human-readable description of the rule.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
     def uuid(self) -> Optional[_builtins.str]:
         """
         A unique ID for the firewall rule itself.
@@ -3710,65 +7441,1487 @@ class FirewallRule(dict):
 
 
 @pulumi.output_type
-class Mysql(dict):
+class KafkaAdvancedConfig(dict):
     def __init__(__self__, *,
+                 auto_create_topics_enable: Optional[_builtins.bool] = None,
+                 compression_type: Optional['KafkaAdvancedConfigCompressionType'] = None,
+                 connections_max_idle_ms: Optional[_builtins.int] = None,
+                 default_replication_factor: Optional[_builtins.int] = None,
+                 group_initial_rebalance_delay_ms: Optional[_builtins.int] = None,
+                 group_max_session_timeout_ms: Optional[_builtins.int] = None,
+                 group_min_session_timeout_ms: Optional[_builtins.int] = None,
+                 log_cleaner_delete_retention_ms: Optional[_builtins.int] = None,
+                 log_cleaner_max_compaction_lag_ms: Optional[_builtins.int] = None,
+                 log_cleaner_min_cleanable_ratio: Optional[_builtins.float] = None,
+                 log_cleaner_min_compaction_lag_ms: Optional[_builtins.int] = None,
+                 log_cleanup_policy: Optional['KafkaAdvancedConfigLogCleanupPolicy'] = None,
+                 log_flush_interval_messages: Optional[_builtins.int] = None,
+                 log_flush_interval_ms: Optional[_builtins.int] = None,
+                 log_index_interval_bytes: Optional[_builtins.int] = None,
+                 log_index_size_max_bytes: Optional[_builtins.int] = None,
+                 log_message_downconversion_enable: Optional[_builtins.bool] = None,
+                 log_message_timestamp_difference_max_ms: Optional[_builtins.int] = None,
+                 log_message_timestamp_type: Optional['KafkaAdvancedConfigLogMessageTimestampType'] = None,
+                 log_preallocate: Optional[_builtins.bool] = None,
+                 log_retention_bytes: Optional[_builtins.int] = None,
+                 log_retention_hours: Optional[_builtins.int] = None,
+                 log_retention_ms: Optional[_builtins.int] = None,
+                 log_roll_jitter_ms: Optional[_builtins.int] = None,
+                 log_roll_ms: Optional[_builtins.int] = None,
+                 log_segment_bytes: Optional[_builtins.int] = None,
+                 log_segment_delete_delay_ms: Optional[_builtins.int] = None,
+                 max_connections_per_ip: Optional[_builtins.int] = None,
+                 max_incremental_fetch_session_cache_slots: Optional[_builtins.int] = None,
+                 message_max_bytes: Optional[_builtins.int] = None,
+                 min_insync_replicas: Optional[_builtins.int] = None,
+                 num_partitions: Optional[_builtins.int] = None,
+                 offsets_retention_minutes: Optional[_builtins.int] = None,
+                 producer_purgatory_purge_interval_requests: Optional[_builtins.int] = None,
+                 replica_fetch_max_bytes: Optional[_builtins.int] = None,
+                 replica_fetch_response_max_bytes: Optional[_builtins.int] = None,
+                 schema_registry: Optional[_builtins.bool] = None,
+                 socket_request_max_bytes: Optional[_builtins.int] = None,
+                 transaction_remove_expired_transaction_cleanup_interval_ms: Optional[_builtins.int] = None,
+                 transaction_state_log_segment_bytes: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool auto_create_topics_enable: Enable auto creation of topics
+        :param 'KafkaAdvancedConfigCompressionType' compression_type: Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer.
+        :param _builtins.int connections_max_idle_ms: Idle connections timeout: the server socket processor threads close the connections that idle for longer than this.
+        :param _builtins.int default_replication_factor: Replication factor for autocreated topics
+        :param _builtins.int group_initial_rebalance_delay_ms: The amount of time, in milliseconds, the group coordinator will wait for more consumers to join a new group before performing the first rebalance. A longer delay means potentially fewer rebalances, but increases the time until processing begins. The default value for this is 3 seconds. During development and testing it might be desirable to set this to 0 in order to not delay test execution time.
+        :param _builtins.int group_max_session_timeout_ms: The maximum allowed session timeout for registered consumers. Longer timeouts give consumers more time to process messages in between heartbeats at the cost of a longer time to detect failures.
+        :param _builtins.int group_min_session_timeout_ms: The minimum allowed session timeout for registered consumers. Longer timeouts give consumers more time to process messages in between heartbeats at the cost of a longer time to detect failures.
+        :param _builtins.int log_cleaner_delete_retention_ms: How long are delete records retained?
+        :param _builtins.int log_cleaner_max_compaction_lag_ms: The maximum amount of time message will remain uncompacted. Only applicable for logs that are being compacted
+        :param _builtins.float log_cleaner_min_cleanable_ratio: Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting log_cleaner_max_compaction_lag_ms to enforce compactions sooner, instead of setting a very high value for this option.
+        :param _builtins.int log_cleaner_min_compaction_lag_ms: The minimum time a message will remain uncompacted in the log. Only applicable for logs that are being compacted.
+        :param 'KafkaAdvancedConfigLogCleanupPolicy' log_cleanup_policy: The default cleanup policy for segments beyond the retention window
+        :param _builtins.int log_flush_interval_messages: The number of messages accumulated on a log partition before messages are flushed to disk
+        :param _builtins.int log_flush_interval_ms: The maximum time in ms that a message in any topic is kept in memory before flushed to disk. If not set, the value in log.flush.scheduler.interval.ms is used
+        :param _builtins.int log_index_interval_bytes: The interval with which Kafka adds an entry to the offset index
+        :param _builtins.int log_index_size_max_bytes: The maximum size in bytes of the offset index
+        :param _builtins.bool log_message_downconversion_enable: This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests.
+        :param _builtins.int log_message_timestamp_difference_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message
+        :param 'KafkaAdvancedConfigLogMessageTimestampType' log_message_timestamp_type: Define whether the timestamp in the message is message create time or log append time.
+        :param _builtins.bool log_preallocate: Controls whether to preallocate a file when creating a new segment
+        :param _builtins.int log_retention_bytes: The maximum size of the log before deleting messages
+        :param _builtins.int log_retention_hours: The number of hours to keep a log file before deleting it
+        :param _builtins.int log_retention_ms: The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in log.retention.minutes is used. If set to -1, no time limit is applied.
+        :param _builtins.int log_roll_jitter_ms: The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in log.roll.jitter.hours is used
+        :param _builtins.int log_roll_ms: The maximum time before a new log segment is rolled out (in milliseconds).
+        :param _builtins.int log_segment_bytes: The maximum size of a single log file
+        :param _builtins.int log_segment_delete_delay_ms: The amount of time to wait before deleting a file from the filesystem
+        :param _builtins.int max_connections_per_ip: The maximum number of connections allowed from each ip address (defaults to 2147483647).
+        :param _builtins.int max_incremental_fetch_session_cache_slots: The maximum number of incremental fetch sessions that the broker will maintain.
+        :param _builtins.int message_max_bytes: The maximum size of message that the server can receive.
+        :param _builtins.int min_insync_replicas: When a producer sets acks to 'all' (or '-1'), min_insync_replicas specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful.
+        :param _builtins.int num_partitions: Number of partitions for autocreated topics
+        :param _builtins.int offsets_retention_minutes: Log retention window in minutes for offsets topic
+        :param _builtins.int producer_purgatory_purge_interval_requests: The purge interval (in number of requests) of the producer request purgatory (defaults to 1000).
+        :param _builtins.int replica_fetch_max_bytes: The number of bytes of messages to attempt to fetch for each partition (defaults to 1048576). This is not an absolute maximum, if the first record batch in the first non-empty partition of the fetch is larger than this value, the record batch will still be returned to ensure that progress can be made.
+        :param _builtins.int replica_fetch_response_max_bytes: Maximum bytes expected for the entire fetch response (defaults to 10485760). Records are fetched in batches, and if the first record batch in the first non-empty partition of the fetch is larger than this value, the record batch will still be returned to ensure that progress can be made. As such, this is not an absolute maximum.
+        :param _builtins.bool schema_registry: Enable creation of schema registry for the Kafka cluster. Schema_registry only works with General Purpose - Dedicated CPU plans.
+        :param _builtins.int socket_request_max_bytes: The maximum number of bytes in a socket request (defaults to 104857600).
+        :param _builtins.int transaction_remove_expired_transaction_cleanup_interval_ms: The interval at which to remove transactions that have expired due to transactional.id.expiration.ms passing (defaults to 3600000 (1 hour)).
+        :param _builtins.int transaction_state_log_segment_bytes: The transaction topic segment bytes should be kept relatively small in order to facilitate faster log compaction and cache loads (defaults to 104857600 (100 mebibytes)).
+        """
+        if auto_create_topics_enable is None:
+            auto_create_topics_enable = False
+        if auto_create_topics_enable is not None:
+            pulumi.set(__self__, "auto_create_topics_enable", auto_create_topics_enable)
+        if compression_type is not None:
+            pulumi.set(__self__, "compression_type", compression_type)
+        if connections_max_idle_ms is not None:
+            pulumi.set(__self__, "connections_max_idle_ms", connections_max_idle_ms)
+        if default_replication_factor is not None:
+            pulumi.set(__self__, "default_replication_factor", default_replication_factor)
+        if group_initial_rebalance_delay_ms is not None:
+            pulumi.set(__self__, "group_initial_rebalance_delay_ms", group_initial_rebalance_delay_ms)
+        if group_max_session_timeout_ms is not None:
+            pulumi.set(__self__, "group_max_session_timeout_ms", group_max_session_timeout_ms)
+        if group_min_session_timeout_ms is not None:
+            pulumi.set(__self__, "group_min_session_timeout_ms", group_min_session_timeout_ms)
+        if log_cleaner_delete_retention_ms is not None:
+            pulumi.set(__self__, "log_cleaner_delete_retention_ms", log_cleaner_delete_retention_ms)
+        if log_cleaner_max_compaction_lag_ms is not None:
+            pulumi.set(__self__, "log_cleaner_max_compaction_lag_ms", log_cleaner_max_compaction_lag_ms)
+        if log_cleaner_min_cleanable_ratio is not None:
+            pulumi.set(__self__, "log_cleaner_min_cleanable_ratio", log_cleaner_min_cleanable_ratio)
+        if log_cleaner_min_compaction_lag_ms is not None:
+            pulumi.set(__self__, "log_cleaner_min_compaction_lag_ms", log_cleaner_min_compaction_lag_ms)
+        if log_cleanup_policy is not None:
+            pulumi.set(__self__, "log_cleanup_policy", log_cleanup_policy)
+        if log_flush_interval_messages is not None:
+            pulumi.set(__self__, "log_flush_interval_messages", log_flush_interval_messages)
+        if log_flush_interval_ms is not None:
+            pulumi.set(__self__, "log_flush_interval_ms", log_flush_interval_ms)
+        if log_index_interval_bytes is not None:
+            pulumi.set(__self__, "log_index_interval_bytes", log_index_interval_bytes)
+        if log_index_size_max_bytes is not None:
+            pulumi.set(__self__, "log_index_size_max_bytes", log_index_size_max_bytes)
+        if log_message_downconversion_enable is not None:
+            pulumi.set(__self__, "log_message_downconversion_enable", log_message_downconversion_enable)
+        if log_message_timestamp_difference_max_ms is not None:
+            pulumi.set(__self__, "log_message_timestamp_difference_max_ms", log_message_timestamp_difference_max_ms)
+        if log_message_timestamp_type is not None:
+            pulumi.set(__self__, "log_message_timestamp_type", log_message_timestamp_type)
+        if log_preallocate is not None:
+            pulumi.set(__self__, "log_preallocate", log_preallocate)
+        if log_retention_bytes is not None:
+            pulumi.set(__self__, "log_retention_bytes", log_retention_bytes)
+        if log_retention_hours is not None:
+            pulumi.set(__self__, "log_retention_hours", log_retention_hours)
+        if log_retention_ms is not None:
+            pulumi.set(__self__, "log_retention_ms", log_retention_ms)
+        if log_roll_jitter_ms is not None:
+            pulumi.set(__self__, "log_roll_jitter_ms", log_roll_jitter_ms)
+        if log_roll_ms is not None:
+            pulumi.set(__self__, "log_roll_ms", log_roll_ms)
+        if log_segment_bytes is not None:
+            pulumi.set(__self__, "log_segment_bytes", log_segment_bytes)
+        if log_segment_delete_delay_ms is not None:
+            pulumi.set(__self__, "log_segment_delete_delay_ms", log_segment_delete_delay_ms)
+        if max_connections_per_ip is not None:
+            pulumi.set(__self__, "max_connections_per_ip", max_connections_per_ip)
+        if max_incremental_fetch_session_cache_slots is not None:
+            pulumi.set(__self__, "max_incremental_fetch_session_cache_slots", max_incremental_fetch_session_cache_slots)
+        if message_max_bytes is not None:
+            pulumi.set(__self__, "message_max_bytes", message_max_bytes)
+        if min_insync_replicas is not None:
+            pulumi.set(__self__, "min_insync_replicas", min_insync_replicas)
+        if num_partitions is not None:
+            pulumi.set(__self__, "num_partitions", num_partitions)
+        if offsets_retention_minutes is not None:
+            pulumi.set(__self__, "offsets_retention_minutes", offsets_retention_minutes)
+        if producer_purgatory_purge_interval_requests is not None:
+            pulumi.set(__self__, "producer_purgatory_purge_interval_requests", producer_purgatory_purge_interval_requests)
+        if replica_fetch_max_bytes is not None:
+            pulumi.set(__self__, "replica_fetch_max_bytes", replica_fetch_max_bytes)
+        if replica_fetch_response_max_bytes is not None:
+            pulumi.set(__self__, "replica_fetch_response_max_bytes", replica_fetch_response_max_bytes)
+        if schema_registry is None:
+            schema_registry = False
+        if schema_registry is not None:
+            pulumi.set(__self__, "schema_registry", schema_registry)
+        if socket_request_max_bytes is not None:
+            pulumi.set(__self__, "socket_request_max_bytes", socket_request_max_bytes)
+        if transaction_remove_expired_transaction_cleanup_interval_ms is not None:
+            pulumi.set(__self__, "transaction_remove_expired_transaction_cleanup_interval_ms", transaction_remove_expired_transaction_cleanup_interval_ms)
+        if transaction_state_log_segment_bytes is not None:
+            pulumi.set(__self__, "transaction_state_log_segment_bytes", transaction_state_log_segment_bytes)
+        if type is None:
+            type = 'kafka_advanced_config'
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCreateTopicsEnable")
+    def auto_create_topics_enable(self) -> Optional[_builtins.bool]:
+        """
+        Enable auto creation of topics
+        """
+        return pulumi.get(self, "auto_create_topics_enable")
+
+    @_builtins.property
+    @pulumi.getter(name="compressionType")
+    def compression_type(self) -> Optional['KafkaAdvancedConfigCompressionType']:
+        """
+        Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer.
+        """
+        return pulumi.get(self, "compression_type")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionsMaxIdleMs")
+    def connections_max_idle_ms(self) -> Optional[_builtins.int]:
+        """
+        Idle connections timeout: the server socket processor threads close the connections that idle for longer than this.
+        """
+        return pulumi.get(self, "connections_max_idle_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultReplicationFactor")
+    def default_replication_factor(self) -> Optional[_builtins.int]:
+        """
+        Replication factor for autocreated topics
+        """
+        return pulumi.get(self, "default_replication_factor")
+
+    @_builtins.property
+    @pulumi.getter(name="groupInitialRebalanceDelayMs")
+    def group_initial_rebalance_delay_ms(self) -> Optional[_builtins.int]:
+        """
+        The amount of time, in milliseconds, the group coordinator will wait for more consumers to join a new group before performing the first rebalance. A longer delay means potentially fewer rebalances, but increases the time until processing begins. The default value for this is 3 seconds. During development and testing it might be desirable to set this to 0 in order to not delay test execution time.
+        """
+        return pulumi.get(self, "group_initial_rebalance_delay_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="groupMaxSessionTimeoutMs")
+    def group_max_session_timeout_ms(self) -> Optional[_builtins.int]:
+        """
+        The maximum allowed session timeout for registered consumers. Longer timeouts give consumers more time to process messages in between heartbeats at the cost of a longer time to detect failures.
+        """
+        return pulumi.get(self, "group_max_session_timeout_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="groupMinSessionTimeoutMs")
+    def group_min_session_timeout_ms(self) -> Optional[_builtins.int]:
+        """
+        The minimum allowed session timeout for registered consumers. Longer timeouts give consumers more time to process messages in between heartbeats at the cost of a longer time to detect failures.
+        """
+        return pulumi.get(self, "group_min_session_timeout_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logCleanerDeleteRetentionMs")
+    def log_cleaner_delete_retention_ms(self) -> Optional[_builtins.int]:
+        """
+        How long are delete records retained?
+        """
+        return pulumi.get(self, "log_cleaner_delete_retention_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logCleanerMaxCompactionLagMs")
+    def log_cleaner_max_compaction_lag_ms(self) -> Optional[_builtins.int]:
+        """
+        The maximum amount of time message will remain uncompacted. Only applicable for logs that are being compacted
+        """
+        return pulumi.get(self, "log_cleaner_max_compaction_lag_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logCleanerMinCleanableRatio")
+    def log_cleaner_min_cleanable_ratio(self) -> Optional[_builtins.float]:
+        """
+        Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting log_cleaner_max_compaction_lag_ms to enforce compactions sooner, instead of setting a very high value for this option.
+        """
+        return pulumi.get(self, "log_cleaner_min_cleanable_ratio")
+
+    @_builtins.property
+    @pulumi.getter(name="logCleanerMinCompactionLagMs")
+    def log_cleaner_min_compaction_lag_ms(self) -> Optional[_builtins.int]:
+        """
+        The minimum time a message will remain uncompacted in the log. Only applicable for logs that are being compacted.
+        """
+        return pulumi.get(self, "log_cleaner_min_compaction_lag_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logCleanupPolicy")
+    def log_cleanup_policy(self) -> Optional['KafkaAdvancedConfigLogCleanupPolicy']:
+        """
+        The default cleanup policy for segments beyond the retention window
+        """
+        return pulumi.get(self, "log_cleanup_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="logFlushIntervalMessages")
+    def log_flush_interval_messages(self) -> Optional[_builtins.int]:
+        """
+        The number of messages accumulated on a log partition before messages are flushed to disk
+        """
+        return pulumi.get(self, "log_flush_interval_messages")
+
+    @_builtins.property
+    @pulumi.getter(name="logFlushIntervalMs")
+    def log_flush_interval_ms(self) -> Optional[_builtins.int]:
+        """
+        The maximum time in ms that a message in any topic is kept in memory before flushed to disk. If not set, the value in log.flush.scheduler.interval.ms is used
+        """
+        return pulumi.get(self, "log_flush_interval_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logIndexIntervalBytes")
+    def log_index_interval_bytes(self) -> Optional[_builtins.int]:
+        """
+        The interval with which Kafka adds an entry to the offset index
+        """
+        return pulumi.get(self, "log_index_interval_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="logIndexSizeMaxBytes")
+    def log_index_size_max_bytes(self) -> Optional[_builtins.int]:
+        """
+        The maximum size in bytes of the offset index
+        """
+        return pulumi.get(self, "log_index_size_max_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="logMessageDownconversionEnable")
+    def log_message_downconversion_enable(self) -> Optional[_builtins.bool]:
+        """
+        This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests.
+        """
+        return pulumi.get(self, "log_message_downconversion_enable")
+
+    @_builtins.property
+    @pulumi.getter(name="logMessageTimestampDifferenceMaxMs")
+    def log_message_timestamp_difference_max_ms(self) -> Optional[_builtins.int]:
+        """
+        The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message
+        """
+        return pulumi.get(self, "log_message_timestamp_difference_max_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logMessageTimestampType")
+    def log_message_timestamp_type(self) -> Optional['KafkaAdvancedConfigLogMessageTimestampType']:
+        """
+        Define whether the timestamp in the message is message create time or log append time.
+        """
+        return pulumi.get(self, "log_message_timestamp_type")
+
+    @_builtins.property
+    @pulumi.getter(name="logPreallocate")
+    def log_preallocate(self) -> Optional[_builtins.bool]:
+        """
+        Controls whether to preallocate a file when creating a new segment
+        """
+        return pulumi.get(self, "log_preallocate")
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionBytes")
+    def log_retention_bytes(self) -> Optional[_builtins.int]:
+        """
+        The maximum size of the log before deleting messages
+        """
+        return pulumi.get(self, "log_retention_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionHours")
+    def log_retention_hours(self) -> Optional[_builtins.int]:
+        """
+        The number of hours to keep a log file before deleting it
+        """
+        return pulumi.get(self, "log_retention_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionMs")
+    def log_retention_ms(self) -> Optional[_builtins.int]:
+        """
+        The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in log.retention.minutes is used. If set to -1, no time limit is applied.
+        """
+        return pulumi.get(self, "log_retention_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logRollJitterMs")
+    def log_roll_jitter_ms(self) -> Optional[_builtins.int]:
+        """
+        The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in log.roll.jitter.hours is used
+        """
+        return pulumi.get(self, "log_roll_jitter_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logRollMs")
+    def log_roll_ms(self) -> Optional[_builtins.int]:
+        """
+        The maximum time before a new log segment is rolled out (in milliseconds).
+        """
+        return pulumi.get(self, "log_roll_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="logSegmentBytes")
+    def log_segment_bytes(self) -> Optional[_builtins.int]:
+        """
+        The maximum size of a single log file
+        """
+        return pulumi.get(self, "log_segment_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="logSegmentDeleteDelayMs")
+    def log_segment_delete_delay_ms(self) -> Optional[_builtins.int]:
+        """
+        The amount of time to wait before deleting a file from the filesystem
+        """
+        return pulumi.get(self, "log_segment_delete_delay_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="maxConnectionsPerIp")
+    def max_connections_per_ip(self) -> Optional[_builtins.int]:
+        """
+        The maximum number of connections allowed from each ip address (defaults to 2147483647).
+        """
+        return pulumi.get(self, "max_connections_per_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="maxIncrementalFetchSessionCacheSlots")
+    def max_incremental_fetch_session_cache_slots(self) -> Optional[_builtins.int]:
+        """
+        The maximum number of incremental fetch sessions that the broker will maintain.
+        """
+        return pulumi.get(self, "max_incremental_fetch_session_cache_slots")
+
+    @_builtins.property
+    @pulumi.getter(name="messageMaxBytes")
+    def message_max_bytes(self) -> Optional[_builtins.int]:
+        """
+        The maximum size of message that the server can receive.
+        """
+        return pulumi.get(self, "message_max_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="minInsyncReplicas")
+    def min_insync_replicas(self) -> Optional[_builtins.int]:
+        """
+        When a producer sets acks to 'all' (or '-1'), min_insync_replicas specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful.
+        """
+        return pulumi.get(self, "min_insync_replicas")
+
+    @_builtins.property
+    @pulumi.getter(name="numPartitions")
+    def num_partitions(self) -> Optional[_builtins.int]:
+        """
+        Number of partitions for autocreated topics
+        """
+        return pulumi.get(self, "num_partitions")
+
+    @_builtins.property
+    @pulumi.getter(name="offsetsRetentionMinutes")
+    def offsets_retention_minutes(self) -> Optional[_builtins.int]:
+        """
+        Log retention window in minutes for offsets topic
+        """
+        return pulumi.get(self, "offsets_retention_minutes")
+
+    @_builtins.property
+    @pulumi.getter(name="producerPurgatoryPurgeIntervalRequests")
+    def producer_purgatory_purge_interval_requests(self) -> Optional[_builtins.int]:
+        """
+        The purge interval (in number of requests) of the producer request purgatory (defaults to 1000).
+        """
+        return pulumi.get(self, "producer_purgatory_purge_interval_requests")
+
+    @_builtins.property
+    @pulumi.getter(name="replicaFetchMaxBytes")
+    def replica_fetch_max_bytes(self) -> Optional[_builtins.int]:
+        """
+        The number of bytes of messages to attempt to fetch for each partition (defaults to 1048576). This is not an absolute maximum, if the first record batch in the first non-empty partition of the fetch is larger than this value, the record batch will still be returned to ensure that progress can be made.
+        """
+        return pulumi.get(self, "replica_fetch_max_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="replicaFetchResponseMaxBytes")
+    def replica_fetch_response_max_bytes(self) -> Optional[_builtins.int]:
+        """
+        Maximum bytes expected for the entire fetch response (defaults to 10485760). Records are fetched in batches, and if the first record batch in the first non-empty partition of the fetch is larger than this value, the record batch will still be returned to ensure that progress can be made. As such, this is not an absolute maximum.
+        """
+        return pulumi.get(self, "replica_fetch_response_max_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="schemaRegistry")
+    def schema_registry(self) -> Optional[_builtins.bool]:
+        """
+        Enable creation of schema registry for the Kafka cluster. Schema_registry only works with General Purpose - Dedicated CPU plans.
+        """
+        return pulumi.get(self, "schema_registry")
+
+    @_builtins.property
+    @pulumi.getter(name="socketRequestMaxBytes")
+    def socket_request_max_bytes(self) -> Optional[_builtins.int]:
+        """
+        The maximum number of bytes in a socket request (defaults to 104857600).
+        """
+        return pulumi.get(self, "socket_request_max_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="transactionRemoveExpiredTransactionCleanupIntervalMs")
+    def transaction_remove_expired_transaction_cleanup_interval_ms(self) -> Optional[_builtins.int]:
+        """
+        The interval at which to remove transactions that have expired due to transactional.id.expiration.ms passing (defaults to 3600000 (1 hour)).
+        """
+        return pulumi.get(self, "transaction_remove_expired_transaction_cleanup_interval_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="transactionStateLogSegmentBytes")
+    def transaction_state_log_segment_bytes(self) -> Optional[_builtins.int]:
+        """
+        The transaction topic segment bytes should be kept relatively small in order to facilitate faster log compaction and cache loads (defaults to 104857600 (100 mebibytes)).
+        """
+        return pulumi.get(self, "transaction_state_log_segment_bytes")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class KafkaSchemaVerbose(dict):
+    def __init__(__self__, *,
+                 schema: Optional[_builtins.str] = None,
+                 schema_id: Optional[_builtins.int] = None,
+                 schema_type: Optional['KafkaSchemaVerboseSchemaType'] = None,
+                 subject_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str schema: The schema definition in the specified format.
+        :param _builtins.int schema_id: The id for schema.
+        :param 'KafkaSchemaVerboseSchemaType' schema_type: The type of the schema.
+        :param _builtins.str subject_name: The name of the schema subject.
+        """
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+        if schema_id is not None:
+            pulumi.set(__self__, "schema_id", schema_id)
+        if schema_type is not None:
+            pulumi.set(__self__, "schema_type", schema_type)
+        if subject_name is not None:
+            pulumi.set(__self__, "subject_name", subject_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> Optional[_builtins.str]:
+        """
+        The schema definition in the specified format.
+        """
+        return pulumi.get(self, "schema")
+
+    @_builtins.property
+    @pulumi.getter(name="schemaId")
+    def schema_id(self) -> Optional[_builtins.int]:
+        """
+        The id for schema.
+        """
+        return pulumi.get(self, "schema_id")
+
+    @_builtins.property
+    @pulumi.getter(name="schemaType")
+    def schema_type(self) -> Optional['KafkaSchemaVerboseSchemaType']:
+        """
+        The type of the schema.
+        """
+        return pulumi.get(self, "schema_type")
+
+    @_builtins.property
+    @pulumi.getter(name="subjectName")
+    def subject_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the schema subject.
+        """
+        return pulumi.get(self, "subject_name")
+
+
+@pulumi.output_type
+class KafkaTopic(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 partition_count: Optional[_builtins.int] = None,
+                 replication_factor: Optional[_builtins.int] = None,
+                 state: Optional['KafkaTopicPropertiesState'] = None):
+        """
+        :param _builtins.str name: The name of the Kafka topic.
+        :param _builtins.int partition_count: The number of partitions available for the topic. On update, this value can only be increased.
+        :param _builtins.int replication_factor: The number of nodes to replicate data across the cluster.
+        :param 'KafkaTopicPropertiesState' state: The state of the Kafka topic.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if partition_count is not None:
+            pulumi.set(__self__, "partition_count", partition_count)
+        if replication_factor is not None:
+            pulumi.set(__self__, "replication_factor", replication_factor)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the Kafka topic.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="partitionCount")
+    def partition_count(self) -> Optional[_builtins.int]:
+        """
+        The number of partitions available for the topic. On update, this value can only be increased.
+        """
+        return pulumi.get(self, "partition_count")
+
+    @_builtins.property
+    @pulumi.getter(name="replicationFactor")
+    def replication_factor(self) -> Optional[_builtins.int]:
+        """
+        The number of nodes to replicate data across the cluster.
+        """
+        return pulumi.get(self, "replication_factor")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional['KafkaTopicPropertiesState']:
+        """
+        The state of the Kafka topic.
+        """
+        return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class KafkaTopicConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cleanupPolicy":
+            suggest = "cleanup_policy"
+        elif key == "compressionType":
+            suggest = "compression_type"
+        elif key == "deleteRetentionMs":
+            suggest = "delete_retention_ms"
+        elif key == "fileDeleteDelayMs":
+            suggest = "file_delete_delay_ms"
+        elif key == "flushMessages":
+            suggest = "flush_messages"
+        elif key == "flushMs":
+            suggest = "flush_ms"
+        elif key == "indexIntervalBytes":
+            suggest = "index_interval_bytes"
+        elif key == "maxCompactionLagMs":
+            suggest = "max_compaction_lag_ms"
+        elif key == "maxMessageBytes":
+            suggest = "max_message_bytes"
+        elif key == "messageDownConversionEnable":
+            suggest = "message_down_conversion_enable"
+        elif key == "messageFormatVersion":
+            suggest = "message_format_version"
+        elif key == "messageTimestampType":
+            suggest = "message_timestamp_type"
+        elif key == "minCleanableDirtyRatio":
+            suggest = "min_cleanable_dirty_ratio"
+        elif key == "minCompactionLagMs":
+            suggest = "min_compaction_lag_ms"
+        elif key == "minInsyncReplicas":
+            suggest = "min_insync_replicas"
+        elif key == "retentionBytes":
+            suggest = "retention_bytes"
+        elif key == "retentionMs":
+            suggest = "retention_ms"
+        elif key == "segmentBytes":
+            suggest = "segment_bytes"
+        elif key == "segmentJitterMs":
+            suggest = "segment_jitter_ms"
+        elif key == "segmentMs":
+            suggest = "segment_ms"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KafkaTopicConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KafkaTopicConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KafkaTopicConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cleanup_policy: Optional['KafkaTopicConfigCleanupPolicy'] = None,
+                 compression_type: Optional['KafkaTopicConfigCompressionType'] = None,
+                 delete_retention_ms: Optional[_builtins.int] = None,
+                 file_delete_delay_ms: Optional[_builtins.int] = None,
+                 flush_messages: Optional[_builtins.int] = None,
+                 flush_ms: Optional[_builtins.int] = None,
+                 index_interval_bytes: Optional[_builtins.int] = None,
+                 max_compaction_lag_ms: Optional[_builtins.int] = None,
+                 max_message_bytes: Optional[_builtins.int] = None,
+                 message_down_conversion_enable: Optional[_builtins.bool] = None,
+                 message_format_version: Optional['KafkaTopicConfigMessageFormatVersion'] = None,
+                 message_timestamp_type: Optional['KafkaTopicConfigMessageTimestampType'] = None,
+                 min_cleanable_dirty_ratio: Optional[_builtins.float] = None,
+                 min_compaction_lag_ms: Optional[_builtins.int] = None,
+                 min_insync_replicas: Optional[_builtins.int] = None,
+                 preallocate: Optional[_builtins.bool] = None,
+                 retention_bytes: Optional[_builtins.int] = None,
+                 retention_ms: Optional[_builtins.int] = None,
+                 segment_bytes: Optional[_builtins.int] = None,
+                 segment_jitter_ms: Optional[_builtins.int] = None,
+                 segment_ms: Optional[_builtins.int] = None):
+        """
+        :param 'KafkaTopicConfigCleanupPolicy' cleanup_policy: The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest value for each key.
+        :param 'KafkaTopicConfigCompressionType' compression_type: The compression_type specifies the compression type of the topic.
+        :param _builtins.int delete_retention_ms: The delete_retention_ms specifies how long (in ms) to retain delete tombstone markers for topics.
+        :param _builtins.int file_delete_delay_ms: The file_delete_delay_ms specifies the time (in ms) to wait before deleting a file from the filesystem.
+        :param _builtins.int flush_messages: The flush_messages specifies the number of messages to accumulate on a log partition before messages are flushed to disk.
+        :param _builtins.int flush_ms: The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being flushed to disk.
+        :param _builtins.int index_interval_bytes: The index_interval_bytes specifies the number of bytes between entries being added into te offset index.
+        :param _builtins.int max_compaction_lag_ms: The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will remain uncompacted. This is only applicable if the logs are have compaction enabled.
+        :param _builtins.int max_message_bytes: The max_messages_bytes specifies the largest record batch size (in bytes) that can be sent to the server.  This is calculated after compression if compression is enabled.
+        :param _builtins.bool message_down_conversion_enable: The message_down_conversion_enable specifies whether down-conversion of message formats is enabled to satisfy consumer requests. When 'false', the broker will not perform conversion for consumers expecting older message formats. The broker will respond with an `UNSUPPORTED_VERSION` error for consume requests from these older clients.
+        :param 'KafkaTopicConfigMessageFormatVersion' message_format_version: The message_format_version specifies the message format version used by the broker to append messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a  particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+        :param 'KafkaTopicConfigMessageTimestampType' message_timestamp_type: The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a message.
+        :param _builtins.float min_cleanable_dirty_ratio: The min_cleanable_dirty_ratio specifies the frequency of log compaction (if enabled) in relation to duplicates present in the logs. For example, at 0.5, at most 50% of the log could be duplicates before compaction would begin.
+        :param _builtins.int min_compaction_lag_ms: The min_compaction_lag_ms specifies the minimum time (in ms) that a message will remain uncompacted in the log. Only relevant if log compaction is enabled.
+        :param _builtins.int min_insync_replicas: The min_insync_replicas specifies the number of replicas that must ACK a write for the write to be considered successful.
+        :param _builtins.bool preallocate: The preallocate specifies whether a file should be preallocated on disk when creating a new log segment.
+        :param _builtins.int retention_bytes: The retention_bytes specifies the maximum size of the log (in bytes) before deleting messages. -1 indicates that there is no limit.
+        :param _builtins.int retention_ms: The retention_ms specifies the maximum amount of time (in ms) to keep a message before deleting it.
+        :param _builtins.int segment_bytes: The segment_bytes specifies the maximum size of a single log file (in bytes).
+        :param _builtins.int segment_jitter_ms: The segment_jitter_ms specifies the maximum random jitter subtracted from the scheduled segment roll time to avoid thundering herds of segment rolling.
+        :param _builtins.int segment_ms: The segment_ms specifies the period of time after which the log will be forced to roll if the segment file isn't full. This ensures that retention can delete or compact old data.
+        """
+        if cleanup_policy is None:
+            cleanup_policy = 'delete'
+        if cleanup_policy is not None:
+            pulumi.set(__self__, "cleanup_policy", cleanup_policy)
+        if compression_type is None:
+            compression_type = 'producer'
+        if compression_type is not None:
+            pulumi.set(__self__, "compression_type", compression_type)
+        if delete_retention_ms is None:
+            delete_retention_ms = 86400000
+        if delete_retention_ms is not None:
+            pulumi.set(__self__, "delete_retention_ms", delete_retention_ms)
+        if file_delete_delay_ms is None:
+            file_delete_delay_ms = 60000
+        if file_delete_delay_ms is not None:
+            pulumi.set(__self__, "file_delete_delay_ms", file_delete_delay_ms)
+        if flush_messages is not None:
+            pulumi.set(__self__, "flush_messages", flush_messages)
+        if flush_ms is not None:
+            pulumi.set(__self__, "flush_ms", flush_ms)
+        if index_interval_bytes is None:
+            index_interval_bytes = 4096
+        if index_interval_bytes is not None:
+            pulumi.set(__self__, "index_interval_bytes", index_interval_bytes)
+        if max_compaction_lag_ms is not None:
+            pulumi.set(__self__, "max_compaction_lag_ms", max_compaction_lag_ms)
+        if max_message_bytes is None:
+            max_message_bytes = 1048588
+        if max_message_bytes is not None:
+            pulumi.set(__self__, "max_message_bytes", max_message_bytes)
+        if message_down_conversion_enable is None:
+            message_down_conversion_enable = True
+        if message_down_conversion_enable is not None:
+            pulumi.set(__self__, "message_down_conversion_enable", message_down_conversion_enable)
+        if message_format_version is None:
+            message_format_version = '3.0-IV1'
+        if message_format_version is not None:
+            pulumi.set(__self__, "message_format_version", message_format_version)
+        if message_timestamp_type is None:
+            message_timestamp_type = 'create_time'
+        if message_timestamp_type is not None:
+            pulumi.set(__self__, "message_timestamp_type", message_timestamp_type)
+        if min_cleanable_dirty_ratio is None:
+            min_cleanable_dirty_ratio = 0.5
+        if min_cleanable_dirty_ratio is not None:
+            pulumi.set(__self__, "min_cleanable_dirty_ratio", min_cleanable_dirty_ratio)
+        if min_compaction_lag_ms is None:
+            min_compaction_lag_ms = 0
+        if min_compaction_lag_ms is not None:
+            pulumi.set(__self__, "min_compaction_lag_ms", min_compaction_lag_ms)
+        if min_insync_replicas is None:
+            min_insync_replicas = 1
+        if min_insync_replicas is not None:
+            pulumi.set(__self__, "min_insync_replicas", min_insync_replicas)
+        if preallocate is None:
+            preallocate = False
+        if preallocate is not None:
+            pulumi.set(__self__, "preallocate", preallocate)
+        if retention_bytes is None:
+            retention_bytes = -1
+        if retention_bytes is not None:
+            pulumi.set(__self__, "retention_bytes", retention_bytes)
+        if retention_ms is None:
+            retention_ms = 604800000
+        if retention_ms is not None:
+            pulumi.set(__self__, "retention_ms", retention_ms)
+        if segment_bytes is None:
+            segment_bytes = 209715200
+        if segment_bytes is not None:
+            pulumi.set(__self__, "segment_bytes", segment_bytes)
+        if segment_jitter_ms is None:
+            segment_jitter_ms = 0
+        if segment_jitter_ms is not None:
+            pulumi.set(__self__, "segment_jitter_ms", segment_jitter_ms)
+        if segment_ms is None:
+            segment_ms = 604800000
+        if segment_ms is not None:
+            pulumi.set(__self__, "segment_ms", segment_ms)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanupPolicy")
+    def cleanup_policy(self) -> Optional['KafkaTopicConfigCleanupPolicy']:
+        """
+        The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest value for each key.
+        """
+        return pulumi.get(self, "cleanup_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="compressionType")
+    def compression_type(self) -> Optional['KafkaTopicConfigCompressionType']:
+        """
+        The compression_type specifies the compression type of the topic.
+        """
+        return pulumi.get(self, "compression_type")
+
+    @_builtins.property
+    @pulumi.getter(name="deleteRetentionMs")
+    def delete_retention_ms(self) -> Optional[_builtins.int]:
+        """
+        The delete_retention_ms specifies how long (in ms) to retain delete tombstone markers for topics.
+        """
+        return pulumi.get(self, "delete_retention_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="fileDeleteDelayMs")
+    def file_delete_delay_ms(self) -> Optional[_builtins.int]:
+        """
+        The file_delete_delay_ms specifies the time (in ms) to wait before deleting a file from the filesystem.
+        """
+        return pulumi.get(self, "file_delete_delay_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="flushMessages")
+    def flush_messages(self) -> Optional[_builtins.int]:
+        """
+        The flush_messages specifies the number of messages to accumulate on a log partition before messages are flushed to disk.
+        """
+        return pulumi.get(self, "flush_messages")
+
+    @_builtins.property
+    @pulumi.getter(name="flushMs")
+    def flush_ms(self) -> Optional[_builtins.int]:
+        """
+        The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being flushed to disk.
+        """
+        return pulumi.get(self, "flush_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="indexIntervalBytes")
+    def index_interval_bytes(self) -> Optional[_builtins.int]:
+        """
+        The index_interval_bytes specifies the number of bytes between entries being added into te offset index.
+        """
+        return pulumi.get(self, "index_interval_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="maxCompactionLagMs")
+    def max_compaction_lag_ms(self) -> Optional[_builtins.int]:
+        """
+        The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will remain uncompacted. This is only applicable if the logs are have compaction enabled.
+        """
+        return pulumi.get(self, "max_compaction_lag_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="maxMessageBytes")
+    def max_message_bytes(self) -> Optional[_builtins.int]:
+        """
+        The max_messages_bytes specifies the largest record batch size (in bytes) that can be sent to the server.  This is calculated after compression if compression is enabled.
+        """
+        return pulumi.get(self, "max_message_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="messageDownConversionEnable")
+    def message_down_conversion_enable(self) -> Optional[_builtins.bool]:
+        """
+        The message_down_conversion_enable specifies whether down-conversion of message formats is enabled to satisfy consumer requests. When 'false', the broker will not perform conversion for consumers expecting older message formats. The broker will respond with an `UNSUPPORTED_VERSION` error for consume requests from these older clients.
+        """
+        return pulumi.get(self, "message_down_conversion_enable")
+
+    @_builtins.property
+    @pulumi.getter(name="messageFormatVersion")
+    def message_format_version(self) -> Optional['KafkaTopicConfigMessageFormatVersion']:
+        """
+        The message_format_version specifies the message format version used by the broker to append messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a  particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+        """
+        return pulumi.get(self, "message_format_version")
+
+    @_builtins.property
+    @pulumi.getter(name="messageTimestampType")
+    def message_timestamp_type(self) -> Optional['KafkaTopicConfigMessageTimestampType']:
+        """
+        The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a message.
+        """
+        return pulumi.get(self, "message_timestamp_type")
+
+    @_builtins.property
+    @pulumi.getter(name="minCleanableDirtyRatio")
+    def min_cleanable_dirty_ratio(self) -> Optional[_builtins.float]:
+        """
+        The min_cleanable_dirty_ratio specifies the frequency of log compaction (if enabled) in relation to duplicates present in the logs. For example, at 0.5, at most 50% of the log could be duplicates before compaction would begin.
+        """
+        return pulumi.get(self, "min_cleanable_dirty_ratio")
+
+    @_builtins.property
+    @pulumi.getter(name="minCompactionLagMs")
+    def min_compaction_lag_ms(self) -> Optional[_builtins.int]:
+        """
+        The min_compaction_lag_ms specifies the minimum time (in ms) that a message will remain uncompacted in the log. Only relevant if log compaction is enabled.
+        """
+        return pulumi.get(self, "min_compaction_lag_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="minInsyncReplicas")
+    def min_insync_replicas(self) -> Optional[_builtins.int]:
+        """
+        The min_insync_replicas specifies the number of replicas that must ACK a write for the write to be considered successful.
+        """
+        return pulumi.get(self, "min_insync_replicas")
+
+    @_builtins.property
+    @pulumi.getter
+    def preallocate(self) -> Optional[_builtins.bool]:
+        """
+        The preallocate specifies whether a file should be preallocated on disk when creating a new log segment.
+        """
+        return pulumi.get(self, "preallocate")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionBytes")
+    def retention_bytes(self) -> Optional[_builtins.int]:
+        """
+        The retention_bytes specifies the maximum size of the log (in bytes) before deleting messages. -1 indicates that there is no limit.
+        """
+        return pulumi.get(self, "retention_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionMs")
+    def retention_ms(self) -> Optional[_builtins.int]:
+        """
+        The retention_ms specifies the maximum amount of time (in ms) to keep a message before deleting it.
+        """
+        return pulumi.get(self, "retention_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentBytes")
+    def segment_bytes(self) -> Optional[_builtins.int]:
+        """
+        The segment_bytes specifies the maximum size of a single log file (in bytes).
+        """
+        return pulumi.get(self, "segment_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentJitterMs")
+    def segment_jitter_ms(self) -> Optional[_builtins.int]:
+        """
+        The segment_jitter_ms specifies the maximum random jitter subtracted from the scheduled segment roll time to avoid thundering herds of segment rolling.
+        """
+        return pulumi.get(self, "segment_jitter_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="segmentMs")
+    def segment_ms(self) -> Optional[_builtins.int]:
+        """
+        The segment_ms specifies the period of time after which the log will be forced to roll if the segment file isn't full. This ensures that retention can delete or compact old data.
+        """
+        return pulumi.get(self, "segment_ms")
+
+
+@pulumi.output_type
+class KafkaTopicPartition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "consumerGroups":
+            suggest = "consumer_groups"
+        elif key == "earliestOffset":
+            suggest = "earliest_offset"
+        elif key == "inSyncReplicas":
+            suggest = "in_sync_replicas"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KafkaTopicPartition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KafkaTopicPartition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KafkaTopicPartition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 consumer_groups: Optional[Sequence['outputs.KafkaTopicPartitionConsumerGroupsItemProperties']] = None,
+                 earliest_offset: Optional[_builtins.int] = None,
+                 id: Optional[_builtins.int] = None,
+                 in_sync_replicas: Optional[_builtins.int] = None,
+                 size: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int earliest_offset: The earliest consumer offset amongst consumer groups.
+        :param _builtins.int id: An identifier for the partition.
+        :param _builtins.int in_sync_replicas: The number of nodes that are in-sync (have the latest data) for the given partition
+        :param _builtins.int size: Size of the topic partition in bytes.
+        """
+        if consumer_groups is not None:
+            pulumi.set(__self__, "consumer_groups", consumer_groups)
+        if earliest_offset is not None:
+            pulumi.set(__self__, "earliest_offset", earliest_offset)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if in_sync_replicas is not None:
+            pulumi.set(__self__, "in_sync_replicas", in_sync_replicas)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+
+    @_builtins.property
+    @pulumi.getter(name="consumerGroups")
+    def consumer_groups(self) -> Optional[Sequence['outputs.KafkaTopicPartitionConsumerGroupsItemProperties']]:
+        return pulumi.get(self, "consumer_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="earliestOffset")
+    def earliest_offset(self) -> Optional[_builtins.int]:
+        """
+        The earliest consumer offset amongst consumer groups.
+        """
+        return pulumi.get(self, "earliest_offset")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.int]:
+        """
+        An identifier for the partition.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="inSyncReplicas")
+    def in_sync_replicas(self) -> Optional[_builtins.int]:
+        """
+        The number of nodes that are in-sync (have the latest data) for the given partition
+        """
+        return pulumi.get(self, "in_sync_replicas")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional[_builtins.int]:
+        """
+        Size of the topic partition in bytes.
+        """
+        return pulumi.get(self, "size")
+
+
+@pulumi.output_type
+class KafkaTopicPartitionConsumerGroupsItemProperties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupName":
+            suggest = "group_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KafkaTopicPartitionConsumerGroupsItemProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KafkaTopicPartitionConsumerGroupsItemProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KafkaTopicPartitionConsumerGroupsItemProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group_name: Optional[_builtins.str] = None,
+                 offset: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str group_name: Name of the consumer group.
+        :param _builtins.int offset: The current offset of the consumer group.
+        """
+        if group_name is not None:
+            pulumi.set(__self__, "group_name", group_name)
+        if offset is not None:
+            pulumi.set(__self__, "offset", offset)
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the consumer group.
+        """
+        return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def offset(self) -> Optional[_builtins.int]:
+        """
+        The current offset of the consumer group.
+        """
+        return pulumi.get(self, "offset")
+
+
+@pulumi.output_type
+class KafkaTopicVerbose(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "replicationFactor":
+            suggest = "replication_factor"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KafkaTopicVerbose. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KafkaTopicVerbose.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KafkaTopicVerbose.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 config: Optional['outputs.KafkaTopicConfig'] = None,
+                 name: Optional[_builtins.str] = None,
+                 partitions: Optional[Sequence['outputs.KafkaTopicPartition']] = None,
+                 replication_factor: Optional[_builtins.int] = None,
+                 state: Optional['KafkaTopicVerboseState'] = None):
+        """
+        :param _builtins.str name: The name of the Kafka topic.
+        :param _builtins.int replication_factor: The number of nodes to replicate data across the cluster.
+        :param 'KafkaTopicVerboseState' state: The state of the Kafka topic.
+        """
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if partitions is not None:
+            pulumi.set(__self__, "partitions", partitions)
+        if replication_factor is not None:
+            pulumi.set(__self__, "replication_factor", replication_factor)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Optional['outputs.KafkaTopicConfig']:
+        return pulumi.get(self, "config")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the Kafka topic.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def partitions(self) -> Optional[Sequence['outputs.KafkaTopicPartition']]:
+        return pulumi.get(self, "partitions")
+
+    @_builtins.property
+    @pulumi.getter(name="replicationFactor")
+    def replication_factor(self) -> Optional[_builtins.int]:
+        """
+        The number of nodes to replicate data across the cluster.
+        """
+        return pulumi.get(self, "replication_factor")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional['KafkaTopicVerboseState']:
+        """
+        The state of the Kafka topic.
+        """
+        return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class ListDatabasesBackupsPropertiesScheduledBackupTimeProperties(dict):
+    def __init__(__self__, *,
+                 backup_hour: Optional[_builtins.int] = None,
+                 backup_interval_hours: Optional[_builtins.int] = None,
+                 backup_minute: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int backup_hour: The hour of the day when the backup is scheduled (in UTC).
+        :param _builtins.int backup_interval_hours: The frequency, in hours, at which backups are taken.
+        :param _builtins.int backup_minute: The minute of the hour when the backup is scheduled.
+        """
+        if backup_hour is not None:
+            pulumi.set(__self__, "backup_hour", backup_hour)
+        if backup_interval_hours is not None:
+            pulumi.set(__self__, "backup_interval_hours", backup_interval_hours)
+        if backup_minute is not None:
+            pulumi.set(__self__, "backup_minute", backup_minute)
+
+    @_builtins.property
+    @pulumi.getter(name="backupHour")
+    def backup_hour(self) -> Optional[_builtins.int]:
+        """
+        The hour of the day when the backup is scheduled (in UTC).
+        """
+        return pulumi.get(self, "backup_hour")
+
+    @_builtins.property
+    @pulumi.getter(name="backupIntervalHours")
+    def backup_interval_hours(self) -> Optional[_builtins.int]:
+        """
+        The frequency, in hours, at which backups are taken.
+        """
+        return pulumi.get(self, "backup_interval_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="backupMinute")
+    def backup_minute(self) -> Optional[_builtins.int]:
+        """
+        The minute of the hour when the backup is scheduled.
+        """
+        return pulumi.get(self, "backup_minute")
+
+
+@pulumi.output_type
+class LogsinkSchema(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sinkId":
+            suggest = "sink_id"
+        elif key == "sinkName":
+            suggest = "sink_name"
+        elif key == "sinkType":
+            suggest = "sink_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LogsinkSchema. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LogsinkSchema.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LogsinkSchema.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 config: Optional[Any] = None,
+                 sink_id: Optional[_builtins.str] = None,
+                 sink_name: Optional[_builtins.str] = None,
+                 sink_type: Optional['LogsinkBaseVerboseSinkType'] = None):
+        """
+        :param _builtins.str sink_id: A unique identifier for Logsink
+        :param _builtins.str sink_name: The name of the Logsink
+        """
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if sink_id is not None:
+            pulumi.set(__self__, "sink_id", sink_id)
+        if sink_name is not None:
+            pulumi.set(__self__, "sink_name", sink_name)
+        if sink_type is not None:
+            pulumi.set(__self__, "sink_type", sink_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Optional[Any]:
+        return pulumi.get(self, "config")
+
+    @_builtins.property
+    @pulumi.getter(name="sinkId")
+    def sink_id(self) -> Optional[_builtins.str]:
+        """
+        A unique identifier for Logsink
+        """
+        return pulumi.get(self, "sink_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sinkName")
+    def sink_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the Logsink
+        """
+        return pulumi.get(self, "sink_name")
+
+    @_builtins.property
+    @pulumi.getter(name="sinkType")
+    def sink_type(self) -> Optional['LogsinkBaseVerboseSinkType']:
+        return pulumi.get(self, "sink_type")
+
+
+@pulumi.output_type
+class MongoAdvancedConfig(dict):
+    def __init__(__self__, *,
+                 default_read_concern: Optional['MongoAdvancedConfigDefaultReadConcern'] = None,
+                 default_write_concern: Optional[_builtins.str] = None,
+                 slow_op_threshold_ms: Optional[_builtins.int] = None,
+                 transaction_lifetime_limit_seconds: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None,
+                 verbosity: Optional[_builtins.int] = None):
+        """
+        :param 'MongoAdvancedConfigDefaultReadConcern' default_read_concern: Specifies the default consistency behavior of reads from the database. Data that is returned from the query with may or may not have been acknowledged by all nodes in the replicaset depending on this value.  Learn more [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
+        :param _builtins.str default_write_concern: Describes the level of acknowledgment requested from MongoDB for write operations clusters. This field can set to either `majority` or a number `0...n` which will describe the number of nodes that must acknowledge the write operation before it is fully accepted. Setting to `0` will request no acknowledgement of the write operation.  Learn more [here](https://www.mongodb.com/docs/manual/reference/write-concern/).
+        :param _builtins.int slow_op_threshold_ms: Operations that run for longer than this threshold are considered slow which are then recorded to the diagnostic logs.  Higher log levels (verbosity) will record all operations regardless of this threshold on the primary node.  *Changing this parameter will lead to a restart of the MongoDB service.* Learn more [here](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-operationProfiling.slowOpThresholdMs).
+        :param _builtins.int transaction_lifetime_limit_seconds: Specifies the lifetime of multi-document transactions. Transactions that exceed this limit are considered expired and will be  aborted by a periodic cleanup process. The cleanup process runs every `transactionLifetimeLimitSeconds/2 seconds` or at least  once every 60 seconds. *Changing this parameter will lead to a restart of the MongoDB service.* Learn more [here](https://www.mongodb.com/docs/manual/reference/parameters/#mongodb-parameter-param.transactionLifetimeLimitSeconds).
+        :param _builtins.int verbosity: The log message verbosity level. The verbosity level determines the amount of Informational and Debug messages MongoDB outputs. 0 includes informational messages while 1...5 increases the level to include debug messages. *Changing this parameter will lead to a restart of the MongoDB service.* Learn more [here](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-systemLog.verbosity).
+        """
+        if default_read_concern is None:
+            default_read_concern = 'local'
+        if default_read_concern is not None:
+            pulumi.set(__self__, "default_read_concern", default_read_concern)
+        if default_write_concern is None:
+            default_write_concern = 'majority'
+        if default_write_concern is not None:
+            pulumi.set(__self__, "default_write_concern", default_write_concern)
+        if slow_op_threshold_ms is None:
+            slow_op_threshold_ms = 100
+        if slow_op_threshold_ms is not None:
+            pulumi.set(__self__, "slow_op_threshold_ms", slow_op_threshold_ms)
+        if transaction_lifetime_limit_seconds is None:
+            transaction_lifetime_limit_seconds = 60
+        if transaction_lifetime_limit_seconds is not None:
+            pulumi.set(__self__, "transaction_lifetime_limit_seconds", transaction_lifetime_limit_seconds)
+        if type is None:
+            type = 'mongo_advanced_config'
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if verbosity is None:
+            verbosity = 0
+        if verbosity is not None:
+            pulumi.set(__self__, "verbosity", verbosity)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultReadConcern")
+    def default_read_concern(self) -> Optional['MongoAdvancedConfigDefaultReadConcern']:
+        """
+        Specifies the default consistency behavior of reads from the database. Data that is returned from the query with may or may not have been acknowledged by all nodes in the replicaset depending on this value.  Learn more [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
+        """
+        return pulumi.get(self, "default_read_concern")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultWriteConcern")
+    def default_write_concern(self) -> Optional[_builtins.str]:
+        """
+        Describes the level of acknowledgment requested from MongoDB for write operations clusters. This field can set to either `majority` or a number `0...n` which will describe the number of nodes that must acknowledge the write operation before it is fully accepted. Setting to `0` will request no acknowledgement of the write operation.  Learn more [here](https://www.mongodb.com/docs/manual/reference/write-concern/).
+        """
+        return pulumi.get(self, "default_write_concern")
+
+    @_builtins.property
+    @pulumi.getter(name="slowOpThresholdMs")
+    def slow_op_threshold_ms(self) -> Optional[_builtins.int]:
+        """
+        Operations that run for longer than this threshold are considered slow which are then recorded to the diagnostic logs.  Higher log levels (verbosity) will record all operations regardless of this threshold on the primary node.  *Changing this parameter will lead to a restart of the MongoDB service.* Learn more [here](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-operationProfiling.slowOpThresholdMs).
+        """
+        return pulumi.get(self, "slow_op_threshold_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="transactionLifetimeLimitSeconds")
+    def transaction_lifetime_limit_seconds(self) -> Optional[_builtins.int]:
+        """
+        Specifies the lifetime of multi-document transactions. Transactions that exceed this limit are considered expired and will be  aborted by a periodic cleanup process. The cleanup process runs every `transactionLifetimeLimitSeconds/2 seconds` or at least  once every 60 seconds. *Changing this parameter will lead to a restart of the MongoDB service.* Learn more [here](https://www.mongodb.com/docs/manual/reference/parameters/#mongodb-parameter-param.transactionLifetimeLimitSeconds).
+        """
+        return pulumi.get(self, "transaction_lifetime_limit_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def verbosity(self) -> Optional[_builtins.int]:
+        """
+        The log message verbosity level. The verbosity level determines the amount of Informational and Debug messages MongoDB outputs. 0 includes informational messages while 1...5 increases the level to include debug messages. *Changing this parameter will lead to a restart of the MongoDB service.* Learn more [here](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-systemLog.verbosity).
+        """
+        return pulumi.get(self, "verbosity")
+
+
+@pulumi.output_type
+class MysqlAdvancedConfig(dict):
+    def __init__(__self__, *,
+                 automatic_sp_privileges: Optional[_builtins.bool] = None,
                  backup_hour: Optional[_builtins.int] = None,
                  backup_minute: Optional[_builtins.int] = None,
                  binlog_retention_period: Optional[_builtins.float] = None,
                  connect_timeout: Optional[_builtins.int] = None,
                  default_time_zone: Optional[_builtins.str] = None,
+                 div_precision_increment: Optional[_builtins.int] = None,
+                 end_markers_in_json: Optional[_builtins.bool] = None,
+                 eq_range_index_dive_limit: Optional[_builtins.int] = None,
                  group_concat_max_len: Optional[_builtins.int] = None,
                  information_schema_stats_expiry: Optional[_builtins.int] = None,
+                 innodb_adaptive_hash_index: Optional[_builtins.bool] = None,
+                 innodb_change_buffer_max_size: Optional[_builtins.int] = None,
+                 innodb_flush_neighbors: Optional['MysqlAdvancedConfigInnodbFlushNeighbors'] = None,
+                 innodb_ft_enable_stopword: Optional[_builtins.bool] = None,
+                 innodb_ft_max_token_size: Optional[_builtins.int] = None,
                  innodb_ft_min_token_size: Optional[_builtins.int] = None,
+                 innodb_ft_num_word_optimize: Optional[_builtins.int] = None,
+                 innodb_ft_result_cache_limit: Optional[_builtins.int] = None,
                  innodb_ft_server_stopword_table: Optional[_builtins.str] = None,
+                 innodb_ft_user_stopword_table: Optional[_builtins.str] = None,
                  innodb_lock_wait_timeout: Optional[_builtins.int] = None,
                  innodb_log_buffer_size: Optional[_builtins.int] = None,
                  innodb_online_alter_log_max_size: Optional[_builtins.int] = None,
+                 innodb_optimize_fulltext_only: Optional[_builtins.bool] = None,
                  innodb_print_all_deadlocks: Optional[_builtins.bool] = None,
+                 innodb_read_io_threads: Optional[_builtins.int] = None,
                  innodb_rollback_on_timeout: Optional[_builtins.bool] = None,
+                 innodb_thread_concurrency: Optional[_builtins.int] = None,
+                 innodb_write_io_threads: Optional[_builtins.int] = None,
                  interactive_timeout: Optional[_builtins.int] = None,
-                 internal_tmp_mem_storage_engine: Optional['MysqlInternalTmpMemStorageEngine'] = None,
+                 internal_tmp_mem_storage_engine: Optional['MysqlAdvancedConfigInternalTmpMemStorageEngine'] = None,
+                 log_output: Optional['MysqlAdvancedConfigLogOutput'] = None,
                  long_query_time: Optional[_builtins.float] = None,
                  max_allowed_packet: Optional[_builtins.int] = None,
+                 max_execution_time: Optional[_builtins.int] = None,
                  max_heap_table_size: Optional[_builtins.int] = None,
+                 max_seeks_for_key: Optional[_builtins.int] = None,
+                 mysql_incremental_backup: Optional['outputs.MysqlIncrementalBackup'] = None,
+                 net_buffer_length: Optional[_builtins.int] = None,
                  net_read_timeout: Optional[_builtins.int] = None,
                  net_write_timeout: Optional[_builtins.int] = None,
+                 optimizer_prune_level: Optional[_builtins.int] = None,
+                 optimizer_search_depth: Optional[_builtins.int] = None,
+                 optimizer_switch: Optional[_builtins.str] = None,
                  slow_query_log: Optional[_builtins.bool] = None,
                  sort_buffer_size: Optional[_builtins.int] = None,
                  sql_mode: Optional[_builtins.str] = None,
                  sql_require_primary_key: Optional[_builtins.bool] = None,
                  tmp_table_size: Optional[_builtins.int] = None,
                  type: Optional[_builtins.str] = None,
-                 wait_timeout: Optional[_builtins.int] = None):
+                 wait_timeout: Optional[_builtins.int] = None,
+                 windowing_use_high_precision: Optional[_builtins.bool] = None):
         """
+        :param _builtins.bool automatic_sp_privileges: When enabled, grants `EXECUTE` and `ALTER ROUTINE` privileges to the creator of a stored routine. When disabled, these privileges are not granted automatically.
         :param _builtins.int backup_hour: The hour of day (in UTC) when backup for the service starts. New backup only starts if previous backup has already completed.
         :param _builtins.int backup_minute: The minute of the backup hour when backup for the service starts. New backup  only starts if previous backup has already completed.
         :param _builtins.float binlog_retention_period: The minimum amount of time, in seconds, to keep binlog entries before deletion.  This may be extended for services that require binlog entries for longer than the default, for example if using the MySQL Debezium Kafka connector.
         :param _builtins.int connect_timeout: The number of seconds that the mysqld server waits for a connect packet before responding with bad handshake.
         :param _builtins.str default_time_zone: Default server time zone, in the form of an offset from UTC (from -12:00 to +12:00), a time zone name (EST), or 'SYSTEM' to use the MySQL server default.
+        :param _builtins.int div_precision_increment: The number of digits by which to increase the scale of the result of division operations performed with the `/` operator.
+        :param _builtins.bool end_markers_in_json: When enabled, the JSON output of `EXPLAIN FORMAT=JSON` includes end markers for nested structures.
+        :param _builtins.int eq_range_index_dive_limit: The number of equality ranges in an equality comparison condition when the optimizer should switch from using index dives to index statistics.
         :param _builtins.int group_concat_max_len: The maximum permitted result length, in bytes, for the GROUP_CONCAT() function.
         :param _builtins.int information_schema_stats_expiry: The time, in seconds, before cached statistics expire.
+        :param _builtins.bool innodb_adaptive_hash_index: When enabled, InnoDB uses an adaptive hash index to speed up equality lookups. The optimal setting is workload-dependent: it can improve performance for some workloads, but under high concurrency the associated latch can become a contention point, in which case disabling it may improve throughput. Default is true.
+        :param _builtins.int innodb_change_buffer_max_size: Specifies the maximum size of the InnoDB change buffer as a percentage of the buffer pool.
+        :param 'MysqlAdvancedConfigInnodbFlushNeighbors' innodb_flush_neighbors: Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+                 - 0 &mdash; disables this functionality, dirty pages in the same extent are not flushed.
+                 - 1 &mdash; flushes contiguous dirty pages in the same extent.
+                 - 2 &mdash; flushes dirty pages in the same extent.
+        :param _builtins.bool innodb_ft_enable_stopword: When enabled, the InnoDB FULLTEXT index stopword list is used. Disabled by default when a custom stopword table is configured.
+        :param _builtins.int innodb_ft_max_token_size: The maximum length of words that an InnoDB FULLTEXT index stores. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int innodb_ft_min_token_size: The minimum length of words that an InnoDB FULLTEXT index stores.
+        :param _builtins.int innodb_ft_num_word_optimize: The number of words to process during each OPTIMIZE TABLE operation on an InnoDB FULLTEXT index.
+        :param _builtins.int innodb_ft_result_cache_limit: The InnoDB FULLTEXT index query result cache size limit, in bytes.
         :param _builtins.str innodb_ft_server_stopword_table: The InnoDB FULLTEXT index stopword list for all InnoDB tables.
+        :param _builtins.str innodb_ft_user_stopword_table: The InnoDB FULLTEXT index stopword list for user-created FULLTEXT indexes. Must be in the form `db_name/table_name`. Set to `null` to clear a previously configured value.
         :param _builtins.int innodb_lock_wait_timeout: The time, in seconds, that an InnoDB transaction waits for a row lock. before giving up.
         :param _builtins.int innodb_log_buffer_size: The size of the buffer, in bytes, that InnoDB uses to write to the log files. on disk.
         :param _builtins.int innodb_online_alter_log_max_size: The upper limit, in bytes, of the size of the temporary log files used during online DDL operations for InnoDB tables.
+        :param _builtins.bool innodb_optimize_fulltext_only: When enabled, OPTIMIZE TABLE rebuilds only the InnoDB FULLTEXT index, not the table itself.
         :param _builtins.bool innodb_print_all_deadlocks: When enabled, records information about all deadlocks in InnoDB user transactions  in the error log. Disabled by default.
+        :param _builtins.int innodb_read_io_threads: The number of I/O threads for read operations in InnoDB. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.bool innodb_rollback_on_timeout: When enabled, transaction timeouts cause InnoDB to abort and roll back the entire transaction.
+        :param _builtins.int innodb_thread_concurrency: Defines the maximum number of threads permitted inside of InnoDB. A value of 0 (the default) is interpreted as infinite concurrency (no limit). This variable is intended for performance  tuning on high concurrency systems.
+        :param _builtins.int innodb_write_io_threads: The number of I/O threads for write operations in InnoDB. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int interactive_timeout: The time, in seconds, the server waits for activity on an interactive. connection before closing it.
-        :param 'MysqlInternalTmpMemStorageEngine' internal_tmp_mem_storage_engine: The storage engine for in-memory internal temporary tables.
+        :param 'MysqlAdvancedConfigInternalTmpMemStorageEngine' internal_tmp_mem_storage_engine: The storage engine for in-memory internal temporary tables.
+        :param 'MysqlAdvancedConfigLogOutput' log_output: Defines the destination for logs. Can be `INSIGHTS`, `TABLE`, or both (`INSIGHTS,TABLE`), or `NONE` to disable logs. To specify both destinations, use `INSIGHTS,TABLE` (order matters). Default is NONE.
         :param _builtins.float long_query_time: The time, in seconds, for a query to take to execute before  being captured by slow_query_logs. Default is 10 seconds.
         :param _builtins.int max_allowed_packet: The size of the largest message, in bytes, that can be received by the server. Default is 67108864 (64M).
+        :param _builtins.int max_execution_time: The execution timeout for `SELECT` statements, in milliseconds. A value of `0` disables the timeout (no limit).
         :param _builtins.int max_heap_table_size: The maximum size, in bytes, of internal in-memory tables. Also set tmp_table_size. Default is 16777216 (16M)
+        :param _builtins.int max_seeks_for_key: Limits the assumed maximum number of seeks when looking up rows based on a key. Lower values cause the query optimizer to prefer indexes over table scans for non-covering indexes.
+        :param 'MysqlIncrementalBackup' mysql_incremental_backup: MySQL Incremental Backup configuration settings
+        :param _builtins.int net_buffer_length: Start sizes of connection buffer and result buffer, must be multiple of 1024. Changing this parameter will lead to a restart of the MySQL service.
         :param _builtins.int net_read_timeout: The time, in seconds, to wait for more data from an existing connection. aborting the read.
         :param _builtins.int net_write_timeout: The number of seconds to wait for a block to be written to a connection before aborting the write.
+        :param _builtins.int optimizer_prune_level: Controls the heuristics applied during query optimization to prune less promising partial plans from the optimizer search space. `0` disables pruning and `1` enables it.
+        :param _builtins.int optimizer_search_depth: The maximum depth of search performed by the query optimizer. Smaller values can reduce compilation time for large joins; a value of `0` lets the server automatically pick a reasonable value.
+        :param _builtins.str optimizer_switch: Controls query optimizer behavior as a comma-separated list of `option=value` pairs, or `default` to restore server defaults. Each value must be `on`, `off`, or `default`.
         :param _builtins.bool slow_query_log: When enabled, captures slow queries. When disabled, also truncates the mysql.slow_log table. Default is false.
         :param _builtins.int sort_buffer_size: The sort buffer size, in bytes, for ORDER BY optimization. Default is 262144. (256K).
         :param _builtins.str sql_mode: Global SQL mode. If empty, uses MySQL server defaults. Must only include uppercase alphabetic characters, underscores, and commas.
         :param _builtins.bool sql_require_primary_key: Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
         :param _builtins.int tmp_table_size: The maximum size, in bytes, of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
         :param _builtins.int wait_timeout: The number of seconds the server waits for activity on a noninteractive connection before closing it.
+        :param _builtins.bool windowing_use_high_precision: When enabled, window functions use a higher precision for internal calculations, which can be more accurate but slower.
         """
+        if automatic_sp_privileges is not None:
+            pulumi.set(__self__, "automatic_sp_privileges", automatic_sp_privileges)
         if backup_hour is not None:
             pulumi.set(__self__, "backup_hour", backup_hour)
         if backup_minute is not None:
@@ -3779,38 +8932,86 @@ class Mysql(dict):
             pulumi.set(__self__, "connect_timeout", connect_timeout)
         if default_time_zone is not None:
             pulumi.set(__self__, "default_time_zone", default_time_zone)
+        if div_precision_increment is not None:
+            pulumi.set(__self__, "div_precision_increment", div_precision_increment)
+        if end_markers_in_json is not None:
+            pulumi.set(__self__, "end_markers_in_json", end_markers_in_json)
+        if eq_range_index_dive_limit is not None:
+            pulumi.set(__self__, "eq_range_index_dive_limit", eq_range_index_dive_limit)
         if group_concat_max_len is not None:
             pulumi.set(__self__, "group_concat_max_len", group_concat_max_len)
         if information_schema_stats_expiry is not None:
             pulumi.set(__self__, "information_schema_stats_expiry", information_schema_stats_expiry)
+        if innodb_adaptive_hash_index is not None:
+            pulumi.set(__self__, "innodb_adaptive_hash_index", innodb_adaptive_hash_index)
+        if innodb_change_buffer_max_size is not None:
+            pulumi.set(__self__, "innodb_change_buffer_max_size", innodb_change_buffer_max_size)
+        if innodb_flush_neighbors is not None:
+            pulumi.set(__self__, "innodb_flush_neighbors", innodb_flush_neighbors)
+        if innodb_ft_enable_stopword is not None:
+            pulumi.set(__self__, "innodb_ft_enable_stopword", innodb_ft_enable_stopword)
+        if innodb_ft_max_token_size is not None:
+            pulumi.set(__self__, "innodb_ft_max_token_size", innodb_ft_max_token_size)
         if innodb_ft_min_token_size is not None:
             pulumi.set(__self__, "innodb_ft_min_token_size", innodb_ft_min_token_size)
+        if innodb_ft_num_word_optimize is not None:
+            pulumi.set(__self__, "innodb_ft_num_word_optimize", innodb_ft_num_word_optimize)
+        if innodb_ft_result_cache_limit is not None:
+            pulumi.set(__self__, "innodb_ft_result_cache_limit", innodb_ft_result_cache_limit)
         if innodb_ft_server_stopword_table is not None:
             pulumi.set(__self__, "innodb_ft_server_stopword_table", innodb_ft_server_stopword_table)
+        if innodb_ft_user_stopword_table is not None:
+            pulumi.set(__self__, "innodb_ft_user_stopword_table", innodb_ft_user_stopword_table)
         if innodb_lock_wait_timeout is not None:
             pulumi.set(__self__, "innodb_lock_wait_timeout", innodb_lock_wait_timeout)
         if innodb_log_buffer_size is not None:
             pulumi.set(__self__, "innodb_log_buffer_size", innodb_log_buffer_size)
         if innodb_online_alter_log_max_size is not None:
             pulumi.set(__self__, "innodb_online_alter_log_max_size", innodb_online_alter_log_max_size)
+        if innodb_optimize_fulltext_only is not None:
+            pulumi.set(__self__, "innodb_optimize_fulltext_only", innodb_optimize_fulltext_only)
         if innodb_print_all_deadlocks is not None:
             pulumi.set(__self__, "innodb_print_all_deadlocks", innodb_print_all_deadlocks)
+        if innodb_read_io_threads is not None:
+            pulumi.set(__self__, "innodb_read_io_threads", innodb_read_io_threads)
         if innodb_rollback_on_timeout is not None:
             pulumi.set(__self__, "innodb_rollback_on_timeout", innodb_rollback_on_timeout)
+        if innodb_thread_concurrency is not None:
+            pulumi.set(__self__, "innodb_thread_concurrency", innodb_thread_concurrency)
+        if innodb_write_io_threads is not None:
+            pulumi.set(__self__, "innodb_write_io_threads", innodb_write_io_threads)
         if interactive_timeout is not None:
             pulumi.set(__self__, "interactive_timeout", interactive_timeout)
         if internal_tmp_mem_storage_engine is not None:
             pulumi.set(__self__, "internal_tmp_mem_storage_engine", internal_tmp_mem_storage_engine)
+        if log_output is None:
+            log_output = 'NONE'
+        if log_output is not None:
+            pulumi.set(__self__, "log_output", log_output)
         if long_query_time is not None:
             pulumi.set(__self__, "long_query_time", long_query_time)
         if max_allowed_packet is not None:
             pulumi.set(__self__, "max_allowed_packet", max_allowed_packet)
+        if max_execution_time is not None:
+            pulumi.set(__self__, "max_execution_time", max_execution_time)
         if max_heap_table_size is not None:
             pulumi.set(__self__, "max_heap_table_size", max_heap_table_size)
+        if max_seeks_for_key is not None:
+            pulumi.set(__self__, "max_seeks_for_key", max_seeks_for_key)
+        if mysql_incremental_backup is not None:
+            pulumi.set(__self__, "mysql_incremental_backup", mysql_incremental_backup)
+        if net_buffer_length is not None:
+            pulumi.set(__self__, "net_buffer_length", net_buffer_length)
         if net_read_timeout is not None:
             pulumi.set(__self__, "net_read_timeout", net_read_timeout)
         if net_write_timeout is not None:
             pulumi.set(__self__, "net_write_timeout", net_write_timeout)
+        if optimizer_prune_level is not None:
+            pulumi.set(__self__, "optimizer_prune_level", optimizer_prune_level)
+        if optimizer_search_depth is not None:
+            pulumi.set(__self__, "optimizer_search_depth", optimizer_search_depth)
+        if optimizer_switch is not None:
+            pulumi.set(__self__, "optimizer_switch", optimizer_switch)
         if slow_query_log is not None:
             pulumi.set(__self__, "slow_query_log", slow_query_log)
         if sort_buffer_size is not None:
@@ -3822,11 +9023,21 @@ class Mysql(dict):
         if tmp_table_size is not None:
             pulumi.set(__self__, "tmp_table_size", tmp_table_size)
         if type is None:
-            type = 'mysql'
+            type = 'mysql_advanced_config'
         if type is not None:
             pulumi.set(__self__, "type", type)
         if wait_timeout is not None:
             pulumi.set(__self__, "wait_timeout", wait_timeout)
+        if windowing_use_high_precision is not None:
+            pulumi.set(__self__, "windowing_use_high_precision", windowing_use_high_precision)
+
+    @_builtins.property
+    @pulumi.getter(name="automaticSpPrivileges")
+    def automatic_sp_privileges(self) -> Optional[_builtins.bool]:
+        """
+        When enabled, grants `EXECUTE` and `ALTER ROUTINE` privileges to the creator of a stored routine. When disabled, these privileges are not granted automatically.
+        """
+        return pulumi.get(self, "automatic_sp_privileges")
 
     @_builtins.property
     @pulumi.getter(name="backupHour")
@@ -3869,6 +9080,30 @@ class Mysql(dict):
         return pulumi.get(self, "default_time_zone")
 
     @_builtins.property
+    @pulumi.getter(name="divPrecisionIncrement")
+    def div_precision_increment(self) -> Optional[_builtins.int]:
+        """
+        The number of digits by which to increase the scale of the result of division operations performed with the `/` operator.
+        """
+        return pulumi.get(self, "div_precision_increment")
+
+    @_builtins.property
+    @pulumi.getter(name="endMarkersInJson")
+    def end_markers_in_json(self) -> Optional[_builtins.bool]:
+        """
+        When enabled, the JSON output of `EXPLAIN FORMAT=JSON` includes end markers for nested structures.
+        """
+        return pulumi.get(self, "end_markers_in_json")
+
+    @_builtins.property
+    @pulumi.getter(name="eqRangeIndexDiveLimit")
+    def eq_range_index_dive_limit(self) -> Optional[_builtins.int]:
+        """
+        The number of equality ranges in an equality comparison condition when the optimizer should switch from using index dives to index statistics.
+        """
+        return pulumi.get(self, "eq_range_index_dive_limit")
+
+    @_builtins.property
     @pulumi.getter(name="groupConcatMaxLen")
     def group_concat_max_len(self) -> Optional[_builtins.int]:
         """
@@ -3885,6 +9120,49 @@ class Mysql(dict):
         return pulumi.get(self, "information_schema_stats_expiry")
 
     @_builtins.property
+    @pulumi.getter(name="innodbAdaptiveHashIndex")
+    def innodb_adaptive_hash_index(self) -> Optional[_builtins.bool]:
+        """
+        When enabled, InnoDB uses an adaptive hash index to speed up equality lookups. The optimal setting is workload-dependent: it can improve performance for some workloads, but under high concurrency the associated latch can become a contention point, in which case disabling it may improve throughput. Default is true.
+        """
+        return pulumi.get(self, "innodb_adaptive_hash_index")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbChangeBufferMaxSize")
+    def innodb_change_buffer_max_size(self) -> Optional[_builtins.int]:
+        """
+        Specifies the maximum size of the InnoDB change buffer as a percentage of the buffer pool.
+        """
+        return pulumi.get(self, "innodb_change_buffer_max_size")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFlushNeighbors")
+    def innodb_flush_neighbors(self) -> Optional['MysqlAdvancedConfigInnodbFlushNeighbors']:
+        """
+        Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+          - 0 &mdash; disables this functionality, dirty pages in the same extent are not flushed.
+          - 1 &mdash; flushes contiguous dirty pages in the same extent.
+          - 2 &mdash; flushes dirty pages in the same extent.
+        """
+        return pulumi.get(self, "innodb_flush_neighbors")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtEnableStopword")
+    def innodb_ft_enable_stopword(self) -> Optional[_builtins.bool]:
+        """
+        When enabled, the InnoDB FULLTEXT index stopword list is used. Disabled by default when a custom stopword table is configured.
+        """
+        return pulumi.get(self, "innodb_ft_enable_stopword")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtMaxTokenSize")
+    def innodb_ft_max_token_size(self) -> Optional[_builtins.int]:
+        """
+        The maximum length of words that an InnoDB FULLTEXT index stores. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_ft_max_token_size")
+
+    @_builtins.property
     @pulumi.getter(name="innodbFtMinTokenSize")
     def innodb_ft_min_token_size(self) -> Optional[_builtins.int]:
         """
@@ -3893,12 +9171,36 @@ class Mysql(dict):
         return pulumi.get(self, "innodb_ft_min_token_size")
 
     @_builtins.property
+    @pulumi.getter(name="innodbFtNumWordOptimize")
+    def innodb_ft_num_word_optimize(self) -> Optional[_builtins.int]:
+        """
+        The number of words to process during each OPTIMIZE TABLE operation on an InnoDB FULLTEXT index.
+        """
+        return pulumi.get(self, "innodb_ft_num_word_optimize")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtResultCacheLimit")
+    def innodb_ft_result_cache_limit(self) -> Optional[_builtins.int]:
+        """
+        The InnoDB FULLTEXT index query result cache size limit, in bytes.
+        """
+        return pulumi.get(self, "innodb_ft_result_cache_limit")
+
+    @_builtins.property
     @pulumi.getter(name="innodbFtServerStopwordTable")
     def innodb_ft_server_stopword_table(self) -> Optional[_builtins.str]:
         """
         The InnoDB FULLTEXT index stopword list for all InnoDB tables.
         """
         return pulumi.get(self, "innodb_ft_server_stopword_table")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbFtUserStopwordTable")
+    def innodb_ft_user_stopword_table(self) -> Optional[_builtins.str]:
+        """
+        The InnoDB FULLTEXT index stopword list for user-created FULLTEXT indexes. Must be in the form `db_name/table_name`. Set to `null` to clear a previously configured value.
+        """
+        return pulumi.get(self, "innodb_ft_user_stopword_table")
 
     @_builtins.property
     @pulumi.getter(name="innodbLockWaitTimeout")
@@ -3925,6 +9227,14 @@ class Mysql(dict):
         return pulumi.get(self, "innodb_online_alter_log_max_size")
 
     @_builtins.property
+    @pulumi.getter(name="innodbOptimizeFulltextOnly")
+    def innodb_optimize_fulltext_only(self) -> Optional[_builtins.bool]:
+        """
+        When enabled, OPTIMIZE TABLE rebuilds only the InnoDB FULLTEXT index, not the table itself.
+        """
+        return pulumi.get(self, "innodb_optimize_fulltext_only")
+
+    @_builtins.property
     @pulumi.getter(name="innodbPrintAllDeadlocks")
     def innodb_print_all_deadlocks(self) -> Optional[_builtins.bool]:
         """
@@ -3933,12 +9243,36 @@ class Mysql(dict):
         return pulumi.get(self, "innodb_print_all_deadlocks")
 
     @_builtins.property
+    @pulumi.getter(name="innodbReadIoThreads")
+    def innodb_read_io_threads(self) -> Optional[_builtins.int]:
+        """
+        The number of I/O threads for read operations in InnoDB. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_read_io_threads")
+
+    @_builtins.property
     @pulumi.getter(name="innodbRollbackOnTimeout")
     def innodb_rollback_on_timeout(self) -> Optional[_builtins.bool]:
         """
         When enabled, transaction timeouts cause InnoDB to abort and roll back the entire transaction.
         """
         return pulumi.get(self, "innodb_rollback_on_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbThreadConcurrency")
+    def innodb_thread_concurrency(self) -> Optional[_builtins.int]:
+        """
+        Defines the maximum number of threads permitted inside of InnoDB. A value of 0 (the default) is interpreted as infinite concurrency (no limit). This variable is intended for performance  tuning on high concurrency systems.
+        """
+        return pulumi.get(self, "innodb_thread_concurrency")
+
+    @_builtins.property
+    @pulumi.getter(name="innodbWriteIoThreads")
+    def innodb_write_io_threads(self) -> Optional[_builtins.int]:
+        """
+        The number of I/O threads for write operations in InnoDB. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "innodb_write_io_threads")
 
     @_builtins.property
     @pulumi.getter(name="interactiveTimeout")
@@ -3950,11 +9284,19 @@ class Mysql(dict):
 
     @_builtins.property
     @pulumi.getter(name="internalTmpMemStorageEngine")
-    def internal_tmp_mem_storage_engine(self) -> Optional['MysqlInternalTmpMemStorageEngine']:
+    def internal_tmp_mem_storage_engine(self) -> Optional['MysqlAdvancedConfigInternalTmpMemStorageEngine']:
         """
         The storage engine for in-memory internal temporary tables.
         """
         return pulumi.get(self, "internal_tmp_mem_storage_engine")
+
+    @_builtins.property
+    @pulumi.getter(name="logOutput")
+    def log_output(self) -> Optional['MysqlAdvancedConfigLogOutput']:
+        """
+        Defines the destination for logs. Can be `INSIGHTS`, `TABLE`, or both (`INSIGHTS,TABLE`), or `NONE` to disable logs. To specify both destinations, use `INSIGHTS,TABLE` (order matters). Default is NONE.
+        """
+        return pulumi.get(self, "log_output")
 
     @_builtins.property
     @pulumi.getter(name="longQueryTime")
@@ -3973,12 +9315,44 @@ class Mysql(dict):
         return pulumi.get(self, "max_allowed_packet")
 
     @_builtins.property
+    @pulumi.getter(name="maxExecutionTime")
+    def max_execution_time(self) -> Optional[_builtins.int]:
+        """
+        The execution timeout for `SELECT` statements, in milliseconds. A value of `0` disables the timeout (no limit).
+        """
+        return pulumi.get(self, "max_execution_time")
+
+    @_builtins.property
     @pulumi.getter(name="maxHeapTableSize")
     def max_heap_table_size(self) -> Optional[_builtins.int]:
         """
         The maximum size, in bytes, of internal in-memory tables. Also set tmp_table_size. Default is 16777216 (16M)
         """
         return pulumi.get(self, "max_heap_table_size")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSeeksForKey")
+    def max_seeks_for_key(self) -> Optional[_builtins.int]:
+        """
+        Limits the assumed maximum number of seeks when looking up rows based on a key. Lower values cause the query optimizer to prefer indexes over table scans for non-covering indexes.
+        """
+        return pulumi.get(self, "max_seeks_for_key")
+
+    @_builtins.property
+    @pulumi.getter(name="mysqlIncrementalBackup")
+    def mysql_incremental_backup(self) -> Optional['outputs.MysqlIncrementalBackup']:
+        """
+        MySQL Incremental Backup configuration settings
+        """
+        return pulumi.get(self, "mysql_incremental_backup")
+
+    @_builtins.property
+    @pulumi.getter(name="netBufferLength")
+    def net_buffer_length(self) -> Optional[_builtins.int]:
+        """
+        Start sizes of connection buffer and result buffer, must be multiple of 1024. Changing this parameter will lead to a restart of the MySQL service.
+        """
+        return pulumi.get(self, "net_buffer_length")
 
     @_builtins.property
     @pulumi.getter(name="netReadTimeout")
@@ -3995,6 +9369,30 @@ class Mysql(dict):
         The number of seconds to wait for a block to be written to a connection before aborting the write.
         """
         return pulumi.get(self, "net_write_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="optimizerPruneLevel")
+    def optimizer_prune_level(self) -> Optional[_builtins.int]:
+        """
+        Controls the heuristics applied during query optimization to prune less promising partial plans from the optimizer search space. `0` disables pruning and `1` enables it.
+        """
+        return pulumi.get(self, "optimizer_prune_level")
+
+    @_builtins.property
+    @pulumi.getter(name="optimizerSearchDepth")
+    def optimizer_search_depth(self) -> Optional[_builtins.int]:
+        """
+        The maximum depth of search performed by the query optimizer. Smaller values can reduce compilation time for large joins; a value of `0` lets the server automatically pick a reasonable value.
+        """
+        return pulumi.get(self, "optimizer_search_depth")
+
+    @_builtins.property
+    @pulumi.getter(name="optimizerSwitch")
+    def optimizer_switch(self) -> Optional[_builtins.str]:
+        """
+        Controls query optimizer behavior as a comma-separated list of `option=value` pairs, or `default` to restore server defaults. Each value must be `on`, `off`, or `default`.
+        """
+        return pulumi.get(self, "optimizer_switch")
 
     @_builtins.property
     @pulumi.getter(name="slowQueryLog")
@@ -4049,6 +9447,50 @@ class Mysql(dict):
         """
         return pulumi.get(self, "wait_timeout")
 
+    @_builtins.property
+    @pulumi.getter(name="windowingUseHighPrecision")
+    def windowing_use_high_precision(self) -> Optional[_builtins.bool]:
+        """
+        When enabled, window functions use a higher precision for internal calculations, which can be more accurate but slower.
+        """
+        return pulumi.get(self, "windowing_use_high_precision")
+
+
+@pulumi.output_type
+class MysqlIncrementalBackup(dict):
+    """
+    MySQL Incremental Backup configuration settings
+    """
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 full_backup_week_schedule: Optional[_builtins.str] = None):
+        """
+        MySQL Incremental Backup configuration settings
+
+        :param _builtins.bool enabled: Enable periodic incremental backups. When enabled, full_backup_week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+        :param _builtins.str full_backup_week_schedule: Comma-separated list of days of the week when full backups should be created. Valid values: mon, tue, wed, thu, fri, sat, sun. Default is null. Example : "mon,fri,sun".
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if full_backup_week_schedule is not None:
+            pulumi.set(__self__, "full_backup_week_schedule", full_backup_week_schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable periodic incremental backups. When enabled, full_backup_week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="fullBackupWeekSchedule")
+    def full_backup_week_schedule(self) -> Optional[_builtins.str]:
+        """
+        Comma-separated list of days of the week when full backups should be created. Valid values: mon, tue, wed, thu, fri, sat, sun. Default is null. Example : "mon,fri,sun".
+        """
+        return pulumi.get(self, "full_backup_week_schedule")
+
 
 @pulumi.output_type
 class MysqlSettings(dict):
@@ -4094,20 +9536,788 @@ class MysqlSettings(dict):
 
 
 @pulumi.output_type
+class OpensearchAdvancedConfig(dict):
+    def __init__(__self__, *,
+                 action_auto_create_index_enabled: Optional[_builtins.bool] = None,
+                 action_destructive_requires_name: Optional[_builtins.bool] = None,
+                 cluster_max_shards_per_node: Optional[_builtins.int] = None,
+                 cluster_routing_allocation_node_concurrent_recoveries: Optional[_builtins.int] = None,
+                 enable_security_audit: Optional[_builtins.bool] = None,
+                 http_max_content_length_bytes: Optional[_builtins.int] = None,
+                 http_max_header_size_bytes: Optional[_builtins.int] = None,
+                 http_max_initial_line_length_bytes: Optional[_builtins.int] = None,
+                 indices_fielddata_cache_size_percentage: Optional[_builtins.int] = None,
+                 indices_memory_index_buffer_size_percentage: Optional[_builtins.int] = None,
+                 indices_memory_max_index_buffer_size_mb: Optional[_builtins.int] = None,
+                 indices_memory_min_index_buffer_size_mb: Optional[_builtins.int] = None,
+                 indices_queries_cache_size_percentage: Optional[_builtins.int] = None,
+                 indices_query_bool_max_clause_count: Optional[_builtins.int] = None,
+                 indices_recovery_max_concurrent_file_chunks: Optional[_builtins.int] = None,
+                 indices_recovery_max_mb_per_sec: Optional[_builtins.int] = None,
+                 ism_enabled: Optional[_builtins.bool] = None,
+                 ism_history_enabled: Optional[_builtins.bool] = None,
+                 ism_history_max_age_hours: Optional[_builtins.int] = None,
+                 ism_history_max_docs: Optional[_builtins.int] = None,
+                 ism_history_rollover_check_period_hours: Optional[_builtins.int] = None,
+                 ism_history_rollover_retention_period_days: Optional[_builtins.int] = None,
+                 keep_index_refresh_interval: Optional[_builtins.bool] = None,
+                 knn_memory_circuit_breaker_enabled: Optional[_builtins.bool] = None,
+                 knn_memory_circuit_breaker_limit: Optional[_builtins.int] = None,
+                 override_main_response_version: Optional[_builtins.bool] = None,
+                 plugins_alerting_filter_by_backend_roles_enabled: Optional[_builtins.bool] = None,
+                 reindex_remote_whitelist: Optional[Sequence[_builtins.str]] = None,
+                 script_max_compilations_rate: Optional[_builtins.str] = None,
+                 search_max_buckets: Optional[_builtins.int] = None,
+                 thread_pool_analyze_queue_size: Optional[_builtins.int] = None,
+                 thread_pool_analyze_size: Optional[_builtins.int] = None,
+                 thread_pool_force_merge_size: Optional[_builtins.int] = None,
+                 thread_pool_get_queue_size: Optional[_builtins.int] = None,
+                 thread_pool_get_size: Optional[_builtins.int] = None,
+                 thread_pool_search_queue_size: Optional[_builtins.int] = None,
+                 thread_pool_search_size: Optional[_builtins.int] = None,
+                 thread_pool_search_throttled_queue_size: Optional[_builtins.int] = None,
+                 thread_pool_search_throttled_size: Optional[_builtins.int] = None,
+                 thread_pool_write_queue_size: Optional[_builtins.int] = None,
+                 thread_pool_write_size: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool action_auto_create_index_enabled: Specifices whether to allow automatic creation of indices.
+        :param _builtins.bool action_destructive_requires_name: Specifies whether to require explicit index names when deleting indices.
+        :param _builtins.int cluster_max_shards_per_node: Maximum number of shards allowed per data node.
+        :param _builtins.int cluster_routing_allocation_node_concurrent_recoveries: Maximum concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen per node .
+        :param _builtins.bool enable_security_audit: Specifies whether to allow security audit logging.
+        :param _builtins.int http_max_content_length_bytes: Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
+        :param _builtins.int http_max_header_size_bytes: Maximum size of allowed headers, in bytes.
+        :param _builtins.int http_max_initial_line_length_bytes: Maximum length of an HTTP URL, in bytes.
+        :param _builtins.int indices_fielddata_cache_size_percentage: Maximum amount of heap memory used for field data cache, expressed as a percentage. Decreasing the value too much will increase overhead of loading field data. Increasing the value too much will decrease amount of heap available for other operations.
+        :param _builtins.int indices_memory_index_buffer_size_percentage: Total amount of heap used for indexing buffer before writing segments to disk, expressed as a percentage. Too low value will slow down indexing; too high value will increase indexing performance but causes performance issues for query performance.
+        :param _builtins.int indices_memory_max_index_buffer_size_mb: Maximum amount of heap used for indexing buffer before writing segments to disk, in mb. Works in conjunction with indices_memory_index_buffer_size_percentage, each being enforced. The default is unbounded.
+        :param _builtins.int indices_memory_min_index_buffer_size_mb: Minimum amount of heap used for indexing buffer before writing segments to disk, in mb. Works in conjunction with indices_memory_index_buffer_size_percentage, each being enforced.
+        :param _builtins.int indices_queries_cache_size_percentage: Maximum amount of heap used for query cache.  Too low value will decrease query performance and increase performance for other operations; too high value will cause issues with other functionality.
+        :param _builtins.int indices_query_bool_max_clause_count: Maximum number of clauses Lucene BooleanQuery can have.  Only increase it if necessary, as it may cause performance issues.
+        :param _builtins.int indices_recovery_max_concurrent_file_chunks: Maximum number of file chunks sent in parallel for each recovery.
+        :param _builtins.int indices_recovery_max_mb_per_sec: Limits total inbound and outbound recovery traffic for each node, expressed in mb per second. Applies to both peer recoveries as well as snapshot recoveries (i.e., restores from a snapshot).
+        :param _builtins.bool ism_enabled: Specifies whether ISM is enabled or not.
+        :param _builtins.bool ism_history_enabled: Specifies whether audit history is enabled or not. The logs from ISM are automatically indexed to a logs document.
+        :param _builtins.int ism_history_max_age_hours: Maximum age before rolling over the audit history index, in hours.
+        :param _builtins.int ism_history_max_docs: Maximum number of documents before rolling over the audit history index.
+        :param _builtins.int ism_history_rollover_check_period_hours: The time between rollover checks for the audit history index, in hours.
+        :param _builtins.int ism_history_rollover_retention_period_days: Length of time long audit history indices are kept, in days.
+        :param _builtins.bool keep_index_refresh_interval: DigitalOcean automatically resets the `index.refresh_interval` to the default value (once per second) to  ensure that new documents are quickly available for search queries. If you are setting your own refresh intervals,  you can disable this by setting this field to true.
+        :param _builtins.bool knn_memory_circuit_breaker_enabled: Enable or disable KNN memory circuit breaker.
+        :param _builtins.int knn_memory_circuit_breaker_limit: Maximum amount of memory in percentage that can be used for the KNN index. Defaults to 50% of the JVM heap size.  0 is used to set it to null which can be used to invalidate caches.
+        :param _builtins.bool override_main_response_version: Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work.
+        :param _builtins.bool plugins_alerting_filter_by_backend_roles_enabled: Enable or disable filtering of alerting by backend roles.
+        :param Sequence[_builtins.str] reindex_remote_whitelist: Allowlist of remote IP addresses for reindexing. Changing this value will cause all OpenSearch instances to restart.
+        :param _builtins.str script_max_compilations_rate: Limits the number of inline script compilations within a period of time. Default is use-context
+        :param _builtins.int search_max_buckets: Maximum number of aggregation buckets allowed in a single response.
+        :param _builtins.int thread_pool_analyze_queue_size: Size of queue for operations in the analyze thread pool.
+        :param _builtins.int thread_pool_analyze_size: Number of workers in the analyze operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        :param _builtins.int thread_pool_force_merge_size: Number of workers in the force merge operation thread pool. This pool is used for forcing a merge between shards of one or more indices. Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        :param _builtins.int thread_pool_get_queue_size: Size of queue for operations in the get thread pool.
+        :param _builtins.int thread_pool_get_size: Number of workers in the get operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        :param _builtins.int thread_pool_search_queue_size: Size of queue for operations in the search thread pool.
+        :param _builtins.int thread_pool_search_size: Number of workers in the search operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        :param _builtins.int thread_pool_search_throttled_queue_size: Size of queue for operations in the search throttled thread pool.
+        :param _builtins.int thread_pool_search_throttled_size: Number of workers in the search throttled operation thread pool. This pool is used for searching frozen indices. Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        :param _builtins.int thread_pool_write_queue_size: Size of queue for operations in the write thread pool.
+        :param _builtins.int thread_pool_write_size: Number of workers in the write operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        if action_auto_create_index_enabled is None:
+            action_auto_create_index_enabled = True
+        if action_auto_create_index_enabled is not None:
+            pulumi.set(__self__, "action_auto_create_index_enabled", action_auto_create_index_enabled)
+        if action_destructive_requires_name is not None:
+            pulumi.set(__self__, "action_destructive_requires_name", action_destructive_requires_name)
+        if cluster_max_shards_per_node is not None:
+            pulumi.set(__self__, "cluster_max_shards_per_node", cluster_max_shards_per_node)
+        if cluster_routing_allocation_node_concurrent_recoveries is None:
+            cluster_routing_allocation_node_concurrent_recoveries = 2
+        if cluster_routing_allocation_node_concurrent_recoveries is not None:
+            pulumi.set(__self__, "cluster_routing_allocation_node_concurrent_recoveries", cluster_routing_allocation_node_concurrent_recoveries)
+        if enable_security_audit is None:
+            enable_security_audit = False
+        if enable_security_audit is not None:
+            pulumi.set(__self__, "enable_security_audit", enable_security_audit)
+        if http_max_content_length_bytes is None:
+            http_max_content_length_bytes = 100000000
+        if http_max_content_length_bytes is not None:
+            pulumi.set(__self__, "http_max_content_length_bytes", http_max_content_length_bytes)
+        if http_max_header_size_bytes is None:
+            http_max_header_size_bytes = 8192
+        if http_max_header_size_bytes is not None:
+            pulumi.set(__self__, "http_max_header_size_bytes", http_max_header_size_bytes)
+        if http_max_initial_line_length_bytes is None:
+            http_max_initial_line_length_bytes = 4096
+        if http_max_initial_line_length_bytes is not None:
+            pulumi.set(__self__, "http_max_initial_line_length_bytes", http_max_initial_line_length_bytes)
+        if indices_fielddata_cache_size_percentage is not None:
+            pulumi.set(__self__, "indices_fielddata_cache_size_percentage", indices_fielddata_cache_size_percentage)
+        if indices_memory_index_buffer_size_percentage is None:
+            indices_memory_index_buffer_size_percentage = 10
+        if indices_memory_index_buffer_size_percentage is not None:
+            pulumi.set(__self__, "indices_memory_index_buffer_size_percentage", indices_memory_index_buffer_size_percentage)
+        if indices_memory_max_index_buffer_size_mb is not None:
+            pulumi.set(__self__, "indices_memory_max_index_buffer_size_mb", indices_memory_max_index_buffer_size_mb)
+        if indices_memory_min_index_buffer_size_mb is None:
+            indices_memory_min_index_buffer_size_mb = 48
+        if indices_memory_min_index_buffer_size_mb is not None:
+            pulumi.set(__self__, "indices_memory_min_index_buffer_size_mb", indices_memory_min_index_buffer_size_mb)
+        if indices_queries_cache_size_percentage is None:
+            indices_queries_cache_size_percentage = 10
+        if indices_queries_cache_size_percentage is not None:
+            pulumi.set(__self__, "indices_queries_cache_size_percentage", indices_queries_cache_size_percentage)
+        if indices_query_bool_max_clause_count is None:
+            indices_query_bool_max_clause_count = 1024
+        if indices_query_bool_max_clause_count is not None:
+            pulumi.set(__self__, "indices_query_bool_max_clause_count", indices_query_bool_max_clause_count)
+        if indices_recovery_max_concurrent_file_chunks is None:
+            indices_recovery_max_concurrent_file_chunks = 2
+        if indices_recovery_max_concurrent_file_chunks is not None:
+            pulumi.set(__self__, "indices_recovery_max_concurrent_file_chunks", indices_recovery_max_concurrent_file_chunks)
+        if indices_recovery_max_mb_per_sec is None:
+            indices_recovery_max_mb_per_sec = 40
+        if indices_recovery_max_mb_per_sec is not None:
+            pulumi.set(__self__, "indices_recovery_max_mb_per_sec", indices_recovery_max_mb_per_sec)
+        if ism_enabled is None:
+            ism_enabled = True
+        if ism_enabled is not None:
+            pulumi.set(__self__, "ism_enabled", ism_enabled)
+        if ism_history_enabled is None:
+            ism_history_enabled = True
+        if ism_history_enabled is not None:
+            pulumi.set(__self__, "ism_history_enabled", ism_history_enabled)
+        if ism_history_max_age_hours is None:
+            ism_history_max_age_hours = 24
+        if ism_history_max_age_hours is not None:
+            pulumi.set(__self__, "ism_history_max_age_hours", ism_history_max_age_hours)
+        if ism_history_max_docs is None:
+            ism_history_max_docs = 2500000
+        if ism_history_max_docs is not None:
+            pulumi.set(__self__, "ism_history_max_docs", ism_history_max_docs)
+        if ism_history_rollover_check_period_hours is None:
+            ism_history_rollover_check_period_hours = 8
+        if ism_history_rollover_check_period_hours is not None:
+            pulumi.set(__self__, "ism_history_rollover_check_period_hours", ism_history_rollover_check_period_hours)
+        if ism_history_rollover_retention_period_days is None:
+            ism_history_rollover_retention_period_days = 30
+        if ism_history_rollover_retention_period_days is not None:
+            pulumi.set(__self__, "ism_history_rollover_retention_period_days", ism_history_rollover_retention_period_days)
+        if keep_index_refresh_interval is None:
+            keep_index_refresh_interval = False
+        if keep_index_refresh_interval is not None:
+            pulumi.set(__self__, "keep_index_refresh_interval", keep_index_refresh_interval)
+        if knn_memory_circuit_breaker_enabled is None:
+            knn_memory_circuit_breaker_enabled = True
+        if knn_memory_circuit_breaker_enabled is not None:
+            pulumi.set(__self__, "knn_memory_circuit_breaker_enabled", knn_memory_circuit_breaker_enabled)
+        if knn_memory_circuit_breaker_limit is None:
+            knn_memory_circuit_breaker_limit = 50
+        if knn_memory_circuit_breaker_limit is not None:
+            pulumi.set(__self__, "knn_memory_circuit_breaker_limit", knn_memory_circuit_breaker_limit)
+        if override_main_response_version is None:
+            override_main_response_version = False
+        if override_main_response_version is not None:
+            pulumi.set(__self__, "override_main_response_version", override_main_response_version)
+        if plugins_alerting_filter_by_backend_roles_enabled is None:
+            plugins_alerting_filter_by_backend_roles_enabled = False
+        if plugins_alerting_filter_by_backend_roles_enabled is not None:
+            pulumi.set(__self__, "plugins_alerting_filter_by_backend_roles_enabled", plugins_alerting_filter_by_backend_roles_enabled)
+        if reindex_remote_whitelist is not None:
+            pulumi.set(__self__, "reindex_remote_whitelist", reindex_remote_whitelist)
+        if script_max_compilations_rate is None:
+            script_max_compilations_rate = 'use-context'
+        if script_max_compilations_rate is not None:
+            pulumi.set(__self__, "script_max_compilations_rate", script_max_compilations_rate)
+        if search_max_buckets is None:
+            search_max_buckets = 10000
+        if search_max_buckets is not None:
+            pulumi.set(__self__, "search_max_buckets", search_max_buckets)
+        if thread_pool_analyze_queue_size is not None:
+            pulumi.set(__self__, "thread_pool_analyze_queue_size", thread_pool_analyze_queue_size)
+        if thread_pool_analyze_size is not None:
+            pulumi.set(__self__, "thread_pool_analyze_size", thread_pool_analyze_size)
+        if thread_pool_force_merge_size is not None:
+            pulumi.set(__self__, "thread_pool_force_merge_size", thread_pool_force_merge_size)
+        if thread_pool_get_queue_size is not None:
+            pulumi.set(__self__, "thread_pool_get_queue_size", thread_pool_get_queue_size)
+        if thread_pool_get_size is not None:
+            pulumi.set(__self__, "thread_pool_get_size", thread_pool_get_size)
+        if thread_pool_search_queue_size is not None:
+            pulumi.set(__self__, "thread_pool_search_queue_size", thread_pool_search_queue_size)
+        if thread_pool_search_size is not None:
+            pulumi.set(__self__, "thread_pool_search_size", thread_pool_search_size)
+        if thread_pool_search_throttled_queue_size is not None:
+            pulumi.set(__self__, "thread_pool_search_throttled_queue_size", thread_pool_search_throttled_queue_size)
+        if thread_pool_search_throttled_size is not None:
+            pulumi.set(__self__, "thread_pool_search_throttled_size", thread_pool_search_throttled_size)
+        if thread_pool_write_queue_size is not None:
+            pulumi.set(__self__, "thread_pool_write_queue_size", thread_pool_write_queue_size)
+        if thread_pool_write_size is not None:
+            pulumi.set(__self__, "thread_pool_write_size", thread_pool_write_size)
+        if type is None:
+            type = 'opensearch_advanced_config'
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="actionAutoCreateIndexEnabled")
+    def action_auto_create_index_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Specifices whether to allow automatic creation of indices.
+        """
+        return pulumi.get(self, "action_auto_create_index_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="actionDestructiveRequiresName")
+    def action_destructive_requires_name(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to require explicit index names when deleting indices.
+        """
+        return pulumi.get(self, "action_destructive_requires_name")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterMaxShardsPerNode")
+    def cluster_max_shards_per_node(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of shards allowed per data node.
+        """
+        return pulumi.get(self, "cluster_max_shards_per_node")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterRoutingAllocationNodeConcurrentRecoveries")
+    def cluster_routing_allocation_node_concurrent_recoveries(self) -> Optional[_builtins.int]:
+        """
+        Maximum concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen per node .
+        """
+        return pulumi.get(self, "cluster_routing_allocation_node_concurrent_recoveries")
+
+    @_builtins.property
+    @pulumi.getter(name="enableSecurityAudit")
+    def enable_security_audit(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to allow security audit logging.
+        """
+        return pulumi.get(self, "enable_security_audit")
+
+    @_builtins.property
+    @pulumi.getter(name="httpMaxContentLengthBytes")
+    def http_max_content_length_bytes(self) -> Optional[_builtins.int]:
+        """
+        Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
+        """
+        return pulumi.get(self, "http_max_content_length_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="httpMaxHeaderSizeBytes")
+    def http_max_header_size_bytes(self) -> Optional[_builtins.int]:
+        """
+        Maximum size of allowed headers, in bytes.
+        """
+        return pulumi.get(self, "http_max_header_size_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="httpMaxInitialLineLengthBytes")
+    def http_max_initial_line_length_bytes(self) -> Optional[_builtins.int]:
+        """
+        Maximum length of an HTTP URL, in bytes.
+        """
+        return pulumi.get(self, "http_max_initial_line_length_bytes")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesFielddataCacheSizePercentage")
+    def indices_fielddata_cache_size_percentage(self) -> Optional[_builtins.int]:
+        """
+        Maximum amount of heap memory used for field data cache, expressed as a percentage. Decreasing the value too much will increase overhead of loading field data. Increasing the value too much will decrease amount of heap available for other operations.
+        """
+        return pulumi.get(self, "indices_fielddata_cache_size_percentage")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesMemoryIndexBufferSizePercentage")
+    def indices_memory_index_buffer_size_percentage(self) -> Optional[_builtins.int]:
+        """
+        Total amount of heap used for indexing buffer before writing segments to disk, expressed as a percentage. Too low value will slow down indexing; too high value will increase indexing performance but causes performance issues for query performance.
+        """
+        return pulumi.get(self, "indices_memory_index_buffer_size_percentage")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesMemoryMaxIndexBufferSizeMb")
+    def indices_memory_max_index_buffer_size_mb(self) -> Optional[_builtins.int]:
+        """
+        Maximum amount of heap used for indexing buffer before writing segments to disk, in mb. Works in conjunction with indices_memory_index_buffer_size_percentage, each being enforced. The default is unbounded.
+        """
+        return pulumi.get(self, "indices_memory_max_index_buffer_size_mb")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesMemoryMinIndexBufferSizeMb")
+    def indices_memory_min_index_buffer_size_mb(self) -> Optional[_builtins.int]:
+        """
+        Minimum amount of heap used for indexing buffer before writing segments to disk, in mb. Works in conjunction with indices_memory_index_buffer_size_percentage, each being enforced.
+        """
+        return pulumi.get(self, "indices_memory_min_index_buffer_size_mb")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesQueriesCacheSizePercentage")
+    def indices_queries_cache_size_percentage(self) -> Optional[_builtins.int]:
+        """
+        Maximum amount of heap used for query cache.  Too low value will decrease query performance and increase performance for other operations; too high value will cause issues with other functionality.
+        """
+        return pulumi.get(self, "indices_queries_cache_size_percentage")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesQueryBoolMaxClauseCount")
+    def indices_query_bool_max_clause_count(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of clauses Lucene BooleanQuery can have.  Only increase it if necessary, as it may cause performance issues.
+        """
+        return pulumi.get(self, "indices_query_bool_max_clause_count")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesRecoveryMaxConcurrentFileChunks")
+    def indices_recovery_max_concurrent_file_chunks(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of file chunks sent in parallel for each recovery.
+        """
+        return pulumi.get(self, "indices_recovery_max_concurrent_file_chunks")
+
+    @_builtins.property
+    @pulumi.getter(name="indicesRecoveryMaxMbPerSec")
+    def indices_recovery_max_mb_per_sec(self) -> Optional[_builtins.int]:
+        """
+        Limits total inbound and outbound recovery traffic for each node, expressed in mb per second. Applies to both peer recoveries as well as snapshot recoveries (i.e., restores from a snapshot).
+        """
+        return pulumi.get(self, "indices_recovery_max_mb_per_sec")
+
+    @_builtins.property
+    @pulumi.getter(name="ismEnabled")
+    def ism_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether ISM is enabled or not.
+        """
+        return pulumi.get(self, "ism_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="ismHistoryEnabled")
+    def ism_history_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether audit history is enabled or not. The logs from ISM are automatically indexed to a logs document.
+        """
+        return pulumi.get(self, "ism_history_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="ismHistoryMaxAgeHours")
+    def ism_history_max_age_hours(self) -> Optional[_builtins.int]:
+        """
+        Maximum age before rolling over the audit history index, in hours.
+        """
+        return pulumi.get(self, "ism_history_max_age_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="ismHistoryMaxDocs")
+    def ism_history_max_docs(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of documents before rolling over the audit history index.
+        """
+        return pulumi.get(self, "ism_history_max_docs")
+
+    @_builtins.property
+    @pulumi.getter(name="ismHistoryRolloverCheckPeriodHours")
+    def ism_history_rollover_check_period_hours(self) -> Optional[_builtins.int]:
+        """
+        The time between rollover checks for the audit history index, in hours.
+        """
+        return pulumi.get(self, "ism_history_rollover_check_period_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="ismHistoryRolloverRetentionPeriodDays")
+    def ism_history_rollover_retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        Length of time long audit history indices are kept, in days.
+        """
+        return pulumi.get(self, "ism_history_rollover_retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter(name="keepIndexRefreshInterval")
+    def keep_index_refresh_interval(self) -> Optional[_builtins.bool]:
+        """
+        DigitalOcean automatically resets the `index.refresh_interval` to the default value (once per second) to  ensure that new documents are quickly available for search queries. If you are setting your own refresh intervals,  you can disable this by setting this field to true.
+        """
+        return pulumi.get(self, "keep_index_refresh_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="knnMemoryCircuitBreakerEnabled")
+    def knn_memory_circuit_breaker_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable or disable KNN memory circuit breaker.
+        """
+        return pulumi.get(self, "knn_memory_circuit_breaker_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="knnMemoryCircuitBreakerLimit")
+    def knn_memory_circuit_breaker_limit(self) -> Optional[_builtins.int]:
+        """
+        Maximum amount of memory in percentage that can be used for the KNN index. Defaults to 50% of the JVM heap size.  0 is used to set it to null which can be used to invalidate caches.
+        """
+        return pulumi.get(self, "knn_memory_circuit_breaker_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="overrideMainResponseVersion")
+    def override_main_response_version(self) -> Optional[_builtins.bool]:
+        """
+        Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work.
+        """
+        return pulumi.get(self, "override_main_response_version")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginsAlertingFilterByBackendRolesEnabled")
+    def plugins_alerting_filter_by_backend_roles_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable or disable filtering of alerting by backend roles.
+        """
+        return pulumi.get(self, "plugins_alerting_filter_by_backend_roles_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="reindexRemoteWhitelist")
+    def reindex_remote_whitelist(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Allowlist of remote IP addresses for reindexing. Changing this value will cause all OpenSearch instances to restart.
+        """
+        return pulumi.get(self, "reindex_remote_whitelist")
+
+    @_builtins.property
+    @pulumi.getter(name="scriptMaxCompilationsRate")
+    def script_max_compilations_rate(self) -> Optional[_builtins.str]:
+        """
+        Limits the number of inline script compilations within a period of time. Default is use-context
+        """
+        return pulumi.get(self, "script_max_compilations_rate")
+
+    @_builtins.property
+    @pulumi.getter(name="searchMaxBuckets")
+    def search_max_buckets(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of aggregation buckets allowed in a single response.
+        """
+        return pulumi.get(self, "search_max_buckets")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolAnalyzeQueueSize")
+    def thread_pool_analyze_queue_size(self) -> Optional[_builtins.int]:
+        """
+        Size of queue for operations in the analyze thread pool.
+        """
+        return pulumi.get(self, "thread_pool_analyze_queue_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolAnalyzeSize")
+    def thread_pool_analyze_size(self) -> Optional[_builtins.int]:
+        """
+        Number of workers in the analyze operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        return pulumi.get(self, "thread_pool_analyze_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolForceMergeSize")
+    def thread_pool_force_merge_size(self) -> Optional[_builtins.int]:
+        """
+        Number of workers in the force merge operation thread pool. This pool is used for forcing a merge between shards of one or more indices. Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        return pulumi.get(self, "thread_pool_force_merge_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolGetQueueSize")
+    def thread_pool_get_queue_size(self) -> Optional[_builtins.int]:
+        """
+        Size of queue for operations in the get thread pool.
+        """
+        return pulumi.get(self, "thread_pool_get_queue_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolGetSize")
+    def thread_pool_get_size(self) -> Optional[_builtins.int]:
+        """
+        Number of workers in the get operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        return pulumi.get(self, "thread_pool_get_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolSearchQueueSize")
+    def thread_pool_search_queue_size(self) -> Optional[_builtins.int]:
+        """
+        Size of queue for operations in the search thread pool.
+        """
+        return pulumi.get(self, "thread_pool_search_queue_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolSearchSize")
+    def thread_pool_search_size(self) -> Optional[_builtins.int]:
+        """
+        Number of workers in the search operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        return pulumi.get(self, "thread_pool_search_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolSearchThrottledQueueSize")
+    def thread_pool_search_throttled_queue_size(self) -> Optional[_builtins.int]:
+        """
+        Size of queue for operations in the search throttled thread pool.
+        """
+        return pulumi.get(self, "thread_pool_search_throttled_queue_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolSearchThrottledSize")
+    def thread_pool_search_throttled_size(self) -> Optional[_builtins.int]:
+        """
+        Number of workers in the search throttled operation thread pool. This pool is used for searching frozen indices. Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        return pulumi.get(self, "thread_pool_search_throttled_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolWriteQueueSize")
+    def thread_pool_write_queue_size(self) -> Optional[_builtins.int]:
+        """
+        Size of queue for operations in the write thread pool.
+        """
+        return pulumi.get(self, "thread_pool_write_queue_size")
+
+    @_builtins.property
+    @pulumi.getter(name="threadPoolWriteSize")
+    def thread_pool_write_size(self) -> Optional[_builtins.int]:
+        """
+        Number of workers in the write operation thread pool.  Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than maximum value.
+        """
+        return pulumi.get(self, "thread_pool_write_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class OpensearchIndex(dict):
+    def __init__(__self__, *,
+                 created_time: Optional[_builtins.str] = None,
+                 health: Optional['OpensearchIndexPropertiesHealth'] = None,
+                 index_name: Optional[_builtins.str] = None,
+                 number_of_replicas: Optional[_builtins.int] = None,
+                 number_of_shards: Optional[_builtins.int] = None,
+                 size: Optional[_builtins.int] = None,
+                 status: Optional['OpensearchIndexPropertiesStatus'] = None):
+        """
+        :param _builtins.str created_time: The date and time the index was created.
+        :param 'OpensearchIndexPropertiesHealth' health: The health of the OpenSearch index.
+        :param _builtins.str index_name: The name of the opensearch index.
+        :param _builtins.int number_of_replicas: The number of replicas for the index.
+        :param _builtins.int number_of_shards: The number of shards for the index.
+        :param _builtins.int size: The size of the index.
+        :param 'OpensearchIndexPropertiesStatus' status: The status of the OpenSearch index.
+        """
+        if created_time is not None:
+            pulumi.set(__self__, "created_time", created_time)
+        if health is not None:
+            pulumi.set(__self__, "health", health)
+        if index_name is not None:
+            pulumi.set(__self__, "index_name", index_name)
+        if number_of_replicas is not None:
+            pulumi.set(__self__, "number_of_replicas", number_of_replicas)
+        if number_of_shards is not None:
+            pulumi.set(__self__, "number_of_shards", number_of_shards)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createdTime")
+    def created_time(self) -> Optional[_builtins.str]:
+        """
+        The date and time the index was created.
+        """
+        return pulumi.get(self, "created_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def health(self) -> Optional['OpensearchIndexPropertiesHealth']:
+        """
+        The health of the OpenSearch index.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter(name="indexName")
+    def index_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the opensearch index.
+        """
+        return pulumi.get(self, "index_name")
+
+    @_builtins.property
+    @pulumi.getter(name="numberOfReplicas")
+    def number_of_replicas(self) -> Optional[_builtins.int]:
+        """
+        The number of replicas for the index.
+        """
+        return pulumi.get(self, "number_of_replicas")
+
+    @_builtins.property
+    @pulumi.getter(name="numberOfShards")
+    def number_of_shards(self) -> Optional[_builtins.int]:
+        """
+        The number of shards for the index.
+        """
+        return pulumi.get(self, "number_of_shards")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional[_builtins.int]:
+        """
+        The size of the index.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['OpensearchIndexPropertiesStatus']:
+        """
+        The status of the OpenSearch index.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class OpensearchLogsink(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "indexPrefix":
+            suggest = "index_prefix"
+        elif key == "indexDaysMax":
+            suggest = "index_days_max"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OpensearchLogsink. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OpensearchLogsink.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OpensearchLogsink.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 index_prefix: _builtins.str,
+                 url: _builtins.str,
+                 ca: Optional[_builtins.str] = None,
+                 index_days_max: Optional[_builtins.int] = None,
+                 timeout: Optional[_builtins.float] = None):
+        """
+        :param _builtins.str index_prefix: Opensearch index prefix
+        :param _builtins.str url: Opensearch connection URL
+        :param _builtins.str ca: PEM encoded CA certificate
+        :param _builtins.int index_days_max: Maximum number of days of logs to keep
+        :param _builtins.float timeout: Opensearch request timeout limit
+        """
+        pulumi.set(__self__, "index_prefix", index_prefix)
+        pulumi.set(__self__, "url", url)
+        if ca is not None:
+            pulumi.set(__self__, "ca", ca)
+        if index_days_max is None:
+            index_days_max = 7
+        if index_days_max is not None:
+            pulumi.set(__self__, "index_days_max", index_days_max)
+        if timeout is None:
+            timeout = 10
+        if timeout is not None:
+            pulumi.set(__self__, "timeout", timeout)
+
+    @_builtins.property
+    @pulumi.getter(name="indexPrefix")
+    def index_prefix(self) -> _builtins.str:
+        """
+        Opensearch index prefix
+        """
+        return pulumi.get(self, "index_prefix")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> _builtins.str:
+        """
+        Opensearch connection URL
+        """
+        return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter
+    def ca(self) -> Optional[_builtins.str]:
+        """
+        PEM encoded CA certificate
+        """
+        return pulumi.get(self, "ca")
+
+    @_builtins.property
+    @pulumi.getter(name="indexDaysMax")
+    def index_days_max(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of days of logs to keep
+        """
+        return pulumi.get(self, "index_days_max")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeout(self) -> Optional[_builtins.float]:
+        """
+        Opensearch request timeout limit
+        """
+        return pulumi.get(self, "timeout")
+
+
+@pulumi.output_type
 class OptionsOptionsProperties(dict):
     def __init__(__self__, *,
+                 advanced_mysql: Optional['outputs.OptionsOptionsPropertiesAdvancedMysql'] = None,
+                 advanced_pg: Optional['outputs.OptionsOptionsPropertiesAdvancedPg'] = None,
+                 kafka: Optional['outputs.OptionsOptionsPropertiesKafka'] = None,
                  mongodb: Optional['outputs.OptionsOptionsPropertiesMongodb'] = None,
                  mysql: Optional['outputs.OptionsOptionsPropertiesMysql'] = None,
+                 opensearch: Optional['outputs.OptionsOptionsPropertiesOpensearch'] = None,
                  pg: Optional['outputs.OptionsOptionsPropertiesPg'] = None,
-                 redis: Optional['outputs.OptionsOptionsPropertiesRedis'] = None):
+                 redis: Optional['outputs.OptionsOptionsPropertiesRedis'] = None,
+                 valkey: Optional['outputs.OptionsOptionsPropertiesValkey'] = None):
+        if advanced_mysql is not None:
+            pulumi.set(__self__, "advanced_mysql", advanced_mysql)
+        if advanced_pg is not None:
+            pulumi.set(__self__, "advanced_pg", advanced_pg)
+        if kafka is not None:
+            pulumi.set(__self__, "kafka", kafka)
         if mongodb is not None:
             pulumi.set(__self__, "mongodb", mongodb)
         if mysql is not None:
             pulumi.set(__self__, "mysql", mysql)
+        if opensearch is not None:
+            pulumi.set(__self__, "opensearch", opensearch)
         if pg is not None:
             pulumi.set(__self__, "pg", pg)
         if redis is not None:
             pulumi.set(__self__, "redis", redis)
+        if valkey is not None:
+            pulumi.set(__self__, "valkey", valkey)
+
+    @_builtins.property
+    @pulumi.getter(name="advancedMysql")
+    def advanced_mysql(self) -> Optional['outputs.OptionsOptionsPropertiesAdvancedMysql']:
+        return pulumi.get(self, "advanced_mysql")
+
+    @_builtins.property
+    @pulumi.getter(name="advancedPg")
+    def advanced_pg(self) -> Optional['outputs.OptionsOptionsPropertiesAdvancedPg']:
+        return pulumi.get(self, "advanced_pg")
+
+    @_builtins.property
+    @pulumi.getter
+    def kafka(self) -> Optional['outputs.OptionsOptionsPropertiesKafka']:
+        return pulumi.get(self, "kafka")
 
     @_builtins.property
     @pulumi.getter
@@ -4121,6 +10331,11 @@ class OptionsOptionsProperties(dict):
 
     @_builtins.property
     @pulumi.getter
+    def opensearch(self) -> Optional['outputs.OptionsOptionsPropertiesOpensearch']:
+        return pulumi.get(self, "opensearch")
+
+    @_builtins.property
+    @pulumi.getter
     def pg(self) -> Optional['outputs.OptionsOptionsPropertiesPg']:
         return pulumi.get(self, "pg")
 
@@ -4128,6 +10343,140 @@ class OptionsOptionsProperties(dict):
     @pulumi.getter
     def redis(self) -> Optional['outputs.OptionsOptionsPropertiesRedis']:
         return pulumi.get(self, "redis")
+
+    @_builtins.property
+    @pulumi.getter
+    def valkey(self) -> Optional['outputs.OptionsOptionsPropertiesValkey']:
+        return pulumi.get(self, "valkey")
+
+
+@pulumi.output_type
+class OptionsOptionsPropertiesAdvancedMysql(dict):
+    def __init__(__self__, *,
+                 layouts: Optional[Sequence['outputs.DatabaseLayoutOption']] = None,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 versions: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['DatabaseLayoutOption'] layouts: An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        :param Sequence[_builtins.str] regions: An array of strings containing the names of available regions
+        :param Sequence[_builtins.str] versions: An array of strings containing the names of available regions
+        """
+        if layouts is not None:
+            pulumi.set(__self__, "layouts", layouts)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if versions is not None:
+            pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def layouts(self) -> Optional[Sequence['outputs.DatabaseLayoutOption']]:
+        """
+        An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        """
+        return pulumi.get(self, "layouts")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "versions")
+
+
+@pulumi.output_type
+class OptionsOptionsPropertiesAdvancedPg(dict):
+    def __init__(__self__, *,
+                 layouts: Optional[Sequence['outputs.DatabaseLayoutOption']] = None,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 versions: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['DatabaseLayoutOption'] layouts: An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        :param Sequence[_builtins.str] regions: An array of strings containing the names of available regions
+        :param Sequence[_builtins.str] versions: An array of strings containing the names of available regions
+        """
+        if layouts is not None:
+            pulumi.set(__self__, "layouts", layouts)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if versions is not None:
+            pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def layouts(self) -> Optional[Sequence['outputs.DatabaseLayoutOption']]:
+        """
+        An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        """
+        return pulumi.get(self, "layouts")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "versions")
+
+
+@pulumi.output_type
+class OptionsOptionsPropertiesKafka(dict):
+    def __init__(__self__, *,
+                 layouts: Optional[Sequence['outputs.DatabaseLayoutOption']] = None,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 versions: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['DatabaseLayoutOption'] layouts: An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        :param Sequence[_builtins.str] regions: An array of strings containing the names of available regions
+        :param Sequence[_builtins.str] versions: An array of strings containing the names of available regions
+        """
+        if layouts is not None:
+            pulumi.set(__self__, "layouts", layouts)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if versions is not None:
+            pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def layouts(self) -> Optional[Sequence['outputs.DatabaseLayoutOption']]:
+        """
+        An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        """
+        return pulumi.get(self, "layouts")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "versions")
 
 
 @pulumi.output_type
@@ -4175,6 +10524,49 @@ class OptionsOptionsPropertiesMongodb(dict):
 
 @pulumi.output_type
 class OptionsOptionsPropertiesMysql(dict):
+    def __init__(__self__, *,
+                 layouts: Optional[Sequence['outputs.DatabaseLayoutOption']] = None,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 versions: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['DatabaseLayoutOption'] layouts: An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        :param Sequence[_builtins.str] regions: An array of strings containing the names of available regions
+        :param Sequence[_builtins.str] versions: An array of strings containing the names of available regions
+        """
+        if layouts is not None:
+            pulumi.set(__self__, "layouts", layouts)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if versions is not None:
+            pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def layouts(self) -> Optional[Sequence['outputs.DatabaseLayoutOption']]:
+        """
+        An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        """
+        return pulumi.get(self, "layouts")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "versions")
+
+
+@pulumi.output_type
+class OptionsOptionsPropertiesOpensearch(dict):
     def __init__(__self__, *,
                  layouts: Optional[Sequence['outputs.DatabaseLayoutOption']] = None,
                  regions: Optional[Sequence[_builtins.str]] = None,
@@ -4303,26 +10695,113 @@ class OptionsOptionsPropertiesRedis(dict):
 
 
 @pulumi.output_type
+class OptionsOptionsPropertiesValkey(dict):
+    def __init__(__self__, *,
+                 layouts: Optional[Sequence['outputs.DatabaseLayoutOption']] = None,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 versions: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['DatabaseLayoutOption'] layouts: An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        :param Sequence[_builtins.str] regions: An array of strings containing the names of available regions
+        :param Sequence[_builtins.str] versions: An array of strings containing the names of available regions
+        """
+        if layouts is not None:
+            pulumi.set(__self__, "layouts", layouts)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if versions is not None:
+            pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def layouts(self) -> Optional[Sequence['outputs.DatabaseLayoutOption']]:
+        """
+        An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that order).
+        """
+        return pulumi.get(self, "layouts")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of strings containing the names of available regions
+        """
+        return pulumi.get(self, "versions")
+
+
+@pulumi.output_type
 class OptionsVersionAvailabilityProperties(dict):
     def __init__(__self__, *,
+                 advanced_mysql: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
+                 advanced_pg: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
+                 kafka: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
                  mongodb: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
                  mysql: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
+                 opensearch: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
                  pg: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
-                 redis: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None):
+                 redis: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None,
+                 valkey: Optional[Sequence['outputs.DatabaseVersionAvailability']] = None):
         """
+        :param Sequence['DatabaseVersionAvailability'] advanced_mysql: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        :param Sequence['DatabaseVersionAvailability'] advanced_pg: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        :param Sequence['DatabaseVersionAvailability'] kafka: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         :param Sequence['DatabaseVersionAvailability'] mongodb: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         :param Sequence['DatabaseVersionAvailability'] mysql: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        :param Sequence['DatabaseVersionAvailability'] opensearch: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         :param Sequence['DatabaseVersionAvailability'] pg: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         :param Sequence['DatabaseVersionAvailability'] redis: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        :param Sequence['DatabaseVersionAvailability'] valkey: An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         """
+        if advanced_mysql is not None:
+            pulumi.set(__self__, "advanced_mysql", advanced_mysql)
+        if advanced_pg is not None:
+            pulumi.set(__self__, "advanced_pg", advanced_pg)
+        if kafka is not None:
+            pulumi.set(__self__, "kafka", kafka)
         if mongodb is not None:
             pulumi.set(__self__, "mongodb", mongodb)
         if mysql is not None:
             pulumi.set(__self__, "mysql", mysql)
+        if opensearch is not None:
+            pulumi.set(__self__, "opensearch", opensearch)
         if pg is not None:
             pulumi.set(__self__, "pg", pg)
         if redis is not None:
             pulumi.set(__self__, "redis", redis)
+        if valkey is not None:
+            pulumi.set(__self__, "valkey", valkey)
+
+    @_builtins.property
+    @pulumi.getter(name="advancedMysql")
+    def advanced_mysql(self) -> Optional[Sequence['outputs.DatabaseVersionAvailability']]:
+        """
+        An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        """
+        return pulumi.get(self, "advanced_mysql")
+
+    @_builtins.property
+    @pulumi.getter(name="advancedPg")
+    def advanced_pg(self) -> Optional[Sequence['outputs.DatabaseVersionAvailability']]:
+        """
+        An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        """
+        return pulumi.get(self, "advanced_pg")
+
+    @_builtins.property
+    @pulumi.getter
+    def kafka(self) -> Optional[Sequence['outputs.DatabaseVersionAvailability']]:
+        """
+        An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        """
+        return pulumi.get(self, "kafka")
 
     @_builtins.property
     @pulumi.getter
@@ -4342,6 +10821,14 @@ class OptionsVersionAvailabilityProperties(dict):
 
     @_builtins.property
     @pulumi.getter
+    def opensearch(self) -> Optional[Sequence['outputs.DatabaseVersionAvailability']]:
+        """
+        An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        """
+        return pulumi.get(self, "opensearch")
+
+    @_builtins.property
+    @pulumi.getter
     def pg(self) -> Optional[Sequence['outputs.DatabaseVersionAvailability']]:
         """
         An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
@@ -4356,18 +10843,26 @@ class OptionsVersionAvailabilityProperties(dict):
         """
         return pulumi.get(self, "redis")
 
+    @_builtins.property
+    @pulumi.getter
+    def valkey(self) -> Optional[Sequence['outputs.DatabaseVersionAvailability']]:
+        """
+        An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        """
+        return pulumi.get(self, "valkey")
+
 
 @pulumi.output_type
-class Pgbouncer(dict):
+class PgbouncerAdvancedConfig(dict):
     """
     PGBouncer connection pooling settings
     """
     def __init__(__self__, *,
                  autodb_idle_timeout: Optional[_builtins.int] = None,
                  autodb_max_db_connections: Optional[_builtins.int] = None,
-                 autodb_pool_mode: Optional['PgbouncerAutodbPoolMode'] = None,
+                 autodb_pool_mode: Optional['PgbouncerAdvancedConfigAutodbPoolMode'] = None,
                  autodb_pool_size: Optional[_builtins.int] = None,
-                 ignore_startup_parameters: Optional[Sequence['PgbouncerIgnoreStartupParametersItem']] = None,
+                 ignore_startup_parameters: Optional[Sequence['PgbouncerAdvancedConfigIgnoreStartupParametersItem']] = None,
                  min_pool_size: Optional[_builtins.int] = None,
                  server_idle_timeout: Optional[_builtins.int] = None,
                  server_lifetime: Optional[_builtins.int] = None,
@@ -4377,9 +10872,9 @@ class Pgbouncer(dict):
 
         :param _builtins.int autodb_idle_timeout: If the automatically-created database pools have been unused this many seconds, they are freed. If 0, timeout is disabled.
         :param _builtins.int autodb_max_db_connections: Only allows a maximum this many server connections per database (regardless of user). If 0, allows unlimited connections.
-        :param 'PgbouncerAutodbPoolMode' autodb_pool_mode: PGBouncer pool mode
+        :param 'PgbouncerAdvancedConfigAutodbPoolMode' autodb_pool_mode: PGBouncer pool mode
         :param _builtins.int autodb_pool_size: If non-zero, automatically creates a pool of that size per user when a pool doesn't exist.
-        :param Sequence['PgbouncerIgnoreStartupParametersItem'] ignore_startup_parameters: List of parameters to ignore when given in startup packet.
+        :param Sequence['PgbouncerAdvancedConfigIgnoreStartupParametersItem'] ignore_startup_parameters: List of parameters to ignore when given in startup packet.
         :param _builtins.int min_pool_size: If current server connections are below this number, adds more. Improves behavior when usual load comes suddenly back after period of total inactivity. The value is effectively capped at the pool size.
         :param _builtins.int server_idle_timeout: Drops server connections if they have been idle more than this many seconds.  If 0, timeout is disabled.
         :param _builtins.int server_lifetime: The pooler closes any unused server connection that has been connected longer than this amount of seconds.
@@ -4422,7 +10917,7 @@ class Pgbouncer(dict):
 
     @_builtins.property
     @pulumi.getter(name="autodbPoolMode")
-    def autodb_pool_mode(self) -> Optional['PgbouncerAutodbPoolMode']:
+    def autodb_pool_mode(self) -> Optional['PgbouncerAdvancedConfigAutodbPoolMode']:
         """
         PGBouncer pool mode
         """
@@ -4438,7 +10933,7 @@ class Pgbouncer(dict):
 
     @_builtins.property
     @pulumi.getter(name="ignoreStartupParameters")
-    def ignore_startup_parameters(self) -> Optional[Sequence['PgbouncerIgnoreStartupParametersItem']]:
+    def ignore_startup_parameters(self) -> Optional[Sequence['PgbouncerAdvancedConfigIgnoreStartupParametersItem']]:
         """
         List of parameters to ignore when given in startup packet.
         """
@@ -4478,7 +10973,7 @@ class Pgbouncer(dict):
 
 
 @pulumi.output_type
-class Postgres(dict):
+class PostgresAdvancedConfig(dict):
     def __init__(__self__, *,
                  autovacuum_analyze_scale_factor: Optional[_builtins.float] = None,
                  autovacuum_analyze_threshold: Optional[_builtins.int] = None,
@@ -4496,13 +10991,15 @@ class Postgres(dict):
                  bgwriter_lru_maxpages: Optional[_builtins.int] = None,
                  bgwriter_lru_multiplier: Optional[_builtins.float] = None,
                  deadlock_timeout: Optional[_builtins.int] = None,
-                 default_toast_compression: Optional['PostgresDefaultToastCompression'] = None,
+                 default_toast_compression: Optional['PostgresAdvancedConfigDefaultToastCompression'] = None,
                  idle_in_transaction_session_timeout: Optional[_builtins.int] = None,
                  jit: Optional[_builtins.bool] = None,
                  log_autovacuum_min_duration: Optional[_builtins.int] = None,
-                 log_error_verbosity: Optional['PostgresLogErrorVerbosity'] = None,
-                 log_line_prefix: Optional['PostgresLogLinePrefix'] = None,
+                 log_error_verbosity: Optional['PostgresAdvancedConfigLogErrorVerbosity'] = None,
+                 log_line_prefix: Optional['PostgresAdvancedConfigLogLinePrefix'] = None,
                  log_min_duration_statement: Optional[_builtins.int] = None,
+                 max_connections: Optional[_builtins.int] = None,
+                 max_failover_replication_time_lag: Optional[_builtins.int] = None,
                  max_files_per_process: Optional[_builtins.int] = None,
                  max_locks_per_transaction: Optional[_builtins.int] = None,
                  max_logical_replication_workers: Optional[_builtins.int] = None,
@@ -4511,6 +11008,7 @@ class Postgres(dict):
                  max_pred_locks_per_transaction: Optional[_builtins.int] = None,
                  max_prepared_transactions: Optional[_builtins.int] = None,
                  max_replication_slots: Optional[_builtins.int] = None,
+                 max_slot_wal_keep_size: Optional[_builtins.int] = None,
                  max_stack_depth: Optional[_builtins.int] = None,
                  max_standby_archive_delay: Optional[_builtins.int] = None,
                  max_standby_streaming_delay: Optional[_builtins.int] = None,
@@ -4518,18 +11016,19 @@ class Postgres(dict):
                  max_worker_processes: Optional[_builtins.int] = None,
                  pg_partman_bgw_interval: Optional[_builtins.int] = None,
                  pg_partman_bgw_role: Optional[_builtins.str] = None,
-                 pg_stat_statements_track: Optional['PostgresPgStatStatementsTrack'] = None,
-                 pgbouncer: Optional['outputs.Pgbouncer'] = None,
+                 pg_stat_statements_track: Optional['PostgresAdvancedConfigPgStatStatementsTrack'] = None,
+                 pgaudit: Optional['outputs.PostgresAdvancedConfigPgauditProperties'] = None,
+                 pgbouncer: Optional['outputs.PgbouncerAdvancedConfig'] = None,
                  shared_buffers_percentage: Optional[_builtins.float] = None,
                  stat_monitor_enable: Optional[_builtins.bool] = None,
-                 synchronous_replication: Optional['PostgresSynchronousReplication'] = None,
+                 synchronous_replication: Optional['PostgresAdvancedConfigSynchronousReplication'] = None,
                  temp_file_limit: Optional[_builtins.int] = None,
-                 timescaledb: Optional['outputs.Timescaledb'] = None,
+                 timescaledb: Optional['outputs.TimescaledbAdvancedConfig'] = None,
                  timezone: Optional[_builtins.str] = None,
                  track_activity_query_size: Optional[_builtins.int] = None,
-                 track_commit_timestamp: Optional['PostgresTrackCommitTimestamp'] = None,
-                 track_functions: Optional['PostgresTrackFunctions'] = None,
-                 track_io_timing: Optional['PostgresTrackIoTiming'] = None,
+                 track_commit_timestamp: Optional['PostgresAdvancedConfigTrackCommitTimestamp'] = None,
+                 track_functions: Optional['PostgresAdvancedConfigTrackFunctions'] = None,
+                 track_io_timing: Optional['PostgresAdvancedConfigTrackIoTiming'] = None,
                  type: Optional[_builtins.str] = None,
                  wal_sender_timeout: Optional[_builtins.int] = None,
                  wal_writer_delay: Optional[_builtins.int] = None,
@@ -4551,13 +11050,15 @@ class Postgres(dict):
         :param _builtins.int bgwriter_lru_maxpages: The maximum number of buffers that the background writer can write. Setting this to zero disables background writing. Default is 100.
         :param _builtins.float bgwriter_lru_multiplier: The average recent need for new buffers is multiplied by bgwriter_lru_multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is 2.0.
         :param _builtins.int deadlock_timeout: The amount of time, in milliseconds, to wait on a lock before checking to see if there is a deadlock condition.
-        :param 'PostgresDefaultToastCompression' default_toast_compression: Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
+        :param 'PostgresAdvancedConfigDefaultToastCompression' default_toast_compression: Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
         :param _builtins.int idle_in_transaction_session_timeout: Time out sessions with open transactions after this number of milliseconds
         :param _builtins.bool jit: Activates, in a boolean, the system-wide use of Just-in-Time Compilation (JIT).
         :param _builtins.int log_autovacuum_min_duration: Causes each action executed by autovacuum to be logged if it ran for at least the specified number of milliseconds. Setting this to zero logs all autovacuum actions. Minus-one (the default) disables logging autovacuum actions.
-        :param 'PostgresLogErrorVerbosity' log_error_verbosity: Controls the amount of detail written in the server log for each message that is logged.
-        :param 'PostgresLogLinePrefix' log_line_prefix: Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
+        :param 'PostgresAdvancedConfigLogErrorVerbosity' log_error_verbosity: Controls the amount of detail written in the server log for each message that is logged.
+        :param 'PostgresAdvancedConfigLogLinePrefix' log_line_prefix: Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
         :param _builtins.int log_min_duration_statement: Log statements that take more than this number of milliseconds to run. If -1, disables.
+        :param _builtins.int max_connections: Sets the PostgreSQL maximum number of concurrent connections to the database server. This is a limited-release parameter. Contact your account team to confirm your eligibility. You cannot decrease this parameter value when set. For services with a read replica, first increase the read replica's value. After the change is applied to the replica, you can increase the primary service's value. Changing this parameter causes a service restart.
+        :param _builtins.int max_failover_replication_time_lag: Number of seconds of master unavailability before triggering database failover to standby. The default value is 60.
         :param _builtins.int max_files_per_process: PostgreSQL maximum number of files that can be open per process.
         :param _builtins.int max_locks_per_transaction: PostgreSQL maximum locks per transaction. Once increased, this parameter cannot be lowered from its set value.
         :param _builtins.int max_logical_replication_workers: PostgreSQL maximum logical replication workers (taken from the pool of max_parallel_workers).
@@ -4566,6 +11067,7 @@ class Postgres(dict):
         :param _builtins.int max_pred_locks_per_transaction: PostgreSQL maximum predicate locks per transaction.
         :param _builtins.int max_prepared_transactions: PostgreSQL maximum prepared transactions. Once increased, this parameter cannot be lowered from its set value.
         :param _builtins.int max_replication_slots: PostgreSQL maximum replication slots.
+        :param _builtins.int max_slot_wal_keep_size: PostgreSQL maximum WAL size (MB) reserved for replication slots. If -1 is specified, replication slots may retain an unlimited amount of WAL files. The default is -1 (upstream default). wal_keep_size minimum WAL size setting takes precedence over this.
         :param _builtins.int max_stack_depth: Maximum depth of the stack in bytes.
         :param _builtins.int max_standby_archive_delay: Max standby archive delay in milliseconds.
         :param _builtins.int max_standby_streaming_delay: Max standby streaming delay in milliseconds.
@@ -4573,18 +11075,19 @@ class Postgres(dict):
         :param _builtins.int max_worker_processes: Sets the maximum number of background processes that the system can support. Once increased, this parameter cannot be lowered from its set value.
         :param _builtins.int pg_partman_bgw_interval: Sets the time interval to run pg_partman's scheduled tasks.
         :param _builtins.str pg_partman_bgw_role: Controls which role to use for pg_partman's scheduled background tasks. Must consist of alpha-numeric characters, dots, underscores, or dashes. May not start with dash or dot. Maximum of 64 characters.
-        :param 'PostgresPgStatStatementsTrack' pg_stat_statements_track: Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
-        :param 'Pgbouncer' pgbouncer: PGBouncer connection pooling settings
+        :param 'PostgresAdvancedConfigPgStatStatementsTrack' pg_stat_statements_track: Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
+        :param 'PostgresAdvancedConfigPgauditProperties' pgaudit: System-wide settings for the pgaudit extension. When `feature_enabled` is true, the pgaudit extension is automatically installed. When false, the extension is uninstalled but auditing configurations (such as `log`) are preserved.
+        :param 'PgbouncerAdvancedConfig' pgbouncer: PGBouncer connection pooling settings
         :param _builtins.float shared_buffers_percentage: Percentage of total RAM that the database server uses for shared memory buffers.  Valid range is 20-60 (float), which corresponds to 20% - 60%.  This setting adjusts the shared_buffers configuration value.
         :param _builtins.bool stat_monitor_enable: Enable the pg_stat_monitor extension. <b>Enabling this extension will cause the cluster to be restarted.</b> When this extension is enabled, pg_stat_statements results for utility commands are unreliable.
-        :param 'PostgresSynchronousReplication' synchronous_replication: Synchronous replication type. Note that the service plan also needs to support synchronous replication.
+        :param 'PostgresAdvancedConfigSynchronousReplication' synchronous_replication: Synchronous replication type. Note that the service plan also needs to support synchronous replication.
         :param _builtins.int temp_file_limit: PostgreSQL temporary file limit in KiB. If -1, sets to unlimited.
-        :param 'Timescaledb' timescaledb: TimescaleDB extension configuration values
+        :param 'TimescaledbAdvancedConfig' timescaledb: TimescaleDB extension configuration values
         :param _builtins.str timezone: PostgreSQL service timezone
         :param _builtins.int track_activity_query_size: Specifies the number of bytes reserved to track the currently executing command for each active session.
-        :param 'PostgresTrackCommitTimestamp' track_commit_timestamp: Record commit time of transactions.
-        :param 'PostgresTrackFunctions' track_functions: Enables tracking of function call counts and time used.
-        :param 'PostgresTrackIoTiming' track_io_timing: Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
+        :param 'PostgresAdvancedConfigTrackCommitTimestamp' track_commit_timestamp: Record commit time of transactions.
+        :param 'PostgresAdvancedConfigTrackFunctions' track_functions: Enables tracking of function call counts and time used.
+        :param 'PostgresAdvancedConfigTrackIoTiming' track_io_timing: Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
         :param _builtins.int wal_sender_timeout: Terminate replication connections that are inactive for longer than this amount of time, in milliseconds. Setting this value to zero disables the timeout. Must be either 0 or between 5000 and 10800000.
         :param _builtins.int wal_writer_delay: WAL flush interval in milliseconds. Note that setting this value to lower than the default 200ms may negatively impact performance
         :param _builtins.int work_mem: The maximum amount of memory, in MB, used by a query operation (such as a sort or hash table) before writing to temporary disk files. Default is 1MB + 0.075% of total RAM (up to 32MB).
@@ -4635,6 +11138,10 @@ class Postgres(dict):
             pulumi.set(__self__, "log_line_prefix", log_line_prefix)
         if log_min_duration_statement is not None:
             pulumi.set(__self__, "log_min_duration_statement", log_min_duration_statement)
+        if max_connections is not None:
+            pulumi.set(__self__, "max_connections", max_connections)
+        if max_failover_replication_time_lag is not None:
+            pulumi.set(__self__, "max_failover_replication_time_lag", max_failover_replication_time_lag)
         if max_files_per_process is not None:
             pulumi.set(__self__, "max_files_per_process", max_files_per_process)
         if max_locks_per_transaction is not None:
@@ -4651,6 +11158,8 @@ class Postgres(dict):
             pulumi.set(__self__, "max_prepared_transactions", max_prepared_transactions)
         if max_replication_slots is not None:
             pulumi.set(__self__, "max_replication_slots", max_replication_slots)
+        if max_slot_wal_keep_size is not None:
+            pulumi.set(__self__, "max_slot_wal_keep_size", max_slot_wal_keep_size)
         if max_stack_depth is not None:
             pulumi.set(__self__, "max_stack_depth", max_stack_depth)
         if max_standby_archive_delay is not None:
@@ -4667,6 +11176,8 @@ class Postgres(dict):
             pulumi.set(__self__, "pg_partman_bgw_role", pg_partman_bgw_role)
         if pg_stat_statements_track is not None:
             pulumi.set(__self__, "pg_stat_statements_track", pg_stat_statements_track)
+        if pgaudit is not None:
+            pulumi.set(__self__, "pgaudit", pgaudit)
         if pgbouncer is not None:
             pulumi.set(__self__, "pgbouncer", pgbouncer)
         if shared_buffers_percentage is not None:
@@ -4690,7 +11201,7 @@ class Postgres(dict):
         if track_io_timing is not None:
             pulumi.set(__self__, "track_io_timing", track_io_timing)
         if type is None:
-            type = 'postgres'
+            type = 'postgres_advanced_config'
         if type is not None:
             pulumi.set(__self__, "type", type)
         if wal_sender_timeout is not None:
@@ -4830,7 +11341,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="defaultToastCompression")
-    def default_toast_compression(self) -> Optional['PostgresDefaultToastCompression']:
+    def default_toast_compression(self) -> Optional['PostgresAdvancedConfigDefaultToastCompression']:
         """
         Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
         """
@@ -4862,7 +11373,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="logErrorVerbosity")
-    def log_error_verbosity(self) -> Optional['PostgresLogErrorVerbosity']:
+    def log_error_verbosity(self) -> Optional['PostgresAdvancedConfigLogErrorVerbosity']:
         """
         Controls the amount of detail written in the server log for each message that is logged.
         """
@@ -4870,7 +11381,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="logLinePrefix")
-    def log_line_prefix(self) -> Optional['PostgresLogLinePrefix']:
+    def log_line_prefix(self) -> Optional['PostgresAdvancedConfigLogLinePrefix']:
         """
         Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
         """
@@ -4883,6 +11394,22 @@ class Postgres(dict):
         Log statements that take more than this number of milliseconds to run. If -1, disables.
         """
         return pulumi.get(self, "log_min_duration_statement")
+
+    @_builtins.property
+    @pulumi.getter(name="maxConnections")
+    def max_connections(self) -> Optional[_builtins.int]:
+        """
+        Sets the PostgreSQL maximum number of concurrent connections to the database server. This is a limited-release parameter. Contact your account team to confirm your eligibility. You cannot decrease this parameter value when set. For services with a read replica, first increase the read replica's value. After the change is applied to the replica, you can increase the primary service's value. Changing this parameter causes a service restart.
+        """
+        return pulumi.get(self, "max_connections")
+
+    @_builtins.property
+    @pulumi.getter(name="maxFailoverReplicationTimeLag")
+    def max_failover_replication_time_lag(self) -> Optional[_builtins.int]:
+        """
+        Number of seconds of master unavailability before triggering database failover to standby. The default value is 60.
+        """
+        return pulumi.get(self, "max_failover_replication_time_lag")
 
     @_builtins.property
     @pulumi.getter(name="maxFilesPerProcess")
@@ -4949,6 +11476,14 @@ class Postgres(dict):
         return pulumi.get(self, "max_replication_slots")
 
     @_builtins.property
+    @pulumi.getter(name="maxSlotWalKeepSize")
+    def max_slot_wal_keep_size(self) -> Optional[_builtins.int]:
+        """
+        PostgreSQL maximum WAL size (MB) reserved for replication slots. If -1 is specified, replication slots may retain an unlimited amount of WAL files. The default is -1 (upstream default). wal_keep_size minimum WAL size setting takes precedence over this.
+        """
+        return pulumi.get(self, "max_slot_wal_keep_size")
+
+    @_builtins.property
     @pulumi.getter(name="maxStackDepth")
     def max_stack_depth(self) -> Optional[_builtins.int]:
         """
@@ -5006,7 +11541,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="pgStatStatementsTrack")
-    def pg_stat_statements_track(self) -> Optional['PostgresPgStatStatementsTrack']:
+    def pg_stat_statements_track(self) -> Optional['PostgresAdvancedConfigPgStatStatementsTrack']:
         """
         Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
         """
@@ -5014,7 +11549,15 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter
-    def pgbouncer(self) -> Optional['outputs.Pgbouncer']:
+    def pgaudit(self) -> Optional['outputs.PostgresAdvancedConfigPgauditProperties']:
+        """
+        System-wide settings for the pgaudit extension. When `feature_enabled` is true, the pgaudit extension is automatically installed. When false, the extension is uninstalled but auditing configurations (such as `log`) are preserved.
+        """
+        return pulumi.get(self, "pgaudit")
+
+    @_builtins.property
+    @pulumi.getter
+    def pgbouncer(self) -> Optional['outputs.PgbouncerAdvancedConfig']:
         """
         PGBouncer connection pooling settings
         """
@@ -5038,7 +11581,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="synchronousReplication")
-    def synchronous_replication(self) -> Optional['PostgresSynchronousReplication']:
+    def synchronous_replication(self) -> Optional['PostgresAdvancedConfigSynchronousReplication']:
         """
         Synchronous replication type. Note that the service plan also needs to support synchronous replication.
         """
@@ -5054,7 +11597,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter
-    def timescaledb(self) -> Optional['outputs.Timescaledb']:
+    def timescaledb(self) -> Optional['outputs.TimescaledbAdvancedConfig']:
         """
         TimescaleDB extension configuration values
         """
@@ -5078,7 +11621,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="trackCommitTimestamp")
-    def track_commit_timestamp(self) -> Optional['PostgresTrackCommitTimestamp']:
+    def track_commit_timestamp(self) -> Optional['PostgresAdvancedConfigTrackCommitTimestamp']:
         """
         Record commit time of transactions.
         """
@@ -5086,7 +11629,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="trackFunctions")
-    def track_functions(self) -> Optional['PostgresTrackFunctions']:
+    def track_functions(self) -> Optional['PostgresAdvancedConfigTrackFunctions']:
         """
         Enables tracking of function call counts and time used.
         """
@@ -5094,7 +11637,7 @@ class Postgres(dict):
 
     @_builtins.property
     @pulumi.getter(name="trackIoTiming")
-    def track_io_timing(self) -> Optional['PostgresTrackIoTiming']:
+    def track_io_timing(self) -> Optional['PostgresAdvancedConfigTrackIoTiming']:
         """
         Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
         """
@@ -5131,6 +11674,42 @@ class Postgres(dict):
 
 
 @pulumi.output_type
+class PostgresAdvancedConfigPgauditProperties(dict):
+    """
+    System-wide settings for the pgaudit extension. When `feature_enabled` is true, the pgaudit extension is automatically installed. When false, the extension is uninstalled but auditing configurations (such as `log`) are preserved.
+    """
+    def __init__(__self__, *,
+                 feature_enabled: Optional[_builtins.bool] = None,
+                 log: Optional[Sequence['PostgresAdvancedConfigPgauditPropertiesLogItem']] = None):
+        """
+        System-wide settings for the pgaudit extension. When `feature_enabled` is true, the pgaudit extension is automatically installed. When false, the extension is uninstalled but auditing configurations (such as `log`) are preserved.
+
+        :param _builtins.bool feature_enabled: Enable pgaudit extension. When enabled, pgaudit extension will be automatically installed. Otherwise, extension will be uninstalled but auditing configurations will be preserved.
+        :param Sequence['PostgresAdvancedConfigPgauditPropertiesLogItem'] log: Specifies which classes of statements will be logged by session audit logging. Available values are `read` (SELECT and COPY when the source is a relation or query), `write` (INSERT, UPDATE, DELETE, TRUNCATE, and COPY when the destination is a relation), `function` (function calls and DO blocks), `role` (statements related to roles and privileges: GRANT, REVOKE, CREATE/ALTER/DROP ROLE), `ddl` (all DDL that is not included in the role class), `misc` (miscellaneous commands, e.g. DISCARD, FETCH, CHECKPOINT, VACUUM, SET), `misc_set` (miscellaneous SET commands, e.g. SET ROLE), and `all` (include all of the above).
+        """
+        if feature_enabled is not None:
+            pulumi.set(__self__, "feature_enabled", feature_enabled)
+        if log is not None:
+            pulumi.set(__self__, "log", log)
+
+    @_builtins.property
+    @pulumi.getter(name="featureEnabled")
+    def feature_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Enable pgaudit extension. When enabled, pgaudit extension will be automatically installed. Otherwise, extension will be uninstalled but auditing configurations will be preserved.
+        """
+        return pulumi.get(self, "feature_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def log(self) -> Optional[Sequence['PostgresAdvancedConfigPgauditPropertiesLogItem']]:
+        """
+        Specifies which classes of statements will be logged by session audit logging. Available values are `read` (SELECT and COPY when the source is a relation or query), `write` (INSERT, UPDATE, DELETE, TRUNCATE, and COPY when the destination is a relation), `function` (function calls and DO blocks), `role` (statements related to roles and privileges: GRANT, REVOKE, CREATE/ALTER/DROP ROLE), `ddl` (all DDL that is not included in the role class), `misc` (miscellaneous commands, e.g. DISCARD, FETCH, CHECKPOINT, VACUUM, SET), `misc_set` (miscellaneous SET commands, e.g. SET ROLE), and `all` (include all of the above).
+        """
+        return pulumi.get(self, "log")
+
+
+@pulumi.output_type
 class PrivateConnection(dict):
     def __init__(__self__, *,
                  database: Optional[_builtins.str] = None,
@@ -5143,11 +11722,11 @@ class PrivateConnection(dict):
         """
         :param _builtins.str database: The name of the default database.
         :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
-        :param _builtins.str password: The randomly generated password for the default user.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         :param _builtins.int port: The port on which the database cluster is listening.
         :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
         :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
-        :param _builtins.str user: The default user for the database.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -5184,7 +11763,7 @@ class PrivateConnection(dict):
     @pulumi.getter
     def password(self) -> Optional[_builtins.str]:
         """
-        The randomly generated password for the default user.
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -5216,45 +11795,62 @@ class PrivateConnection(dict):
     @pulumi.getter
     def user(self) -> Optional[_builtins.str]:
         """
-        The default user for the database.
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "user")
 
 
 @pulumi.output_type
-class Redis(dict):
+class RedisAdvancedConfig(dict):
     def __init__(__self__, *,
-                 redis_acl_channels_default: Optional['RedisRedisAclChannelsDefault'] = None,
+                 redis_acl_channels_default: Optional['RedisAdvancedConfigRedisAclChannelsDefault'] = None,
                  redis_io_threads: Optional[_builtins.int] = None,
                  redis_lfu_decay_time: Optional[_builtins.int] = None,
                  redis_lfu_log_factor: Optional[_builtins.int] = None,
-                 redis_maxmemory_policy: Optional['RedisRedisMaxmemoryPolicy'] = None,
+                 redis_maxmemory_policy: Optional['RedisAdvancedConfigRedisMaxmemoryPolicy'] = None,
                  redis_notify_keyspace_events: Optional[_builtins.str] = None,
                  redis_number_of_databases: Optional[_builtins.int] = None,
-                 redis_persistence: Optional['RedisRedisPersistence'] = None,
+                 redis_persistence: Optional['RedisAdvancedConfigRedisPersistence'] = None,
                  redis_pubsub_client_output_buffer_limit: Optional[_builtins.int] = None,
                  redis_ssl: Optional[_builtins.bool] = None,
                  redis_timeout: Optional[_builtins.int] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param 'RedisRedisAclChannelsDefault' redis_acl_channels_default: Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Redis configuration acl-pubsub-default.
-        :param _builtins.int redis_io_threads: Redis IO thread count
+        :param 'RedisAdvancedConfigRedisAclChannelsDefault' redis_acl_channels_default: Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration acl-pubsub-default.
+        :param _builtins.int redis_io_threads: Caching IO thread count
         :param _builtins.int redis_lfu_decay_time: LFU maxmemory-policy counter decay time in minutes
         :param _builtins.int redis_lfu_log_factor: Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies
-        :param 'RedisRedisMaxmemoryPolicy' redis_maxmemory_policy: A string specifying the desired eviction policy for the Redis cluster.
+        :param 'RedisAdvancedConfigRedisMaxmemoryPolicy' redis_maxmemory_policy: A string specifying the desired eviction policy for the Caching cluster.
                
                - `noeviction`: Don't evict any data, returns error when memory limit is reached.
-               - `allkeys_lru:` Evict any key, least recently used (LRU) first.
-               - `allkeys_random`: Evict keys in a random order.
-               - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
-               - `volatile_random`: Evict keys with expiration only in a random order.
-               - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
-        :param _builtins.str redis_notify_keyspace_events: Set notify-keyspace-events option
+               - `allkeys-lru:` Evict any key, least recently used (LRU) first.
+               - `allkeys-random`: Evict keys in a random order.
+               - `volatile-lru`: Evict keys with expiration only, least recently used (LRU) first.
+               - `volatile-random`: Evict keys with expiration only in a random order.
+               - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+        :param _builtins.str redis_notify_keyspace_events: Set notify-keyspace-events option. Requires at least `K` or `E` and accepts any combination of the following options. Setting the parameter to `""` disables notifications.
+               - `K` &mdash; Keyspace events
+               - `E` &mdash; Keyevent events
+               - `g` &mdash; Generic commands (e.g. `DEL`, `EXPIRE`, `RENAME`, ...)
+               - `$` &mdash; String commands
+               - `l` &mdash; List commands
+               - `s` &mdash; Set commands
+               - `h` &mdash; Hash commands
+               - `z` &mdash; Sorted set commands
+               - `t` &mdash; Stream commands
+               - `d` &mdash; Module key type events
+               - `x` &mdash; Expired events
+               - `e` &mdash; Evicted events
+               - `m` &mdash; Key miss events
+               - `n` &mdash; New key events
+               - `A` &mdash; Alias for `"g$lshztxed"`
         :param _builtins.int redis_number_of_databases: Set number of redis databases. Changing this will cause a restart of redis service.
-        :param 'RedisRedisPersistence' redis_persistence: When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+        :param 'RedisAdvancedConfigRedisPersistence' redis_persistence: Creates an RDB dump of the database every 10 minutes that can be used  to recover data after a node crash. The database does not create the  dump if no keys have changed since the last dump. When set to `off`,  the database cannot fork services, and data can be lost if a service  is restarted or powered off. DigitalOcean Managed Caching databases  do not support the Append Only File (AOF) persistence method.
         :param _builtins.int redis_pubsub_client_output_buffer_limit: Set output buffer limit for pub / sub clients in MB. The value is the hard limit, the soft limit is 1/4 of the hard limit. When setting the limit, be mindful of the available memory in the selected service plan.
-        :param _builtins.bool redis_ssl: Require SSL to access Redis
-        :param _builtins.int redis_timeout: Redis idle connection timeout in seconds
+        :param _builtins.bool redis_ssl: Require SSL to access Caching.
+               - When enabled, Caching accepts only SSL connections on port `25061`.
+               - When disabled, port `25060` is opened for non-SSL connections, while port `25061` remains available for SSL connections.
+        :param _builtins.int redis_timeout: Caching idle connection timeout in seconds
         """
         if redis_acl_channels_default is not None:
             pulumi.set(__self__, "redis_acl_channels_default", redis_acl_channels_default)
@@ -5289,15 +11885,15 @@ class Redis(dict):
         if redis_timeout is not None:
             pulumi.set(__self__, "redis_timeout", redis_timeout)
         if type is None:
-            type = 'redis'
+            type = 'redis_advanced_config'
         if type is not None:
             pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter(name="redisAclChannelsDefault")
-    def redis_acl_channels_default(self) -> Optional['RedisRedisAclChannelsDefault']:
+    def redis_acl_channels_default(self) -> Optional['RedisAdvancedConfigRedisAclChannelsDefault']:
         """
-        Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Redis configuration acl-pubsub-default.
+        Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration acl-pubsub-default.
         """
         return pulumi.get(self, "redis_acl_channels_default")
 
@@ -5305,7 +11901,7 @@ class Redis(dict):
     @pulumi.getter(name="redisIoThreads")
     def redis_io_threads(self) -> Optional[_builtins.int]:
         """
-        Redis IO thread count
+        Caching IO thread count
         """
         return pulumi.get(self, "redis_io_threads")
 
@@ -5327,16 +11923,16 @@ class Redis(dict):
 
     @_builtins.property
     @pulumi.getter(name="redisMaxmemoryPolicy")
-    def redis_maxmemory_policy(self) -> Optional['RedisRedisMaxmemoryPolicy']:
+    def redis_maxmemory_policy(self) -> Optional['RedisAdvancedConfigRedisMaxmemoryPolicy']:
         """
-        A string specifying the desired eviction policy for the Redis cluster.
+        A string specifying the desired eviction policy for the Caching cluster.
 
         - `noeviction`: Don't evict any data, returns error when memory limit is reached.
-        - `allkeys_lru:` Evict any key, least recently used (LRU) first.
-        - `allkeys_random`: Evict keys in a random order.
-        - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
-        - `volatile_random`: Evict keys with expiration only in a random order.
-        - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+        - `allkeys-lru:` Evict any key, least recently used (LRU) first.
+        - `allkeys-random`: Evict keys in a random order.
+        - `volatile-lru`: Evict keys with expiration only, least recently used (LRU) first.
+        - `volatile-random`: Evict keys with expiration only in a random order.
+        - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
         """
         return pulumi.get(self, "redis_maxmemory_policy")
 
@@ -5344,7 +11940,22 @@ class Redis(dict):
     @pulumi.getter(name="redisNotifyKeyspaceEvents")
     def redis_notify_keyspace_events(self) -> Optional[_builtins.str]:
         """
-        Set notify-keyspace-events option
+        Set notify-keyspace-events option. Requires at least `K` or `E` and accepts any combination of the following options. Setting the parameter to `""` disables notifications.
+        - `K` &mdash; Keyspace events
+        - `E` &mdash; Keyevent events
+        - `g` &mdash; Generic commands (e.g. `DEL`, `EXPIRE`, `RENAME`, ...)
+        - `$` &mdash; String commands
+        - `l` &mdash; List commands
+        - `s` &mdash; Set commands
+        - `h` &mdash; Hash commands
+        - `z` &mdash; Sorted set commands
+        - `t` &mdash; Stream commands
+        - `d` &mdash; Module key type events
+        - `x` &mdash; Expired events
+        - `e` &mdash; Evicted events
+        - `m` &mdash; Key miss events
+        - `n` &mdash; New key events
+        - `A` &mdash; Alias for `"g$lshztxed"`
         """
         return pulumi.get(self, "redis_notify_keyspace_events")
 
@@ -5358,9 +11969,9 @@ class Redis(dict):
 
     @_builtins.property
     @pulumi.getter(name="redisPersistence")
-    def redis_persistence(self) -> Optional['RedisRedisPersistence']:
+    def redis_persistence(self) -> Optional['RedisAdvancedConfigRedisPersistence']:
         """
-        When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+        Creates an RDB dump of the database every 10 minutes that can be used  to recover data after a node crash. The database does not create the  dump if no keys have changed since the last dump. When set to `off`,  the database cannot fork services, and data can be lost if a service  is restarted or powered off. DigitalOcean Managed Caching databases  do not support the Append Only File (AOF) persistence method.
         """
         return pulumi.get(self, "redis_persistence")
 
@@ -5376,7 +11987,9 @@ class Redis(dict):
     @pulumi.getter(name="redisSsl")
     def redis_ssl(self) -> Optional[_builtins.bool]:
         """
-        Require SSL to access Redis
+        Require SSL to access Caching.
+        - When enabled, Caching accepts only SSL connections on port `25061`.
+        - When disabled, port `25060` is opened for non-SSL connections, while port `25061` remains available for SSL connections.
         """
         return pulumi.get(self, "redis_ssl")
 
@@ -5384,7 +11997,7 @@ class Redis(dict):
     @pulumi.getter(name="redisTimeout")
     def redis_timeout(self) -> Optional[_builtins.int]:
         """
-        Redis idle connection timeout in seconds
+        Caching idle connection timeout in seconds
         """
         return pulumi.get(self, "redis_timeout")
 
@@ -5392,6 +12005,155 @@ class Redis(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class RsyslogLogsink(dict):
+    def __init__(__self__, *,
+                 format: 'RsyslogLogsinkFormat',
+                 port: _builtins.int,
+                 server: _builtins.str,
+                 tls: _builtins.bool,
+                 ca: Optional[_builtins.str] = None,
+                 cert: Optional[_builtins.str] = None,
+                 key: Optional[_builtins.str] = None,
+                 logline: Optional[_builtins.str] = None,
+                 sd: Optional[_builtins.str] = None):
+        """
+        :param 'RsyslogLogsinkFormat' format: Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424` (current syslog message format) or custom
+        :param _builtins.int port: The internal port on which the rsyslog server is listening
+        :param _builtins.str server: DNS name or IPv4 address of the rsyslog server
+        :param _builtins.bool tls: Use TLS (as the messages are not filtered and may contain sensitive information, it is highly recommended to set this to true if the remote server supports it)
+        :param _builtins.str ca: PEM encoded CA certificate
+        :param _builtins.str cert: (PEM format) client cert to use
+        :param _builtins.str key: (PEM format) client key if the server requires client authentication
+        :param _builtins.str logline: Conditional (required if `format` == `custom`).
+               
+               Syslog log line template for a custom format, supporting limited rsyslog style templating (using `%tag%`). Supported tags are: `HOSTNAME`, `app-name`, `msg`, `msgid`, `pri`, `procid`, `structured-data`, `timestamp` and `timestamp:::date-rfc3339`.
+               
+               ***
+               **Datadog Integration Example for Non-Mongo clusters**:
+               ```
+               DD_KEY <%pri%>1 %timestamp:::date-rfc3339% %HOSTNAME%.DB_NAME %app-name% - - - %msg%
+               ```
+               - Replace `DD_KEY` with your actual Datadog API key.
+               - Replace `DB_NAME` with the actual name of your database cluster.
+               - Configure the Server:
+                 - US Region: Use `intake.logs.datadoghq.com`
+                 - EU Region: Use `tcp-intake.logs.datadoghq.eu`
+               - Configure the Port:
+                 - US Region: Use port `10516`
+                 - EU Region: Use port `443`
+               - Enable TLS:
+                 - Ensure the TLS checkbox is enabled.
+               - Note: This configuration applies to **non-Mongo clusters only**. For **Mongo clusters**, use the `datadog_logsink` integration instead.
+        :param _builtins.str sd: content of the structured data block of rfc5424 message
+        """
+        pulumi.set(__self__, "format", format)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "server", server)
+        pulumi.set(__self__, "tls", tls)
+        if ca is not None:
+            pulumi.set(__self__, "ca", ca)
+        if cert is not None:
+            pulumi.set(__self__, "cert", cert)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if logline is not None:
+            pulumi.set(__self__, "logline", logline)
+        if sd is not None:
+            pulumi.set(__self__, "sd", sd)
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> 'RsyslogLogsinkFormat':
+        """
+        Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424` (current syslog message format) or custom
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        The internal port on which the rsyslog server is listening
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def server(self) -> _builtins.str:
+        """
+        DNS name or IPv4 address of the rsyslog server
+        """
+        return pulumi.get(self, "server")
+
+    @_builtins.property
+    @pulumi.getter
+    def tls(self) -> _builtins.bool:
+        """
+        Use TLS (as the messages are not filtered and may contain sensitive information, it is highly recommended to set this to true if the remote server supports it)
+        """
+        return pulumi.get(self, "tls")
+
+    @_builtins.property
+    @pulumi.getter
+    def ca(self) -> Optional[_builtins.str]:
+        """
+        PEM encoded CA certificate
+        """
+        return pulumi.get(self, "ca")
+
+    @_builtins.property
+    @pulumi.getter
+    def cert(self) -> Optional[_builtins.str]:
+        """
+        (PEM format) client cert to use
+        """
+        return pulumi.get(self, "cert")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        (PEM format) client key if the server requires client authentication
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def logline(self) -> Optional[_builtins.str]:
+        """
+        Conditional (required if `format` == `custom`).
+
+        Syslog log line template for a custom format, supporting limited rsyslog style templating (using `%tag%`). Supported tags are: `HOSTNAME`, `app-name`, `msg`, `msgid`, `pri`, `procid`, `structured-data`, `timestamp` and `timestamp:::date-rfc3339`.
+
+        ***
+        **Datadog Integration Example for Non-Mongo clusters**:
+        ```
+        DD_KEY <%pri%>1 %timestamp:::date-rfc3339% %HOSTNAME%.DB_NAME %app-name% - - - %msg%
+        ```
+        - Replace `DD_KEY` with your actual Datadog API key.
+        - Replace `DB_NAME` with the actual name of your database cluster.
+        - Configure the Server:
+          - US Region: Use `intake.logs.datadoghq.com`
+          - EU Region: Use `tcp-intake.logs.datadoghq.eu`
+        - Configure the Port:
+          - US Region: Use port `10516`
+          - EU Region: Use port `443`
+        - Enable TLS:
+          - Ensure the TLS checkbox is enabled.
+        - Note: This configuration applies to **non-Mongo clusters only**. For **Mongo clusters**, use the `datadog_logsink` integration instead.
+        """
+        return pulumi.get(self, "logline")
+
+    @_builtins.property
+    @pulumi.getter
+    def sd(self) -> Optional[_builtins.str]:
+        """
+        content of the structured data block of rfc5424 message
+        """
+        return pulumi.get(self, "sd")
 
 
 @pulumi.output_type
@@ -5462,7 +12224,250 @@ class SourceProperties(dict):
 
 
 @pulumi.output_type
-class Timescaledb(dict):
+class StandbyConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class StandbyPrivateConnection(dict):
+    def __init__(__self__, *,
+                 database: Optional[_builtins.str] = None,
+                 host: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 ssl: Optional[_builtins.bool] = None,
+                 uri: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str database: The name of the default database.
+        :param _builtins.str host: The FQDN pointing to the database cluster's current primary node.
+        :param _builtins.str password: The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        :param _builtins.int port: The port on which the database cluster is listening.
+        :param _builtins.bool ssl: A boolean value indicating if the connection should be made over SSL.
+        :param _builtins.str uri: A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        :param _builtins.str user: The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if ssl is not None:
+            pulumi.set(__self__, "ssl", ssl)
+        if uri is not None:
+            pulumi.set(__self__, "uri", uri)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> Optional[_builtins.str]:
+        """
+        The name of the default database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The FQDN pointing to the database cluster's current primary node.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port on which the database cluster is listening.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ssl(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating if the connection should be made over SSL.
+        """
+        return pulumi.get(self, "ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> Optional[_builtins.str]:
+        """
+        A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes.
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        The default user for the database.<br><br>Requires `database:view_credentials` scope.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class Storage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "incrementGib":
+            suggest = "increment_gib"
+        elif key == "thresholdPercent":
+            suggest = "threshold_percent"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in Storage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        Storage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        Storage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 increment_gib: Optional[_builtins.int] = None,
+                 threshold_percent: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: Whether storage autoscaling is enabled for the cluster
+        :param _builtins.int increment_gib: The amount of additional storage to add (in GiB) when autoscaling is triggered
+        :param _builtins.int threshold_percent: The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if increment_gib is not None:
+            pulumi.set(__self__, "increment_gib", increment_gib)
+        if threshold_percent is not None:
+            pulumi.set(__self__, "threshold_percent", threshold_percent)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether storage autoscaling is enabled for the cluster
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="incrementGib")
+    def increment_gib(self) -> Optional[_builtins.int]:
+        """
+        The amount of additional storage to add (in GiB) when autoscaling is triggered
+        """
+        return pulumi.get(self, "increment_gib")
+
+    @_builtins.property
+    @pulumi.getter(name="thresholdPercent")
+    def threshold_percent(self) -> Optional[_builtins.int]:
+        """
+        The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.
+        """
+        return pulumi.get(self, "threshold_percent")
+
+
+@pulumi.output_type
+class TimescaledbAdvancedConfig(dict):
     """
     TimescaleDB extension configuration values
     """
@@ -5483,5 +12488,486 @@ class Timescaledb(dict):
         The number of background workers for timescaledb operations.  Set to the sum of your number of databases and the total number of concurrent background workers you want running at any given point in time.
         """
         return pulumi.get(self, "max_background_workers")
+
+
+@pulumi.output_type
+class UserSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "mongoUserSettings":
+            suggest = "mongo_user_settings"
+        elif key == "opensearchAcl":
+            suggest = "opensearch_acl"
+        elif key == "pgAllowReplication":
+            suggest = "pg_allow_replication"
+        elif key == "valkeyAclCategories":
+            suggest = "valkey_acl_categories"
+        elif key == "valkeyAclChannels":
+            suggest = "valkey_acl_channels"
+        elif key == "valkeyAclCommands":
+            suggest = "valkey_acl_commands"
+        elif key == "valkeyAclKeys":
+            suggest = "valkey_acl_keys"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acl: Optional[Sequence['outputs.UserSettingsAclItemProperties']] = None,
+                 mongo_user_settings: Optional['outputs.UserSettingsMongoUserSettingsProperties'] = None,
+                 opensearch_acl: Optional[Sequence['outputs.UserSettingsOpensearchAclItemProperties']] = None,
+                 pg_allow_replication: Optional[_builtins.bool] = None,
+                 valkey_acl_categories: Optional[Sequence[_builtins.str]] = None,
+                 valkey_acl_channels: Optional[Sequence[_builtins.str]] = None,
+                 valkey_acl_commands: Optional[Sequence[_builtins.str]] = None,
+                 valkey_acl_keys: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['UserSettingsAclItemProperties'] acl: ACLs (Access Control Lists) specifying permissions on topics within a Kafka cluster.
+        :param 'UserSettingsMongoUserSettingsProperties' mongo_user_settings: MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database access after creation is not supported; recreate the user to change them. This option is not currently supported for other database engines.
+        :param Sequence['UserSettingsOpensearchAclItemProperties'] opensearch_acl: ACLs (Access Control Lists) specifying permissions on index within a OpenSearch cluster.
+        :param _builtins.bool pg_allow_replication: For PostgreSQL clusters, set to `true` to grant the user replication
+               privileges. When omitted on create or update, the value defaults to
+               `false` and replication privileges are not granted. This option is not
+               currently supported for other database engines.
+        :param Sequence[_builtins.str] valkey_acl_categories: For Valkey clusters, command categories granted to the user, written as Valkey ACL rules (for example, `+@read`). This option is not currently supported for other database engines.
+        :param Sequence[_builtins.str] valkey_acl_channels: For Valkey clusters, Pub/Sub channel patterns the user can access (for example, `*` or `news:*`). Write patterns without the `&` prefix used in Valkey ACL rules. Defaults to `*` when omitted. This option is not currently supported for other database engines.
+        :param Sequence[_builtins.str] valkey_acl_commands: For Valkey clusters, individual commands granted to the user, written as Valkey ACL rules (for example, `+get`). This option is not currently supported for other database engines.
+        :param Sequence[_builtins.str] valkey_acl_keys: For Valkey clusters, key patterns the user can access (for example, `cache:*`). Write patterns without the `~` prefix used in Valkey ACL rules; a leading `~` is treated as part of the key name. This option is not currently supported for other database engines.
+        """
+        if acl is not None:
+            pulumi.set(__self__, "acl", acl)
+        if mongo_user_settings is not None:
+            pulumi.set(__self__, "mongo_user_settings", mongo_user_settings)
+        if opensearch_acl is not None:
+            pulumi.set(__self__, "opensearch_acl", opensearch_acl)
+        if pg_allow_replication is not None:
+            pulumi.set(__self__, "pg_allow_replication", pg_allow_replication)
+        if valkey_acl_categories is not None:
+            pulumi.set(__self__, "valkey_acl_categories", valkey_acl_categories)
+        if valkey_acl_channels is not None:
+            pulumi.set(__self__, "valkey_acl_channels", valkey_acl_channels)
+        if valkey_acl_commands is not None:
+            pulumi.set(__self__, "valkey_acl_commands", valkey_acl_commands)
+        if valkey_acl_keys is not None:
+            pulumi.set(__self__, "valkey_acl_keys", valkey_acl_keys)
+
+    @_builtins.property
+    @pulumi.getter
+    def acl(self) -> Optional[Sequence['outputs.UserSettingsAclItemProperties']]:
+        """
+        ACLs (Access Control Lists) specifying permissions on topics within a Kafka cluster.
+        """
+        return pulumi.get(self, "acl")
+
+    @_builtins.property
+    @pulumi.getter(name="mongoUserSettings")
+    def mongo_user_settings(self) -> Optional['outputs.UserSettingsMongoUserSettingsProperties']:
+        """
+        MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database access after creation is not supported; recreate the user to change them. This option is not currently supported for other database engines.
+        """
+        return pulumi.get(self, "mongo_user_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="opensearchAcl")
+    def opensearch_acl(self) -> Optional[Sequence['outputs.UserSettingsOpensearchAclItemProperties']]:
+        """
+        ACLs (Access Control Lists) specifying permissions on index within a OpenSearch cluster.
+        """
+        return pulumi.get(self, "opensearch_acl")
+
+    @_builtins.property
+    @pulumi.getter(name="pgAllowReplication")
+    def pg_allow_replication(self) -> Optional[_builtins.bool]:
+        """
+        For PostgreSQL clusters, set to `true` to grant the user replication
+        privileges. When omitted on create or update, the value defaults to
+        `false` and replication privileges are not granted. This option is not
+        currently supported for other database engines.
+        """
+        return pulumi.get(self, "pg_allow_replication")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyAclCategories")
+    def valkey_acl_categories(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        For Valkey clusters, command categories granted to the user, written as Valkey ACL rules (for example, `+@read`). This option is not currently supported for other database engines.
+        """
+        return pulumi.get(self, "valkey_acl_categories")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyAclChannels")
+    def valkey_acl_channels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        For Valkey clusters, Pub/Sub channel patterns the user can access (for example, `*` or `news:*`). Write patterns without the `&` prefix used in Valkey ACL rules. Defaults to `*` when omitted. This option is not currently supported for other database engines.
+        """
+        return pulumi.get(self, "valkey_acl_channels")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyAclCommands")
+    def valkey_acl_commands(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        For Valkey clusters, individual commands granted to the user, written as Valkey ACL rules (for example, `+get`). This option is not currently supported for other database engines.
+        """
+        return pulumi.get(self, "valkey_acl_commands")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyAclKeys")
+    def valkey_acl_keys(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        For Valkey clusters, key patterns the user can access (for example, `cache:*`). Write patterns without the `~` prefix used in Valkey ACL rules; a leading `~` is treated as part of the key name. This option is not currently supported for other database engines.
+        """
+        return pulumi.get(self, "valkey_acl_keys")
+
+
+@pulumi.output_type
+class UserSettingsAclItemProperties(dict):
+    def __init__(__self__, *,
+                 permission: 'UserSettingsAclItemPropertiesPermission',
+                 topic: _builtins.str,
+                 id: Optional[_builtins.str] = None):
+        """
+        :param 'UserSettingsAclItemPropertiesPermission' permission: Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
+        :param _builtins.str topic: A regex for matching the topic(s) that this ACL should apply to.
+        :param _builtins.str id: An identifier for the ACL. Will be computed after the ACL is created/updated.
+        """
+        pulumi.set(__self__, "permission", permission)
+        pulumi.set(__self__, "topic", topic)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def permission(self) -> 'UserSettingsAclItemPropertiesPermission':
+        """
+        Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
+        """
+        return pulumi.get(self, "permission")
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> _builtins.str:
+        """
+        A regex for matching the topic(s) that this ACL should apply to.
+        """
+        return pulumi.get(self, "topic")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        An identifier for the ACL. Will be computed after the ACL is created/updated.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class UserSettingsMongoUserSettingsProperties(dict):
+    """
+    MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database access after creation is not supported; recreate the user to change them. This option is not currently supported for other database engines.
+    """
+    def __init__(__self__, *,
+                 databases: Optional[Sequence[_builtins.str]] = None,
+                 role: Optional['UserSettingsMongoUserSettingsPropertiesRole'] = None):
+        """
+        MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database access after creation is not supported; recreate the user to change them. This option is not currently supported for other database engines.
+
+        :param Sequence[_builtins.str] databases: A list of databases to which the user should have access. When the database is set to `admin`, the user will have access to all databases based on the user's role i.e. a user with the role `readOnly` assigned to the `admin` database will have read access to all databases.
+        :param 'UserSettingsMongoUserSettingsPropertiesRole' role: The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
+        """
+        if databases is not None:
+            pulumi.set(__self__, "databases", databases)
+        if role is not None:
+            pulumi.set(__self__, "role", role)
+
+    @_builtins.property
+    @pulumi.getter
+    def databases(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list of databases to which the user should have access. When the database is set to `admin`, the user will have access to all databases based on the user's role i.e. a user with the role `readOnly` assigned to the `admin` database will have read access to all databases.
+        """
+        return pulumi.get(self, "databases")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> Optional['UserSettingsMongoUserSettingsPropertiesRole']:
+        """
+        The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
+        """
+        return pulumi.get(self, "role")
+
+
+@pulumi.output_type
+class UserSettingsOpensearchAclItemProperties(dict):
+    def __init__(__self__, *,
+                 index: Optional[_builtins.str] = None,
+                 permission: Optional['UserSettingsOpensearchAclItemPropertiesPermission'] = None):
+        """
+        :param _builtins.str index: A regex for matching the indexes that this ACL should apply to.
+        :param 'UserSettingsOpensearchAclItemPropertiesPermission' permission: Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
+        """
+        if index is not None:
+            pulumi.set(__self__, "index", index)
+        if permission is not None:
+            pulumi.set(__self__, "permission", permission)
+
+    @_builtins.property
+    @pulumi.getter
+    def index(self) -> Optional[_builtins.str]:
+        """
+        A regex for matching the indexes that this ACL should apply to.
+        """
+        return pulumi.get(self, "index")
+
+    @_builtins.property
+    @pulumi.getter
+    def permission(self) -> Optional['UserSettingsOpensearchAclItemPropertiesPermission']:
+        """
+        Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
+        """
+        return pulumi.get(self, "permission")
+
+
+@pulumi.output_type
+class ValkeyAdvancedConfig(dict):
+    def __init__(__self__, *,
+                 frequent_snapshots: Optional[_builtins.bool] = None,
+                 type: Optional[_builtins.str] = None,
+                 valkey_acl_channels_default: Optional['ValkeyAdvancedConfigValkeyAclChannelsDefault'] = None,
+                 valkey_active_expire_effort: Optional[_builtins.int] = None,
+                 valkey_io_threads: Optional[_builtins.int] = None,
+                 valkey_lfu_decay_time: Optional[_builtins.int] = None,
+                 valkey_lfu_log_factor: Optional[_builtins.int] = None,
+                 valkey_maxmemory_policy: Optional['ValkeyAdvancedConfigValkeyMaxmemoryPolicy'] = None,
+                 valkey_notify_keyspace_events: Optional[_builtins.str] = None,
+                 valkey_number_of_databases: Optional[_builtins.int] = None,
+                 valkey_persistence: Optional['ValkeyAdvancedConfigValkeyPersistence'] = None,
+                 valkey_pubsub_client_output_buffer_limit: Optional[_builtins.int] = None,
+                 valkey_ssl: Optional[_builtins.bool] = None,
+                 valkey_timeout: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool frequent_snapshots: Frequent RDB snapshots
+               When enabled, Valkey will create frequent local RDB snapshots. When disabled, Valkey will only take RDB snapshots when a backup is created, based on the backup schedule. This setting is ignored when valkey_persistence is set to off.
+        :param 'ValkeyAdvancedConfigValkeyAclChannelsDefault' valkey_acl_channels_default: Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+        :param _builtins.int valkey_active_expire_effort: Active expire effort
+               Valkey reclaims expired keys both when accessed and in the background. The background process scans for expired keys to free memory. Increasing the active-expire-effort setting (default 1, max 10) uses more CPU to reclaim expired keys faster, reducing memory usage but potentially increasing latency.
+        :param _builtins.int valkey_io_threads: Valkey IO thread count
+        :param _builtins.int valkey_lfu_decay_time: LFU maxmemory-policy counter decay time in minutes
+        :param _builtins.int valkey_lfu_log_factor: Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies
+        :param 'ValkeyAdvancedConfigValkeyMaxmemoryPolicy' valkey_maxmemory_policy: A string specifying the desired eviction policy for a Caching or Valkey cluster.
+               
+               - `noeviction`: Don't evict any data, returns error when memory limit is reached.
+               - `allkeys_lru:` Evict any key, least recently used (LRU) first.
+               - `allkeys_random`: Evict keys in a random order.
+               - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
+               - `volatile_random`: Evict keys with expiration only in a random order.
+               - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+        :param _builtins.str valkey_notify_keyspace_events: Set notify-keyspace-events option. Requires at least `K` or `E` and accepts any combination of the following options. Setting the parameter to `""` disables notifications.
+               - `K` &mdash; Keyspace events
+               - `E` &mdash; Keyevent events
+               - `g` &mdash; Generic commands (e.g. `DEL`, `EXPIRE`, `RENAME`, ...)
+               - `$` &mdash; String commands
+               - `l` &mdash; List commands
+               - `s` &mdash; Set commands
+               - `h` &mdash; Hash commands
+               - `z` &mdash; Sorted set commands
+               - `t` &mdash; Stream commands
+               - `d` &mdash; Module key type events
+               - `x` &mdash; Expired events
+               - `e` &mdash; Evicted events
+               - `m` &mdash; Key miss events
+               - `n` &mdash; New key events
+               - `A` &mdash; Alias for `"g$lshztxed"`
+        :param _builtins.int valkey_number_of_databases: Set number of valkey databases. Changing this will cause a restart of valkey service.
+        :param 'ValkeyAdvancedConfigValkeyPersistence' valkey_persistence: When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+        :param _builtins.int valkey_pubsub_client_output_buffer_limit: Set output buffer limit for pub / sub clients in MB. The value is the hard limit, the soft limit is 1/4 of the hard limit. When setting the limit, be mindful of the available memory in the selected service plan.
+        :param _builtins.bool valkey_ssl: Require SSL to access Valkey
+        :param _builtins.int valkey_timeout: Valkey idle connection timeout in seconds
+        """
+        if frequent_snapshots is None:
+            frequent_snapshots = True
+        if frequent_snapshots is not None:
+            pulumi.set(__self__, "frequent_snapshots", frequent_snapshots)
+        if type is None:
+            type = 'valkey_advanced_config'
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if valkey_acl_channels_default is not None:
+            pulumi.set(__self__, "valkey_acl_channels_default", valkey_acl_channels_default)
+        if valkey_active_expire_effort is None:
+            valkey_active_expire_effort = 1
+        if valkey_active_expire_effort is not None:
+            pulumi.set(__self__, "valkey_active_expire_effort", valkey_active_expire_effort)
+        if valkey_io_threads is not None:
+            pulumi.set(__self__, "valkey_io_threads", valkey_io_threads)
+        if valkey_lfu_decay_time is None:
+            valkey_lfu_decay_time = 1
+        if valkey_lfu_decay_time is not None:
+            pulumi.set(__self__, "valkey_lfu_decay_time", valkey_lfu_decay_time)
+        if valkey_lfu_log_factor is None:
+            valkey_lfu_log_factor = 10
+        if valkey_lfu_log_factor is not None:
+            pulumi.set(__self__, "valkey_lfu_log_factor", valkey_lfu_log_factor)
+        if valkey_maxmemory_policy is not None:
+            pulumi.set(__self__, "valkey_maxmemory_policy", valkey_maxmemory_policy)
+        if valkey_notify_keyspace_events is None:
+            valkey_notify_keyspace_events = ''
+        if valkey_notify_keyspace_events is not None:
+            pulumi.set(__self__, "valkey_notify_keyspace_events", valkey_notify_keyspace_events)
+        if valkey_number_of_databases is not None:
+            pulumi.set(__self__, "valkey_number_of_databases", valkey_number_of_databases)
+        if valkey_persistence is not None:
+            pulumi.set(__self__, "valkey_persistence", valkey_persistence)
+        if valkey_pubsub_client_output_buffer_limit is not None:
+            pulumi.set(__self__, "valkey_pubsub_client_output_buffer_limit", valkey_pubsub_client_output_buffer_limit)
+        if valkey_ssl is None:
+            valkey_ssl = True
+        if valkey_ssl is not None:
+            pulumi.set(__self__, "valkey_ssl", valkey_ssl)
+        if valkey_timeout is None:
+            valkey_timeout = 300
+        if valkey_timeout is not None:
+            pulumi.set(__self__, "valkey_timeout", valkey_timeout)
+
+    @_builtins.property
+    @pulumi.getter(name="frequentSnapshots")
+    def frequent_snapshots(self) -> Optional[_builtins.bool]:
+        """
+        Frequent RDB snapshots
+        When enabled, Valkey will create frequent local RDB snapshots. When disabled, Valkey will only take RDB snapshots when a backup is created, based on the backup schedule. This setting is ignored when valkey_persistence is set to off.
+        """
+        return pulumi.get(self, "frequent_snapshots")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyAclChannelsDefault")
+    def valkey_acl_channels_default(self) -> Optional['ValkeyAdvancedConfigValkeyAclChannelsDefault']:
+        """
+        Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+        """
+        return pulumi.get(self, "valkey_acl_channels_default")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyActiveExpireEffort")
+    def valkey_active_expire_effort(self) -> Optional[_builtins.int]:
+        """
+        Active expire effort
+        Valkey reclaims expired keys both when accessed and in the background. The background process scans for expired keys to free memory. Increasing the active-expire-effort setting (default 1, max 10) uses more CPU to reclaim expired keys faster, reducing memory usage but potentially increasing latency.
+        """
+        return pulumi.get(self, "valkey_active_expire_effort")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyIoThreads")
+    def valkey_io_threads(self) -> Optional[_builtins.int]:
+        """
+        Valkey IO thread count
+        """
+        return pulumi.get(self, "valkey_io_threads")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyLfuDecayTime")
+    def valkey_lfu_decay_time(self) -> Optional[_builtins.int]:
+        """
+        LFU maxmemory-policy counter decay time in minutes
+        """
+        return pulumi.get(self, "valkey_lfu_decay_time")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyLfuLogFactor")
+    def valkey_lfu_log_factor(self) -> Optional[_builtins.int]:
+        """
+        Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies
+        """
+        return pulumi.get(self, "valkey_lfu_log_factor")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyMaxmemoryPolicy")
+    def valkey_maxmemory_policy(self) -> Optional['ValkeyAdvancedConfigValkeyMaxmemoryPolicy']:
+        """
+        A string specifying the desired eviction policy for a Caching or Valkey cluster.
+
+        - `noeviction`: Don't evict any data, returns error when memory limit is reached.
+        - `allkeys_lru:` Evict any key, least recently used (LRU) first.
+        - `allkeys_random`: Evict keys in a random order.
+        - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
+        - `volatile_random`: Evict keys with expiration only in a random order.
+        - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+        """
+        return pulumi.get(self, "valkey_maxmemory_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyNotifyKeyspaceEvents")
+    def valkey_notify_keyspace_events(self) -> Optional[_builtins.str]:
+        """
+        Set notify-keyspace-events option. Requires at least `K` or `E` and accepts any combination of the following options. Setting the parameter to `""` disables notifications.
+        - `K` &mdash; Keyspace events
+        - `E` &mdash; Keyevent events
+        - `g` &mdash; Generic commands (e.g. `DEL`, `EXPIRE`, `RENAME`, ...)
+        - `$` &mdash; String commands
+        - `l` &mdash; List commands
+        - `s` &mdash; Set commands
+        - `h` &mdash; Hash commands
+        - `z` &mdash; Sorted set commands
+        - `t` &mdash; Stream commands
+        - `d` &mdash; Module key type events
+        - `x` &mdash; Expired events
+        - `e` &mdash; Evicted events
+        - `m` &mdash; Key miss events
+        - `n` &mdash; New key events
+        - `A` &mdash; Alias for `"g$lshztxed"`
+        """
+        return pulumi.get(self, "valkey_notify_keyspace_events")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyNumberOfDatabases")
+    def valkey_number_of_databases(self) -> Optional[_builtins.int]:
+        """
+        Set number of valkey databases. Changing this will cause a restart of valkey service.
+        """
+        return pulumi.get(self, "valkey_number_of_databases")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyPersistence")
+    def valkey_persistence(self) -> Optional['ValkeyAdvancedConfigValkeyPersistence']:
+        """
+        When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+        """
+        return pulumi.get(self, "valkey_persistence")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyPubsubClientOutputBufferLimit")
+    def valkey_pubsub_client_output_buffer_limit(self) -> Optional[_builtins.int]:
+        """
+        Set output buffer limit for pub / sub clients in MB. The value is the hard limit, the soft limit is 1/4 of the hard limit. When setting the limit, be mindful of the available memory in the selected service plan.
+        """
+        return pulumi.get(self, "valkey_pubsub_client_output_buffer_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeySsl")
+    def valkey_ssl(self) -> Optional[_builtins.bool]:
+        """
+        Require SSL to access Valkey
+        """
+        return pulumi.get(self, "valkey_ssl")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyTimeout")
+    def valkey_timeout(self) -> Optional[_builtins.int]:
+        """
+        Valkey idle connection timeout in seconds
+        """
+        return pulumi.get(self, "valkey_timeout")
 
 

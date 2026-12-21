@@ -29,6 +29,17 @@ export const ForwardingRuleTargetProtocol = {
  */
 export type ForwardingRuleTargetProtocol = (typeof ForwardingRuleTargetProtocol)[keyof typeof ForwardingRuleTargetProtocol];
 
+export const GlbSettingsTargetProtocol = {
+    Http: "http",
+    Https: "https",
+    Http2: "http2",
+} as const;
+
+/**
+ * The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+ */
+export type GlbSettingsTargetProtocol = (typeof GlbSettingsTargetProtocol)[keyof typeof GlbSettingsTargetProtocol];
+
 export const HealthCheckProtocol = {
     Http: "http",
     Https: "https",
@@ -49,6 +60,26 @@ export const LoadBalancerBaseAlgorithm = {
  * This field has been deprecated. You can no longer specify an algorithm for load balancers.
  */
 export type LoadBalancerBaseAlgorithm = (typeof LoadBalancerBaseAlgorithm)[keyof typeof LoadBalancerBaseAlgorithm];
+
+export const LoadBalancerBaseNetwork = {
+    External: "EXTERNAL",
+    Internal: "INTERNAL",
+} as const;
+
+/**
+ * A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+ */
+export type LoadBalancerBaseNetwork = (typeof LoadBalancerBaseNetwork)[keyof typeof LoadBalancerBaseNetwork];
+
+export const LoadBalancerBaseNetworkStack = {
+    Ipv4: "IPV4",
+    Dualstack: "DUALSTACK",
+} as const;
+
+/**
+ * A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+ */
+export type LoadBalancerBaseNetworkStack = (typeof LoadBalancerBaseNetworkStack)[keyof typeof LoadBalancerBaseNetworkStack];
 
 export const LoadBalancerBaseSize = {
     LbSmall: "lb-small",
@@ -77,6 +108,27 @@ export const LoadBalancerBaseStatus = {
  */
 export type LoadBalancerBaseStatus = (typeof LoadBalancerBaseStatus)[keyof typeof LoadBalancerBaseStatus];
 
+export const LoadBalancerBaseTlsCipherPolicy = {
+    Default: "DEFAULT",
+    Strong: "STRONG",
+} as const;
+
+/**
+ * A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+ */
+export type LoadBalancerBaseTlsCipherPolicy = (typeof LoadBalancerBaseTlsCipherPolicy)[keyof typeof LoadBalancerBaseTlsCipherPolicy];
+
+export const LoadBalancerBaseType = {
+    Regional: "REGIONAL",
+    RegionalNetwork: "REGIONAL_NETWORK",
+    Global: "GLOBAL",
+} as const;
+
+/**
+ * A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+ */
+export type LoadBalancerBaseType = (typeof LoadBalancerBaseType)[keyof typeof LoadBalancerBaseType];
+
 export const LoadBalancerPropertiesRegionEnum = {
     Ams1: "ams1",
     Ams2: "ams2",
@@ -92,6 +144,7 @@ export const LoadBalancerPropertiesRegionEnum = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**

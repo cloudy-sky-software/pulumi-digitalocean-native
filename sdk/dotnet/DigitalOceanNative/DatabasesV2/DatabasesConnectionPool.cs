@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     public partial class DatabasesConnectionPool : global::Pulumi.CustomResource
     {
         [Output("connection")]
-        public Output<Outputs.Connection?> Connection { get; private set; } = null!;
+        public Output<Outputs.DatabasesConnectionPoolConnection?> Connection { get; private set; } = null!;
 
         /// <summary>
         /// The database for use with the connection pool.
@@ -51,6 +51,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         /// </summary>
         [Output("size")]
         public Output<int> Size { get; private set; } = null!;
+
+        [Output("standbyConnection")]
+        public Output<Outputs.StandbyConnection?> StandbyConnection { get; private set; } = null!;
+
+        [Output("standbyPrivateConnection")]
+        public Output<Outputs.StandbyPrivateConnection?> StandbyPrivateConnection { get; private set; } = null!;
 
         /// <summary>
         /// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
@@ -105,7 +111,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     public sealed class DatabasesConnectionPoolArgs : global::Pulumi.ResourceArgs
     {
         [Input("connection")]
-        public Input<Inputs.ConnectionArgs>? Connection { get; set; }
+        public Input<Inputs.DatabasesConnectionPoolConnectionArgs>? Connection { get; set; }
 
         /// <summary>
         /// A unique identifier for a database cluster.
@@ -145,6 +151,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         /// </summary>
         [Input("size", required: true)]
         public Input<int> Size { get; set; } = null!;
+
+        [Input("standbyConnection")]
+        public Input<Inputs.StandbyConnectionArgs>? StandbyConnection { get; set; }
+
+        [Input("standbyPrivateConnection")]
+        public Input<Inputs.StandbyPrivateConnectionArgs>? StandbyPrivateConnection { get; set; }
 
         /// <summary>
         /// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.

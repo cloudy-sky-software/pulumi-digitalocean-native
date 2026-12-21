@@ -65,7 +65,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2.Outputs
         /// </summary>
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2.ImageStatus? Status;
         /// <summary>
-        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
         /// <summary>

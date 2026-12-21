@@ -57,6 +57,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ProjectsV2
     {
         public readonly Outputs.PageLinks? Links;
         public readonly Outputs.MetaMeta MetaValue;
+        /// <summary>
+        /// The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
+        /// </summary>
         public readonly ImmutableArray<Outputs.Resource> Resources;
 
         [OutputConstructor]

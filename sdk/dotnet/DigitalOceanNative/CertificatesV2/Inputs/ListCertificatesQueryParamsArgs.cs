@@ -29,6 +29,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.CertificatesV2.Inputs
         }
 
         /// <summary>
+        /// Name of expected certificate
+        /// </summary>
+        [Input("name")]
+        public Input<string>? Name { get; set; }
+
+        /// <summary>
         /// Which 'page' of paginated results to return.
         /// </summary>
         [Input("page")]
@@ -42,6 +48,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.CertificatesV2.Inputs
 
         public ListCertificatesQueryParamsArgs()
         {
+            Name = "";
             Page = 1;
             PerPage = 20;
         }

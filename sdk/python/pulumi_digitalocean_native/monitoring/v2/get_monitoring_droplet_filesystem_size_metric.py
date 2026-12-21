@@ -41,7 +41,7 @@ class GetMonitoringDropletFilesystemSizeMetricResult:
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> 'MetricsStatus':
+    def status(self) -> 'Metrics2Status':
         return pulumi.get(self, "status")
 
 

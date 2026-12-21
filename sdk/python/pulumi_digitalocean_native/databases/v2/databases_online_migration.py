@@ -22,25 +22,37 @@ __all__ = ['DatabasesOnlineMigrationArgs', 'DatabasesOnlineMigration']
 @pulumi.input_type
 class DatabasesOnlineMigrationArgs:
     def __init__(__self__, *,
+                 source: pulumi.Input['SourcePropertiesArgs'],
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_ssl: pulumi.Input[Optional[_builtins.bool]] = None,
-                 query_params: pulumi.Input[Optional['DatabasesOnlineMigrationQueryParamsArgs']] = None,
-                 source: pulumi.Input[Optional['SourcePropertiesArgs']] = None):
+                 ignore_dbs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 query_params: pulumi.Input[Optional['DatabasesOnlineMigrationQueryParamsArgs']] = None):
         """
         The set of arguments for constructing a DatabasesOnlineMigration resource.
 
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
         :param pulumi.Input[_builtins.bool] disable_ssl: Enables SSL encryption when connecting to the source database.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignore_dbs: List of databases that should be ignored during migration.
         :param pulumi.Input['DatabasesOnlineMigrationQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         """
+        pulumi.set(__self__, "source", source)
         if database_cluster_uuid is not None:
             pulumi.set(__self__, "database_cluster_uuid", database_cluster_uuid)
         if disable_ssl is not None:
             pulumi.set(__self__, "disable_ssl", disable_ssl)
+        if ignore_dbs is not None:
+            pulumi.set(__self__, "ignore_dbs", ignore_dbs)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
-        if source is not None:
-            pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input['SourcePropertiesArgs']:
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input['SourcePropertiesArgs']):
+        pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseClusterUuid")
@@ -67,6 +79,18 @@ class DatabasesOnlineMigrationArgs:
         pulumi.set(self, "disable_ssl", value)
 
     @_builtins.property
+    @pulumi.getter(name="ignoreDbs")
+    def ignore_dbs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of databases that should be ignored during migration.
+        """
+        return pulumi.get(self, "ignore_dbs")
+
+    @ignore_dbs.setter
+    def ignore_dbs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "ignore_dbs", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Input[Optional['DatabasesOnlineMigrationQueryParamsArgs']]:
         """
@@ -78,15 +102,6 @@ class DatabasesOnlineMigrationArgs:
     def query_params(self, value: pulumi.Input[Optional['DatabasesOnlineMigrationQueryParamsArgs']]):
         pulumi.set(self, "query_params", value)
 
-    @_builtins.property
-    @pulumi.getter
-    def source(self) -> pulumi.Input[Optional['SourcePropertiesArgs']]:
-        return pulumi.get(self, "source")
-
-    @source.setter
-    def source(self, value: pulumi.Input[Optional['SourcePropertiesArgs']]):
-        pulumi.set(self, "source", value)
-
 
 @pulumi.type_token("digitalocean-native:databases/v2:DatabasesOnlineMigration")
 class DatabasesOnlineMigration(pulumi.CustomResource):
@@ -96,6 +111,7 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_ssl: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ignore_dbs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional[Union['DatabasesOnlineMigrationQueryParamsArgs', 'DatabasesOnlineMigrationQueryParamsArgsDict', 'outputs.DatabasesOnlineMigrationQueryParams']]] = None,
                  source: pulumi.Input[Optional[Union['SourcePropertiesArgs', 'SourcePropertiesArgsDict', 'outputs.SourceProperties']]] = None,
                  __props__=None):
@@ -106,13 +122,14 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
         :param pulumi.Input[_builtins.bool] disable_ssl: Enables SSL encryption when connecting to the source database.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignore_dbs: List of databases that should be ignored during migration.
         :param pulumi.Input[Union['DatabasesOnlineMigrationQueryParamsArgs', 'DatabasesOnlineMigrationQueryParamsArgsDict', 'outputs.DatabasesOnlineMigrationQueryParams']] query_params: Query params to send with the API requests for this resource.
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[DatabasesOnlineMigrationArgs] = None,
+                 args: DatabasesOnlineMigrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Create a DatabasesOnlineMigration resource with the given unique name, props, and options.
@@ -134,6 +151,7 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  disable_ssl: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ignore_dbs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional[Union['DatabasesOnlineMigrationQueryParamsArgs', 'DatabasesOnlineMigrationQueryParamsArgsDict', 'outputs.DatabasesOnlineMigrationQueryParams']]] = None,
                  source: pulumi.Input[Optional[Union['SourcePropertiesArgs', 'SourcePropertiesArgsDict', 'outputs.SourceProperties']]] = None,
                  __props__=None):
@@ -147,7 +165,10 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
 
             __props__.__dict__["database_cluster_uuid"] = database_cluster_uuid
             __props__.__dict__["disable_ssl"] = disable_ssl
+            __props__.__dict__["ignore_dbs"] = ignore_dbs
             __props__.__dict__["query_params"] = query_params
+            if source is None and not opts.urn:
+                raise TypeError("Missing required property 'source'")
             __props__.__dict__["source"] = source
             __props__.__dict__["created_at"] = None
             __props__.__dict__["status"] = None
@@ -175,6 +196,7 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
 
         __props__.__dict__["created_at"] = None
         __props__.__dict__["disable_ssl"] = None
+        __props__.__dict__["ignore_dbs"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["source"] = None
         __props__.__dict__["status"] = None
@@ -203,6 +225,14 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
         return pulumi.get(self, "disable_ssl")
 
     @_builtins.property
+    @pulumi.getter(name="ignoreDbs")
+    def ignore_dbs(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        List of databases that should be ignored during migration.
+        """
+        return pulumi.get(self, "ignore_dbs")
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Output[Optional['outputs.DatabasesOnlineMigrationQueryParams']]:
         """
@@ -212,7 +242,7 @@ class DatabasesOnlineMigration(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> pulumi.Output[Optional['outputs.SourceProperties']]:
+    def source(self) -> pulumi.Output['outputs.SourceProperties']:
         return pulumi.get(self, "source")
 
     @_builtins.property

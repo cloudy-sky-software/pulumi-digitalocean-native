@@ -356,6 +356,174 @@ func (in *forwardingRuleTargetProtocolPtr) ToForwardingRuleTargetProtocolPtrOutp
 	return pulumi.ToOutputWithContext(ctx, in).(ForwardingRuleTargetProtocolPtrOutput)
 }
 
+// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+type GlbSettingsTargetProtocol string
+
+const (
+	GlbSettingsTargetProtocolHttp  = GlbSettingsTargetProtocol("http")
+	GlbSettingsTargetProtocolHttps = GlbSettingsTargetProtocol("https")
+	GlbSettingsTargetProtocolHttp2 = GlbSettingsTargetProtocol("http2")
+)
+
+func (GlbSettingsTargetProtocol) ElementType() reflect.Type {
+	return reflect.TypeOf((*GlbSettingsTargetProtocol)(nil)).Elem()
+}
+
+func (e GlbSettingsTargetProtocol) ToGlbSettingsTargetProtocolOutput() GlbSettingsTargetProtocolOutput {
+	return pulumi.ToOutput(e).(GlbSettingsTargetProtocolOutput)
+}
+
+func (e GlbSettingsTargetProtocol) ToGlbSettingsTargetProtocolOutputWithContext(ctx context.Context) GlbSettingsTargetProtocolOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GlbSettingsTargetProtocolOutput)
+}
+
+func (e GlbSettingsTargetProtocol) ToGlbSettingsTargetProtocolPtrOutput() GlbSettingsTargetProtocolPtrOutput {
+	return e.ToGlbSettingsTargetProtocolPtrOutputWithContext(context.Background())
+}
+
+func (e GlbSettingsTargetProtocol) ToGlbSettingsTargetProtocolPtrOutputWithContext(ctx context.Context) GlbSettingsTargetProtocolPtrOutput {
+	return GlbSettingsTargetProtocol(e).ToGlbSettingsTargetProtocolOutputWithContext(ctx).ToGlbSettingsTargetProtocolPtrOutputWithContext(ctx)
+}
+
+func (e GlbSettingsTargetProtocol) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GlbSettingsTargetProtocol) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GlbSettingsTargetProtocol) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GlbSettingsTargetProtocol) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GlbSettingsTargetProtocolOutput struct{ *pulumi.OutputState }
+
+func (GlbSettingsTargetProtocolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GlbSettingsTargetProtocol)(nil)).Elem()
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToGlbSettingsTargetProtocolOutput() GlbSettingsTargetProtocolOutput {
+	return o
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToGlbSettingsTargetProtocolOutputWithContext(ctx context.Context) GlbSettingsTargetProtocolOutput {
+	return o
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToGlbSettingsTargetProtocolPtrOutput() GlbSettingsTargetProtocolPtrOutput {
+	return o.ToGlbSettingsTargetProtocolPtrOutputWithContext(context.Background())
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToGlbSettingsTargetProtocolPtrOutputWithContext(ctx context.Context) GlbSettingsTargetProtocolPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GlbSettingsTargetProtocol) *GlbSettingsTargetProtocol {
+		return &v
+	}).(GlbSettingsTargetProtocolPtrOutput)
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GlbSettingsTargetProtocol) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GlbSettingsTargetProtocolOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GlbSettingsTargetProtocol) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GlbSettingsTargetProtocolPtrOutput struct{ *pulumi.OutputState }
+
+func (GlbSettingsTargetProtocolPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GlbSettingsTargetProtocol)(nil)).Elem()
+}
+
+func (o GlbSettingsTargetProtocolPtrOutput) ToGlbSettingsTargetProtocolPtrOutput() GlbSettingsTargetProtocolPtrOutput {
+	return o
+}
+
+func (o GlbSettingsTargetProtocolPtrOutput) ToGlbSettingsTargetProtocolPtrOutputWithContext(ctx context.Context) GlbSettingsTargetProtocolPtrOutput {
+	return o
+}
+
+func (o GlbSettingsTargetProtocolPtrOutput) Elem() GlbSettingsTargetProtocolOutput {
+	return o.ApplyT(func(v *GlbSettingsTargetProtocol) GlbSettingsTargetProtocol {
+		if v != nil {
+			return *v
+		}
+		var ret GlbSettingsTargetProtocol
+		return ret
+	}).(GlbSettingsTargetProtocolOutput)
+}
+
+func (o GlbSettingsTargetProtocolPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GlbSettingsTargetProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GlbSettingsTargetProtocol) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GlbSettingsTargetProtocolInput is an input type that accepts values of the GlbSettingsTargetProtocol enum
+// A concrete instance of `GlbSettingsTargetProtocolInput` can be one of the following:
+//
+//	GlbSettingsTargetProtocolHttp
+//	GlbSettingsTargetProtocolHttps
+//	GlbSettingsTargetProtocolHttp2
+type GlbSettingsTargetProtocolInput interface {
+	pulumi.Input
+
+	ToGlbSettingsTargetProtocolOutput() GlbSettingsTargetProtocolOutput
+	ToGlbSettingsTargetProtocolOutputWithContext(context.Context) GlbSettingsTargetProtocolOutput
+}
+
+var glbSettingsTargetProtocolPtrType = reflect.TypeOf((**GlbSettingsTargetProtocol)(nil)).Elem()
+
+type GlbSettingsTargetProtocolPtrInput interface {
+	pulumi.Input
+
+	ToGlbSettingsTargetProtocolPtrOutput() GlbSettingsTargetProtocolPtrOutput
+	ToGlbSettingsTargetProtocolPtrOutputWithContext(context.Context) GlbSettingsTargetProtocolPtrOutput
+}
+
+type glbSettingsTargetProtocolPtr string
+
+func GlbSettingsTargetProtocolPtr(v string) GlbSettingsTargetProtocolPtrInput {
+	return (*glbSettingsTargetProtocolPtr)(&v)
+}
+
+func (*glbSettingsTargetProtocolPtr) ElementType() reflect.Type {
+	return glbSettingsTargetProtocolPtrType
+}
+
+func (in *glbSettingsTargetProtocolPtr) ToGlbSettingsTargetProtocolPtrOutput() GlbSettingsTargetProtocolPtrOutput {
+	return pulumi.ToOutput(in).(GlbSettingsTargetProtocolPtrOutput)
+}
+
+func (in *glbSettingsTargetProtocolPtr) ToGlbSettingsTargetProtocolPtrOutputWithContext(ctx context.Context) GlbSettingsTargetProtocolPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GlbSettingsTargetProtocolPtrOutput)
+}
+
 // The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`, or `tcp`.
 type HealthCheckProtocol string
 
@@ -688,6 +856,338 @@ func (in *loadBalancerBaseAlgorithmPtr) ToLoadBalancerBaseAlgorithmPtrOutput() L
 
 func (in *loadBalancerBaseAlgorithmPtr) ToLoadBalancerBaseAlgorithmPtrOutputWithContext(ctx context.Context) LoadBalancerBaseAlgorithmPtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerBaseAlgorithmPtrOutput)
+}
+
+// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+type LoadBalancerBaseNetwork string
+
+const (
+	LoadBalancerBaseNetworkExternal = LoadBalancerBaseNetwork("EXTERNAL")
+	LoadBalancerBaseNetworkInternal = LoadBalancerBaseNetwork("INTERNAL")
+)
+
+func (LoadBalancerBaseNetwork) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseNetwork)(nil)).Elem()
+}
+
+func (e LoadBalancerBaseNetwork) ToLoadBalancerBaseNetworkOutput() LoadBalancerBaseNetworkOutput {
+	return pulumi.ToOutput(e).(LoadBalancerBaseNetworkOutput)
+}
+
+func (e LoadBalancerBaseNetwork) ToLoadBalancerBaseNetworkOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerBaseNetworkOutput)
+}
+
+func (e LoadBalancerBaseNetwork) ToLoadBalancerBaseNetworkPtrOutput() LoadBalancerBaseNetworkPtrOutput {
+	return e.ToLoadBalancerBaseNetworkPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseNetwork) ToLoadBalancerBaseNetworkPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkPtrOutput {
+	return LoadBalancerBaseNetwork(e).ToLoadBalancerBaseNetworkOutputWithContext(ctx).ToLoadBalancerBaseNetworkPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerBaseNetwork) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseNetwork) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseNetwork) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseNetwork) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerBaseNetworkOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseNetwork)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToLoadBalancerBaseNetworkOutput() LoadBalancerBaseNetworkOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToLoadBalancerBaseNetworkOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToLoadBalancerBaseNetworkPtrOutput() LoadBalancerBaseNetworkPtrOutput {
+	return o.ToLoadBalancerBaseNetworkPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToLoadBalancerBaseNetworkPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerBaseNetwork) *LoadBalancerBaseNetwork {
+		return &v
+	}).(LoadBalancerBaseNetworkPtrOutput)
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseNetwork) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseNetwork) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerBaseNetworkPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseNetworkPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerBaseNetwork)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseNetworkPtrOutput) ToLoadBalancerBaseNetworkPtrOutput() LoadBalancerBaseNetworkPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkPtrOutput) ToLoadBalancerBaseNetworkPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkPtrOutput) Elem() LoadBalancerBaseNetworkOutput {
+	return o.ApplyT(func(v *LoadBalancerBaseNetwork) LoadBalancerBaseNetwork {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerBaseNetwork
+		return ret
+	}).(LoadBalancerBaseNetworkOutput)
+}
+
+func (o LoadBalancerBaseNetworkPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerBaseNetwork) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerBaseNetworkInput is an input type that accepts values of the LoadBalancerBaseNetwork enum
+// A concrete instance of `LoadBalancerBaseNetworkInput` can be one of the following:
+//
+//	LoadBalancerBaseNetworkExternal
+//	LoadBalancerBaseNetworkInternal
+type LoadBalancerBaseNetworkInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseNetworkOutput() LoadBalancerBaseNetworkOutput
+	ToLoadBalancerBaseNetworkOutputWithContext(context.Context) LoadBalancerBaseNetworkOutput
+}
+
+var loadBalancerBaseNetworkPtrType = reflect.TypeOf((**LoadBalancerBaseNetwork)(nil)).Elem()
+
+type LoadBalancerBaseNetworkPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseNetworkPtrOutput() LoadBalancerBaseNetworkPtrOutput
+	ToLoadBalancerBaseNetworkPtrOutputWithContext(context.Context) LoadBalancerBaseNetworkPtrOutput
+}
+
+type loadBalancerBaseNetworkPtr string
+
+func LoadBalancerBaseNetworkPtr(v string) LoadBalancerBaseNetworkPtrInput {
+	return (*loadBalancerBaseNetworkPtr)(&v)
+}
+
+func (*loadBalancerBaseNetworkPtr) ElementType() reflect.Type {
+	return loadBalancerBaseNetworkPtrType
+}
+
+func (in *loadBalancerBaseNetworkPtr) ToLoadBalancerBaseNetworkPtrOutput() LoadBalancerBaseNetworkPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerBaseNetworkPtrOutput)
+}
+
+func (in *loadBalancerBaseNetworkPtr) ToLoadBalancerBaseNetworkPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerBaseNetworkPtrOutput)
+}
+
+// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+type LoadBalancerBaseNetworkStack string
+
+const (
+	LoadBalancerBaseNetworkStackIpv4      = LoadBalancerBaseNetworkStack("IPV4")
+	LoadBalancerBaseNetworkStackDualstack = LoadBalancerBaseNetworkStack("DUALSTACK")
+)
+
+func (LoadBalancerBaseNetworkStack) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseNetworkStack)(nil)).Elem()
+}
+
+func (e LoadBalancerBaseNetworkStack) ToLoadBalancerBaseNetworkStackOutput() LoadBalancerBaseNetworkStackOutput {
+	return pulumi.ToOutput(e).(LoadBalancerBaseNetworkStackOutput)
+}
+
+func (e LoadBalancerBaseNetworkStack) ToLoadBalancerBaseNetworkStackOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkStackOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerBaseNetworkStackOutput)
+}
+
+func (e LoadBalancerBaseNetworkStack) ToLoadBalancerBaseNetworkStackPtrOutput() LoadBalancerBaseNetworkStackPtrOutput {
+	return e.ToLoadBalancerBaseNetworkStackPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseNetworkStack) ToLoadBalancerBaseNetworkStackPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkStackPtrOutput {
+	return LoadBalancerBaseNetworkStack(e).ToLoadBalancerBaseNetworkStackOutputWithContext(ctx).ToLoadBalancerBaseNetworkStackPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerBaseNetworkStack) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseNetworkStack) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseNetworkStack) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseNetworkStack) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerBaseNetworkStackOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseNetworkStackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseNetworkStack)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToLoadBalancerBaseNetworkStackOutput() LoadBalancerBaseNetworkStackOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToLoadBalancerBaseNetworkStackOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkStackOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToLoadBalancerBaseNetworkStackPtrOutput() LoadBalancerBaseNetworkStackPtrOutput {
+	return o.ToLoadBalancerBaseNetworkStackPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToLoadBalancerBaseNetworkStackPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkStackPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerBaseNetworkStack) *LoadBalancerBaseNetworkStack {
+		return &v
+	}).(LoadBalancerBaseNetworkStackPtrOutput)
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseNetworkStack) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkStackOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseNetworkStack) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerBaseNetworkStackPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseNetworkStackPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerBaseNetworkStack)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseNetworkStackPtrOutput) ToLoadBalancerBaseNetworkStackPtrOutput() LoadBalancerBaseNetworkStackPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkStackPtrOutput) ToLoadBalancerBaseNetworkStackPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkStackPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseNetworkStackPtrOutput) Elem() LoadBalancerBaseNetworkStackOutput {
+	return o.ApplyT(func(v *LoadBalancerBaseNetworkStack) LoadBalancerBaseNetworkStack {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerBaseNetworkStack
+		return ret
+	}).(LoadBalancerBaseNetworkStackOutput)
+}
+
+func (o LoadBalancerBaseNetworkStackPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseNetworkStackPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerBaseNetworkStack) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerBaseNetworkStackInput is an input type that accepts values of the LoadBalancerBaseNetworkStack enum
+// A concrete instance of `LoadBalancerBaseNetworkStackInput` can be one of the following:
+//
+//	LoadBalancerBaseNetworkStackIpv4
+//	LoadBalancerBaseNetworkStackDualstack
+type LoadBalancerBaseNetworkStackInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseNetworkStackOutput() LoadBalancerBaseNetworkStackOutput
+	ToLoadBalancerBaseNetworkStackOutputWithContext(context.Context) LoadBalancerBaseNetworkStackOutput
+}
+
+var loadBalancerBaseNetworkStackPtrType = reflect.TypeOf((**LoadBalancerBaseNetworkStack)(nil)).Elem()
+
+type LoadBalancerBaseNetworkStackPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseNetworkStackPtrOutput() LoadBalancerBaseNetworkStackPtrOutput
+	ToLoadBalancerBaseNetworkStackPtrOutputWithContext(context.Context) LoadBalancerBaseNetworkStackPtrOutput
+}
+
+type loadBalancerBaseNetworkStackPtr string
+
+func LoadBalancerBaseNetworkStackPtr(v string) LoadBalancerBaseNetworkStackPtrInput {
+	return (*loadBalancerBaseNetworkStackPtr)(&v)
+}
+
+func (*loadBalancerBaseNetworkStackPtr) ElementType() reflect.Type {
+	return loadBalancerBaseNetworkStackPtrType
+}
+
+func (in *loadBalancerBaseNetworkStackPtr) ToLoadBalancerBaseNetworkStackPtrOutput() LoadBalancerBaseNetworkStackPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerBaseNetworkStackPtrOutput)
+}
+
+func (in *loadBalancerBaseNetworkStackPtr) ToLoadBalancerBaseNetworkStackPtrOutputWithContext(ctx context.Context) LoadBalancerBaseNetworkStackPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerBaseNetworkStackPtrOutput)
 }
 
 // This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
@@ -1031,6 +1531,340 @@ func (in *loadBalancerBaseStatusPtr) ToLoadBalancerBaseStatusPtrOutputWithContex
 	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerBaseStatusPtrOutput)
 }
 
+// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+type LoadBalancerBaseTlsCipherPolicy string
+
+const (
+	LoadBalancerBaseTlsCipherPolicyDefault = LoadBalancerBaseTlsCipherPolicy("DEFAULT")
+	LoadBalancerBaseTlsCipherPolicyStrong  = LoadBalancerBaseTlsCipherPolicy("STRONG")
+)
+
+func (LoadBalancerBaseTlsCipherPolicy) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseTlsCipherPolicy)(nil)).Elem()
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToLoadBalancerBaseTlsCipherPolicyOutput() LoadBalancerBaseTlsCipherPolicyOutput {
+	return pulumi.ToOutput(e).(LoadBalancerBaseTlsCipherPolicyOutput)
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToLoadBalancerBaseTlsCipherPolicyOutputWithContext(ctx context.Context) LoadBalancerBaseTlsCipherPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerBaseTlsCipherPolicyOutput)
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToLoadBalancerBaseTlsCipherPolicyPtrOutput() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return e.ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(ctx context.Context) LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return LoadBalancerBaseTlsCipherPolicy(e).ToLoadBalancerBaseTlsCipherPolicyOutputWithContext(ctx).ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseTlsCipherPolicy) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerBaseTlsCipherPolicyOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseTlsCipherPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseTlsCipherPolicy)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToLoadBalancerBaseTlsCipherPolicyOutput() LoadBalancerBaseTlsCipherPolicyOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToLoadBalancerBaseTlsCipherPolicyOutputWithContext(ctx context.Context) LoadBalancerBaseTlsCipherPolicyOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToLoadBalancerBaseTlsCipherPolicyPtrOutput() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o.ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(ctx context.Context) LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerBaseTlsCipherPolicy) *LoadBalancerBaseTlsCipherPolicy {
+		return &v
+	}).(LoadBalancerBaseTlsCipherPolicyPtrOutput)
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseTlsCipherPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseTlsCipherPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerBaseTlsCipherPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseTlsCipherPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerBaseTlsCipherPolicy)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyPtrOutput) ToLoadBalancerBaseTlsCipherPolicyPtrOutput() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyPtrOutput) ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(ctx context.Context) LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyPtrOutput) Elem() LoadBalancerBaseTlsCipherPolicyOutput {
+	return o.ApplyT(func(v *LoadBalancerBaseTlsCipherPolicy) LoadBalancerBaseTlsCipherPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerBaseTlsCipherPolicy
+		return ret
+	}).(LoadBalancerBaseTlsCipherPolicyOutput)
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTlsCipherPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerBaseTlsCipherPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerBaseTlsCipherPolicyInput is an input type that accepts values of the LoadBalancerBaseTlsCipherPolicy enum
+// A concrete instance of `LoadBalancerBaseTlsCipherPolicyInput` can be one of the following:
+//
+//	LoadBalancerBaseTlsCipherPolicyDefault
+//	LoadBalancerBaseTlsCipherPolicyStrong
+type LoadBalancerBaseTlsCipherPolicyInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseTlsCipherPolicyOutput() LoadBalancerBaseTlsCipherPolicyOutput
+	ToLoadBalancerBaseTlsCipherPolicyOutputWithContext(context.Context) LoadBalancerBaseTlsCipherPolicyOutput
+}
+
+var loadBalancerBaseTlsCipherPolicyPtrType = reflect.TypeOf((**LoadBalancerBaseTlsCipherPolicy)(nil)).Elem()
+
+type LoadBalancerBaseTlsCipherPolicyPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseTlsCipherPolicyPtrOutput() LoadBalancerBaseTlsCipherPolicyPtrOutput
+	ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(context.Context) LoadBalancerBaseTlsCipherPolicyPtrOutput
+}
+
+type loadBalancerBaseTlsCipherPolicyPtr string
+
+func LoadBalancerBaseTlsCipherPolicyPtr(v string) LoadBalancerBaseTlsCipherPolicyPtrInput {
+	return (*loadBalancerBaseTlsCipherPolicyPtr)(&v)
+}
+
+func (*loadBalancerBaseTlsCipherPolicyPtr) ElementType() reflect.Type {
+	return loadBalancerBaseTlsCipherPolicyPtrType
+}
+
+func (in *loadBalancerBaseTlsCipherPolicyPtr) ToLoadBalancerBaseTlsCipherPolicyPtrOutput() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerBaseTlsCipherPolicyPtrOutput)
+}
+
+func (in *loadBalancerBaseTlsCipherPolicyPtr) ToLoadBalancerBaseTlsCipherPolicyPtrOutputWithContext(ctx context.Context) LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerBaseTlsCipherPolicyPtrOutput)
+}
+
+// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+type LoadBalancerBaseType string
+
+const (
+	LoadBalancerBaseTypeRegional        = LoadBalancerBaseType("REGIONAL")
+	LoadBalancerBaseTypeRegionalNetwork = LoadBalancerBaseType("REGIONAL_NETWORK")
+	LoadBalancerBaseTypeGlobal          = LoadBalancerBaseType("GLOBAL")
+)
+
+func (LoadBalancerBaseType) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseType)(nil)).Elem()
+}
+
+func (e LoadBalancerBaseType) ToLoadBalancerBaseTypeOutput() LoadBalancerBaseTypeOutput {
+	return pulumi.ToOutput(e).(LoadBalancerBaseTypeOutput)
+}
+
+func (e LoadBalancerBaseType) ToLoadBalancerBaseTypeOutputWithContext(ctx context.Context) LoadBalancerBaseTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LoadBalancerBaseTypeOutput)
+}
+
+func (e LoadBalancerBaseType) ToLoadBalancerBaseTypePtrOutput() LoadBalancerBaseTypePtrOutput {
+	return e.ToLoadBalancerBaseTypePtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseType) ToLoadBalancerBaseTypePtrOutputWithContext(ctx context.Context) LoadBalancerBaseTypePtrOutput {
+	return LoadBalancerBaseType(e).ToLoadBalancerBaseTypeOutputWithContext(ctx).ToLoadBalancerBaseTypePtrOutputWithContext(ctx)
+}
+
+func (e LoadBalancerBaseType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LoadBalancerBaseType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LoadBalancerBaseType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LoadBalancerBaseTypeOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBaseType)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseTypeOutput) ToLoadBalancerBaseTypeOutput() LoadBalancerBaseTypeOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTypeOutput) ToLoadBalancerBaseTypeOutputWithContext(ctx context.Context) LoadBalancerBaseTypeOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTypeOutput) ToLoadBalancerBaseTypePtrOutput() LoadBalancerBaseTypePtrOutput {
+	return o.ToLoadBalancerBaseTypePtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTypeOutput) ToLoadBalancerBaseTypePtrOutputWithContext(ctx context.Context) LoadBalancerBaseTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerBaseType) *LoadBalancerBaseType {
+		return &v
+	}).(LoadBalancerBaseTypePtrOutput)
+}
+
+func (o LoadBalancerBaseTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LoadBalancerBaseTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LoadBalancerBaseType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerBaseTypePtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBaseTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerBaseType)(nil)).Elem()
+}
+
+func (o LoadBalancerBaseTypePtrOutput) ToLoadBalancerBaseTypePtrOutput() LoadBalancerBaseTypePtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTypePtrOutput) ToLoadBalancerBaseTypePtrOutputWithContext(ctx context.Context) LoadBalancerBaseTypePtrOutput {
+	return o
+}
+
+func (o LoadBalancerBaseTypePtrOutput) Elem() LoadBalancerBaseTypeOutput {
+	return o.ApplyT(func(v *LoadBalancerBaseType) LoadBalancerBaseType {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerBaseType
+		return ret
+	}).(LoadBalancerBaseTypeOutput)
+}
+
+func (o LoadBalancerBaseTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBaseTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LoadBalancerBaseType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LoadBalancerBaseTypeInput is an input type that accepts values of the LoadBalancerBaseType enum
+// A concrete instance of `LoadBalancerBaseTypeInput` can be one of the following:
+//
+//	LoadBalancerBaseTypeRegional
+//	LoadBalancerBaseTypeRegionalNetwork
+//	LoadBalancerBaseTypeGlobal
+type LoadBalancerBaseTypeInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseTypeOutput() LoadBalancerBaseTypeOutput
+	ToLoadBalancerBaseTypeOutputWithContext(context.Context) LoadBalancerBaseTypeOutput
+}
+
+var loadBalancerBaseTypePtrType = reflect.TypeOf((**LoadBalancerBaseType)(nil)).Elem()
+
+type LoadBalancerBaseTypePtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBaseTypePtrOutput() LoadBalancerBaseTypePtrOutput
+	ToLoadBalancerBaseTypePtrOutputWithContext(context.Context) LoadBalancerBaseTypePtrOutput
+}
+
+type loadBalancerBaseTypePtr string
+
+func LoadBalancerBaseTypePtr(v string) LoadBalancerBaseTypePtrInput {
+	return (*loadBalancerBaseTypePtr)(&v)
+}
+
+func (*loadBalancerBaseTypePtr) ElementType() reflect.Type {
+	return loadBalancerBaseTypePtrType
+}
+
+func (in *loadBalancerBaseTypePtr) ToLoadBalancerBaseTypePtrOutput() LoadBalancerBaseTypePtrOutput {
+	return pulumi.ToOutput(in).(LoadBalancerBaseTypePtrOutput)
+}
+
+func (in *loadBalancerBaseTypePtr) ToLoadBalancerBaseTypePtrOutputWithContext(ctx context.Context) LoadBalancerBaseTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LoadBalancerBaseTypePtrOutput)
+}
+
 // The slug identifier for the region where the resource will initially be  available.
 type LoadBalancerPropertiesRegionEnum string
 
@@ -1049,6 +1883,7 @@ const (
 	LoadBalancerPropertiesRegionEnumSfo3 = LoadBalancerPropertiesRegionEnum("sfo3")
 	LoadBalancerPropertiesRegionEnumSgp1 = LoadBalancerPropertiesRegionEnum("sgp1")
 	LoadBalancerPropertiesRegionEnumTor1 = LoadBalancerPropertiesRegionEnum("tor1")
+	LoadBalancerPropertiesRegionEnumSyd1 = LoadBalancerPropertiesRegionEnum("syd1")
 )
 
 func (LoadBalancerPropertiesRegionEnum) ElementType() reflect.Type {
@@ -1187,6 +2022,7 @@ func (o LoadBalancerPropertiesRegionEnumPtrOutput) ToStringPtrOutputWithContext(
 //	LoadBalancerPropertiesRegionEnumSfo3
 //	LoadBalancerPropertiesRegionEnumSgp1
 //	LoadBalancerPropertiesRegionEnumTor1
+//	LoadBalancerPropertiesRegionEnumSyd1
 type LoadBalancerPropertiesRegionEnumInput interface {
 	pulumi.Input
 
@@ -1392,14 +2228,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ForwardingRuleEntryProtocolPtrInput)(nil)).Elem(), ForwardingRuleEntryProtocol("http"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ForwardingRuleTargetProtocolInput)(nil)).Elem(), ForwardingRuleTargetProtocol("http"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ForwardingRuleTargetProtocolPtrInput)(nil)).Elem(), ForwardingRuleTargetProtocol("http"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GlbSettingsTargetProtocolInput)(nil)).Elem(), GlbSettingsTargetProtocol("http"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GlbSettingsTargetProtocolPtrInput)(nil)).Elem(), GlbSettingsTargetProtocol("http"))
 	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckProtocolInput)(nil)).Elem(), HealthCheckProtocol("http"))
 	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckProtocolPtrInput)(nil)).Elem(), HealthCheckProtocol("http"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseAlgorithmInput)(nil)).Elem(), LoadBalancerBaseAlgorithm("round_robin"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseAlgorithmPtrInput)(nil)).Elem(), LoadBalancerBaseAlgorithm("round_robin"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseNetworkInput)(nil)).Elem(), LoadBalancerBaseNetwork("EXTERNAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseNetworkPtrInput)(nil)).Elem(), LoadBalancerBaseNetwork("EXTERNAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseNetworkStackInput)(nil)).Elem(), LoadBalancerBaseNetworkStack("IPV4"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseNetworkStackPtrInput)(nil)).Elem(), LoadBalancerBaseNetworkStack("IPV4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseSizeInput)(nil)).Elem(), LoadBalancerBaseSize("lb-small"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseSizePtrInput)(nil)).Elem(), LoadBalancerBaseSize("lb-small"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseStatusInput)(nil)).Elem(), LoadBalancerBaseStatus("new"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseStatusPtrInput)(nil)).Elem(), LoadBalancerBaseStatus("new"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseTlsCipherPolicyInput)(nil)).Elem(), LoadBalancerBaseTlsCipherPolicy("DEFAULT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseTlsCipherPolicyPtrInput)(nil)).Elem(), LoadBalancerBaseTlsCipherPolicy("DEFAULT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseTypeInput)(nil)).Elem(), LoadBalancerBaseType("REGIONAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBaseTypePtrInput)(nil)).Elem(), LoadBalancerBaseType("REGIONAL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPropertiesRegionEnumInput)(nil)).Elem(), LoadBalancerPropertiesRegionEnum("ams1"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPropertiesRegionEnumPtrInput)(nil)).Elem(), LoadBalancerPropertiesRegionEnum("ams1"))
 	pulumi.RegisterInputType(reflect.TypeOf((*StickySessionsTypeInput)(nil)).Elem(), StickySessionsType("cookies"))
@@ -1408,14 +2254,24 @@ func init() {
 	pulumi.RegisterOutputType(ForwardingRuleEntryProtocolPtrOutput{})
 	pulumi.RegisterOutputType(ForwardingRuleTargetProtocolOutput{})
 	pulumi.RegisterOutputType(ForwardingRuleTargetProtocolPtrOutput{})
+	pulumi.RegisterOutputType(GlbSettingsTargetProtocolOutput{})
+	pulumi.RegisterOutputType(GlbSettingsTargetProtocolPtrOutput{})
 	pulumi.RegisterOutputType(HealthCheckProtocolOutput{})
 	pulumi.RegisterOutputType(HealthCheckProtocolPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerBaseAlgorithmOutput{})
 	pulumi.RegisterOutputType(LoadBalancerBaseAlgorithmPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseNetworkOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseNetworkPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseNetworkStackOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseNetworkStackPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerBaseSizeOutput{})
 	pulumi.RegisterOutputType(LoadBalancerBaseSizePtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerBaseStatusOutput{})
 	pulumi.RegisterOutputType(LoadBalancerBaseStatusPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseTlsCipherPolicyOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseTlsCipherPolicyPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseTypeOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBaseTypePtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerPropertiesRegionEnumOutput{})
 	pulumi.RegisterOutputType(LoadBalancerPropertiesRegionEnumPtrOutput{})
 	pulumi.RegisterOutputType(StickySessionsTypeOutput{})

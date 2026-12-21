@@ -34,7 +34,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.RegistryV2.Outputs
         /// The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not immediately reflect pushes to the registry.
         /// </summary>
         public readonly string? StorageUsageBytesUpdatedAt;
-        public readonly Outputs.RegistrySubscription? Subscription;
+        public readonly Outputs.RegistryPropertiesSubscription? Subscription;
 
         [OutputConstructor]
         private Registry(
@@ -48,7 +48,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.RegistryV2.Outputs
 
             string? storageUsageBytesUpdatedAt,
 
-            Outputs.RegistrySubscription? subscription)
+            Outputs.RegistryPropertiesSubscription? subscription)
         {
             CreatedAt = createdAt;
             Name = name;

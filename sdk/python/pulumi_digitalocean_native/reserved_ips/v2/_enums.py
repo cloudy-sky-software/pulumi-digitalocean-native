@@ -8,11 +8,14 @@ from enum import Enum
 
 __all__ = [
     'ActionStatus',
+    'DiskInfoType',
     'DropletStatus',
     'ImageDistribution',
     'ImageRegionsItem',
     'ImageStatus',
     'ImageType',
+    'ListReservedIPsQueryParamsSort',
+    'ListReservedIPsQueryParamsSortDirection',
     'NetworkV4Type',
     'NetworkV6Type',
     'ReservedIpActionTypeType',
@@ -27,6 +30,16 @@ class ActionStatus(_builtins.str, Enum):
     IN_PROGRESS = "in-progress"
     COMPLETED = "completed"
     ERRORED = "errored"
+
+
+@pulumi.type_token("digitalocean-native:reserved_ips/v2:DiskInfoType")
+class DiskInfoType(_builtins.str, Enum):
+    """
+    The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+    """
+    LOCAL = "local"
+    BOOT = "boot"
+    SCRATCH = "scratch"
 
 
 @pulumi.type_token("digitalocean-native:reserved_ips/v2:DropletStatus")
@@ -79,6 +92,7 @@ class ImageRegionsItem(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:reserved_ips/v2:ImageStatus")
@@ -104,6 +118,21 @@ class ImageType(_builtins.str, Enum):
     BACKUP = "backup"
     CUSTOM = "custom"
     ADMIN = "admin"
+
+
+@pulumi.type_token("digitalocean-native:reserved_ips/v2:ListReservedIPsQueryParamsSort")
+class ListReservedIPsQueryParamsSort(_builtins.str, Enum):
+    CREATED_AT = "created_at"
+    UPDATED_AT = "updated_at"
+    IP = "ip"
+    ID = "id"
+    DROPLET_ID = "droplet_id"
+
+
+@pulumi.type_token("digitalocean-native:reserved_ips/v2:ListReservedIPsQueryParamsSortDirection")
+class ListReservedIPsQueryParamsSortDirection(_builtins.str, Enum):
+    ASC = "asc"
+    DESC = "desc"
 
 
 @pulumi.type_token("digitalocean-native:reserved_ips/v2:NetworkV4Type")

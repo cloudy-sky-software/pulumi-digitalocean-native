@@ -44,22 +44,31 @@ export class DatabasesCluster extends pulumi.CustomResource {
         return obj['__pulumiType'] === DatabasesCluster.__pulumiType;
     }
 
+    /**
+     * Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+     */
+    declare public readonly autoscale: pulumi.Output<outputs.databases.v2.DatabaseClusterAutoscale | undefined>;
     declare public readonly backupRestore: pulumi.Output<outputs.databases.v2.DatabaseBackup | undefined>;
     declare public readonly connection: pulumi.Output<outputs.databases.v2.DatabaseClusterConnection | undefined>;
     /**
      * A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
      */
     declare public readonly createdAt: pulumi.Output<string | undefined>;
-    declare public /*out*/ readonly database: pulumi.Output<outputs.databases.v2.DatabaseCluster>;
+    declare public /*out*/ readonly database: pulumi.Output<outputs.databases.v2.DatabaseClusterRead>;
     /**
      * An array of strings containing the names of databases created in the database cluster.
      */
     declare public readonly dbNames: pulumi.Output<string[] | undefined>;
+    declare public readonly doSettings: pulumi.Output<outputs.databases.v2.DatabaseClusterDoSettings | undefined>;
     /**
-     * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+     * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
      */
     declare public readonly engine: pulumi.Output<enums.databases.v2.DatabaseClusterEngine | undefined>;
     declare public readonly maintenanceWindow: pulumi.Output<outputs.databases.v2.DatabaseClusterMaintenanceWindow | undefined>;
+    /**
+     * Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+     */
+    declare public readonly metricsEndpoints: pulumi.Output<outputs.databases.v2.DatabaseServiceEndpoint[] | undefined>;
     /**
      * A unique, human-readable name referring to a database cluster.
      */
@@ -70,11 +79,11 @@ export class DatabasesCluster extends pulumi.CustomResource {
     declare public readonly numNodes: pulumi.Output<number | undefined>;
     declare public readonly privateConnection: pulumi.Output<outputs.databases.v2.DatabaseClusterPrivateConnection | undefined>;
     /**
-     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
      */
     declare public readonly privateNetworkUuid: pulumi.Output<string | undefined>;
     /**
-     * The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+     * The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
      */
     declare public readonly projectId: pulumi.Output<string | undefined>;
     /**
@@ -87,6 +96,10 @@ export class DatabasesCluster extends pulumi.CustomResource {
     declare public readonly region: pulumi.Output<string | undefined>;
     declare public readonly rules: pulumi.Output<outputs.databases.v2.FirewallRule[] | undefined>;
     /**
+     * The connection details for Schema Registry.
+     */
+    declare public readonly schemaRegistryConnection: pulumi.Output<outputs.databases.v2.DatabaseClusterSchemaRegistryConnection | undefined>;
+    /**
      * A string representing the semantic version of the database engine in use for the cluster.
      */
     declare public readonly semanticVersion: pulumi.Output<string | undefined>;
@@ -94,14 +107,28 @@ export class DatabasesCluster extends pulumi.CustomResource {
      * The slug identifier representing the size of the nodes in the database cluster.
      */
     declare public readonly size: pulumi.Output<string | undefined>;
+    declare public readonly standbyConnection: pulumi.Output<outputs.databases.v2.DatabaseClusterStandbyConnection | undefined>;
+    declare public readonly standbyPrivateConnection: pulumi.Output<outputs.databases.v2.DatabaseClusterStandbyPrivateConnection | undefined>;
     /**
      * A string representing the current status of the database cluster.
      */
     declare public readonly status: pulumi.Output<enums.databases.v2.DatabaseClusterStatus | undefined>;
     /**
-     * An array of tags that have been applied to the database cluster.
+     * Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+     */
+    declare public readonly storageAutoscale: pulumi.Output<outputs.databases.v2.DatabaseClusterStorageAutoscale | undefined>;
+    /**
+     * Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+     */
+    declare public readonly storageSizeMib: pulumi.Output<number | undefined>;
+    /**
+     * An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
+    /**
+     * The connection details for OpenSearch dashboard.
+     */
+    declare public readonly uiConnection: pulumi.Output<outputs.databases.v2.DatabaseClusterUiConnection | undefined>;
     declare public readonly users: pulumi.Output<outputs.databases.v2.DatabaseUser[] | undefined>;
     /**
      * A string representing the version of the database engine in use for the cluster.
@@ -142,12 +169,15 @@ export class DatabasesCluster extends pulumi.CustomResource {
             if (args?.size === undefined && !opts.urn) {
                 throw new Error("Missing required property 'size'");
             }
+            resourceInputs["autoscale"] = args?.autoscale;
             resourceInputs["backupRestore"] = args?.backupRestore;
             resourceInputs["connection"] = args?.connection;
             resourceInputs["createdAt"] = args?.createdAt;
             resourceInputs["dbNames"] = args?.dbNames;
+            resourceInputs["doSettings"] = args?.doSettings;
             resourceInputs["engine"] = args?.engine;
             resourceInputs["maintenanceWindow"] = args?.maintenanceWindow;
+            resourceInputs["metricsEndpoints"] = args?.metricsEndpoints;
             resourceInputs["name"] = args?.name;
             resourceInputs["numNodes"] = args?.numNodes;
             resourceInputs["privateConnection"] = args?.privateConnection;
@@ -156,23 +186,32 @@ export class DatabasesCluster extends pulumi.CustomResource {
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["region"] = args?.region;
             resourceInputs["rules"] = args?.rules;
+            resourceInputs["schemaRegistryConnection"] = args?.schemaRegistryConnection;
             resourceInputs["semanticVersion"] = args?.semanticVersion;
             resourceInputs["size"] = args?.size;
+            resourceInputs["standbyConnection"] = args?.standbyConnection;
+            resourceInputs["standbyPrivateConnection"] = args?.standbyPrivateConnection;
             resourceInputs["status"] = args?.status;
+            resourceInputs["storageAutoscale"] = args?.storageAutoscale;
+            resourceInputs["storageSizeMib"] = args?.storageSizeMib;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["uiConnection"] = args?.uiConnection;
             resourceInputs["users"] = args?.users;
             resourceInputs["version"] = args?.version;
             resourceInputs["versionEndOfAvailability"] = args?.versionEndOfAvailability;
             resourceInputs["versionEndOfLife"] = args?.versionEndOfLife;
             resourceInputs["database"] = undefined /*out*/;
         } else {
+            resourceInputs["autoscale"] = undefined /*out*/;
             resourceInputs["backupRestore"] = undefined /*out*/;
             resourceInputs["connection"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["database"] = undefined /*out*/;
             resourceInputs["dbNames"] = undefined /*out*/;
+            resourceInputs["doSettings"] = undefined /*out*/;
             resourceInputs["engine"] = undefined /*out*/;
             resourceInputs["maintenanceWindow"] = undefined /*out*/;
+            resourceInputs["metricsEndpoints"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["numNodes"] = undefined /*out*/;
             resourceInputs["privateConnection"] = undefined /*out*/;
@@ -181,10 +220,16 @@ export class DatabasesCluster extends pulumi.CustomResource {
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["region"] = undefined /*out*/;
             resourceInputs["rules"] = undefined /*out*/;
+            resourceInputs["schemaRegistryConnection"] = undefined /*out*/;
             resourceInputs["semanticVersion"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
+            resourceInputs["standbyConnection"] = undefined /*out*/;
+            resourceInputs["standbyPrivateConnection"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
+            resourceInputs["storageAutoscale"] = undefined /*out*/;
+            resourceInputs["storageSizeMib"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
+            resourceInputs["uiConnection"] = undefined /*out*/;
             resourceInputs["users"] = undefined /*out*/;
             resourceInputs["version"] = undefined /*out*/;
             resourceInputs["versionEndOfAvailability"] = undefined /*out*/;
@@ -199,6 +244,10 @@ export class DatabasesCluster extends pulumi.CustomResource {
  * The set of arguments for constructing a DatabasesCluster resource.
  */
 export interface DatabasesClusterArgs {
+    /**
+     * Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+     */
+    autoscale?: pulumi.Input<inputs.databases.v2.DatabaseClusterAutoscaleArgs | undefined>;
     backupRestore?: pulumi.Input<inputs.databases.v2.DatabaseBackupArgs | undefined>;
     connection?: pulumi.Input<inputs.databases.v2.DatabaseClusterConnectionArgs | undefined>;
     /**
@@ -209,11 +258,16 @@ export interface DatabasesClusterArgs {
      * An array of strings containing the names of databases created in the database cluster.
      */
     dbNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    doSettings?: pulumi.Input<inputs.databases.v2.DatabaseClusterDoSettingsArgs | undefined>;
     /**
-     * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+     * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
      */
     engine: pulumi.Input<enums.databases.v2.DatabaseClusterEngine>;
     maintenanceWindow?: pulumi.Input<inputs.databases.v2.DatabaseClusterMaintenanceWindowArgs | undefined>;
+    /**
+     * Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+     */
+    metricsEndpoints?: pulumi.Input<pulumi.Input<inputs.databases.v2.DatabaseServiceEndpointArgs>[] | undefined>;
     /**
      * A unique, human-readable name referring to a database cluster.
      */
@@ -224,11 +278,11 @@ export interface DatabasesClusterArgs {
     numNodes: pulumi.Input<number>;
     privateConnection?: pulumi.Input<inputs.databases.v2.DatabaseClusterPrivateConnectionArgs | undefined>;
     /**
-     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+     * A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
      */
     privateNetworkUuid?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+     * The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
@@ -241,6 +295,10 @@ export interface DatabasesClusterArgs {
     region: pulumi.Input<string>;
     rules?: pulumi.Input<pulumi.Input<inputs.databases.v2.FirewallRuleArgs>[] | undefined>;
     /**
+     * The connection details for Schema Registry.
+     */
+    schemaRegistryConnection?: pulumi.Input<inputs.databases.v2.DatabaseClusterSchemaRegistryConnectionArgs | undefined>;
+    /**
      * A string representing the semantic version of the database engine in use for the cluster.
      */
     semanticVersion?: pulumi.Input<string | undefined>;
@@ -248,14 +306,28 @@ export interface DatabasesClusterArgs {
      * The slug identifier representing the size of the nodes in the database cluster.
      */
     size: pulumi.Input<string>;
+    standbyConnection?: pulumi.Input<inputs.databases.v2.DatabaseClusterStandbyConnectionArgs | undefined>;
+    standbyPrivateConnection?: pulumi.Input<inputs.databases.v2.DatabaseClusterStandbyPrivateConnectionArgs | undefined>;
     /**
      * A string representing the current status of the database cluster.
      */
     status?: pulumi.Input<enums.databases.v2.DatabaseClusterStatus | undefined>;
     /**
-     * An array of tags that have been applied to the database cluster.
+     * Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+     */
+    storageAutoscale?: pulumi.Input<inputs.databases.v2.DatabaseClusterStorageAutoscaleArgs | undefined>;
+    /**
+     * Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+     */
+    storageSizeMib?: pulumi.Input<number | undefined>;
+    /**
+     * An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The connection details for OpenSearch dashboard.
+     */
+    uiConnection?: pulumi.Input<inputs.databases.v2.DatabaseClusterUiConnectionArgs | undefined>;
     users?: pulumi.Input<pulumi.Input<inputs.databases.v2.DatabaseUserArgs>[] | undefined>;
     /**
      * A string representing the version of the database engine in use for the cluster.

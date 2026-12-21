@@ -29,6 +29,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.Inputs
         public Input<Inputs.FirewallDeleteQueryParamsArgs>? Delete { get; set; }
 
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        [Input("put")]
+        public Input<Inputs.FirewallPutQueryParamsArgs>? Put { get; set; }
+
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         [Input("read")]

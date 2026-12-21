@@ -31,6 +31,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Output("size")]
         public Output<string> Size { get; private set; } = null!;
 
+        /// <summary>
+        /// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        /// </summary>
+        [Output("storageSizeMib")]
+        public Output<int?> StorageSizeMib { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a DatabasesClusterSize resource with the given unique name, arguments, and options.
@@ -100,6 +106,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         /// </summary>
         [Input("size", required: true)]
         public Input<string> Size { get; set; } = null!;
+
+        /// <summary>
+        /// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        /// </summary>
+        [Input("storageSizeMib")]
+        public Input<int>? StorageSizeMib { get; set; }
 
         public DatabasesClusterSizeArgs()
         {

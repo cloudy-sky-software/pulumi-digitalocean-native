@@ -411,7 +411,7 @@ type Region struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -446,7 +446,7 @@ func (o RegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Region) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Region) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }

@@ -23,7 +23,7 @@ export interface GetMonitoringDropletFilesystemSizeMetricArgs {
 
 export interface GetMonitoringDropletFilesystemSizeMetricResult {
     readonly data: outputs.monitoring.v2.MetricsData;
-    readonly status: enums.monitoring.v2.MetricsStatus;
+    readonly status: enums.monitoring.v2.Metrics2Status;
 }
 export function getMonitoringDropletFilesystemSizeMetricOutput(args: GetMonitoringDropletFilesystemSizeMetricOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMonitoringDropletFilesystemSizeMetricResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

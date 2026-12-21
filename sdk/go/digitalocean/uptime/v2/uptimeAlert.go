@@ -22,7 +22,7 @@ type UptimeAlert struct {
 	// The notification settings for a trigger alert.
 	Notifications NotificationOutput `pulumi:"notifications"`
 	// Period of time the threshold must be exceeded to trigger the alert.
-	Period AlertUpdatablePeriodPtrOutput `pulumi:"period"`
+	Period AlertUpdatablePeriodOutput `pulumi:"period"`
 	// Query params to send with the API requests for this resource.
 	QueryParams UptimeAlertQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert type.
@@ -172,8 +172,8 @@ func (o UptimeAlertOutput) Notifications() NotificationOutput {
 }
 
 // Period of time the threshold must be exceeded to trigger the alert.
-func (o UptimeAlertOutput) Period() AlertUpdatablePeriodPtrOutput {
-	return o.ApplyT(func(v *UptimeAlert) AlertUpdatablePeriodPtrOutput { return v.Period }).(AlertUpdatablePeriodPtrOutput)
+func (o UptimeAlertOutput) Period() AlertUpdatablePeriodOutput {
+	return o.ApplyT(func(v *UptimeAlert) AlertUpdatablePeriodOutput { return v.Period }).(AlertUpdatablePeriodOutput)
 }
 
 // Query params to send with the API requests for this resource.

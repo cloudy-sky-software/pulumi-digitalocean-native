@@ -15,6 +15,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     public sealed class AppWorkerSpec
     {
         /// <summary>
+        /// Configuration for automatically scaling this component based on metrics.
+        /// </summary>
+        public readonly Outputs.AppAutoscalingSpec? Autoscaling;
+        public readonly Outputs.AppsBitbucketSourceSpec? Bitbucket;
+        /// <summary>
         /// An optional build command to run while building this component from source.
         /// </summary>
         public readonly string? BuildCommand;
@@ -23,7 +28,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// </summary>
         public readonly string? DockerfilePath;
         /// <summary>
-        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         /// </summary>
         public readonly string? EnvironmentSlug;
         /// <summary>
@@ -35,14 +40,22 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         public readonly Outputs.AppsGitlabSourceSpec? Gitlab;
         public readonly Outputs.AppsImageSourceSpec? Image;
         /// <summary>
-        /// The amount of instances that this component should be scaled to. Default: 1
+        /// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        /// </summary>
+        public readonly Outputs.AppInsightsSpec? Insights;
+        /// <summary>
+        /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         /// </summary>
         public readonly int? InstanceCount;
         /// <summary>
-        /// The instance size to use for this component. Default: `basic-xxs`
+        /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         /// </summary>
-        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug? InstanceSizeSlug;
-        public readonly Outputs.AppLogDestinationDefinition? LogDestinations;
+        public readonly string? InstanceSizeSlug;
+        public readonly Outputs.AppHealthCheckSpec? LivenessHealthCheck;
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppLogDestinationDefinition> LogDestinations;
         /// <summary>
         /// The name. Must be unique across all components within the same app.
         /// </summary>
@@ -55,9 +68,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         /// </summary>
         public readonly string? SourceDir;
+        public readonly Outputs.AppWorkerSpecTermination? Termination;
 
         [OutputConstructor]
         private AppWorkerSpec(
+            Outputs.AppAutoscalingSpec? autoscaling,
+
+            Outputs.AppsBitbucketSourceSpec? bitbucket,
+
             string? buildCommand,
 
             string? dockerfilePath,
@@ -74,18 +92,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             Outputs.AppsImageSourceSpec? image,
 
+            Outputs.AppInsightsSpec? insights,
+
             int? instanceCount,
 
-            CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug,
+            string? instanceSizeSlug,
 
-            Outputs.AppLogDestinationDefinition? logDestinations,
+            Outputs.AppHealthCheckSpec? livenessHealthCheck,
+
+            ImmutableArray<Outputs.AppLogDestinationDefinition> logDestinations,
 
             string? name,
 
             string? runCommand,
 
-            string? sourceDir)
+            string? sourceDir,
+
+            Outputs.AppWorkerSpecTermination? termination)
         {
+            Autoscaling = autoscaling;
+            Bitbucket = bitbucket;
             BuildCommand = buildCommand;
             DockerfilePath = dockerfilePath;
             EnvironmentSlug = environmentSlug;
@@ -94,12 +120,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
             Github = github;
             Gitlab = gitlab;
             Image = image;
+            Insights = insights;
             InstanceCount = instanceCount;
             InstanceSizeSlug = instanceSizeSlug;
+            LivenessHealthCheck = livenessHealthCheck;
             LogDestinations = logDestinations;
             Name = name;
             RunCommand = runCommand;
             SourceDir = sourceDir;
+            Termination = termination;
         }
     }
 }

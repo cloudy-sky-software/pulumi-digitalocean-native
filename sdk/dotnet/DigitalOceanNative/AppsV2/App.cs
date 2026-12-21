@@ -21,6 +21,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
 
         /// <summary>
         /// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+        /// &lt;br&gt;&lt;br&gt;Requires `project:assign_resource` and `project:update` scopes.
         /// </summary>
         [Output("projectId")]
         public Output<string?> ProjectId { get; private set; } = null!;
@@ -85,6 +86,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
     {
         /// <summary>
         /// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+        /// &lt;br&gt;&lt;br&gt;Requires `project:assign_resource` and `project:update` scopes.
         /// </summary>
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }

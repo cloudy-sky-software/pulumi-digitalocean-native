@@ -27,7 +27,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
         /// </summary>
         public readonly string? ProjectId;
         public readonly Outputs.Region? Region;
-        public readonly Outputs.ActionRegionSlug? RegionSlug;
+        /// <summary>
+        /// A human-readable string that is used as a unique identifier for each region.
+        /// </summary>
+        public readonly string? RegionSlug;
         /// <summary>
         /// A unique identifier for the resource that the action is associated with.
         /// </summary>
@@ -59,7 +62,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2.Outputs
 
             Outputs.Region? region,
 
-            Outputs.ActionRegionSlug? regionSlug,
+            string? regionSlug,
 
             int? resourceId,
 

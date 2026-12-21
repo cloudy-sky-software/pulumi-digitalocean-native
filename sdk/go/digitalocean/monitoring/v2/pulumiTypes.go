@@ -319,6 +319,149 @@ func (o AlertsPtrOutput) Slack() SlackDetailsArrayOutput {
 	}).(SlackDetailsArrayOutput)
 }
 
+type DestinationOmitCredentials struct {
+	// OpenSearch destination configuration with `credentials` omitted.
+	Config *OpensearchConfigOmitCredentials `pulumi:"config"`
+	// A unique identifier for a destination.
+	Id *string `pulumi:"id"`
+	// destination name
+	Name *string `pulumi:"name"`
+	// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+	// cluster or `opensearch_ext` for an externally managed one.
+	Type *DestinationOmitCredentialsType `pulumi:"type"`
+}
+
+// Defaults sets the appropriate defaults for DestinationOmitCredentials
+func (val *DestinationOmitCredentials) Defaults() *DestinationOmitCredentials {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Config = tmp.Config.Defaults()
+
+	return &tmp
+}
+
+type DestinationOmitCredentialsOutput struct{ *pulumi.OutputState }
+
+func (DestinationOmitCredentialsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DestinationOmitCredentials)(nil)).Elem()
+}
+
+func (o DestinationOmitCredentialsOutput) ToDestinationOmitCredentialsOutput() DestinationOmitCredentialsOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsOutput) ToDestinationOmitCredentialsOutputWithContext(ctx context.Context) DestinationOmitCredentialsOutput {
+	return o
+}
+
+// OpenSearch destination configuration with `credentials` omitted.
+func (o DestinationOmitCredentialsOutput) Config() OpensearchConfigOmitCredentialsPtrOutput {
+	return o.ApplyT(func(v DestinationOmitCredentials) *OpensearchConfigOmitCredentials { return v.Config }).(OpensearchConfigOmitCredentialsPtrOutput)
+}
+
+// A unique identifier for a destination.
+func (o DestinationOmitCredentialsOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DestinationOmitCredentials) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// destination name
+func (o DestinationOmitCredentialsOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DestinationOmitCredentials) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+// cluster or `opensearch_ext` for an externally managed one.
+func (o DestinationOmitCredentialsOutput) Type() DestinationOmitCredentialsTypePtrOutput {
+	return o.ApplyT(func(v DestinationOmitCredentials) *DestinationOmitCredentialsType { return v.Type }).(DestinationOmitCredentialsTypePtrOutput)
+}
+
+type DestinationOmitCredentialsPtrOutput struct{ *pulumi.OutputState }
+
+func (DestinationOmitCredentialsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DestinationOmitCredentials)(nil)).Elem()
+}
+
+func (o DestinationOmitCredentialsPtrOutput) ToDestinationOmitCredentialsPtrOutput() DestinationOmitCredentialsPtrOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsPtrOutput) ToDestinationOmitCredentialsPtrOutputWithContext(ctx context.Context) DestinationOmitCredentialsPtrOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsPtrOutput) Elem() DestinationOmitCredentialsOutput {
+	return o.ApplyT(func(v *DestinationOmitCredentials) DestinationOmitCredentials {
+		if v != nil {
+			return *v
+		}
+		var ret DestinationOmitCredentials
+		return ret
+	}).(DestinationOmitCredentialsOutput)
+}
+
+// OpenSearch destination configuration with `credentials` omitted.
+func (o DestinationOmitCredentialsPtrOutput) Config() OpensearchConfigOmitCredentialsPtrOutput {
+	return o.ApplyT(func(v *DestinationOmitCredentials) *OpensearchConfigOmitCredentials {
+		if v == nil {
+			return nil
+		}
+		return v.Config
+	}).(OpensearchConfigOmitCredentialsPtrOutput)
+}
+
+// A unique identifier for a destination.
+func (o DestinationOmitCredentialsPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DestinationOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// destination name
+func (o DestinationOmitCredentialsPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DestinationOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+// cluster or `opensearch_ext` for an externally managed one.
+func (o DestinationOmitCredentialsPtrOutput) Type() DestinationOmitCredentialsTypePtrOutput {
+	return o.ApplyT(func(v *DestinationOmitCredentials) *DestinationOmitCredentialsType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(DestinationOmitCredentialsTypePtrOutput)
+}
+
+type DestinationOmitCredentialsArrayOutput struct{ *pulumi.OutputState }
+
+func (DestinationOmitCredentialsArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DestinationOmitCredentials)(nil)).Elem()
+}
+
+func (o DestinationOmitCredentialsArrayOutput) ToDestinationOmitCredentialsArrayOutput() DestinationOmitCredentialsArrayOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsArrayOutput) ToDestinationOmitCredentialsArrayOutputWithContext(ctx context.Context) DestinationOmitCredentialsArrayOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsArrayOutput) Index(i pulumi.IntInput) DestinationOmitCredentialsOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DestinationOmitCredentials {
+		return vs[0].([]DestinationOmitCredentials)[vs[1].(int)]
+	}).(DestinationOmitCredentialsOutput)
+}
+
 type GetMonitoringAlertPolicyProperties struct {
 	Policy *AlertPolicy `pulumi:"policy"`
 }
@@ -464,18 +607,1974 @@ func (o GetMonitoringAlertPolicyQueryParamsPtrOutput) AdditionalParams() pulumi.
 }
 
 // Query params for the API request.
+type GetMonitoringAppCPUPercentageMetricQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The app component name.
+	AppComponent *string `pulumi:"appComponent"`
+	// The app UUID.
+	AppId string `pulumi:"appId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringAppCPUPercentageMetricQueryParamsInput is an input type that accepts GetMonitoringAppCPUPercentageMetricQueryParamsArgs and GetMonitoringAppCPUPercentageMetricQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringAppCPUPercentageMetricQueryParamsInput` via:
+//
+//	GetMonitoringAppCPUPercentageMetricQueryParamsArgs{...}
+type GetMonitoringAppCPUPercentageMetricQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringAppCPUPercentageMetricQueryParamsOutput() GetMonitoringAppCPUPercentageMetricQueryParamsOutput
+	ToGetMonitoringAppCPUPercentageMetricQueryParamsOutputWithContext(context.Context) GetMonitoringAppCPUPercentageMetricQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringAppCPUPercentageMetricQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The app component name.
+	AppComponent pulumi.StringPtrInput `pulumi:"appComponent"`
+	// The app UUID.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringAppCPUPercentageMetricQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringAppCPUPercentageMetricQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringAppCPUPercentageMetricQueryParamsArgs) ToGetMonitoringAppCPUPercentageMetricQueryParamsOutput() GetMonitoringAppCPUPercentageMetricQueryParamsOutput {
+	return i.ToGetMonitoringAppCPUPercentageMetricQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringAppCPUPercentageMetricQueryParamsArgs) ToGetMonitoringAppCPUPercentageMetricQueryParamsOutputWithContext(ctx context.Context) GetMonitoringAppCPUPercentageMetricQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringAppCPUPercentageMetricQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringAppCPUPercentageMetricQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringAppCPUPercentageMetricQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringAppCPUPercentageMetricQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) ToGetMonitoringAppCPUPercentageMetricQueryParamsOutput() GetMonitoringAppCPUPercentageMetricQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) ToGetMonitoringAppCPUPercentageMetricQueryParamsOutputWithContext(ctx context.Context) GetMonitoringAppCPUPercentageMetricQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringAppCPUPercentageMetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The app component name.
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) AppComponent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMonitoringAppCPUPercentageMetricQueryParams) *string { return v.AppComponent }).(pulumi.StringPtrOutput)
+}
+
+// The app UUID.
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppCPUPercentageMetricQueryParams) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppCPUPercentageMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringAppCPUPercentageMetricQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppCPUPercentageMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringAppMemoryPercentageMetricQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The app component name.
+	AppComponent *string `pulumi:"appComponent"`
+	// The app UUID.
+	AppId string `pulumi:"appId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringAppMemoryPercentageMetricQueryParamsInput is an input type that accepts GetMonitoringAppMemoryPercentageMetricQueryParamsArgs and GetMonitoringAppMemoryPercentageMetricQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringAppMemoryPercentageMetricQueryParamsInput` via:
+//
+//	GetMonitoringAppMemoryPercentageMetricQueryParamsArgs{...}
+type GetMonitoringAppMemoryPercentageMetricQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutput() GetMonitoringAppMemoryPercentageMetricQueryParamsOutput
+	ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutputWithContext(context.Context) GetMonitoringAppMemoryPercentageMetricQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringAppMemoryPercentageMetricQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The app component name.
+	AppComponent pulumi.StringPtrInput `pulumi:"appComponent"`
+	// The app UUID.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringAppMemoryPercentageMetricQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringAppMemoryPercentageMetricQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringAppMemoryPercentageMetricQueryParamsArgs) ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutput() GetMonitoringAppMemoryPercentageMetricQueryParamsOutput {
+	return i.ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringAppMemoryPercentageMetricQueryParamsArgs) ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutputWithContext(ctx context.Context) GetMonitoringAppMemoryPercentageMetricQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringAppMemoryPercentageMetricQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringAppMemoryPercentageMetricQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringAppMemoryPercentageMetricQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutput() GetMonitoringAppMemoryPercentageMetricQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) ToGetMonitoringAppMemoryPercentageMetricQueryParamsOutputWithContext(ctx context.Context) GetMonitoringAppMemoryPercentageMetricQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringAppMemoryPercentageMetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The app component name.
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) AppComponent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMonitoringAppMemoryPercentageMetricQueryParams) *string { return v.AppComponent }).(pulumi.StringPtrOutput)
+}
+
+// The app UUID.
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppMemoryPercentageMetricQueryParams) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppMemoryPercentageMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringAppMemoryPercentageMetricQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppMemoryPercentageMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringAppRestartCountMetricsYmlQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The app component name.
+	AppComponent *string `pulumi:"appComponent"`
+	// The app UUID.
+	AppId string `pulumi:"appId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringAppRestartCountMetricsYmlQueryParamsInput is an input type that accepts GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs and GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringAppRestartCountMetricsYmlQueryParamsInput` via:
+//
+//	GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs{...}
+type GetMonitoringAppRestartCountMetricsYmlQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutput() GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput
+	ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutputWithContext(context.Context) GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The app component name.
+	AppComponent pulumi.StringPtrInput `pulumi:"appComponent"`
+	// The app UUID.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringAppRestartCountMetricsYmlQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs) ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutput() GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput {
+	return i.ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs) ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutputWithContext(ctx context.Context) GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringAppRestartCountMetricsYmlQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutput() GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) ToGetMonitoringAppRestartCountMetricsYmlQueryParamsOutputWithContext(ctx context.Context) GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringAppRestartCountMetricsYmlQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The app component name.
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) AppComponent() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMonitoringAppRestartCountMetricsYmlQueryParams) *string { return v.AppComponent }).(pulumi.StringPtrOutput)
+}
+
+// The app UUID.
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppRestartCountMetricsYmlQueryParams) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppRestartCountMetricsYmlQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringAppRestartCountMetricsYmlQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlCpuUsageQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg, max, or min).
+	Aggregate GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlCpuUsageQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs and GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlCpuUsageQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg, max, or min).
+	Aggregate GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateInput `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlCpuUsageQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Aggregation over the time range (avg, max, or min).
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) Aggregate() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlCpuUsageQueryParams) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate {
+		return v.Aggregate
+	}).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlCpuUsageQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlCpuUsageQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlCpuUsageQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlDiskUsageQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg, max, or min).
+	Aggregate GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlDiskUsageQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs and GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlDiskUsageQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg, max, or min).
+	Aggregate GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateInput `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlDiskUsageQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Aggregation over the time range (avg, max, or min).
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) Aggregate() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlDiskUsageQueryParams) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate {
+		return v.Aggregate
+	}).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlDiskUsageQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlDiskUsageQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlDiskUsageQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs and GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput() GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs) ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput() GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs) ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput() GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) ToGetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlLoadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg or max).
+	Aggregate GetMonitoringDatabaseMysqlLoadQueryParamsAggregate `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
+	Metric GetMonitoringDatabaseMysqlLoadQueryParamsMetric `pulumi:"metric"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlLoadQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlLoadQueryParamsArgs and GetMonitoringDatabaseMysqlLoadQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlLoadQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlLoadQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlLoadQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsOutput() GetMonitoringDatabaseMysqlLoadQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlLoadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg or max).
+	Aggregate GetMonitoringDatabaseMysqlLoadQueryParamsAggregateInput `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
+	Metric GetMonitoringDatabaseMysqlLoadQueryParamsMetricInput `pulumi:"metric"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlLoadQueryParamsArgs) ToGetMonitoringDatabaseMysqlLoadQueryParamsOutput() GetMonitoringDatabaseMysqlLoadQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlLoadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlLoadQueryParamsArgs) ToGetMonitoringDatabaseMysqlLoadQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlLoadQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlLoadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsOutput() GetMonitoringDatabaseMysqlLoadQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlLoadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Aggregation over the time range (avg or max).
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) Aggregate() GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlLoadQueryParams) GetMonitoringDatabaseMysqlLoadQueryParamsAggregate {
+		return v.Aggregate
+	}).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlLoadQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlLoadQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) Metric() GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlLoadQueryParams) GetMonitoringDatabaseMysqlLoadQueryParamsMetric {
+		return v.Metric
+	}).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlLoadQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg, max, or min).
+	Aggregate GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlMemoryUsageQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs and GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlMemoryUsageQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Aggregation over the time range (avg, max, or min).
+	Aggregate GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateInput `pulumi:"aggregate"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlMemoryUsageQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Aggregation over the time range (avg, max, or min).
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) Aggregate() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlMemoryUsageQueryParams) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate {
+		return v.Aggregate
+	}).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlMemoryUsageQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlMemoryUsageQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlMemoryUsageQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlOpRateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// Operation type (select, insert, update, or delete).
+	Metric GetMonitoringDatabaseMysqlOpRateQueryParamsMetric `pulumi:"metric"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlOpRateQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlOpRateQueryParamsArgs and GetMonitoringDatabaseMysqlOpRateQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlOpRateQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlOpRateQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlOpRateQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlOpRateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// Operation type (select, insert, update, or delete).
+	Metric GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInput `pulumi:"metric"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlOpRateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlOpRateQueryParamsArgs) ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlOpRateQueryParamsArgs) ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlOpRateQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlOpRateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlOpRateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlOpRateQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlOpRateQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Operation type (select, insert, update, or delete).
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) Metric() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlOpRateQueryParams) GetMonitoringDatabaseMysqlOpRateQueryParamsMetric {
+		return v.Metric
+	}).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlOpRateQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// Table I/O operation (insert, fetch, update, or delete).
+	Metric GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric `pulumi:"metric"`
+	// The schema (database) name.
+	Schema string `pulumi:"schema"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs and GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// Table I/O operation (insert, fetch, update, or delete).
+	Metric GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInput `pulumi:"metric"`
+	// The schema (database) name.
+	Schema pulumi.StringInput `pulumi:"schema"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaLatencyQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaLatencyQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaLatencyQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Table I/O operation (insert, fetch, update, or delete).
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) Metric() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaLatencyQueryParams) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric {
+		return v.Metric
+	}).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput)
+}
+
+// The schema (database) name.
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) Schema() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaLatencyQueryParams) string { return v.Schema }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaLatencyQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// Table I/O operation (insert, fetch, update, or delete).
+	Metric GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric `pulumi:"metric"`
+	// The schema (database) name.
+	Schema string `pulumi:"schema"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs and GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// Table I/O operation (insert, fetch, update, or delete).
+	Metric GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInput `pulumi:"metric"`
+	// The schema (database) name.
+	Schema pulumi.StringInput `pulumi:"schema"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaThroughputQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaThroughputQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaThroughputQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Table I/O operation (insert, fetch, update, or delete).
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) Metric() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaThroughputQueryParams) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric {
+		return v.Metric
+	}).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput)
+}
+
+// The schema (database) name.
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) Schema() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaThroughputQueryParams) string { return v.Schema }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlSchemaThroughputQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsActiveQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlThreadsActiveQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs and GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlThreadsActiveQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlThreadsActiveQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsActiveQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs) ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs) ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsActiveQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) ToGetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsActiveQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsActiveQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsActiveQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsActiveQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsConnectedQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs and GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsConnectedQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs) ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs) ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsConnectedQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) ToGetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsConnectedQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsConnectedQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsConnectedQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsConnectedQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId string `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsInput is an input type that accepts GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs and GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsInput` via:
+//
+//	GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs{...}
+type GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput
+	ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutputWithContext(context.Context) GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The DBaaS cluster UUID (database ID).
+	DbId pulumi.StringInput `pulumi:"dbId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs) ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput {
+	return i.ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs) ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput() GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) ToGetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The DBaaS cluster UUID (database ID).
+func (o GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) DbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams) string { return v.DbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type GetMonitoringDestinationProperties struct {
+	Destination *DestinationOmitCredentials `pulumi:"destination"`
+}
+
+// Defaults sets the appropriate defaults for GetMonitoringDestinationProperties
+func (val *GetMonitoringDestinationProperties) Defaults() *GetMonitoringDestinationProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Destination = tmp.Destination.Defaults()
+
+	return &tmp
+}
+
+// Query params for the API request.
+type GetMonitoringDestinationQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetMonitoringDestinationQueryParamsInput is an input type that accepts GetMonitoringDestinationQueryParamsArgs and GetMonitoringDestinationQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDestinationQueryParamsInput` via:
+//
+//	GetMonitoringDestinationQueryParamsArgs{...}
+type GetMonitoringDestinationQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDestinationQueryParamsOutput() GetMonitoringDestinationQueryParamsOutput
+	ToGetMonitoringDestinationQueryParamsOutputWithContext(context.Context) GetMonitoringDestinationQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDestinationQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetMonitoringDestinationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDestinationQueryParamsArgs) ToGetMonitoringDestinationQueryParamsOutput() GetMonitoringDestinationQueryParamsOutput {
+	return i.ToGetMonitoringDestinationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDestinationQueryParamsArgs) ToGetMonitoringDestinationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDestinationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDestinationQueryParamsOutput)
+}
+
+func (i GetMonitoringDestinationQueryParamsArgs) ToGetMonitoringDestinationQueryParamsPtrOutput() GetMonitoringDestinationQueryParamsPtrOutput {
+	return i.ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDestinationQueryParamsArgs) ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringDestinationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDestinationQueryParamsOutput).ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetMonitoringDestinationQueryParamsPtrInput is an input type that accepts GetMonitoringDestinationQueryParamsArgs, GetMonitoringDestinationQueryParamsPtr and GetMonitoringDestinationQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetMonitoringDestinationQueryParamsPtrInput` via:
+//
+//	        GetMonitoringDestinationQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetMonitoringDestinationQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDestinationQueryParamsPtrOutput() GetMonitoringDestinationQueryParamsPtrOutput
+	ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(context.Context) GetMonitoringDestinationQueryParamsPtrOutput
+}
+
+type getMonitoringDestinationQueryParamsPtrType GetMonitoringDestinationQueryParamsArgs
+
+func GetMonitoringDestinationQueryParamsPtr(v *GetMonitoringDestinationQueryParamsArgs) GetMonitoringDestinationQueryParamsPtrInput {
+	return (*getMonitoringDestinationQueryParamsPtrType)(v)
+}
+
+func (*getMonitoringDestinationQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (i *getMonitoringDestinationQueryParamsPtrType) ToGetMonitoringDestinationQueryParamsPtrOutput() GetMonitoringDestinationQueryParamsPtrOutput {
+	return i.ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getMonitoringDestinationQueryParamsPtrType) ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringDestinationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDestinationQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDestinationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDestinationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDestinationQueryParamsOutput) ToGetMonitoringDestinationQueryParamsOutput() GetMonitoringDestinationQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDestinationQueryParamsOutput) ToGetMonitoringDestinationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDestinationQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDestinationQueryParamsOutput) ToGetMonitoringDestinationQueryParamsPtrOutput() GetMonitoringDestinationQueryParamsPtrOutput {
+	return o.ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDestinationQueryParamsOutput) ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringDestinationQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDestinationQueryParams) *GetMonitoringDestinationQueryParams {
+		return &v
+	}).(GetMonitoringDestinationQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDestinationQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDestinationQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetMonitoringDestinationQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDestinationQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDestinationQueryParamsPtrOutput) ToGetMonitoringDestinationQueryParamsPtrOutput() GetMonitoringDestinationQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDestinationQueryParamsPtrOutput) ToGetMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringDestinationQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDestinationQueryParamsPtrOutput) Elem() GetMonitoringDestinationQueryParamsOutput {
+	return o.ApplyT(func(v *GetMonitoringDestinationQueryParams) GetMonitoringDestinationQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDestinationQueryParams
+		return ret
+	}).(GetMonitoringDestinationQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDestinationQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetMonitoringDestinationQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId string `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsInput is an input type that accepts GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs and GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsInput` via:
+//
+//	GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs{...}
+type GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput
+	ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutputWithContext(context.Context) GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId pulumi.StringInput `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs) ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput {
+	return i.ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs) ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) ToGetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique identifier for an autoscale pool.
+func (o GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) AutoscalePoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams) string {
+		return v.AutoscalePoolId
+	}).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentInstanceQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId string `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsInput is an input type that accepts GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs and GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsInput` via:
+//
+//	GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs{...}
+type GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput
+	ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutputWithContext(context.Context) GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId pulumi.StringInput `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentInstanceQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs) ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput {
+	return i.ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs) ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentInstanceQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) ToGetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentInstanceQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique identifier for an autoscale pool.
+func (o GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) AutoscalePoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentInstanceQueryParams) string { return v.AutoscalePoolId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentInstanceQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentInstanceQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId string `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsInput is an input type that accepts GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs and GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsInput` via:
+//
+//	GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs{...}
+type GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput
+	ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutputWithContext(context.Context) GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId pulumi.StringInput `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs) ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput {
+	return i.ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs) ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) ToGetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique identifier for an autoscale pool.
+func (o GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) AutoscalePoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams) string {
+		return v.AutoscalePoolId
+	}).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId string `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsInput is an input type that accepts GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs and GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsInput` via:
+//
+//	GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs{...}
+type GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput
+	ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutputWithContext(context.Context) GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId pulumi.StringInput `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs) ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput {
+	return i.ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs) ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) ToGetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique identifier for an autoscale pool.
+func (o GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) AutoscalePoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams) string { return v.AutoscalePoolId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarInstanceQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId string `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDropletAutoscaleTarInstanceQueryParamsInput is an input type that accepts GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs and GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDropletAutoscaleTarInstanceQueryParamsInput` via:
+//
+//	GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs{...}
+type GetMonitoringDropletAutoscaleTarInstanceQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput() GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput
+	ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutputWithContext(context.Context) GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId pulumi.StringInput `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleTarInstanceQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs) ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput() GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput {
+	return i.ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs) ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleTarInstanceQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput() GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) ToGetMonitoringDropletAutoscaleTarInstanceQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarInstanceQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique identifier for an autoscale pool.
+func (o GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) AutoscalePoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarInstanceQueryParams) string { return v.AutoscalePoolId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarInstanceQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarInstanceQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId string `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsInput is an input type that accepts GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs and GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsInput` via:
+//
+//	GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs{...}
+type GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput
+	ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutputWithContext(context.Context) GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique identifier for an autoscale pool.
+	AutoscalePoolId pulumi.StringInput `pulumi:"autoscalePoolId"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs) ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput {
+	return i.ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs) ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput() GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) ToGetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique identifier for an autoscale pool.
+func (o GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) AutoscalePoolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams) string { return v.AutoscalePoolId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
 type GetMonitoringDropletBandwidthMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 	// The traffic direction.
 	Direction GetMonitoringDropletBandwidthMetricQueryParamsDirection `pulumi:"direction"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
 	// The network interface.
 	Interface GetMonitoringDropletBandwidthMetricQueryParamsInterface `pulumi:"interface"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -496,13 +2595,13 @@ type GetMonitoringDropletBandwidthMetricQueryParamsArgs struct {
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 	// The traffic direction.
 	Direction GetMonitoringDropletBandwidthMetricQueryParamsDirectionInput `pulumi:"direction"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
 	// The network interface.
 	Interface GetMonitoringDropletBandwidthMetricQueryParamsInterfaceInput `pulumi:"interface"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -545,7 +2644,7 @@ func (o GetMonitoringDropletBandwidthMetricQueryParamsOutput) Direction() GetMon
 	}).(GetMonitoringDropletBandwidthMetricQueryParamsDirectionOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletBandwidthMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletBandwidthMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -562,7 +2661,7 @@ func (o GetMonitoringDropletBandwidthMetricQueryParamsOutput) Interface() GetMon
 	}).(GetMonitoringDropletBandwidthMetricQueryParamsInterfaceOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletBandwidthMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletBandwidthMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -571,11 +2670,11 @@ func (o GetMonitoringDropletBandwidthMetricQueryParamsOutput) Start() pulumi.Str
 type GetMonitoringDropletCpuMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -594,11 +2693,11 @@ type GetMonitoringDropletCpuMetricQueryParamsInput interface {
 type GetMonitoringDropletCpuMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -634,7 +2733,7 @@ func (o GetMonitoringDropletCpuMetricQueryParamsOutput) AdditionalParams() pulum
 	return o.ApplyT(func(v GetMonitoringDropletCpuMetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletCpuMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletCpuMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -644,7 +2743,7 @@ func (o GetMonitoringDropletCpuMetricQueryParamsOutput) HostId() pulumi.StringOu
 	return o.ApplyT(func(v GetMonitoringDropletCpuMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletCpuMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletCpuMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -653,11 +2752,11 @@ func (o GetMonitoringDropletCpuMetricQueryParamsOutput) Start() pulumi.StringOut
 type GetMonitoringDropletFilesystemFreeMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -676,11 +2775,11 @@ type GetMonitoringDropletFilesystemFreeMetricQueryParamsInput interface {
 type GetMonitoringDropletFilesystemFreeMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -718,7 +2817,7 @@ func (o GetMonitoringDropletFilesystemFreeMetricQueryParamsOutput) AdditionalPar
 	}).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletFilesystemFreeMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemFreeMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -728,7 +2827,7 @@ func (o GetMonitoringDropletFilesystemFreeMetricQueryParamsOutput) HostId() pulu
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemFreeMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletFilesystemFreeMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemFreeMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -737,11 +2836,11 @@ func (o GetMonitoringDropletFilesystemFreeMetricQueryParamsOutput) Start() pulum
 type GetMonitoringDropletFilesystemSizeMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -760,11 +2859,11 @@ type GetMonitoringDropletFilesystemSizeMetricQueryParamsInput interface {
 type GetMonitoringDropletFilesystemSizeMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -802,7 +2901,7 @@ func (o GetMonitoringDropletFilesystemSizeMetricQueryParamsOutput) AdditionalPar
 	}).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletFilesystemSizeMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemSizeMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -812,7 +2911,7 @@ func (o GetMonitoringDropletFilesystemSizeMetricQueryParamsOutput) HostId() pulu
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemSizeMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletFilesystemSizeMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemSizeMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -821,11 +2920,11 @@ func (o GetMonitoringDropletFilesystemSizeMetricQueryParamsOutput) Start() pulum
 type GetMonitoringDropletLoad15MetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -844,11 +2943,11 @@ type GetMonitoringDropletLoad15MetricQueryParamsInput interface {
 type GetMonitoringDropletLoad15MetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -884,7 +2983,7 @@ func (o GetMonitoringDropletLoad15MetricQueryParamsOutput) AdditionalParams() pu
 	return o.ApplyT(func(v GetMonitoringDropletLoad15MetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletLoad15MetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad15MetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -894,7 +2993,7 @@ func (o GetMonitoringDropletLoad15MetricQueryParamsOutput) HostId() pulumi.Strin
 	return o.ApplyT(func(v GetMonitoringDropletLoad15MetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletLoad15MetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad15MetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -903,11 +3002,11 @@ func (o GetMonitoringDropletLoad15MetricQueryParamsOutput) Start() pulumi.String
 type GetMonitoringDropletLoad1MetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -926,11 +3025,11 @@ type GetMonitoringDropletLoad1MetricQueryParamsInput interface {
 type GetMonitoringDropletLoad1MetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -966,7 +3065,7 @@ func (o GetMonitoringDropletLoad1MetricQueryParamsOutput) AdditionalParams() pul
 	return o.ApplyT(func(v GetMonitoringDropletLoad1MetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletLoad1MetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad1MetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -976,7 +3075,7 @@ func (o GetMonitoringDropletLoad1MetricQueryParamsOutput) HostId() pulumi.String
 	return o.ApplyT(func(v GetMonitoringDropletLoad1MetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletLoad1MetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad1MetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -985,11 +3084,11 @@ func (o GetMonitoringDropletLoad1MetricQueryParamsOutput) Start() pulumi.StringO
 type GetMonitoringDropletLoad5MetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -1008,11 +3107,11 @@ type GetMonitoringDropletLoad5MetricQueryParamsInput interface {
 type GetMonitoringDropletLoad5MetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -1048,7 +3147,7 @@ func (o GetMonitoringDropletLoad5MetricQueryParamsOutput) AdditionalParams() pul
 	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletLoad5MetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -1058,7 +3157,7 @@ func (o GetMonitoringDropletLoad5MetricQueryParamsOutput) HostId() pulumi.String
 	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletLoad5MetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -1067,11 +3166,11 @@ func (o GetMonitoringDropletLoad5MetricQueryParamsOutput) Start() pulumi.StringO
 type GetMonitoringDropletMemoryAvailableMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -1090,11 +3189,11 @@ type GetMonitoringDropletMemoryAvailableMetricQueryParamsInput interface {
 type GetMonitoringDropletMemoryAvailableMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -1132,7 +3231,7 @@ func (o GetMonitoringDropletMemoryAvailableMetricQueryParamsOutput) AdditionalPa
 	}).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletMemoryAvailableMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryAvailableMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -1142,7 +3241,7 @@ func (o GetMonitoringDropletMemoryAvailableMetricQueryParamsOutput) HostId() pul
 	return o.ApplyT(func(v GetMonitoringDropletMemoryAvailableMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletMemoryAvailableMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryAvailableMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -1151,11 +3250,11 @@ func (o GetMonitoringDropletMemoryAvailableMetricQueryParamsOutput) Start() pulu
 type GetMonitoringDropletMemoryCachedMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -1174,11 +3273,11 @@ type GetMonitoringDropletMemoryCachedMetricQueryParamsInput interface {
 type GetMonitoringDropletMemoryCachedMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -1214,7 +3313,7 @@ func (o GetMonitoringDropletMemoryCachedMetricQueryParamsOutput) AdditionalParam
 	return o.ApplyT(func(v GetMonitoringDropletMemoryCachedMetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletMemoryCachedMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryCachedMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -1224,7 +3323,7 @@ func (o GetMonitoringDropletMemoryCachedMetricQueryParamsOutput) HostId() pulumi
 	return o.ApplyT(func(v GetMonitoringDropletMemoryCachedMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletMemoryCachedMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryCachedMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -1233,11 +3332,11 @@ func (o GetMonitoringDropletMemoryCachedMetricQueryParamsOutput) Start() pulumi.
 type GetMonitoringDropletMemoryFreeMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -1256,11 +3355,11 @@ type GetMonitoringDropletMemoryFreeMetricQueryParamsInput interface {
 type GetMonitoringDropletMemoryFreeMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -1296,7 +3395,7 @@ func (o GetMonitoringDropletMemoryFreeMetricQueryParamsOutput) AdditionalParams(
 	return o.ApplyT(func(v GetMonitoringDropletMemoryFreeMetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletMemoryFreeMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryFreeMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -1306,7 +3405,7 @@ func (o GetMonitoringDropletMemoryFreeMetricQueryParamsOutput) HostId() pulumi.S
 	return o.ApplyT(func(v GetMonitoringDropletMemoryFreeMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletMemoryFreeMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryFreeMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
 }
@@ -1315,11 +3414,11 @@ func (o GetMonitoringDropletMemoryFreeMetricQueryParamsOutput) Start() pulumi.St
 type GetMonitoringDropletMemoryTotalMetricQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End string `pulumi:"end"`
 	// The droplet ID.
 	HostId string `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start string `pulumi:"start"`
 }
 
@@ -1338,11 +3437,11 @@ type GetMonitoringDropletMemoryTotalMetricQueryParamsInput interface {
 type GetMonitoringDropletMemoryTotalMetricQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Timestamp to end metric window.
+	// UNIX timestamp to end metric window.
 	End pulumi.StringInput `pulumi:"end"`
 	// The droplet ID.
 	HostId pulumi.StringInput `pulumi:"hostId"`
-	// Timestamp to start metric window.
+	// UNIX timestamp to start metric window.
 	Start pulumi.StringInput `pulumi:"start"`
 }
 
@@ -1378,7 +3477,7 @@ func (o GetMonitoringDropletMemoryTotalMetricQueryParamsOutput) AdditionalParams
 	return o.ApplyT(func(v GetMonitoringDropletMemoryTotalMetricQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-// Timestamp to end metric window.
+// UNIX timestamp to end metric window.
 func (o GetMonitoringDropletMemoryTotalMetricQueryParamsOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryTotalMetricQueryParams) string { return v.End }).(pulumi.StringOutput)
 }
@@ -1388,9 +3487,2418 @@ func (o GetMonitoringDropletMemoryTotalMetricQueryParamsOutput) HostId() pulumi.
 	return o.ApplyT(func(v GetMonitoringDropletMemoryTotalMetricQueryParams) string { return v.HostId }).(pulumi.StringOutput)
 }
 
-// Timestamp to start metric window.
+// UNIX timestamp to start metric window.
 func (o GetMonitoringDropletMemoryTotalMetricQueryParamsOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMonitoringDropletMemoryTotalMetricQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsConnectionQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsConnectionQueryParamsInput is an input type that accepts GetMonitoringLbDropletsConnectionQueryParamsArgs and GetMonitoringLbDropletsConnectionQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsConnectionQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsConnectionQueryParamsArgs{...}
+type GetMonitoringLbDropletsConnectionQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsConnectionQueryParamsOutput() GetMonitoringLbDropletsConnectionQueryParamsOutput
+	ToGetMonitoringLbDropletsConnectionQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsConnectionQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsConnectionQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsConnectionQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsConnectionQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsConnectionQueryParamsArgs) ToGetMonitoringLbDropletsConnectionQueryParamsOutput() GetMonitoringLbDropletsConnectionQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsConnectionQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsConnectionQueryParamsArgs) ToGetMonitoringLbDropletsConnectionQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsConnectionQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsConnectionQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsConnectionQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsConnectionQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsConnectionQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsConnectionQueryParamsOutput) ToGetMonitoringLbDropletsConnectionQueryParamsOutput() GetMonitoringLbDropletsConnectionQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsConnectionQueryParamsOutput) ToGetMonitoringLbDropletsConnectionQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsConnectionQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsConnectionQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsConnectionQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsConnectionQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsConnectionQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsConnectionQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsConnectionQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsConnectionQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsConnectionQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsDowntimeQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsDowntimeQueryParamsInput is an input type that accepts GetMonitoringLbDropletsDowntimeQueryParamsArgs and GetMonitoringLbDropletsDowntimeQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsDowntimeQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsDowntimeQueryParamsArgs{...}
+type GetMonitoringLbDropletsDowntimeQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsDowntimeQueryParamsOutput() GetMonitoringLbDropletsDowntimeQueryParamsOutput
+	ToGetMonitoringLbDropletsDowntimeQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsDowntimeQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsDowntimeQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsDowntimeQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsDowntimeQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsDowntimeQueryParamsArgs) ToGetMonitoringLbDropletsDowntimeQueryParamsOutput() GetMonitoringLbDropletsDowntimeQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsDowntimeQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsDowntimeQueryParamsArgs) ToGetMonitoringLbDropletsDowntimeQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsDowntimeQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsDowntimeQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsDowntimeQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsDowntimeQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsDowntimeQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsDowntimeQueryParamsOutput) ToGetMonitoringLbDropletsDowntimeQueryParamsOutput() GetMonitoringLbDropletsDowntimeQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsDowntimeQueryParamsOutput) ToGetMonitoringLbDropletsDowntimeQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsDowntimeQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsDowntimeQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsDowntimeQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsDowntimeQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsDowntimeQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsDowntimeQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsDowntimeQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsDowntimeQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsDowntimeQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHealthCheckQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHealthCheckQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHealthCheckQueryParamsArgs and GetMonitoringLbDropletsHealthCheckQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHealthCheckQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHealthCheckQueryParamsArgs{...}
+type GetMonitoringLbDropletsHealthCheckQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHealthCheckQueryParamsOutput() GetMonitoringLbDropletsHealthCheckQueryParamsOutput
+	ToGetMonitoringLbDropletsHealthCheckQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHealthCheckQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHealthCheckQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHealthCheckQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHealthCheckQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHealthCheckQueryParamsArgs) ToGetMonitoringLbDropletsHealthCheckQueryParamsOutput() GetMonitoringLbDropletsHealthCheckQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHealthCheckQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHealthCheckQueryParamsArgs) ToGetMonitoringLbDropletsHealthCheckQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHealthCheckQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHealthCheckQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHealthCheckQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHealthCheckQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHealthCheckQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHealthCheckQueryParamsOutput) ToGetMonitoringLbDropletsHealthCheckQueryParamsOutput() GetMonitoringLbDropletsHealthCheckQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHealthCheckQueryParamsOutput) ToGetMonitoringLbDropletsHealthCheckQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHealthCheckQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHealthCheckQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHealthCheckQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHealthCheckQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHealthCheckQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHealthCheckQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHealthCheckQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHealthCheckQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHealthCheckQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpResponseQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpResponseQueryParamsArgs and GetMonitoringLbDropletsHttpResponseQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpResponseQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpResponseQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpResponseQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpResponseQueryParamsOutput() GetMonitoringLbDropletsHttpResponseQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpResponseQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpResponseQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpResponseQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpResponseQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseQueryParamsOutput() GetMonitoringLbDropletsHttpResponseQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpResponseQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpResponseQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpResponseQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpResponseQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpResponseQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseQueryParamsOutput() GetMonitoringLbDropletsHttpResponseQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpResponseQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpResponseQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpResponseQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpResponseQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpResponseQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime50pQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpResponseTime50pQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs and GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpResponseTime50pQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpResponseTime50pQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime50pQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime50pQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime50pQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime50pQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime50pQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime50pQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime95pQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpResponseTime95pQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs and GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpResponseTime95pQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpResponseTime95pQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime95pQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime95pQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime95pQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime95pQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime95pQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime95pQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime99pQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpResponseTime99pQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs and GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpResponseTime99pQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpResponseTime99pQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime99pQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime99pQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime99pQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime99pQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime99pQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTime99pQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs and GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs) ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput() GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) ToGetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDuration50pQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs and GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDuration50pQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs) ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs) ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDuration50pQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) ToGetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration50pQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration50pQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration50pQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration50pQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDuration95pQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs and GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDuration95pQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs) ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs) ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDuration95pQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) ToGetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration95pQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration95pQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration95pQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDuration95pQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsInput is an input type that accepts GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs and GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs{...}
+type GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput
+	ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs) ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs) ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput() GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) ToGetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsQueueSizeQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbDropletsQueueSizeQueryParamsInput is an input type that accepts GetMonitoringLbDropletsQueueSizeQueryParamsArgs and GetMonitoringLbDropletsQueueSizeQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbDropletsQueueSizeQueryParamsInput` via:
+//
+//	GetMonitoringLbDropletsQueueSizeQueryParamsArgs{...}
+type GetMonitoringLbDropletsQueueSizeQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbDropletsQueueSizeQueryParamsOutput() GetMonitoringLbDropletsQueueSizeQueryParamsOutput
+	ToGetMonitoringLbDropletsQueueSizeQueryParamsOutputWithContext(context.Context) GetMonitoringLbDropletsQueueSizeQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsQueueSizeQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbDropletsQueueSizeQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsQueueSizeQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbDropletsQueueSizeQueryParamsArgs) ToGetMonitoringLbDropletsQueueSizeQueryParamsOutput() GetMonitoringLbDropletsQueueSizeQueryParamsOutput {
+	return i.ToGetMonitoringLbDropletsQueueSizeQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbDropletsQueueSizeQueryParamsArgs) ToGetMonitoringLbDropletsQueueSizeQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsQueueSizeQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbDropletsQueueSizeQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbDropletsQueueSizeQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbDropletsQueueSizeQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbDropletsQueueSizeQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbDropletsQueueSizeQueryParamsOutput) ToGetMonitoringLbDropletsQueueSizeQueryParamsOutput() GetMonitoringLbDropletsQueueSizeQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbDropletsQueueSizeQueryParamsOutput) ToGetMonitoringLbDropletsQueueSizeQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbDropletsQueueSizeQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbDropletsQueueSizeQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsQueueSizeQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbDropletsQueueSizeQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsQueueSizeQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbDropletsQueueSizeQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsQueueSizeQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbDropletsQueueSizeQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbDropletsQueueSizeQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendConnectionsCurrentQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendConnectionsCurrentQueryParamsInput is an input type that accepts GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs and GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendConnectionsCurrentQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs{...}
+type GetMonitoringLbFrontendConnectionsCurrentQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput() GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput
+	ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendConnectionsCurrentQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs) ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput() GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs) ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendConnectionsCurrentQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput() GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) ToGetMonitoringLbFrontendConnectionsCurrentQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsCurrentQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsCurrentQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsCurrentQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsCurrentQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendConnectionsLimitQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendConnectionsLimitQueryParamsInput is an input type that accepts GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs and GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendConnectionsLimitQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs{...}
+type GetMonitoringLbFrontendConnectionsLimitQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutput() GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput
+	ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendConnectionsLimitQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs) ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutput() GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs) ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendConnectionsLimitQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutput() GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) ToGetMonitoringLbFrontendConnectionsLimitQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsLimitQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsLimitQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsLimitQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendConnectionsLimitQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendCpuUtilizationQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendCpuUtilizationQueryParamsInput is an input type that accepts GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs and GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendCpuUtilizationQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs{...}
+type GetMonitoringLbFrontendCpuUtilizationQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutput() GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput
+	ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendCpuUtilizationQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs) ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutput() GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs) ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendCpuUtilizationQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutput() GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) ToGetMonitoringLbFrontendCpuUtilizationQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendCpuUtilizationQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendCpuUtilizationQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendCpuUtilizationQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendCpuUtilizationQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendFirewallDroppedByteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendFirewallDroppedByteQueryParamsInput is an input type that accepts GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs and GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendFirewallDroppedByteQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs{...}
+type GetMonitoringLbFrontendFirewallDroppedByteQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput() GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput
+	ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendFirewallDroppedByteQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs) ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput() GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs) ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendFirewallDroppedByteQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput() GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) ToGetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedByteQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedByteQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedByteQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedByteQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendFirewallDroppedPacketQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsInput is an input type that accepts GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs and GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs{...}
+type GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput() GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput
+	ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendFirewallDroppedPacketQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs) ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput() GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs) ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendFirewallDroppedPacketQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput() GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) ToGetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedPacketQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedPacketQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedPacketQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendFirewallDroppedPacketQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsInput is an input type that accepts GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs and GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs{...}
+type GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput() GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput
+	ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs) ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput() GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs) ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput() GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) ToGetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendHttpResponseQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendHttpResponseQueryParamsInput is an input type that accepts GetMonitoringLbFrontendHttpResponseQueryParamsArgs and GetMonitoringLbFrontendHttpResponseQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendHttpResponseQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendHttpResponseQueryParamsArgs{...}
+type GetMonitoringLbFrontendHttpResponseQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendHttpResponseQueryParamsOutput() GetMonitoringLbFrontendHttpResponseQueryParamsOutput
+	ToGetMonitoringLbFrontendHttpResponseQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendHttpResponseQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendHttpResponseQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendHttpResponseQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendHttpResponseQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendHttpResponseQueryParamsArgs) ToGetMonitoringLbFrontendHttpResponseQueryParamsOutput() GetMonitoringLbFrontendHttpResponseQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendHttpResponseQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendHttpResponseQueryParamsArgs) ToGetMonitoringLbFrontendHttpResponseQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendHttpResponseQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendHttpResponseQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendHttpResponseQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendHttpResponseQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendHttpResponseQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendHttpResponseQueryParamsOutput) ToGetMonitoringLbFrontendHttpResponseQueryParamsOutput() GetMonitoringLbFrontendHttpResponseQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendHttpResponseQueryParamsOutput) ToGetMonitoringLbFrontendHttpResponseQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendHttpResponseQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendHttpResponseQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpResponseQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendHttpResponseQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpResponseQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendHttpResponseQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpResponseQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendHttpResponseQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendHttpResponseQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputHttpQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsInput is an input type that accepts GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs and GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs{...}
+type GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput
+	ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputHttpQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs) ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs) ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputHttpQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) ToGetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputHttpQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputHttpQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputHttpQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputHttpQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputTcpQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsInput is an input type that accepts GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs and GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs{...}
+type GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput
+	ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputTcpQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs) ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs) ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputTcpQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) ToGetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputTcpQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputTcpQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputTcpQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputTcpQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputUdpQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsInput is an input type that accepts GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs and GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs{...}
+type GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput
+	ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputUdpQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs) ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs) ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputUdpQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput() GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) ToGetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputUdpQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputUdpQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputUdpQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNetworkThroughputUdpQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsInput is an input type that accepts GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs and GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs{...}
+type GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput() GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput
+	ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs) ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput() GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs) ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput() GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) ToGetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsInput is an input type that accepts GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs and GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs{...}
+type GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput() GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput
+	ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs) ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput() GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs) ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput() GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) ToGetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsInput is an input type that accepts GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs and GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs{...}
+type GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput
+	ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs) ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs) ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) ToGetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsInput is an input type that accepts GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs and GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs{...}
+type GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput
+	ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs) ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs) ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) ToGetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsLimitQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End string `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId string `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start string `pulumi:"start"`
+}
+
+// GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsInput is an input type that accepts GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs and GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsInput` via:
+//
+//	GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs{...}
+type GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput
+	ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutputWithContext(context.Context) GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// UNIX timestamp to end metric window.
+	End pulumi.StringInput `pulumi:"end"`
+	// A unique identifier for a load balancer.
+	LbId pulumi.StringInput `pulumi:"lbId"`
+	// UNIX timestamp to start metric window.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsLimitQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs) ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput {
+	return i.ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs) ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsLimitQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput() GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) ToGetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutputWithContext(ctx context.Context) GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput {
+	return o
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsLimitQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// UNIX timestamp to end metric window.
+func (o GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsLimitQueryParams) string { return v.End }).(pulumi.StringOutput)
+}
+
+// A unique identifier for a load balancer.
+func (o GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) LbId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsLimitQueryParams) string { return v.LbId }).(pulumi.StringOutput)
+}
+
+// UNIX timestamp to start metric window.
+func (o GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMonitoringLbFrontendTlsConnectionsLimitQueryParams) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type GetMonitoringSinkProperties struct {
+	Sink *SinksResponse `pulumi:"sink"`
+}
+
+// Defaults sets the appropriate defaults for GetMonitoringSinkProperties
+func (val *GetMonitoringSinkProperties) Defaults() *GetMonitoringSinkProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Sink = tmp.Sink.Defaults()
+
+	return &tmp
+}
+
+// Query params for the API request.
+type GetMonitoringSinkQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetMonitoringSinkQueryParamsInput is an input type that accepts GetMonitoringSinkQueryParamsArgs and GetMonitoringSinkQueryParamsOutput values.
+// You can construct a concrete instance of `GetMonitoringSinkQueryParamsInput` via:
+//
+//	GetMonitoringSinkQueryParamsArgs{...}
+type GetMonitoringSinkQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMonitoringSinkQueryParamsOutput() GetMonitoringSinkQueryParamsOutput
+	ToGetMonitoringSinkQueryParamsOutputWithContext(context.Context) GetMonitoringSinkQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMonitoringSinkQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetMonitoringSinkQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (i GetMonitoringSinkQueryParamsArgs) ToGetMonitoringSinkQueryParamsOutput() GetMonitoringSinkQueryParamsOutput {
+	return i.ToGetMonitoringSinkQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringSinkQueryParamsArgs) ToGetMonitoringSinkQueryParamsOutputWithContext(ctx context.Context) GetMonitoringSinkQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringSinkQueryParamsOutput)
+}
+
+func (i GetMonitoringSinkQueryParamsArgs) ToGetMonitoringSinkQueryParamsPtrOutput() GetMonitoringSinkQueryParamsPtrOutput {
+	return i.ToGetMonitoringSinkQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetMonitoringSinkQueryParamsArgs) ToGetMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringSinkQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringSinkQueryParamsOutput).ToGetMonitoringSinkQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetMonitoringSinkQueryParamsPtrInput is an input type that accepts GetMonitoringSinkQueryParamsArgs, GetMonitoringSinkQueryParamsPtr and GetMonitoringSinkQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetMonitoringSinkQueryParamsPtrInput` via:
+//
+//	        GetMonitoringSinkQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetMonitoringSinkQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringSinkQueryParamsPtrOutput() GetMonitoringSinkQueryParamsPtrOutput
+	ToGetMonitoringSinkQueryParamsPtrOutputWithContext(context.Context) GetMonitoringSinkQueryParamsPtrOutput
+}
+
+type getMonitoringSinkQueryParamsPtrType GetMonitoringSinkQueryParamsArgs
+
+func GetMonitoringSinkQueryParamsPtr(v *GetMonitoringSinkQueryParamsArgs) GetMonitoringSinkQueryParamsPtrInput {
+	return (*getMonitoringSinkQueryParamsPtrType)(v)
+}
+
+func (*getMonitoringSinkQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (i *getMonitoringSinkQueryParamsPtrType) ToGetMonitoringSinkQueryParamsPtrOutput() GetMonitoringSinkQueryParamsPtrOutput {
+	return i.ToGetMonitoringSinkQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getMonitoringSinkQueryParamsPtrType) ToGetMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringSinkQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMonitoringSinkQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetMonitoringSinkQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringSinkQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringSinkQueryParamsOutput) ToGetMonitoringSinkQueryParamsOutput() GetMonitoringSinkQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringSinkQueryParamsOutput) ToGetMonitoringSinkQueryParamsOutputWithContext(ctx context.Context) GetMonitoringSinkQueryParamsOutput {
+	return o
+}
+
+func (o GetMonitoringSinkQueryParamsOutput) ToGetMonitoringSinkQueryParamsPtrOutput() GetMonitoringSinkQueryParamsPtrOutput {
+	return o.ToGetMonitoringSinkQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringSinkQueryParamsOutput) ToGetMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringSinkQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringSinkQueryParams) *GetMonitoringSinkQueryParams {
+		return &v
+	}).(GetMonitoringSinkQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringSinkQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMonitoringSinkQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetMonitoringSinkQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringSinkQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (o GetMonitoringSinkQueryParamsPtrOutput) ToGetMonitoringSinkQueryParamsPtrOutput() GetMonitoringSinkQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetMonitoringSinkQueryParamsPtrOutput) ToGetMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) GetMonitoringSinkQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetMonitoringSinkQueryParamsPtrOutput) Elem() GetMonitoringSinkQueryParamsOutput {
+	return o.ApplyT(func(v *GetMonitoringSinkQueryParams) GetMonitoringSinkQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringSinkQueryParams
+		return ret
+	}).(GetMonitoringSinkQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMonitoringSinkQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetMonitoringSinkQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 type ListMonitoringAlertPolicyItems struct {
@@ -1608,6 +6116,314 @@ func (o ListMonitoringAlertPolicyQueryParamsPtrOutput) PerPage() pulumi.IntPtrOu
 	}).(pulumi.IntPtrOutput)
 }
 
+type ListMonitoringDestinationsProperties struct {
+	Destinations []DestinationOmitCredentials `pulumi:"destinations"`
+}
+
+// Query params for the API request.
+type ListMonitoringDestinationsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ListMonitoringDestinationsQueryParamsInput is an input type that accepts ListMonitoringDestinationsQueryParamsArgs and ListMonitoringDestinationsQueryParamsOutput values.
+// You can construct a concrete instance of `ListMonitoringDestinationsQueryParamsInput` via:
+//
+//	ListMonitoringDestinationsQueryParamsArgs{...}
+type ListMonitoringDestinationsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListMonitoringDestinationsQueryParamsOutput() ListMonitoringDestinationsQueryParamsOutput
+	ToListMonitoringDestinationsQueryParamsOutputWithContext(context.Context) ListMonitoringDestinationsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListMonitoringDestinationsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ListMonitoringDestinationsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListMonitoringDestinationsQueryParams)(nil)).Elem()
+}
+
+func (i ListMonitoringDestinationsQueryParamsArgs) ToListMonitoringDestinationsQueryParamsOutput() ListMonitoringDestinationsQueryParamsOutput {
+	return i.ToListMonitoringDestinationsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListMonitoringDestinationsQueryParamsArgs) ToListMonitoringDestinationsQueryParamsOutputWithContext(ctx context.Context) ListMonitoringDestinationsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListMonitoringDestinationsQueryParamsOutput)
+}
+
+func (i ListMonitoringDestinationsQueryParamsArgs) ToListMonitoringDestinationsQueryParamsPtrOutput() ListMonitoringDestinationsQueryParamsPtrOutput {
+	return i.ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListMonitoringDestinationsQueryParamsArgs) ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringDestinationsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListMonitoringDestinationsQueryParamsOutput).ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListMonitoringDestinationsQueryParamsPtrInput is an input type that accepts ListMonitoringDestinationsQueryParamsArgs, ListMonitoringDestinationsQueryParamsPtr and ListMonitoringDestinationsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListMonitoringDestinationsQueryParamsPtrInput` via:
+//
+//	        ListMonitoringDestinationsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListMonitoringDestinationsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListMonitoringDestinationsQueryParamsPtrOutput() ListMonitoringDestinationsQueryParamsPtrOutput
+	ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(context.Context) ListMonitoringDestinationsQueryParamsPtrOutput
+}
+
+type listMonitoringDestinationsQueryParamsPtrType ListMonitoringDestinationsQueryParamsArgs
+
+func ListMonitoringDestinationsQueryParamsPtr(v *ListMonitoringDestinationsQueryParamsArgs) ListMonitoringDestinationsQueryParamsPtrInput {
+	return (*listMonitoringDestinationsQueryParamsPtrType)(v)
+}
+
+func (*listMonitoringDestinationsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListMonitoringDestinationsQueryParams)(nil)).Elem()
+}
+
+func (i *listMonitoringDestinationsQueryParamsPtrType) ToListMonitoringDestinationsQueryParamsPtrOutput() ListMonitoringDestinationsQueryParamsPtrOutput {
+	return i.ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listMonitoringDestinationsQueryParamsPtrType) ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringDestinationsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListMonitoringDestinationsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListMonitoringDestinationsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListMonitoringDestinationsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListMonitoringDestinationsQueryParams)(nil)).Elem()
+}
+
+func (o ListMonitoringDestinationsQueryParamsOutput) ToListMonitoringDestinationsQueryParamsOutput() ListMonitoringDestinationsQueryParamsOutput {
+	return o
+}
+
+func (o ListMonitoringDestinationsQueryParamsOutput) ToListMonitoringDestinationsQueryParamsOutputWithContext(ctx context.Context) ListMonitoringDestinationsQueryParamsOutput {
+	return o
+}
+
+func (o ListMonitoringDestinationsQueryParamsOutput) ToListMonitoringDestinationsQueryParamsPtrOutput() ListMonitoringDestinationsQueryParamsPtrOutput {
+	return o.ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListMonitoringDestinationsQueryParamsOutput) ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringDestinationsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListMonitoringDestinationsQueryParams) *ListMonitoringDestinationsQueryParams {
+		return &v
+	}).(ListMonitoringDestinationsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListMonitoringDestinationsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListMonitoringDestinationsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ListMonitoringDestinationsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListMonitoringDestinationsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListMonitoringDestinationsQueryParams)(nil)).Elem()
+}
+
+func (o ListMonitoringDestinationsQueryParamsPtrOutput) ToListMonitoringDestinationsQueryParamsPtrOutput() ListMonitoringDestinationsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListMonitoringDestinationsQueryParamsPtrOutput) ToListMonitoringDestinationsQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringDestinationsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListMonitoringDestinationsQueryParamsPtrOutput) Elem() ListMonitoringDestinationsQueryParamsOutput {
+	return o.ApplyT(func(v *ListMonitoringDestinationsQueryParams) ListMonitoringDestinationsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListMonitoringDestinationsQueryParams
+		return ret
+	}).(ListMonitoringDestinationsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListMonitoringDestinationsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListMonitoringDestinationsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+type ListMonitoringSinksProperties struct {
+	// List of sinks identified by their IDs.
+	Sinks []SinksResponse `pulumi:"sinks"`
+}
+
+// Query params for the API request.
+type ListMonitoringSinksQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A unique URN for a resource.
+	ResourceId *string `pulumi:"resourceId"`
+}
+
+// ListMonitoringSinksQueryParamsInput is an input type that accepts ListMonitoringSinksQueryParamsArgs and ListMonitoringSinksQueryParamsOutput values.
+// You can construct a concrete instance of `ListMonitoringSinksQueryParamsInput` via:
+//
+//	ListMonitoringSinksQueryParamsArgs{...}
+type ListMonitoringSinksQueryParamsInput interface {
+	pulumi.Input
+
+	ToListMonitoringSinksQueryParamsOutput() ListMonitoringSinksQueryParamsOutput
+	ToListMonitoringSinksQueryParamsOutputWithContext(context.Context) ListMonitoringSinksQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListMonitoringSinksQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A unique URN for a resource.
+	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
+}
+
+func (ListMonitoringSinksQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListMonitoringSinksQueryParams)(nil)).Elem()
+}
+
+func (i ListMonitoringSinksQueryParamsArgs) ToListMonitoringSinksQueryParamsOutput() ListMonitoringSinksQueryParamsOutput {
+	return i.ToListMonitoringSinksQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListMonitoringSinksQueryParamsArgs) ToListMonitoringSinksQueryParamsOutputWithContext(ctx context.Context) ListMonitoringSinksQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListMonitoringSinksQueryParamsOutput)
+}
+
+func (i ListMonitoringSinksQueryParamsArgs) ToListMonitoringSinksQueryParamsPtrOutput() ListMonitoringSinksQueryParamsPtrOutput {
+	return i.ToListMonitoringSinksQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListMonitoringSinksQueryParamsArgs) ToListMonitoringSinksQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringSinksQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListMonitoringSinksQueryParamsOutput).ToListMonitoringSinksQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListMonitoringSinksQueryParamsPtrInput is an input type that accepts ListMonitoringSinksQueryParamsArgs, ListMonitoringSinksQueryParamsPtr and ListMonitoringSinksQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListMonitoringSinksQueryParamsPtrInput` via:
+//
+//	        ListMonitoringSinksQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListMonitoringSinksQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListMonitoringSinksQueryParamsPtrOutput() ListMonitoringSinksQueryParamsPtrOutput
+	ToListMonitoringSinksQueryParamsPtrOutputWithContext(context.Context) ListMonitoringSinksQueryParamsPtrOutput
+}
+
+type listMonitoringSinksQueryParamsPtrType ListMonitoringSinksQueryParamsArgs
+
+func ListMonitoringSinksQueryParamsPtr(v *ListMonitoringSinksQueryParamsArgs) ListMonitoringSinksQueryParamsPtrInput {
+	return (*listMonitoringSinksQueryParamsPtrType)(v)
+}
+
+func (*listMonitoringSinksQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListMonitoringSinksQueryParams)(nil)).Elem()
+}
+
+func (i *listMonitoringSinksQueryParamsPtrType) ToListMonitoringSinksQueryParamsPtrOutput() ListMonitoringSinksQueryParamsPtrOutput {
+	return i.ToListMonitoringSinksQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listMonitoringSinksQueryParamsPtrType) ToListMonitoringSinksQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringSinksQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListMonitoringSinksQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListMonitoringSinksQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListMonitoringSinksQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListMonitoringSinksQueryParams)(nil)).Elem()
+}
+
+func (o ListMonitoringSinksQueryParamsOutput) ToListMonitoringSinksQueryParamsOutput() ListMonitoringSinksQueryParamsOutput {
+	return o
+}
+
+func (o ListMonitoringSinksQueryParamsOutput) ToListMonitoringSinksQueryParamsOutputWithContext(ctx context.Context) ListMonitoringSinksQueryParamsOutput {
+	return o
+}
+
+func (o ListMonitoringSinksQueryParamsOutput) ToListMonitoringSinksQueryParamsPtrOutput() ListMonitoringSinksQueryParamsPtrOutput {
+	return o.ToListMonitoringSinksQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListMonitoringSinksQueryParamsOutput) ToListMonitoringSinksQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringSinksQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListMonitoringSinksQueryParams) *ListMonitoringSinksQueryParams {
+		return &v
+	}).(ListMonitoringSinksQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListMonitoringSinksQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListMonitoringSinksQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// A unique URN for a resource.
+func (o ListMonitoringSinksQueryParamsOutput) ResourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListMonitoringSinksQueryParams) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
+}
+
+type ListMonitoringSinksQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListMonitoringSinksQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListMonitoringSinksQueryParams)(nil)).Elem()
+}
+
+func (o ListMonitoringSinksQueryParamsPtrOutput) ToListMonitoringSinksQueryParamsPtrOutput() ListMonitoringSinksQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListMonitoringSinksQueryParamsPtrOutput) ToListMonitoringSinksQueryParamsPtrOutputWithContext(ctx context.Context) ListMonitoringSinksQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListMonitoringSinksQueryParamsPtrOutput) Elem() ListMonitoringSinksQueryParamsOutput {
+	return o.ApplyT(func(v *ListMonitoringSinksQueryParams) ListMonitoringSinksQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListMonitoringSinksQueryParams
+		return ret
+	}).(ListMonitoringSinksQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListMonitoringSinksQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListMonitoringSinksQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A unique URN for a resource.
+func (o ListMonitoringSinksQueryParamsPtrOutput) ResourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListMonitoringSinksQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceId
+	}).(pulumi.StringPtrOutput)
+}
+
 type MetaMeta struct {
 	// Number of objects returned by the request.
 	Total *int `pulumi:"total"`
@@ -1632,9 +6448,9 @@ func (o MetaMetaOutput) Total() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v MetaMeta) *int { return v.Total }).(pulumi.IntPtrOutput)
 }
 
-type Metrics struct {
-	Data   MetricsData   `pulumi:"data"`
-	Status MetricsStatus `pulumi:"status"`
+type Metrics2 struct {
+	Data   MetricsData    `pulumi:"data"`
+	Status Metrics2Status `pulumi:"status"`
 }
 
 type MetricsData struct {
@@ -1667,9 +6483,10 @@ func (o MetricsDataOutput) ResultType() MetricsDataResultTypeOutput {
 }
 
 type MetricsResult struct {
-	// An object containing the metric labels.
+	// An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a `host_id` label, and App Platform metrics contain a `app_component` label.
 	Metric map[string]string `pulumi:"metric"`
-	Values [][]interface{}   `pulumi:"values"`
+	// An array of values for the metric.
+	Values [][]interface{} `pulumi:"values"`
 }
 
 type MetricsResultOutput struct{ *pulumi.OutputState }
@@ -1686,11 +6503,12 @@ func (o MetricsResultOutput) ToMetricsResultOutputWithContext(ctx context.Contex
 	return o
 }
 
-// An object containing the metric labels.
+// An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a `host_id` label, and App Platform metrics contain a `app_component` label.
 func (o MetricsResultOutput) Metric() pulumi.StringMapOutput {
 	return o.ApplyT(func(v MetricsResult) map[string]string { return v.Metric }).(pulumi.StringMapOutput)
 }
 
+// An array of values for the metric.
 func (o MetricsResultOutput) Values() pulumi.ArrayArrayOutput {
 	return o.ApplyT(func(v MetricsResult) [][]interface{} { return v.Values }).(pulumi.ArrayArrayOutput)
 }
@@ -2472,6 +7290,1914 @@ func (o MonitoringAlertPolicyReadQueryParamsPtrOutput) AdditionalParams() pulumi
 	}).(pulumi.StringMapOutput)
 }
 
+// Query params for the API request.
+type MonitoringDestinationCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringDestinationCreateQueryParamsInput is an input type that accepts MonitoringDestinationCreateQueryParamsArgs and MonitoringDestinationCreateQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringDestinationCreateQueryParamsInput` via:
+//
+//	MonitoringDestinationCreateQueryParamsArgs{...}
+type MonitoringDestinationCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationCreateQueryParamsOutput() MonitoringDestinationCreateQueryParamsOutput
+	ToMonitoringDestinationCreateQueryParamsOutputWithContext(context.Context) MonitoringDestinationCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringDestinationCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringDestinationCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringDestinationCreateQueryParamsArgs) ToMonitoringDestinationCreateQueryParamsOutput() MonitoringDestinationCreateQueryParamsOutput {
+	return i.ToMonitoringDestinationCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationCreateQueryParamsArgs) ToMonitoringDestinationCreateQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationCreateQueryParamsOutput)
+}
+
+func (i MonitoringDestinationCreateQueryParamsArgs) ToMonitoringDestinationCreateQueryParamsPtrOutput() MonitoringDestinationCreateQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationCreateQueryParamsArgs) ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationCreateQueryParamsOutput).ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringDestinationCreateQueryParamsPtrInput is an input type that accepts MonitoringDestinationCreateQueryParamsArgs, MonitoringDestinationCreateQueryParamsPtr and MonitoringDestinationCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringDestinationCreateQueryParamsPtrInput` via:
+//
+//	        MonitoringDestinationCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringDestinationCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationCreateQueryParamsPtrOutput() MonitoringDestinationCreateQueryParamsPtrOutput
+	ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(context.Context) MonitoringDestinationCreateQueryParamsPtrOutput
+}
+
+type monitoringDestinationCreateQueryParamsPtrType MonitoringDestinationCreateQueryParamsArgs
+
+func MonitoringDestinationCreateQueryParamsPtr(v *MonitoringDestinationCreateQueryParamsArgs) MonitoringDestinationCreateQueryParamsPtrInput {
+	return (*monitoringDestinationCreateQueryParamsPtrType)(v)
+}
+
+func (*monitoringDestinationCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringDestinationCreateQueryParamsPtrType) ToMonitoringDestinationCreateQueryParamsPtrOutput() MonitoringDestinationCreateQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringDestinationCreateQueryParamsPtrType) ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringDestinationCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationCreateQueryParamsOutput) ToMonitoringDestinationCreateQueryParamsOutput() MonitoringDestinationCreateQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationCreateQueryParamsOutput) ToMonitoringDestinationCreateQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationCreateQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationCreateQueryParamsOutput) ToMonitoringDestinationCreateQueryParamsPtrOutput() MonitoringDestinationCreateQueryParamsPtrOutput {
+	return o.ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringDestinationCreateQueryParamsOutput) ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringDestinationCreateQueryParams) *MonitoringDestinationCreateQueryParams {
+		return &v
+	}).(MonitoringDestinationCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringDestinationCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringDestinationCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringDestinationCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationCreateQueryParamsPtrOutput) ToMonitoringDestinationCreateQueryParamsPtrOutput() MonitoringDestinationCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationCreateQueryParamsPtrOutput) ToMonitoringDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationCreateQueryParamsPtrOutput) Elem() MonitoringDestinationCreateQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringDestinationCreateQueryParams) MonitoringDestinationCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringDestinationCreateQueryParams
+		return ret
+	}).(MonitoringDestinationCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringDestinationCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringDestinationCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type MonitoringDestinationDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringDestinationDeleteQueryParamsInput is an input type that accepts MonitoringDestinationDeleteQueryParamsArgs and MonitoringDestinationDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringDestinationDeleteQueryParamsInput` via:
+//
+//	MonitoringDestinationDeleteQueryParamsArgs{...}
+type MonitoringDestinationDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationDeleteQueryParamsOutput() MonitoringDestinationDeleteQueryParamsOutput
+	ToMonitoringDestinationDeleteQueryParamsOutputWithContext(context.Context) MonitoringDestinationDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringDestinationDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringDestinationDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationDeleteQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringDestinationDeleteQueryParamsArgs) ToMonitoringDestinationDeleteQueryParamsOutput() MonitoringDestinationDeleteQueryParamsOutput {
+	return i.ToMonitoringDestinationDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationDeleteQueryParamsArgs) ToMonitoringDestinationDeleteQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationDeleteQueryParamsOutput)
+}
+
+func (i MonitoringDestinationDeleteQueryParamsArgs) ToMonitoringDestinationDeleteQueryParamsPtrOutput() MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationDeleteQueryParamsArgs) ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationDeleteQueryParamsOutput).ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringDestinationDeleteQueryParamsPtrInput is an input type that accepts MonitoringDestinationDeleteQueryParamsArgs, MonitoringDestinationDeleteQueryParamsPtr and MonitoringDestinationDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringDestinationDeleteQueryParamsPtrInput` via:
+//
+//	        MonitoringDestinationDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringDestinationDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationDeleteQueryParamsPtrOutput() MonitoringDestinationDeleteQueryParamsPtrOutput
+	ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(context.Context) MonitoringDestinationDeleteQueryParamsPtrOutput
+}
+
+type monitoringDestinationDeleteQueryParamsPtrType MonitoringDestinationDeleteQueryParamsArgs
+
+func MonitoringDestinationDeleteQueryParamsPtr(v *MonitoringDestinationDeleteQueryParamsArgs) MonitoringDestinationDeleteQueryParamsPtrInput {
+	return (*monitoringDestinationDeleteQueryParamsPtrType)(v)
+}
+
+func (*monitoringDestinationDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringDestinationDeleteQueryParamsPtrType) ToMonitoringDestinationDeleteQueryParamsPtrOutput() MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringDestinationDeleteQueryParamsPtrType) ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringDestinationDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationDeleteQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationDeleteQueryParamsOutput) ToMonitoringDestinationDeleteQueryParamsOutput() MonitoringDestinationDeleteQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationDeleteQueryParamsOutput) ToMonitoringDestinationDeleteQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationDeleteQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationDeleteQueryParamsOutput) ToMonitoringDestinationDeleteQueryParamsPtrOutput() MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return o.ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringDestinationDeleteQueryParamsOutput) ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringDestinationDeleteQueryParams) *MonitoringDestinationDeleteQueryParams {
+		return &v
+	}).(MonitoringDestinationDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringDestinationDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringDestinationDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringDestinationDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationDeleteQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationDeleteQueryParamsPtrOutput) ToMonitoringDestinationDeleteQueryParamsPtrOutput() MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationDeleteQueryParamsPtrOutput) ToMonitoringDestinationDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationDeleteQueryParamsPtrOutput) Elem() MonitoringDestinationDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringDestinationDeleteQueryParams) MonitoringDestinationDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringDestinationDeleteQueryParams
+		return ret
+	}).(MonitoringDestinationDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringDestinationDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringDestinationDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringDestinationQueryParams struct {
+	// Query params for the create operation.
+	Create *MonitoringDestinationCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *MonitoringDestinationDeleteQueryParams `pulumi:"delete"`
+	// Query params for the read operation.
+	Read *MonitoringDestinationReadQueryParams `pulumi:"read"`
+}
+
+// MonitoringDestinationQueryParamsInput is an input type that accepts MonitoringDestinationQueryParamsArgs and MonitoringDestinationQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringDestinationQueryParamsInput` via:
+//
+//	MonitoringDestinationQueryParamsArgs{...}
+type MonitoringDestinationQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationQueryParamsOutput() MonitoringDestinationQueryParamsOutput
+	ToMonitoringDestinationQueryParamsOutputWithContext(context.Context) MonitoringDestinationQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringDestinationQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create MonitoringDestinationCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete MonitoringDestinationDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the read operation.
+	Read MonitoringDestinationReadQueryParamsPtrInput `pulumi:"read"`
+}
+
+func (MonitoringDestinationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringDestinationQueryParamsArgs) ToMonitoringDestinationQueryParamsOutput() MonitoringDestinationQueryParamsOutput {
+	return i.ToMonitoringDestinationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationQueryParamsArgs) ToMonitoringDestinationQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationQueryParamsOutput)
+}
+
+func (i MonitoringDestinationQueryParamsArgs) ToMonitoringDestinationQueryParamsPtrOutput() MonitoringDestinationQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationQueryParamsArgs) ToMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationQueryParamsOutput).ToMonitoringDestinationQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringDestinationQueryParamsPtrInput is an input type that accepts MonitoringDestinationQueryParamsArgs, MonitoringDestinationQueryParamsPtr and MonitoringDestinationQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringDestinationQueryParamsPtrInput` via:
+//
+//	        MonitoringDestinationQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringDestinationQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationQueryParamsPtrOutput() MonitoringDestinationQueryParamsPtrOutput
+	ToMonitoringDestinationQueryParamsPtrOutputWithContext(context.Context) MonitoringDestinationQueryParamsPtrOutput
+}
+
+type monitoringDestinationQueryParamsPtrType MonitoringDestinationQueryParamsArgs
+
+func MonitoringDestinationQueryParamsPtr(v *MonitoringDestinationQueryParamsArgs) MonitoringDestinationQueryParamsPtrInput {
+	return (*monitoringDestinationQueryParamsPtrType)(v)
+}
+
+func (*monitoringDestinationQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringDestinationQueryParamsPtrType) ToMonitoringDestinationQueryParamsPtrOutput() MonitoringDestinationQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringDestinationQueryParamsPtrType) ToMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringDestinationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationQueryParamsOutput) ToMonitoringDestinationQueryParamsOutput() MonitoringDestinationQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationQueryParamsOutput) ToMonitoringDestinationQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationQueryParamsOutput) ToMonitoringDestinationQueryParamsPtrOutput() MonitoringDestinationQueryParamsPtrOutput {
+	return o.ToMonitoringDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringDestinationQueryParamsOutput) ToMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringDestinationQueryParams) *MonitoringDestinationQueryParams {
+		return &v
+	}).(MonitoringDestinationQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o MonitoringDestinationQueryParamsOutput) Create() MonitoringDestinationCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringDestinationQueryParams) *MonitoringDestinationCreateQueryParams { return v.Create }).(MonitoringDestinationCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o MonitoringDestinationQueryParamsOutput) Delete() MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringDestinationQueryParams) *MonitoringDestinationDeleteQueryParams { return v.Delete }).(MonitoringDestinationDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o MonitoringDestinationQueryParamsOutput) Read() MonitoringDestinationReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringDestinationQueryParams) *MonitoringDestinationReadQueryParams { return v.Read }).(MonitoringDestinationReadQueryParamsPtrOutput)
+}
+
+type MonitoringDestinationQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationQueryParamsPtrOutput) ToMonitoringDestinationQueryParamsPtrOutput() MonitoringDestinationQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationQueryParamsPtrOutput) ToMonitoringDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationQueryParamsPtrOutput) Elem() MonitoringDestinationQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringDestinationQueryParams) MonitoringDestinationQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringDestinationQueryParams
+		return ret
+	}).(MonitoringDestinationQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o MonitoringDestinationQueryParamsPtrOutput) Create() MonitoringDestinationCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringDestinationQueryParams) *MonitoringDestinationCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(MonitoringDestinationCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o MonitoringDestinationQueryParamsPtrOutput) Delete() MonitoringDestinationDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringDestinationQueryParams) *MonitoringDestinationDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(MonitoringDestinationDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o MonitoringDestinationQueryParamsPtrOutput) Read() MonitoringDestinationReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringDestinationQueryParams) *MonitoringDestinationReadQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(MonitoringDestinationReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringDestinationReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringDestinationReadQueryParamsInput is an input type that accepts MonitoringDestinationReadQueryParamsArgs and MonitoringDestinationReadQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringDestinationReadQueryParamsInput` via:
+//
+//	MonitoringDestinationReadQueryParamsArgs{...}
+type MonitoringDestinationReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationReadQueryParamsOutput() MonitoringDestinationReadQueryParamsOutput
+	ToMonitoringDestinationReadQueryParamsOutputWithContext(context.Context) MonitoringDestinationReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringDestinationReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringDestinationReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationReadQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringDestinationReadQueryParamsArgs) ToMonitoringDestinationReadQueryParamsOutput() MonitoringDestinationReadQueryParamsOutput {
+	return i.ToMonitoringDestinationReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationReadQueryParamsArgs) ToMonitoringDestinationReadQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationReadQueryParamsOutput)
+}
+
+func (i MonitoringDestinationReadQueryParamsArgs) ToMonitoringDestinationReadQueryParamsPtrOutput() MonitoringDestinationReadQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringDestinationReadQueryParamsArgs) ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationReadQueryParamsOutput).ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringDestinationReadQueryParamsPtrInput is an input type that accepts MonitoringDestinationReadQueryParamsArgs, MonitoringDestinationReadQueryParamsPtr and MonitoringDestinationReadQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringDestinationReadQueryParamsPtrInput` via:
+//
+//	        MonitoringDestinationReadQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringDestinationReadQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringDestinationReadQueryParamsPtrOutput() MonitoringDestinationReadQueryParamsPtrOutput
+	ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(context.Context) MonitoringDestinationReadQueryParamsPtrOutput
+}
+
+type monitoringDestinationReadQueryParamsPtrType MonitoringDestinationReadQueryParamsArgs
+
+func MonitoringDestinationReadQueryParamsPtr(v *MonitoringDestinationReadQueryParamsArgs) MonitoringDestinationReadQueryParamsPtrInput {
+	return (*monitoringDestinationReadQueryParamsPtrType)(v)
+}
+
+func (*monitoringDestinationReadQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationReadQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringDestinationReadQueryParamsPtrType) ToMonitoringDestinationReadQueryParamsPtrOutput() MonitoringDestinationReadQueryParamsPtrOutput {
+	return i.ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringDestinationReadQueryParamsPtrType) ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringDestinationReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringDestinationReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringDestinationReadQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationReadQueryParamsOutput) ToMonitoringDestinationReadQueryParamsOutput() MonitoringDestinationReadQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationReadQueryParamsOutput) ToMonitoringDestinationReadQueryParamsOutputWithContext(ctx context.Context) MonitoringDestinationReadQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringDestinationReadQueryParamsOutput) ToMonitoringDestinationReadQueryParamsPtrOutput() MonitoringDestinationReadQueryParamsPtrOutput {
+	return o.ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringDestinationReadQueryParamsOutput) ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationReadQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringDestinationReadQueryParams) *MonitoringDestinationReadQueryParams {
+		return &v
+	}).(MonitoringDestinationReadQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringDestinationReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringDestinationReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringDestinationReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringDestinationReadQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringDestinationReadQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringDestinationReadQueryParamsPtrOutput) ToMonitoringDestinationReadQueryParamsPtrOutput() MonitoringDestinationReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationReadQueryParamsPtrOutput) ToMonitoringDestinationReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringDestinationReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringDestinationReadQueryParamsPtrOutput) Elem() MonitoringDestinationReadQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringDestinationReadQueryParams) MonitoringDestinationReadQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringDestinationReadQueryParams
+		return ret
+	}).(MonitoringDestinationReadQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringDestinationReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringDestinationReadQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type MonitoringSinkCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringSinkCreateQueryParamsInput is an input type that accepts MonitoringSinkCreateQueryParamsArgs and MonitoringSinkCreateQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringSinkCreateQueryParamsInput` via:
+//
+//	MonitoringSinkCreateQueryParamsArgs{...}
+type MonitoringSinkCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkCreateQueryParamsOutput() MonitoringSinkCreateQueryParamsOutput
+	ToMonitoringSinkCreateQueryParamsOutputWithContext(context.Context) MonitoringSinkCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringSinkCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringSinkCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkCreateQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringSinkCreateQueryParamsArgs) ToMonitoringSinkCreateQueryParamsOutput() MonitoringSinkCreateQueryParamsOutput {
+	return i.ToMonitoringSinkCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkCreateQueryParamsArgs) ToMonitoringSinkCreateQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkCreateQueryParamsOutput)
+}
+
+func (i MonitoringSinkCreateQueryParamsArgs) ToMonitoringSinkCreateQueryParamsPtrOutput() MonitoringSinkCreateQueryParamsPtrOutput {
+	return i.ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkCreateQueryParamsArgs) ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkCreateQueryParamsOutput).ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringSinkCreateQueryParamsPtrInput is an input type that accepts MonitoringSinkCreateQueryParamsArgs, MonitoringSinkCreateQueryParamsPtr and MonitoringSinkCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringSinkCreateQueryParamsPtrInput` via:
+//
+//	        MonitoringSinkCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringSinkCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkCreateQueryParamsPtrOutput() MonitoringSinkCreateQueryParamsPtrOutput
+	ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(context.Context) MonitoringSinkCreateQueryParamsPtrOutput
+}
+
+type monitoringSinkCreateQueryParamsPtrType MonitoringSinkCreateQueryParamsArgs
+
+func MonitoringSinkCreateQueryParamsPtr(v *MonitoringSinkCreateQueryParamsArgs) MonitoringSinkCreateQueryParamsPtrInput {
+	return (*monitoringSinkCreateQueryParamsPtrType)(v)
+}
+
+func (*monitoringSinkCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkCreateQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringSinkCreateQueryParamsPtrType) ToMonitoringSinkCreateQueryParamsPtrOutput() MonitoringSinkCreateQueryParamsPtrOutput {
+	return i.ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringSinkCreateQueryParamsPtrType) ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringSinkCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkCreateQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkCreateQueryParamsOutput) ToMonitoringSinkCreateQueryParamsOutput() MonitoringSinkCreateQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkCreateQueryParamsOutput) ToMonitoringSinkCreateQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkCreateQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkCreateQueryParamsOutput) ToMonitoringSinkCreateQueryParamsPtrOutput() MonitoringSinkCreateQueryParamsPtrOutput {
+	return o.ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringSinkCreateQueryParamsOutput) ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringSinkCreateQueryParams) *MonitoringSinkCreateQueryParams {
+		return &v
+	}).(MonitoringSinkCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringSinkCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringSinkCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringSinkCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkCreateQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkCreateQueryParamsPtrOutput) ToMonitoringSinkCreateQueryParamsPtrOutput() MonitoringSinkCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkCreateQueryParamsPtrOutput) ToMonitoringSinkCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkCreateQueryParamsPtrOutput) Elem() MonitoringSinkCreateQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringSinkCreateQueryParams) MonitoringSinkCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringSinkCreateQueryParams
+		return ret
+	}).(MonitoringSinkCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringSinkCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringSinkCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type MonitoringSinkDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringSinkDeleteQueryParamsInput is an input type that accepts MonitoringSinkDeleteQueryParamsArgs and MonitoringSinkDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringSinkDeleteQueryParamsInput` via:
+//
+//	MonitoringSinkDeleteQueryParamsArgs{...}
+type MonitoringSinkDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkDeleteQueryParamsOutput() MonitoringSinkDeleteQueryParamsOutput
+	ToMonitoringSinkDeleteQueryParamsOutputWithContext(context.Context) MonitoringSinkDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringSinkDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringSinkDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkDeleteQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringSinkDeleteQueryParamsArgs) ToMonitoringSinkDeleteQueryParamsOutput() MonitoringSinkDeleteQueryParamsOutput {
+	return i.ToMonitoringSinkDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkDeleteQueryParamsArgs) ToMonitoringSinkDeleteQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkDeleteQueryParamsOutput)
+}
+
+func (i MonitoringSinkDeleteQueryParamsArgs) ToMonitoringSinkDeleteQueryParamsPtrOutput() MonitoringSinkDeleteQueryParamsPtrOutput {
+	return i.ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkDeleteQueryParamsArgs) ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkDeleteQueryParamsOutput).ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringSinkDeleteQueryParamsPtrInput is an input type that accepts MonitoringSinkDeleteQueryParamsArgs, MonitoringSinkDeleteQueryParamsPtr and MonitoringSinkDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringSinkDeleteQueryParamsPtrInput` via:
+//
+//	        MonitoringSinkDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringSinkDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkDeleteQueryParamsPtrOutput() MonitoringSinkDeleteQueryParamsPtrOutput
+	ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(context.Context) MonitoringSinkDeleteQueryParamsPtrOutput
+}
+
+type monitoringSinkDeleteQueryParamsPtrType MonitoringSinkDeleteQueryParamsArgs
+
+func MonitoringSinkDeleteQueryParamsPtr(v *MonitoringSinkDeleteQueryParamsArgs) MonitoringSinkDeleteQueryParamsPtrInput {
+	return (*monitoringSinkDeleteQueryParamsPtrType)(v)
+}
+
+func (*monitoringSinkDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringSinkDeleteQueryParamsPtrType) ToMonitoringSinkDeleteQueryParamsPtrOutput() MonitoringSinkDeleteQueryParamsPtrOutput {
+	return i.ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringSinkDeleteQueryParamsPtrType) ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringSinkDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkDeleteQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkDeleteQueryParamsOutput) ToMonitoringSinkDeleteQueryParamsOutput() MonitoringSinkDeleteQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkDeleteQueryParamsOutput) ToMonitoringSinkDeleteQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkDeleteQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkDeleteQueryParamsOutput) ToMonitoringSinkDeleteQueryParamsPtrOutput() MonitoringSinkDeleteQueryParamsPtrOutput {
+	return o.ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringSinkDeleteQueryParamsOutput) ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringSinkDeleteQueryParams) *MonitoringSinkDeleteQueryParams {
+		return &v
+	}).(MonitoringSinkDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringSinkDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringSinkDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringSinkDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkDeleteQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkDeleteQueryParamsPtrOutput) ToMonitoringSinkDeleteQueryParamsPtrOutput() MonitoringSinkDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkDeleteQueryParamsPtrOutput) ToMonitoringSinkDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkDeleteQueryParamsPtrOutput) Elem() MonitoringSinkDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringSinkDeleteQueryParams) MonitoringSinkDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringSinkDeleteQueryParams
+		return ret
+	}).(MonitoringSinkDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringSinkDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringSinkDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringSinkQueryParams struct {
+	// Query params for the create operation.
+	Create *MonitoringSinkCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *MonitoringSinkDeleteQueryParams `pulumi:"delete"`
+	// Query params for the read operation.
+	Read *MonitoringSinkReadQueryParams `pulumi:"read"`
+}
+
+// MonitoringSinkQueryParamsInput is an input type that accepts MonitoringSinkQueryParamsArgs and MonitoringSinkQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringSinkQueryParamsInput` via:
+//
+//	MonitoringSinkQueryParamsArgs{...}
+type MonitoringSinkQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkQueryParamsOutput() MonitoringSinkQueryParamsOutput
+	ToMonitoringSinkQueryParamsOutputWithContext(context.Context) MonitoringSinkQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringSinkQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create MonitoringSinkCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete MonitoringSinkDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the read operation.
+	Read MonitoringSinkReadQueryParamsPtrInput `pulumi:"read"`
+}
+
+func (MonitoringSinkQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringSinkQueryParamsArgs) ToMonitoringSinkQueryParamsOutput() MonitoringSinkQueryParamsOutput {
+	return i.ToMonitoringSinkQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkQueryParamsArgs) ToMonitoringSinkQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkQueryParamsOutput)
+}
+
+func (i MonitoringSinkQueryParamsArgs) ToMonitoringSinkQueryParamsPtrOutput() MonitoringSinkQueryParamsPtrOutput {
+	return i.ToMonitoringSinkQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkQueryParamsArgs) ToMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkQueryParamsOutput).ToMonitoringSinkQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringSinkQueryParamsPtrInput is an input type that accepts MonitoringSinkQueryParamsArgs, MonitoringSinkQueryParamsPtr and MonitoringSinkQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringSinkQueryParamsPtrInput` via:
+//
+//	        MonitoringSinkQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringSinkQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkQueryParamsPtrOutput() MonitoringSinkQueryParamsPtrOutput
+	ToMonitoringSinkQueryParamsPtrOutputWithContext(context.Context) MonitoringSinkQueryParamsPtrOutput
+}
+
+type monitoringSinkQueryParamsPtrType MonitoringSinkQueryParamsArgs
+
+func MonitoringSinkQueryParamsPtr(v *MonitoringSinkQueryParamsArgs) MonitoringSinkQueryParamsPtrInput {
+	return (*monitoringSinkQueryParamsPtrType)(v)
+}
+
+func (*monitoringSinkQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringSinkQueryParamsPtrType) ToMonitoringSinkQueryParamsPtrOutput() MonitoringSinkQueryParamsPtrOutput {
+	return i.ToMonitoringSinkQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringSinkQueryParamsPtrType) ToMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringSinkQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkQueryParamsOutput) ToMonitoringSinkQueryParamsOutput() MonitoringSinkQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkQueryParamsOutput) ToMonitoringSinkQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkQueryParamsOutput) ToMonitoringSinkQueryParamsPtrOutput() MonitoringSinkQueryParamsPtrOutput {
+	return o.ToMonitoringSinkQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringSinkQueryParamsOutput) ToMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringSinkQueryParams) *MonitoringSinkQueryParams {
+		return &v
+	}).(MonitoringSinkQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o MonitoringSinkQueryParamsOutput) Create() MonitoringSinkCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringSinkQueryParams) *MonitoringSinkCreateQueryParams { return v.Create }).(MonitoringSinkCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o MonitoringSinkQueryParamsOutput) Delete() MonitoringSinkDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringSinkQueryParams) *MonitoringSinkDeleteQueryParams { return v.Delete }).(MonitoringSinkDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o MonitoringSinkQueryParamsOutput) Read() MonitoringSinkReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringSinkQueryParams) *MonitoringSinkReadQueryParams { return v.Read }).(MonitoringSinkReadQueryParamsPtrOutput)
+}
+
+type MonitoringSinkQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkQueryParamsPtrOutput) ToMonitoringSinkQueryParamsPtrOutput() MonitoringSinkQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkQueryParamsPtrOutput) ToMonitoringSinkQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkQueryParamsPtrOutput) Elem() MonitoringSinkQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringSinkQueryParams) MonitoringSinkQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringSinkQueryParams
+		return ret
+	}).(MonitoringSinkQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o MonitoringSinkQueryParamsPtrOutput) Create() MonitoringSinkCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringSinkQueryParams) *MonitoringSinkCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(MonitoringSinkCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o MonitoringSinkQueryParamsPtrOutput) Delete() MonitoringSinkDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringSinkQueryParams) *MonitoringSinkDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(MonitoringSinkDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o MonitoringSinkQueryParamsPtrOutput) Read() MonitoringSinkReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringSinkQueryParams) *MonitoringSinkReadQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(MonitoringSinkReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringSinkReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringSinkReadQueryParamsInput is an input type that accepts MonitoringSinkReadQueryParamsArgs and MonitoringSinkReadQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringSinkReadQueryParamsInput` via:
+//
+//	MonitoringSinkReadQueryParamsArgs{...}
+type MonitoringSinkReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkReadQueryParamsOutput() MonitoringSinkReadQueryParamsOutput
+	ToMonitoringSinkReadQueryParamsOutputWithContext(context.Context) MonitoringSinkReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringSinkReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringSinkReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkReadQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringSinkReadQueryParamsArgs) ToMonitoringSinkReadQueryParamsOutput() MonitoringSinkReadQueryParamsOutput {
+	return i.ToMonitoringSinkReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkReadQueryParamsArgs) ToMonitoringSinkReadQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkReadQueryParamsOutput)
+}
+
+func (i MonitoringSinkReadQueryParamsArgs) ToMonitoringSinkReadQueryParamsPtrOutput() MonitoringSinkReadQueryParamsPtrOutput {
+	return i.ToMonitoringSinkReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringSinkReadQueryParamsArgs) ToMonitoringSinkReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkReadQueryParamsOutput).ToMonitoringSinkReadQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringSinkReadQueryParamsPtrInput is an input type that accepts MonitoringSinkReadQueryParamsArgs, MonitoringSinkReadQueryParamsPtr and MonitoringSinkReadQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringSinkReadQueryParamsPtrInput` via:
+//
+//	        MonitoringSinkReadQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringSinkReadQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringSinkReadQueryParamsPtrOutput() MonitoringSinkReadQueryParamsPtrOutput
+	ToMonitoringSinkReadQueryParamsPtrOutputWithContext(context.Context) MonitoringSinkReadQueryParamsPtrOutput
+}
+
+type monitoringSinkReadQueryParamsPtrType MonitoringSinkReadQueryParamsArgs
+
+func MonitoringSinkReadQueryParamsPtr(v *MonitoringSinkReadQueryParamsArgs) MonitoringSinkReadQueryParamsPtrInput {
+	return (*monitoringSinkReadQueryParamsPtrType)(v)
+}
+
+func (*monitoringSinkReadQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkReadQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringSinkReadQueryParamsPtrType) ToMonitoringSinkReadQueryParamsPtrOutput() MonitoringSinkReadQueryParamsPtrOutput {
+	return i.ToMonitoringSinkReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringSinkReadQueryParamsPtrType) ToMonitoringSinkReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringSinkReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringSinkReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringSinkReadQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkReadQueryParamsOutput) ToMonitoringSinkReadQueryParamsOutput() MonitoringSinkReadQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkReadQueryParamsOutput) ToMonitoringSinkReadQueryParamsOutputWithContext(ctx context.Context) MonitoringSinkReadQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringSinkReadQueryParamsOutput) ToMonitoringSinkReadQueryParamsPtrOutput() MonitoringSinkReadQueryParamsPtrOutput {
+	return o.ToMonitoringSinkReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringSinkReadQueryParamsOutput) ToMonitoringSinkReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkReadQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringSinkReadQueryParams) *MonitoringSinkReadQueryParams {
+		return &v
+	}).(MonitoringSinkReadQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringSinkReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringSinkReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringSinkReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringSinkReadQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringSinkReadQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringSinkReadQueryParamsPtrOutput) ToMonitoringSinkReadQueryParamsPtrOutput() MonitoringSinkReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkReadQueryParamsPtrOutput) ToMonitoringSinkReadQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringSinkReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringSinkReadQueryParamsPtrOutput) Elem() MonitoringSinkReadQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringSinkReadQueryParams) MonitoringSinkReadQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringSinkReadQueryParams
+		return ret
+	}).(MonitoringSinkReadQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringSinkReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringSinkReadQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type MonitoringUpdateDestinationCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MonitoringUpdateDestinationCreateQueryParamsInput is an input type that accepts MonitoringUpdateDestinationCreateQueryParamsArgs and MonitoringUpdateDestinationCreateQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringUpdateDestinationCreateQueryParamsInput` via:
+//
+//	MonitoringUpdateDestinationCreateQueryParamsArgs{...}
+type MonitoringUpdateDestinationCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringUpdateDestinationCreateQueryParamsOutput() MonitoringUpdateDestinationCreateQueryParamsOutput
+	ToMonitoringUpdateDestinationCreateQueryParamsOutputWithContext(context.Context) MonitoringUpdateDestinationCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type MonitoringUpdateDestinationCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MonitoringUpdateDestinationCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringUpdateDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringUpdateDestinationCreateQueryParamsArgs) ToMonitoringUpdateDestinationCreateQueryParamsOutput() MonitoringUpdateDestinationCreateQueryParamsOutput {
+	return i.ToMonitoringUpdateDestinationCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringUpdateDestinationCreateQueryParamsArgs) ToMonitoringUpdateDestinationCreateQueryParamsOutputWithContext(ctx context.Context) MonitoringUpdateDestinationCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringUpdateDestinationCreateQueryParamsOutput)
+}
+
+func (i MonitoringUpdateDestinationCreateQueryParamsArgs) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutput() MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return i.ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringUpdateDestinationCreateQueryParamsArgs) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringUpdateDestinationCreateQueryParamsOutput).ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringUpdateDestinationCreateQueryParamsPtrInput is an input type that accepts MonitoringUpdateDestinationCreateQueryParamsArgs, MonitoringUpdateDestinationCreateQueryParamsPtr and MonitoringUpdateDestinationCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringUpdateDestinationCreateQueryParamsPtrInput` via:
+//
+//	        MonitoringUpdateDestinationCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringUpdateDestinationCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringUpdateDestinationCreateQueryParamsPtrOutput() MonitoringUpdateDestinationCreateQueryParamsPtrOutput
+	ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(context.Context) MonitoringUpdateDestinationCreateQueryParamsPtrOutput
+}
+
+type monitoringUpdateDestinationCreateQueryParamsPtrType MonitoringUpdateDestinationCreateQueryParamsArgs
+
+func MonitoringUpdateDestinationCreateQueryParamsPtr(v *MonitoringUpdateDestinationCreateQueryParamsArgs) MonitoringUpdateDestinationCreateQueryParamsPtrInput {
+	return (*monitoringUpdateDestinationCreateQueryParamsPtrType)(v)
+}
+
+func (*monitoringUpdateDestinationCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringUpdateDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringUpdateDestinationCreateQueryParamsPtrType) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutput() MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return i.ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringUpdateDestinationCreateQueryParamsPtrType) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringUpdateDestinationCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MonitoringUpdateDestinationCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringUpdateDestinationCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringUpdateDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsOutput) ToMonitoringUpdateDestinationCreateQueryParamsOutput() MonitoringUpdateDestinationCreateQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsOutput) ToMonitoringUpdateDestinationCreateQueryParamsOutputWithContext(ctx context.Context) MonitoringUpdateDestinationCreateQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsOutput) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutput() MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return o.ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsOutput) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringUpdateDestinationCreateQueryParams) *MonitoringUpdateDestinationCreateQueryParams {
+		return &v
+	}).(MonitoringUpdateDestinationCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringUpdateDestinationCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MonitoringUpdateDestinationCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MonitoringUpdateDestinationCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringUpdateDestinationCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringUpdateDestinationCreateQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsPtrOutput) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutput() MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsPtrOutput) ToMonitoringUpdateDestinationCreateQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationCreateQueryParamsPtrOutput) Elem() MonitoringUpdateDestinationCreateQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringUpdateDestinationCreateQueryParams) MonitoringUpdateDestinationCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringUpdateDestinationCreateQueryParams
+		return ret
+	}).(MonitoringUpdateDestinationCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MonitoringUpdateDestinationCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MonitoringUpdateDestinationCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringUpdateDestinationQueryParams struct {
+	// Query params for the create operation.
+	Create *MonitoringUpdateDestinationCreateQueryParams `pulumi:"create"`
+}
+
+// MonitoringUpdateDestinationQueryParamsInput is an input type that accepts MonitoringUpdateDestinationQueryParamsArgs and MonitoringUpdateDestinationQueryParamsOutput values.
+// You can construct a concrete instance of `MonitoringUpdateDestinationQueryParamsInput` via:
+//
+//	MonitoringUpdateDestinationQueryParamsArgs{...}
+type MonitoringUpdateDestinationQueryParamsInput interface {
+	pulumi.Input
+
+	ToMonitoringUpdateDestinationQueryParamsOutput() MonitoringUpdateDestinationQueryParamsOutput
+	ToMonitoringUpdateDestinationQueryParamsOutputWithContext(context.Context) MonitoringUpdateDestinationQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringUpdateDestinationQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create MonitoringUpdateDestinationCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (MonitoringUpdateDestinationQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringUpdateDestinationQueryParams)(nil)).Elem()
+}
+
+func (i MonitoringUpdateDestinationQueryParamsArgs) ToMonitoringUpdateDestinationQueryParamsOutput() MonitoringUpdateDestinationQueryParamsOutput {
+	return i.ToMonitoringUpdateDestinationQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MonitoringUpdateDestinationQueryParamsArgs) ToMonitoringUpdateDestinationQueryParamsOutputWithContext(ctx context.Context) MonitoringUpdateDestinationQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringUpdateDestinationQueryParamsOutput)
+}
+
+func (i MonitoringUpdateDestinationQueryParamsArgs) ToMonitoringUpdateDestinationQueryParamsPtrOutput() MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return i.ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MonitoringUpdateDestinationQueryParamsArgs) ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringUpdateDestinationQueryParamsOutput).ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MonitoringUpdateDestinationQueryParamsPtrInput is an input type that accepts MonitoringUpdateDestinationQueryParamsArgs, MonitoringUpdateDestinationQueryParamsPtr and MonitoringUpdateDestinationQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MonitoringUpdateDestinationQueryParamsPtrInput` via:
+//
+//	        MonitoringUpdateDestinationQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MonitoringUpdateDestinationQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMonitoringUpdateDestinationQueryParamsPtrOutput() MonitoringUpdateDestinationQueryParamsPtrOutput
+	ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(context.Context) MonitoringUpdateDestinationQueryParamsPtrOutput
+}
+
+type monitoringUpdateDestinationQueryParamsPtrType MonitoringUpdateDestinationQueryParamsArgs
+
+func MonitoringUpdateDestinationQueryParamsPtr(v *MonitoringUpdateDestinationQueryParamsArgs) MonitoringUpdateDestinationQueryParamsPtrInput {
+	return (*monitoringUpdateDestinationQueryParamsPtrType)(v)
+}
+
+func (*monitoringUpdateDestinationQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringUpdateDestinationQueryParams)(nil)).Elem()
+}
+
+func (i *monitoringUpdateDestinationQueryParamsPtrType) ToMonitoringUpdateDestinationQueryParamsPtrOutput() MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return i.ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *monitoringUpdateDestinationQueryParamsPtrType) ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MonitoringUpdateDestinationQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MonitoringUpdateDestinationQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MonitoringUpdateDestinationQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringUpdateDestinationQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringUpdateDestinationQueryParamsOutput) ToMonitoringUpdateDestinationQueryParamsOutput() MonitoringUpdateDestinationQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationQueryParamsOutput) ToMonitoringUpdateDestinationQueryParamsOutputWithContext(ctx context.Context) MonitoringUpdateDestinationQueryParamsOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationQueryParamsOutput) ToMonitoringUpdateDestinationQueryParamsPtrOutput() MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return o.ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MonitoringUpdateDestinationQueryParamsOutput) ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringUpdateDestinationQueryParams) *MonitoringUpdateDestinationQueryParams {
+		return &v
+	}).(MonitoringUpdateDestinationQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o MonitoringUpdateDestinationQueryParamsOutput) Create() MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v MonitoringUpdateDestinationQueryParams) *MonitoringUpdateDestinationCreateQueryParams {
+		return v.Create
+	}).(MonitoringUpdateDestinationCreateQueryParamsPtrOutput)
+}
+
+type MonitoringUpdateDestinationQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MonitoringUpdateDestinationQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringUpdateDestinationQueryParams)(nil)).Elem()
+}
+
+func (o MonitoringUpdateDestinationQueryParamsPtrOutput) ToMonitoringUpdateDestinationQueryParamsPtrOutput() MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationQueryParamsPtrOutput) ToMonitoringUpdateDestinationQueryParamsPtrOutputWithContext(ctx context.Context) MonitoringUpdateDestinationQueryParamsPtrOutput {
+	return o
+}
+
+func (o MonitoringUpdateDestinationQueryParamsPtrOutput) Elem() MonitoringUpdateDestinationQueryParamsOutput {
+	return o.ApplyT(func(v *MonitoringUpdateDestinationQueryParams) MonitoringUpdateDestinationQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MonitoringUpdateDestinationQueryParams
+		return ret
+	}).(MonitoringUpdateDestinationQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o MonitoringUpdateDestinationQueryParamsPtrOutput) Create() MonitoringUpdateDestinationCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MonitoringUpdateDestinationQueryParams) *MonitoringUpdateDestinationCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(MonitoringUpdateDestinationCreateQueryParamsPtrOutput)
+}
+
+// OpenSearch destination configuration with `credentials` omitted.
+type OpensearchConfigOmitCredentials struct {
+	// Name of a managed OpenSearch cluster.
+	ClusterName *string `pulumi:"clusterName"`
+	// A unique identifier for a managed OpenSearch cluster.
+	ClusterUuid *string `pulumi:"clusterUuid"`
+	// host of the OpenSearch cluster
+	Endpoint *string `pulumi:"endpoint"`
+	// A unique identifier for a configuration.
+	Id *string `pulumi:"id"`
+	// OpenSearch index to send logs to.
+	IndexName *string `pulumi:"indexName"`
+	// Number of days to retain logs in OpenSearch.
+	RetentionDays *int `pulumi:"retentionDays"`
+}
+
+// Defaults sets the appropriate defaults for OpensearchConfigOmitCredentials
+func (val *OpensearchConfigOmitCredentials) Defaults() *OpensearchConfigOmitCredentials {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.RetentionDays == nil {
+		retentionDays_ := 14
+		tmp.RetentionDays = &retentionDays_
+	}
+	return &tmp
+}
+
+// OpenSearch destination configuration with `credentials` omitted.
+type OpensearchConfigOmitCredentialsOutput struct{ *pulumi.OutputState }
+
+func (OpensearchConfigOmitCredentialsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchConfigOmitCredentials)(nil)).Elem()
+}
+
+func (o OpensearchConfigOmitCredentialsOutput) ToOpensearchConfigOmitCredentialsOutput() OpensearchConfigOmitCredentialsOutput {
+	return o
+}
+
+func (o OpensearchConfigOmitCredentialsOutput) ToOpensearchConfigOmitCredentialsOutputWithContext(ctx context.Context) OpensearchConfigOmitCredentialsOutput {
+	return o
+}
+
+// Name of a managed OpenSearch cluster.
+func (o OpensearchConfigOmitCredentialsOutput) ClusterName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigOmitCredentials) *string { return v.ClusterName }).(pulumi.StringPtrOutput)
+}
+
+// A unique identifier for a managed OpenSearch cluster.
+func (o OpensearchConfigOmitCredentialsOutput) ClusterUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigOmitCredentials) *string { return v.ClusterUuid }).(pulumi.StringPtrOutput)
+}
+
+// host of the OpenSearch cluster
+func (o OpensearchConfigOmitCredentialsOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigOmitCredentials) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
+}
+
+// A unique identifier for a configuration.
+func (o OpensearchConfigOmitCredentialsOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigOmitCredentials) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch index to send logs to.
+func (o OpensearchConfigOmitCredentialsOutput) IndexName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigOmitCredentials) *string { return v.IndexName }).(pulumi.StringPtrOutput)
+}
+
+// Number of days to retain logs in OpenSearch.
+func (o OpensearchConfigOmitCredentialsOutput) RetentionDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigOmitCredentials) *int { return v.RetentionDays }).(pulumi.IntPtrOutput)
+}
+
+type OpensearchConfigOmitCredentialsPtrOutput struct{ *pulumi.OutputState }
+
+func (OpensearchConfigOmitCredentialsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchConfigOmitCredentials)(nil)).Elem()
+}
+
+func (o OpensearchConfigOmitCredentialsPtrOutput) ToOpensearchConfigOmitCredentialsPtrOutput() OpensearchConfigOmitCredentialsPtrOutput {
+	return o
+}
+
+func (o OpensearchConfigOmitCredentialsPtrOutput) ToOpensearchConfigOmitCredentialsPtrOutputWithContext(ctx context.Context) OpensearchConfigOmitCredentialsPtrOutput {
+	return o
+}
+
+func (o OpensearchConfigOmitCredentialsPtrOutput) Elem() OpensearchConfigOmitCredentialsOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) OpensearchConfigOmitCredentials {
+		if v != nil {
+			return *v
+		}
+		var ret OpensearchConfigOmitCredentials
+		return ret
+	}).(OpensearchConfigOmitCredentialsOutput)
+}
+
+// Name of a managed OpenSearch cluster.
+func (o OpensearchConfigOmitCredentialsPtrOutput) ClusterName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterName
+	}).(pulumi.StringPtrOutput)
+}
+
+// A unique identifier for a managed OpenSearch cluster.
+func (o OpensearchConfigOmitCredentialsPtrOutput) ClusterUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// host of the OpenSearch cluster
+func (o OpensearchConfigOmitCredentialsPtrOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Endpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+// A unique identifier for a configuration.
+func (o OpensearchConfigOmitCredentialsPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// OpenSearch index to send logs to.
+func (o OpensearchConfigOmitCredentialsPtrOutput) IndexName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IndexName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Number of days to retain logs in OpenSearch.
+func (o OpensearchConfigOmitCredentialsPtrOutput) RetentionDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigOmitCredentials) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionDays
+	}).(pulumi.IntPtrOutput)
+}
+
+type OpensearchConfigRequest struct {
+	// Name of a managed OpenSearch cluster.
+	ClusterName *string `pulumi:"clusterName"`
+	// A unique identifier for a managed OpenSearch cluster.
+	ClusterUuid *string `pulumi:"clusterUuid"`
+	// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+	Credentials *OpensearchConfigRequestCredentialsProperties `pulumi:"credentials"`
+	// host of the OpenSearch cluster
+	Endpoint string `pulumi:"endpoint"`
+	// OpenSearch index to send logs to.
+	IndexName *string `pulumi:"indexName"`
+	// Number of days to retain logs in an OpenSearch cluster.
+	RetentionDays *int `pulumi:"retentionDays"`
+}
+
+// Defaults sets the appropriate defaults for OpensearchConfigRequest
+func (val *OpensearchConfigRequest) Defaults() *OpensearchConfigRequest {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.RetentionDays == nil {
+		retentionDays_ := 14
+		tmp.RetentionDays = &retentionDays_
+	}
+	return &tmp
+}
+
+// OpensearchConfigRequestInput is an input type that accepts OpensearchConfigRequestArgs and OpensearchConfigRequestOutput values.
+// You can construct a concrete instance of `OpensearchConfigRequestInput` via:
+//
+//	OpensearchConfigRequestArgs{...}
+type OpensearchConfigRequestInput interface {
+	pulumi.Input
+
+	ToOpensearchConfigRequestOutput() OpensearchConfigRequestOutput
+	ToOpensearchConfigRequestOutputWithContext(context.Context) OpensearchConfigRequestOutput
+}
+
+type OpensearchConfigRequestArgs struct {
+	// Name of a managed OpenSearch cluster.
+	ClusterName pulumi.StringPtrInput `pulumi:"clusterName"`
+	// A unique identifier for a managed OpenSearch cluster.
+	ClusterUuid pulumi.StringPtrInput `pulumi:"clusterUuid"`
+	// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+	Credentials OpensearchConfigRequestCredentialsPropertiesPtrInput `pulumi:"credentials"`
+	// host of the OpenSearch cluster
+	Endpoint pulumi.StringInput `pulumi:"endpoint"`
+	// OpenSearch index to send logs to.
+	IndexName pulumi.StringPtrInput `pulumi:"indexName"`
+	// Number of days to retain logs in an OpenSearch cluster.
+	RetentionDays pulumi.IntPtrInput `pulumi:"retentionDays"`
+}
+
+// Defaults sets the appropriate defaults for OpensearchConfigRequestArgs
+func (val *OpensearchConfigRequestArgs) Defaults() *OpensearchConfigRequestArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.RetentionDays == nil {
+		tmp.RetentionDays = pulumi.IntPtr(14)
+	}
+	return &tmp
+}
+func (OpensearchConfigRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchConfigRequest)(nil)).Elem()
+}
+
+func (i OpensearchConfigRequestArgs) ToOpensearchConfigRequestOutput() OpensearchConfigRequestOutput {
+	return i.ToOpensearchConfigRequestOutputWithContext(context.Background())
+}
+
+func (i OpensearchConfigRequestArgs) ToOpensearchConfigRequestOutputWithContext(ctx context.Context) OpensearchConfigRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchConfigRequestOutput)
+}
+
+type OpensearchConfigRequestOutput struct{ *pulumi.OutputState }
+
+func (OpensearchConfigRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchConfigRequest)(nil)).Elem()
+}
+
+func (o OpensearchConfigRequestOutput) ToOpensearchConfigRequestOutput() OpensearchConfigRequestOutput {
+	return o
+}
+
+func (o OpensearchConfigRequestOutput) ToOpensearchConfigRequestOutputWithContext(ctx context.Context) OpensearchConfigRequestOutput {
+	return o
+}
+
+// Name of a managed OpenSearch cluster.
+func (o OpensearchConfigRequestOutput) ClusterName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequest) *string { return v.ClusterName }).(pulumi.StringPtrOutput)
+}
+
+// A unique identifier for a managed OpenSearch cluster.
+func (o OpensearchConfigRequestOutput) ClusterUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequest) *string { return v.ClusterUuid }).(pulumi.StringPtrOutput)
+}
+
+// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+func (o OpensearchConfigRequestOutput) Credentials() OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequest) *OpensearchConfigRequestCredentialsProperties { return v.Credentials }).(OpensearchConfigRequestCredentialsPropertiesPtrOutput)
+}
+
+// host of the OpenSearch cluster
+func (o OpensearchConfigRequestOutput) Endpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v OpensearchConfigRequest) string { return v.Endpoint }).(pulumi.StringOutput)
+}
+
+// OpenSearch index to send logs to.
+func (o OpensearchConfigRequestOutput) IndexName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequest) *string { return v.IndexName }).(pulumi.StringPtrOutput)
+}
+
+// Number of days to retain logs in an OpenSearch cluster.
+func (o OpensearchConfigRequestOutput) RetentionDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequest) *int { return v.RetentionDays }).(pulumi.IntPtrOutput)
+}
+
+// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+type OpensearchConfigRequestCredentialsProperties struct {
+	Password *string `pulumi:"password"`
+	Username *string `pulumi:"username"`
+}
+
+// OpensearchConfigRequestCredentialsPropertiesInput is an input type that accepts OpensearchConfigRequestCredentialsPropertiesArgs and OpensearchConfigRequestCredentialsPropertiesOutput values.
+// You can construct a concrete instance of `OpensearchConfigRequestCredentialsPropertiesInput` via:
+//
+//	OpensearchConfigRequestCredentialsPropertiesArgs{...}
+type OpensearchConfigRequestCredentialsPropertiesInput interface {
+	pulumi.Input
+
+	ToOpensearchConfigRequestCredentialsPropertiesOutput() OpensearchConfigRequestCredentialsPropertiesOutput
+	ToOpensearchConfigRequestCredentialsPropertiesOutputWithContext(context.Context) OpensearchConfigRequestCredentialsPropertiesOutput
+}
+
+// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+type OpensearchConfigRequestCredentialsPropertiesArgs struct {
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (OpensearchConfigRequestCredentialsPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchConfigRequestCredentialsProperties)(nil)).Elem()
+}
+
+func (i OpensearchConfigRequestCredentialsPropertiesArgs) ToOpensearchConfigRequestCredentialsPropertiesOutput() OpensearchConfigRequestCredentialsPropertiesOutput {
+	return i.ToOpensearchConfigRequestCredentialsPropertiesOutputWithContext(context.Background())
+}
+
+func (i OpensearchConfigRequestCredentialsPropertiesArgs) ToOpensearchConfigRequestCredentialsPropertiesOutputWithContext(ctx context.Context) OpensearchConfigRequestCredentialsPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchConfigRequestCredentialsPropertiesOutput)
+}
+
+func (i OpensearchConfigRequestCredentialsPropertiesArgs) ToOpensearchConfigRequestCredentialsPropertiesPtrOutput() OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return i.ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i OpensearchConfigRequestCredentialsPropertiesArgs) ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(ctx context.Context) OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchConfigRequestCredentialsPropertiesOutput).ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(ctx)
+}
+
+// OpensearchConfigRequestCredentialsPropertiesPtrInput is an input type that accepts OpensearchConfigRequestCredentialsPropertiesArgs, OpensearchConfigRequestCredentialsPropertiesPtr and OpensearchConfigRequestCredentialsPropertiesPtrOutput values.
+// You can construct a concrete instance of `OpensearchConfigRequestCredentialsPropertiesPtrInput` via:
+//
+//	        OpensearchConfigRequestCredentialsPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type OpensearchConfigRequestCredentialsPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToOpensearchConfigRequestCredentialsPropertiesPtrOutput() OpensearchConfigRequestCredentialsPropertiesPtrOutput
+	ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(context.Context) OpensearchConfigRequestCredentialsPropertiesPtrOutput
+}
+
+type opensearchConfigRequestCredentialsPropertiesPtrType OpensearchConfigRequestCredentialsPropertiesArgs
+
+func OpensearchConfigRequestCredentialsPropertiesPtr(v *OpensearchConfigRequestCredentialsPropertiesArgs) OpensearchConfigRequestCredentialsPropertiesPtrInput {
+	return (*opensearchConfigRequestCredentialsPropertiesPtrType)(v)
+}
+
+func (*opensearchConfigRequestCredentialsPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchConfigRequestCredentialsProperties)(nil)).Elem()
+}
+
+func (i *opensearchConfigRequestCredentialsPropertiesPtrType) ToOpensearchConfigRequestCredentialsPropertiesPtrOutput() OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return i.ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *opensearchConfigRequestCredentialsPropertiesPtrType) ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(ctx context.Context) OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchConfigRequestCredentialsPropertiesPtrOutput)
+}
+
+// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+type OpensearchConfigRequestCredentialsPropertiesOutput struct{ *pulumi.OutputState }
+
+func (OpensearchConfigRequestCredentialsPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchConfigRequestCredentialsProperties)(nil)).Elem()
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesOutput) ToOpensearchConfigRequestCredentialsPropertiesOutput() OpensearchConfigRequestCredentialsPropertiesOutput {
+	return o
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesOutput) ToOpensearchConfigRequestCredentialsPropertiesOutputWithContext(ctx context.Context) OpensearchConfigRequestCredentialsPropertiesOutput {
+	return o
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesOutput) ToOpensearchConfigRequestCredentialsPropertiesPtrOutput() OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return o.ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesOutput) ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(ctx context.Context) OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OpensearchConfigRequestCredentialsProperties) *OpensearchConfigRequestCredentialsProperties {
+		return &v
+	}).(OpensearchConfigRequestCredentialsPropertiesPtrOutput)
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequestCredentialsProperties) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OpensearchConfigRequestCredentialsProperties) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type OpensearchConfigRequestCredentialsPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (OpensearchConfigRequestCredentialsPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchConfigRequestCredentialsProperties)(nil)).Elem()
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesPtrOutput) ToOpensearchConfigRequestCredentialsPropertiesPtrOutput() OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return o
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesPtrOutput) ToOpensearchConfigRequestCredentialsPropertiesPtrOutputWithContext(ctx context.Context) OpensearchConfigRequestCredentialsPropertiesPtrOutput {
+	return o
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesPtrOutput) Elem() OpensearchConfigRequestCredentialsPropertiesOutput {
+	return o.ApplyT(func(v *OpensearchConfigRequestCredentialsProperties) OpensearchConfigRequestCredentialsProperties {
+		if v != nil {
+			return *v
+		}
+		var ret OpensearchConfigRequestCredentialsProperties
+		return ret
+	}).(OpensearchConfigRequestCredentialsPropertiesOutput)
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigRequestCredentialsProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o OpensearchConfigRequestCredentialsPropertiesPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpensearchConfigRequestCredentialsProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
 type PageLinks struct {
 	Pages *PageLinksPagesProperties `pulumi:"pages"`
 }
@@ -2624,6 +9350,232 @@ func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type SinkResource struct {
+	// resource name
+	Name *string `pulumi:"name"`
+	// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
+	Urn string `pulumi:"urn"`
+}
+
+// SinkResourceInput is an input type that accepts SinkResourceArgs and SinkResourceOutput values.
+// You can construct a concrete instance of `SinkResourceInput` via:
+//
+//	SinkResourceArgs{...}
+type SinkResourceInput interface {
+	pulumi.Input
+
+	ToSinkResourceOutput() SinkResourceOutput
+	ToSinkResourceOutputWithContext(context.Context) SinkResourceOutput
+}
+
+type SinkResourceArgs struct {
+	// resource name
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
+	Urn pulumi.StringInput `pulumi:"urn"`
+}
+
+func (SinkResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SinkResource)(nil)).Elem()
+}
+
+func (i SinkResourceArgs) ToSinkResourceOutput() SinkResourceOutput {
+	return i.ToSinkResourceOutputWithContext(context.Background())
+}
+
+func (i SinkResourceArgs) ToSinkResourceOutputWithContext(ctx context.Context) SinkResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SinkResourceOutput)
+}
+
+// SinkResourceArrayInput is an input type that accepts SinkResourceArray and SinkResourceArrayOutput values.
+// You can construct a concrete instance of `SinkResourceArrayInput` via:
+//
+//	SinkResourceArray{ SinkResourceArgs{...} }
+type SinkResourceArrayInput interface {
+	pulumi.Input
+
+	ToSinkResourceArrayOutput() SinkResourceArrayOutput
+	ToSinkResourceArrayOutputWithContext(context.Context) SinkResourceArrayOutput
+}
+
+type SinkResourceArray []SinkResourceInput
+
+func (SinkResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SinkResource)(nil)).Elem()
+}
+
+func (i SinkResourceArray) ToSinkResourceArrayOutput() SinkResourceArrayOutput {
+	return i.ToSinkResourceArrayOutputWithContext(context.Background())
+}
+
+func (i SinkResourceArray) ToSinkResourceArrayOutputWithContext(ctx context.Context) SinkResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SinkResourceArrayOutput)
+}
+
+type SinkResourceOutput struct{ *pulumi.OutputState }
+
+func (SinkResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SinkResource)(nil)).Elem()
+}
+
+func (o SinkResourceOutput) ToSinkResourceOutput() SinkResourceOutput {
+	return o
+}
+
+func (o SinkResourceOutput) ToSinkResourceOutputWithContext(ctx context.Context) SinkResourceOutput {
+	return o
+}
+
+// resource name
+func (o SinkResourceOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SinkResource) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
+func (o SinkResourceOutput) Urn() pulumi.StringOutput {
+	return o.ApplyT(func(v SinkResource) string { return v.Urn }).(pulumi.StringOutput)
+}
+
+type SinkResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (SinkResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SinkResource)(nil)).Elem()
+}
+
+func (o SinkResourceArrayOutput) ToSinkResourceArrayOutput() SinkResourceArrayOutput {
+	return o
+}
+
+func (o SinkResourceArrayOutput) ToSinkResourceArrayOutputWithContext(ctx context.Context) SinkResourceArrayOutput {
+	return o
+}
+
+func (o SinkResourceArrayOutput) Index(i pulumi.IntInput) SinkResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SinkResource {
+		return vs[0].([]SinkResource)[vs[1].(int)]
+	}).(SinkResourceOutput)
+}
+
+type SinksResponse struct {
+	Destination *DestinationOmitCredentials `pulumi:"destination"`
+	// A unique identifier for a sink.
+	Id string `pulumi:"id"`
+	// List of resources identified by their URNs.
+	Resources []SinkResource `pulumi:"resources"`
+}
+
+// Defaults sets the appropriate defaults for SinksResponse
+func (val *SinksResponse) Defaults() *SinksResponse {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.Destination = tmp.Destination.Defaults()
+
+	return &tmp
+}
+
+type SinksResponseOutput struct{ *pulumi.OutputState }
+
+func (SinksResponseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SinksResponse)(nil)).Elem()
+}
+
+func (o SinksResponseOutput) ToSinksResponseOutput() SinksResponseOutput {
+	return o
+}
+
+func (o SinksResponseOutput) ToSinksResponseOutputWithContext(ctx context.Context) SinksResponseOutput {
+	return o
+}
+
+func (o SinksResponseOutput) Destination() DestinationOmitCredentialsPtrOutput {
+	return o.ApplyT(func(v SinksResponse) *DestinationOmitCredentials { return v.Destination }).(DestinationOmitCredentialsPtrOutput)
+}
+
+// A unique identifier for a sink.
+func (o SinksResponseOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v SinksResponse) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// List of resources identified by their URNs.
+func (o SinksResponseOutput) Resources() SinkResourceArrayOutput {
+	return o.ApplyT(func(v SinksResponse) []SinkResource { return v.Resources }).(SinkResourceArrayOutput)
+}
+
+type SinksResponsePtrOutput struct{ *pulumi.OutputState }
+
+func (SinksResponsePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SinksResponse)(nil)).Elem()
+}
+
+func (o SinksResponsePtrOutput) ToSinksResponsePtrOutput() SinksResponsePtrOutput {
+	return o
+}
+
+func (o SinksResponsePtrOutput) ToSinksResponsePtrOutputWithContext(ctx context.Context) SinksResponsePtrOutput {
+	return o
+}
+
+func (o SinksResponsePtrOutput) Elem() SinksResponseOutput {
+	return o.ApplyT(func(v *SinksResponse) SinksResponse {
+		if v != nil {
+			return *v
+		}
+		var ret SinksResponse
+		return ret
+	}).(SinksResponseOutput)
+}
+
+func (o SinksResponsePtrOutput) Destination() DestinationOmitCredentialsPtrOutput {
+	return o.ApplyT(func(v *SinksResponse) *DestinationOmitCredentials {
+		if v == nil {
+			return nil
+		}
+		return v.Destination
+	}).(DestinationOmitCredentialsPtrOutput)
+}
+
+// A unique identifier for a sink.
+func (o SinksResponsePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SinksResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of resources identified by their URNs.
+func (o SinksResponsePtrOutput) Resources() SinkResourceArrayOutput {
+	return o.ApplyT(func(v *SinksResponse) []SinkResource {
+		if v == nil {
+			return nil
+		}
+		return v.Resources
+	}).(SinkResourceArrayOutput)
+}
+
+type SinksResponseArrayOutput struct{ *pulumi.OutputState }
+
+func (SinksResponseArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SinksResponse)(nil)).Elem()
+}
+
+func (o SinksResponseArrayOutput) ToSinksResponseArrayOutput() SinksResponseArrayOutput {
+	return o
+}
+
+func (o SinksResponseArrayOutput) ToSinksResponseArrayOutputWithContext(ctx context.Context) SinksResponseArrayOutput {
+	return o
+}
+
+func (o SinksResponseArrayOutput) Index(i pulumi.IntInput) SinksResponseOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SinksResponse {
+		return vs[0].([]SinksResponse)[vs[1].(int)]
+	}).(SinksResponseOutput)
+}
+
 type SlackDetails struct {
 	// Slack channel to notify of an alert trigger.
 	Channel string `pulumi:"channel"`
@@ -2734,6 +9686,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertsInput)(nil)).Elem(), AlertsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringAlertPolicyQueryParamsInput)(nil)).Elem(), GetMonitoringAlertPolicyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringAlertPolicyQueryParamsPtrInput)(nil)).Elem(), GetMonitoringAlertPolicyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringAppCPUPercentageMetricQueryParamsInput)(nil)).Elem(), GetMonitoringAppCPUPercentageMetricQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringAppMemoryPercentageMetricQueryParamsInput)(nil)).Elem(), GetMonitoringAppMemoryPercentageMetricQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringAppRestartCountMetricsYmlQueryParamsInput)(nil)).Elem(), GetMonitoringAppRestartCountMetricsYmlQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlCpuUsageQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlDiskUsageQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlLoadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlMemoryUsageQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlOpRateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsActiveQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlThreadsActiveQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsInput)(nil)).Elem(), GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDestinationQueryParamsInput)(nil)).Elem(), GetMonitoringDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDestinationQueryParamsPtrInput)(nil)).Elem(), GetMonitoringDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsInput)(nil)).Elem(), GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsInput)(nil)).Elem(), GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsInput)(nil)).Elem(), GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsInput)(nil)).Elem(), GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletAutoscaleTarInstanceQueryParamsInput)(nil)).Elem(), GetMonitoringDropletAutoscaleTarInstanceQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsInput)(nil)).Elem(), GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletBandwidthMetricQueryParamsInput)(nil)).Elem(), GetMonitoringDropletBandwidthMetricQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletCpuMetricQueryParamsInput)(nil)).Elem(), GetMonitoringDropletCpuMetricQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletFilesystemFreeMetricQueryParamsInput)(nil)).Elem(), GetMonitoringDropletFilesystemFreeMetricQueryParamsArgs{})
@@ -2745,8 +9719,41 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletMemoryCachedMetricQueryParamsInput)(nil)).Elem(), GetMonitoringDropletMemoryCachedMetricQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletMemoryFreeMetricQueryParamsInput)(nil)).Elem(), GetMonitoringDropletMemoryFreeMetricQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletMemoryTotalMetricQueryParamsInput)(nil)).Elem(), GetMonitoringDropletMemoryTotalMetricQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsConnectionQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsConnectionQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsDowntimeQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsDowntimeQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHealthCheckQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHealthCheckQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpResponseQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime50pQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpResponseTime50pQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime95pQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpResponseTime95pQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTime99pQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpResponseTime99pQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbDropletsQueueSizeQueryParamsInput)(nil)).Elem(), GetMonitoringLbDropletsQueueSizeQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendConnectionsCurrentQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendConnectionsCurrentQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendConnectionsLimitQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendConnectionsLimitQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendCpuUtilizationQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendCpuUtilizationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendFirewallDroppedByteQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendFirewallDroppedByteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendHttpResponseQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendHttpResponseQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsInput)(nil)).Elem(), GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringSinkQueryParamsInput)(nil)).Elem(), GetMonitoringSinkQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringSinkQueryParamsPtrInput)(nil)).Elem(), GetMonitoringSinkQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListMonitoringAlertPolicyQueryParamsInput)(nil)).Elem(), ListMonitoringAlertPolicyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListMonitoringAlertPolicyQueryParamsPtrInput)(nil)).Elem(), ListMonitoringAlertPolicyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListMonitoringDestinationsQueryParamsInput)(nil)).Elem(), ListMonitoringDestinationsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListMonitoringDestinationsQueryParamsPtrInput)(nil)).Elem(), ListMonitoringDestinationsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListMonitoringSinksQueryParamsInput)(nil)).Elem(), ListMonitoringSinksQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListMonitoringSinksQueryParamsPtrInput)(nil)).Elem(), ListMonitoringSinksQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyCreateQueryParamsInput)(nil)).Elem(), MonitoringAlertPolicyCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyCreateQueryParamsPtrInput)(nil)).Elem(), MonitoringAlertPolicyCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyDeleteQueryParamsInput)(nil)).Elem(), MonitoringAlertPolicyDeleteQueryParamsArgs{})
@@ -2757,6 +9764,31 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyQueryParamsPtrInput)(nil)).Elem(), MonitoringAlertPolicyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyReadQueryParamsInput)(nil)).Elem(), MonitoringAlertPolicyReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyReadQueryParamsPtrInput)(nil)).Elem(), MonitoringAlertPolicyReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationCreateQueryParamsInput)(nil)).Elem(), MonitoringDestinationCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationCreateQueryParamsPtrInput)(nil)).Elem(), MonitoringDestinationCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationDeleteQueryParamsInput)(nil)).Elem(), MonitoringDestinationDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationDeleteQueryParamsPtrInput)(nil)).Elem(), MonitoringDestinationDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationQueryParamsInput)(nil)).Elem(), MonitoringDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationQueryParamsPtrInput)(nil)).Elem(), MonitoringDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationReadQueryParamsInput)(nil)).Elem(), MonitoringDestinationReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringDestinationReadQueryParamsPtrInput)(nil)).Elem(), MonitoringDestinationReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkCreateQueryParamsInput)(nil)).Elem(), MonitoringSinkCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkCreateQueryParamsPtrInput)(nil)).Elem(), MonitoringSinkCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkDeleteQueryParamsInput)(nil)).Elem(), MonitoringSinkDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkDeleteQueryParamsPtrInput)(nil)).Elem(), MonitoringSinkDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkQueryParamsInput)(nil)).Elem(), MonitoringSinkQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkQueryParamsPtrInput)(nil)).Elem(), MonitoringSinkQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkReadQueryParamsInput)(nil)).Elem(), MonitoringSinkReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringSinkReadQueryParamsPtrInput)(nil)).Elem(), MonitoringSinkReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringUpdateDestinationCreateQueryParamsInput)(nil)).Elem(), MonitoringUpdateDestinationCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringUpdateDestinationCreateQueryParamsPtrInput)(nil)).Elem(), MonitoringUpdateDestinationCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringUpdateDestinationQueryParamsInput)(nil)).Elem(), MonitoringUpdateDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringUpdateDestinationQueryParamsPtrInput)(nil)).Elem(), MonitoringUpdateDestinationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchConfigRequestInput)(nil)).Elem(), OpensearchConfigRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchConfigRequestCredentialsPropertiesInput)(nil)).Elem(), OpensearchConfigRequestCredentialsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchConfigRequestCredentialsPropertiesPtrInput)(nil)).Elem(), OpensearchConfigRequestCredentialsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SinkResourceInput)(nil)).Elem(), SinkResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SinkResourceArrayInput)(nil)).Elem(), SinkResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SlackDetailsInput)(nil)).Elem(), SlackDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SlackDetailsArrayInput)(nil)).Elem(), SlackDetailsArray{})
 	pulumi.RegisterOutputType(AlertPolicyOutput{})
@@ -2764,8 +9796,33 @@ func init() {
 	pulumi.RegisterOutputType(AlertPolicyArrayOutput{})
 	pulumi.RegisterOutputType(AlertsOutput{})
 	pulumi.RegisterOutputType(AlertsPtrOutput{})
+	pulumi.RegisterOutputType(DestinationOmitCredentialsOutput{})
+	pulumi.RegisterOutputType(DestinationOmitCredentialsPtrOutput{})
+	pulumi.RegisterOutputType(DestinationOmitCredentialsArrayOutput{})
 	pulumi.RegisterOutputType(GetMonitoringAlertPolicyQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMonitoringAlertPolicyQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringAppCPUPercentageMetricQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringAppMemoryPercentageMetricQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringAppRestartCountMetricsYmlQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlCpuUsageQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlDiskUsageQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlLoadQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlOpRateQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlThreadsActiveQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDestinationQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDestinationQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDropletAutoscaleTarInstanceQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletBandwidthMetricQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletCpuMetricQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletFilesystemFreeMetricQueryParamsOutput{})
@@ -2777,8 +9834,41 @@ func init() {
 	pulumi.RegisterOutputType(GetMonitoringDropletMemoryCachedMetricQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletMemoryFreeMetricQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletMemoryTotalMetricQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsConnectionQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsDowntimeQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHealthCheckQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpResponseQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpResponseTime50pQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpResponseTime95pQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpResponseTime99pQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbDropletsQueueSizeQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendConnectionsCurrentQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendConnectionsLimitQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendCpuUtilizationQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendFirewallDroppedByteQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendHttpResponseQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringSinkQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMonitoringSinkQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListMonitoringAlertPolicyQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListMonitoringAlertPolicyQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListMonitoringDestinationsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListMonitoringDestinationsQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListMonitoringSinksQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListMonitoringSinksQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})
 	pulumi.RegisterOutputType(MetricsDataOutput{})
 	pulumi.RegisterOutputType(MetricsResultOutput{})
@@ -2793,10 +9883,40 @@ func init() {
 	pulumi.RegisterOutputType(MonitoringAlertPolicyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MonitoringAlertPolicyReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(MonitoringAlertPolicyReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringDestinationReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringSinkReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringUpdateDestinationCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringUpdateDestinationCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringUpdateDestinationQueryParamsOutput{})
+	pulumi.RegisterOutputType(MonitoringUpdateDestinationQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(OpensearchConfigOmitCredentialsOutput{})
+	pulumi.RegisterOutputType(OpensearchConfigOmitCredentialsPtrOutput{})
+	pulumi.RegisterOutputType(OpensearchConfigRequestOutput{})
+	pulumi.RegisterOutputType(OpensearchConfigRequestCredentialsPropertiesOutput{})
+	pulumi.RegisterOutputType(OpensearchConfigRequestCredentialsPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksOutput{})
 	pulumi.RegisterOutputType(PageLinksPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(SinkResourceOutput{})
+	pulumi.RegisterOutputType(SinkResourceArrayOutput{})
+	pulumi.RegisterOutputType(SinksResponseOutput{})
+	pulumi.RegisterOutputType(SinksResponsePtrOutput{})
+	pulumi.RegisterOutputType(SinksResponseArrayOutput{})
 	pulumi.RegisterOutputType(SlackDetailsOutput{})
 	pulumi.RegisterOutputType(SlackDetailsArrayOutput{})
 }

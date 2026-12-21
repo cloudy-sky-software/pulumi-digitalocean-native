@@ -45,6 +45,10 @@ export class Registry extends pulumi.CustomResource {
     }
 
     /**
+     * An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+     */
+    declare public readonly insights: pulumi.Output<outputs.registry.v2.RegistryInsightsOptIn | undefined>;
+    /**
      * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -76,12 +80,14 @@ export class Registry extends pulumi.CustomResource {
             if (args?.subscriptionTierSlug === undefined && !opts.urn) {
                 throw new Error("Missing required property 'subscriptionTierSlug'");
             }
+            resourceInputs["insights"] = args?.insights;
             resourceInputs["name"] = args?.name;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["region"] = args?.region;
             resourceInputs["subscriptionTierSlug"] = args?.subscriptionTierSlug;
             resourceInputs["registry"] = undefined /*out*/;
         } else {
+            resourceInputs["insights"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["region"] = undefined /*out*/;
@@ -97,6 +103,10 @@ export class Registry extends pulumi.CustomResource {
  * The set of arguments for constructing a Registry resource.
  */
 export interface RegistryArgs {
+    /**
+     * An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+     */
+    insights?: pulumi.Input<inputs.registry.v2.RegistryInsightsOptInArgs | undefined>;
     /**
      * A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
      */

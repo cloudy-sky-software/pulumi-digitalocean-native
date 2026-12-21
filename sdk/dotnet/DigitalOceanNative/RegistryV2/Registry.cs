@@ -14,6 +14,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.RegistryV2
     public partial class Registry : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+        /// </summary>
+        [Output("insights")]
+        public Output<Outputs.RegistryInsightsOptIn?> Insights { get; private set; } = null!;
+
+        /// <summary>
         /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
         /// </summary>
         [Output("name")]
@@ -86,6 +92,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.RegistryV2
 
     public sealed class RegistryArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+        /// </summary>
+        [Input("insights")]
+        public Input<Inputs.RegistryInsightsOptInArgs>? Insights { get; set; }
+
         /// <summary>
         /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
         /// </summary>

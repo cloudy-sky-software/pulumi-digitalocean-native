@@ -14,6 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     [OutputType]
     public sealed class AppStaticSiteSpec
     {
+        public readonly Outputs.AppsBitbucketSourceSpec? Bitbucket;
         /// <summary>
         /// An optional build command to run while building this component from source.
         /// </summary>
@@ -22,13 +23,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
         /// </summary>
         public readonly string? CatchallDocument;
-        public readonly Outputs.AppsCorsPolicy? Cors;
+        public readonly Outputs.AppStaticSiteSpecPropertiesCors? Cors;
         /// <summary>
         /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
         /// </summary>
         public readonly string? DockerfilePath;
         /// <summary>
-        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         /// </summary>
         public readonly string? EnvironmentSlug;
         /// <summary>
@@ -47,7 +48,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// The name of the index document to use when serving this static site. Default: index.html
         /// </summary>
         public readonly string? IndexDocument;
-        public readonly Outputs.AppLogDestinationDefinition? LogDestinations;
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppLogDestinationDefinition> LogDestinations;
         /// <summary>
         /// The name. Must be unique across all components within the same app.
         /// </summary>
@@ -57,7 +61,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// </summary>
         public readonly string? OutputDir;
         /// <summary>
-        /// A list of HTTP routes that should be routed to this component.
+        /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppRouteSpec> Routes;
         /// <summary>
@@ -71,11 +75,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
         [OutputConstructor]
         private AppStaticSiteSpec(
+            Outputs.AppsBitbucketSourceSpec? bitbucket,
+
             string? buildCommand,
 
             string? catchallDocument,
 
-            Outputs.AppsCorsPolicy? cors,
+            Outputs.AppStaticSiteSpecPropertiesCors? cors,
 
             string? dockerfilePath,
 
@@ -95,7 +101,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             string? indexDocument,
 
-            Outputs.AppLogDestinationDefinition? logDestinations,
+            ImmutableArray<Outputs.AppLogDestinationDefinition> logDestinations,
 
             string? name,
 
@@ -107,6 +113,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             string? sourceDir)
         {
+            Bitbucket = bitbucket;
             BuildCommand = buildCommand;
             CatchallDocument = catchallDocument;
             Cors = cors;

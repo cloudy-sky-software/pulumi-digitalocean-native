@@ -15,6 +15,14 @@ else:
 from ... import _utilities
 
 __all__ = [
+    'FunctionsAccessKeyCreateQueryParamsArgs',
+    'FunctionsAccessKeyCreateQueryParamsArgsDict',
+    'FunctionsAccessKeyDeleteQueryParamsArgs',
+    'FunctionsAccessKeyDeleteQueryParamsArgsDict',
+    'FunctionsAccessKeyPutQueryParamsArgs',
+    'FunctionsAccessKeyPutQueryParamsArgsDict',
+    'FunctionsAccessKeyQueryParamsArgs',
+    'FunctionsAccessKeyQueryParamsArgsDict',
     'FunctionsNamespaceCreateQueryParamsArgs',
     'FunctionsNamespaceCreateQueryParamsArgsDict',
     'FunctionsNamespaceDeleteQueryParamsArgs',
@@ -37,6 +45,8 @@ __all__ = [
     'GetFunctionsNamespaceQueryParamsDict',
     'GetFunctionsTriggerQueryParams',
     'GetFunctionsTriggerQueryParamsDict',
+    'ListFunctionsAccessKeyQueryParams',
+    'ListFunctionsAccessKeyQueryParamsDict',
     'ListFunctionsNamespacesQueryParams',
     'ListFunctionsNamespacesQueryParamsDict',
     'ListFunctionsTriggersQueryParams',
@@ -46,6 +56,182 @@ __all__ = [
     'ScheduledDetailsBodyPropertiesArgs',
     'ScheduledDetailsBodyPropertiesArgsDict',
 ]
+
+class FunctionsAccessKeyCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class FunctionsAccessKeyCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class FunctionsAccessKeyDeleteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class FunctionsAccessKeyDeleteQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class FunctionsAccessKeyPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class FunctionsAccessKeyPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class FunctionsAccessKeyQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['FunctionsAccessKeyCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['FunctionsAccessKeyDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['FunctionsAccessKeyPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
+
+@pulumi.input_type
+class FunctionsAccessKeyQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['FunctionsAccessKeyCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['FunctionsAccessKeyDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['FunctionsAccessKeyPutQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['FunctionsAccessKeyCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['FunctionsAccessKeyDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['FunctionsAccessKeyPutQueryParamsArgs'] put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['FunctionsAccessKeyCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['FunctionsAccessKeyCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['FunctionsAccessKeyDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['FunctionsAccessKeyDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['FunctionsAccessKeyPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['FunctionsAccessKeyPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
+
 
 class FunctionsNamespaceCreateQueryParamsArgsDict(TypedDict):
     """
@@ -498,6 +684,40 @@ class GetFunctionsTriggerQueryParamsDict(TypedDict):
 
 @pulumi.input_type
 class GetFunctionsTriggerQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class ListFunctionsAccessKeyQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class ListFunctionsAccessKeyQueryParams:
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """

@@ -27,6 +27,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
         /// </summary>
         public readonly bool? DisableLetsEncryptDnsRecords;
         /// <summary>
+        /// An array of objects specifying the domain configurations for a Global load balancer.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.Domains> Domains;
+        /// <summary>
+        /// An array containing the IDs of the Droplets assigned to the load balancer.
+        /// </summary>
+        public readonly ImmutableArray<int> DropletIds;
+        /// <summary>
         /// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
         /// </summary>
         public readonly bool? EnableBackendKeepalive;
@@ -43,6 +51,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.ForwardingRule> ForwardingRules;
         /// <summary>
+        /// An object specifying forwarding configurations for a Global load balancer.
+        /// </summary>
+        public readonly Outputs.GlbSettings? GlbSettings;
+        /// <summary>
         /// An object specifying health check settings for the load balancer.
         /// </summary>
         public readonly Outputs.HealthCheck? HealthCheck;
@@ -55,13 +67,21 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
         /// </summary>
         public readonly string? Id;
         /// <summary>
-        /// An attribute containing the public-facing IP address of the load balancer.
+        /// An attribute containing the public-facing IPv6 address of the load balancer.
         /// </summary>
-        public readonly string? Ip;
+        public readonly string? Ipv6;
         /// <summary>
         /// A human-readable name for a load balancer instance.
         /// </summary>
         public readonly string? Name;
+        /// <summary>
+        /// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetwork? Network;
+        /// <summary>
+        /// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetworkStack? NetworkStack;
         /// <summary>
         /// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
         /// </summary>
@@ -70,6 +90,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
         /// A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443.
         /// </summary>
         public readonly bool? RedirectHttpToHttps;
+        public readonly Outputs.LoadBalancerPropertiesRegion? Region;
         /// <summary>
         /// This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
         /// * `lb-small` = 1 node
@@ -92,9 +113,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
         /// </summary>
         public readonly Outputs.StickySessions? StickySessions;
         /// <summary>
+        /// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+        /// </summary>
+        public readonly string? SubnetUuid;
+        /// <summary>
         /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
         /// </summary>
         public readonly string? Tag;
+        /// <summary>
+        /// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+        /// </summary>
+        public readonly ImmutableArray<string> TargetLoadBalancerIds;
+        /// <summary>
+        /// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseTlsCipherPolicy? TlsCipherPolicy;
+        /// <summary>
+        /// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseType? Type;
         /// <summary>
         /// A string specifying the UUID of the VPC to which the load balancer is assigned.
         /// </summary>
@@ -108,6 +145,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
 
             bool? disableLetsEncryptDnsRecords,
 
+            ImmutableArray<Outputs.Domains> domains,
+
+            ImmutableArray<int> dropletIds,
+
             bool? enableBackendKeepalive,
 
             bool? enableProxyProtocol,
@@ -116,19 +157,27 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
 
             ImmutableArray<Outputs.ForwardingRule> forwardingRules,
 
+            Outputs.GlbSettings? glbSettings,
+
             Outputs.HealthCheck? healthCheck,
 
             int? httpIdleTimeoutSeconds,
 
             string? id,
 
-            string? ip,
+            string? ipv6,
 
             string? name,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetwork? network,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetworkStack? networkStack,
 
             string? projectId,
 
             bool? redirectHttpToHttps,
+
+            Outputs.LoadBalancerPropertiesRegion? region,
 
             CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseSize? size,
 
@@ -138,29 +187,47 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Outputs
 
             Outputs.StickySessions? stickySessions,
 
+            string? subnetUuid,
+
             string? tag,
+
+            ImmutableArray<string> targetLoadBalancerIds,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseTlsCipherPolicy? tlsCipherPolicy,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseType? type,
 
             string? vpcUuid)
         {
             Algorithm = algorithm;
             CreatedAt = createdAt;
             DisableLetsEncryptDnsRecords = disableLetsEncryptDnsRecords;
+            Domains = domains;
+            DropletIds = dropletIds;
             EnableBackendKeepalive = enableBackendKeepalive;
             EnableProxyProtocol = enableProxyProtocol;
             Firewall = firewall;
             ForwardingRules = forwardingRules;
+            GlbSettings = glbSettings;
             HealthCheck = healthCheck;
             HttpIdleTimeoutSeconds = httpIdleTimeoutSeconds;
             Id = id;
-            Ip = ip;
+            Ipv6 = ipv6;
             Name = name;
+            Network = network;
+            NetworkStack = networkStack;
             ProjectId = projectId;
             RedirectHttpToHttps = redirectHttpToHttps;
+            Region = region;
             Size = size;
             SizeUnit = sizeUnit;
             Status = status;
             StickySessions = stickySessions;
+            SubnetUuid = subnetUuid;
             Tag = tag;
+            TargetLoadBalancerIds = targetLoadBalancerIds;
+            TlsCipherPolicy = tlsCipherPolicy;
+            Type = type;
             VpcUuid = vpcUuid;
         }
     }

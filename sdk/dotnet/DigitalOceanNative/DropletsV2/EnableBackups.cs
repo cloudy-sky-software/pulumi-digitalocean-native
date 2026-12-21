@@ -10,14 +10,14 @@ using Pulumi;
 
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
 {
-    /// <summary>
-    /// Specifies the action that will be taken on the Droplet.
-    /// </summary>
     [DigitalOceanNativeResourceType("digitalocean-native:droplets/v2:EnableBackups")]
     public partial class EnableBackups : global::Pulumi.CustomResource
     {
         [Output("action")]
         public Output<Outputs.Action?> Action { get; private set; } = null!;
+
+        [Output("backupPolicy")]
+        public Output<Outputs.EnableBackupsPropertiesBackupPolicy?> BackupPolicy { get; private set; } = null!;
 
         /// <summary>
         /// Query params to send with the API requests for this resource.
@@ -29,7 +29,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         /// The type of action to initiate for the Droplet.
         /// </summary>
         [Output("type")]
-        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Type> Type { get; private set; } = null!;
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.DropletActionType?> Type { get; private set; } = null!;
 
 
         /// <summary>
@@ -77,6 +77,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
 
     public sealed class EnableBackupsArgs : global::Pulumi.ResourceArgs
     {
+        [Input("backupPolicy")]
+        public Input<Inputs.EnableBackupsPropertiesBackupPolicyArgs>? BackupPolicy { get; set; }
+
         /// <summary>
         /// A unique identifier for a Droplet instance.
         /// </summary>
@@ -93,7 +96,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         /// The type of action to initiate for the Droplet.
         /// </summary>
         [Input("type", required: true)]
-        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Type> Type { get; set; } = null!;
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.DropletActionType> Type { get; set; } = null!;
 
         public EnableBackupsArgs()
         {

@@ -18,23 +18,43 @@ from ._enums import *
 
 __all__ = [
     'Action',
-    'ActionRegionSlug',
     'AssociatedResource',
     'AssociatedResourceStatusResourcesProperties',
+    'AutoscalePool',
+    'AutoscalePoolDropletTemplate',
+    'AutoscalePoolDynamicConfig',
+    'AutoscalePoolStaticConfig',
+    'AutoscalepoolCreateQueryParams',
+    'AutoscalepoolDeleteQueryParams',
+    'AutoscalepoolPutQueryParams',
+    'AutoscalepoolQueryParams',
+    'AutoscalepoolReadQueryParams',
+    'ChangeBackupPolicyCreateQueryParams',
+    'ChangeBackupPolicyPropertiesBackupPolicy',
+    'ChangeBackupPolicyQueryParams',
     'ChangeKernelCreateQueryParams',
     'ChangeKernelQueryParams',
+    'CurrentUtilization',
     'DestroyedAssociatedResource',
     'DisableBackupsCreateQueryParams',
     'DisableBackupsQueryParams',
+    'DiskInfo',
+    'DiskInfoSizeProperties',
     'Droplet',
+    'DropletBackupPolicyRecord',
+    'DropletBackupPolicyRecordBackupPolicy',
+    'DropletBackupPolicyRecordNextBackupWindow',
+    'DropletCreateBackupPolicy',
     'DropletCreateQueryParams',
     'DropletDeleteQueryParams',
+    'DropletImage',
     'DropletNetworksProperties',
-    'DropletNextBackupWindowProperties',
     'DropletQueryParams',
     'DropletReadQueryParams',
     'DropletSnapshot',
+    'DropletsDropletNextBackupWindow',
     'EnableBackupsCreateQueryParams',
+    'EnableBackupsPropertiesBackupPolicy',
     'EnableBackupsQueryParams',
     'EnableIpv6CreateQueryParams',
     'EnableIpv6QueryParams',
@@ -43,8 +63,13 @@ __all__ = [
     'FirewallPropertiesTags',
     'FirewallRulesInboundRulesItem',
     'FirewallRulesOutboundRulesItem',
-    'Image',
+    'GpuInfo',
+    'GpuInfoVramProperties',
+    'History',
     'Kernel',
+    'ListDropletsBackupPoliciesPropertiesPoliciesProperties',
+    'Member',
+    'MemberCurrentUtilization',
     'MetaMeta',
     'NetworkV4',
     'NetworkV6',
@@ -52,6 +77,8 @@ __all__ = [
     'PageLinksPagesProperties',
     'PasswordResetCreateQueryParams',
     'PasswordResetQueryParams',
+    'PoliciesBackupPolicy',
+    'PoliciesNextBackupWindow',
     'PowerCycleCreateQueryParams',
     'PowerCycleQueryParams',
     'PowerOffCreateQueryParams',
@@ -74,6 +101,7 @@ __all__ = [
     'Size',
     'SnapshotCreateQueryParams',
     'SnapshotQueryParams',
+    'SupportedDropletBackupPolicy',
 ]
 
 @pulumi.output_type
@@ -107,7 +135,7 @@ class Action(dict):
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
                  region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
+                 region_slug: Optional[_builtins.str] = None,
                  resource_id: Optional[_builtins.int] = None,
                  resource_type: Optional[_builtins.str] = None,
                  started_at: Optional[_builtins.str] = None,
@@ -116,6 +144,7 @@ class Action(dict):
         """
         :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
         :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
         :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
         :param _builtins.str resource_type: The type of resource that the action is associated with.
         :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
@@ -166,7 +195,10 @@ class Action(dict):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property
@@ -208,12 +240,6 @@ class Action(dict):
         This is the type of action that the object represents. For example, this could be "transfer" to represent the state of an image transfer action.
         """
         return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class ActionRegionSlug(dict):
-    def __init__(__self__):
-        pass
 
 
 @pulumi.output_type
@@ -316,6 +342,814 @@ class AssociatedResourceStatusResourcesProperties(dict):
 
 
 @pulumi.output_type
+class AutoscalePool(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "activeResourcesCount":
+            suggest = "active_resources_count"
+        elif key == "createdAt":
+            suggest = "created_at"
+        elif key == "dropletTemplate":
+            suggest = "droplet_template"
+        elif key == "updatedAt":
+            suggest = "updated_at"
+        elif key == "currentUtilization":
+            suggest = "current_utilization"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalePool. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalePool.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalePool.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 active_resources_count: _builtins.int,
+                 config: Union['outputs.AutoscalePoolStaticConfig', 'outputs.AutoscalePoolDynamicConfig'],
+                 created_at: _builtins.str,
+                 droplet_template: 'outputs.AutoscalePoolDropletTemplate',
+                 id: _builtins.str,
+                 name: _builtins.str,
+                 status: 'AutoscalePoolStatus',
+                 updated_at: _builtins.str,
+                 current_utilization: Optional['outputs.CurrentUtilization'] = None):
+        """
+        :param _builtins.int active_resources_count: The number of active Droplets in the autoscale pool.
+        :param Union['AutoscalePoolStaticConfig', 'AutoscalePoolDynamicConfig'] config: The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
+        :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
+        :param _builtins.str id: A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool creation.
+        :param _builtins.str name: The human-readable name set for the autoscale pool.
+        :param 'AutoscalePoolStatus' status: The current status of the autoscale pool.
+        :param _builtins.str updated_at: A time value given in ISO8601 combined date and time format that represents when the autoscale pool was last updated.
+        """
+        pulumi.set(__self__, "active_resources_count", active_resources_count)
+        pulumi.set(__self__, "config", config)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "droplet_template", droplet_template)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "updated_at", updated_at)
+        if current_utilization is not None:
+            pulumi.set(__self__, "current_utilization", current_utilization)
+
+    @_builtins.property
+    @pulumi.getter(name="activeResourcesCount")
+    def active_resources_count(self) -> _builtins.int:
+        """
+        The number of active Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "active_resources_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Union['outputs.AutoscalePoolStaticConfig', 'outputs.AutoscalePoolDynamicConfig']:
+        """
+        The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
+        """
+        return pulumi.get(self, "config")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="dropletTemplate")
+    def droplet_template(self) -> 'outputs.AutoscalePoolDropletTemplate':
+        return pulumi.get(self, "droplet_template")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool creation.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The human-readable name set for the autoscale pool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> 'AutoscalePoolStatus':
+        """
+        The current status of the autoscale pool.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        A time value given in ISO8601 combined date and time format that represents when the autoscale pool was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="currentUtilization")
+    def current_utilization(self) -> Optional['outputs.CurrentUtilization']:
+        return pulumi.get(self, "current_utilization")
+
+
+@pulumi.output_type
+class AutoscalePoolDropletTemplate(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sshKeys":
+            suggest = "ssh_keys"
+        elif key == "projectId":
+            suggest = "project_id"
+        elif key == "publicNetworking":
+            suggest = "public_networking"
+        elif key == "userData":
+            suggest = "user_data"
+        elif key == "vpcUuid":
+            suggest = "vpc_uuid"
+        elif key == "withDropletAgent":
+            suggest = "with_droplet_agent"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalePoolDropletTemplate. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalePoolDropletTemplate.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalePoolDropletTemplate.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 image: _builtins.str,
+                 region: 'AutoscalePoolDropletTemplateRegion',
+                 size: _builtins.str,
+                 ssh_keys: Sequence[_builtins.str],
+                 ipv6: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None,
+                 project_id: Optional[_builtins.str] = None,
+                 public_networking: Optional[_builtins.bool] = None,
+                 tags: Optional[Sequence[_builtins.str]] = None,
+                 user_data: Optional[_builtins.str] = None,
+                 vpc_uuid: Optional[_builtins.str] = None,
+                 with_droplet_agent: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str image: The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+        :param 'AutoscalePoolDropletTemplateRegion' region: The datacenter in which all of the Droplets will be created.
+        :param _builtins.str size: The Droplet size to be used for all Droplets in the autoscale pool.
+        :param Sequence[_builtins.str] ssh_keys: The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+               Requires `ssh_key:read` scope.
+        :param _builtins.bool ipv6: Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+        :param _builtins.str name: The name(s) to be applied to all Droplets in the autoscale pool.
+        :param _builtins.str project_id: The project that the Droplets in the autoscale pool will belong to.
+               Requires `project:read` scope.
+        :param _builtins.bool public_networking: An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        :param Sequence[_builtins.str] tags: The tags to apply to each of the Droplets in the autoscale pool.
+               Requires `tag:read` scope.
+        :param _builtins.str user_data: A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+        :param _builtins.str vpc_uuid: The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+               Requires `vpc:read` scope.
+        :param _builtins.bool with_droplet_agent: Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+        """
+        pulumi.set(__self__, "image", image)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "ssh_keys", ssh_keys)
+        if ipv6 is not None:
+            pulumi.set(__self__, "ipv6", ipv6)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+        if public_networking is None:
+            public_networking = True
+        if public_networking is not None:
+            pulumi.set(__self__, "public_networking", public_networking)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
+        if user_data is not None:
+            pulumi.set(__self__, "user_data", user_data)
+        if vpc_uuid is not None:
+            pulumi.set(__self__, "vpc_uuid", vpc_uuid)
+        if with_droplet_agent is not None:
+            pulumi.set(__self__, "with_droplet_agent", with_droplet_agent)
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> _builtins.str:
+        """
+        The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+        """
+        return pulumi.get(self, "image")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> 'AutoscalePoolDropletTemplateRegion':
+        """
+        The datacenter in which all of the Droplets will be created.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.str:
+        """
+        The Droplet size to be used for all Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="sshKeys")
+    def ssh_keys(self) -> Sequence[_builtins.str]:
+        """
+        The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+        Requires `ssh_key:read` scope.
+        """
+        return pulumi.get(self, "ssh_keys")
+
+    @_builtins.property
+    @pulumi.getter
+    def ipv6(self) -> Optional[_builtins.bool]:
+        """
+        Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "ipv6")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name(s) to be applied to all Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        The project that the Droplets in the autoscale pool will belong to.
+        Requires `project:read` scope.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="publicNetworking")
+    def public_networking(self) -> Optional[_builtins.bool]:
+        """
+        An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        """
+        return pulumi.get(self, "public_networking")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The tags to apply to each of the Droplets in the autoscale pool.
+        Requires `tag:read` scope.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="userData")
+    def user_data(self) -> Optional[_builtins.str]:
+        """
+        A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+        """
+        return pulumi.get(self, "user_data")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcUuid")
+    def vpc_uuid(self) -> Optional[_builtins.str]:
+        """
+        The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+        Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "vpc_uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="withDropletAgent")
+    def with_droplet_agent(self) -> Optional[_builtins.bool]:
+        """
+        Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+        """
+        return pulumi.get(self, "with_droplet_agent")
+
+
+@pulumi.output_type
+class AutoscalePoolDynamicConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxInstances":
+            suggest = "max_instances"
+        elif key == "minInstances":
+            suggest = "min_instances"
+        elif key == "cooldownMinutes":
+            suggest = "cooldown_minutes"
+        elif key == "targetCpuUtilization":
+            suggest = "target_cpu_utilization"
+        elif key == "targetMemoryUtilization":
+            suggest = "target_memory_utilization"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalePoolDynamicConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalePoolDynamicConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalePoolDynamicConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_instances: _builtins.int,
+                 min_instances: _builtins.int,
+                 cooldown_minutes: Optional[_builtins.int] = None,
+                 target_cpu_utilization: Optional[_builtins.float] = None,
+                 target_memory_utilization: Optional[_builtins.float] = None):
+        """
+        :param _builtins.int max_instances: The maximum number of Droplets in an autoscale pool.
+        :param _builtins.int min_instances: The minimum number of Droplets in an autoscale pool.
+        :param _builtins.int cooldown_minutes: The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+        :param _builtins.float target_cpu_utilization: Target CPU utilization as a decimal.
+        :param _builtins.float target_memory_utilization: Target memory utilization as a decimal.
+        """
+        pulumi.set(__self__, "max_instances", max_instances)
+        pulumi.set(__self__, "min_instances", min_instances)
+        if cooldown_minutes is not None:
+            pulumi.set(__self__, "cooldown_minutes", cooldown_minutes)
+        if target_cpu_utilization is not None:
+            pulumi.set(__self__, "target_cpu_utilization", target_cpu_utilization)
+        if target_memory_utilization is not None:
+            pulumi.set(__self__, "target_memory_utilization", target_memory_utilization)
+
+    @_builtins.property
+    @pulumi.getter(name="maxInstances")
+    def max_instances(self) -> _builtins.int:
+        """
+        The maximum number of Droplets in an autoscale pool.
+        """
+        return pulumi.get(self, "max_instances")
+
+    @_builtins.property
+    @pulumi.getter(name="minInstances")
+    def min_instances(self) -> _builtins.int:
+        """
+        The minimum number of Droplets in an autoscale pool.
+        """
+        return pulumi.get(self, "min_instances")
+
+    @_builtins.property
+    @pulumi.getter(name="cooldownMinutes")
+    def cooldown_minutes(self) -> Optional[_builtins.int]:
+        """
+        The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+        """
+        return pulumi.get(self, "cooldown_minutes")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCpuUtilization")
+    def target_cpu_utilization(self) -> Optional[_builtins.float]:
+        """
+        Target CPU utilization as a decimal.
+        """
+        return pulumi.get(self, "target_cpu_utilization")
+
+    @_builtins.property
+    @pulumi.getter(name="targetMemoryUtilization")
+    def target_memory_utilization(self) -> Optional[_builtins.float]:
+        """
+        Target memory utilization as a decimal.
+        """
+        return pulumi.get(self, "target_memory_utilization")
+
+
+@pulumi.output_type
+class AutoscalePoolStaticConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetNumberInstances":
+            suggest = "target_number_instances"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalePoolStaticConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalePoolStaticConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalePoolStaticConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_number_instances: _builtins.int):
+        """
+        :param _builtins.int target_number_instances: Fixed number of instances in an autoscale pool.
+        """
+        pulumi.set(__self__, "target_number_instances", target_number_instances)
+
+    @_builtins.property
+    @pulumi.getter(name="targetNumberInstances")
+    def target_number_instances(self) -> _builtins.int:
+        """
+        Fixed number of instances in an autoscale pool.
+        """
+        return pulumi.get(self, "target_number_instances")
+
+
+@pulumi.output_type
+class AutoscalepoolCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalepoolCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalepoolCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalepoolCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class AutoscalepoolDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalepoolDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalepoolDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalepoolDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class AutoscalepoolPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalepoolPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalepoolPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalepoolPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class AutoscalepoolQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.AutoscalepoolCreateQueryParams'] = None,
+                 delete: Optional['outputs.AutoscalepoolDeleteQueryParams'] = None,
+                 put: Optional['outputs.AutoscalepoolPutQueryParams'] = None,
+                 read: Optional['outputs.AutoscalepoolReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'AutoscalepoolCreateQueryParams' create: Query params for the create operation.
+        :param 'AutoscalepoolDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'AutoscalepoolPutQueryParams' put: Query params for the put operation.
+        :param 'AutoscalepoolReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.AutoscalepoolCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.AutoscalepoolDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.AutoscalepoolPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.AutoscalepoolReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class AutoscalepoolReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutoscalepoolReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutoscalepoolReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutoscalepoolReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class ChangeBackupPolicyCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChangeBackupPolicyCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChangeBackupPolicyCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChangeBackupPolicyCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class ChangeBackupPolicyPropertiesBackupPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionPeriodDays":
+            suggest = "retention_period_days"
+        elif key == "windowLengthHours":
+            suggest = "window_length_hours"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ChangeBackupPolicyPropertiesBackupPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ChangeBackupPolicyPropertiesBackupPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ChangeBackupPolicyPropertiesBackupPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
+        """
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> Optional[_builtins.int]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
+
+
+@pulumi.output_type
+class ChangeBackupPolicyQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.ChangeBackupPolicyCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'ChangeBackupPolicyCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.ChangeBackupPolicyCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
 class ChangeKernelCreateQueryParams(dict):
     """
     Query params for the API request.
@@ -378,6 +1212,37 @@ class ChangeKernelQueryParams(dict):
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class CurrentUtilization(dict):
+    def __init__(__self__, *,
+                 cpu: Optional[_builtins.float] = None,
+                 memory: Optional[_builtins.float] = None):
+        """
+        :param _builtins.float cpu: The average CPU utilization of the autoscale pool.
+        :param _builtins.float memory: The average memory utilization of the autoscale pool.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if memory is not None:
+            pulumi.set(__self__, "memory", memory)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> Optional[_builtins.float]:
+        """
+        The average CPU utilization of the autoscale pool.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> Optional[_builtins.float]:
+        """
+        The average memory utilization of the autoscale pool.
+        """
+        return pulumi.get(self, "memory")
 
 
 @pulumi.output_type
@@ -506,6 +1371,76 @@ class DisableBackupsQueryParams(dict):
 
 
 @pulumi.output_type
+class DiskInfo(dict):
+    def __init__(__self__, *,
+                 ephemeral: Optional[_builtins.bool] = None,
+                 size: Optional['outputs.DiskInfoSizeProperties'] = None,
+                 type: Optional['DiskInfoType'] = None):
+        """
+        :param _builtins.bool ephemeral: Indicates an ephemeral (non-persistent) disk.
+        :param 'DiskInfoType' type: The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+        """
+        if ephemeral is not None:
+            pulumi.set(__self__, "ephemeral", ephemeral)
+        if size is not None:
+            pulumi.set(__self__, "size", size)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def ephemeral(self) -> Optional[_builtins.bool]:
+        """
+        Indicates an ephemeral (non-persistent) disk.
+        """
+        return pulumi.get(self, "ephemeral")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> Optional['outputs.DiskInfoSizeProperties']:
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['DiskInfoType']:
+        """
+        The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DiskInfoSizeProperties(dict):
+    def __init__(__self__, *,
+                 amount: Optional[_builtins.int] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int amount: The amount of space allocated to the disk.
+        :param _builtins.str unit: The unit of measure for the disk size.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        The amount of space allocated to the disk.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        The unit of measure for the disk size.
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
 class Droplet(dict):
     def __init__(__self__, *,
                  backup_ids: Sequence[_builtins.int],
@@ -513,12 +1448,12 @@ class Droplet(dict):
                  disk: _builtins.int,
                  features: Sequence[_builtins.str],
                  id: _builtins.int,
-                 image: 'outputs.Image',
+                 image: 'outputs.DropletImage',
                  locked: _builtins.bool,
                  memory: _builtins.int,
                  name: _builtins.str,
                  networks: 'outputs.DropletNetworksProperties',
-                 next_backup_window: 'outputs.DropletNextBackupWindowProperties',
+                 next_backup_window: 'outputs.DropletsDropletNextBackupWindow',
                  region: 'outputs.Region',
                  size: 'outputs.Size',
                  size_slug: _builtins.str,
@@ -527,10 +1462,13 @@ class Droplet(dict):
                  tags: Sequence[_builtins.str],
                  vcpus: _builtins.int,
                  volume_ids: Sequence[_builtins.str],
+                 disk_info: Optional[Sequence['outputs.DiskInfo']] = None,
+                 gpu_info: Optional['outputs.GpuInfo'] = None,
                  kernel: Optional['outputs.Kernel'] = None,
+                 subnet_uuid: Optional[_builtins.str] = None,
                  vpc_uuid: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.int] backup_ids: An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+        :param Sequence[_builtins.int] backup_ids: An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the Droplet was created.
         :param _builtins.int disk: The size of the Droplet's disk in gigabytes.
         :param Sequence[_builtins.str] features: An array of features enabled on this Droplet.
@@ -539,20 +1477,22 @@ class Droplet(dict):
         :param _builtins.int memory: Memory of the Droplet in megabytes.
         :param _builtins.str name: The human-readable name set for the Droplet instance.
         :param 'DropletNetworksProperties' networks: The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
-        :param 'DropletNextBackupWindowProperties' next_backup_window: The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
         :param _builtins.str size_slug: The unique slug identifier for the size of this Droplet.
-        :param Sequence[_builtins.int] snapshot_ids: An array of snapshot IDs of any snapshots created from the Droplet instance.
+        :param Sequence[_builtins.int] snapshot_ids: An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
         :param 'DropletStatus' status: A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
-        :param Sequence[_builtins.str] tags: An array of Tags the Droplet has been tagged with.
+        :param Sequence[_builtins.str] tags: An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
         :param _builtins.int vcpus: The number of virtual CPUs.
-        :param Sequence[_builtins.str] volume_ids: A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+        :param Sequence[_builtins.str] volume_ids: A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
+        :param Sequence['DiskInfo'] disk_info: An array of objects containing information about the disks available to the Droplet.
+        :param 'GpuInfo' gpu_info: An object containing information about the GPU capabilities of Droplets created with this size.
         :param 'Kernel' kernel: **Note**: All Droplets created after March 2017 use internal kernels by default.
                These Droplets will have this attribute set to `null`.
                
-               The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+               The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
                for Droplets with externally managed kernels. This will initially be set to
                the kernel of the base image when the Droplet is created.
-        :param _builtins.str vpc_uuid: A string specifying the UUID of the VPC to which the Droplet is assigned.
+        :param _builtins.str subnet_uuid: A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+        :param _builtins.str vpc_uuid: A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
         """
         pulumi.set(__self__, "backup_ids", backup_ids)
         pulumi.set(__self__, "created_at", created_at)
@@ -573,8 +1513,14 @@ class Droplet(dict):
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "vcpus", vcpus)
         pulumi.set(__self__, "volume_ids", volume_ids)
+        if disk_info is not None:
+            pulumi.set(__self__, "disk_info", disk_info)
+        if gpu_info is not None:
+            pulumi.set(__self__, "gpu_info", gpu_info)
         if kernel is not None:
             pulumi.set(__self__, "kernel", kernel)
+        if subnet_uuid is not None:
+            pulumi.set(__self__, "subnet_uuid", subnet_uuid)
         if vpc_uuid is not None:
             pulumi.set(__self__, "vpc_uuid", vpc_uuid)
 
@@ -582,7 +1528,7 @@ class Droplet(dict):
     @pulumi.getter(name="backupIds")
     def backup_ids(self) -> Sequence[_builtins.int]:
         """
-        An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+        An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
         """
         return pulumi.get(self, "backup_ids")
 
@@ -620,7 +1566,7 @@ class Droplet(dict):
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> 'outputs.Image':
+    def image(self) -> 'outputs.DropletImage':
         return pulumi.get(self, "image")
 
     @_builtins.property
@@ -657,10 +1603,7 @@ class Droplet(dict):
 
     @_builtins.property
     @pulumi.getter(name="nextBackupWindow")
-    def next_backup_window(self) -> 'outputs.DropletNextBackupWindowProperties':
-        """
-        The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-        """
+    def next_backup_window(self) -> 'outputs.DropletsDropletNextBackupWindow':
         return pulumi.get(self, "next_backup_window")
 
     @_builtins.property
@@ -685,7 +1628,7 @@ class Droplet(dict):
     @pulumi.getter(name="snapshotIds")
     def snapshot_ids(self) -> Sequence[_builtins.int]:
         """
-        An array of snapshot IDs of any snapshots created from the Droplet instance.
+        An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
         """
         return pulumi.get(self, "snapshot_ids")
 
@@ -701,7 +1644,7 @@ class Droplet(dict):
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
-        An array of Tags the Droplet has been tagged with.
+        An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -717,9 +1660,25 @@ class Droplet(dict):
     @pulumi.getter(name="volumeIds")
     def volume_ids(self) -> Sequence[_builtins.str]:
         """
-        A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+        A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
         """
         return pulumi.get(self, "volume_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="diskInfo")
+    def disk_info(self) -> Optional[Sequence['outputs.DiskInfo']]:
+        """
+        An array of objects containing information about the disks available to the Droplet.
+        """
+        return pulumi.get(self, "disk_info")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuInfo")
+    def gpu_info(self) -> Optional['outputs.GpuInfo']:
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+        """
+        return pulumi.get(self, "gpu_info")
 
     @_builtins.property
     @pulumi.getter
@@ -728,19 +1687,258 @@ class Droplet(dict):
         **Note**: All Droplets created after March 2017 use internal kernels by default.
         These Droplets will have this attribute set to `null`.
 
-        The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+        The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
         for Droplets with externally managed kernels. This will initially be set to
         the kernel of the base image when the Droplet is created.
         """
         return pulumi.get(self, "kernel")
 
     @_builtins.property
+    @pulumi.getter(name="subnetUuid")
+    def subnet_uuid(self) -> Optional[_builtins.str]:
+        """
+        A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "subnet_uuid")
+
+    @_builtins.property
     @pulumi.getter(name="vpcUuid")
     def vpc_uuid(self) -> Optional[_builtins.str]:
         """
-        A string specifying the UUID of the VPC to which the Droplet is assigned.
+        A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "vpc_uuid")
+
+
+@pulumi.output_type
+class DropletBackupPolicyRecord(dict):
+    def __init__(__self__, *,
+                 backup_enabled: Optional[_builtins.bool] = None,
+                 backup_policy: Optional['outputs.DropletBackupPolicyRecordBackupPolicy'] = None,
+                 droplet_id: Optional[_builtins.int] = None,
+                 next_backup_window: Optional['outputs.DropletBackupPolicyRecordNextBackupWindow'] = None):
+        """
+        :param _builtins.bool backup_enabled: A boolean value indicating whether backups are enabled for the Droplet.
+        :param _builtins.int droplet_id: The unique identifier for the Droplet.
+        """
+        if backup_enabled is not None:
+            pulumi.set(__self__, "backup_enabled", backup_enabled)
+        if backup_policy is not None:
+            pulumi.set(__self__, "backup_policy", backup_policy)
+        if droplet_id is not None:
+            pulumi.set(__self__, "droplet_id", droplet_id)
+        if next_backup_window is not None:
+            pulumi.set(__self__, "next_backup_window", next_backup_window)
+
+    @_builtins.property
+    @pulumi.getter(name="backupEnabled")
+    def backup_enabled(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating whether backups are enabled for the Droplet.
+        """
+        return pulumi.get(self, "backup_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicy")
+    def backup_policy(self) -> Optional['outputs.DropletBackupPolicyRecordBackupPolicy']:
+        return pulumi.get(self, "backup_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="dropletId")
+    def droplet_id(self) -> Optional[_builtins.int]:
+        """
+        The unique identifier for the Droplet.
+        """
+        return pulumi.get(self, "droplet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nextBackupWindow")
+    def next_backup_window(self) -> Optional['outputs.DropletBackupPolicyRecordNextBackupWindow']:
+        return pulumi.get(self, "next_backup_window")
+
+
+@pulumi.output_type
+class DropletBackupPolicyRecordBackupPolicy(dict):
+    def __init__(__self__, *,
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
+        """
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> Optional[_builtins.int]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
+
+
+@pulumi.output_type
+class DropletBackupPolicyRecordNextBackupWindow(dict):
+    def __init__(__self__, *,
+                 end: Optional[_builtins.str] = None,
+                 start: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str end: A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        :param _builtins.str start: A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        """
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        return pulumi.get(self, "start")
+
+
+@pulumi.output_type
+class DropletCreateBackupPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionPeriodDays":
+            suggest = "retention_period_days"
+        elif key == "windowLengthHours":
+            suggest = "window_length_hours"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DropletCreateBackupPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DropletCreateBackupPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DropletCreateBackupPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
+        """
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> Optional[_builtins.int]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
 
 
 @pulumi.output_type
@@ -826,6 +2024,185 @@ class DropletDeleteQueryParams(dict):
 
 
 @pulumi.output_type
+class DropletImage(dict):
+    def __init__(__self__, *,
+                 created_at: Optional[_builtins.str] = None,
+                 description: Optional[_builtins.str] = None,
+                 distribution: Optional['ImageDistribution'] = None,
+                 error_message: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.int] = None,
+                 min_disk_size: Optional[_builtins.int] = None,
+                 name: Optional[_builtins.str] = None,
+                 public: Optional[_builtins.bool] = None,
+                 regions: Optional[Sequence['ImageRegionsItem']] = None,
+                 size_gigabytes: Optional[_builtins.float] = None,
+                 slug: Optional[_builtins.str] = None,
+                 status: Optional['ImageStatus'] = None,
+                 tags: Optional[Sequence[_builtins.str]] = None,
+                 type: Optional['ImageType'] = None):
+        """
+        :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the image was created.
+        :param _builtins.str description: An optional free-form text field to describe an image.
+        :param 'ImageDistribution' distribution: The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+        :param _builtins.str error_message: A string containing information about errors that may occur when importing
+                a custom image.
+        :param _builtins.int id: A unique number that can be used to identify and reference a specific image.
+        :param _builtins.int min_disk_size: The minimum disk size in GB required for a Droplet to use this image.
+        :param _builtins.str name: The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+        :param _builtins.bool public: This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+        :param Sequence['ImageRegionsItem'] regions: This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+        :param _builtins.float size_gigabytes: The size of the image in gigabytes.
+        :param _builtins.str slug: A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+        :param 'ImageStatus' status: A status string indicating the state of a custom image. This may be `NEW`,
+                `available`, `pending`, `deleted`, or `retired`.
+        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+        :param 'ImageType' type: Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if distribution is not None:
+            pulumi.set(__self__, "distribution", distribution)
+        if error_message is not None:
+            pulumi.set(__self__, "error_message", error_message)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if min_disk_size is not None:
+            pulumi.set(__self__, "min_disk_size", min_disk_size)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if public is not None:
+            pulumi.set(__self__, "public", public)
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if size_gigabytes is not None:
+            pulumi.set(__self__, "size_gigabytes", size_gigabytes)
+        if slug is not None:
+            pulumi.set(__self__, "slug", slug)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format that represents when the image was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        An optional free-form text field to describe an image.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def distribution(self) -> Optional['ImageDistribution']:
+        """
+        The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+        """
+        return pulumi.get(self, "distribution")
+
+    @_builtins.property
+    @pulumi.getter(name="errorMessage")
+    def error_message(self) -> Optional[_builtins.str]:
+        """
+        A string containing information about errors that may occur when importing
+         a custom image.
+        """
+        return pulumi.get(self, "error_message")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.int]:
+        """
+        A unique number that can be used to identify and reference a specific image.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="minDiskSize")
+    def min_disk_size(self) -> Optional[_builtins.int]:
+        """
+        The minimum disk size in GB required for a Droplet to use this image.
+        """
+        return pulumi.get(self, "min_disk_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def public(self) -> Optional[_builtins.bool]:
+        """
+        This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+        """
+        return pulumi.get(self, "public")
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence['ImageRegionsItem']]:
+        """
+        This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter(name="sizeGigabytes")
+    def size_gigabytes(self) -> Optional[_builtins.float]:
+        """
+        The size of the image in gigabytes.
+        """
+        return pulumi.get(self, "size_gigabytes")
+
+    @_builtins.property
+    @pulumi.getter
+    def slug(self) -> Optional[_builtins.str]:
+        """
+        A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+        """
+        return pulumi.get(self, "slug")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['ImageStatus']:
+        """
+        A status string indicating the state of a custom image. This may be `NEW`,
+         `available`, `pending`, `deleted`, or `retired`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['ImageType']:
+        """
+        Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class DropletNetworksProperties(dict):
     """
     The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
@@ -850,42 +2227,6 @@ class DropletNetworksProperties(dict):
     @pulumi.getter
     def v6(self) -> Optional[Sequence['outputs.NetworkV6']]:
         return pulumi.get(self, "v6")
-
-
-@pulumi.output_type
-class DropletNextBackupWindowProperties(dict):
-    """
-    The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-    """
-    def __init__(__self__, *,
-                 end: Optional[_builtins.str] = None,
-                 start: Optional[_builtins.str] = None):
-        """
-        The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-
-        :param _builtins.str end: A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-        :param _builtins.str start: A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-        """
-        if end is not None:
-            pulumi.set(__self__, "end", end)
-        if start is not None:
-            pulumi.set(__self__, "start", start)
-
-    @_builtins.property
-    @pulumi.getter
-    def end(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-        """
-        return pulumi.get(self, "end")
-
-    @_builtins.property
-    @pulumi.getter
-    def start(self) -> Optional[_builtins.str]:
-        """
-        A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-        """
-        return pulumi.get(self, "start")
 
 
 @pulumi.output_type
@@ -1051,6 +2392,37 @@ class DropletSnapshot(dict):
 
 
 @pulumi.output_type
+class DropletsDropletNextBackupWindow(dict):
+    def __init__(__self__, *,
+                 end: Optional[_builtins.str] = None,
+                 start: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str end: A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        :param _builtins.str start: A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        """
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        return pulumi.get(self, "start")
+
+
+@pulumi.output_type
 class EnableBackupsCreateQueryParams(dict):
     """
     Query params for the API request.
@@ -1089,6 +2461,92 @@ class EnableBackupsCreateQueryParams(dict):
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class EnableBackupsPropertiesBackupPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionPeriodDays":
+            suggest = "retention_period_days"
+        elif key == "windowLengthHours":
+            suggest = "window_length_hours"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EnableBackupsPropertiesBackupPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EnableBackupsPropertiesBackupPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EnableBackupsPropertiesBackupPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
+        """
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> Optional[_builtins.int]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
 
 
 @pulumi.output_type
@@ -1194,7 +2652,7 @@ class Firewall(dict):
                  tags: Optional['outputs.FirewallPropertiesTags'] = None):
         """
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the firewall was created.
-        :param Sequence[_builtins.int] droplet_ids: An array containing the IDs of the Droplets assigned to the firewall.
+        :param Sequence[_builtins.int] droplet_ids: An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
         :param _builtins.str id: A unique ID that can be used to identify and reference a firewall.
         :param _builtins.str name: A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
         :param Sequence['FirewallPropertiesPendingChangesItemProperties'] pending_changes: An array of objects each containing the fields "droplet_id", "removing", and "status". It is provided to detail exactly which Droplets are having their security policies updated. When empty, all changes have been successfully applied.
@@ -1231,7 +2689,7 @@ class Firewall(dict):
     @pulumi.getter(name="dropletIds")
     def droplet_ids(self) -> Optional[Sequence[_builtins.int]]:
         """
-        An array containing the IDs of the Droplets assigned to the firewall.
+        An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
         """
         return pulumi.get(self, "droplet_ids")
 
@@ -1322,13 +2780,19 @@ class FirewallPropertiesTags(dict):
 class FirewallRulesInboundRulesItem(dict):
     def __init__(__self__, *,
                  ports: _builtins.str,
-                 protocol: 'FirewallRuleBaseProtocol'):
+                 protocol: 'FirewallRuleBaseProtocol',
+                 action: Optional['FirewallRuleBaseAction'] = None):
         """
         :param _builtins.str ports: The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
         :param 'FirewallRuleBaseProtocol' protocol: The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
+        :param 'FirewallRuleBaseAction' action: The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
         """
         pulumi.set(__self__, "ports", ports)
         pulumi.set(__self__, "protocol", protocol)
+        if action is None:
+            action = 'allow'
+        if action is not None:
+            pulumi.set(__self__, "action", action)
 
     @_builtins.property
     @pulumi.getter
@@ -1345,19 +2809,33 @@ class FirewallRulesInboundRulesItem(dict):
         The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
         """
         return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional['FirewallRuleBaseAction']:
+        """
+        The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+        """
+        return pulumi.get(self, "action")
 
 
 @pulumi.output_type
 class FirewallRulesOutboundRulesItem(dict):
     def __init__(__self__, *,
                  ports: _builtins.str,
-                 protocol: 'FirewallRuleBaseProtocol'):
+                 protocol: 'FirewallRuleBaseProtocol',
+                 action: Optional['FirewallRuleBaseAction'] = None):
         """
         :param _builtins.str ports: The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
         :param 'FirewallRuleBaseProtocol' protocol: The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
+        :param 'FirewallRuleBaseAction' action: The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
         """
         pulumi.set(__self__, "ports", ports)
         pulumi.set(__self__, "protocol", protocol)
+        if action is None:
+            action = 'allow'
+        if action is not None:
+            pulumi.set(__self__, "action", action)
 
     @_builtins.property
     @pulumi.getter
@@ -1375,184 +2853,184 @@ class FirewallRulesOutboundRulesItem(dict):
         """
         return pulumi.get(self, "protocol")
 
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional['FirewallRuleBaseAction']:
+        """
+        The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+        """
+        return pulumi.get(self, "action")
+
 
 @pulumi.output_type
-class Image(dict):
+class GpuInfo(dict):
+    """
+    An object containing information about the GPU capabilities of Droplets created with this size.
+    """
     def __init__(__self__, *,
-                 created_at: Optional[_builtins.str] = None,
-                 description: Optional[_builtins.str] = None,
-                 distribution: Optional['ImageDistribution'] = None,
-                 error_message: Optional[_builtins.str] = None,
-                 id: Optional[_builtins.int] = None,
-                 min_disk_size: Optional[_builtins.int] = None,
-                 name: Optional[_builtins.str] = None,
-                 public: Optional[_builtins.bool] = None,
-                 regions: Optional[Sequence['ImageRegionsItem']] = None,
-                 size_gigabytes: Optional[_builtins.float] = None,
-                 slug: Optional[_builtins.str] = None,
-                 status: Optional['ImageStatus'] = None,
-                 tags: Optional[Sequence[_builtins.str]] = None,
-                 type: Optional['ImageType'] = None):
+                 count: Optional[_builtins.int] = None,
+                 fabric: Optional[_builtins.bool] = None,
+                 model: Optional[_builtins.str] = None,
+                 vram: Optional['outputs.GpuInfoVramProperties'] = None):
         """
-        :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the image was created.
-        :param _builtins.str description: An optional free-form text field to describe an image.
-        :param 'ImageDistribution' distribution: The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-        :param _builtins.str error_message: A string containing information about errors that may occur when importing
-                a custom image.
-        :param _builtins.int id: A unique number that can be used to identify and reference a specific image.
-        :param _builtins.int min_disk_size: The minimum disk size in GB required for a Droplet to use this image.
-        :param _builtins.str name: The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-        :param _builtins.bool public: This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-        :param Sequence['ImageRegionsItem'] regions: This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-        :param _builtins.float size_gigabytes: The size of the image in gigabytes.
-        :param _builtins.str slug: A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-        :param 'ImageStatus' status: A status string indicating the state of a custom image. This may be `NEW`,
-                `available`, `pending`, `deleted`, or `retired`.
-        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-        :param 'ImageType' type: Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+        An object containing information about the GPU capabilities of Droplets created with this size.
+
+        :param _builtins.int count: The number of GPUs allocated to the Droplet.
+        :param _builtins.bool fabric: If GPU fabric networking is enabled.
+        :param _builtins.str model: The model of the GPU.
         """
-        if created_at is not None:
-            pulumi.set(__self__, "created_at", created_at)
-        if description is not None:
-            pulumi.set(__self__, "description", description)
-        if distribution is not None:
-            pulumi.set(__self__, "distribution", distribution)
-        if error_message is not None:
-            pulumi.set(__self__, "error_message", error_message)
-        if id is not None:
-            pulumi.set(__self__, "id", id)
-        if min_disk_size is not None:
-            pulumi.set(__self__, "min_disk_size", min_disk_size)
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if public is not None:
-            pulumi.set(__self__, "public", public)
-        if regions is not None:
-            pulumi.set(__self__, "regions", regions)
-        if size_gigabytes is not None:
-            pulumi.set(__self__, "size_gigabytes", size_gigabytes)
-        if slug is not None:
-            pulumi.set(__self__, "slug", slug)
-        if status is not None:
-            pulumi.set(__self__, "status", status)
-        if tags is not None:
-            pulumi.set(__self__, "tags", tags)
-        if type is not None:
-            pulumi.set(__self__, "type", type)
+        if count is not None:
+            pulumi.set(__self__, "count", count)
+        if fabric is not None:
+            pulumi.set(__self__, "fabric", fabric)
+        if model is not None:
+            pulumi.set(__self__, "model", model)
+        if vram is not None:
+            pulumi.set(__self__, "vram", vram)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> Optional[_builtins.int]:
+        """
+        The number of GPUs allocated to the Droplet.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def fabric(self) -> Optional[_builtins.bool]:
+        """
+        If GPU fabric networking is enabled.
+        """
+        return pulumi.get(self, "fabric")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> Optional[_builtins.str]:
+        """
+        The model of the GPU.
+        """
+        return pulumi.get(self, "model")
+
+    @_builtins.property
+    @pulumi.getter
+    def vram(self) -> Optional['outputs.GpuInfoVramProperties']:
+        return pulumi.get(self, "vram")
+
+
+@pulumi.output_type
+class GpuInfoVramProperties(dict):
+    def __init__(__self__, *,
+                 amount: Optional[_builtins.int] = None,
+                 unit: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int amount: The amount of VRAM allocated to the GPU.
+        :param _builtins.str unit: The unit of measure for the VRAM.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> Optional[_builtins.int]:
+        """
+        The amount of VRAM allocated to the GPU.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> Optional[_builtins.str]:
+        """
+        The unit of measure for the VRAM.
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
+class History(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 current_instance_count: _builtins.int,
+                 desired_instance_count: _builtins.int,
+                 history_event_id: _builtins.str,
+                 reason: 'HistoryReason',
+                 status: 'HistoryStatus',
+                 updated_at: _builtins.str):
+        """
+        :param _builtins.str created_at: The creation time of the history event in ISO8601 combined date and time format.
+        :param _builtins.int current_instance_count: The current number of Droplets in the autoscale pool.
+        :param _builtins.int desired_instance_count: The target number of Droplets for the autoscale pool after the scaling event.
+        :param _builtins.str history_event_id: The unique identifier of the history event.
+        :param 'HistoryReason' reason: The reason for the scaling event.
+        :param 'HistoryStatus' status: The status of the scaling event.
+        :param _builtins.str updated_at: The last updated time of the history event in ISO8601 combined date and time format.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "current_instance_count", current_instance_count)
+        pulumi.set(__self__, "desired_instance_count", desired_instance_count)
+        pulumi.set(__self__, "history_event_id", history_event_id)
+        pulumi.set(__self__, "reason", reason)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "updated_at", updated_at)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[_builtins.str]:
+    def created_at(self) -> _builtins.str:
         """
-        A time value given in ISO8601 combined date and time format that represents when the image was created.
+        The creation time of the history event in ISO8601 combined date and time format.
         """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
-    @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    @pulumi.getter(name="currentInstanceCount")
+    def current_instance_count(self) -> _builtins.int:
         """
-        An optional free-form text field to describe an image.
+        The current number of Droplets in the autoscale pool.
         """
-        return pulumi.get(self, "description")
+        return pulumi.get(self, "current_instance_count")
+
+    @_builtins.property
+    @pulumi.getter(name="desiredInstanceCount")
+    def desired_instance_count(self) -> _builtins.int:
+        """
+        The target number of Droplets for the autoscale pool after the scaling event.
+        """
+        return pulumi.get(self, "desired_instance_count")
+
+    @_builtins.property
+    @pulumi.getter(name="historyEventId")
+    def history_event_id(self) -> _builtins.str:
+        """
+        The unique identifier of the history event.
+        """
+        return pulumi.get(self, "history_event_id")
 
     @_builtins.property
     @pulumi.getter
-    def distribution(self) -> Optional['ImageDistribution']:
+    def reason(self) -> 'HistoryReason':
         """
-        The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+        The reason for the scaling event.
         """
-        return pulumi.get(self, "distribution")
-
-    @_builtins.property
-    @pulumi.getter(name="errorMessage")
-    def error_message(self) -> Optional[_builtins.str]:
-        """
-        A string containing information about errors that may occur when importing
-         a custom image.
-        """
-        return pulumi.get(self, "error_message")
+        return pulumi.get(self, "reason")
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.int]:
+    def status(self) -> 'HistoryStatus':
         """
-        A unique number that can be used to identify and reference a specific image.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="minDiskSize")
-    def min_disk_size(self) -> Optional[_builtins.int]:
-        """
-        The minimum disk size in GB required for a Droplet to use this image.
-        """
-        return pulumi.get(self, "min_disk_size")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def public(self) -> Optional[_builtins.bool]:
-        """
-        This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-        """
-        return pulumi.get(self, "public")
-
-    @_builtins.property
-    @pulumi.getter
-    def regions(self) -> Optional[Sequence['ImageRegionsItem']]:
-        """
-        This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-        """
-        return pulumi.get(self, "regions")
-
-    @_builtins.property
-    @pulumi.getter(name="sizeGigabytes")
-    def size_gigabytes(self) -> Optional[_builtins.float]:
-        """
-        The size of the image in gigabytes.
-        """
-        return pulumi.get(self, "size_gigabytes")
-
-    @_builtins.property
-    @pulumi.getter
-    def slug(self) -> Optional[_builtins.str]:
-        """
-        A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-        """
-        return pulumi.get(self, "slug")
-
-    @_builtins.property
-    @pulumi.getter
-    def status(self) -> Optional['ImageStatus']:
-        """
-        A status string indicating the state of a custom image. This may be `NEW`,
-         `available`, `pending`, `deleted`, or `retired`.
+        The status of the scaling event.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
-    @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        The last updated time of the history event in ISO8601 combined date and time format.
         """
-        return pulumi.get(self, "tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> Optional['ImageType']:
-        """
-        Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-        """
-        return pulumi.get(self, "type")
+        return pulumi.get(self, "updated_at")
 
 
 @pulumi.output_type
@@ -1561,7 +3039,7 @@ class Kernel(dict):
     **Note**: All Droplets created after March 2017 use internal kernels by default.
     These Droplets will have this attribute set to `null`.
 
-    The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+    The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
     for Droplets with externally managed kernels. This will initially be set to
     the kernel of the base image when the Droplet is created.
     """
@@ -1573,7 +3051,7 @@ class Kernel(dict):
         **Note**: All Droplets created after March 2017 use internal kernels by default.
         These Droplets will have this attribute set to `null`.
 
-        The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+        The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
         for Droplets with externally managed kernels. This will initially be set to
         the kernel of the base image when the Droplet is created.
 
@@ -1612,6 +3090,175 @@ class Kernel(dict):
         A standard kernel version string representing the version, patch, and release information.
         """
         return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class ListDropletsBackupPoliciesPropertiesPoliciesProperties(dict):
+    """
+    A map where the keys are the Droplet IDs and the values are
+    objects containing the backup policy information for each Droplet.
+    """
+    def __init__(__self__, *,
+                 backup_enabled: Optional[_builtins.bool] = None,
+                 backup_policy: Optional['outputs.PoliciesBackupPolicy'] = None,
+                 droplet_id: Optional[_builtins.int] = None,
+                 next_backup_window: Optional['outputs.PoliciesNextBackupWindow'] = None):
+        """
+        A map where the keys are the Droplet IDs and the values are
+        objects containing the backup policy information for each Droplet.
+
+
+        :param _builtins.bool backup_enabled: A boolean value indicating whether backups are enabled for the Droplet.
+        :param _builtins.int droplet_id: The unique identifier for the Droplet.
+        """
+        if backup_enabled is not None:
+            pulumi.set(__self__, "backup_enabled", backup_enabled)
+        if backup_policy is not None:
+            pulumi.set(__self__, "backup_policy", backup_policy)
+        if droplet_id is not None:
+            pulumi.set(__self__, "droplet_id", droplet_id)
+        if next_backup_window is not None:
+            pulumi.set(__self__, "next_backup_window", next_backup_window)
+
+    @_builtins.property
+    @pulumi.getter(name="backupEnabled")
+    def backup_enabled(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating whether backups are enabled for the Droplet.
+        """
+        return pulumi.get(self, "backup_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicy")
+    def backup_policy(self) -> Optional['outputs.PoliciesBackupPolicy']:
+        return pulumi.get(self, "backup_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="dropletId")
+    def droplet_id(self) -> Optional[_builtins.int]:
+        """
+        The unique identifier for the Droplet.
+        """
+        return pulumi.get(self, "droplet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nextBackupWindow")
+    def next_backup_window(self) -> Optional['outputs.PoliciesNextBackupWindow']:
+        return pulumi.get(self, "next_backup_window")
+
+
+@pulumi.output_type
+class Member(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 current_utilization: 'outputs.MemberCurrentUtilization',
+                 droplet_id: _builtins.int,
+                 health_status: 'MemberHealthStatus',
+                 status: 'MemberStatus',
+                 updated_at: _builtins.str,
+                 unhealthy_reason: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str created_at: The creation time of the Droplet in ISO8601 combined date and time format.
+        :param _builtins.int droplet_id: The unique identifier of the Droplet.
+        :param 'MemberHealthStatus' health_status: The health status of the Droplet.
+        :param 'MemberStatus' status: The power status of the Droplet.
+        :param _builtins.str updated_at: The last updated time of the Droplet in ISO8601 combined date and time format.
+        :param _builtins.str unhealthy_reason: A human-readable description of why the Droplet is unhealthy. Only
+               present when `health_status` is `unhealthy`.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "current_utilization", current_utilization)
+        pulumi.set(__self__, "droplet_id", droplet_id)
+        pulumi.set(__self__, "health_status", health_status)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "updated_at", updated_at)
+        if unhealthy_reason is not None:
+            pulumi.set(__self__, "unhealthy_reason", unhealthy_reason)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        The creation time of the Droplet in ISO8601 combined date and time format.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="currentUtilization")
+    def current_utilization(self) -> 'outputs.MemberCurrentUtilization':
+        return pulumi.get(self, "current_utilization")
+
+    @_builtins.property
+    @pulumi.getter(name="dropletId")
+    def droplet_id(self) -> _builtins.int:
+        """
+        The unique identifier of the Droplet.
+        """
+        return pulumi.get(self, "droplet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="healthStatus")
+    def health_status(self) -> 'MemberHealthStatus':
+        """
+        The health status of the Droplet.
+        """
+        return pulumi.get(self, "health_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> 'MemberStatus':
+        """
+        The power status of the Droplet.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        The last updated time of the Droplet in ISO8601 combined date and time format.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="unhealthyReason")
+    def unhealthy_reason(self) -> Optional[_builtins.str]:
+        """
+        A human-readable description of why the Droplet is unhealthy. Only
+        present when `health_status` is `unhealthy`.
+        """
+        return pulumi.get(self, "unhealthy_reason")
+
+
+@pulumi.output_type
+class MemberCurrentUtilization(dict):
+    def __init__(__self__, *,
+                 cpu: Optional[_builtins.float] = None,
+                 memory: Optional[_builtins.float] = None):
+        """
+        :param _builtins.float cpu: The CPU utilization average of the individual Droplet.
+        :param _builtins.float memory: The memory utilization average of the individual Droplet.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if memory is not None:
+            pulumi.set(__self__, "memory", memory)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> Optional[_builtins.float]:
+        """
+        The CPU utilization average of the individual Droplet.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> Optional[_builtins.float]:
+        """
+        The memory utilization average of the individual Droplet.
+        """
+        return pulumi.get(self, "memory")
 
 
 @pulumi.output_type
@@ -1866,6 +3513,104 @@ class PasswordResetQueryParams(dict):
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class PoliciesBackupPolicy(dict):
+    def __init__(__self__, *,
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
+        """
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> Optional[_builtins.int]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
+
+
+@pulumi.output_type
+class PoliciesNextBackupWindow(dict):
+    def __init__(__self__, *,
+                 end: Optional[_builtins.str] = None,
+                 start: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str end: A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        :param _builtins.str start: A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+        """
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+        """
+        return pulumi.get(self, "start")
 
 
 @pulumi.output_type
@@ -2205,7 +3950,7 @@ class Region(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -2242,7 +3987,7 @@ class Region(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 
@@ -2527,7 +4272,9 @@ class Size(dict):
                  regions: Sequence[_builtins.str],
                  slug: _builtins.str,
                  transfer: _builtins.float,
-                 vcpus: _builtins.int):
+                 vcpus: _builtins.int,
+                 disk_info: Optional[Sequence['outputs.DiskInfo']] = None,
+                 gpu_info: Optional['outputs.GpuInfo'] = None):
         """
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created with this size.
         :param _builtins.str description: A string describing the class of Droplets created from this size. For example: Basic, General Purpose, CPU-Optimized, Memory-Optimized, or Storage-Optimized.
@@ -2538,7 +4285,9 @@ class Size(dict):
         :param Sequence[_builtins.str] regions: An array containing the region slugs where this size is available for Droplet creates.
         :param _builtins.str slug: A human-readable string that is used to uniquely identify each size.
         :param _builtins.float transfer: The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes.
-        :param _builtins.int vcpus: The integer of number CPUs allocated to Droplets of this size.
+        :param _builtins.int vcpus: The number of CPUs allocated to Droplets of this size.
+        :param Sequence['DiskInfo'] disk_info: An array of objects containing information about the disks available to Droplets created with this size.
+        :param 'GpuInfo' gpu_info: An object containing information about the GPU capabilities of Droplets created with this size.
         """
         if available is None:
             available = True
@@ -2552,6 +4301,10 @@ class Size(dict):
         pulumi.set(__self__, "slug", slug)
         pulumi.set(__self__, "transfer", transfer)
         pulumi.set(__self__, "vcpus", vcpus)
+        if disk_info is not None:
+            pulumi.set(__self__, "disk_info", disk_info)
+        if gpu_info is not None:
+            pulumi.set(__self__, "gpu_info", gpu_info)
 
     @_builtins.property
     @pulumi.getter
@@ -2629,9 +4382,25 @@ class Size(dict):
     @pulumi.getter
     def vcpus(self) -> _builtins.int:
         """
-        The integer of number CPUs allocated to Droplets of this size.
+        The number of CPUs allocated to Droplets of this size.
         """
         return pulumi.get(self, "vcpus")
+
+    @_builtins.property
+    @pulumi.getter(name="diskInfo")
+    def disk_info(self) -> Optional[Sequence['outputs.DiskInfo']]:
+        """
+        An array of objects containing information about the disks available to Droplets created with this size.
+        """
+        return pulumi.get(self, "disk_info")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuInfo")
+    def gpu_info(self) -> Optional['outputs.GpuInfo']:
+        """
+        An object containing information about the GPU capabilities of Droplets created with this size.
+        """
+        return pulumi.get(self, "gpu_info")
 
 
 @pulumi.output_type
@@ -2697,5 +4466,74 @@ class SnapshotQueryParams(dict):
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class SupportedDropletBackupPolicy(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 possible_days: Optional[Sequence[_builtins.str]] = None,
+                 possible_window_starts: Optional[Sequence[_builtins.int]] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str name: The name of the Droplet backup plan.
+        :param Sequence[_builtins.str] possible_days: The day of the week the backup will occur.
+        :param Sequence[_builtins.int] possible_window_starts: An array of integers representing the hours of the day that a backup can
+               start.
+        :param _builtins.int retention_period_days: The number of days that a backup will be kept.
+        :param _builtins.int window_length_hours: The number of hours that a backup window is open.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if possible_days is not None:
+            pulumi.set(__self__, "possible_days", possible_days)
+        if possible_window_starts is not None:
+            pulumi.set(__self__, "possible_window_starts", possible_window_starts)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the Droplet backup plan.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="possibleDays")
+    def possible_days(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The day of the week the backup will occur.
+        """
+        return pulumi.get(self, "possible_days")
+
+    @_builtins.property
+    @pulumi.getter(name="possibleWindowStarts")
+    def possible_window_starts(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        An array of integers representing the hours of the day that a backup can
+        start.
+        """
+        return pulumi.get(self, "possible_window_starts")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days that a backup will be kept.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> Optional[_builtins.int]:
+        """
+        The number of hours that a backup window is open.
+        """
+        return pulumi.get(self, "window_length_hours")
 
 

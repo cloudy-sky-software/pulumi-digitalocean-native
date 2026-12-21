@@ -13,6 +13,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
 
     public sealed class AppJobSpecArgs : global::Pulumi.ResourceArgs
     {
+        [Input("bitbucket")]
+        public Input<Inputs.AppsBitbucketSourceSpecArgs>? Bitbucket { get; set; }
+
         /// <summary>
         /// An optional build command to run while building this component from source.
         /// </summary>
@@ -26,7 +29,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? DockerfilePath { get; set; }
 
         /// <summary>
-        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         /// </summary>
         [Input("environmentSlug")]
         public Input<string>? EnvironmentSlug { get; set; }
@@ -56,16 +59,22 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<Inputs.AppsImageSourceSpecArgs>? Image { get; set; }
 
         /// <summary>
-        /// The amount of instances that this component should be scaled to. Default: 1
+        /// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        /// </summary>
+        [Input("insights")]
+        public Input<Inputs.AppInsightsSpecArgs>? Insights { get; set; }
+
+        /// <summary>
+        /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         /// </summary>
         [Input("instanceCount")]
         public Input<int>? InstanceCount { get; set; }
 
         /// <summary>
-        /// The instance size to use for this component. Default: `basic-xxs`
+        /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         /// </summary>
         [Input("instanceSizeSlug")]
-        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug>? InstanceSizeSlug { get; set; }
+        public InputUnion<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug, CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug>? InstanceSizeSlug { get; set; }
 
         /// <summary>
         /// - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
@@ -77,7 +86,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppJobSpecPropertiesKind>? Kind { get; set; }
 
         [Input("logDestinations")]
-        public Input<Inputs.AppLogDestinationDefinitionArgs>? LogDestinations { get; set; }
+        private InputList<Inputs.AppLogDestinationDefinitionArgs>? _logDestinations;
+
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public InputList<Inputs.AppLogDestinationDefinitionArgs> LogDestinations
+        {
+            get => _logDestinations ?? (_logDestinations = new InputList<Inputs.AppLogDestinationDefinitionArgs>());
+            set => _logDestinations = value;
+        }
 
         /// <summary>
         /// The name. Must be unique across all components within the same app.
@@ -97,10 +115,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         [Input("sourceDir")]
         public Input<string>? SourceDir { get; set; }
 
+        [Input("termination")]
+        public Input<Inputs.AppJobSpecTerminationArgs>? Termination { get; set; }
+
         public AppJobSpecArgs()
         {
             InstanceCount = 1;
-            InstanceSizeSlug = CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug.BasicXxs;
             Kind = CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppJobSpecPropertiesKind.Unspecified;
         }
         public static new AppJobSpecArgs Empty => new AppJobSpecArgs();

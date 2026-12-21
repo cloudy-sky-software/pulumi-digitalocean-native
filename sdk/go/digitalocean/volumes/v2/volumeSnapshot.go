@@ -19,7 +19,7 @@ type VolumeSnapshot struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams VolumeSnapshotQueryParamsPtrOutput `pulumi:"queryParams"`
 	Snapshot    SnapshotsPtrOutput                 `pulumi:"snapshot"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 }
 
@@ -73,7 +73,7 @@ type volumeSnapshotArgs struct {
 	Name *string `pulumi:"name"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *VolumeSnapshotQueryParams `pulumi:"queryParams"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 	// The ID of the block storage volume.
 	VolumeId *string `pulumi:"volumeId"`
@@ -85,7 +85,7 @@ type VolumeSnapshotArgs struct {
 	Name pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams VolumeSnapshotQueryParamsPtrInput
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 	// The ID of the block storage volume.
 	VolumeId pulumi.StringPtrInput
@@ -142,7 +142,7 @@ func (o VolumeSnapshotOutput) Snapshot() SnapshotsPtrOutput {
 	return o.ApplyT(func(v *VolumeSnapshot) SnapshotsPtrOutput { return v.Snapshot }).(SnapshotsPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o VolumeSnapshotOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *VolumeSnapshot) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

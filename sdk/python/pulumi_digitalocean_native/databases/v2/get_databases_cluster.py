@@ -33,7 +33,7 @@ class GetDatabasesClusterResult:
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> 'outputs.DatabaseCluster':
+    def database(self) -> 'outputs.DatabaseClusterRead':
         return pulumi.get(self, "database")
 
 

@@ -38,7 +38,7 @@ export interface GetKubernetesCredentialResult {
      *
      * Newly created Kubernetes clusters do not return credentials using
      * certificate-based authentication. For additional information,
-     * [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+     * [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
      */
     readonly clientCertificateData?: string;
     /**
@@ -48,7 +48,7 @@ export interface GetKubernetesCredentialResult {
      *
      * Newly created Kubernetes clusters do not return credentials using
      * certificate-based authentication. For additional information,
-     * [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+     * [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
      */
     readonly clientKeyData?: string;
     /**

@@ -13,6 +13,124 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// An object specifying domain configurations for a Global load balancer.
+type Domains struct {
+	// The ID of the TLS certificate used for SSL termination.
+	CertificateId *string `pulumi:"certificateId"`
+	// A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+	IsManaged *bool `pulumi:"isManaged"`
+	// FQDN to associate with a Global load balancer.
+	Name *string `pulumi:"name"`
+}
+
+// DomainsInput is an input type that accepts DomainsArgs and DomainsOutput values.
+// You can construct a concrete instance of `DomainsInput` via:
+//
+//	DomainsArgs{...}
+type DomainsInput interface {
+	pulumi.Input
+
+	ToDomainsOutput() DomainsOutput
+	ToDomainsOutputWithContext(context.Context) DomainsOutput
+}
+
+// An object specifying domain configurations for a Global load balancer.
+type DomainsArgs struct {
+	// The ID of the TLS certificate used for SSL termination.
+	CertificateId pulumi.StringPtrInput `pulumi:"certificateId"`
+	// A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+	IsManaged pulumi.BoolPtrInput `pulumi:"isManaged"`
+	// FQDN to associate with a Global load balancer.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+}
+
+func (DomainsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*Domains)(nil)).Elem()
+}
+
+func (i DomainsArgs) ToDomainsOutput() DomainsOutput {
+	return i.ToDomainsOutputWithContext(context.Background())
+}
+
+func (i DomainsArgs) ToDomainsOutputWithContext(ctx context.Context) DomainsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DomainsOutput)
+}
+
+// DomainsArrayInput is an input type that accepts DomainsArray and DomainsArrayOutput values.
+// You can construct a concrete instance of `DomainsArrayInput` via:
+//
+//	DomainsArray{ DomainsArgs{...} }
+type DomainsArrayInput interface {
+	pulumi.Input
+
+	ToDomainsArrayOutput() DomainsArrayOutput
+	ToDomainsArrayOutputWithContext(context.Context) DomainsArrayOutput
+}
+
+type DomainsArray []DomainsInput
+
+func (DomainsArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Domains)(nil)).Elem()
+}
+
+func (i DomainsArray) ToDomainsArrayOutput() DomainsArrayOutput {
+	return i.ToDomainsArrayOutputWithContext(context.Background())
+}
+
+func (i DomainsArray) ToDomainsArrayOutputWithContext(ctx context.Context) DomainsArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DomainsArrayOutput)
+}
+
+// An object specifying domain configurations for a Global load balancer.
+type DomainsOutput struct{ *pulumi.OutputState }
+
+func (DomainsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Domains)(nil)).Elem()
+}
+
+func (o DomainsOutput) ToDomainsOutput() DomainsOutput {
+	return o
+}
+
+func (o DomainsOutput) ToDomainsOutputWithContext(ctx context.Context) DomainsOutput {
+	return o
+}
+
+// The ID of the TLS certificate used for SSL termination.
+func (o DomainsOutput) CertificateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Domains) *string { return v.CertificateId }).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+func (o DomainsOutput) IsManaged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Domains) *bool { return v.IsManaged }).(pulumi.BoolPtrOutput)
+}
+
+// FQDN to associate with a Global load balancer.
+func (o DomainsOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Domains) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type DomainsArrayOutput struct{ *pulumi.OutputState }
+
+func (DomainsArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Domains)(nil)).Elem()
+}
+
+func (o DomainsArrayOutput) ToDomainsArrayOutput() DomainsArrayOutput {
+	return o
+}
+
+func (o DomainsArrayOutput) ToDomainsArrayOutputWithContext(ctx context.Context) DomainsArrayOutput {
+	return o
+}
+
+func (o DomainsArrayOutput) Index(i pulumi.IntInput) DomainsOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Domains {
+		return vs[0].([]Domains)[vs[1].(int)]
+	}).(DomainsOutput)
+}
+
 // An object specifying a forwarding rule for a load balancer.
 type ForwardingRule struct {
 	// The ID of the TLS certificate used for SSL termination if enabled.
@@ -311,6 +429,362 @@ func (o GetLoadBalancerQueryParamsPtrOutput) AdditionalParams() pulumi.StringMap
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// An object specifying forwarding configurations for a Global load balancer.
+type GlbSettings struct {
+	// An object specifying CDN configurations for a Global load balancer.
+	Cdn *GlbSettingsCdnProperties `pulumi:"cdn"`
+	// An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+	FailoverThreshold *int `pulumi:"failoverThreshold"`
+	// A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+	RegionPriorities map[string]int `pulumi:"regionPriorities"`
+	// An integer representing the port on the target backends which the load balancer will forward traffic to.
+	TargetPort *int `pulumi:"targetPort"`
+	// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+	TargetProtocol *GlbSettingsTargetProtocol `pulumi:"targetProtocol"`
+}
+
+// GlbSettingsInput is an input type that accepts GlbSettingsArgs and GlbSettingsOutput values.
+// You can construct a concrete instance of `GlbSettingsInput` via:
+//
+//	GlbSettingsArgs{...}
+type GlbSettingsInput interface {
+	pulumi.Input
+
+	ToGlbSettingsOutput() GlbSettingsOutput
+	ToGlbSettingsOutputWithContext(context.Context) GlbSettingsOutput
+}
+
+// An object specifying forwarding configurations for a Global load balancer.
+type GlbSettingsArgs struct {
+	// An object specifying CDN configurations for a Global load balancer.
+	Cdn GlbSettingsCdnPropertiesPtrInput `pulumi:"cdn"`
+	// An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+	FailoverThreshold pulumi.IntPtrInput `pulumi:"failoverThreshold"`
+	// A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+	RegionPriorities pulumi.IntMapInput `pulumi:"regionPriorities"`
+	// An integer representing the port on the target backends which the load balancer will forward traffic to.
+	TargetPort pulumi.IntPtrInput `pulumi:"targetPort"`
+	// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+	TargetProtocol GlbSettingsTargetProtocolPtrInput `pulumi:"targetProtocol"`
+}
+
+func (GlbSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GlbSettings)(nil)).Elem()
+}
+
+func (i GlbSettingsArgs) ToGlbSettingsOutput() GlbSettingsOutput {
+	return i.ToGlbSettingsOutputWithContext(context.Background())
+}
+
+func (i GlbSettingsArgs) ToGlbSettingsOutputWithContext(ctx context.Context) GlbSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GlbSettingsOutput)
+}
+
+func (i GlbSettingsArgs) ToGlbSettingsPtrOutput() GlbSettingsPtrOutput {
+	return i.ToGlbSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i GlbSettingsArgs) ToGlbSettingsPtrOutputWithContext(ctx context.Context) GlbSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GlbSettingsOutput).ToGlbSettingsPtrOutputWithContext(ctx)
+}
+
+// GlbSettingsPtrInput is an input type that accepts GlbSettingsArgs, GlbSettingsPtr and GlbSettingsPtrOutput values.
+// You can construct a concrete instance of `GlbSettingsPtrInput` via:
+//
+//	        GlbSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GlbSettingsPtrInput interface {
+	pulumi.Input
+
+	ToGlbSettingsPtrOutput() GlbSettingsPtrOutput
+	ToGlbSettingsPtrOutputWithContext(context.Context) GlbSettingsPtrOutput
+}
+
+type glbSettingsPtrType GlbSettingsArgs
+
+func GlbSettingsPtr(v *GlbSettingsArgs) GlbSettingsPtrInput {
+	return (*glbSettingsPtrType)(v)
+}
+
+func (*glbSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GlbSettings)(nil)).Elem()
+}
+
+func (i *glbSettingsPtrType) ToGlbSettingsPtrOutput() GlbSettingsPtrOutput {
+	return i.ToGlbSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *glbSettingsPtrType) ToGlbSettingsPtrOutputWithContext(ctx context.Context) GlbSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GlbSettingsPtrOutput)
+}
+
+// An object specifying forwarding configurations for a Global load balancer.
+type GlbSettingsOutput struct{ *pulumi.OutputState }
+
+func (GlbSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GlbSettings)(nil)).Elem()
+}
+
+func (o GlbSettingsOutput) ToGlbSettingsOutput() GlbSettingsOutput {
+	return o
+}
+
+func (o GlbSettingsOutput) ToGlbSettingsOutputWithContext(ctx context.Context) GlbSettingsOutput {
+	return o
+}
+
+func (o GlbSettingsOutput) ToGlbSettingsPtrOutput() GlbSettingsPtrOutput {
+	return o.ToGlbSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o GlbSettingsOutput) ToGlbSettingsPtrOutputWithContext(ctx context.Context) GlbSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GlbSettings) *GlbSettings {
+		return &v
+	}).(GlbSettingsPtrOutput)
+}
+
+// An object specifying CDN configurations for a Global load balancer.
+func (o GlbSettingsOutput) Cdn() GlbSettingsCdnPropertiesPtrOutput {
+	return o.ApplyT(func(v GlbSettings) *GlbSettingsCdnProperties { return v.Cdn }).(GlbSettingsCdnPropertiesPtrOutput)
+}
+
+// An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+func (o GlbSettingsOutput) FailoverThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GlbSettings) *int { return v.FailoverThreshold }).(pulumi.IntPtrOutput)
+}
+
+// A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+func (o GlbSettingsOutput) RegionPriorities() pulumi.IntMapOutput {
+	return o.ApplyT(func(v GlbSettings) map[string]int { return v.RegionPriorities }).(pulumi.IntMapOutput)
+}
+
+// An integer representing the port on the target backends which the load balancer will forward traffic to.
+func (o GlbSettingsOutput) TargetPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GlbSettings) *int { return v.TargetPort }).(pulumi.IntPtrOutput)
+}
+
+// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+func (o GlbSettingsOutput) TargetProtocol() GlbSettingsTargetProtocolPtrOutput {
+	return o.ApplyT(func(v GlbSettings) *GlbSettingsTargetProtocol { return v.TargetProtocol }).(GlbSettingsTargetProtocolPtrOutput)
+}
+
+type GlbSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (GlbSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GlbSettings)(nil)).Elem()
+}
+
+func (o GlbSettingsPtrOutput) ToGlbSettingsPtrOutput() GlbSettingsPtrOutput {
+	return o
+}
+
+func (o GlbSettingsPtrOutput) ToGlbSettingsPtrOutputWithContext(ctx context.Context) GlbSettingsPtrOutput {
+	return o
+}
+
+func (o GlbSettingsPtrOutput) Elem() GlbSettingsOutput {
+	return o.ApplyT(func(v *GlbSettings) GlbSettings {
+		if v != nil {
+			return *v
+		}
+		var ret GlbSettings
+		return ret
+	}).(GlbSettingsOutput)
+}
+
+// An object specifying CDN configurations for a Global load balancer.
+func (o GlbSettingsPtrOutput) Cdn() GlbSettingsCdnPropertiesPtrOutput {
+	return o.ApplyT(func(v *GlbSettings) *GlbSettingsCdnProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Cdn
+	}).(GlbSettingsCdnPropertiesPtrOutput)
+}
+
+// An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+func (o GlbSettingsPtrOutput) FailoverThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GlbSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailoverThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+func (o GlbSettingsPtrOutput) RegionPriorities() pulumi.IntMapOutput {
+	return o.ApplyT(func(v *GlbSettings) map[string]int {
+		if v == nil {
+			return nil
+		}
+		return v.RegionPriorities
+	}).(pulumi.IntMapOutput)
+}
+
+// An integer representing the port on the target backends which the load balancer will forward traffic to.
+func (o GlbSettingsPtrOutput) TargetPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GlbSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TargetPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+func (o GlbSettingsPtrOutput) TargetProtocol() GlbSettingsTargetProtocolPtrOutput {
+	return o.ApplyT(func(v *GlbSettings) *GlbSettingsTargetProtocol {
+		if v == nil {
+			return nil
+		}
+		return v.TargetProtocol
+	}).(GlbSettingsTargetProtocolPtrOutput)
+}
+
+// An object specifying CDN configurations for a Global load balancer.
+type GlbSettingsCdnProperties struct {
+	// A boolean flag to enable CDN caching.
+	IsEnabled *bool `pulumi:"isEnabled"`
+}
+
+// GlbSettingsCdnPropertiesInput is an input type that accepts GlbSettingsCdnPropertiesArgs and GlbSettingsCdnPropertiesOutput values.
+// You can construct a concrete instance of `GlbSettingsCdnPropertiesInput` via:
+//
+//	GlbSettingsCdnPropertiesArgs{...}
+type GlbSettingsCdnPropertiesInput interface {
+	pulumi.Input
+
+	ToGlbSettingsCdnPropertiesOutput() GlbSettingsCdnPropertiesOutput
+	ToGlbSettingsCdnPropertiesOutputWithContext(context.Context) GlbSettingsCdnPropertiesOutput
+}
+
+// An object specifying CDN configurations for a Global load balancer.
+type GlbSettingsCdnPropertiesArgs struct {
+	// A boolean flag to enable CDN caching.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+}
+
+func (GlbSettingsCdnPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GlbSettingsCdnProperties)(nil)).Elem()
+}
+
+func (i GlbSettingsCdnPropertiesArgs) ToGlbSettingsCdnPropertiesOutput() GlbSettingsCdnPropertiesOutput {
+	return i.ToGlbSettingsCdnPropertiesOutputWithContext(context.Background())
+}
+
+func (i GlbSettingsCdnPropertiesArgs) ToGlbSettingsCdnPropertiesOutputWithContext(ctx context.Context) GlbSettingsCdnPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GlbSettingsCdnPropertiesOutput)
+}
+
+func (i GlbSettingsCdnPropertiesArgs) ToGlbSettingsCdnPropertiesPtrOutput() GlbSettingsCdnPropertiesPtrOutput {
+	return i.ToGlbSettingsCdnPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i GlbSettingsCdnPropertiesArgs) ToGlbSettingsCdnPropertiesPtrOutputWithContext(ctx context.Context) GlbSettingsCdnPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GlbSettingsCdnPropertiesOutput).ToGlbSettingsCdnPropertiesPtrOutputWithContext(ctx)
+}
+
+// GlbSettingsCdnPropertiesPtrInput is an input type that accepts GlbSettingsCdnPropertiesArgs, GlbSettingsCdnPropertiesPtr and GlbSettingsCdnPropertiesPtrOutput values.
+// You can construct a concrete instance of `GlbSettingsCdnPropertiesPtrInput` via:
+//
+//	        GlbSettingsCdnPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type GlbSettingsCdnPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToGlbSettingsCdnPropertiesPtrOutput() GlbSettingsCdnPropertiesPtrOutput
+	ToGlbSettingsCdnPropertiesPtrOutputWithContext(context.Context) GlbSettingsCdnPropertiesPtrOutput
+}
+
+type glbSettingsCdnPropertiesPtrType GlbSettingsCdnPropertiesArgs
+
+func GlbSettingsCdnPropertiesPtr(v *GlbSettingsCdnPropertiesArgs) GlbSettingsCdnPropertiesPtrInput {
+	return (*glbSettingsCdnPropertiesPtrType)(v)
+}
+
+func (*glbSettingsCdnPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GlbSettingsCdnProperties)(nil)).Elem()
+}
+
+func (i *glbSettingsCdnPropertiesPtrType) ToGlbSettingsCdnPropertiesPtrOutput() GlbSettingsCdnPropertiesPtrOutput {
+	return i.ToGlbSettingsCdnPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *glbSettingsCdnPropertiesPtrType) ToGlbSettingsCdnPropertiesPtrOutputWithContext(ctx context.Context) GlbSettingsCdnPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GlbSettingsCdnPropertiesPtrOutput)
+}
+
+// An object specifying CDN configurations for a Global load balancer.
+type GlbSettingsCdnPropertiesOutput struct{ *pulumi.OutputState }
+
+func (GlbSettingsCdnPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GlbSettingsCdnProperties)(nil)).Elem()
+}
+
+func (o GlbSettingsCdnPropertiesOutput) ToGlbSettingsCdnPropertiesOutput() GlbSettingsCdnPropertiesOutput {
+	return o
+}
+
+func (o GlbSettingsCdnPropertiesOutput) ToGlbSettingsCdnPropertiesOutputWithContext(ctx context.Context) GlbSettingsCdnPropertiesOutput {
+	return o
+}
+
+func (o GlbSettingsCdnPropertiesOutput) ToGlbSettingsCdnPropertiesPtrOutput() GlbSettingsCdnPropertiesPtrOutput {
+	return o.ToGlbSettingsCdnPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o GlbSettingsCdnPropertiesOutput) ToGlbSettingsCdnPropertiesPtrOutputWithContext(ctx context.Context) GlbSettingsCdnPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GlbSettingsCdnProperties) *GlbSettingsCdnProperties {
+		return &v
+	}).(GlbSettingsCdnPropertiesPtrOutput)
+}
+
+// A boolean flag to enable CDN caching.
+func (o GlbSettingsCdnPropertiesOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GlbSettingsCdnProperties) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type GlbSettingsCdnPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (GlbSettingsCdnPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GlbSettingsCdnProperties)(nil)).Elem()
+}
+
+func (o GlbSettingsCdnPropertiesPtrOutput) ToGlbSettingsCdnPropertiesPtrOutput() GlbSettingsCdnPropertiesPtrOutput {
+	return o
+}
+
+func (o GlbSettingsCdnPropertiesPtrOutput) ToGlbSettingsCdnPropertiesPtrOutputWithContext(ctx context.Context) GlbSettingsCdnPropertiesPtrOutput {
+	return o
+}
+
+func (o GlbSettingsCdnPropertiesPtrOutput) Elem() GlbSettingsCdnPropertiesOutput {
+	return o.ApplyT(func(v *GlbSettingsCdnProperties) GlbSettingsCdnProperties {
+		if v != nil {
+			return *v
+		}
+		var ret GlbSettingsCdnProperties
+		return ret
+	}).(GlbSettingsCdnPropertiesOutput)
+}
+
+// A boolean flag to enable CDN caching.
+func (o GlbSettingsCdnPropertiesPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GlbSettingsCdnProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 // An object specifying health check settings for the load balancer.
@@ -1014,6 +1488,10 @@ type LoadBalancerType struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer.
 	DisableLetsEncryptDnsRecords *bool `pulumi:"disableLetsEncryptDnsRecords"`
+	// An array of objects specifying the domain configurations for a Global load balancer.
+	Domains []Domains `pulumi:"domains"`
+	// An array containing the IDs of the Droplets assigned to the load balancer.
+	DropletIds []int `pulumi:"dropletIds"`
 	// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 	EnableBackendKeepalive *bool `pulumi:"enableBackendKeepalive"`
 	// A boolean value indicating whether PROXY Protocol is in use.
@@ -1022,20 +1500,27 @@ type LoadBalancerType struct {
 	Firewall *LbFirewall `pulumi:"firewall"`
 	// An array of objects specifying the forwarding rules for a load balancer.
 	ForwardingRules []ForwardingRule `pulumi:"forwardingRules"`
+	// An object specifying forwarding configurations for a Global load balancer.
+	GlbSettings *GlbSettings `pulumi:"glbSettings"`
 	// An object specifying health check settings for the load balancer.
 	HealthCheck *HealthCheck `pulumi:"healthCheck"`
 	// An integer value which configures the idle timeout for HTTP requests to the target droplets.
 	HttpIdleTimeoutSeconds *int `pulumi:"httpIdleTimeoutSeconds"`
 	// A unique ID that can be used to identify and reference a load balancer.
 	Id *string `pulumi:"id"`
-	// An attribute containing the public-facing IP address of the load balancer.
-	Ip *string `pulumi:"ip"`
+	// An attribute containing the public-facing IPv6 address of the load balancer.
+	Ipv6 *string `pulumi:"ipv6"`
 	// A human-readable name for a load balancer instance.
 	Name *string `pulumi:"name"`
+	// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+	Network *LoadBalancerBaseNetwork `pulumi:"network"`
+	// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+	NetworkStack *LoadBalancerBaseNetworkStack `pulumi:"networkStack"`
 	// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
 	ProjectId *string `pulumi:"projectId"`
 	// A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443.
-	RedirectHttpToHttps *bool `pulumi:"redirectHttpToHttps"`
+	RedirectHttpToHttps *bool                         `pulumi:"redirectHttpToHttps"`
+	Region              *LoadBalancerPropertiesRegion `pulumi:"region"`
 	// This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
 	// * `lb-small` = 1 node
 	// * `lb-medium` = 3 nodes
@@ -1049,8 +1534,16 @@ type LoadBalancerType struct {
 	Status *LoadBalancerBaseStatus `pulumi:"status"`
 	// An object specifying sticky sessions settings for the load balancer.
 	StickySessions *StickySessions `pulumi:"stickySessions"`
+	// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+	SubnetUuid *string `pulumi:"subnetUuid"`
 	// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
 	Tag *string `pulumi:"tag"`
+	// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+	TargetLoadBalancerIds []string `pulumi:"targetLoadBalancerIds"`
+	// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+	TlsCipherPolicy *LoadBalancerBaseTlsCipherPolicy `pulumi:"tlsCipherPolicy"`
+	// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+	Type *LoadBalancerBaseType `pulumi:"type"`
 	// A string specifying the UUID of the VPC to which the load balancer is assigned.
 	VpcUuid *string `pulumi:"vpcUuid"`
 }
@@ -1083,6 +1576,14 @@ func (val *LoadBalancerType) Defaults() *LoadBalancerType {
 		httpIdleTimeoutSeconds_ := 60
 		tmp.HttpIdleTimeoutSeconds = &httpIdleTimeoutSeconds_
 	}
+	if tmp.Network == nil {
+		network_ := LoadBalancerBaseNetwork("EXTERNAL")
+		tmp.Network = &network_
+	}
+	if tmp.NetworkStack == nil {
+		networkStack_ := LoadBalancerBaseNetworkStack("IPV4")
+		tmp.NetworkStack = &networkStack_
+	}
 	if tmp.RedirectHttpToHttps == nil {
 		redirectHttpToHttps_ := false
 		tmp.RedirectHttpToHttps = &redirectHttpToHttps_
@@ -1097,6 +1598,14 @@ func (val *LoadBalancerType) Defaults() *LoadBalancerType {
 	}
 	tmp.StickySessions = tmp.StickySessions.Defaults()
 
+	if tmp.TlsCipherPolicy == nil {
+		tlsCipherPolicy_ := LoadBalancerBaseTlsCipherPolicy("DEFAULT")
+		tmp.TlsCipherPolicy = &tlsCipherPolicy_
+	}
+	if tmp.Type == nil {
+		type_ := LoadBalancerBaseType("REGIONAL")
+		tmp.Type = &type_
+	}
 	return &tmp
 }
 
@@ -1129,6 +1638,16 @@ func (o LoadBalancerTypeOutput) DisableLetsEncryptDnsRecords() pulumi.BoolPtrOut
 	return o.ApplyT(func(v LoadBalancerType) *bool { return v.DisableLetsEncryptDnsRecords }).(pulumi.BoolPtrOutput)
 }
 
+// An array of objects specifying the domain configurations for a Global load balancer.
+func (o LoadBalancerTypeOutput) Domains() DomainsArrayOutput {
+	return o.ApplyT(func(v LoadBalancerType) []Domains { return v.Domains }).(DomainsArrayOutput)
+}
+
+// An array containing the IDs of the Droplets assigned to the load balancer.
+func (o LoadBalancerTypeOutput) DropletIds() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v LoadBalancerType) []int { return v.DropletIds }).(pulumi.IntArrayOutput)
+}
+
 // A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 func (o LoadBalancerTypeOutput) EnableBackendKeepalive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *bool { return v.EnableBackendKeepalive }).(pulumi.BoolPtrOutput)
@@ -1149,6 +1668,11 @@ func (o LoadBalancerTypeOutput) ForwardingRules() ForwardingRuleArrayOutput {
 	return o.ApplyT(func(v LoadBalancerType) []ForwardingRule { return v.ForwardingRules }).(ForwardingRuleArrayOutput)
 }
 
+// An object specifying forwarding configurations for a Global load balancer.
+func (o LoadBalancerTypeOutput) GlbSettings() GlbSettingsPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *GlbSettings { return v.GlbSettings }).(GlbSettingsPtrOutput)
+}
+
 // An object specifying health check settings for the load balancer.
 func (o LoadBalancerTypeOutput) HealthCheck() HealthCheckPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *HealthCheck { return v.HealthCheck }).(HealthCheckPtrOutput)
@@ -1164,14 +1688,24 @@ func (o LoadBalancerTypeOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// An attribute containing the public-facing IP address of the load balancer.
-func (o LoadBalancerTypeOutput) Ip() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LoadBalancerType) *string { return v.Ip }).(pulumi.StringPtrOutput)
+// An attribute containing the public-facing IPv6 address of the load balancer.
+func (o LoadBalancerTypeOutput) Ipv6() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *string { return v.Ipv6 }).(pulumi.StringPtrOutput)
 }
 
 // A human-readable name for a load balancer instance.
 func (o LoadBalancerTypeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+func (o LoadBalancerTypeOutput) Network() LoadBalancerBaseNetworkPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *LoadBalancerBaseNetwork { return v.Network }).(LoadBalancerBaseNetworkPtrOutput)
+}
+
+// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+func (o LoadBalancerTypeOutput) NetworkStack() LoadBalancerBaseNetworkStackPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *LoadBalancerBaseNetworkStack { return v.NetworkStack }).(LoadBalancerBaseNetworkStackPtrOutput)
 }
 
 // The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
@@ -1182,6 +1716,10 @@ func (o LoadBalancerTypeOutput) ProjectId() pulumi.StringPtrOutput {
 // A boolean value indicating whether HTTP requests to the load balancer on port 80 will be redirected to HTTPS on port 443.
 func (o LoadBalancerTypeOutput) RedirectHttpToHttps() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *bool { return v.RedirectHttpToHttps }).(pulumi.BoolPtrOutput)
+}
+
+func (o LoadBalancerTypeOutput) Region() LoadBalancerPropertiesRegionPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *LoadBalancerPropertiesRegion { return v.Region }).(LoadBalancerPropertiesRegionPtrOutput)
 }
 
 // This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
@@ -1209,9 +1747,29 @@ func (o LoadBalancerTypeOutput) StickySessions() StickySessionsPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *StickySessions { return v.StickySessions }).(StickySessionsPtrOutput)
 }
 
+// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+func (o LoadBalancerTypeOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *string { return v.SubnetUuid }).(pulumi.StringPtrOutput)
+}
+
 // The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
 func (o LoadBalancerTypeOutput) Tag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerType) *string { return v.Tag }).(pulumi.StringPtrOutput)
+}
+
+// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+func (o LoadBalancerTypeOutput) TargetLoadBalancerIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoadBalancerType) []string { return v.TargetLoadBalancerIds }).(pulumi.StringArrayOutput)
+}
+
+// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+func (o LoadBalancerTypeOutput) TlsCipherPolicy() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *LoadBalancerBaseTlsCipherPolicy { return v.TlsCipherPolicy }).(LoadBalancerBaseTlsCipherPolicyPtrOutput)
+}
+
+// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+func (o LoadBalancerTypeOutput) Type() LoadBalancerBaseTypePtrOutput {
+	return o.ApplyT(func(v LoadBalancerType) *LoadBalancerBaseType { return v.Type }).(LoadBalancerBaseTypePtrOutput)
 }
 
 // A string specifying the UUID of the VPC to which the load balancer is assigned.
@@ -1273,6 +1831,26 @@ func (o LoadBalancerTypePtrOutput) DisableLetsEncryptDnsRecords() pulumi.BoolPtr
 	}).(pulumi.BoolPtrOutput)
 }
 
+// An array of objects specifying the domain configurations for a Global load balancer.
+func (o LoadBalancerTypePtrOutput) Domains() DomainsArrayOutput {
+	return o.ApplyT(func(v *LoadBalancerType) []Domains {
+		if v == nil {
+			return nil
+		}
+		return v.Domains
+	}).(DomainsArrayOutput)
+}
+
+// An array containing the IDs of the Droplets assigned to the load balancer.
+func (o LoadBalancerTypePtrOutput) DropletIds() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *LoadBalancerType) []int {
+		if v == nil {
+			return nil
+		}
+		return v.DropletIds
+	}).(pulumi.IntArrayOutput)
+}
+
 // A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 func (o LoadBalancerTypePtrOutput) EnableBackendKeepalive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerType) *bool {
@@ -1313,6 +1891,16 @@ func (o LoadBalancerTypePtrOutput) ForwardingRules() ForwardingRuleArrayOutput {
 	}).(ForwardingRuleArrayOutput)
 }
 
+// An object specifying forwarding configurations for a Global load balancer.
+func (o LoadBalancerTypePtrOutput) GlbSettings() GlbSettingsPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *GlbSettings {
+		if v == nil {
+			return nil
+		}
+		return v.GlbSettings
+	}).(GlbSettingsPtrOutput)
+}
+
 // An object specifying health check settings for the load balancer.
 func (o LoadBalancerTypePtrOutput) HealthCheck() HealthCheckPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerType) *HealthCheck {
@@ -1343,13 +1931,13 @@ func (o LoadBalancerTypePtrOutput) Id() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An attribute containing the public-facing IP address of the load balancer.
-func (o LoadBalancerTypePtrOutput) Ip() pulumi.StringPtrOutput {
+// An attribute containing the public-facing IPv6 address of the load balancer.
+func (o LoadBalancerTypePtrOutput) Ipv6() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerType) *string {
 		if v == nil {
 			return nil
 		}
-		return v.Ip
+		return v.Ipv6
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -1361,6 +1949,26 @@ func (o LoadBalancerTypePtrOutput) Name() pulumi.StringPtrOutput {
 		}
 		return v.Name
 	}).(pulumi.StringPtrOutput)
+}
+
+// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+func (o LoadBalancerTypePtrOutput) Network() LoadBalancerBaseNetworkPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *LoadBalancerBaseNetwork {
+		if v == nil {
+			return nil
+		}
+		return v.Network
+	}).(LoadBalancerBaseNetworkPtrOutput)
+}
+
+// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+func (o LoadBalancerTypePtrOutput) NetworkStack() LoadBalancerBaseNetworkStackPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *LoadBalancerBaseNetworkStack {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkStack
+	}).(LoadBalancerBaseNetworkStackPtrOutput)
 }
 
 // The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
@@ -1381,6 +1989,15 @@ func (o LoadBalancerTypePtrOutput) RedirectHttpToHttps() pulumi.BoolPtrOutput {
 		}
 		return v.RedirectHttpToHttps
 	}).(pulumi.BoolPtrOutput)
+}
+
+func (o LoadBalancerTypePtrOutput) Region() LoadBalancerPropertiesRegionPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *LoadBalancerPropertiesRegion {
+		if v == nil {
+			return nil
+		}
+		return v.Region
+	}).(LoadBalancerPropertiesRegionPtrOutput)
 }
 
 // This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available load balancer size now equates to the load balancer having a set number of nodes.
@@ -1428,6 +2045,16 @@ func (o LoadBalancerTypePtrOutput) StickySessions() StickySessionsPtrOutput {
 	}).(StickySessionsPtrOutput)
 }
 
+// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+func (o LoadBalancerTypePtrOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetUuid
+	}).(pulumi.StringPtrOutput)
+}
+
 // The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
 func (o LoadBalancerTypePtrOutput) Tag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerType) *string {
@@ -1436,6 +2063,36 @@ func (o LoadBalancerTypePtrOutput) Tag() pulumi.StringPtrOutput {
 		}
 		return v.Tag
 	}).(pulumi.StringPtrOutput)
+}
+
+// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+func (o LoadBalancerTypePtrOutput) TargetLoadBalancerIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancerType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetLoadBalancerIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+func (o LoadBalancerTypePtrOutput) TlsCipherPolicy() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *LoadBalancerBaseTlsCipherPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.TlsCipherPolicy
+	}).(LoadBalancerBaseTlsCipherPolicyPtrOutput)
+}
+
+// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+func (o LoadBalancerTypePtrOutput) Type() LoadBalancerBaseTypePtrOutput {
+	return o.ApplyT(func(v *LoadBalancerType) *LoadBalancerBaseType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(LoadBalancerBaseTypePtrOutput)
 }
 
 // A string specifying the UUID of the VPC to which the load balancer is assigned.
@@ -1755,10 +2412,263 @@ type LoadBalancerPropertiesRegion struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
+}
+
+type LoadBalancerPropertiesRegionOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPropertiesRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPropertiesRegion)(nil)).Elem()
+}
+
+func (o LoadBalancerPropertiesRegionOutput) ToLoadBalancerPropertiesRegionOutput() LoadBalancerPropertiesRegionOutput {
+	return o
+}
+
+func (o LoadBalancerPropertiesRegionOutput) ToLoadBalancerPropertiesRegionOutputWithContext(ctx context.Context) LoadBalancerPropertiesRegionOutput {
+	return o
+}
+
+// This is a boolean value that represents whether new Droplets can be created in this region.
+func (o LoadBalancerPropertiesRegionOutput) Available() pulumi.BoolOutput {
+	return o.ApplyT(func(v LoadBalancerPropertiesRegion) bool { return v.Available }).(pulumi.BoolOutput)
+}
+
+// This attribute is set to an array which contains features available in this region
+func (o LoadBalancerPropertiesRegionOutput) Features() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoadBalancerPropertiesRegion) []string { return v.Features }).(pulumi.StringArrayOutput)
+}
+
+// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
+func (o LoadBalancerPropertiesRegionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerPropertiesRegion) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
+func (o LoadBalancerPropertiesRegionOutput) Sizes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoadBalancerPropertiesRegion) []string { return v.Sizes }).(pulumi.StringArrayOutput)
+}
+
+// A human-readable string that is used as a unique identifier for each region.
+func (o LoadBalancerPropertiesRegionOutput) Slug() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadBalancerPropertiesRegion) string { return v.Slug }).(pulumi.StringOutput)
+}
+
+type LoadBalancerPropertiesRegionPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPropertiesRegionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerPropertiesRegion)(nil)).Elem()
+}
+
+func (o LoadBalancerPropertiesRegionPtrOutput) ToLoadBalancerPropertiesRegionPtrOutput() LoadBalancerPropertiesRegionPtrOutput {
+	return o
+}
+
+func (o LoadBalancerPropertiesRegionPtrOutput) ToLoadBalancerPropertiesRegionPtrOutputWithContext(ctx context.Context) LoadBalancerPropertiesRegionPtrOutput {
+	return o
+}
+
+func (o LoadBalancerPropertiesRegionPtrOutput) Elem() LoadBalancerPropertiesRegionOutput {
+	return o.ApplyT(func(v *LoadBalancerPropertiesRegion) LoadBalancerPropertiesRegion {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerPropertiesRegion
+		return ret
+	}).(LoadBalancerPropertiesRegionOutput)
+}
+
+// This is a boolean value that represents whether new Droplets can be created in this region.
+func (o LoadBalancerPropertiesRegionPtrOutput) Available() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerPropertiesRegion) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Available
+	}).(pulumi.BoolPtrOutput)
+}
+
+// This attribute is set to an array which contains features available in this region
+func (o LoadBalancerPropertiesRegionPtrOutput) Features() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancerPropertiesRegion) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Features
+	}).(pulumi.StringArrayOutput)
+}
+
+// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
+func (o LoadBalancerPropertiesRegionPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerPropertiesRegion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
+func (o LoadBalancerPropertiesRegionPtrOutput) Sizes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancerPropertiesRegion) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sizes
+	}).(pulumi.StringArrayOutput)
+}
+
+// A human-readable string that is used as a unique identifier for each region.
+func (o LoadBalancerPropertiesRegionPtrOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerPropertiesRegion) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Slug
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for the API request.
+type LoadBalancerPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// LoadBalancerPutQueryParamsInput is an input type that accepts LoadBalancerPutQueryParamsArgs and LoadBalancerPutQueryParamsOutput values.
+// You can construct a concrete instance of `LoadBalancerPutQueryParamsInput` via:
+//
+//	LoadBalancerPutQueryParamsArgs{...}
+type LoadBalancerPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToLoadBalancerPutQueryParamsOutput() LoadBalancerPutQueryParamsOutput
+	ToLoadBalancerPutQueryParamsOutputWithContext(context.Context) LoadBalancerPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type LoadBalancerPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (LoadBalancerPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPutQueryParams)(nil)).Elem()
+}
+
+func (i LoadBalancerPutQueryParamsArgs) ToLoadBalancerPutQueryParamsOutput() LoadBalancerPutQueryParamsOutput {
+	return i.ToLoadBalancerPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerPutQueryParamsArgs) ToLoadBalancerPutQueryParamsOutputWithContext(ctx context.Context) LoadBalancerPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPutQueryParamsOutput)
+}
+
+func (i LoadBalancerPutQueryParamsArgs) ToLoadBalancerPutQueryParamsPtrOutput() LoadBalancerPutQueryParamsPtrOutput {
+	return i.ToLoadBalancerPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerPutQueryParamsArgs) ToLoadBalancerPutQueryParamsPtrOutputWithContext(ctx context.Context) LoadBalancerPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPutQueryParamsOutput).ToLoadBalancerPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// LoadBalancerPutQueryParamsPtrInput is an input type that accepts LoadBalancerPutQueryParamsArgs, LoadBalancerPutQueryParamsPtr and LoadBalancerPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `LoadBalancerPutQueryParamsPtrInput` via:
+//
+//	        LoadBalancerPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoadBalancerPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerPutQueryParamsPtrOutput() LoadBalancerPutQueryParamsPtrOutput
+	ToLoadBalancerPutQueryParamsPtrOutputWithContext(context.Context) LoadBalancerPutQueryParamsPtrOutput
+}
+
+type loadBalancerPutQueryParamsPtrType LoadBalancerPutQueryParamsArgs
+
+func LoadBalancerPutQueryParamsPtr(v *LoadBalancerPutQueryParamsArgs) LoadBalancerPutQueryParamsPtrInput {
+	return (*loadBalancerPutQueryParamsPtrType)(v)
+}
+
+func (*loadBalancerPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerPutQueryParams)(nil)).Elem()
+}
+
+func (i *loadBalancerPutQueryParamsPtrType) ToLoadBalancerPutQueryParamsPtrOutput() LoadBalancerPutQueryParamsPtrOutput {
+	return i.ToLoadBalancerPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *loadBalancerPutQueryParamsPtrType) ToLoadBalancerPutQueryParamsPtrOutputWithContext(ctx context.Context) LoadBalancerPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type LoadBalancerPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerPutQueryParams)(nil)).Elem()
+}
+
+func (o LoadBalancerPutQueryParamsOutput) ToLoadBalancerPutQueryParamsOutput() LoadBalancerPutQueryParamsOutput {
+	return o
+}
+
+func (o LoadBalancerPutQueryParamsOutput) ToLoadBalancerPutQueryParamsOutputWithContext(ctx context.Context) LoadBalancerPutQueryParamsOutput {
+	return o
+}
+
+func (o LoadBalancerPutQueryParamsOutput) ToLoadBalancerPutQueryParamsPtrOutput() LoadBalancerPutQueryParamsPtrOutput {
+	return o.ToLoadBalancerPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerPutQueryParamsOutput) ToLoadBalancerPutQueryParamsPtrOutputWithContext(ctx context.Context) LoadBalancerPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerPutQueryParams) *LoadBalancerPutQueryParams {
+		return &v
+	}).(LoadBalancerPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o LoadBalancerPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LoadBalancerPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type LoadBalancerPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerPutQueryParams)(nil)).Elem()
+}
+
+func (o LoadBalancerPutQueryParamsPtrOutput) ToLoadBalancerPutQueryParamsPtrOutput() LoadBalancerPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o LoadBalancerPutQueryParamsPtrOutput) ToLoadBalancerPutQueryParamsPtrOutputWithContext(ctx context.Context) LoadBalancerPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o LoadBalancerPutQueryParamsPtrOutput) Elem() LoadBalancerPutQueryParamsOutput {
+	return o.ApplyT(func(v *LoadBalancerPutQueryParams) LoadBalancerPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerPutQueryParams
+		return ret
+	}).(LoadBalancerPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o LoadBalancerPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *LoadBalancerPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 // Query params for each of the operations of the resource.
@@ -1767,6 +2677,8 @@ type LoadBalancerQueryParams struct {
 	Create *LoadBalancerCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *LoadBalancerDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *LoadBalancerPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *LoadBalancerReadQueryParams `pulumi:"read"`
 }
@@ -1788,6 +2700,8 @@ type LoadBalancerQueryParamsArgs struct {
 	Create LoadBalancerCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete LoadBalancerDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put LoadBalancerPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read LoadBalancerReadQueryParamsPtrInput `pulumi:"read"`
 }
@@ -1880,6 +2794,11 @@ func (o LoadBalancerQueryParamsOutput) Delete() LoadBalancerDeleteQueryParamsPtr
 	return o.ApplyT(func(v LoadBalancerQueryParams) *LoadBalancerDeleteQueryParams { return v.Delete }).(LoadBalancerDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o LoadBalancerQueryParamsOutput) Put() LoadBalancerPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v LoadBalancerQueryParams) *LoadBalancerPutQueryParams { return v.Put }).(LoadBalancerPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o LoadBalancerQueryParamsOutput) Read() LoadBalancerReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v LoadBalancerQueryParams) *LoadBalancerReadQueryParams { return v.Read }).(LoadBalancerReadQueryParamsPtrOutput)
@@ -1927,6 +2846,16 @@ func (o LoadBalancerQueryParamsPtrOutput) Delete() LoadBalancerDeleteQueryParams
 		}
 		return v.Delete
 	}).(LoadBalancerDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o LoadBalancerQueryParamsPtrOutput) Put() LoadBalancerPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerQueryParams) *LoadBalancerPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(LoadBalancerPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -3340,10 +4269,16 @@ func (o StickySessionsPtrOutput) Type() StickySessionsTypePtrOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DomainsInput)(nil)).Elem(), DomainsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DomainsArrayInput)(nil)).Elem(), DomainsArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ForwardingRuleInput)(nil)).Elem(), ForwardingRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ForwardingRuleArrayInput)(nil)).Elem(), ForwardingRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerQueryParamsInput)(nil)).Elem(), GetLoadBalancerQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancerQueryParamsPtrInput)(nil)).Elem(), GetLoadBalancerQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GlbSettingsInput)(nil)).Elem(), GlbSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GlbSettingsPtrInput)(nil)).Elem(), GlbSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GlbSettingsCdnPropertiesInput)(nil)).Elem(), GlbSettingsCdnPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GlbSettingsCdnPropertiesPtrInput)(nil)).Elem(), GlbSettingsCdnPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckInput)(nil)).Elem(), HealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckPtrInput)(nil)).Elem(), HealthCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LbFirewallInput)(nil)).Elem(), LbFirewallArgs{})
@@ -3354,6 +4289,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerCreateQueryParamsPtrInput)(nil)).Elem(), LoadBalancerCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerDeleteQueryParamsInput)(nil)).Elem(), LoadBalancerDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerDeleteQueryParamsPtrInput)(nil)).Elem(), LoadBalancerDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPutQueryParamsInput)(nil)).Elem(), LoadBalancerPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerPutQueryParamsPtrInput)(nil)).Elem(), LoadBalancerPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerQueryParamsInput)(nil)).Elem(), LoadBalancerQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerQueryParamsPtrInput)(nil)).Elem(), LoadBalancerQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerReadQueryParamsInput)(nil)).Elem(), LoadBalancerReadQueryParamsArgs{})
@@ -3372,10 +4309,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancersForwardingRuleQueryParamsPtrInput)(nil)).Elem(), LoadBalancersForwardingRuleQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StickySessionsInput)(nil)).Elem(), StickySessionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StickySessionsPtrInput)(nil)).Elem(), StickySessionsArgs{})
+	pulumi.RegisterOutputType(DomainsOutput{})
+	pulumi.RegisterOutputType(DomainsArrayOutput{})
 	pulumi.RegisterOutputType(ForwardingRuleOutput{})
 	pulumi.RegisterOutputType(ForwardingRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancerQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancerQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GlbSettingsOutput{})
+	pulumi.RegisterOutputType(GlbSettingsPtrOutput{})
+	pulumi.RegisterOutputType(GlbSettingsCdnPropertiesOutput{})
+	pulumi.RegisterOutputType(GlbSettingsCdnPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(HealthCheckOutput{})
 	pulumi.RegisterOutputType(HealthCheckPtrOutput{})
 	pulumi.RegisterOutputType(LbFirewallOutput{})
@@ -3389,6 +4332,10 @@ func init() {
 	pulumi.RegisterOutputType(LoadBalancerCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerDeleteQueryParamsOutput{})
 	pulumi.RegisterOutputType(LoadBalancerDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPropertiesRegionOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPropertiesRegionPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(LoadBalancerPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerQueryParamsOutput{})
 	pulumi.RegisterOutputType(LoadBalancerQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerReadQueryParamsOutput{})

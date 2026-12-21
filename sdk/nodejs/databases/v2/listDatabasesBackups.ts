@@ -27,7 +27,13 @@ export interface ListDatabasesBackupsArgs {
 }
 
 export interface ListDatabasesBackupsResult {
+    /**
+     * If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden.
+     * **Note**: This attribute is not available for PostgreSQL and MySQL Advanced Edition clusters.
+     */
+    readonly backupProgress?: string;
     readonly backups: outputs.databases.v2.Backup[];
+    readonly scheduledBackupTime?: outputs.databases.v2.ListDatabasesBackupsPropertiesScheduledBackupTimeProperties;
 }
 export function listDatabasesBackupsOutput(args: ListDatabasesBackupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListDatabasesBackupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

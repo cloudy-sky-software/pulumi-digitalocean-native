@@ -49,13 +49,14 @@ export class DatabasesReplica extends pulumi.CustomResource {
      * A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
      */
     declare public readonly createdAt: pulumi.Output<string | undefined>;
+    declare public readonly doSettings: pulumi.Output<outputs.databases.v2.DatabaseReplicaDoSettings | undefined>;
     /**
      * The name to give the read-only replicating
      */
     declare public readonly name: pulumi.Output<string>;
     declare public readonly privateConnection: pulumi.Output<outputs.databases.v2.DatabaseReplicaPrivateConnection | undefined>;
     /**
-     * A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+     * A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
      */
     declare public readonly privateNetworkUuid: pulumi.Output<string | undefined>;
     /**
@@ -66,7 +67,7 @@ export class DatabasesReplica extends pulumi.CustomResource {
      * A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be placed in the same region as the cluster.
      */
     declare public readonly region: pulumi.Output<string | undefined>;
-    declare public /*out*/ readonly replica: pulumi.Output<outputs.databases.v2.DatabaseReplica | undefined>;
+    declare public /*out*/ readonly replica: pulumi.Output<outputs.databases.v2.DatabaseReplicaRead | undefined>;
     /**
      * A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
      */
@@ -76,7 +77,11 @@ export class DatabasesReplica extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<enums.databases.v2.DatabaseReplicaStatus | undefined>;
     /**
-     * A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+     */
+    declare public readonly storageSizeMib: pulumi.Output<number | undefined>;
+    /**
+     * A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
 
@@ -97,6 +102,7 @@ export class DatabasesReplica extends pulumi.CustomResource {
             resourceInputs["connection"] = args?.connection;
             resourceInputs["createdAt"] = args?.createdAt;
             resourceInputs["databaseClusterUuid"] = args?.databaseClusterUuid;
+            resourceInputs["doSettings"] = args?.doSettings;
             resourceInputs["name"] = args?.name;
             resourceInputs["privateConnection"] = args?.privateConnection;
             resourceInputs["privateNetworkUuid"] = args?.privateNetworkUuid;
@@ -104,11 +110,13 @@ export class DatabasesReplica extends pulumi.CustomResource {
             resourceInputs["region"] = args?.region;
             resourceInputs["size"] = args?.size;
             resourceInputs["status"] = args?.status;
+            resourceInputs["storageSizeMib"] = args?.storageSizeMib;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["replica"] = undefined /*out*/;
         } else {
             resourceInputs["connection"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
+            resourceInputs["doSettings"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["privateConnection"] = undefined /*out*/;
             resourceInputs["privateNetworkUuid"] = undefined /*out*/;
@@ -117,6 +125,7 @@ export class DatabasesReplica extends pulumi.CustomResource {
             resourceInputs["replica"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
+            resourceInputs["storageSizeMib"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -137,13 +146,14 @@ export interface DatabasesReplicaArgs {
      * A unique identifier for a database cluster.
      */
     databaseClusterUuid?: pulumi.Input<string | undefined>;
+    doSettings?: pulumi.Input<inputs.databases.v2.DatabaseReplicaDoSettingsArgs | undefined>;
     /**
      * The name to give the read-only replicating
      */
     name: pulumi.Input<string>;
     privateConnection?: pulumi.Input<inputs.databases.v2.DatabaseReplicaPrivateConnectionArgs | undefined>;
     /**
-     * A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+     * A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
      */
     privateNetworkUuid?: pulumi.Input<string | undefined>;
     /**
@@ -163,7 +173,11 @@ export interface DatabasesReplicaArgs {
      */
     status?: pulumi.Input<enums.databases.v2.DatabaseReplicaStatus | undefined>;
     /**
-     * A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+     * Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+     */
+    storageSizeMib?: pulumi.Input<number | undefined>;
+    /**
+     * A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

@@ -28,6 +28,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
             set => _additionalParams = value;
         }
 
+        [Input("deploymentTypes")]
+        private List<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.ListAppsDeploymentsQueryParamsDeploymentTypesItem>? _deploymentTypes;
+
+        /// <summary>
+        /// Optional. Filter deployments by deployment_type
+        ///   - MANUAL: manual deployment
+        ///   - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository
+        ///   - MAINTENANCE: deployment for maintenance purposes
+        ///   - MANUAL_ROLLBACK: manual revert to a previous deployment
+        ///   - AUTO_ROLLBACK: automatic revert to a previous deployment
+        ///   - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
+        ///   - AUTOSCALED: deployment that has been autoscaled
+        /// </summary>
+        public List<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.ListAppsDeploymentsQueryParamsDeploymentTypesItem> DeploymentTypes
+        {
+            get => _deploymentTypes ?? (_deploymentTypes = new List<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.ListAppsDeploymentsQueryParamsDeploymentTypesItem>());
+            set => _deploymentTypes = value;
+        }
+
         /// <summary>
         /// Which 'page' of paginated results to return.
         /// </summary>

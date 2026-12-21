@@ -24,6 +24,8 @@ __all__ = [
     'FirewallPropertiesPendingChangesItemPropertiesArgsDict',
     'FirewallPropertiesTagsArgs',
     'FirewallPropertiesTagsArgsDict',
+    'FirewallPutQueryParamsArgs',
+    'FirewallPutQueryParamsArgsDict',
     'FirewallQueryParamsArgs',
     'FirewallQueryParamsArgsDict',
     'FirewallReadQueryParamsArgs',
@@ -179,6 +181,40 @@ class FirewallPropertiesTagsArgs:
         pass
 
 
+class FirewallPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class FirewallPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class FirewallQueryParamsArgsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
@@ -191,6 +227,10 @@ class FirewallQueryParamsArgsDict(TypedDict):
     """
     Query params for the delete operation.
     """
+    put: NotRequired[pulumi.Input[Optional['FirewallPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
     read: NotRequired[pulumi.Input[Optional['FirewallReadQueryParamsArgsDict']]]
     """
     Query params for the read operation.
@@ -201,18 +241,22 @@ class FirewallQueryParamsArgs:
     def __init__(__self__, *,
                  create: pulumi.Input[Optional['FirewallCreateQueryParamsArgs']] = None,
                  delete: pulumi.Input[Optional['FirewallDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['FirewallPutQueryParamsArgs']] = None,
                  read: pulumi.Input[Optional['FirewallReadQueryParamsArgs']] = None):
         """
         Query params for each of the operations of the resource.
 
         :param pulumi.Input['FirewallCreateQueryParamsArgs'] create: Query params for the create operation.
         :param pulumi.Input['FirewallDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['FirewallPutQueryParamsArgs'] put: Query params for the put operation.
         :param pulumi.Input['FirewallReadQueryParamsArgs'] read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -239,6 +283,18 @@ class FirewallQueryParamsArgs:
     @delete.setter
     def delete(self, value: pulumi.Input[Optional['FirewallDeleteQueryParamsArgs']]):
         pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['FirewallPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['FirewallPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
 
     @_builtins.property
     @pulumi.getter
@@ -296,18 +352,28 @@ class FirewallRulesInboundRulesItemArgsDict(TypedDict):
     """
     The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     """
+    action: NotRequired[pulumi.Input[Optional['FirewallRuleBaseAction']]]
+    """
+    The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+    """
 
 @pulumi.input_type
 class FirewallRulesInboundRulesItemArgs:
     def __init__(__self__, *,
                  ports: pulumi.Input[_builtins.str],
-                 protocol: pulumi.Input['FirewallRuleBaseProtocol']):
+                 protocol: pulumi.Input['FirewallRuleBaseProtocol'],
+                 action: pulumi.Input[Optional['FirewallRuleBaseAction']] = None):
         """
         :param pulumi.Input[_builtins.str] ports: The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
         :param pulumi.Input['FirewallRuleBaseProtocol'] protocol: The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
+        :param pulumi.Input['FirewallRuleBaseAction'] action: The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
         """
         pulumi.set(__self__, "ports", ports)
         pulumi.set(__self__, "protocol", protocol)
+        if action is None:
+            action = 'allow'
+        if action is not None:
+            pulumi.set(__self__, "action", action)
 
     @_builtins.property
     @pulumi.getter
@@ -332,6 +398,18 @@ class FirewallRulesInboundRulesItemArgs:
     @protocol.setter
     def protocol(self, value: pulumi.Input['FirewallRuleBaseProtocol']):
         pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional['FirewallRuleBaseAction']]:
+        """
+        The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional['FirewallRuleBaseAction']]):
+        pulumi.set(self, "action", value)
 
 
 class FirewallRulesOutboundRulesItemArgsDict(TypedDict):
@@ -343,18 +421,28 @@ class FirewallRulesOutboundRulesItemArgsDict(TypedDict):
     """
     The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     """
+    action: NotRequired[pulumi.Input[Optional['FirewallRuleBaseAction']]]
+    """
+    The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+    """
 
 @pulumi.input_type
 class FirewallRulesOutboundRulesItemArgs:
     def __init__(__self__, *,
                  ports: pulumi.Input[_builtins.str],
-                 protocol: pulumi.Input['FirewallRuleBaseProtocol']):
+                 protocol: pulumi.Input['FirewallRuleBaseProtocol'],
+                 action: pulumi.Input[Optional['FirewallRuleBaseAction']] = None):
         """
         :param pulumi.Input[_builtins.str] ports: The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
         :param pulumi.Input['FirewallRuleBaseProtocol'] protocol: The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
+        :param pulumi.Input['FirewallRuleBaseAction'] action: The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
         """
         pulumi.set(__self__, "ports", ports)
         pulumi.set(__self__, "protocol", protocol)
+        if action is None:
+            action = 'allow'
+        if action is not None:
+            pulumi.set(__self__, "action", action)
 
     @_builtins.property
     @pulumi.getter
@@ -379,6 +467,18 @@ class FirewallRulesOutboundRulesItemArgs:
     @protocol.setter
     def protocol(self, value: pulumi.Input['FirewallRuleBaseProtocol']):
         pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[Optional['FirewallRuleBaseAction']]:
+        """
+        The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[Optional['FirewallRuleBaseAction']]):
+        pulumi.set(self, "action", value)
 
 
 class FirewallsAssignDropletCreateQueryParamsArgsDict(TypedDict):

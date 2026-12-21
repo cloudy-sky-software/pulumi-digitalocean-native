@@ -37,7 +37,7 @@ class ImagesCustomArgs:
         :param pulumi.Input[_builtins.str] name: The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
         :param pulumi.Input['ImagesCustomQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input['ImagesCustomPropertiesRegion'] region: The slug identifier for the region where the resource will initially be  available.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] url: A URL from which the custom Linux virtual machine image may be retrieved.  The image it points to must be in the raw, qcow2, vhdx, vdi, or vmdk format.  It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
         """
         if description is not None:
@@ -119,7 +119,7 @@ class ImagesCustomArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -164,7 +164,7 @@ class ImagesCustom(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
         :param pulumi.Input[Union['ImagesCustomQueryParamsArgs', 'ImagesCustomQueryParamsArgsDict', 'outputs.ImagesCustomQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input['ImagesCustomPropertiesRegion'] region: The slug identifier for the region where the resource will initially be  available.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] url: A URL from which the custom Linux virtual machine image may be retrieved.  The image it points to must be in the raw, qcow2, vhdx, vdi, or vmdk format.  It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
         """
         ...
@@ -302,7 +302,7 @@ class ImagesCustom(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 

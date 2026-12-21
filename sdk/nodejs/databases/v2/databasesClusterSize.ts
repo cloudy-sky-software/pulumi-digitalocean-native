@@ -56,6 +56,10 @@ export class DatabasesClusterSize extends pulumi.CustomResource {
      * A slug identifier representing desired the size of the nodes in the database cluster.
      */
     declare public readonly size: pulumi.Output<string>;
+    /**
+     * Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+     */
+    declare public readonly storageSizeMib: pulumi.Output<number | undefined>;
 
     /**
      * Create a DatabasesClusterSize resource with the given unique name, arguments, and options.
@@ -78,10 +82,12 @@ export class DatabasesClusterSize extends pulumi.CustomResource {
             resourceInputs["numNodes"] = args?.numNodes;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["size"] = args?.size;
+            resourceInputs["storageSizeMib"] = args?.storageSizeMib;
         } else {
             resourceInputs["numNodes"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
+            resourceInputs["storageSizeMib"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DatabasesClusterSize.__pulumiType, name, resourceInputs, opts);
@@ -108,4 +114,8 @@ export interface DatabasesClusterSizeArgs {
      * A slug identifier representing desired the size of the nodes in the database cluster.
      */
     size: pulumi.Input<string>;
+    /**
+     * Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+     */
+    storageSizeMib?: pulumi.Input<number | undefined>;
 }

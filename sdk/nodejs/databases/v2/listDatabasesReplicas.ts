@@ -27,7 +27,7 @@ export interface ListDatabasesReplicasArgs {
 }
 
 export interface ListDatabasesReplicasResult {
-    readonly replicas?: outputs.databases.v2.DatabaseReplica[];
+    readonly replicas?: outputs.databases.v2.DatabaseReplicaRead[];
 }
 export function listDatabasesReplicasOutput(args: ListDatabasesReplicasOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListDatabasesReplicasResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

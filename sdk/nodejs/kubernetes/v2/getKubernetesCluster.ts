@@ -27,7 +27,7 @@ export interface GetKubernetesClusterArgs {
 }
 
 export interface GetKubernetesClusterResult {
-    readonly kubernetesCluster?: outputs.kubernetes.v2.Cluster;
+    readonly kubernetesCluster?: outputs.kubernetes.v2.ClusterRead;
 }
 export function getKubernetesClusterOutput(args: GetKubernetesClusterOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetKubernetesClusterResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

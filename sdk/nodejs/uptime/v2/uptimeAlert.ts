@@ -60,7 +60,7 @@ export class UptimeAlert extends pulumi.CustomResource {
     /**
      * Period of time the threshold must be exceeded to trigger the alert.
      */
-    declare public readonly period: pulumi.Output<enums.uptime.v2.AlertUpdatablePeriod | undefined>;
+    declare public readonly period: pulumi.Output<enums.uptime.v2.AlertUpdatablePeriod>;
     /**
      * Query params to send with the API requests for this resource.
      */

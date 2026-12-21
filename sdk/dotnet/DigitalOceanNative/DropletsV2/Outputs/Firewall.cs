@@ -19,7 +19,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
         /// </summary>
         public readonly string? CreatedAt;
         /// <summary>
-        /// An array containing the IDs of the Droplets assigned to the firewall.
+        /// An array containing the IDs of the Droplets assigned to the firewall. &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
         /// </summary>
         public readonly ImmutableArray<int> DropletIds;
         /// <summary>

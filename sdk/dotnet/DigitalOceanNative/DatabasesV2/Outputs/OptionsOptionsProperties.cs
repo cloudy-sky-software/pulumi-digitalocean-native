@@ -14,25 +14,45 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
     [OutputType]
     public sealed class OptionsOptionsProperties
     {
+        public readonly Outputs.OptionsOptionsPropertiesAdvancedMysql? AdvancedMysql;
+        public readonly Outputs.OptionsOptionsPropertiesAdvancedPg? AdvancedPg;
+        public readonly Outputs.OptionsOptionsPropertiesKafka? Kafka;
         public readonly Outputs.OptionsOptionsPropertiesMongodb? Mongodb;
         public readonly Outputs.OptionsOptionsPropertiesMysql? Mysql;
+        public readonly Outputs.OptionsOptionsPropertiesOpensearch? Opensearch;
         public readonly Outputs.OptionsOptionsPropertiesPg? Pg;
         public readonly Outputs.OptionsOptionsPropertiesRedis? Redis;
+        public readonly Outputs.OptionsOptionsPropertiesValkey? Valkey;
 
         [OutputConstructor]
         private OptionsOptionsProperties(
+            Outputs.OptionsOptionsPropertiesAdvancedMysql? advancedMysql,
+
+            Outputs.OptionsOptionsPropertiesAdvancedPg? advancedPg,
+
+            Outputs.OptionsOptionsPropertiesKafka? kafka,
+
             Outputs.OptionsOptionsPropertiesMongodb? mongodb,
 
             Outputs.OptionsOptionsPropertiesMysql? mysql,
 
+            Outputs.OptionsOptionsPropertiesOpensearch? opensearch,
+
             Outputs.OptionsOptionsPropertiesPg? pg,
 
-            Outputs.OptionsOptionsPropertiesRedis? redis)
+            Outputs.OptionsOptionsPropertiesRedis? redis,
+
+            Outputs.OptionsOptionsPropertiesValkey? valkey)
         {
+            AdvancedMysql = advancedMysql;
+            AdvancedPg = advancedPg;
+            Kafka = kafka;
             Mongodb = mongodb;
             Mysql = mysql;
+            Opensearch = opensearch;
             Pg = pg;
             Redis = redis;
+            Valkey = valkey;
         }
     }
 }

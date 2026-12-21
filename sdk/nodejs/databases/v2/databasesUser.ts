@@ -44,13 +44,21 @@ export class DatabasesUser extends pulumi.CustomResource {
         return obj['__pulumiType'] === DatabasesUser.__pulumiType;
     }
 
+    /**
+     * Access certificate for TLS client authentication. (Kafka only)
+     */
+    declare public readonly accessCert: pulumi.Output<string | undefined>;
+    /**
+     * Access key for TLS client authentication. (Kafka only)
+     */
+    declare public readonly accessKey: pulumi.Output<string | undefined>;
     declare public readonly mysqlSettings: pulumi.Output<outputs.databases.v2.MysqlSettings | undefined>;
     /**
      * The name of a database user.
      */
     declare public readonly name: pulumi.Output<string | undefined>;
     /**
-     * A randomly generated password for the database user.
+     * A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
@@ -58,15 +66,18 @@ export class DatabasesUser extends pulumi.CustomResource {
      */
     declare public readonly queryParams: pulumi.Output<outputs.databases.v2.DatabasesUserQueryParams | undefined>;
     /**
+     * (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
      * For MongoDB clusters, set to `true` to create a read-only user.
      * This option is not currently supported for other database engines.
      */
     declare public readonly readonly: pulumi.Output<boolean | undefined>;
     /**
-     * A string representing the database user's role. The value will be either
-     * "primary" or "normal".
+     * A string representing the database user's role. For Valkey clusters, the
+     * value will be either "default" or "regular". For all other engines, the
+     * value will be either "primary" or "normal".
      */
     declare public readonly role: pulumi.Output<enums.databases.v2.DatabaseUserRole | undefined>;
+    declare public readonly settings: pulumi.Output<outputs.databases.v2.UserSettings | undefined>;
     declare public /*out*/ readonly user: pulumi.Output<outputs.databases.v2.DatabaseUser>;
 
     /**
@@ -83,6 +94,8 @@ export class DatabasesUser extends pulumi.CustomResource {
             if (args?.name === undefined && !opts.urn) {
                 throw new Error("Missing required property 'name'");
             }
+            resourceInputs["accessCert"] = args?.accessCert;
+            resourceInputs["accessKey"] = args?.accessKey;
             resourceInputs["databaseClusterUuid"] = args?.databaseClusterUuid;
             resourceInputs["mysqlSettings"] = args?.mysqlSettings;
             resourceInputs["name"] = args?.name;
@@ -90,14 +103,18 @@ export class DatabasesUser extends pulumi.CustomResource {
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["readonly"] = args?.readonly;
             resourceInputs["role"] = args?.role;
+            resourceInputs["settings"] = args?.settings;
             resourceInputs["user"] = undefined /*out*/;
         } else {
+            resourceInputs["accessCert"] = undefined /*out*/;
+            resourceInputs["accessKey"] = undefined /*out*/;
             resourceInputs["mysqlSettings"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["password"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["readonly"] = undefined /*out*/;
             resourceInputs["role"] = undefined /*out*/;
+            resourceInputs["settings"] = undefined /*out*/;
             resourceInputs["user"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -110,6 +127,14 @@ export class DatabasesUser extends pulumi.CustomResource {
  */
 export interface DatabasesUserArgs {
     /**
+     * Access certificate for TLS client authentication. (Kafka only)
+     */
+    accessCert?: pulumi.Input<string | undefined>;
+    /**
+     * Access key for TLS client authentication. (Kafka only)
+     */
+    accessKey?: pulumi.Input<string | undefined>;
+    /**
      * A unique identifier for a database cluster.
      */
     databaseClusterUuid?: pulumi.Input<string | undefined>;
@@ -119,7 +144,7 @@ export interface DatabasesUserArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * A randomly generated password for the database user.
+     * A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
      */
     password?: pulumi.Input<string | undefined>;
     /**
@@ -127,13 +152,16 @@ export interface DatabasesUserArgs {
      */
     queryParams?: pulumi.Input<inputs.databases.v2.DatabasesUserQueryParamsArgs | undefined>;
     /**
+     * (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
      * For MongoDB clusters, set to `true` to create a read-only user.
      * This option is not currently supported for other database engines.
      */
     readonly?: pulumi.Input<boolean | undefined>;
     /**
-     * A string representing the database user's role. The value will be either
-     * "primary" or "normal".
+     * A string representing the database user's role. For Valkey clusters, the
+     * value will be either "default" or "regular". For all other engines, the
+     * value will be either "primary" or "normal".
      */
     role?: pulumi.Input<enums.databases.v2.DatabaseUserRole | undefined>;
+    settings?: pulumi.Input<inputs.databases.v2.UserSettingsArgs | undefined>;
 }

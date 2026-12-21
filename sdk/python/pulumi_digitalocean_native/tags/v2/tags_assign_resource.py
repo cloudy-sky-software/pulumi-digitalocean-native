@@ -28,7 +28,11 @@ class TagsAssignResourceArgs:
         """
         The set of arguments for constructing a TagsAssignResource resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ResourcesItemPropertiesArgs']]] resources: An array of objects containing resource_id and resource_type  attributes.
+        :param pulumi.Input[Sequence[pulumi.Input['ResourcesItemPropertiesArgs']]] resources: An array of objects containing resource_id and resource_type
+               attributes.
+               
+               This response will only include resources that you are authorized to see.
+               For example, to see Droplets, include the `droplet:read` scope.
         :param pulumi.Input['TagsAssignResourceQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] tag_id: The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag.
         """
@@ -42,7 +46,11 @@ class TagsAssignResourceArgs:
     @pulumi.getter
     def resources(self) -> pulumi.Input[Sequence[pulumi.Input['ResourcesItemPropertiesArgs']]]:
         """
-        An array of objects containing resource_id and resource_type  attributes.
+        An array of objects containing resource_id and resource_type
+        attributes.
+
+        This response will only include resources that you are authorized to see.
+        For example, to see Droplets, include the `droplet:read` scope.
         """
         return pulumi.get(self, "resources")
 
@@ -91,7 +99,11 @@ class TagsAssignResource(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['TagsAssignResourceQueryParamsArgs', 'TagsAssignResourceQueryParamsArgsDict', 'outputs.TagsAssignResourceQueryParams']] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ResourcesItemPropertiesArgs', 'ResourcesItemPropertiesArgsDict', 'outputs.ResourcesItemProperties']]]] resources: An array of objects containing resource_id and resource_type  attributes.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ResourcesItemPropertiesArgs', 'ResourcesItemPropertiesArgsDict', 'outputs.ResourcesItemProperties']]]] resources: An array of objects containing resource_id and resource_type
+               attributes.
+               
+               This response will only include resources that you are authorized to see.
+               For example, to see Droplets, include the `droplet:read` scope.
         :param pulumi.Input[_builtins.str] tag_id: The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag.
         """
         ...
@@ -179,7 +191,11 @@ class TagsAssignResource(pulumi.CustomResource):
     @pulumi.getter
     def resources(self) -> pulumi.Output[Sequence['outputs.ResourcesItemProperties']]:
         """
-        An array of objects containing resource_id and resource_type  attributes.
+        An array of objects containing resource_id and resource_type
+        attributes.
+
+        This response will only include resources that you are authorized to see.
+        For example, to see Droplets, include the `droplet:read` scope.
         """
         return pulumi.get(self, "resources")
 

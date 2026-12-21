@@ -8,15 +8,27 @@ from enum import Enum
 
 __all__ = [
     'ActionStatus',
+    'AutoscalePoolDropletTemplateRegion',
+    'AutoscalePoolStatus',
+    'DiskInfoType',
     'DropletActionType',
+    'DropletBackupPolicyHour',
+    'DropletBackupPolicyPlan',
+    'DropletBackupPolicyWeekday',
     'DropletSnapshotPropertiesType',
     'DropletStatus',
     'FirewallPropertiesStatus',
+    'FirewallRuleBaseAction',
     'FirewallRuleBaseProtocol',
+    'HistoryReason',
+    'HistoryStatus',
     'ImageDistribution',
     'ImageRegionsItem',
     'ImageStatus',
     'ImageType',
+    'ListDropletsQueryParamsType',
+    'MemberHealthStatus',
+    'MemberStatus',
     'NetworkV4Type',
     'NetworkV6Type',
     'Type',
@@ -31,6 +43,47 @@ class ActionStatus(_builtins.str, Enum):
     IN_PROGRESS = "in-progress"
     COMPLETED = "completed"
     ERRORED = "errored"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:AutoscalePoolDropletTemplateRegion")
+class AutoscalePoolDropletTemplateRegion(_builtins.str, Enum):
+    """
+    The datacenter in which all of the Droplets will be created.
+    """
+    NYC1 = "nyc1"
+    NYC2 = "nyc2"
+    NYC3 = "nyc3"
+    AMS2 = "ams2"
+    AMS3 = "ams3"
+    SFO1 = "sfo1"
+    SFO2 = "sfo2"
+    SFO3 = "sfo3"
+    SGP1 = "sgp1"
+    LON1 = "lon1"
+    FRA1 = "fra1"
+    TOR1 = "tor1"
+    BLR1 = "blr1"
+    SYD1 = "syd1"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:AutoscalePoolStatus")
+class AutoscalePoolStatus(_builtins.str, Enum):
+    """
+    The current status of the autoscale pool.
+    """
+    ACTIVE = "active"
+    DELETING = "deleting"
+    ERROR = "error"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:DiskInfoType")
+class DiskInfoType(_builtins.str, Enum):
+    """
+    The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+    """
+    LOCAL = "local"
+    BOOT = "boot"
+    SCRATCH = "scratch"
 
 
 @pulumi.type_token("digitalocean-native:droplets/v2:DropletActionType")
@@ -53,6 +106,42 @@ class DropletActionType(_builtins.str, Enum):
     CHANGE_KERNEL = "change_kernel"
     ENABLE_IPV6 = "enable_ipv6"
     SNAPSHOT = "snapshot"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:DropletBackupPolicyHour")
+class DropletBackupPolicyHour(_builtins.int, Enum):
+    """
+    The hour of the day that the backup window will start.
+    """
+    ZERO = 0
+    FOUR = 4
+    EIGHT = 8
+    DROPLET_BACKUP_POLICY_HOUR_12 = 12
+    DROPLET_BACKUP_POLICY_HOUR_16 = 16
+    DROPLET_BACKUP_POLICY_HOUR_20 = 20
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:DropletBackupPolicyPlan")
+class DropletBackupPolicyPlan(_builtins.str, Enum):
+    """
+    The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+    """
+    DAILY = "daily"
+    WEEKLY = "weekly"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:DropletBackupPolicyWeekday")
+class DropletBackupPolicyWeekday(_builtins.str, Enum):
+    """
+    The day of the week on which the backup will occur.
+    """
+    SUN = "SUN"
+    MON = "MON"
+    TUE = "TUE"
+    WED = "WED"
+    THU = "THU"
+    FRI = "FRI"
+    SAT = "SAT"
 
 
 @pulumi.type_token("digitalocean-native:droplets/v2:DropletSnapshotPropertiesType")
@@ -85,6 +174,15 @@ class FirewallPropertiesStatus(_builtins.str, Enum):
     FAILED = "failed"
 
 
+@pulumi.type_token("digitalocean-native:droplets/v2:FirewallRuleBaseAction")
+class FirewallRuleBaseAction(_builtins.str, Enum):
+    """
+    The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+    """
+    ALLOW = "allow"
+    DENY = "deny"
+
+
 @pulumi.type_token("digitalocean-native:droplets/v2:FirewallRuleBaseProtocol")
 class FirewallRuleBaseProtocol(_builtins.str, Enum):
     """
@@ -93,6 +191,26 @@ class FirewallRuleBaseProtocol(_builtins.str, Enum):
     TCP = "tcp"
     UDP = "udp"
     ICMP = "icmp"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:HistoryReason")
+class HistoryReason(_builtins.str, Enum):
+    """
+    The reason for the scaling event.
+    """
+    CONFIGURATION_CHANGE = "CONFIGURATION_CHANGE"
+    SCALE_UP = "SCALE_UP"
+    SCALE_DOWN = "SCALE_DOWN"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:HistoryStatus")
+class HistoryStatus(_builtins.str, Enum):
+    """
+    The status of the scaling event.
+    """
+    IN_PROGRESS = "in_progress"
+    SUCCESS = "success"
+    ERROR = "error"
 
 
 @pulumi.type_token("digitalocean-native:droplets/v2:ImageDistribution")
@@ -134,6 +252,7 @@ class ImageRegionsItem(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:droplets/v2:ImageStatus")
@@ -159,6 +278,32 @@ class ImageType(_builtins.str, Enum):
     BACKUP = "backup"
     CUSTOM = "custom"
     ADMIN = "admin"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:ListDropletsQueryParamsType")
+class ListDropletsQueryParamsType(_builtins.str, Enum):
+    DROPLETS = "droplets"
+    GPUS = "gpus"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:MemberHealthStatus")
+class MemberHealthStatus(_builtins.str, Enum):
+    """
+    The health status of the Droplet.
+    """
+    HEALTHY = "healthy"
+    UNHEALTHY = "unhealthy"
+
+
+@pulumi.type_token("digitalocean-native:droplets/v2:MemberStatus")
+class MemberStatus(_builtins.str, Enum):
+    """
+    The power status of the Droplet.
+    """
+    PROVISIONING = "provisioning"
+    ACTIVE = "active"
+    DELETING = "deleting"
+    OFF = "off"
 
 
 @pulumi.type_token("digitalocean-native:droplets/v2:NetworkV4Type")

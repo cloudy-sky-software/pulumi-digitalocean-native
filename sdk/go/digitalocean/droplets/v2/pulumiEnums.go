@@ -102,6 +102,380 @@ func (o ActionStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context)
 	}).(pulumi.StringPtrOutput)
 }
 
+// The datacenter in which all of the Droplets will be created.
+type AutoscalePoolDropletTemplateRegion string
+
+const (
+	AutoscalePoolDropletTemplateRegionNyc1 = AutoscalePoolDropletTemplateRegion("nyc1")
+	AutoscalePoolDropletTemplateRegionNyc2 = AutoscalePoolDropletTemplateRegion("nyc2")
+	AutoscalePoolDropletTemplateRegionNyc3 = AutoscalePoolDropletTemplateRegion("nyc3")
+	AutoscalePoolDropletTemplateRegionAms2 = AutoscalePoolDropletTemplateRegion("ams2")
+	AutoscalePoolDropletTemplateRegionAms3 = AutoscalePoolDropletTemplateRegion("ams3")
+	AutoscalePoolDropletTemplateRegionSfo1 = AutoscalePoolDropletTemplateRegion("sfo1")
+	AutoscalePoolDropletTemplateRegionSfo2 = AutoscalePoolDropletTemplateRegion("sfo2")
+	AutoscalePoolDropletTemplateRegionSfo3 = AutoscalePoolDropletTemplateRegion("sfo3")
+	AutoscalePoolDropletTemplateRegionSgp1 = AutoscalePoolDropletTemplateRegion("sgp1")
+	AutoscalePoolDropletTemplateRegionLon1 = AutoscalePoolDropletTemplateRegion("lon1")
+	AutoscalePoolDropletTemplateRegionFra1 = AutoscalePoolDropletTemplateRegion("fra1")
+	AutoscalePoolDropletTemplateRegionTor1 = AutoscalePoolDropletTemplateRegion("tor1")
+	AutoscalePoolDropletTemplateRegionBlr1 = AutoscalePoolDropletTemplateRegion("blr1")
+	AutoscalePoolDropletTemplateRegionSyd1 = AutoscalePoolDropletTemplateRegion("syd1")
+)
+
+func (AutoscalePoolDropletTemplateRegion) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolDropletTemplateRegion)(nil)).Elem()
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToAutoscalePoolDropletTemplateRegionOutput() AutoscalePoolDropletTemplateRegionOutput {
+	return pulumi.ToOutput(e).(AutoscalePoolDropletTemplateRegionOutput)
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToAutoscalePoolDropletTemplateRegionOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateRegionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(AutoscalePoolDropletTemplateRegionOutput)
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToAutoscalePoolDropletTemplateRegionPtrOutput() AutoscalePoolDropletTemplateRegionPtrOutput {
+	return e.ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(context.Background())
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateRegionPtrOutput {
+	return AutoscalePoolDropletTemplateRegion(e).ToAutoscalePoolDropletTemplateRegionOutputWithContext(ctx).ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(ctx)
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e AutoscalePoolDropletTemplateRegion) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type AutoscalePoolDropletTemplateRegionOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolDropletTemplateRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolDropletTemplateRegion)(nil)).Elem()
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToAutoscalePoolDropletTemplateRegionOutput() AutoscalePoolDropletTemplateRegionOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToAutoscalePoolDropletTemplateRegionOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateRegionOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToAutoscalePoolDropletTemplateRegionPtrOutput() AutoscalePoolDropletTemplateRegionPtrOutput {
+	return o.ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateRegionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalePoolDropletTemplateRegion) *AutoscalePoolDropletTemplateRegion {
+		return &v
+	}).(AutoscalePoolDropletTemplateRegionPtrOutput)
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AutoscalePoolDropletTemplateRegion) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolDropletTemplateRegionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AutoscalePoolDropletTemplateRegion) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type AutoscalePoolDropletTemplateRegionPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolDropletTemplateRegionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalePoolDropletTemplateRegion)(nil)).Elem()
+}
+
+func (o AutoscalePoolDropletTemplateRegionPtrOutput) ToAutoscalePoolDropletTemplateRegionPtrOutput() AutoscalePoolDropletTemplateRegionPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplateRegionPtrOutput) ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateRegionPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplateRegionPtrOutput) Elem() AutoscalePoolDropletTemplateRegionOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplateRegion) AutoscalePoolDropletTemplateRegion {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalePoolDropletTemplateRegion
+		return ret
+	}).(AutoscalePoolDropletTemplateRegionOutput)
+}
+
+func (o AutoscalePoolDropletTemplateRegionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolDropletTemplateRegionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *AutoscalePoolDropletTemplateRegion) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// AutoscalePoolDropletTemplateRegionInput is an input type that accepts values of the AutoscalePoolDropletTemplateRegion enum
+// A concrete instance of `AutoscalePoolDropletTemplateRegionInput` can be one of the following:
+//
+//	AutoscalePoolDropletTemplateRegionNyc1
+//	AutoscalePoolDropletTemplateRegionNyc2
+//	AutoscalePoolDropletTemplateRegionNyc3
+//	AutoscalePoolDropletTemplateRegionAms2
+//	AutoscalePoolDropletTemplateRegionAms3
+//	AutoscalePoolDropletTemplateRegionSfo1
+//	AutoscalePoolDropletTemplateRegionSfo2
+//	AutoscalePoolDropletTemplateRegionSfo3
+//	AutoscalePoolDropletTemplateRegionSgp1
+//	AutoscalePoolDropletTemplateRegionLon1
+//	AutoscalePoolDropletTemplateRegionFra1
+//	AutoscalePoolDropletTemplateRegionTor1
+//	AutoscalePoolDropletTemplateRegionBlr1
+//	AutoscalePoolDropletTemplateRegionSyd1
+type AutoscalePoolDropletTemplateRegionInput interface {
+	pulumi.Input
+
+	ToAutoscalePoolDropletTemplateRegionOutput() AutoscalePoolDropletTemplateRegionOutput
+	ToAutoscalePoolDropletTemplateRegionOutputWithContext(context.Context) AutoscalePoolDropletTemplateRegionOutput
+}
+
+var autoscalePoolDropletTemplateRegionPtrType = reflect.TypeOf((**AutoscalePoolDropletTemplateRegion)(nil)).Elem()
+
+type AutoscalePoolDropletTemplateRegionPtrInput interface {
+	pulumi.Input
+
+	ToAutoscalePoolDropletTemplateRegionPtrOutput() AutoscalePoolDropletTemplateRegionPtrOutput
+	ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(context.Context) AutoscalePoolDropletTemplateRegionPtrOutput
+}
+
+type autoscalePoolDropletTemplateRegionPtr string
+
+func AutoscalePoolDropletTemplateRegionPtr(v string) AutoscalePoolDropletTemplateRegionPtrInput {
+	return (*autoscalePoolDropletTemplateRegionPtr)(&v)
+}
+
+func (*autoscalePoolDropletTemplateRegionPtr) ElementType() reflect.Type {
+	return autoscalePoolDropletTemplateRegionPtrType
+}
+
+func (in *autoscalePoolDropletTemplateRegionPtr) ToAutoscalePoolDropletTemplateRegionPtrOutput() AutoscalePoolDropletTemplateRegionPtrOutput {
+	return pulumi.ToOutput(in).(AutoscalePoolDropletTemplateRegionPtrOutput)
+}
+
+func (in *autoscalePoolDropletTemplateRegionPtr) ToAutoscalePoolDropletTemplateRegionPtrOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateRegionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(AutoscalePoolDropletTemplateRegionPtrOutput)
+}
+
+// The current status of the autoscale pool.
+type AutoscalePoolStatus string
+
+const (
+	AutoscalePoolStatusActive   = AutoscalePoolStatus("active")
+	AutoscalePoolStatusDeleting = AutoscalePoolStatus("deleting")
+	AutoscalePoolStatusError    = AutoscalePoolStatus("error")
+)
+
+type AutoscalePoolStatusOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolStatus)(nil)).Elem()
+}
+
+func (o AutoscalePoolStatusOutput) ToAutoscalePoolStatusOutput() AutoscalePoolStatusOutput {
+	return o
+}
+
+func (o AutoscalePoolStatusOutput) ToAutoscalePoolStatusOutputWithContext(ctx context.Context) AutoscalePoolStatusOutput {
+	return o
+}
+
+func (o AutoscalePoolStatusOutput) ToAutoscalePoolStatusPtrOutput() AutoscalePoolStatusPtrOutput {
+	return o.ToAutoscalePoolStatusPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolStatusOutput) ToAutoscalePoolStatusPtrOutputWithContext(ctx context.Context) AutoscalePoolStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalePoolStatus) *AutoscalePoolStatus {
+		return &v
+	}).(AutoscalePoolStatusPtrOutput)
+}
+
+func (o AutoscalePoolStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AutoscalePoolStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o AutoscalePoolStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AutoscalePoolStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type AutoscalePoolStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalePoolStatus)(nil)).Elem()
+}
+
+func (o AutoscalePoolStatusPtrOutput) ToAutoscalePoolStatusPtrOutput() AutoscalePoolStatusPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolStatusPtrOutput) ToAutoscalePoolStatusPtrOutputWithContext(ctx context.Context) AutoscalePoolStatusPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolStatusPtrOutput) Elem() AutoscalePoolStatusOutput {
+	return o.ApplyT(func(v *AutoscalePoolStatus) AutoscalePoolStatus {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalePoolStatus
+		return ret
+	}).(AutoscalePoolStatusOutput)
+}
+
+func (o AutoscalePoolStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalePoolStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *AutoscalePoolStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+type DiskInfoType string
+
+const (
+	DiskInfoTypeLocal   = DiskInfoType("local")
+	DiskInfoTypeBoot    = DiskInfoType("boot")
+	DiskInfoTypeScratch = DiskInfoType("scratch")
+)
+
+type DiskInfoTypeOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfoType)(nil)).Elem()
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypeOutput() DiskInfoTypeOutput {
+	return o
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypeOutputWithContext(ctx context.Context) DiskInfoTypeOutput {
+	return o
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypePtrOutput() DiskInfoTypePtrOutput {
+	return o.ToDiskInfoTypePtrOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypePtrOutputWithContext(ctx context.Context) DiskInfoTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DiskInfoType) *DiskInfoType {
+		return &v
+	}).(DiskInfoTypePtrOutput)
+}
+
+func (o DiskInfoTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DiskInfoType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DiskInfoTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DiskInfoType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DiskInfoTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskInfoType)(nil)).Elem()
+}
+
+func (o DiskInfoTypePtrOutput) ToDiskInfoTypePtrOutput() DiskInfoTypePtrOutput {
+	return o
+}
+
+func (o DiskInfoTypePtrOutput) ToDiskInfoTypePtrOutputWithContext(ctx context.Context) DiskInfoTypePtrOutput {
+	return o
+}
+
+func (o DiskInfoTypePtrOutput) Elem() DiskInfoTypeOutput {
+	return o.ApplyT(func(v *DiskInfoType) DiskInfoType {
+		if v != nil {
+			return *v
+		}
+		var ret DiskInfoType
+		return ret
+	}).(DiskInfoTypeOutput)
+}
+
+func (o DiskInfoTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DiskInfoType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // The type of action to initiate for the Droplet.
 type DropletActionType string
 
@@ -292,6 +666,522 @@ func (in *dropletActionTypePtr) ToDropletActionTypePtrOutput() DropletActionType
 
 func (in *dropletActionTypePtr) ToDropletActionTypePtrOutputWithContext(ctx context.Context) DropletActionTypePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(DropletActionTypePtrOutput)
+}
+
+// The hour of the day that the backup window will start.
+type DropletBackupPolicyHour int
+
+const (
+	DropletBackupPolicyHourZero  = DropletBackupPolicyHour(0)
+	DropletBackupPolicyHourFour  = DropletBackupPolicyHour(4)
+	DropletBackupPolicyHourEight = DropletBackupPolicyHour(8)
+	DropletBackupPolicyHour_12   = DropletBackupPolicyHour(12)
+	DropletBackupPolicyHour_16   = DropletBackupPolicyHour(16)
+	DropletBackupPolicyHour_20   = DropletBackupPolicyHour(20)
+)
+
+func (DropletBackupPolicyHour) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyHour)(nil)).Elem()
+}
+
+func (e DropletBackupPolicyHour) ToDropletBackupPolicyHourOutput() DropletBackupPolicyHourOutput {
+	return pulumi.ToOutput(e).(DropletBackupPolicyHourOutput)
+}
+
+func (e DropletBackupPolicyHour) ToDropletBackupPolicyHourOutputWithContext(ctx context.Context) DropletBackupPolicyHourOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(DropletBackupPolicyHourOutput)
+}
+
+func (e DropletBackupPolicyHour) ToDropletBackupPolicyHourPtrOutput() DropletBackupPolicyHourPtrOutput {
+	return e.ToDropletBackupPolicyHourPtrOutputWithContext(context.Background())
+}
+
+func (e DropletBackupPolicyHour) ToDropletBackupPolicyHourPtrOutputWithContext(ctx context.Context) DropletBackupPolicyHourPtrOutput {
+	return DropletBackupPolicyHour(e).ToDropletBackupPolicyHourOutputWithContext(ctx).ToDropletBackupPolicyHourPtrOutputWithContext(ctx)
+}
+
+func (e DropletBackupPolicyHour) ToIntOutput() pulumi.IntOutput {
+	return pulumi.ToOutput(pulumi.Int(e)).(pulumi.IntOutput)
+}
+
+func (e DropletBackupPolicyHour) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.Int(e)).(pulumi.IntOutput)
+}
+
+func (e DropletBackupPolicyHour) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return pulumi.Int(e).ToIntPtrOutputWithContext(context.Background())
+}
+
+func (e DropletBackupPolicyHour) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return pulumi.Int(e).ToIntOutputWithContext(ctx).ToIntPtrOutputWithContext(ctx)
+}
+
+type DropletBackupPolicyHourOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyHourOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyHour)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyHourOutput) ToDropletBackupPolicyHourOutput() DropletBackupPolicyHourOutput {
+	return o
+}
+
+func (o DropletBackupPolicyHourOutput) ToDropletBackupPolicyHourOutputWithContext(ctx context.Context) DropletBackupPolicyHourOutput {
+	return o
+}
+
+func (o DropletBackupPolicyHourOutput) ToDropletBackupPolicyHourPtrOutput() DropletBackupPolicyHourPtrOutput {
+	return o.ToDropletBackupPolicyHourPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyHourOutput) ToDropletBackupPolicyHourPtrOutputWithContext(ctx context.Context) DropletBackupPolicyHourPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DropletBackupPolicyHour) *DropletBackupPolicyHour {
+		return &v
+	}).(DropletBackupPolicyHourPtrOutput)
+}
+
+func (o DropletBackupPolicyHourOutput) ToIntOutput() pulumi.IntOutput {
+	return o.ToIntOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyHourOutput) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DropletBackupPolicyHour) int {
+		return int(e)
+	}).(pulumi.IntOutput)
+}
+
+func (o DropletBackupPolicyHourOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyHourOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DropletBackupPolicyHour) *int {
+		v := int(e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+type DropletBackupPolicyHourPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyHourPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletBackupPolicyHour)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyHourPtrOutput) ToDropletBackupPolicyHourPtrOutput() DropletBackupPolicyHourPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyHourPtrOutput) ToDropletBackupPolicyHourPtrOutputWithContext(ctx context.Context) DropletBackupPolicyHourPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyHourPtrOutput) Elem() DropletBackupPolicyHourOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyHour) DropletBackupPolicyHour {
+		if v != nil {
+			return *v
+		}
+		var ret DropletBackupPolicyHour
+		return ret
+	}).(DropletBackupPolicyHourOutput)
+}
+
+func (o DropletBackupPolicyHourPtrOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyHourPtrOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DropletBackupPolicyHour) *int {
+		if e == nil {
+			return nil
+		}
+		v := int(*e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+// DropletBackupPolicyHourInput is an input type that accepts values of the DropletBackupPolicyHour enum
+// A concrete instance of `DropletBackupPolicyHourInput` can be one of the following:
+//
+//	DropletBackupPolicyHourZero
+//	DropletBackupPolicyHourFour
+//	DropletBackupPolicyHourEight
+//	DropletBackupPolicyHour_12
+//	DropletBackupPolicyHour_16
+//	DropletBackupPolicyHour_20
+type DropletBackupPolicyHourInput interface {
+	pulumi.Input
+
+	ToDropletBackupPolicyHourOutput() DropletBackupPolicyHourOutput
+	ToDropletBackupPolicyHourOutputWithContext(context.Context) DropletBackupPolicyHourOutput
+}
+
+var dropletBackupPolicyHourPtrType = reflect.TypeOf((**DropletBackupPolicyHour)(nil)).Elem()
+
+type DropletBackupPolicyHourPtrInput interface {
+	pulumi.Input
+
+	ToDropletBackupPolicyHourPtrOutput() DropletBackupPolicyHourPtrOutput
+	ToDropletBackupPolicyHourPtrOutputWithContext(context.Context) DropletBackupPolicyHourPtrOutput
+}
+
+type dropletBackupPolicyHourPtr int
+
+func DropletBackupPolicyHourPtr(v int) DropletBackupPolicyHourPtrInput {
+	return (*dropletBackupPolicyHourPtr)(&v)
+}
+
+func (*dropletBackupPolicyHourPtr) ElementType() reflect.Type {
+	return dropletBackupPolicyHourPtrType
+}
+
+func (in *dropletBackupPolicyHourPtr) ToDropletBackupPolicyHourPtrOutput() DropletBackupPolicyHourPtrOutput {
+	return pulumi.ToOutput(in).(DropletBackupPolicyHourPtrOutput)
+}
+
+func (in *dropletBackupPolicyHourPtr) ToDropletBackupPolicyHourPtrOutputWithContext(ctx context.Context) DropletBackupPolicyHourPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+type DropletBackupPolicyPlan string
+
+const (
+	DropletBackupPolicyPlanDaily  = DropletBackupPolicyPlan("daily")
+	DropletBackupPolicyPlanWeekly = DropletBackupPolicyPlan("weekly")
+)
+
+func (DropletBackupPolicyPlan) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyPlan)(nil)).Elem()
+}
+
+func (e DropletBackupPolicyPlan) ToDropletBackupPolicyPlanOutput() DropletBackupPolicyPlanOutput {
+	return pulumi.ToOutput(e).(DropletBackupPolicyPlanOutput)
+}
+
+func (e DropletBackupPolicyPlan) ToDropletBackupPolicyPlanOutputWithContext(ctx context.Context) DropletBackupPolicyPlanOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(DropletBackupPolicyPlanOutput)
+}
+
+func (e DropletBackupPolicyPlan) ToDropletBackupPolicyPlanPtrOutput() DropletBackupPolicyPlanPtrOutput {
+	return e.ToDropletBackupPolicyPlanPtrOutputWithContext(context.Background())
+}
+
+func (e DropletBackupPolicyPlan) ToDropletBackupPolicyPlanPtrOutputWithContext(ctx context.Context) DropletBackupPolicyPlanPtrOutput {
+	return DropletBackupPolicyPlan(e).ToDropletBackupPolicyPlanOutputWithContext(ctx).ToDropletBackupPolicyPlanPtrOutputWithContext(ctx)
+}
+
+func (e DropletBackupPolicyPlan) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e DropletBackupPolicyPlan) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e DropletBackupPolicyPlan) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e DropletBackupPolicyPlan) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type DropletBackupPolicyPlanOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyPlanOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyPlan)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyPlanOutput) ToDropletBackupPolicyPlanOutput() DropletBackupPolicyPlanOutput {
+	return o
+}
+
+func (o DropletBackupPolicyPlanOutput) ToDropletBackupPolicyPlanOutputWithContext(ctx context.Context) DropletBackupPolicyPlanOutput {
+	return o
+}
+
+func (o DropletBackupPolicyPlanOutput) ToDropletBackupPolicyPlanPtrOutput() DropletBackupPolicyPlanPtrOutput {
+	return o.ToDropletBackupPolicyPlanPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyPlanOutput) ToDropletBackupPolicyPlanPtrOutputWithContext(ctx context.Context) DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DropletBackupPolicyPlan) *DropletBackupPolicyPlan {
+		return &v
+	}).(DropletBackupPolicyPlanPtrOutput)
+}
+
+func (o DropletBackupPolicyPlanOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyPlanOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DropletBackupPolicyPlan) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DropletBackupPolicyPlanOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyPlanOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DropletBackupPolicyPlan) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DropletBackupPolicyPlanPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyPlanPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletBackupPolicyPlan)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyPlanPtrOutput) ToDropletBackupPolicyPlanPtrOutput() DropletBackupPolicyPlanPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyPlanPtrOutput) ToDropletBackupPolicyPlanPtrOutputWithContext(ctx context.Context) DropletBackupPolicyPlanPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyPlanPtrOutput) Elem() DropletBackupPolicyPlanOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyPlan) DropletBackupPolicyPlan {
+		if v != nil {
+			return *v
+		}
+		var ret DropletBackupPolicyPlan
+		return ret
+	}).(DropletBackupPolicyPlanOutput)
+}
+
+func (o DropletBackupPolicyPlanPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyPlanPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DropletBackupPolicyPlan) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// DropletBackupPolicyPlanInput is an input type that accepts values of the DropletBackupPolicyPlan enum
+// A concrete instance of `DropletBackupPolicyPlanInput` can be one of the following:
+//
+//	DropletBackupPolicyPlanDaily
+//	DropletBackupPolicyPlanWeekly
+type DropletBackupPolicyPlanInput interface {
+	pulumi.Input
+
+	ToDropletBackupPolicyPlanOutput() DropletBackupPolicyPlanOutput
+	ToDropletBackupPolicyPlanOutputWithContext(context.Context) DropletBackupPolicyPlanOutput
+}
+
+var dropletBackupPolicyPlanPtrType = reflect.TypeOf((**DropletBackupPolicyPlan)(nil)).Elem()
+
+type DropletBackupPolicyPlanPtrInput interface {
+	pulumi.Input
+
+	ToDropletBackupPolicyPlanPtrOutput() DropletBackupPolicyPlanPtrOutput
+	ToDropletBackupPolicyPlanPtrOutputWithContext(context.Context) DropletBackupPolicyPlanPtrOutput
+}
+
+type dropletBackupPolicyPlanPtr string
+
+func DropletBackupPolicyPlanPtr(v string) DropletBackupPolicyPlanPtrInput {
+	return (*dropletBackupPolicyPlanPtr)(&v)
+}
+
+func (*dropletBackupPolicyPlanPtr) ElementType() reflect.Type {
+	return dropletBackupPolicyPlanPtrType
+}
+
+func (in *dropletBackupPolicyPlanPtr) ToDropletBackupPolicyPlanPtrOutput() DropletBackupPolicyPlanPtrOutput {
+	return pulumi.ToOutput(in).(DropletBackupPolicyPlanPtrOutput)
+}
+
+func (in *dropletBackupPolicyPlanPtr) ToDropletBackupPolicyPlanPtrOutputWithContext(ctx context.Context) DropletBackupPolicyPlanPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+type DropletBackupPolicyWeekday string
+
+const (
+	DropletBackupPolicyWeekdaySun = DropletBackupPolicyWeekday("SUN")
+	DropletBackupPolicyWeekdayMon = DropletBackupPolicyWeekday("MON")
+	DropletBackupPolicyWeekdayTue = DropletBackupPolicyWeekday("TUE")
+	DropletBackupPolicyWeekdayWed = DropletBackupPolicyWeekday("WED")
+	DropletBackupPolicyWeekdayThu = DropletBackupPolicyWeekday("THU")
+	DropletBackupPolicyWeekdayFri = DropletBackupPolicyWeekday("FRI")
+	DropletBackupPolicyWeekdaySat = DropletBackupPolicyWeekday("SAT")
+)
+
+func (DropletBackupPolicyWeekday) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyWeekday)(nil)).Elem()
+}
+
+func (e DropletBackupPolicyWeekday) ToDropletBackupPolicyWeekdayOutput() DropletBackupPolicyWeekdayOutput {
+	return pulumi.ToOutput(e).(DropletBackupPolicyWeekdayOutput)
+}
+
+func (e DropletBackupPolicyWeekday) ToDropletBackupPolicyWeekdayOutputWithContext(ctx context.Context) DropletBackupPolicyWeekdayOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(DropletBackupPolicyWeekdayOutput)
+}
+
+func (e DropletBackupPolicyWeekday) ToDropletBackupPolicyWeekdayPtrOutput() DropletBackupPolicyWeekdayPtrOutput {
+	return e.ToDropletBackupPolicyWeekdayPtrOutputWithContext(context.Background())
+}
+
+func (e DropletBackupPolicyWeekday) ToDropletBackupPolicyWeekdayPtrOutputWithContext(ctx context.Context) DropletBackupPolicyWeekdayPtrOutput {
+	return DropletBackupPolicyWeekday(e).ToDropletBackupPolicyWeekdayOutputWithContext(ctx).ToDropletBackupPolicyWeekdayPtrOutputWithContext(ctx)
+}
+
+func (e DropletBackupPolicyWeekday) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e DropletBackupPolicyWeekday) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e DropletBackupPolicyWeekday) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e DropletBackupPolicyWeekday) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type DropletBackupPolicyWeekdayOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyWeekdayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyWeekday)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToDropletBackupPolicyWeekdayOutput() DropletBackupPolicyWeekdayOutput {
+	return o
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToDropletBackupPolicyWeekdayOutputWithContext(ctx context.Context) DropletBackupPolicyWeekdayOutput {
+	return o
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToDropletBackupPolicyWeekdayPtrOutput() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ToDropletBackupPolicyWeekdayPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToDropletBackupPolicyWeekdayPtrOutputWithContext(ctx context.Context) DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DropletBackupPolicyWeekday) *DropletBackupPolicyWeekday {
+		return &v
+	}).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DropletBackupPolicyWeekday) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyWeekdayOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DropletBackupPolicyWeekday) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DropletBackupPolicyWeekdayPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyWeekdayPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletBackupPolicyWeekday)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyWeekdayPtrOutput) ToDropletBackupPolicyWeekdayPtrOutput() DropletBackupPolicyWeekdayPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyWeekdayPtrOutput) ToDropletBackupPolicyWeekdayPtrOutputWithContext(ctx context.Context) DropletBackupPolicyWeekdayPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyWeekdayPtrOutput) Elem() DropletBackupPolicyWeekdayOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyWeekday) DropletBackupPolicyWeekday {
+		if v != nil {
+			return *v
+		}
+		var ret DropletBackupPolicyWeekday
+		return ret
+	}).(DropletBackupPolicyWeekdayOutput)
+}
+
+func (o DropletBackupPolicyWeekdayPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DropletBackupPolicyWeekdayPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DropletBackupPolicyWeekday) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// DropletBackupPolicyWeekdayInput is an input type that accepts values of the DropletBackupPolicyWeekday enum
+// A concrete instance of `DropletBackupPolicyWeekdayInput` can be one of the following:
+//
+//	DropletBackupPolicyWeekdaySun
+//	DropletBackupPolicyWeekdayMon
+//	DropletBackupPolicyWeekdayTue
+//	DropletBackupPolicyWeekdayWed
+//	DropletBackupPolicyWeekdayThu
+//	DropletBackupPolicyWeekdayFri
+//	DropletBackupPolicyWeekdaySat
+type DropletBackupPolicyWeekdayInput interface {
+	pulumi.Input
+
+	ToDropletBackupPolicyWeekdayOutput() DropletBackupPolicyWeekdayOutput
+	ToDropletBackupPolicyWeekdayOutputWithContext(context.Context) DropletBackupPolicyWeekdayOutput
+}
+
+var dropletBackupPolicyWeekdayPtrType = reflect.TypeOf((**DropletBackupPolicyWeekday)(nil)).Elem()
+
+type DropletBackupPolicyWeekdayPtrInput interface {
+	pulumi.Input
+
+	ToDropletBackupPolicyWeekdayPtrOutput() DropletBackupPolicyWeekdayPtrOutput
+	ToDropletBackupPolicyWeekdayPtrOutputWithContext(context.Context) DropletBackupPolicyWeekdayPtrOutput
+}
+
+type dropletBackupPolicyWeekdayPtr string
+
+func DropletBackupPolicyWeekdayPtr(v string) DropletBackupPolicyWeekdayPtrInput {
+	return (*dropletBackupPolicyWeekdayPtr)(&v)
+}
+
+func (*dropletBackupPolicyWeekdayPtr) ElementType() reflect.Type {
+	return dropletBackupPolicyWeekdayPtrType
+}
+
+func (in *dropletBackupPolicyWeekdayPtr) ToDropletBackupPolicyWeekdayPtrOutput() DropletBackupPolicyWeekdayPtrOutput {
+	return pulumi.ToOutput(in).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+func (in *dropletBackupPolicyWeekdayPtr) ToDropletBackupPolicyWeekdayPtrOutputWithContext(ctx context.Context) DropletBackupPolicyWeekdayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(DropletBackupPolicyWeekdayPtrOutput)
 }
 
 // Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether an image is a user-generated Droplet snapshot or automatically created Droplet backup.
@@ -570,6 +1460,97 @@ func (o FirewallPropertiesStatusPtrOutput) ToStringPtrOutputWithContext(ctx cont
 	}).(pulumi.StringPtrOutput)
 }
 
+// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+type FirewallRuleBaseAction string
+
+const (
+	FirewallRuleBaseActionAllow = FirewallRuleBaseAction("allow")
+	FirewallRuleBaseActionDeny  = FirewallRuleBaseAction("deny")
+)
+
+type FirewallRuleBaseActionOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleBaseActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleBaseAction)(nil)).Elem()
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionOutput() FirewallRuleBaseActionOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionOutputWithContext(ctx context.Context) FirewallRuleBaseActionOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput {
+	return o.ToFirewallRuleBaseActionPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionOutput) ToFirewallRuleBaseActionPtrOutputWithContext(ctx context.Context) FirewallRuleBaseActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallRuleBaseAction) *FirewallRuleBaseAction {
+		return &v
+	}).(FirewallRuleBaseActionPtrOutput)
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleBaseAction) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallRuleBaseAction) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FirewallRuleBaseActionPtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleBaseActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallRuleBaseAction)(nil)).Elem()
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToFirewallRuleBaseActionPtrOutput() FirewallRuleBaseActionPtrOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToFirewallRuleBaseActionPtrOutputWithContext(ctx context.Context) FirewallRuleBaseActionPtrOutput {
+	return o
+}
+
+func (o FirewallRuleBaseActionPtrOutput) Elem() FirewallRuleBaseActionOutput {
+	return o.ApplyT(func(v *FirewallRuleBaseAction) FirewallRuleBaseAction {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallRuleBaseAction
+		return ret
+	}).(FirewallRuleBaseActionOutput)
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleBaseActionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FirewallRuleBaseAction) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 type FirewallRuleBaseProtocol string
 
@@ -654,6 +1635,190 @@ func (o FirewallRuleBaseProtocolPtrOutput) ToStringPtrOutput() pulumi.StringPtrO
 
 func (o FirewallRuleBaseProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
 	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FirewallRuleBaseProtocol) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The reason for the scaling event.
+type HistoryReason string
+
+const (
+	HistoryReasonConfigurationChange = HistoryReason("CONFIGURATION_CHANGE")
+	HistoryReasonScaleUp             = HistoryReason("SCALE_UP")
+	HistoryReasonScaleDown           = HistoryReason("SCALE_DOWN")
+)
+
+type HistoryReasonOutput struct{ *pulumi.OutputState }
+
+func (HistoryReasonOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*HistoryReason)(nil)).Elem()
+}
+
+func (o HistoryReasonOutput) ToHistoryReasonOutput() HistoryReasonOutput {
+	return o
+}
+
+func (o HistoryReasonOutput) ToHistoryReasonOutputWithContext(ctx context.Context) HistoryReasonOutput {
+	return o
+}
+
+func (o HistoryReasonOutput) ToHistoryReasonPtrOutput() HistoryReasonPtrOutput {
+	return o.ToHistoryReasonPtrOutputWithContext(context.Background())
+}
+
+func (o HistoryReasonOutput) ToHistoryReasonPtrOutputWithContext(ctx context.Context) HistoryReasonPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v HistoryReason) *HistoryReason {
+		return &v
+	}).(HistoryReasonPtrOutput)
+}
+
+func (o HistoryReasonOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o HistoryReasonOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e HistoryReason) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o HistoryReasonOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o HistoryReasonOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e HistoryReason) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type HistoryReasonPtrOutput struct{ *pulumi.OutputState }
+
+func (HistoryReasonPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**HistoryReason)(nil)).Elem()
+}
+
+func (o HistoryReasonPtrOutput) ToHistoryReasonPtrOutput() HistoryReasonPtrOutput {
+	return o
+}
+
+func (o HistoryReasonPtrOutput) ToHistoryReasonPtrOutputWithContext(ctx context.Context) HistoryReasonPtrOutput {
+	return o
+}
+
+func (o HistoryReasonPtrOutput) Elem() HistoryReasonOutput {
+	return o.ApplyT(func(v *HistoryReason) HistoryReason {
+		if v != nil {
+			return *v
+		}
+		var ret HistoryReason
+		return ret
+	}).(HistoryReasonOutput)
+}
+
+func (o HistoryReasonPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o HistoryReasonPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *HistoryReason) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The status of the scaling event.
+type HistoryStatus string
+
+const (
+	HistoryStatusInProgress = HistoryStatus("in_progress")
+	HistoryStatusSuccess    = HistoryStatus("success")
+	HistoryStatusError      = HistoryStatus("error")
+)
+
+type HistoryStatusOutput struct{ *pulumi.OutputState }
+
+func (HistoryStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*HistoryStatus)(nil)).Elem()
+}
+
+func (o HistoryStatusOutput) ToHistoryStatusOutput() HistoryStatusOutput {
+	return o
+}
+
+func (o HistoryStatusOutput) ToHistoryStatusOutputWithContext(ctx context.Context) HistoryStatusOutput {
+	return o
+}
+
+func (o HistoryStatusOutput) ToHistoryStatusPtrOutput() HistoryStatusPtrOutput {
+	return o.ToHistoryStatusPtrOutputWithContext(context.Background())
+}
+
+func (o HistoryStatusOutput) ToHistoryStatusPtrOutputWithContext(ctx context.Context) HistoryStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v HistoryStatus) *HistoryStatus {
+		return &v
+	}).(HistoryStatusPtrOutput)
+}
+
+func (o HistoryStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o HistoryStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e HistoryStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o HistoryStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o HistoryStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e HistoryStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type HistoryStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (HistoryStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**HistoryStatus)(nil)).Elem()
+}
+
+func (o HistoryStatusPtrOutput) ToHistoryStatusPtrOutput() HistoryStatusPtrOutput {
+	return o
+}
+
+func (o HistoryStatusPtrOutput) ToHistoryStatusPtrOutputWithContext(ctx context.Context) HistoryStatusPtrOutput {
+	return o
+}
+
+func (o HistoryStatusPtrOutput) Elem() HistoryStatusOutput {
+	return o.ApplyT(func(v *HistoryStatus) HistoryStatus {
+		if v != nil {
+			return *v
+		}
+		var ret HistoryStatus
+		return ret
+	}).(HistoryStatusOutput)
+}
+
+func (o HistoryStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o HistoryStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *HistoryStatus) *string {
 		if e == nil {
 			return nil
 		}
@@ -782,6 +1947,7 @@ const (
 	ImageRegionsItemSfo3 = ImageRegionsItem("sfo3")
 	ImageRegionsItemSgp1 = ImageRegionsItem("sgp1")
 	ImageRegionsItemTor1 = ImageRegionsItem("tor1")
+	ImageRegionsItemSyd1 = ImageRegionsItem("syd1")
 )
 
 type ImageRegionsItemOutput struct{ *pulumi.OutputState }
@@ -1069,6 +2235,355 @@ func (o ImageTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 
 func (o ImageTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
 	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ImageType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ListDropletsQueryParamsType string
+
+const (
+	ListDropletsQueryParamsTypeDroplets = ListDropletsQueryParamsType("droplets")
+	ListDropletsQueryParamsTypeGpus     = ListDropletsQueryParamsType("gpus")
+)
+
+func (ListDropletsQueryParamsType) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsQueryParamsType)(nil)).Elem()
+}
+
+func (e ListDropletsQueryParamsType) ToListDropletsQueryParamsTypeOutput() ListDropletsQueryParamsTypeOutput {
+	return pulumi.ToOutput(e).(ListDropletsQueryParamsTypeOutput)
+}
+
+func (e ListDropletsQueryParamsType) ToListDropletsQueryParamsTypeOutputWithContext(ctx context.Context) ListDropletsQueryParamsTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ListDropletsQueryParamsTypeOutput)
+}
+
+func (e ListDropletsQueryParamsType) ToListDropletsQueryParamsTypePtrOutput() ListDropletsQueryParamsTypePtrOutput {
+	return e.ToListDropletsQueryParamsTypePtrOutputWithContext(context.Background())
+}
+
+func (e ListDropletsQueryParamsType) ToListDropletsQueryParamsTypePtrOutputWithContext(ctx context.Context) ListDropletsQueryParamsTypePtrOutput {
+	return ListDropletsQueryParamsType(e).ToListDropletsQueryParamsTypeOutputWithContext(ctx).ToListDropletsQueryParamsTypePtrOutputWithContext(ctx)
+}
+
+func (e ListDropletsQueryParamsType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ListDropletsQueryParamsType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ListDropletsQueryParamsType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ListDropletsQueryParamsType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ListDropletsQueryParamsTypeOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsQueryParamsTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsQueryParamsType)(nil)).Elem()
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToListDropletsQueryParamsTypeOutput() ListDropletsQueryParamsTypeOutput {
+	return o
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToListDropletsQueryParamsTypeOutputWithContext(ctx context.Context) ListDropletsQueryParamsTypeOutput {
+	return o
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToListDropletsQueryParamsTypePtrOutput() ListDropletsQueryParamsTypePtrOutput {
+	return o.ToListDropletsQueryParamsTypePtrOutputWithContext(context.Background())
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToListDropletsQueryParamsTypePtrOutputWithContext(ctx context.Context) ListDropletsQueryParamsTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListDropletsQueryParamsType) *ListDropletsQueryParamsType {
+		return &v
+	}).(ListDropletsQueryParamsTypePtrOutput)
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ListDropletsQueryParamsType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ListDropletsQueryParamsTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ListDropletsQueryParamsType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ListDropletsQueryParamsTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsQueryParamsTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsQueryParamsType)(nil)).Elem()
+}
+
+func (o ListDropletsQueryParamsTypePtrOutput) ToListDropletsQueryParamsTypePtrOutput() ListDropletsQueryParamsTypePtrOutput {
+	return o
+}
+
+func (o ListDropletsQueryParamsTypePtrOutput) ToListDropletsQueryParamsTypePtrOutputWithContext(ctx context.Context) ListDropletsQueryParamsTypePtrOutput {
+	return o
+}
+
+func (o ListDropletsQueryParamsTypePtrOutput) Elem() ListDropletsQueryParamsTypeOutput {
+	return o.ApplyT(func(v *ListDropletsQueryParamsType) ListDropletsQueryParamsType {
+		if v != nil {
+			return *v
+		}
+		var ret ListDropletsQueryParamsType
+		return ret
+	}).(ListDropletsQueryParamsTypeOutput)
+}
+
+func (o ListDropletsQueryParamsTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ListDropletsQueryParamsTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ListDropletsQueryParamsType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ListDropletsQueryParamsTypeInput is an input type that accepts values of the ListDropletsQueryParamsType enum
+// A concrete instance of `ListDropletsQueryParamsTypeInput` can be one of the following:
+//
+//	ListDropletsQueryParamsTypeDroplets
+//	ListDropletsQueryParamsTypeGpus
+type ListDropletsQueryParamsTypeInput interface {
+	pulumi.Input
+
+	ToListDropletsQueryParamsTypeOutput() ListDropletsQueryParamsTypeOutput
+	ToListDropletsQueryParamsTypeOutputWithContext(context.Context) ListDropletsQueryParamsTypeOutput
+}
+
+var listDropletsQueryParamsTypePtrType = reflect.TypeOf((**ListDropletsQueryParamsType)(nil)).Elem()
+
+type ListDropletsQueryParamsTypePtrInput interface {
+	pulumi.Input
+
+	ToListDropletsQueryParamsTypePtrOutput() ListDropletsQueryParamsTypePtrOutput
+	ToListDropletsQueryParamsTypePtrOutputWithContext(context.Context) ListDropletsQueryParamsTypePtrOutput
+}
+
+type listDropletsQueryParamsTypePtr string
+
+func ListDropletsQueryParamsTypePtr(v string) ListDropletsQueryParamsTypePtrInput {
+	return (*listDropletsQueryParamsTypePtr)(&v)
+}
+
+func (*listDropletsQueryParamsTypePtr) ElementType() reflect.Type {
+	return listDropletsQueryParamsTypePtrType
+}
+
+func (in *listDropletsQueryParamsTypePtr) ToListDropletsQueryParamsTypePtrOutput() ListDropletsQueryParamsTypePtrOutput {
+	return pulumi.ToOutput(in).(ListDropletsQueryParamsTypePtrOutput)
+}
+
+func (in *listDropletsQueryParamsTypePtr) ToListDropletsQueryParamsTypePtrOutputWithContext(ctx context.Context) ListDropletsQueryParamsTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ListDropletsQueryParamsTypePtrOutput)
+}
+
+// The health status of the Droplet.
+type MemberHealthStatus string
+
+const (
+	MemberHealthStatusHealthy   = MemberHealthStatus("healthy")
+	MemberHealthStatusUnhealthy = MemberHealthStatus("unhealthy")
+)
+
+type MemberHealthStatusOutput struct{ *pulumi.OutputState }
+
+func (MemberHealthStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MemberHealthStatus)(nil)).Elem()
+}
+
+func (o MemberHealthStatusOutput) ToMemberHealthStatusOutput() MemberHealthStatusOutput {
+	return o
+}
+
+func (o MemberHealthStatusOutput) ToMemberHealthStatusOutputWithContext(ctx context.Context) MemberHealthStatusOutput {
+	return o
+}
+
+func (o MemberHealthStatusOutput) ToMemberHealthStatusPtrOutput() MemberHealthStatusPtrOutput {
+	return o.ToMemberHealthStatusPtrOutputWithContext(context.Background())
+}
+
+func (o MemberHealthStatusOutput) ToMemberHealthStatusPtrOutputWithContext(ctx context.Context) MemberHealthStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MemberHealthStatus) *MemberHealthStatus {
+		return &v
+	}).(MemberHealthStatusPtrOutput)
+}
+
+func (o MemberHealthStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MemberHealthStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MemberHealthStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MemberHealthStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MemberHealthStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MemberHealthStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MemberHealthStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (MemberHealthStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MemberHealthStatus)(nil)).Elem()
+}
+
+func (o MemberHealthStatusPtrOutput) ToMemberHealthStatusPtrOutput() MemberHealthStatusPtrOutput {
+	return o
+}
+
+func (o MemberHealthStatusPtrOutput) ToMemberHealthStatusPtrOutputWithContext(ctx context.Context) MemberHealthStatusPtrOutput {
+	return o
+}
+
+func (o MemberHealthStatusPtrOutput) Elem() MemberHealthStatusOutput {
+	return o.ApplyT(func(v *MemberHealthStatus) MemberHealthStatus {
+		if v != nil {
+			return *v
+		}
+		var ret MemberHealthStatus
+		return ret
+	}).(MemberHealthStatusOutput)
+}
+
+func (o MemberHealthStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MemberHealthStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MemberHealthStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The power status of the Droplet.
+type MemberStatus string
+
+const (
+	MemberStatusProvisioning = MemberStatus("provisioning")
+	MemberStatusActive       = MemberStatus("active")
+	MemberStatusDeleting     = MemberStatus("deleting")
+	MemberStatusOff          = MemberStatus("off")
+)
+
+type MemberStatusOutput struct{ *pulumi.OutputState }
+
+func (MemberStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MemberStatus)(nil)).Elem()
+}
+
+func (o MemberStatusOutput) ToMemberStatusOutput() MemberStatusOutput {
+	return o
+}
+
+func (o MemberStatusOutput) ToMemberStatusOutputWithContext(ctx context.Context) MemberStatusOutput {
+	return o
+}
+
+func (o MemberStatusOutput) ToMemberStatusPtrOutput() MemberStatusPtrOutput {
+	return o.ToMemberStatusPtrOutputWithContext(context.Background())
+}
+
+func (o MemberStatusOutput) ToMemberStatusPtrOutputWithContext(ctx context.Context) MemberStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MemberStatus) *MemberStatus {
+		return &v
+	}).(MemberStatusPtrOutput)
+}
+
+func (o MemberStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MemberStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MemberStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MemberStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MemberStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MemberStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MemberStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (MemberStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MemberStatus)(nil)).Elem()
+}
+
+func (o MemberStatusPtrOutput) ToMemberStatusPtrOutput() MemberStatusPtrOutput {
+	return o
+}
+
+func (o MemberStatusPtrOutput) ToMemberStatusPtrOutputWithContext(ctx context.Context) MemberStatusPtrOutput {
+	return o
+}
+
+func (o MemberStatusPtrOutput) Elem() MemberStatusOutput {
+	return o.ApplyT(func(v *MemberStatus) MemberStatus {
+		if v != nil {
+			return *v
+		}
+		var ret MemberStatus
+		return ret
+	}).(MemberStatusOutput)
+}
+
+func (o MemberStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MemberStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MemberStatus) *string {
 		if e == nil {
 			return nil
 		}
@@ -1453,22 +2968,50 @@ func (in *typePtr) ToTypePtrOutputWithContext(ctx context.Context) TypePtrOutput
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalePoolDropletTemplateRegionInput)(nil)).Elem(), AutoscalePoolDropletTemplateRegion("nyc1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalePoolDropletTemplateRegionPtrInput)(nil)).Elem(), AutoscalePoolDropletTemplateRegion("nyc1"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletActionTypeInput)(nil)).Elem(), DropletActionType("enable_backups"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletActionTypePtrInput)(nil)).Elem(), DropletActionType("enable_backups"))
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletBackupPolicyHourInput)(nil)).Elem(), DropletBackupPolicyHour(0))
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletBackupPolicyHourPtrInput)(nil)).Elem(), DropletBackupPolicyHour(0))
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletBackupPolicyPlanInput)(nil)).Elem(), DropletBackupPolicyPlan("daily"))
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletBackupPolicyPlanPtrInput)(nil)).Elem(), DropletBackupPolicyPlan("daily"))
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletBackupPolicyWeekdayInput)(nil)).Elem(), DropletBackupPolicyWeekday("SUN"))
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletBackupPolicyWeekdayPtrInput)(nil)).Elem(), DropletBackupPolicyWeekday("SUN"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsQueryParamsTypeInput)(nil)).Elem(), ListDropletsQueryParamsType("droplets"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsQueryParamsTypePtrInput)(nil)).Elem(), ListDropletsQueryParamsType("droplets"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TypeInput)(nil)).Elem(), Type("enable_backups"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TypePtrInput)(nil)).Elem(), Type("enable_backups"))
 	pulumi.RegisterOutputType(ActionStatusOutput{})
 	pulumi.RegisterOutputType(ActionStatusPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolDropletTemplateRegionOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolDropletTemplateRegionPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolStatusOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolStatusPtrOutput{})
+	pulumi.RegisterOutputType(DiskInfoTypeOutput{})
+	pulumi.RegisterOutputType(DiskInfoTypePtrOutput{})
 	pulumi.RegisterOutputType(DropletActionTypeOutput{})
 	pulumi.RegisterOutputType(DropletActionTypePtrOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyHourOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyHourPtrOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyPlanOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyPlanPtrOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyWeekdayOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyWeekdayPtrOutput{})
 	pulumi.RegisterOutputType(DropletSnapshotPropertiesTypeOutput{})
 	pulumi.RegisterOutputType(DropletSnapshotPropertiesTypePtrOutput{})
 	pulumi.RegisterOutputType(DropletStatusOutput{})
 	pulumi.RegisterOutputType(DropletStatusPtrOutput{})
 	pulumi.RegisterOutputType(FirewallPropertiesStatusOutput{})
 	pulumi.RegisterOutputType(FirewallPropertiesStatusPtrOutput{})
+	pulumi.RegisterOutputType(FirewallRuleBaseActionOutput{})
+	pulumi.RegisterOutputType(FirewallRuleBaseActionPtrOutput{})
 	pulumi.RegisterOutputType(FirewallRuleBaseProtocolOutput{})
 	pulumi.RegisterOutputType(FirewallRuleBaseProtocolPtrOutput{})
+	pulumi.RegisterOutputType(HistoryReasonOutput{})
+	pulumi.RegisterOutputType(HistoryReasonPtrOutput{})
+	pulumi.RegisterOutputType(HistoryStatusOutput{})
+	pulumi.RegisterOutputType(HistoryStatusPtrOutput{})
 	pulumi.RegisterOutputType(ImageDistributionOutput{})
 	pulumi.RegisterOutputType(ImageDistributionPtrOutput{})
 	pulumi.RegisterOutputType(ImageRegionsItemOutput{})
@@ -1478,6 +3021,12 @@ func init() {
 	pulumi.RegisterOutputType(ImageStatusPtrOutput{})
 	pulumi.RegisterOutputType(ImageTypeOutput{})
 	pulumi.RegisterOutputType(ImageTypePtrOutput{})
+	pulumi.RegisterOutputType(ListDropletsQueryParamsTypeOutput{})
+	pulumi.RegisterOutputType(ListDropletsQueryParamsTypePtrOutput{})
+	pulumi.RegisterOutputType(MemberHealthStatusOutput{})
+	pulumi.RegisterOutputType(MemberHealthStatusPtrOutput{})
+	pulumi.RegisterOutputType(MemberStatusOutput{})
+	pulumi.RegisterOutputType(MemberStatusPtrOutput{})
 	pulumi.RegisterOutputType(NetworkV4TypeOutput{})
 	pulumi.RegisterOutputType(NetworkV4TypePtrOutput{})
 	pulumi.RegisterOutputType(NetworkV6TypeOutput{})

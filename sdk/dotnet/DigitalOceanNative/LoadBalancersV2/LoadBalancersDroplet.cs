@@ -33,7 +33,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public LoadBalancersDroplet(string name, LoadBalancersDropletArgs args, CustomResourceOptions? options = null)
+        public LoadBalancersDroplet(string name, LoadBalancersDropletArgs? args = null, CustomResourceOptions? options = null)
             : base("digitalocean-native:load_balancers/v2:LoadBalancersDroplet", name, args ?? new LoadBalancersDropletArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -71,7 +71,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
 
     public sealed class LoadBalancersDropletArgs : global::Pulumi.ResourceArgs
     {
-        [Input("dropletIds", required: true)]
+        [Input("dropletIds")]
         private InputList<int>? _dropletIds;
 
         /// <summary>

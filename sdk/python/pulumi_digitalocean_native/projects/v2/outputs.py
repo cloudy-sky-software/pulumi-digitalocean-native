@@ -23,6 +23,7 @@ __all__ = [
     'Project',
     'ProjectCreateQueryParams',
     'ProjectDeleteQueryParams',
+    'ProjectPutQueryParams',
     'ProjectQueryParams',
     'ProjectReadQueryParams',
     'ProjectUpdateQueryParams',
@@ -371,6 +372,47 @@ class ProjectDeleteQueryParams(dict):
 
 
 @pulumi.output_type
+class ProjectPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProjectPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProjectPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProjectPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
 class ProjectQueryParams(dict):
     """
     Query params for each of the operations of the resource.
@@ -378,6 +420,7 @@ class ProjectQueryParams(dict):
     def __init__(__self__, *,
                  create: Optional['outputs.ProjectCreateQueryParams'] = None,
                  delete: Optional['outputs.ProjectDeleteQueryParams'] = None,
+                 put: Optional['outputs.ProjectPutQueryParams'] = None,
                  read: Optional['outputs.ProjectReadQueryParams'] = None,
                  update: Optional['outputs.ProjectUpdateQueryParams'] = None):
         """
@@ -385,6 +428,7 @@ class ProjectQueryParams(dict):
 
         :param 'ProjectCreateQueryParams' create: Query params for the create operation.
         :param 'ProjectDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'ProjectPutQueryParams' put: Query params for the put operation.
         :param 'ProjectReadQueryParams' read: Query params for the read operation.
         :param 'ProjectUpdateQueryParams' update: Query params for the update operation.
         """
@@ -392,6 +436,8 @@ class ProjectQueryParams(dict):
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
         if update is not None:
@@ -412,6 +458,14 @@ class ProjectQueryParams(dict):
         Query params for the delete operation.
         """
         return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.ProjectPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
 
     @_builtins.property
     @pulumi.getter

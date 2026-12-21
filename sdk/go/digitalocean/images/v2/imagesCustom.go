@@ -25,7 +25,7 @@ type ImagesCustom struct {
 	QueryParams ImagesCustomQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The slug identifier for the region where the resource will initially be  available.
 	Region ImagesCustomPropertiesRegionOutput `pulumi:"region"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// A URL from which the custom Linux virtual machine image may be retrieved.  The image it points to must be in the raw, qcow2, vhdx, vdi, or vmdk format.  It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
 	Url pulumi.StringOutput `pulumi:"url"`
@@ -87,7 +87,7 @@ type imagesCustomArgs struct {
 	QueryParams *ImagesCustomQueryParams `pulumi:"queryParams"`
 	// The slug identifier for the region where the resource will initially be  available.
 	Region *ImagesCustomPropertiesRegion `pulumi:"region"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 	// A URL from which the custom Linux virtual machine image may be retrieved.  The image it points to must be in the raw, qcow2, vhdx, vdi, or vmdk format.  It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
 	Url *string `pulumi:"url"`
@@ -105,7 +105,7 @@ type ImagesCustomArgs struct {
 	QueryParams ImagesCustomQueryParamsPtrInput
 	// The slug identifier for the region where the resource will initially be  available.
 	Region ImagesCustomPropertiesRegionPtrInput
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 	// A URL from which the custom Linux virtual machine image may be retrieved.  The image it points to must be in the raw, qcow2, vhdx, vdi, or vmdk format.  It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
 	Url pulumi.StringPtrInput
@@ -177,7 +177,7 @@ func (o ImagesCustomOutput) Region() ImagesCustomPropertiesRegionOutput {
 	return o.ApplyT(func(v *ImagesCustom) ImagesCustomPropertiesRegionOutput { return v.Region }).(ImagesCustomPropertiesRegionOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o ImagesCustomOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ImagesCustom) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

@@ -22,6 +22,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.CustomersV2.Outputs
         /// </summary>
         public readonly string? Amount;
         /// <summary>
+        /// ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
+        /// </summary>
+        public readonly string? InvoiceId;
+        /// <summary>
         /// Billing period of usage for which the invoice is issued, in `YYYY-MM`  format.
         /// </summary>
         public readonly string? InvoicePeriod;
@@ -38,6 +42,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.CustomersV2.Outputs
         private InvoicePreview(
             string? amount,
 
+            string? invoiceId,
+
             string? invoicePeriod,
 
             string? invoiceUuid,
@@ -45,6 +51,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.CustomersV2.Outputs
             string? updatedAt)
         {
             Amount = amount;
+            InvoiceId = invoiceId;
             InvoicePeriod = invoicePeriod;
             InvoiceUuid = invoiceUuid;
             UpdatedAt = updatedAt;

@@ -58,7 +58,7 @@ export class Attach extends pulumi.CustomResource {
      */
     declare public readonly region: pulumi.Output<enums.volumes.v2.VolumeActionCreateBaseRegion | undefined>;
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
@@ -120,7 +120,7 @@ export interface AttachArgs {
      */
     region?: pulumi.Input<enums.volumes.v2.VolumeActionCreateBaseRegion | undefined>;
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

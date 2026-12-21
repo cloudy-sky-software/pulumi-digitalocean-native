@@ -44,7 +44,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VpcsV2.Inputs
         /// Used to filter VPC members by a resource type.
         /// </summary>
         [Input("resourceType")]
-        public string? ResourceType { get; set; }
+        public CloudySkySoftware.Pulumi.DigitalOceanNative.VpcsV2.ListVpcsMembersQueryParamsResourceType? ResourceType { get; set; }
 
         public ListVpcsMembersQueryParams()
         {

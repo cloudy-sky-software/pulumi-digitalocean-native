@@ -67,10 +67,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
     [OutputType]
     public sealed class GetKubernetesClusterUserResult
     {
-        public readonly Outputs.UserKubernetesClusterUserProperties? KubernetesClusterUser;
+        public readonly Outputs.User2KubernetesClusterUserProperties? KubernetesClusterUser;
 
         [OutputConstructor]
-        private GetKubernetesClusterUserResult(Outputs.UserKubernetesClusterUserProperties? kubernetesClusterUser)
+        private GetKubernetesClusterUserResult(Outputs.User2KubernetesClusterUserProperties? kubernetesClusterUser)
         {
             KubernetesClusterUser = kubernetesClusterUser;
         }

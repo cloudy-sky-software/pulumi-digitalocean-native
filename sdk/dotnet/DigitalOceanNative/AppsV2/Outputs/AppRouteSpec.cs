@@ -15,7 +15,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     public sealed class AppRouteSpec
     {
         /// <summary>
-        /// An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+        /// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
         /// </summary>
         public readonly string? Path;
         /// <summary>

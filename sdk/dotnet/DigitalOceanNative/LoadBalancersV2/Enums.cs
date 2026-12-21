@@ -77,6 +77,38 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
     }
 
     /// <summary>
+    /// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+    /// </summary>
+    [EnumType]
+    public readonly struct GlbSettingsTargetProtocol : IEquatable<GlbSettingsTargetProtocol>
+    {
+        private readonly string _value;
+
+        private GlbSettingsTargetProtocol(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GlbSettingsTargetProtocol Http { get; } = new GlbSettingsTargetProtocol("http");
+        public static GlbSettingsTargetProtocol Https { get; } = new GlbSettingsTargetProtocol("https");
+        public static GlbSettingsTargetProtocol Http2 { get; } = new GlbSettingsTargetProtocol("http2");
+
+        public static bool operator ==(GlbSettingsTargetProtocol left, GlbSettingsTargetProtocol right) => left.Equals(right);
+        public static bool operator !=(GlbSettingsTargetProtocol left, GlbSettingsTargetProtocol right) => !left.Equals(right);
+
+        public static explicit operator string(GlbSettingsTargetProtocol value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GlbSettingsTargetProtocol other && Equals(other);
+        public bool Equals(GlbSettingsTargetProtocol other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`, or `tcp`.
     /// </summary>
     [EnumType]
@@ -132,6 +164,68 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is LoadBalancerBaseAlgorithm other && Equals(other);
         public bool Equals(LoadBalancerBaseAlgorithm other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+    /// </summary>
+    [EnumType]
+    public readonly struct LoadBalancerBaseNetwork : IEquatable<LoadBalancerBaseNetwork>
+    {
+        private readonly string _value;
+
+        private LoadBalancerBaseNetwork(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LoadBalancerBaseNetwork External { get; } = new LoadBalancerBaseNetwork("EXTERNAL");
+        public static LoadBalancerBaseNetwork Internal { get; } = new LoadBalancerBaseNetwork("INTERNAL");
+
+        public static bool operator ==(LoadBalancerBaseNetwork left, LoadBalancerBaseNetwork right) => left.Equals(right);
+        public static bool operator !=(LoadBalancerBaseNetwork left, LoadBalancerBaseNetwork right) => !left.Equals(right);
+
+        public static explicit operator string(LoadBalancerBaseNetwork value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LoadBalancerBaseNetwork other && Equals(other);
+        public bool Equals(LoadBalancerBaseNetwork other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+    /// </summary>
+    [EnumType]
+    public readonly struct LoadBalancerBaseNetworkStack : IEquatable<LoadBalancerBaseNetworkStack>
+    {
+        private readonly string _value;
+
+        private LoadBalancerBaseNetworkStack(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LoadBalancerBaseNetworkStack Ipv4 { get; } = new LoadBalancerBaseNetworkStack("IPV4");
+        public static LoadBalancerBaseNetworkStack Dualstack { get; } = new LoadBalancerBaseNetworkStack("DUALSTACK");
+
+        public static bool operator ==(LoadBalancerBaseNetworkStack left, LoadBalancerBaseNetworkStack right) => left.Equals(right);
+        public static bool operator !=(LoadBalancerBaseNetworkStack left, LoadBalancerBaseNetworkStack right) => !left.Equals(right);
+
+        public static explicit operator string(LoadBalancerBaseNetworkStack value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LoadBalancerBaseNetworkStack other && Equals(other);
+        public bool Equals(LoadBalancerBaseNetworkStack other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -209,6 +303,69 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
     }
 
     /// <summary>
+    /// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+    /// </summary>
+    [EnumType]
+    public readonly struct LoadBalancerBaseTlsCipherPolicy : IEquatable<LoadBalancerBaseTlsCipherPolicy>
+    {
+        private readonly string _value;
+
+        private LoadBalancerBaseTlsCipherPolicy(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LoadBalancerBaseTlsCipherPolicy Default { get; } = new LoadBalancerBaseTlsCipherPolicy("DEFAULT");
+        public static LoadBalancerBaseTlsCipherPolicy Strong { get; } = new LoadBalancerBaseTlsCipherPolicy("STRONG");
+
+        public static bool operator ==(LoadBalancerBaseTlsCipherPolicy left, LoadBalancerBaseTlsCipherPolicy right) => left.Equals(right);
+        public static bool operator !=(LoadBalancerBaseTlsCipherPolicy left, LoadBalancerBaseTlsCipherPolicy right) => !left.Equals(right);
+
+        public static explicit operator string(LoadBalancerBaseTlsCipherPolicy value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LoadBalancerBaseTlsCipherPolicy other && Equals(other);
+        public bool Equals(LoadBalancerBaseTlsCipherPolicy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+    /// </summary>
+    [EnumType]
+    public readonly struct LoadBalancerBaseType : IEquatable<LoadBalancerBaseType>
+    {
+        private readonly string _value;
+
+        private LoadBalancerBaseType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LoadBalancerBaseType Regional { get; } = new LoadBalancerBaseType("REGIONAL");
+        public static LoadBalancerBaseType RegionalNetwork { get; } = new LoadBalancerBaseType("REGIONAL_NETWORK");
+        public static LoadBalancerBaseType Global { get; } = new LoadBalancerBaseType("GLOBAL");
+
+        public static bool operator ==(LoadBalancerBaseType left, LoadBalancerBaseType right) => left.Equals(right);
+        public static bool operator !=(LoadBalancerBaseType left, LoadBalancerBaseType right) => !left.Equals(right);
+
+        public static explicit operator string(LoadBalancerBaseType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LoadBalancerBaseType other && Equals(other);
+        public bool Equals(LoadBalancerBaseType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The slug identifier for the region where the resource will initially be  available.
     /// </summary>
     [EnumType]
@@ -235,6 +392,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         public static LoadBalancerPropertiesRegionEnum Sfo3 { get; } = new LoadBalancerPropertiesRegionEnum("sfo3");
         public static LoadBalancerPropertiesRegionEnum Sgp1 { get; } = new LoadBalancerPropertiesRegionEnum("sgp1");
         public static LoadBalancerPropertiesRegionEnum Tor1 { get; } = new LoadBalancerPropertiesRegionEnum("tor1");
+        public static LoadBalancerPropertiesRegionEnum Syd1 { get; } = new LoadBalancerPropertiesRegionEnum("syd1");
 
         public static bool operator ==(LoadBalancerPropertiesRegionEnum left, LoadBalancerPropertiesRegionEnum right) => left.Equals(right);
         public static bool operator !=(LoadBalancerPropertiesRegionEnum left, LoadBalancerPropertiesRegionEnum right) => !left.Equals(right);

@@ -12,7 +12,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.TagsV2.Outputs
 {
 
     /// <summary>
-    /// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+    /// An embedded object containing key value pairs of resource type and resource statistics.
+    /// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+    /// 
+    /// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
     /// </summary>
     [OutputType]
     public sealed class Resources

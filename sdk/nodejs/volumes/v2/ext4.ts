@@ -82,7 +82,7 @@ export class Ext4 extends pulumi.CustomResource {
      */
     declare public readonly snapshotId: pulumi.Output<string | undefined>;
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     declare public /*out*/ readonly volume: pulumi.Output<outputs.volumes.v2.VolumeFull | undefined>;
@@ -174,7 +174,7 @@ export interface Ext4Args {
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

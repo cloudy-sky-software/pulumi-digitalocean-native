@@ -20,6 +20,26 @@ export const getImageAction: typeof import("./getImageAction").getImageAction = 
 export const getImageActionOutput: typeof import("./getImageAction").getImageActionOutput = null as any;
 utilities.lazyLoad(exports, ["getImageAction","getImageActionOutput"], () => require("./getImageAction"));
 
+export { ImagesAccountTransferArgs } from "./imagesAccountTransfer";
+export type ImagesAccountTransfer = import("./imagesAccountTransfer").ImagesAccountTransfer;
+export const ImagesAccountTransfer: typeof import("./imagesAccountTransfer").ImagesAccountTransfer = null as any;
+utilities.lazyLoad(exports, ["ImagesAccountTransfer"], () => require("./imagesAccountTransfer"));
+
+export { ImagesAccountTransferAcceptArgs } from "./imagesAccountTransferAccept";
+export type ImagesAccountTransferAccept = import("./imagesAccountTransferAccept").ImagesAccountTransferAccept;
+export const ImagesAccountTransferAccept: typeof import("./imagesAccountTransferAccept").ImagesAccountTransferAccept = null as any;
+utilities.lazyLoad(exports, ["ImagesAccountTransferAccept"], () => require("./imagesAccountTransferAccept"));
+
+export { ImagesAccountTransferCancelArgs } from "./imagesAccountTransferCancel";
+export type ImagesAccountTransferCancel = import("./imagesAccountTransferCancel").ImagesAccountTransferCancel;
+export const ImagesAccountTransferCancel: typeof import("./imagesAccountTransferCancel").ImagesAccountTransferCancel = null as any;
+utilities.lazyLoad(exports, ["ImagesAccountTransferCancel"], () => require("./imagesAccountTransferCancel"));
+
+export { ImagesAccountTransferDeclineArgs } from "./imagesAccountTransferDecline";
+export type ImagesAccountTransferDecline = import("./imagesAccountTransferDecline").ImagesAccountTransferDecline;
+export const ImagesAccountTransferDecline: typeof import("./imagesAccountTransferDecline").ImagesAccountTransferDecline = null as any;
+utilities.lazyLoad(exports, ["ImagesAccountTransferDecline"], () => require("./imagesAccountTransferDecline"));
+
 export { ImagesCustomArgs } from "./imagesCustom";
 export type ImagesCustom = import("./imagesCustom").ImagesCustom;
 export const ImagesCustom: typeof import("./imagesCustom").ImagesCustom = null as any;
@@ -50,6 +70,14 @@ const _module = {
         switch (type) {
             case "digitalocean-native:images/v2:Convert":
                 return new Convert(name, <any>undefined, { urn })
+            case "digitalocean-native:images/v2:ImagesAccountTransfer":
+                return new ImagesAccountTransfer(name, <any>undefined, { urn })
+            case "digitalocean-native:images/v2:ImagesAccountTransferAccept":
+                return new ImagesAccountTransferAccept(name, <any>undefined, { urn })
+            case "digitalocean-native:images/v2:ImagesAccountTransferCancel":
+                return new ImagesAccountTransferCancel(name, <any>undefined, { urn })
+            case "digitalocean-native:images/v2:ImagesAccountTransferDecline":
+                return new ImagesAccountTransferDecline(name, <any>undefined, { urn })
             case "digitalocean-native:images/v2:ImagesCustom":
                 return new ImagesCustom(name, <any>undefined, { urn })
             case "digitalocean-native:images/v2:Transfer":

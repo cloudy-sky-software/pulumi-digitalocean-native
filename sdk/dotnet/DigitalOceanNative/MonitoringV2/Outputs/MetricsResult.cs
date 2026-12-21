@@ -15,9 +15,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Outputs
     public sealed class MetricsResult
     {
         /// <summary>
-        /// An object containing the metric labels.
+        /// An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a `host_id` label, and App Platform metrics contain a `app_component` label.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Metric;
+        /// <summary>
+        /// An array of values for the metric.
+        /// </summary>
         public readonly ImmutableArray<ImmutableArray<Union<int, string>>> Values;
 
         [OutputConstructor]

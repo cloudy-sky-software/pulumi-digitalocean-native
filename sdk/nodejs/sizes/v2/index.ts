@@ -9,3 +9,6 @@ export const listSizes: typeof import("./listSizes").listSizes = null as any;
 export const listSizesOutput: typeof import("./listSizes").listSizesOutput = null as any;
 utilities.lazyLoad(exports, ["listSizes","listSizesOutput"], () => require("./listSizes"));
 
+
+// Export enums:
+export * from "../../types/enums/sizes/v2";

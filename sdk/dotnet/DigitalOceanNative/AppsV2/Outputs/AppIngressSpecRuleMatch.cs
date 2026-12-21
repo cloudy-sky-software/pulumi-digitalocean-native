@@ -18,13 +18,21 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     public sealed class AppIngressSpecRuleMatch
     {
         /// <summary>
+        /// The authority to match on.
+        /// </summary>
+        public readonly Outputs.AppIngressSpecRuleStringMatchExact? Authority;
+        /// <summary>
         /// The path to match on.
         /// </summary>
-        public readonly Outputs.AppIngressSpecRuleStringMatch Path;
+        public readonly Outputs.AppIngressSpecRuleStringMatchPrefix? Path;
 
         [OutputConstructor]
-        private AppIngressSpecRuleMatch(Outputs.AppIngressSpecRuleStringMatch path)
+        private AppIngressSpecRuleMatch(
+            Outputs.AppIngressSpecRuleStringMatchExact? authority,
+
+            Outputs.AppIngressSpecRuleStringMatchPrefix? path)
         {
+            Authority = authority;
             Path = path;
         }
     }

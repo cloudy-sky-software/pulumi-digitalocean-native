@@ -59,6 +59,7 @@ export const ImageRegionsItem = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -129,6 +130,7 @@ export const ImagesCustomPropertiesRegion = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -169,6 +171,7 @@ export const TransferPropertiesRegion = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**

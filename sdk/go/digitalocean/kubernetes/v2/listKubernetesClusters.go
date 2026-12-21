@@ -38,9 +38,9 @@ func (val *ListKubernetesClustersArgs) Defaults() *ListKubernetesClustersArgs {
 }
 
 type ListKubernetesClustersResult struct {
-	KubernetesClusters []Cluster  `pulumi:"kubernetesClusters"`
-	Links              *PageLinks `pulumi:"links"`
-	Meta               MetaMeta   `pulumi:"meta"`
+	KubernetesClusters []ClusterRead `pulumi:"kubernetesClusters"`
+	Links              *PageLinks    `pulumi:"links"`
+	Meta               MetaMeta      `pulumi:"meta"`
 }
 
 func ListKubernetesClustersOutput(ctx *pulumi.Context, args ListKubernetesClustersOutputArgs, opts ...pulumi.InvokeOption) ListKubernetesClustersResultOutput {
@@ -76,8 +76,8 @@ func (o ListKubernetesClustersResultOutput) ToListKubernetesClustersResultOutput
 	return o
 }
 
-func (o ListKubernetesClustersResultOutput) KubernetesClusters() ClusterArrayOutput {
-	return o.ApplyT(func(v ListKubernetesClustersResult) []Cluster { return v.KubernetesClusters }).(ClusterArrayOutput)
+func (o ListKubernetesClustersResultOutput) KubernetesClusters() ClusterReadArrayOutput {
+	return o.ApplyT(func(v ListKubernetesClustersResult) []ClusterRead { return v.KubernetesClusters }).(ClusterReadArrayOutput)
 }
 
 func (o ListKubernetesClustersResultOutput) Links() PageLinksPtrOutput {

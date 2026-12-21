@@ -23,9 +23,28 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.AppDatabaseSpec> Databases;
         /// <summary>
+        /// If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+        /// **Note:** This feature is not available for static site components.\
+        /// For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+        /// </summary>
+        public readonly bool? DisableEdgeCache;
+        /// <summary>
+        /// If set to `true`, email addresses in the app will not be obfuscated. This is
+        /// useful for apps that require email addresses to be visible (in the HTML markup).
+        /// </summary>
+        public readonly bool? DisableEmailObfuscation;
+        /// <summary>
         /// A set of hostnames where the application will be available.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppDomainSpec> Domains;
+        /// <summary>
+        /// Specification for app egress configurations.
+        /// </summary>
+        public readonly Outputs.AppEgressSpec? Egress;
+        /// <summary>
+        /// If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+        /// </summary>
+        public readonly bool? EnhancedThreatControlEnabled;
         /// <summary>
         /// Workloads which expose publicly-accessible HTTP services via Functions Components.
         /// </summary>
@@ -38,6 +57,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppJobSpec> Jobs;
+        /// <summary>
+        /// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+        /// </summary>
+        public readonly Outputs.AppMaintenanceSpec? Maintenance;
         /// <summary>
         /// The name of the app. Must be unique across all apps in the same account.
         /// </summary>
@@ -54,6 +77,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// Content which can be rendered to static web assets.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppStaticSiteSpec> StaticSites;
+        public readonly Outputs.AppsVpc? Vpc;
         /// <summary>
         /// Workloads which do not expose publicly-accessible HTTP services.
         /// </summary>
@@ -63,13 +87,23 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         private AppSpec(
             ImmutableArray<Outputs.AppDatabaseSpec> databases,
 
+            bool? disableEdgeCache,
+
+            bool? disableEmailObfuscation,
+
             ImmutableArray<Outputs.AppDomainSpec> domains,
+
+            Outputs.AppEgressSpec? egress,
+
+            bool? enhancedThreatControlEnabled,
 
             ImmutableArray<Outputs.AppFunctionsSpec> functions,
 
             Outputs.AppIngressSpec? ingress,
 
             ImmutableArray<Outputs.AppJobSpec> jobs,
+
+            Outputs.AppMaintenanceSpec? maintenance,
 
             string name,
 
@@ -79,17 +113,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             ImmutableArray<Outputs.AppStaticSiteSpec> staticSites,
 
+            Outputs.AppsVpc? vpc,
+
             ImmutableArray<Outputs.AppWorkerSpec> workers)
         {
             Databases = databases;
+            DisableEdgeCache = disableEdgeCache;
+            DisableEmailObfuscation = disableEmailObfuscation;
             Domains = domains;
+            Egress = egress;
+            EnhancedThreatControlEnabled = enhancedThreatControlEnabled;
             Functions = functions;
             Ingress = ingress;
             Jobs = jobs;
+            Maintenance = maintenance;
             Name = name;
             Region = region;
             Services = services;
             StaticSites = staticSites;
+            Vpc = vpc;
             Workers = workers;
         }
     }

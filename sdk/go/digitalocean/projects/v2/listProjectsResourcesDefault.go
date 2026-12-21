@@ -27,8 +27,9 @@ type ListProjectsResourcesDefaultArgs struct {
 }
 
 type ListProjectsResourcesDefaultResult struct {
-	Links     *PageLinks `pulumi:"links"`
-	Meta      MetaMeta   `pulumi:"meta"`
+	Links *PageLinks `pulumi:"links"`
+	Meta  MetaMeta   `pulumi:"meta"`
+	// The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
 	Resources []Resource `pulumi:"resources"`
 }
 
@@ -68,6 +69,7 @@ func (o ListProjectsResourcesDefaultResultOutput) Meta() MetaMetaOutput {
 	return o.ApplyT(func(v ListProjectsResourcesDefaultResult) MetaMeta { return v.Meta }).(MetaMetaOutput)
 }
 
+// The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
 func (o ListProjectsResourcesDefaultResultOutput) Resources() ResourceArrayOutput {
 	return o.ApplyT(func(v ListProjectsResourcesDefaultResult) []Resource { return v.Resources }).(ResourceArrayOutput)
 }

@@ -27,7 +27,7 @@ export interface GetDatabasesConfigArgs {
 }
 
 export interface GetDatabasesConfigResult {
-    readonly config?: outputs.databases.v2.Mysql | outputs.databases.v2.Postgres | outputs.databases.v2.Redis;
+    readonly config?: outputs.databases.v2.MysqlAdvancedConfig | outputs.databases.v2.PostgresAdvancedConfig | outputs.databases.v2.RedisAdvancedConfig | outputs.databases.v2.ValkeyAdvancedConfig | outputs.databases.v2.MongoAdvancedConfig | outputs.databases.v2.KafkaAdvancedConfig | outputs.databases.v2.OpensearchAdvancedConfig;
 }
 export function getDatabasesConfigOutput(args: GetDatabasesConfigOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDatabasesConfigResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

@@ -28,7 +28,7 @@ class MonitoringAlertPolicyArgs:
                  enabled: pulumi.Input[_builtins.bool],
                  entities: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  tags: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 type: pulumi.Input['Type'],
+                 type: pulumi.Input['MonitoringAlertPolicyType'],
                  value: pulumi.Input[_builtins.float],
                  window: pulumi.Input['Window'],
                  query_params: pulumi.Input[Optional['MonitoringAlertPolicyQueryParamsArgs']] = None):
@@ -105,11 +105,11 @@ class MonitoringAlertPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input['Type']:
+    def type(self) -> pulumi.Input['MonitoringAlertPolicyType']:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input['Type']):
+    def type(self, value: pulumi.Input['MonitoringAlertPolicyType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
@@ -156,7 +156,7 @@ class MonitoringAlertPolicy(pulumi.CustomResource):
                  entities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional[Union['MonitoringAlertPolicyQueryParamsArgs', 'MonitoringAlertPolicyQueryParamsArgsDict', 'outputs.MonitoringAlertPolicyQueryParams']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 type: pulumi.Input[Optional['Type']] = None,
+                 type: pulumi.Input[Optional['MonitoringAlertPolicyType']] = None,
                  value: pulumi.Input[Optional[_builtins.float]] = None,
                  window: pulumi.Input[Optional['Window']] = None,
                  __props__=None):
@@ -198,7 +198,7 @@ class MonitoringAlertPolicy(pulumi.CustomResource):
                  entities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional[Union['MonitoringAlertPolicyQueryParamsArgs', 'MonitoringAlertPolicyQueryParamsArgsDict', 'outputs.MonitoringAlertPolicyQueryParams']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 type: pulumi.Input[Optional['Type']] = None,
+                 type: pulumi.Input[Optional['MonitoringAlertPolicyType']] = None,
                  value: pulumi.Input[Optional[_builtins.float]] = None,
                  window: pulumi.Input[Optional['Window']] = None,
                  __props__=None):
@@ -325,7 +325,7 @@ class MonitoringAlertPolicy(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Output['Type']:
+    def type(self) -> pulumi.Output['MonitoringAlertPolicyType']:
         return pulumi.get(self, "type")
 
     @_builtins.property

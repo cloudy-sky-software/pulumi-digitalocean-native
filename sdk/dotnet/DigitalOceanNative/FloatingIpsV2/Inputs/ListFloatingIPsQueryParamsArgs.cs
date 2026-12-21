@@ -40,6 +40,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FloatingIpsV2.Inputs
         [Input("perPage")]
         public Input<int>? PerPage { get; set; }
 
+        /// <summary>
+        /// Field to sort results by. Possible values are `created_at`, `updated_at`,
+        /// `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+        /// as `id`.
+        /// 
+        /// Sorting by `droplet_id` orders floating IPs by the Droplet they are
+        /// assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+        /// lowest value, so they are returned first when `sort_direction` is `asc`
+        /// and last when it is `desc`.
+        /// </summary>
+        [Input("sort")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.FloatingIpsV2.ListFloatingIPsQueryParamsSort>? Sort { get; set; }
+
+        /// <summary>
+        /// Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+        /// </summary>
+        [Input("sortDirection")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.FloatingIpsV2.ListFloatingIPsQueryParamsSortDirection>? SortDirection { get; set; }
+
         public ListFloatingIPsQueryParamsArgs()
         {
             Page = 1;

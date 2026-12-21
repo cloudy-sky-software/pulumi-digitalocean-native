@@ -17,6 +17,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// <summary>
         /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         /// </summary>
+        public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> AdvancedMysql;
+        /// <summary>
+        /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> AdvancedPg;
+        /// <summary>
+        /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> Kafka;
+        /// <summary>
+        /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        /// </summary>
         public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> Mongodb;
         /// <summary>
         /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
@@ -25,26 +37,49 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// <summary>
         /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         /// </summary>
+        public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> Opensearch;
+        /// <summary>
+        /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        /// </summary>
         public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> Pg;
         /// <summary>
         /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
         /// </summary>
         public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> Redis;
+        /// <summary>
+        /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DatabaseVersionAvailability> Valkey;
 
         [OutputConstructor]
         private OptionsVersionAvailabilityProperties(
+            ImmutableArray<Outputs.DatabaseVersionAvailability> advancedMysql,
+
+            ImmutableArray<Outputs.DatabaseVersionAvailability> advancedPg,
+
+            ImmutableArray<Outputs.DatabaseVersionAvailability> kafka,
+
             ImmutableArray<Outputs.DatabaseVersionAvailability> mongodb,
 
             ImmutableArray<Outputs.DatabaseVersionAvailability> mysql,
 
+            ImmutableArray<Outputs.DatabaseVersionAvailability> opensearch,
+
             ImmutableArray<Outputs.DatabaseVersionAvailability> pg,
 
-            ImmutableArray<Outputs.DatabaseVersionAvailability> redis)
+            ImmutableArray<Outputs.DatabaseVersionAvailability> redis,
+
+            ImmutableArray<Outputs.DatabaseVersionAvailability> valkey)
         {
+            AdvancedMysql = advancedMysql;
+            AdvancedPg = advancedPg;
+            Kafka = kafka;
             Mongodb = mongodb;
             Mysql = mysql;
+            Opensearch = opensearch;
             Pg = pg;
             Redis = redis;
+            Valkey = valkey;
         }
     }
 }

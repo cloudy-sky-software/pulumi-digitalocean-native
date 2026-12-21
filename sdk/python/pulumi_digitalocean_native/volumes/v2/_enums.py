@@ -46,6 +46,7 @@ class Ext4PropertiesRegion(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:volumes/v2:ListVolumesQueryParamsRegion")
@@ -67,6 +68,7 @@ class ListVolumesQueryParamsRegion(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:volumes/v2:SnapshotsPropertiesResourceType")
@@ -97,6 +99,7 @@ class VolumeActionCreateBaseRegion(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:volumes/v2:VolumeActionCreateBaseType")
@@ -128,3 +131,4 @@ class XfsPropertiesRegion(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"

@@ -34,13 +34,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         /// <summary>
         /// - MYSQL: MySQL
         /// - PG: PostgreSQL
-        /// - REDIS: Redis
+        /// - REDIS: Caching
+        /// - MONGODB: MongoDB
+        /// - KAFKA: Kafka
+        /// - OPENSEARCH: OpenSearch
+        /// - VALKEY: ValKey
         /// </summary>
         [Input("engine")]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppDatabaseSpecEngine>? Engine { get; set; }
 
         /// <summary>
-        /// The name. Must be unique across all components within the same app.
+        /// The database's name. The name must be unique across all components within the same app and cannot use capital letters.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

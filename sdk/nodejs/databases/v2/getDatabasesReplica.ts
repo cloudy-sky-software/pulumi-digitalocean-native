@@ -32,7 +32,7 @@ export interface GetDatabasesReplicaArgs {
 }
 
 export interface GetDatabasesReplicaResult {
-    readonly replica?: outputs.databases.v2.DatabaseReplica;
+    readonly replica?: outputs.databases.v2.DatabaseReplicaRead;
 }
 export function getDatabasesReplicaOutput(args: GetDatabasesReplicaOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDatabasesReplicaResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

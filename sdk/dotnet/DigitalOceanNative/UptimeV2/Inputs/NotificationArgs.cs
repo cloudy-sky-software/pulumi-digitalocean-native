@@ -20,7 +20,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.UptimeV2.Inputs
         private InputList<string>? _email;
 
         /// <summary>
-        /// An email to notify on an alert trigger.
+        /// An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
         /// </summary>
         public InputList<string> Email
         {

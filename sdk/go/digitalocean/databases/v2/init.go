@@ -23,16 +23,32 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:databases/v2:Database":
 		r = &Database{}
+	case "digitalocean-native:databases/v2:DatabasesAutoscale":
+		r = &DatabasesAutoscale{}
 	case "digitalocean-native:databases/v2:DatabasesCluster":
 		r = &DatabasesCluster{}
+	case "digitalocean-native:databases/v2:DatabasesClusterMetricsCredential":
+		r = &DatabasesClusterMetricsCredential{}
 	case "digitalocean-native:databases/v2:DatabasesClusterSize":
 		r = &DatabasesClusterSize{}
 	case "digitalocean-native:databases/v2:DatabasesConnectionPool":
 		r = &DatabasesConnectionPool{}
+	case "digitalocean-native:databases/v2:DatabasesDoSetting":
+		r = &DatabasesDoSetting{}
 	case "digitalocean-native:databases/v2:DatabasesEvictionPolicy":
 		r = &DatabasesEvictionPolicy{}
 	case "digitalocean-native:databases/v2:DatabasesFirewallRules":
 		r = &DatabasesFirewallRules{}
+	case "digitalocean-native:databases/v2:DatabasesKafkaSchema":
+		r = &DatabasesKafkaSchema{}
+	case "digitalocean-native:databases/v2:DatabasesKafkaSchemaConfig":
+		r = &DatabasesKafkaSchemaConfig{}
+	case "digitalocean-native:databases/v2:DatabasesKafkaSchemaSubjectConfig":
+		r = &DatabasesKafkaSchemaSubjectConfig{}
+	case "digitalocean-native:databases/v2:DatabasesKafkaTopic":
+		r = &DatabasesKafkaTopic{}
+	case "digitalocean-native:databases/v2:DatabasesLogsink":
+		r = &DatabasesLogsink{}
 	case "digitalocean-native:databases/v2:DatabasesMaintenanceWindow":
 		r = &DatabasesMaintenanceWindow{}
 	case "digitalocean-native:databases/v2:DatabasesMajorVersion":

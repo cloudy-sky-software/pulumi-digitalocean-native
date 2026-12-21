@@ -15,7 +15,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
     public sealed class Droplet
     {
         /// <summary>
-        /// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+        /// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.&lt;br&gt;Requires `image:read` scope.
         /// </summary>
         public readonly ImmutableArray<int> BackupIds;
         /// <summary>
@@ -27,19 +27,27 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
         /// </summary>
         public readonly int Disk;
         /// <summary>
+        /// An array of objects containing information about the disks available to the Droplet.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DiskInfo> DiskInfo;
+        /// <summary>
         /// An array of features enabled on this Droplet.
         /// </summary>
         public readonly ImmutableArray<string> Features;
         /// <summary>
+        /// An object containing information about the GPU capabilities of Droplets created with this size.
+        /// </summary>
+        public readonly Outputs.GpuInfo? GpuInfo;
+        /// <summary>
         /// A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
         /// </summary>
         public readonly int Id;
-        public readonly Outputs.Image Image;
+        public readonly Outputs.DropletImage Image;
         /// <summary>
         /// **Note**: All Droplets created after March 2017 use internal kernels by default.
         /// These Droplets will have this attribute set to `null`.
         /// 
-        /// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+        /// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
         /// for Droplets with externally managed kernels. This will initially be set to
         /// the kernel of the base image when the Droplet is created.
         /// </summary>
@@ -60,10 +68,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
         /// The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
         /// </summary>
         public readonly Outputs.DropletNetworksProperties Networks;
-        /// <summary>
-        /// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-        /// </summary>
-        public readonly Outputs.DropletNextBackupWindowProperties NextBackupWindow;
+        public readonly Outputs.DropletsDropletNextBackupWindow NextBackupWindow;
         public readonly Outputs.Region Region;
         public readonly Outputs.Size Size;
         /// <summary>
@@ -71,7 +76,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
         /// </summary>
         public readonly string SizeSlug;
         /// <summary>
-        /// An array of snapshot IDs of any snapshots created from the Droplet instance.
+        /// An array of snapshot IDs of any snapshots created from the Droplet instance.&lt;br&gt;Requires `image:read` scope.
         /// </summary>
         public readonly ImmutableArray<int> SnapshotIds;
         /// <summary>
@@ -79,7 +84,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
         /// </summary>
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.DropletStatus Status;
         /// <summary>
-        /// An array of Tags the Droplet has been tagged with.
+        /// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.&lt;br&gt;Requires `vpc:read` scope.
+        /// </summary>
+        public readonly string? SubnetUuid;
+        /// <summary>
+        /// An array of Tags the Droplet has been tagged with.&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
         /// <summary>
@@ -87,11 +96,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
         /// </summary>
         public readonly int Vcpus;
         /// <summary>
-        /// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+        /// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.&lt;br&gt;Requires `block_storage:read` scope.
         /// </summary>
         public readonly ImmutableArray<string> VolumeIds;
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the Droplet is assigned.
+        /// A string specifying the UUID of the VPC to which the Droplet is assigned.&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         public readonly string? VpcUuid;
 
@@ -103,11 +112,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
 
             int disk,
 
+            ImmutableArray<Outputs.DiskInfo> diskInfo,
+
             ImmutableArray<string> features,
+
+            Outputs.GpuInfo? gpuInfo,
 
             int id,
 
-            Outputs.Image image,
+            Outputs.DropletImage image,
 
             Outputs.Kernel? kernel,
 
@@ -119,7 +132,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
 
             Outputs.DropletNetworksProperties networks,
 
-            Outputs.DropletNextBackupWindowProperties nextBackupWindow,
+            Outputs.DropletsDropletNextBackupWindow nextBackupWindow,
 
             Outputs.Region region,
 
@@ -130,6 +143,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
             ImmutableArray<int> snapshotIds,
 
             CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.DropletStatus status,
+
+            string? subnetUuid,
 
             ImmutableArray<string> tags,
 
@@ -142,7 +157,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
             BackupIds = backupIds;
             CreatedAt = createdAt;
             Disk = disk;
+            DiskInfo = diskInfo;
             Features = features;
+            GpuInfo = gpuInfo;
             Id = id;
             Image = image;
             Kernel = kernel;
@@ -156,6 +173,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Outputs
             SizeSlug = sizeSlug;
             SnapshotIds = snapshotIds;
             Status = status;
+            SubnetUuid = subnetUuid;
             Tags = tags;
             Vcpus = vcpus;
             VolumeIds = volumeIds;

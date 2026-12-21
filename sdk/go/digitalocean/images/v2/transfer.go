@@ -20,7 +20,8 @@ type Transfer struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams TransferQueryParamsPtrOutput `pulumi:"queryParams"`
 	Region      RegionPtrOutput              `pulumi:"region"`
-	RegionSlug  TransferRegionSlugPtrOutput  `pulumi:"regionSlug"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug pulumi.StringPtrOutput `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId pulumi.IntPtrOutput `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -158,8 +159,9 @@ func (o TransferOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v *Transfer) RegionPtrOutput { return v.Region }).(RegionPtrOutput)
 }
 
-func (o TransferOutput) RegionSlug() TransferRegionSlugPtrOutput {
-	return o.ApplyT(func(v *Transfer) TransferRegionSlugPtrOutput { return v.RegionSlug }).(TransferRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o TransferOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Transfer) pulumi.StringPtrOutput { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.

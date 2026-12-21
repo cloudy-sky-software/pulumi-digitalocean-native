@@ -8,8 +8,11 @@ import typing
 
 # Make subpackages available:
 if typing.TYPE_CHECKING:
+    import pulumi_digitalocean_native.images.v1 as __v1
+    v1 = __v1
     import pulumi_digitalocean_native.images.v2 as __v2
     v2 = __v2
 else:
+    v1 = _utilities.lazy_import('pulumi_digitalocean_native.images.v1')
     v2 = _utilities.lazy_import('pulumi_digitalocean_native.images.v2')
 

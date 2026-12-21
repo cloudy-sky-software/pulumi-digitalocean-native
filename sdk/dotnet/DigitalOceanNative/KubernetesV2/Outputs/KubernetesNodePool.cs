@@ -23,6 +23,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
         /// </summary>
         public readonly int? Count;
         /// <summary>
+        /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.KubernetesNodePoolGpuPartitionGpuPartitionMode? GpuPartitionMode;
+        /// <summary>
         /// A unique ID that can be used to identify and reference a specific node pool.
         /// </summary>
         public readonly string? Id;
@@ -51,7 +55,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
         /// </summary>
         public readonly string? Size;
         /// <summary>
-        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        /// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        /// </summary>
+        public readonly string? SpotReclaimedAt;
+        /// <summary>
+        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
         /// <summary>
@@ -64,6 +72,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
             bool? autoScale,
 
             int? count,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.KubernetesNodePoolGpuPartitionGpuPartitionMode? gpuPartitionMode,
 
             string? id,
 
@@ -79,12 +89,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
 
             string? size,
 
+            string? spotReclaimedAt,
+
             ImmutableArray<string> tags,
 
             ImmutableArray<Outputs.KubernetesNodePoolTaint> taints)
         {
             AutoScale = autoScale;
             Count = count;
+            GpuPartitionMode = gpuPartitionMode;
             Id = id;
             Labels = labels;
             MaxNodes = maxNodes;
@@ -92,6 +105,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
             Name = name;
             Nodes = nodes;
             Size = size;
+            SpotReclaimedAt = spotReclaimedAt;
             Tags = tags;
             Taints = taints;
         }

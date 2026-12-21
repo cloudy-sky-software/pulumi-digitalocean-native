@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     public partial class DatabasesEvictionPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A string specifying the desired eviction policy for the Redis cluster.
+        /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
         /// 
         /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
         /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -85,7 +85,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Input<string>? DatabaseClusterUuid { get; set; }
 
         /// <summary>
-        /// A string specifying the desired eviction policy for the Redis cluster.
+        /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
         /// 
         /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
         /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.

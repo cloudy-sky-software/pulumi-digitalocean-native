@@ -41,7 +41,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
 
         [Output("type")]
-        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Type> Type { get; private set; } = null!;
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.MonitoringAlertPolicyType> Type { get; private set; } = null!;
 
         [Output("value")]
         public Output<double> Value { get; private set; } = null!;
@@ -130,7 +130,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
         }
 
         [Input("type", required: true)]
-        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Type> Type { get; set; } = null!;
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.MonitoringAlertPolicyType> Type { get; set; } = null!;
 
         [Input("value", required: true)]
         public Input<double> Value { get; set; } = null!;

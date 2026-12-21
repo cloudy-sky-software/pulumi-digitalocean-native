@@ -23,6 +23,7 @@ __all__ = ['RegistryArgs', 'Registry']
 class RegistryArgs:
     def __init__(__self__, *,
                  subscription_tier_slug: pulumi.Input['SubscriptionTierSlug'],
+                 insights: pulumi.Input[Optional['RegistryInsightsOptInArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional['RegistryQueryParamsArgs']] = None,
                  region: pulumi.Input[Optional['Region']] = None):
@@ -30,11 +31,14 @@ class RegistryArgs:
         The set of arguments for constructing a Registry resource.
 
         :param pulumi.Input['SubscriptionTierSlug'] subscription_tier_slug: The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
+        :param pulumi.Input['RegistryInsightsOptInArgs'] insights: An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
         :param pulumi.Input[_builtins.str] name: A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
         :param pulumi.Input['RegistryQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input['Region'] region: Slug of the region where registry data is stored. When not provided, a region will be selected.
         """
         pulumi.set(__self__, "subscription_tier_slug", subscription_tier_slug)
+        if insights is not None:
+            pulumi.set(__self__, "insights", insights)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if query_params is not None:
@@ -53,6 +57,18 @@ class RegistryArgs:
     @subscription_tier_slug.setter
     def subscription_tier_slug(self, value: pulumi.Input['SubscriptionTierSlug']):
         pulumi.set(self, "subscription_tier_slug", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Input[Optional['RegistryInsightsOptInArgs']]:
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+        """
+        return pulumi.get(self, "insights")
+
+    @insights.setter
+    def insights(self, value: pulumi.Input[Optional['RegistryInsightsOptInArgs']]):
+        pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter
@@ -97,6 +113,7 @@ class Registry(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 insights: pulumi.Input[Optional[Union['RegistryInsightsOptInArgs', 'RegistryInsightsOptInArgsDict', 'outputs.RegistryInsightsOptIn']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional[Union['RegistryQueryParamsArgs', 'RegistryQueryParamsArgsDict', 'outputs.RegistryQueryParams']]] = None,
                  region: pulumi.Input[Optional['Region']] = None,
@@ -107,6 +124,7 @@ class Registry(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['RegistryInsightsOptInArgs', 'RegistryInsightsOptInArgsDict', 'outputs.RegistryInsightsOptIn']] insights: An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
         :param pulumi.Input[_builtins.str] name: A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
         :param pulumi.Input[Union['RegistryQueryParamsArgs', 'RegistryQueryParamsArgsDict', 'outputs.RegistryQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input['Region'] region: Slug of the region where registry data is stored. When not provided, a region will be selected.
@@ -136,6 +154,7 @@ class Registry(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 insights: pulumi.Input[Optional[Union['RegistryInsightsOptInArgs', 'RegistryInsightsOptInArgsDict', 'outputs.RegistryInsightsOptIn']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional[Union['RegistryQueryParamsArgs', 'RegistryQueryParamsArgsDict', 'outputs.RegistryQueryParams']]] = None,
                  region: pulumi.Input[Optional['Region']] = None,
@@ -149,6 +168,7 @@ class Registry(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = RegistryArgs.__new__(RegistryArgs)
 
+            __props__.__dict__["insights"] = insights
             __props__.__dict__["name"] = name
             __props__.__dict__["query_params"] = query_params
             __props__.__dict__["region"] = region
@@ -178,6 +198,7 @@ class Registry(pulumi.CustomResource):
 
         __props__ = RegistryArgs.__new__(RegistryArgs)
 
+        __props__.__dict__["insights"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["region"] = None
@@ -190,6 +211,14 @@ class Registry(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'digitalocean-native:registry/v2:Registry', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Output[Optional['outputs.RegistryInsightsOptIn']]:
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+        """
+        return pulumi.get(self, "insights")
 
     @_builtins.property
     @pulumi.getter

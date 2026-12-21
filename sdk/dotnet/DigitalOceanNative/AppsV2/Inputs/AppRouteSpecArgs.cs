@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
     public sealed class AppRouteSpecArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+        /// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
         /// </summary>
         [Input("path")]
         public Input<string>? Path { get; set; }

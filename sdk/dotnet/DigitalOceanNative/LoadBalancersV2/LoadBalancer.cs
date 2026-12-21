@@ -10,6 +10,9 @@ using Pulumi;
 
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
 {
+    /// <summary>
+    /// The request schema for creating a load balancer. This is the same as the update schema with the addition of the create-only `ip` field, which assigns a Bring Your Own IP (BYOIP) address to the load balancer.
+    /// </summary>
     [DigitalOceanNativeResourceType("digitalocean-native:load_balancers/v2:LoadBalancer")]
     public partial class LoadBalancer : global::Pulumi.CustomResource
     {
@@ -30,6 +33,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         /// </summary>
         [Output("disableLetsEncryptDnsRecords")]
         public Output<bool?> DisableLetsEncryptDnsRecords { get; private set; } = null!;
+
+        /// <summary>
+        /// An array of objects specifying the domain configurations for a Global load balancer.
+        /// </summary>
+        [Output("domains")]
+        public Output<ImmutableArray<Outputs.Domains>> Domains { get; private set; } = null!;
 
         /// <summary>
         /// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
@@ -56,6 +65,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         public Output<ImmutableArray<Outputs.ForwardingRule>> ForwardingRules { get; private set; } = null!;
 
         /// <summary>
+        /// An object specifying forwarding configurations for a Global load balancer.
+        /// </summary>
+        [Output("glbSettings")]
+        public Output<Outputs.GlbSettings?> GlbSettings { get; private set; } = null!;
+
+        /// <summary>
         /// An object specifying health check settings for the load balancer.
         /// </summary>
         [Output("healthCheck")]
@@ -68,10 +83,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         public Output<int?> HttpIdleTimeoutSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// An attribute containing the public-facing IP address of the load balancer.
+        /// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
         /// </summary>
         [Output("ip")]
         public Output<string?> Ip { get; private set; } = null!;
+
+        /// <summary>
+        /// An attribute containing the public-facing IPv6 address of the load balancer.
+        /// </summary>
+        [Output("ipv6")]
+        public Output<string?> Ipv6 { get; private set; } = null!;
 
         [Output("loadBalancer")]
         public Output<Outputs.LoadBalancer?> LoadBalancerValue { get; private set; } = null!;
@@ -81,6 +102,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         /// </summary>
         [Output("name")]
         public Output<string?> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+        /// </summary>
+        [Output("network")]
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetwork?> Network { get; private set; } = null!;
+
+        /// <summary>
+        /// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+        /// </summary>
+        [Output("networkStack")]
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetworkStack?> NetworkStack { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
@@ -134,6 +167,36 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         /// </summary>
         [Output("stickySessions")]
         public Output<Outputs.StickySessions?> StickySessions { get; private set; } = null!;
+
+        /// <summary>
+        /// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+        /// </summary>
+        [Output("subnetUuid")]
+        public Output<string?> SubnetUuid { get; private set; } = null!;
+
+        /// <summary>
+        /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+        /// </summary>
+        [Output("tag")]
+        public Output<string?> Tag { get; private set; } = null!;
+
+        /// <summary>
+        /// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+        /// </summary>
+        [Output("targetLoadBalancerIds")]
+        public Output<ImmutableArray<string>> TargetLoadBalancerIds { get; private set; } = null!;
+
+        /// <summary>
+        /// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+        /// </summary>
+        [Output("tlsCipherPolicy")]
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseTlsCipherPolicy?> TlsCipherPolicy { get; private set; } = null!;
+
+        /// <summary>
+        /// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+        /// </summary>
+        [Output("type")]
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseType?> Type { get; private set; } = null!;
 
         /// <summary>
         /// A string specifying the UUID of the VPC to which the load balancer is assigned.
@@ -205,6 +268,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         [Input("disableLetsEncryptDnsRecords")]
         public Input<bool>? DisableLetsEncryptDnsRecords { get; set; }
 
+        [Input("domains")]
+        private InputList<Inputs.DomainsArgs>? _domains;
+
+        /// <summary>
+        /// An array of objects specifying the domain configurations for a Global load balancer.
+        /// </summary>
+        public InputList<Inputs.DomainsArgs> Domains
+        {
+            get => _domains ?? (_domains = new InputList<Inputs.DomainsArgs>());
+            set => _domains = value;
+        }
+
         /// <summary>
         /// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
         /// </summary>
@@ -236,6 +311,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         }
 
         /// <summary>
+        /// An object specifying forwarding configurations for a Global load balancer.
+        /// </summary>
+        [Input("glbSettings")]
+        public Input<Inputs.GlbSettingsArgs>? GlbSettings { get; set; }
+
+        /// <summary>
         /// An object specifying health check settings for the load balancer.
         /// </summary>
         [Input("healthCheck")]
@@ -248,16 +329,34 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         public Input<int>? HttpIdleTimeoutSeconds { get; set; }
 
         /// <summary>
-        /// An attribute containing the public-facing IP address of the load balancer.
+        /// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
         /// </summary>
         [Input("ip")]
         public Input<string>? Ip { get; set; }
+
+        /// <summary>
+        /// An attribute containing the public-facing IPv6 address of the load balancer.
+        /// </summary>
+        [Input("ipv6")]
+        public Input<string>? Ipv6 { get; set; }
 
         /// <summary>
         /// A human-readable name for a load balancer instance.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+        /// </summary>
+        [Input("network")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetwork>? Network { get; set; }
+
+        /// <summary>
+        /// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+        /// </summary>
+        [Input("networkStack")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetworkStack>? NetworkStack { get; set; }
 
         /// <summary>
         /// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
@@ -313,6 +412,42 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
         public Input<Inputs.StickySessionsArgs>? StickySessions { get; set; }
 
         /// <summary>
+        /// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+        /// </summary>
+        [Input("subnetUuid")]
+        public Input<string>? SubnetUuid { get; set; }
+
+        /// <summary>
+        /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+        /// </summary>
+        [Input("tag")]
+        public Input<string>? Tag { get; set; }
+
+        [Input("targetLoadBalancerIds")]
+        private InputList<string>? _targetLoadBalancerIds;
+
+        /// <summary>
+        /// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+        /// </summary>
+        public InputList<string> TargetLoadBalancerIds
+        {
+            get => _targetLoadBalancerIds ?? (_targetLoadBalancerIds = new InputList<string>());
+            set => _targetLoadBalancerIds = value;
+        }
+
+        /// <summary>
+        /// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+        /// </summary>
+        [Input("tlsCipherPolicy")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseTlsCipherPolicy>? TlsCipherPolicy { get; set; }
+
+        /// <summary>
+        /// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+        /// </summary>
+        [Input("type")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseType>? Type { get; set; }
+
+        /// <summary>
         /// A string specifying the UUID of the VPC to which the load balancer is assigned.
         /// </summary>
         [Input("vpcUuid")]
@@ -325,9 +460,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2
             EnableBackendKeepalive = false;
             EnableProxyProtocol = false;
             HttpIdleTimeoutSeconds = 60;
+            Network = CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetwork.External;
+            NetworkStack = CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseNetworkStack.Ipv4;
             RedirectHttpToHttps = false;
             Size = CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseSize.LbSmall;
             SizeUnit = 1;
+            TlsCipherPolicy = CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseTlsCipherPolicy.Default;
+            Type = CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.LoadBalancerBaseType.Regional;
         }
         public static new LoadBalancerArgs Empty => new LoadBalancerArgs();
     }

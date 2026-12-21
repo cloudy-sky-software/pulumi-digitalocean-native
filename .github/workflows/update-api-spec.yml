@@ -67,7 +67,7 @@ jobs:
           commit-message: "Update DigitalOcean OpenAPI spec"
           title: "Update DigitalOcean OpenAPI spec"
           body: |
-            Automated update of the Fly Machines OpenAPI spec from https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml.
+            Automated update of the DigitalOcean OpenAPI spec from https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml.
 
             See https://github.com/digitalocean/openapi for API spec sources.
 

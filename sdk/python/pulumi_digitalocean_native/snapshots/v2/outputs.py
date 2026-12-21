@@ -111,7 +111,7 @@ class Snapshots(dict):
         :param _builtins.str resource_id: The unique identifier for the resource that the snapshot originated from.
         :param 'SnapshotsPropertiesResourceType' resource_type: The type of resource that the snapshot originated from.
         :param _builtins.float size_gigabytes: The billable size of the snapshot in gigabytes.
-        :param Sequence[_builtins.str] tags: An array of Tags the snapshot has been tagged with.
+        :param Sequence[_builtins.str] tags: An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "min_disk_size", min_disk_size)
@@ -182,7 +182,7 @@ class Snapshots(dict):
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
-        An array of Tags the snapshot has been tagged with.
+        An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 

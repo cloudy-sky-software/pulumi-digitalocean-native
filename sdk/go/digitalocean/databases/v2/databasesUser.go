@@ -15,20 +15,27 @@ import (
 type DatabasesUser struct {
 	pulumi.CustomResourceState
 
+	// Access certificate for TLS client authentication. (Kafka only)
+	AccessCert pulumi.StringPtrOutput `pulumi:"accessCert"`
+	// Access key for TLS client authentication. (Kafka only)
+	AccessKey     pulumi.StringPtrOutput `pulumi:"accessKey"`
 	MysqlSettings MysqlSettingsPtrOutput `pulumi:"mysqlSettings"`
 	// The name of a database user.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
-	// A randomly generated password for the database user.
+	// A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesUserQueryParamsPtrOutput `pulumi:"queryParams"`
+	// (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
 	// For MongoDB clusters, set to `true` to create a read-only user.
 	// This option is not currently supported for other database engines.
 	Readonly pulumi.BoolPtrOutput `pulumi:"readonly"`
-	// A string representing the database user's role. The value will be either
-	// "primary" or "normal".
-	Role DatabaseUserRolePtrOutput `pulumi:"role"`
-	User DatabaseUserOutput        `pulumi:"user"`
+	// A string representing the database user's role. For Valkey clusters, the
+	// value will be either "default" or "regular". For all other engines, the
+	// value will be either "primary" or "normal".
+	Role     DatabaseUserRolePtrOutput `pulumi:"role"`
+	Settings UserSettingsPtrOutput     `pulumi:"settings"`
+	User     DatabaseUserOutput        `pulumi:"user"`
 }
 
 // NewDatabasesUser registers a new resource with the given unique name, arguments, and options.
@@ -80,40 +87,54 @@ func DatabasesUserExists(ctx *pulumi.Context,
 }
 
 type databasesUserArgs struct {
+	// Access certificate for TLS client authentication. (Kafka only)
+	AccessCert *string `pulumi:"accessCert"`
+	// Access key for TLS client authentication. (Kafka only)
+	AccessKey *string `pulumi:"accessKey"`
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid *string        `pulumi:"databaseClusterUuid"`
 	MysqlSettings       *MysqlSettings `pulumi:"mysqlSettings"`
 	// The name of a database user.
 	Name string `pulumi:"name"`
-	// A randomly generated password for the database user.
+	// A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
 	Password *string `pulumi:"password"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *DatabasesUserQueryParams `pulumi:"queryParams"`
+	// (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
 	// For MongoDB clusters, set to `true` to create a read-only user.
 	// This option is not currently supported for other database engines.
 	Readonly *bool `pulumi:"readonly"`
-	// A string representing the database user's role. The value will be either
-	// "primary" or "normal".
-	Role *DatabaseUserRole `pulumi:"role"`
+	// A string representing the database user's role. For Valkey clusters, the
+	// value will be either "default" or "regular". For all other engines, the
+	// value will be either "primary" or "normal".
+	Role     *DatabaseUserRole `pulumi:"role"`
+	Settings *UserSettings     `pulumi:"settings"`
 }
 
 // The set of arguments for constructing a DatabasesUser resource.
 type DatabasesUserArgs struct {
+	// Access certificate for TLS client authentication. (Kafka only)
+	AccessCert pulumi.StringPtrInput
+	// Access key for TLS client authentication. (Kafka only)
+	AccessKey pulumi.StringPtrInput
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid pulumi.StringPtrInput
 	MysqlSettings       MysqlSettingsPtrInput
 	// The name of a database user.
 	Name pulumi.StringInput
-	// A randomly generated password for the database user.
+	// A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
 	Password pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesUserQueryParamsPtrInput
+	// (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
 	// For MongoDB clusters, set to `true` to create a read-only user.
 	// This option is not currently supported for other database engines.
 	Readonly pulumi.BoolPtrInput
-	// A string representing the database user's role. The value will be either
-	// "primary" or "normal".
-	Role DatabaseUserRolePtrInput
+	// A string representing the database user's role. For Valkey clusters, the
+	// value will be either "default" or "regular". For all other engines, the
+	// value will be either "primary" or "normal".
+	Role     DatabaseUserRolePtrInput
+	Settings UserSettingsPtrInput
 }
 
 func (DatabasesUserArgs) ElementType() reflect.Type {
@@ -153,6 +174,16 @@ func (o DatabasesUserOutput) ToDatabasesUserOutputWithContext(ctx context.Contex
 	return o
 }
 
+// Access certificate for TLS client authentication. (Kafka only)
+func (o DatabasesUserOutput) AccessCert() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabasesUser) pulumi.StringPtrOutput { return v.AccessCert }).(pulumi.StringPtrOutput)
+}
+
+// Access key for TLS client authentication. (Kafka only)
+func (o DatabasesUserOutput) AccessKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabasesUser) pulumi.StringPtrOutput { return v.AccessKey }).(pulumi.StringPtrOutput)
+}
+
 func (o DatabasesUserOutput) MysqlSettings() MysqlSettingsPtrOutput {
 	return o.ApplyT(func(v *DatabasesUser) MysqlSettingsPtrOutput { return v.MysqlSettings }).(MysqlSettingsPtrOutput)
 }
@@ -162,7 +193,7 @@ func (o DatabasesUserOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesUser) pulumi.StringPtrOutput { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// A randomly generated password for the database user.
+// A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
 func (o DatabasesUserOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesUser) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
@@ -172,16 +203,22 @@ func (o DatabasesUserOutput) QueryParams() DatabasesUserQueryParamsPtrOutput {
 	return o.ApplyT(func(v *DatabasesUser) DatabasesUserQueryParamsPtrOutput { return v.QueryParams }).(DatabasesUserQueryParamsPtrOutput)
 }
 
+// (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
 // For MongoDB clusters, set to `true` to create a read-only user.
 // This option is not currently supported for other database engines.
 func (o DatabasesUserOutput) Readonly() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DatabasesUser) pulumi.BoolPtrOutput { return v.Readonly }).(pulumi.BoolPtrOutput)
 }
 
-// A string representing the database user's role. The value will be either
-// "primary" or "normal".
+// A string representing the database user's role. For Valkey clusters, the
+// value will be either "default" or "regular". For all other engines, the
+// value will be either "primary" or "normal".
 func (o DatabasesUserOutput) Role() DatabaseUserRolePtrOutput {
 	return o.ApplyT(func(v *DatabasesUser) DatabaseUserRolePtrOutput { return v.Role }).(DatabaseUserRolePtrOutput)
+}
+
+func (o DatabasesUserOutput) Settings() UserSettingsPtrOutput {
+	return o.ApplyT(func(v *DatabasesUser) UserSettingsPtrOutput { return v.Settings }).(UserSettingsPtrOutput)
 }
 
 func (o DatabasesUserOutput) User() DatabaseUserOutput {

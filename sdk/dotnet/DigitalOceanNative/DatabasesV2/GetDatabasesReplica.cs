@@ -79,10 +79,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [OutputType]
     public sealed class GetDatabasesReplicaResult
     {
-        public readonly Outputs.DatabaseReplica? Replica;
+        public readonly Outputs.DatabaseReplicaRead? Replica;
 
         [OutputConstructor]
-        private GetDatabasesReplicaResult(Outputs.DatabaseReplica? replica)
+        private GetDatabasesReplicaResult(Outputs.DatabaseReplicaRead? replica)
         {
             Replica = replica;
         }

@@ -22,6 +22,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Output("createdAt")]
         public Output<string?> CreatedAt { get; private set; } = null!;
 
+        [Output("doSettings")]
+        public Output<Outputs.DatabaseReplicaDoSettings?> DoSettings { get; private set; } = null!;
+
         /// <summary>
         /// The name to give the read-only replicating
         /// </summary>
@@ -32,7 +35,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<Outputs.DatabaseReplicaPrivateConnection?> PrivateConnection { get; private set; } = null!;
 
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        /// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         [Output("privateNetworkUuid")]
         public Output<string?> PrivateNetworkUuid { get; private set; } = null!;
@@ -50,7 +53,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<string?> Region { get; private set; } = null!;
 
         [Output("replica")]
-        public Output<Outputs.DatabaseReplica?> Replica { get; private set; } = null!;
+        public Output<Outputs.DatabaseReplicaRead?> Replica { get; private set; } = null!;
 
         /// <summary>
         /// A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
@@ -65,7 +68,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseReplicaStatus?> Status { get; private set; } = null!;
 
         /// <summary>
-        /// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        /// </summary>
+        [Output("storageSizeMib")]
+        public Output<int?> StorageSizeMib { get; private set; } = null!;
+
+        /// <summary>
+        /// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
@@ -131,6 +140,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Input("databaseClusterUuid")]
         public Input<string>? DatabaseClusterUuid { get; set; }
 
+        [Input("doSettings")]
+        public Input<Inputs.DatabaseReplicaDoSettingsArgs>? DoSettings { get; set; }
+
         /// <summary>
         /// The name to give the read-only replicating
         /// </summary>
@@ -141,7 +153,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Input<Inputs.DatabaseReplicaPrivateConnectionArgs>? PrivateConnection { get; set; }
 
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        /// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         [Input("privateNetworkUuid")]
         public Input<string>? PrivateNetworkUuid { get; set; }
@@ -170,11 +182,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Input("status")]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseReplicaStatus>? Status { get; set; }
 
+        /// <summary>
+        /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        /// </summary>
+        [Input("storageSizeMib")]
+        public Input<int>? StorageSizeMib { get; set; }
+
         [Input("tags")]
         private InputList<string>? _tags;
 
         /// <summary>
-        /// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        /// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         public InputList<string> Tags
         {

@@ -15,13 +15,37 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
     public sealed class Cluster
     {
         /// <summary>
+        /// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.AmdGpuDeviceMetricsExporterPlugin? AmdGpuDeviceMetricsExporterPlugin;
+        /// <summary>
+        /// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+        /// </summary>
+        public readonly Outputs.AmdGpuDevicePlugin? AmdGpuDevicePlugin;
+        /// <summary>
+        /// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+        /// </summary>
+        public readonly Outputs.AmdGpuDraDriver? AmdGpuDraDriver;
+        /// <summary>
         /// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
         /// </summary>
         public readonly bool? AutoUpgrade;
         /// <summary>
-        /// The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+        /// An object specifying custom cluster autoscaler configuration.
+        /// </summary>
+        public readonly Outputs.ClusterAutoscalerConfiguration? ClusterAutoscalerConfiguration;
+        /// <summary>
+        /// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
         /// </summary>
         public readonly string? ClusterSubnet;
+        /// <summary>
+        /// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+        /// </summary>
+        public readonly Outputs.ControlPlaneFirewall? ControlPlaneFirewall;
+        /// <summary>
+        /// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.CorednsAutoscaler? CorednsAutoscaler;
         /// <summary>
         /// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
         /// </summary>
@@ -31,7 +55,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
         /// </summary>
         public readonly string? Endpoint;
         /// <summary>
-        /// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+        /// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+        /// </summary>
+        public readonly bool? GpuOperatorReady;
+        /// <summary>
+        /// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
         /// </summary>
         public readonly bool? Ha;
         /// <summary>
@@ -39,33 +67,73 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
         /// </summary>
         public readonly string? Id;
         /// <summary>
+        /// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+        /// </summary>
+        public readonly Outputs.InsightsOptIn2? Insights;
+        /// <summary>
         /// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
         /// </summary>
         public readonly string? Ipv4;
+        /// <summary>
+        /// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+        /// </summary>
+        public readonly bool? IsolatedWorkers;
         /// <summary>
         /// An object specifying the maintenance window policy for the Kubernetes cluster.
         /// </summary>
         public readonly Outputs.MaintenancePolicy? MaintenancePolicy;
         /// <summary>
+        /// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.ClusterMaxPodsPerNode? MaxPodsPerNode;
+        /// <summary>
         /// A human-readable name for a Kubernetes cluster.
         /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.NfsCsiPlugin? NfsCsiPlugin;
         /// <summary>
         /// An object specifying the details of the worker nodes available to the Kubernetes cluster.
         /// </summary>
         public readonly ImmutableArray<Outputs.KubernetesNodePool> NodePools;
         /// <summary>
+        /// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+        /// </summary>
+        public readonly Outputs.NvidiaGpuDevicePlugin? NvidiaGpuDevicePlugin;
+        /// <summary>
+        /// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+        /// </summary>
+        public readonly Outputs.NvidiaGpuDraDriver? NvidiaGpuDraDriver;
+        /// <summary>
+        /// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.P2pOciRegistryPlugin? P2pOciRegistryPlugin;
+        /// <summary>
+        /// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.RdmaSharedDevPlugin? RdmaSharedDevPlugin;
+        /// <summary>
         /// The slug identifier for the region where the Kubernetes cluster is located.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// A read-only boolean value indicating if a container registry is integrated with the cluster.
+        /// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
         /// </summary>
         public readonly bool? RegistryEnabled;
+        /// <summary>
+        /// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.RoutingAgent? RoutingAgent;
         /// <summary>
         /// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
         /// </summary>
         public readonly string? ServiceSubnet;
+        /// <summary>
+        /// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+        /// </summary>
+        public readonly Outputs.Sso? Sso;
         /// <summary>
         /// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
         /// </summary>
@@ -75,7 +143,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
         /// </summary>
         public readonly bool? SurgeUpgrade;
         /// <summary>
-        /// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+        /// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
         /// <summary>
@@ -87,37 +155,80 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
         /// </summary>
         public readonly string Version;
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+        /// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.&lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         public readonly string? VpcUuid;
+        /// <summary>
+        /// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+        /// create, the default subnet for the VPC is used. This value cannot be changed
+        /// after the cluster is created.
+        /// 
+        /// `vpc_uuid` must also be set.
+        /// &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
+        /// </summary>
+        public readonly string? WorkerSubnetUuid;
 
         [OutputConstructor]
         private Cluster(
+            Outputs.AmdGpuDeviceMetricsExporterPlugin? amdGpuDeviceMetricsExporterPlugin,
+
+            Outputs.AmdGpuDevicePlugin? amdGpuDevicePlugin,
+
+            Outputs.AmdGpuDraDriver? amdGpuDraDriver,
+
             bool? autoUpgrade,
 
+            Outputs.ClusterAutoscalerConfiguration? clusterAutoscalerConfiguration,
+
             string? clusterSubnet,
+
+            Outputs.ControlPlaneFirewall? controlPlaneFirewall,
+
+            Outputs.CorednsAutoscaler? corednsAutoscaler,
 
             string? createdAt,
 
             string? endpoint,
 
+            bool? gpuOperatorReady,
+
             bool? ha,
 
             string? id,
 
+            Outputs.InsightsOptIn2? insights,
+
             string? ipv4,
+
+            bool? isolatedWorkers,
 
             Outputs.MaintenancePolicy? maintenancePolicy,
 
+            CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.ClusterMaxPodsPerNode? maxPodsPerNode,
+
             string name,
 
+            Outputs.NfsCsiPlugin? nfsCsiPlugin,
+
             ImmutableArray<Outputs.KubernetesNodePool> nodePools,
+
+            Outputs.NvidiaGpuDevicePlugin? nvidiaGpuDevicePlugin,
+
+            Outputs.NvidiaGpuDraDriver? nvidiaGpuDraDriver,
+
+            Outputs.P2pOciRegistryPlugin? p2pOciRegistryPlugin,
+
+            Outputs.RdmaSharedDevPlugin? rdmaSharedDevPlugin,
 
             string region,
 
             bool? registryEnabled,
 
+            Outputs.RoutingAgent? routingAgent,
+
             string? serviceSubnet,
+
+            Outputs.Sso? sso,
 
             Outputs.ClusterStatusProperties? status,
 
@@ -129,27 +240,47 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Outputs
 
             string version,
 
-            string? vpcUuid)
+            string? vpcUuid,
+
+            string? workerSubnetUuid)
         {
+            AmdGpuDeviceMetricsExporterPlugin = amdGpuDeviceMetricsExporterPlugin;
+            AmdGpuDevicePlugin = amdGpuDevicePlugin;
+            AmdGpuDraDriver = amdGpuDraDriver;
             AutoUpgrade = autoUpgrade;
+            ClusterAutoscalerConfiguration = clusterAutoscalerConfiguration;
             ClusterSubnet = clusterSubnet;
+            ControlPlaneFirewall = controlPlaneFirewall;
+            CorednsAutoscaler = corednsAutoscaler;
             CreatedAt = createdAt;
             Endpoint = endpoint;
+            GpuOperatorReady = gpuOperatorReady;
             Ha = ha;
             Id = id;
+            Insights = insights;
             Ipv4 = ipv4;
+            IsolatedWorkers = isolatedWorkers;
             MaintenancePolicy = maintenancePolicy;
+            MaxPodsPerNode = maxPodsPerNode;
             Name = name;
+            NfsCsiPlugin = nfsCsiPlugin;
             NodePools = nodePools;
+            NvidiaGpuDevicePlugin = nvidiaGpuDevicePlugin;
+            NvidiaGpuDraDriver = nvidiaGpuDraDriver;
+            P2pOciRegistryPlugin = p2pOciRegistryPlugin;
+            RdmaSharedDevPlugin = rdmaSharedDevPlugin;
             Region = region;
             RegistryEnabled = registryEnabled;
+            RoutingAgent = routingAgent;
             ServiceSubnet = serviceSubnet;
+            Sso = sso;
             Status = status;
             SurgeUpgrade = surgeUpgrade;
             Tags = tags;
             UpdatedAt = updatedAt;
             Version = version;
             VpcUuid = vpcUuid;
+            WorkerSubnetUuid = workerSubnetUuid;
         }
     }
 }

@@ -40,6 +40,38 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2
     }
 
     /// <summary>
+    /// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+    /// </summary>
+    [EnumType]
+    public readonly struct DiskInfoType : IEquatable<DiskInfoType>
+    {
+        private readonly string _value;
+
+        private DiskInfoType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DiskInfoType Local { get; } = new DiskInfoType("local");
+        public static DiskInfoType Boot { get; } = new DiskInfoType("boot");
+        public static DiskInfoType Scratch { get; } = new DiskInfoType("scratch");
+
+        public static bool operator ==(DiskInfoType left, DiskInfoType right) => left.Equals(right);
+        public static bool operator !=(DiskInfoType left, DiskInfoType right) => !left.Equals(right);
+
+        public static explicit operator string(DiskInfoType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DiskInfoType other && Equals(other);
+        public bool Equals(DiskInfoType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
     /// </summary>
     [EnumType]
@@ -141,6 +173,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2
         public static ImageRegionsItem Sfo3 { get; } = new ImageRegionsItem("sfo3");
         public static ImageRegionsItem Sgp1 { get; } = new ImageRegionsItem("sgp1");
         public static ImageRegionsItem Tor1 { get; } = new ImageRegionsItem("tor1");
+        public static ImageRegionsItem Syd1 { get; } = new ImageRegionsItem("syd1");
 
         public static bool operator ==(ImageRegionsItem left, ImageRegionsItem right) => left.Equals(right);
         public static bool operator !=(ImageRegionsItem left, ImageRegionsItem right) => !left.Equals(right);
@@ -219,6 +252,65 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ReservedIpsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ImageType other && Equals(other);
         public bool Equals(ImageType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ListReservedIPsQueryParamsSort : IEquatable<ListReservedIPsQueryParamsSort>
+    {
+        private readonly string _value;
+
+        private ListReservedIPsQueryParamsSort(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ListReservedIPsQueryParamsSort CreatedAt { get; } = new ListReservedIPsQueryParamsSort("created_at");
+        public static ListReservedIPsQueryParamsSort UpdatedAt { get; } = new ListReservedIPsQueryParamsSort("updated_at");
+        public static ListReservedIPsQueryParamsSort Ip { get; } = new ListReservedIPsQueryParamsSort("ip");
+        public static ListReservedIPsQueryParamsSort Id { get; } = new ListReservedIPsQueryParamsSort("id");
+        public static ListReservedIPsQueryParamsSort DropletId { get; } = new ListReservedIPsQueryParamsSort("droplet_id");
+
+        public static bool operator ==(ListReservedIPsQueryParamsSort left, ListReservedIPsQueryParamsSort right) => left.Equals(right);
+        public static bool operator !=(ListReservedIPsQueryParamsSort left, ListReservedIPsQueryParamsSort right) => !left.Equals(right);
+
+        public static explicit operator string(ListReservedIPsQueryParamsSort value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ListReservedIPsQueryParamsSort other && Equals(other);
+        public bool Equals(ListReservedIPsQueryParamsSort other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ListReservedIPsQueryParamsSortDirection : IEquatable<ListReservedIPsQueryParamsSortDirection>
+    {
+        private readonly string _value;
+
+        private ListReservedIPsQueryParamsSortDirection(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ListReservedIPsQueryParamsSortDirection Asc { get; } = new ListReservedIPsQueryParamsSortDirection("asc");
+        public static ListReservedIPsQueryParamsSortDirection Desc { get; } = new ListReservedIPsQueryParamsSortDirection("desc");
+
+        public static bool operator ==(ListReservedIPsQueryParamsSortDirection left, ListReservedIPsQueryParamsSortDirection right) => left.Equals(right);
+        public static bool operator !=(ListReservedIPsQueryParamsSortDirection left, ListReservedIPsQueryParamsSortDirection right) => !left.Equals(right);
+
+        public static explicit operator string(ListReservedIPsQueryParamsSortDirection value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ListReservedIPsQueryParamsSortDirection other && Equals(other);
+        public bool Equals(ListReservedIPsQueryParamsSortDirection other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

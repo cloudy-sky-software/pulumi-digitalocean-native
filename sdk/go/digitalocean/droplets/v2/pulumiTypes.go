@@ -17,9 +17,10 @@ type Action struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
-	Id         *int              `pulumi:"id"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	Id     *int    `pulumi:"id"`
+	Region *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -73,8 +74,9 @@ func (o ActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v Action) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o ActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v Action) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o ActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Action) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -155,13 +157,14 @@ func (o ActionPtrOutput) Region() RegionPtrOutput {
 	}).(RegionPtrOutput)
 }
 
-func (o ActionPtrOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v *Action) *ActionRegionSlug {
+// A human-readable string that is used as a unique identifier for each region.
+func (o ActionPtrOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Action) *string {
 		if v == nil {
 			return nil
 		}
 		return v.RegionSlug
-	}).(ActionRegionSlugPtrOutput)
+	}).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -232,47 +235,6 @@ func (o ActionArrayOutput) Index(i pulumi.IntInput) ActionOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Action {
 		return vs[0].([]Action)[vs[1].(int)]
 	}).(ActionOutput)
-}
-
-type ActionRegionSlug struct {
-}
-
-type ActionRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutput() ActionRegionSlugOutput {
-	return o
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutputWithContext(ctx context.Context) ActionRegionSlugOutput {
-	return o
-}
-
-type ActionRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutput() ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutputWithContext(ctx context.Context) ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) Elem() ActionRegionSlugOutput {
-	return o.ApplyT(func(v *ActionRegionSlug) ActionRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret ActionRegionSlug
-		return ret
-	}).(ActionRegionSlugOutput)
 }
 
 // An objects containing information about a resource associated with a Droplet.
@@ -464,6 +426,2058 @@ func (o AssociatedResourceStatusResourcesPropertiesPtrOutput) Volumes() Destroye
 		}
 		return v.Volumes
 	}).(DestroyedAssociatedResourceArrayOutput)
+}
+
+type AutoscalePoolType struct {
+	// The number of active Droplets in the autoscale pool.
+	ActiveResourcesCount int `pulumi:"activeResourcesCount"`
+	// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
+	Config interface{} `pulumi:"config"`
+	// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
+	CreatedAt          string                       `pulumi:"createdAt"`
+	CurrentUtilization *CurrentUtilization          `pulumi:"currentUtilization"`
+	DropletTemplate    AutoscalePoolDropletTemplate `pulumi:"dropletTemplate"`
+	// A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool creation.
+	Id string `pulumi:"id"`
+	// The human-readable name set for the autoscale pool.
+	Name string `pulumi:"name"`
+	// The current status of the autoscale pool.
+	Status AutoscalePoolStatus `pulumi:"status"`
+	// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was last updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+// Defaults sets the appropriate defaults for AutoscalePoolType
+func (val *AutoscalePoolType) Defaults() *AutoscalePoolType {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.DropletTemplate = *tmp.DropletTemplate.Defaults()
+
+	return &tmp
+}
+
+type AutoscalePoolTypeOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolType)(nil)).Elem()
+}
+
+func (o AutoscalePoolTypeOutput) ToAutoscalePoolTypeOutput() AutoscalePoolTypeOutput {
+	return o
+}
+
+func (o AutoscalePoolTypeOutput) ToAutoscalePoolTypeOutputWithContext(ctx context.Context) AutoscalePoolTypeOutput {
+	return o
+}
+
+// The number of active Droplets in the autoscale pool.
+func (o AutoscalePoolTypeOutput) ActiveResourcesCount() pulumi.IntOutput {
+	return o.ApplyT(func(v AutoscalePoolType) int { return v.ActiveResourcesCount }).(pulumi.IntOutput)
+}
+
+// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
+func (o AutoscalePoolTypeOutput) Config() pulumi.AnyOutput {
+	return o.ApplyT(func(v AutoscalePoolType) interface{} { return v.Config }).(pulumi.AnyOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
+func (o AutoscalePoolTypeOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v AutoscalePoolType) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o AutoscalePoolTypeOutput) CurrentUtilization() CurrentUtilizationPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolType) *CurrentUtilization { return v.CurrentUtilization }).(CurrentUtilizationPtrOutput)
+}
+
+func (o AutoscalePoolTypeOutput) DropletTemplate() AutoscalePoolDropletTemplateOutput {
+	return o.ApplyT(func(v AutoscalePoolType) AutoscalePoolDropletTemplate { return v.DropletTemplate }).(AutoscalePoolDropletTemplateOutput)
+}
+
+// A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool creation.
+func (o AutoscalePoolTypeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v AutoscalePoolType) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The human-readable name set for the autoscale pool.
+func (o AutoscalePoolTypeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v AutoscalePoolType) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The current status of the autoscale pool.
+func (o AutoscalePoolTypeOutput) Status() AutoscalePoolStatusOutput {
+	return o.ApplyT(func(v AutoscalePoolType) AutoscalePoolStatus { return v.Status }).(AutoscalePoolStatusOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was last updated.
+func (o AutoscalePoolTypeOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v AutoscalePoolType) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type AutoscalePoolTypePtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalePoolType)(nil)).Elem()
+}
+
+func (o AutoscalePoolTypePtrOutput) ToAutoscalePoolTypePtrOutput() AutoscalePoolTypePtrOutput {
+	return o
+}
+
+func (o AutoscalePoolTypePtrOutput) ToAutoscalePoolTypePtrOutputWithContext(ctx context.Context) AutoscalePoolTypePtrOutput {
+	return o
+}
+
+func (o AutoscalePoolTypePtrOutput) Elem() AutoscalePoolTypeOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) AutoscalePoolType {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalePoolType
+		return ret
+	}).(AutoscalePoolTypeOutput)
+}
+
+// The number of active Droplets in the autoscale pool.
+func (o AutoscalePoolTypePtrOutput) ActiveResourcesCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.ActiveResourcesCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource utilization or static configuration).
+func (o AutoscalePoolTypePtrOutput) Config() pulumi.AnyOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) interface{} {
+		if v == nil {
+			return nil
+		}
+		return v.Config
+	}).(pulumi.AnyOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
+func (o AutoscalePoolTypePtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AutoscalePoolTypePtrOutput) CurrentUtilization() CurrentUtilizationPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *CurrentUtilization {
+		if v == nil {
+			return nil
+		}
+		return v.CurrentUtilization
+	}).(CurrentUtilizationPtrOutput)
+}
+
+func (o AutoscalePoolTypePtrOutput) DropletTemplate() AutoscalePoolDropletTemplatePtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *AutoscalePoolDropletTemplate {
+		if v == nil {
+			return nil
+		}
+		return &v.DropletTemplate
+	}).(AutoscalePoolDropletTemplatePtrOutput)
+}
+
+// A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool creation.
+func (o AutoscalePoolTypePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The human-readable name set for the autoscale pool.
+func (o AutoscalePoolTypePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The current status of the autoscale pool.
+func (o AutoscalePoolTypePtrOutput) Status() AutoscalePoolStatusPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *AutoscalePoolStatus {
+		if v == nil {
+			return nil
+		}
+		return &v.Status
+	}).(AutoscalePoolStatusPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was last updated.
+func (o AutoscalePoolTypePtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type AutoscalePoolTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutoscalePoolType)(nil)).Elem()
+}
+
+func (o AutoscalePoolTypeArrayOutput) ToAutoscalePoolTypeArrayOutput() AutoscalePoolTypeArrayOutput {
+	return o
+}
+
+func (o AutoscalePoolTypeArrayOutput) ToAutoscalePoolTypeArrayOutputWithContext(ctx context.Context) AutoscalePoolTypeArrayOutput {
+	return o
+}
+
+func (o AutoscalePoolTypeArrayOutput) Index(i pulumi.IntInput) AutoscalePoolTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AutoscalePoolType {
+		return vs[0].([]AutoscalePoolType)[vs[1].(int)]
+	}).(AutoscalePoolTypeOutput)
+}
+
+type AutoscalePoolDropletTemplate struct {
+	// The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+	Image string `pulumi:"image"`
+	// Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+	Ipv6 *bool `pulumi:"ipv6"`
+	// The name(s) to be applied to all Droplets in the autoscale pool.
+	Name *string `pulumi:"name"`
+	// The project that the Droplets in the autoscale pool will belong to.
+	// Requires `project:read` scope.
+	ProjectId *string `pulumi:"projectId"`
+	// An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+	PublicNetworking *bool `pulumi:"publicNetworking"`
+	// The datacenter in which all of the Droplets will be created.
+	Region AutoscalePoolDropletTemplateRegion `pulumi:"region"`
+	// The Droplet size to be used for all Droplets in the autoscale pool.
+	Size string `pulumi:"size"`
+	// The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+	// Requires `ssh_key:read` scope.
+	SshKeys []string `pulumi:"sshKeys"`
+	// The tags to apply to each of the Droplets in the autoscale pool.
+	// Requires `tag:read` scope.
+	Tags []string `pulumi:"tags"`
+	// A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+	UserData *string `pulumi:"userData"`
+	// The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+	// Requires `vpc:read` scope.
+	VpcUuid *string `pulumi:"vpcUuid"`
+	// Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+	WithDropletAgent *bool `pulumi:"withDropletAgent"`
+}
+
+// Defaults sets the appropriate defaults for AutoscalePoolDropletTemplate
+func (val *AutoscalePoolDropletTemplate) Defaults() *AutoscalePoolDropletTemplate {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.PublicNetworking == nil {
+		publicNetworking_ := true
+		tmp.PublicNetworking = &publicNetworking_
+	}
+	return &tmp
+}
+
+// AutoscalePoolDropletTemplateInput is an input type that accepts AutoscalePoolDropletTemplateArgs and AutoscalePoolDropletTemplateOutput values.
+// You can construct a concrete instance of `AutoscalePoolDropletTemplateInput` via:
+//
+//	AutoscalePoolDropletTemplateArgs{...}
+type AutoscalePoolDropletTemplateInput interface {
+	pulumi.Input
+
+	ToAutoscalePoolDropletTemplateOutput() AutoscalePoolDropletTemplateOutput
+	ToAutoscalePoolDropletTemplateOutputWithContext(context.Context) AutoscalePoolDropletTemplateOutput
+}
+
+type AutoscalePoolDropletTemplateArgs struct {
+	// The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+	Image pulumi.StringInput `pulumi:"image"`
+	// Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+	Ipv6 pulumi.BoolPtrInput `pulumi:"ipv6"`
+	// The name(s) to be applied to all Droplets in the autoscale pool.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The project that the Droplets in the autoscale pool will belong to.
+	// Requires `project:read` scope.
+	ProjectId pulumi.StringPtrInput `pulumi:"projectId"`
+	// An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+	PublicNetworking pulumi.BoolPtrInput `pulumi:"publicNetworking"`
+	// The datacenter in which all of the Droplets will be created.
+	Region AutoscalePoolDropletTemplateRegionInput `pulumi:"region"`
+	// The Droplet size to be used for all Droplets in the autoscale pool.
+	Size pulumi.StringInput `pulumi:"size"`
+	// The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+	// Requires `ssh_key:read` scope.
+	SshKeys pulumi.StringArrayInput `pulumi:"sshKeys"`
+	// The tags to apply to each of the Droplets in the autoscale pool.
+	// Requires `tag:read` scope.
+	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	// A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+	UserData pulumi.StringPtrInput `pulumi:"userData"`
+	// The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+	// Requires `vpc:read` scope.
+	VpcUuid pulumi.StringPtrInput `pulumi:"vpcUuid"`
+	// Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+	WithDropletAgent pulumi.BoolPtrInput `pulumi:"withDropletAgent"`
+}
+
+// Defaults sets the appropriate defaults for AutoscalePoolDropletTemplateArgs
+func (val *AutoscalePoolDropletTemplateArgs) Defaults() *AutoscalePoolDropletTemplateArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.PublicNetworking == nil {
+		tmp.PublicNetworking = pulumi.BoolPtr(true)
+	}
+	return &tmp
+}
+func (AutoscalePoolDropletTemplateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolDropletTemplate)(nil)).Elem()
+}
+
+func (i AutoscalePoolDropletTemplateArgs) ToAutoscalePoolDropletTemplateOutput() AutoscalePoolDropletTemplateOutput {
+	return i.ToAutoscalePoolDropletTemplateOutputWithContext(context.Background())
+}
+
+func (i AutoscalePoolDropletTemplateArgs) ToAutoscalePoolDropletTemplateOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalePoolDropletTemplateOutput)
+}
+
+type AutoscalePoolDropletTemplateOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolDropletTemplateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolDropletTemplate)(nil)).Elem()
+}
+
+func (o AutoscalePoolDropletTemplateOutput) ToAutoscalePoolDropletTemplateOutput() AutoscalePoolDropletTemplateOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplateOutput) ToAutoscalePoolDropletTemplateOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplateOutput {
+	return o
+}
+
+// The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+func (o AutoscalePoolDropletTemplateOutput) Image() pulumi.StringOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) string { return v.Image }).(pulumi.StringOutput)
+}
+
+// Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+func (o AutoscalePoolDropletTemplateOutput) Ipv6() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *bool { return v.Ipv6 }).(pulumi.BoolPtrOutput)
+}
+
+// The name(s) to be applied to all Droplets in the autoscale pool.
+func (o AutoscalePoolDropletTemplateOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The project that the Droplets in the autoscale pool will belong to.
+// Requires `project:read` scope.
+func (o AutoscalePoolDropletTemplateOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+}
+
+// An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+func (o AutoscalePoolDropletTemplateOutput) PublicNetworking() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *bool { return v.PublicNetworking }).(pulumi.BoolPtrOutput)
+}
+
+// The datacenter in which all of the Droplets will be created.
+func (o AutoscalePoolDropletTemplateOutput) Region() AutoscalePoolDropletTemplateRegionOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) AutoscalePoolDropletTemplateRegion { return v.Region }).(AutoscalePoolDropletTemplateRegionOutput)
+}
+
+// The Droplet size to be used for all Droplets in the autoscale pool.
+func (o AutoscalePoolDropletTemplateOutput) Size() pulumi.StringOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) string { return v.Size }).(pulumi.StringOutput)
+}
+
+// The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+// Requires `ssh_key:read` scope.
+func (o AutoscalePoolDropletTemplateOutput) SshKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) []string { return v.SshKeys }).(pulumi.StringArrayOutput)
+}
+
+// The tags to apply to each of the Droplets in the autoscale pool.
+// Requires `tag:read` scope.
+func (o AutoscalePoolDropletTemplateOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+func (o AutoscalePoolDropletTemplateOutput) UserData() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *string { return v.UserData }).(pulumi.StringPtrOutput)
+}
+
+// The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+// Requires `vpc:read` scope.
+func (o AutoscalePoolDropletTemplateOutput) VpcUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *string { return v.VpcUuid }).(pulumi.StringPtrOutput)
+}
+
+// Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+func (o AutoscalePoolDropletTemplateOutput) WithDropletAgent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDropletTemplate) *bool { return v.WithDropletAgent }).(pulumi.BoolPtrOutput)
+}
+
+type AutoscalePoolDropletTemplatePtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolDropletTemplatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalePoolDropletTemplate)(nil)).Elem()
+}
+
+func (o AutoscalePoolDropletTemplatePtrOutput) ToAutoscalePoolDropletTemplatePtrOutput() AutoscalePoolDropletTemplatePtrOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplatePtrOutput) ToAutoscalePoolDropletTemplatePtrOutputWithContext(ctx context.Context) AutoscalePoolDropletTemplatePtrOutput {
+	return o
+}
+
+func (o AutoscalePoolDropletTemplatePtrOutput) Elem() AutoscalePoolDropletTemplateOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) AutoscalePoolDropletTemplate {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalePoolDropletTemplate
+		return ret
+	}).(AutoscalePoolDropletTemplateOutput)
+}
+
+// The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+func (o AutoscalePoolDropletTemplatePtrOutput) Image() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Image
+	}).(pulumi.StringPtrOutput)
+}
+
+// Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+func (o AutoscalePoolDropletTemplatePtrOutput) Ipv6() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Ipv6
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The name(s) to be applied to all Droplets in the autoscale pool.
+func (o AutoscalePoolDropletTemplatePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The project that the Droplets in the autoscale pool will belong to.
+// Requires `project:read` scope.
+func (o AutoscalePoolDropletTemplatePtrOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProjectId
+	}).(pulumi.StringPtrOutput)
+}
+
+// An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+func (o AutoscalePoolDropletTemplatePtrOutput) PublicNetworking() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PublicNetworking
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The datacenter in which all of the Droplets will be created.
+func (o AutoscalePoolDropletTemplatePtrOutput) Region() AutoscalePoolDropletTemplateRegionPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *AutoscalePoolDropletTemplateRegion {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(AutoscalePoolDropletTemplateRegionPtrOutput)
+}
+
+// The Droplet size to be used for all Droplets in the autoscale pool.
+func (o AutoscalePoolDropletTemplatePtrOutput) Size() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Size
+	}).(pulumi.StringPtrOutput)
+}
+
+// The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+// Requires `ssh_key:read` scope.
+func (o AutoscalePoolDropletTemplatePtrOutput) SshKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SshKeys
+	}).(pulumi.StringArrayOutput)
+}
+
+// The tags to apply to each of the Droplets in the autoscale pool.
+// Requires `tag:read` scope.
+func (o AutoscalePoolDropletTemplatePtrOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
+}
+
+// A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+func (o AutoscalePoolDropletTemplatePtrOutput) UserData() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserData
+	}).(pulumi.StringPtrOutput)
+}
+
+// The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+// Requires `vpc:read` scope.
+func (o AutoscalePoolDropletTemplatePtrOutput) VpcUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+func (o AutoscalePoolDropletTemplatePtrOutput) WithDropletAgent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDropletTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.WithDropletAgent
+	}).(pulumi.BoolPtrOutput)
+}
+
+type AutoscalePoolDynamicConfig struct {
+	// The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+	CooldownMinutes *int `pulumi:"cooldownMinutes"`
+	// The maximum number of Droplets in an autoscale pool.
+	MaxInstances int `pulumi:"maxInstances"`
+	// The minimum number of Droplets in an autoscale pool.
+	MinInstances int `pulumi:"minInstances"`
+	// Target CPU utilization as a decimal.
+	TargetCpuUtilization *float64 `pulumi:"targetCpuUtilization"`
+	// Target memory utilization as a decimal.
+	TargetMemoryUtilization *float64 `pulumi:"targetMemoryUtilization"`
+}
+
+// AutoscalePoolDynamicConfigInput is an input type that accepts AutoscalePoolDynamicConfigArgs and AutoscalePoolDynamicConfigOutput values.
+// You can construct a concrete instance of `AutoscalePoolDynamicConfigInput` via:
+//
+//	AutoscalePoolDynamicConfigArgs{...}
+type AutoscalePoolDynamicConfigInput interface {
+	pulumi.Input
+
+	ToAutoscalePoolDynamicConfigOutput() AutoscalePoolDynamicConfigOutput
+	ToAutoscalePoolDynamicConfigOutputWithContext(context.Context) AutoscalePoolDynamicConfigOutput
+}
+
+type AutoscalePoolDynamicConfigArgs struct {
+	// The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+	CooldownMinutes pulumi.IntPtrInput `pulumi:"cooldownMinutes"`
+	// The maximum number of Droplets in an autoscale pool.
+	MaxInstances pulumi.IntInput `pulumi:"maxInstances"`
+	// The minimum number of Droplets in an autoscale pool.
+	MinInstances pulumi.IntInput `pulumi:"minInstances"`
+	// Target CPU utilization as a decimal.
+	TargetCpuUtilization pulumi.Float64PtrInput `pulumi:"targetCpuUtilization"`
+	// Target memory utilization as a decimal.
+	TargetMemoryUtilization pulumi.Float64PtrInput `pulumi:"targetMemoryUtilization"`
+}
+
+func (AutoscalePoolDynamicConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolDynamicConfig)(nil)).Elem()
+}
+
+func (i AutoscalePoolDynamicConfigArgs) ToAutoscalePoolDynamicConfigOutput() AutoscalePoolDynamicConfigOutput {
+	return i.ToAutoscalePoolDynamicConfigOutputWithContext(context.Background())
+}
+
+func (i AutoscalePoolDynamicConfigArgs) ToAutoscalePoolDynamicConfigOutputWithContext(ctx context.Context) AutoscalePoolDynamicConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalePoolDynamicConfigOutput)
+}
+
+type AutoscalePoolDynamicConfigOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolDynamicConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolDynamicConfig)(nil)).Elem()
+}
+
+func (o AutoscalePoolDynamicConfigOutput) ToAutoscalePoolDynamicConfigOutput() AutoscalePoolDynamicConfigOutput {
+	return o
+}
+
+func (o AutoscalePoolDynamicConfigOutput) ToAutoscalePoolDynamicConfigOutputWithContext(ctx context.Context) AutoscalePoolDynamicConfigOutput {
+	return o
+}
+
+// The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+func (o AutoscalePoolDynamicConfigOutput) CooldownMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDynamicConfig) *int { return v.CooldownMinutes }).(pulumi.IntPtrOutput)
+}
+
+// The maximum number of Droplets in an autoscale pool.
+func (o AutoscalePoolDynamicConfigOutput) MaxInstances() pulumi.IntOutput {
+	return o.ApplyT(func(v AutoscalePoolDynamicConfig) int { return v.MaxInstances }).(pulumi.IntOutput)
+}
+
+// The minimum number of Droplets in an autoscale pool.
+func (o AutoscalePoolDynamicConfigOutput) MinInstances() pulumi.IntOutput {
+	return o.ApplyT(func(v AutoscalePoolDynamicConfig) int { return v.MinInstances }).(pulumi.IntOutput)
+}
+
+// Target CPU utilization as a decimal.
+func (o AutoscalePoolDynamicConfigOutput) TargetCpuUtilization() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDynamicConfig) *float64 { return v.TargetCpuUtilization }).(pulumi.Float64PtrOutput)
+}
+
+// Target memory utilization as a decimal.
+func (o AutoscalePoolDynamicConfigOutput) TargetMemoryUtilization() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AutoscalePoolDynamicConfig) *float64 { return v.TargetMemoryUtilization }).(pulumi.Float64PtrOutput)
+}
+
+type AutoscalePoolDynamicConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolDynamicConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalePoolDynamicConfig)(nil)).Elem()
+}
+
+func (o AutoscalePoolDynamicConfigPtrOutput) ToAutoscalePoolDynamicConfigPtrOutput() AutoscalePoolDynamicConfigPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolDynamicConfigPtrOutput) ToAutoscalePoolDynamicConfigPtrOutputWithContext(ctx context.Context) AutoscalePoolDynamicConfigPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolDynamicConfigPtrOutput) Elem() AutoscalePoolDynamicConfigOutput {
+	return o.ApplyT(func(v *AutoscalePoolDynamicConfig) AutoscalePoolDynamicConfig {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalePoolDynamicConfig
+		return ret
+	}).(AutoscalePoolDynamicConfigOutput)
+}
+
+// The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+func (o AutoscalePoolDynamicConfigPtrOutput) CooldownMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDynamicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CooldownMinutes
+	}).(pulumi.IntPtrOutput)
+}
+
+// The maximum number of Droplets in an autoscale pool.
+func (o AutoscalePoolDynamicConfigPtrOutput) MaxInstances() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDynamicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.MaxInstances
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimum number of Droplets in an autoscale pool.
+func (o AutoscalePoolDynamicConfigPtrOutput) MinInstances() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDynamicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.MinInstances
+	}).(pulumi.IntPtrOutput)
+}
+
+// Target CPU utilization as a decimal.
+func (o AutoscalePoolDynamicConfigPtrOutput) TargetCpuUtilization() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDynamicConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.TargetCpuUtilization
+	}).(pulumi.Float64PtrOutput)
+}
+
+// Target memory utilization as a decimal.
+func (o AutoscalePoolDynamicConfigPtrOutput) TargetMemoryUtilization() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolDynamicConfig) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.TargetMemoryUtilization
+	}).(pulumi.Float64PtrOutput)
+}
+
+type AutoscalePoolStaticConfig struct {
+	// Fixed number of instances in an autoscale pool.
+	TargetNumberInstances int `pulumi:"targetNumberInstances"`
+}
+
+// AutoscalePoolStaticConfigInput is an input type that accepts AutoscalePoolStaticConfigArgs and AutoscalePoolStaticConfigOutput values.
+// You can construct a concrete instance of `AutoscalePoolStaticConfigInput` via:
+//
+//	AutoscalePoolStaticConfigArgs{...}
+type AutoscalePoolStaticConfigInput interface {
+	pulumi.Input
+
+	ToAutoscalePoolStaticConfigOutput() AutoscalePoolStaticConfigOutput
+	ToAutoscalePoolStaticConfigOutputWithContext(context.Context) AutoscalePoolStaticConfigOutput
+}
+
+type AutoscalePoolStaticConfigArgs struct {
+	// Fixed number of instances in an autoscale pool.
+	TargetNumberInstances pulumi.IntInput `pulumi:"targetNumberInstances"`
+}
+
+func (AutoscalePoolStaticConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolStaticConfig)(nil)).Elem()
+}
+
+func (i AutoscalePoolStaticConfigArgs) ToAutoscalePoolStaticConfigOutput() AutoscalePoolStaticConfigOutput {
+	return i.ToAutoscalePoolStaticConfigOutputWithContext(context.Background())
+}
+
+func (i AutoscalePoolStaticConfigArgs) ToAutoscalePoolStaticConfigOutputWithContext(ctx context.Context) AutoscalePoolStaticConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalePoolStaticConfigOutput)
+}
+
+type AutoscalePoolStaticConfigOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolStaticConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalePoolStaticConfig)(nil)).Elem()
+}
+
+func (o AutoscalePoolStaticConfigOutput) ToAutoscalePoolStaticConfigOutput() AutoscalePoolStaticConfigOutput {
+	return o
+}
+
+func (o AutoscalePoolStaticConfigOutput) ToAutoscalePoolStaticConfigOutputWithContext(ctx context.Context) AutoscalePoolStaticConfigOutput {
+	return o
+}
+
+// Fixed number of instances in an autoscale pool.
+func (o AutoscalePoolStaticConfigOutput) TargetNumberInstances() pulumi.IntOutput {
+	return o.ApplyT(func(v AutoscalePoolStaticConfig) int { return v.TargetNumberInstances }).(pulumi.IntOutput)
+}
+
+type AutoscalePoolStaticConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalePoolStaticConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalePoolStaticConfig)(nil)).Elem()
+}
+
+func (o AutoscalePoolStaticConfigPtrOutput) ToAutoscalePoolStaticConfigPtrOutput() AutoscalePoolStaticConfigPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolStaticConfigPtrOutput) ToAutoscalePoolStaticConfigPtrOutputWithContext(ctx context.Context) AutoscalePoolStaticConfigPtrOutput {
+	return o
+}
+
+func (o AutoscalePoolStaticConfigPtrOutput) Elem() AutoscalePoolStaticConfigOutput {
+	return o.ApplyT(func(v *AutoscalePoolStaticConfig) AutoscalePoolStaticConfig {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalePoolStaticConfig
+		return ret
+	}).(AutoscalePoolStaticConfigOutput)
+}
+
+// Fixed number of instances in an autoscale pool.
+func (o AutoscalePoolStaticConfigPtrOutput) TargetNumberInstances() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutoscalePoolStaticConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetNumberInstances
+	}).(pulumi.IntPtrOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AutoscalepoolCreateQueryParamsInput is an input type that accepts AutoscalepoolCreateQueryParamsArgs and AutoscalepoolCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AutoscalepoolCreateQueryParamsInput` via:
+//
+//	AutoscalepoolCreateQueryParamsArgs{...}
+type AutoscalepoolCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolCreateQueryParamsOutput() AutoscalepoolCreateQueryParamsOutput
+	ToAutoscalepoolCreateQueryParamsOutputWithContext(context.Context) AutoscalepoolCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AutoscalepoolCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AutoscalepoolCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolCreateQueryParams)(nil)).Elem()
+}
+
+func (i AutoscalepoolCreateQueryParamsArgs) ToAutoscalepoolCreateQueryParamsOutput() AutoscalepoolCreateQueryParamsOutput {
+	return i.ToAutoscalepoolCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolCreateQueryParamsArgs) ToAutoscalepoolCreateQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolCreateQueryParamsOutput)
+}
+
+func (i AutoscalepoolCreateQueryParamsArgs) ToAutoscalepoolCreateQueryParamsPtrOutput() AutoscalepoolCreateQueryParamsPtrOutput {
+	return i.ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolCreateQueryParamsArgs) ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolCreateQueryParamsOutput).ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AutoscalepoolCreateQueryParamsPtrInput is an input type that accepts AutoscalepoolCreateQueryParamsArgs, AutoscalepoolCreateQueryParamsPtr and AutoscalepoolCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AutoscalepoolCreateQueryParamsPtrInput` via:
+//
+//	        AutoscalepoolCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutoscalepoolCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolCreateQueryParamsPtrOutput() AutoscalepoolCreateQueryParamsPtrOutput
+	ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(context.Context) AutoscalepoolCreateQueryParamsPtrOutput
+}
+
+type autoscalepoolCreateQueryParamsPtrType AutoscalepoolCreateQueryParamsArgs
+
+func AutoscalepoolCreateQueryParamsPtr(v *AutoscalepoolCreateQueryParamsArgs) AutoscalepoolCreateQueryParamsPtrInput {
+	return (*autoscalepoolCreateQueryParamsPtrType)(v)
+}
+
+func (*autoscalepoolCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolCreateQueryParams)(nil)).Elem()
+}
+
+func (i *autoscalepoolCreateQueryParamsPtrType) ToAutoscalepoolCreateQueryParamsPtrOutput() AutoscalepoolCreateQueryParamsPtrOutput {
+	return i.ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *autoscalepoolCreateQueryParamsPtrType) ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolCreateQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolCreateQueryParamsOutput) ToAutoscalepoolCreateQueryParamsOutput() AutoscalepoolCreateQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolCreateQueryParamsOutput) ToAutoscalepoolCreateQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolCreateQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolCreateQueryParamsOutput) ToAutoscalepoolCreateQueryParamsPtrOutput() AutoscalepoolCreateQueryParamsPtrOutput {
+	return o.ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalepoolCreateQueryParamsOutput) ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalepoolCreateQueryParams) *AutoscalepoolCreateQueryParams {
+		return &v
+	}).(AutoscalepoolCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AutoscalepoolCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AutoscalepoolCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolCreateQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolCreateQueryParamsPtrOutput) ToAutoscalepoolCreateQueryParamsPtrOutput() AutoscalepoolCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolCreateQueryParamsPtrOutput) ToAutoscalepoolCreateQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolCreateQueryParamsPtrOutput) Elem() AutoscalepoolCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AutoscalepoolCreateQueryParams) AutoscalepoolCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalepoolCreateQueryParams
+		return ret
+	}).(AutoscalepoolCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AutoscalepoolCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AutoscalepoolDeleteQueryParamsInput is an input type that accepts AutoscalepoolDeleteQueryParamsArgs and AutoscalepoolDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `AutoscalepoolDeleteQueryParamsInput` via:
+//
+//	AutoscalepoolDeleteQueryParamsArgs{...}
+type AutoscalepoolDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolDeleteQueryParamsOutput() AutoscalepoolDeleteQueryParamsOutput
+	ToAutoscalepoolDeleteQueryParamsOutputWithContext(context.Context) AutoscalepoolDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type AutoscalepoolDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AutoscalepoolDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolDeleteQueryParams)(nil)).Elem()
+}
+
+func (i AutoscalepoolDeleteQueryParamsArgs) ToAutoscalepoolDeleteQueryParamsOutput() AutoscalepoolDeleteQueryParamsOutput {
+	return i.ToAutoscalepoolDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolDeleteQueryParamsArgs) ToAutoscalepoolDeleteQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolDeleteQueryParamsOutput)
+}
+
+func (i AutoscalepoolDeleteQueryParamsArgs) ToAutoscalepoolDeleteQueryParamsPtrOutput() AutoscalepoolDeleteQueryParamsPtrOutput {
+	return i.ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolDeleteQueryParamsArgs) ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolDeleteQueryParamsOutput).ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AutoscalepoolDeleteQueryParamsPtrInput is an input type that accepts AutoscalepoolDeleteQueryParamsArgs, AutoscalepoolDeleteQueryParamsPtr and AutoscalepoolDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AutoscalepoolDeleteQueryParamsPtrInput` via:
+//
+//	        AutoscalepoolDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutoscalepoolDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolDeleteQueryParamsPtrOutput() AutoscalepoolDeleteQueryParamsPtrOutput
+	ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(context.Context) AutoscalepoolDeleteQueryParamsPtrOutput
+}
+
+type autoscalepoolDeleteQueryParamsPtrType AutoscalepoolDeleteQueryParamsArgs
+
+func AutoscalepoolDeleteQueryParamsPtr(v *AutoscalepoolDeleteQueryParamsArgs) AutoscalepoolDeleteQueryParamsPtrInput {
+	return (*autoscalepoolDeleteQueryParamsPtrType)(v)
+}
+
+func (*autoscalepoolDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *autoscalepoolDeleteQueryParamsPtrType) ToAutoscalepoolDeleteQueryParamsPtrOutput() AutoscalepoolDeleteQueryParamsPtrOutput {
+	return i.ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *autoscalepoolDeleteQueryParamsPtrType) ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolDeleteQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolDeleteQueryParamsOutput) ToAutoscalepoolDeleteQueryParamsOutput() AutoscalepoolDeleteQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolDeleteQueryParamsOutput) ToAutoscalepoolDeleteQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolDeleteQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolDeleteQueryParamsOutput) ToAutoscalepoolDeleteQueryParamsPtrOutput() AutoscalepoolDeleteQueryParamsPtrOutput {
+	return o.ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalepoolDeleteQueryParamsOutput) ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalepoolDeleteQueryParams) *AutoscalepoolDeleteQueryParams {
+		return &v
+	}).(AutoscalepoolDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AutoscalepoolDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AutoscalepoolDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolDeleteQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolDeleteQueryParamsPtrOutput) ToAutoscalepoolDeleteQueryParamsPtrOutput() AutoscalepoolDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolDeleteQueryParamsPtrOutput) ToAutoscalepoolDeleteQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolDeleteQueryParamsPtrOutput) Elem() AutoscalepoolDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *AutoscalepoolDeleteQueryParams) AutoscalepoolDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalepoolDeleteQueryParams
+		return ret
+	}).(AutoscalepoolDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AutoscalepoolDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AutoscalepoolPutQueryParamsInput is an input type that accepts AutoscalepoolPutQueryParamsArgs and AutoscalepoolPutQueryParamsOutput values.
+// You can construct a concrete instance of `AutoscalepoolPutQueryParamsInput` via:
+//
+//	AutoscalepoolPutQueryParamsArgs{...}
+type AutoscalepoolPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolPutQueryParamsOutput() AutoscalepoolPutQueryParamsOutput
+	ToAutoscalepoolPutQueryParamsOutputWithContext(context.Context) AutoscalepoolPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type AutoscalepoolPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AutoscalepoolPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolPutQueryParams)(nil)).Elem()
+}
+
+func (i AutoscalepoolPutQueryParamsArgs) ToAutoscalepoolPutQueryParamsOutput() AutoscalepoolPutQueryParamsOutput {
+	return i.ToAutoscalepoolPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolPutQueryParamsArgs) ToAutoscalepoolPutQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolPutQueryParamsOutput)
+}
+
+func (i AutoscalepoolPutQueryParamsArgs) ToAutoscalepoolPutQueryParamsPtrOutput() AutoscalepoolPutQueryParamsPtrOutput {
+	return i.ToAutoscalepoolPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolPutQueryParamsArgs) ToAutoscalepoolPutQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolPutQueryParamsOutput).ToAutoscalepoolPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AutoscalepoolPutQueryParamsPtrInput is an input type that accepts AutoscalepoolPutQueryParamsArgs, AutoscalepoolPutQueryParamsPtr and AutoscalepoolPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AutoscalepoolPutQueryParamsPtrInput` via:
+//
+//	        AutoscalepoolPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutoscalepoolPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolPutQueryParamsPtrOutput() AutoscalepoolPutQueryParamsPtrOutput
+	ToAutoscalepoolPutQueryParamsPtrOutputWithContext(context.Context) AutoscalepoolPutQueryParamsPtrOutput
+}
+
+type autoscalepoolPutQueryParamsPtrType AutoscalepoolPutQueryParamsArgs
+
+func AutoscalepoolPutQueryParamsPtr(v *AutoscalepoolPutQueryParamsArgs) AutoscalepoolPutQueryParamsPtrInput {
+	return (*autoscalepoolPutQueryParamsPtrType)(v)
+}
+
+func (*autoscalepoolPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolPutQueryParams)(nil)).Elem()
+}
+
+func (i *autoscalepoolPutQueryParamsPtrType) ToAutoscalepoolPutQueryParamsPtrOutput() AutoscalepoolPutQueryParamsPtrOutput {
+	return i.ToAutoscalepoolPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *autoscalepoolPutQueryParamsPtrType) ToAutoscalepoolPutQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolPutQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolPutQueryParamsOutput) ToAutoscalepoolPutQueryParamsOutput() AutoscalepoolPutQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolPutQueryParamsOutput) ToAutoscalepoolPutQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolPutQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolPutQueryParamsOutput) ToAutoscalepoolPutQueryParamsPtrOutput() AutoscalepoolPutQueryParamsPtrOutput {
+	return o.ToAutoscalepoolPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalepoolPutQueryParamsOutput) ToAutoscalepoolPutQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalepoolPutQueryParams) *AutoscalepoolPutQueryParams {
+		return &v
+	}).(AutoscalepoolPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AutoscalepoolPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AutoscalepoolPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolPutQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolPutQueryParamsPtrOutput) ToAutoscalepoolPutQueryParamsPtrOutput() AutoscalepoolPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolPutQueryParamsPtrOutput) ToAutoscalepoolPutQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolPutQueryParamsPtrOutput) Elem() AutoscalepoolPutQueryParamsOutput {
+	return o.ApplyT(func(v *AutoscalepoolPutQueryParams) AutoscalepoolPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalepoolPutQueryParams
+		return ret
+	}).(AutoscalepoolPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AutoscalepoolPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AutoscalepoolQueryParams struct {
+	// Query params for the create operation.
+	Create *AutoscalepoolCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *AutoscalepoolDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *AutoscalepoolPutQueryParams `pulumi:"put"`
+	// Query params for the read operation.
+	Read *AutoscalepoolReadQueryParams `pulumi:"read"`
+}
+
+// AutoscalepoolQueryParamsInput is an input type that accepts AutoscalepoolQueryParamsArgs and AutoscalepoolQueryParamsOutput values.
+// You can construct a concrete instance of `AutoscalepoolQueryParamsInput` via:
+//
+//	AutoscalepoolQueryParamsArgs{...}
+type AutoscalepoolQueryParamsInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolQueryParamsOutput() AutoscalepoolQueryParamsOutput
+	ToAutoscalepoolQueryParamsOutputWithContext(context.Context) AutoscalepoolQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AutoscalepoolQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AutoscalepoolCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete AutoscalepoolDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put AutoscalepoolPutQueryParamsPtrInput `pulumi:"put"`
+	// Query params for the read operation.
+	Read AutoscalepoolReadQueryParamsPtrInput `pulumi:"read"`
+}
+
+func (AutoscalepoolQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (i AutoscalepoolQueryParamsArgs) ToAutoscalepoolQueryParamsOutput() AutoscalepoolQueryParamsOutput {
+	return i.ToAutoscalepoolQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolQueryParamsArgs) ToAutoscalepoolQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolQueryParamsOutput)
+}
+
+func (i AutoscalepoolQueryParamsArgs) ToAutoscalepoolQueryParamsPtrOutput() AutoscalepoolQueryParamsPtrOutput {
+	return i.ToAutoscalepoolQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolQueryParamsArgs) ToAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolQueryParamsOutput).ToAutoscalepoolQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AutoscalepoolQueryParamsPtrInput is an input type that accepts AutoscalepoolQueryParamsArgs, AutoscalepoolQueryParamsPtr and AutoscalepoolQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AutoscalepoolQueryParamsPtrInput` via:
+//
+//	        AutoscalepoolQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutoscalepoolQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolQueryParamsPtrOutput() AutoscalepoolQueryParamsPtrOutput
+	ToAutoscalepoolQueryParamsPtrOutputWithContext(context.Context) AutoscalepoolQueryParamsPtrOutput
+}
+
+type autoscalepoolQueryParamsPtrType AutoscalepoolQueryParamsArgs
+
+func AutoscalepoolQueryParamsPtr(v *AutoscalepoolQueryParamsArgs) AutoscalepoolQueryParamsPtrInput {
+	return (*autoscalepoolQueryParamsPtrType)(v)
+}
+
+func (*autoscalepoolQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (i *autoscalepoolQueryParamsPtrType) ToAutoscalepoolQueryParamsPtrOutput() AutoscalepoolQueryParamsPtrOutput {
+	return i.ToAutoscalepoolQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *autoscalepoolQueryParamsPtrType) ToAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AutoscalepoolQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolQueryParamsOutput) ToAutoscalepoolQueryParamsOutput() AutoscalepoolQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolQueryParamsOutput) ToAutoscalepoolQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolQueryParamsOutput) ToAutoscalepoolQueryParamsPtrOutput() AutoscalepoolQueryParamsPtrOutput {
+	return o.ToAutoscalepoolQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalepoolQueryParamsOutput) ToAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalepoolQueryParams) *AutoscalepoolQueryParams {
+		return &v
+	}).(AutoscalepoolQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AutoscalepoolQueryParamsOutput) Create() AutoscalepoolCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AutoscalepoolQueryParams) *AutoscalepoolCreateQueryParams { return v.Create }).(AutoscalepoolCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o AutoscalepoolQueryParamsOutput) Delete() AutoscalepoolDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v AutoscalepoolQueryParams) *AutoscalepoolDeleteQueryParams { return v.Delete }).(AutoscalepoolDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o AutoscalepoolQueryParamsOutput) Put() AutoscalepoolPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v AutoscalepoolQueryParams) *AutoscalepoolPutQueryParams { return v.Put }).(AutoscalepoolPutQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o AutoscalepoolQueryParamsOutput) Read() AutoscalepoolReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v AutoscalepoolQueryParams) *AutoscalepoolReadQueryParams { return v.Read }).(AutoscalepoolReadQueryParamsPtrOutput)
+}
+
+type AutoscalepoolQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolQueryParamsPtrOutput) ToAutoscalepoolQueryParamsPtrOutput() AutoscalepoolQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolQueryParamsPtrOutput) ToAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolQueryParamsPtrOutput) Elem() AutoscalepoolQueryParamsOutput {
+	return o.ApplyT(func(v *AutoscalepoolQueryParams) AutoscalepoolQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalepoolQueryParams
+		return ret
+	}).(AutoscalepoolQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AutoscalepoolQueryParamsPtrOutput) Create() AutoscalepoolCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AutoscalepoolQueryParams) *AutoscalepoolCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AutoscalepoolCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o AutoscalepoolQueryParamsPtrOutput) Delete() AutoscalepoolDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AutoscalepoolQueryParams) *AutoscalepoolDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(AutoscalepoolDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o AutoscalepoolQueryParamsPtrOutput) Put() AutoscalepoolPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AutoscalepoolQueryParams) *AutoscalepoolPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(AutoscalepoolPutQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o AutoscalepoolQueryParamsPtrOutput) Read() AutoscalepoolReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AutoscalepoolQueryParams) *AutoscalepoolReadQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(AutoscalepoolReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AutoscalepoolReadQueryParamsInput is an input type that accepts AutoscalepoolReadQueryParamsArgs and AutoscalepoolReadQueryParamsOutput values.
+// You can construct a concrete instance of `AutoscalepoolReadQueryParamsInput` via:
+//
+//	AutoscalepoolReadQueryParamsArgs{...}
+type AutoscalepoolReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolReadQueryParamsOutput() AutoscalepoolReadQueryParamsOutput
+	ToAutoscalepoolReadQueryParamsOutputWithContext(context.Context) AutoscalepoolReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type AutoscalepoolReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AutoscalepoolReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolReadQueryParams)(nil)).Elem()
+}
+
+func (i AutoscalepoolReadQueryParamsArgs) ToAutoscalepoolReadQueryParamsOutput() AutoscalepoolReadQueryParamsOutput {
+	return i.ToAutoscalepoolReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolReadQueryParamsArgs) ToAutoscalepoolReadQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolReadQueryParamsOutput)
+}
+
+func (i AutoscalepoolReadQueryParamsArgs) ToAutoscalepoolReadQueryParamsPtrOutput() AutoscalepoolReadQueryParamsPtrOutput {
+	return i.ToAutoscalepoolReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AutoscalepoolReadQueryParamsArgs) ToAutoscalepoolReadQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolReadQueryParamsOutput).ToAutoscalepoolReadQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AutoscalepoolReadQueryParamsPtrInput is an input type that accepts AutoscalepoolReadQueryParamsArgs, AutoscalepoolReadQueryParamsPtr and AutoscalepoolReadQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AutoscalepoolReadQueryParamsPtrInput` via:
+//
+//	        AutoscalepoolReadQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutoscalepoolReadQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAutoscalepoolReadQueryParamsPtrOutput() AutoscalepoolReadQueryParamsPtrOutput
+	ToAutoscalepoolReadQueryParamsPtrOutputWithContext(context.Context) AutoscalepoolReadQueryParamsPtrOutput
+}
+
+type autoscalepoolReadQueryParamsPtrType AutoscalepoolReadQueryParamsArgs
+
+func AutoscalepoolReadQueryParamsPtr(v *AutoscalepoolReadQueryParamsArgs) AutoscalepoolReadQueryParamsPtrInput {
+	return (*autoscalepoolReadQueryParamsPtrType)(v)
+}
+
+func (*autoscalepoolReadQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolReadQueryParams)(nil)).Elem()
+}
+
+func (i *autoscalepoolReadQueryParamsPtrType) ToAutoscalepoolReadQueryParamsPtrOutput() AutoscalepoolReadQueryParamsPtrOutput {
+	return i.ToAutoscalepoolReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *autoscalepoolReadQueryParamsPtrType) ToAutoscalepoolReadQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutoscalepoolReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AutoscalepoolReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutoscalepoolReadQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolReadQueryParamsOutput) ToAutoscalepoolReadQueryParamsOutput() AutoscalepoolReadQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolReadQueryParamsOutput) ToAutoscalepoolReadQueryParamsOutputWithContext(ctx context.Context) AutoscalepoolReadQueryParamsOutput {
+	return o
+}
+
+func (o AutoscalepoolReadQueryParamsOutput) ToAutoscalepoolReadQueryParamsPtrOutput() AutoscalepoolReadQueryParamsPtrOutput {
+	return o.ToAutoscalepoolReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AutoscalepoolReadQueryParamsOutput) ToAutoscalepoolReadQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolReadQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutoscalepoolReadQueryParams) *AutoscalepoolReadQueryParams {
+		return &v
+	}).(AutoscalepoolReadQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AutoscalepoolReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AutoscalepoolReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutoscalepoolReadQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutoscalepoolReadQueryParams)(nil)).Elem()
+}
+
+func (o AutoscalepoolReadQueryParamsPtrOutput) ToAutoscalepoolReadQueryParamsPtrOutput() AutoscalepoolReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolReadQueryParamsPtrOutput) ToAutoscalepoolReadQueryParamsPtrOutputWithContext(ctx context.Context) AutoscalepoolReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o AutoscalepoolReadQueryParamsPtrOutput) Elem() AutoscalepoolReadQueryParamsOutput {
+	return o.ApplyT(func(v *AutoscalepoolReadQueryParams) AutoscalepoolReadQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AutoscalepoolReadQueryParams
+		return ret
+	}).(AutoscalepoolReadQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AutoscalepoolReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AutoscalepoolReadQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type ChangeBackupPolicyCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ChangeBackupPolicyCreateQueryParamsInput is an input type that accepts ChangeBackupPolicyCreateQueryParamsArgs and ChangeBackupPolicyCreateQueryParamsOutput values.
+// You can construct a concrete instance of `ChangeBackupPolicyCreateQueryParamsInput` via:
+//
+//	ChangeBackupPolicyCreateQueryParamsArgs{...}
+type ChangeBackupPolicyCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToChangeBackupPolicyCreateQueryParamsOutput() ChangeBackupPolicyCreateQueryParamsOutput
+	ToChangeBackupPolicyCreateQueryParamsOutputWithContext(context.Context) ChangeBackupPolicyCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type ChangeBackupPolicyCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ChangeBackupPolicyCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ChangeBackupPolicyCreateQueryParams)(nil)).Elem()
+}
+
+func (i ChangeBackupPolicyCreateQueryParamsArgs) ToChangeBackupPolicyCreateQueryParamsOutput() ChangeBackupPolicyCreateQueryParamsOutput {
+	return i.ToChangeBackupPolicyCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ChangeBackupPolicyCreateQueryParamsArgs) ToChangeBackupPolicyCreateQueryParamsOutputWithContext(ctx context.Context) ChangeBackupPolicyCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyCreateQueryParamsOutput)
+}
+
+func (i ChangeBackupPolicyCreateQueryParamsArgs) ToChangeBackupPolicyCreateQueryParamsPtrOutput() ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return i.ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ChangeBackupPolicyCreateQueryParamsArgs) ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyCreateQueryParamsOutput).ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ChangeBackupPolicyCreateQueryParamsPtrInput is an input type that accepts ChangeBackupPolicyCreateQueryParamsArgs, ChangeBackupPolicyCreateQueryParamsPtr and ChangeBackupPolicyCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ChangeBackupPolicyCreateQueryParamsPtrInput` via:
+//
+//	        ChangeBackupPolicyCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ChangeBackupPolicyCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToChangeBackupPolicyCreateQueryParamsPtrOutput() ChangeBackupPolicyCreateQueryParamsPtrOutput
+	ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(context.Context) ChangeBackupPolicyCreateQueryParamsPtrOutput
+}
+
+type changeBackupPolicyCreateQueryParamsPtrType ChangeBackupPolicyCreateQueryParamsArgs
+
+func ChangeBackupPolicyCreateQueryParamsPtr(v *ChangeBackupPolicyCreateQueryParamsArgs) ChangeBackupPolicyCreateQueryParamsPtrInput {
+	return (*changeBackupPolicyCreateQueryParamsPtrType)(v)
+}
+
+func (*changeBackupPolicyCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ChangeBackupPolicyCreateQueryParams)(nil)).Elem()
+}
+
+func (i *changeBackupPolicyCreateQueryParamsPtrType) ToChangeBackupPolicyCreateQueryParamsPtrOutput() ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return i.ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *changeBackupPolicyCreateQueryParamsPtrType) ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ChangeBackupPolicyCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ChangeBackupPolicyCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ChangeBackupPolicyCreateQueryParams)(nil)).Elem()
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsOutput) ToChangeBackupPolicyCreateQueryParamsOutput() ChangeBackupPolicyCreateQueryParamsOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsOutput) ToChangeBackupPolicyCreateQueryParamsOutputWithContext(ctx context.Context) ChangeBackupPolicyCreateQueryParamsOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsOutput) ToChangeBackupPolicyCreateQueryParamsPtrOutput() ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return o.ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsOutput) ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ChangeBackupPolicyCreateQueryParams) *ChangeBackupPolicyCreateQueryParams {
+		return &v
+	}).(ChangeBackupPolicyCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ChangeBackupPolicyCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ChangeBackupPolicyCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ChangeBackupPolicyCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ChangeBackupPolicyCreateQueryParams)(nil)).Elem()
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsPtrOutput) ToChangeBackupPolicyCreateQueryParamsPtrOutput() ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsPtrOutput) ToChangeBackupPolicyCreateQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyCreateQueryParamsPtrOutput) Elem() ChangeBackupPolicyCreateQueryParamsOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyCreateQueryParams) ChangeBackupPolicyCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ChangeBackupPolicyCreateQueryParams
+		return ret
+	}).(ChangeBackupPolicyCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ChangeBackupPolicyCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+type ChangeBackupPolicyPropertiesBackupPolicy struct {
+	// The hour of the day that the backup window will start.
+	Hour *DropletBackupPolicyHour `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan *DropletBackupPolicyPlan `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays *int `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday *DropletBackupPolicyWeekday `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours *int `pulumi:"windowLengthHours"`
+}
+
+// ChangeBackupPolicyPropertiesBackupPolicyInput is an input type that accepts ChangeBackupPolicyPropertiesBackupPolicyArgs and ChangeBackupPolicyPropertiesBackupPolicyOutput values.
+// You can construct a concrete instance of `ChangeBackupPolicyPropertiesBackupPolicyInput` via:
+//
+//	ChangeBackupPolicyPropertiesBackupPolicyArgs{...}
+type ChangeBackupPolicyPropertiesBackupPolicyInput interface {
+	pulumi.Input
+
+	ToChangeBackupPolicyPropertiesBackupPolicyOutput() ChangeBackupPolicyPropertiesBackupPolicyOutput
+	ToChangeBackupPolicyPropertiesBackupPolicyOutputWithContext(context.Context) ChangeBackupPolicyPropertiesBackupPolicyOutput
+}
+
+type ChangeBackupPolicyPropertiesBackupPolicyArgs struct {
+	// The hour of the day that the backup window will start.
+	Hour DropletBackupPolicyHourPtrInput `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan DropletBackupPolicyPlanPtrInput `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays pulumi.IntPtrInput `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday DropletBackupPolicyWeekdayPtrInput `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours pulumi.IntPtrInput `pulumi:"windowLengthHours"`
+}
+
+func (ChangeBackupPolicyPropertiesBackupPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ChangeBackupPolicyPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (i ChangeBackupPolicyPropertiesBackupPolicyArgs) ToChangeBackupPolicyPropertiesBackupPolicyOutput() ChangeBackupPolicyPropertiesBackupPolicyOutput {
+	return i.ToChangeBackupPolicyPropertiesBackupPolicyOutputWithContext(context.Background())
+}
+
+func (i ChangeBackupPolicyPropertiesBackupPolicyArgs) ToChangeBackupPolicyPropertiesBackupPolicyOutputWithContext(ctx context.Context) ChangeBackupPolicyPropertiesBackupPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyPropertiesBackupPolicyOutput)
+}
+
+func (i ChangeBackupPolicyPropertiesBackupPolicyArgs) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutput() ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return i.ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i ChangeBackupPolicyPropertiesBackupPolicyArgs) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyPropertiesBackupPolicyOutput).ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(ctx)
+}
+
+// ChangeBackupPolicyPropertiesBackupPolicyPtrInput is an input type that accepts ChangeBackupPolicyPropertiesBackupPolicyArgs, ChangeBackupPolicyPropertiesBackupPolicyPtr and ChangeBackupPolicyPropertiesBackupPolicyPtrOutput values.
+// You can construct a concrete instance of `ChangeBackupPolicyPropertiesBackupPolicyPtrInput` via:
+//
+//	        ChangeBackupPolicyPropertiesBackupPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type ChangeBackupPolicyPropertiesBackupPolicyPtrInput interface {
+	pulumi.Input
+
+	ToChangeBackupPolicyPropertiesBackupPolicyPtrOutput() ChangeBackupPolicyPropertiesBackupPolicyPtrOutput
+	ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(context.Context) ChangeBackupPolicyPropertiesBackupPolicyPtrOutput
+}
+
+type changeBackupPolicyPropertiesBackupPolicyPtrType ChangeBackupPolicyPropertiesBackupPolicyArgs
+
+func ChangeBackupPolicyPropertiesBackupPolicyPtr(v *ChangeBackupPolicyPropertiesBackupPolicyArgs) ChangeBackupPolicyPropertiesBackupPolicyPtrInput {
+	return (*changeBackupPolicyPropertiesBackupPolicyPtrType)(v)
+}
+
+func (*changeBackupPolicyPropertiesBackupPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ChangeBackupPolicyPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (i *changeBackupPolicyPropertiesBackupPolicyPtrType) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutput() ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return i.ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *changeBackupPolicyPropertiesBackupPolicyPtrType) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyPropertiesBackupPolicyPtrOutput)
+}
+
+type ChangeBackupPolicyPropertiesBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (ChangeBackupPolicyPropertiesBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ChangeBackupPolicyPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) ToChangeBackupPolicyPropertiesBackupPolicyOutput() ChangeBackupPolicyPropertiesBackupPolicyOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) ToChangeBackupPolicyPropertiesBackupPolicyOutputWithContext(ctx context.Context) ChangeBackupPolicyPropertiesBackupPolicyOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutput() ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return o.ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ChangeBackupPolicyPropertiesBackupPolicy) *ChangeBackupPolicyPropertiesBackupPolicy {
+		return &v
+	}).(ChangeBackupPolicyPropertiesBackupPolicyPtrOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyPropertiesBackupPolicy) *DropletBackupPolicyHour { return v.Hour }).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyPropertiesBackupPolicy) *DropletBackupPolicyPlan { return v.Plan }).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyPropertiesBackupPolicy) *int { return v.RetentionPeriodDays }).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyPropertiesBackupPolicy) *DropletBackupPolicyWeekday { return v.Weekday }).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o ChangeBackupPolicyPropertiesBackupPolicyOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyPropertiesBackupPolicy) *int { return v.WindowLengthHours }).(pulumi.IntPtrOutput)
+}
+
+type ChangeBackupPolicyPropertiesBackupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ChangeBackupPolicyPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutput() ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) ToChangeBackupPolicyPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyPropertiesBackupPolicyPtrOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) Elem() ChangeBackupPolicyPropertiesBackupPolicyOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyPropertiesBackupPolicy) ChangeBackupPolicyPropertiesBackupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret ChangeBackupPolicyPropertiesBackupPolicy
+		return ret
+	}).(ChangeBackupPolicyPropertiesBackupPolicyOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyPropertiesBackupPolicy) *DropletBackupPolicyHour {
+		if v == nil {
+			return nil
+		}
+		return v.Hour
+	}).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyPropertiesBackupPolicy) *DropletBackupPolicyPlan {
+		if v == nil {
+			return nil
+		}
+		return v.Plan
+	}).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyPropertiesBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyPropertiesBackupPolicy) *DropletBackupPolicyWeekday {
+		if v == nil {
+			return nil
+		}
+		return v.Weekday
+	}).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o ChangeBackupPolicyPropertiesBackupPolicyPtrOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyPropertiesBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.WindowLengthHours
+	}).(pulumi.IntPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ChangeBackupPolicyQueryParams struct {
+	// Query params for the create operation.
+	Create *ChangeBackupPolicyCreateQueryParams `pulumi:"create"`
+}
+
+// ChangeBackupPolicyQueryParamsInput is an input type that accepts ChangeBackupPolicyQueryParamsArgs and ChangeBackupPolicyQueryParamsOutput values.
+// You can construct a concrete instance of `ChangeBackupPolicyQueryParamsInput` via:
+//
+//	ChangeBackupPolicyQueryParamsArgs{...}
+type ChangeBackupPolicyQueryParamsInput interface {
+	pulumi.Input
+
+	ToChangeBackupPolicyQueryParamsOutput() ChangeBackupPolicyQueryParamsOutput
+	ToChangeBackupPolicyQueryParamsOutputWithContext(context.Context) ChangeBackupPolicyQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type ChangeBackupPolicyQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create ChangeBackupPolicyCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (ChangeBackupPolicyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ChangeBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (i ChangeBackupPolicyQueryParamsArgs) ToChangeBackupPolicyQueryParamsOutput() ChangeBackupPolicyQueryParamsOutput {
+	return i.ToChangeBackupPolicyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ChangeBackupPolicyQueryParamsArgs) ToChangeBackupPolicyQueryParamsOutputWithContext(ctx context.Context) ChangeBackupPolicyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyQueryParamsOutput)
+}
+
+func (i ChangeBackupPolicyQueryParamsArgs) ToChangeBackupPolicyQueryParamsPtrOutput() ChangeBackupPolicyQueryParamsPtrOutput {
+	return i.ToChangeBackupPolicyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ChangeBackupPolicyQueryParamsArgs) ToChangeBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyQueryParamsOutput).ToChangeBackupPolicyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ChangeBackupPolicyQueryParamsPtrInput is an input type that accepts ChangeBackupPolicyQueryParamsArgs, ChangeBackupPolicyQueryParamsPtr and ChangeBackupPolicyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ChangeBackupPolicyQueryParamsPtrInput` via:
+//
+//	        ChangeBackupPolicyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ChangeBackupPolicyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToChangeBackupPolicyQueryParamsPtrOutput() ChangeBackupPolicyQueryParamsPtrOutput
+	ToChangeBackupPolicyQueryParamsPtrOutputWithContext(context.Context) ChangeBackupPolicyQueryParamsPtrOutput
+}
+
+type changeBackupPolicyQueryParamsPtrType ChangeBackupPolicyQueryParamsArgs
+
+func ChangeBackupPolicyQueryParamsPtr(v *ChangeBackupPolicyQueryParamsArgs) ChangeBackupPolicyQueryParamsPtrInput {
+	return (*changeBackupPolicyQueryParamsPtrType)(v)
+}
+
+func (*changeBackupPolicyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ChangeBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (i *changeBackupPolicyQueryParamsPtrType) ToChangeBackupPolicyQueryParamsPtrOutput() ChangeBackupPolicyQueryParamsPtrOutput {
+	return i.ToChangeBackupPolicyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *changeBackupPolicyQueryParamsPtrType) ToChangeBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ChangeBackupPolicyQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ChangeBackupPolicyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ChangeBackupPolicyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ChangeBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (o ChangeBackupPolicyQueryParamsOutput) ToChangeBackupPolicyQueryParamsOutput() ChangeBackupPolicyQueryParamsOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyQueryParamsOutput) ToChangeBackupPolicyQueryParamsOutputWithContext(ctx context.Context) ChangeBackupPolicyQueryParamsOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyQueryParamsOutput) ToChangeBackupPolicyQueryParamsPtrOutput() ChangeBackupPolicyQueryParamsPtrOutput {
+	return o.ToChangeBackupPolicyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ChangeBackupPolicyQueryParamsOutput) ToChangeBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ChangeBackupPolicyQueryParams) *ChangeBackupPolicyQueryParams {
+		return &v
+	}).(ChangeBackupPolicyQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o ChangeBackupPolicyQueryParamsOutput) Create() ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v ChangeBackupPolicyQueryParams) *ChangeBackupPolicyCreateQueryParams { return v.Create }).(ChangeBackupPolicyCreateQueryParamsPtrOutput)
+}
+
+type ChangeBackupPolicyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ChangeBackupPolicyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ChangeBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (o ChangeBackupPolicyQueryParamsPtrOutput) ToChangeBackupPolicyQueryParamsPtrOutput() ChangeBackupPolicyQueryParamsPtrOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyQueryParamsPtrOutput) ToChangeBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) ChangeBackupPolicyQueryParamsPtrOutput {
+	return o
+}
+
+func (o ChangeBackupPolicyQueryParamsPtrOutput) Elem() ChangeBackupPolicyQueryParamsOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyQueryParams) ChangeBackupPolicyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ChangeBackupPolicyQueryParams
+		return ret
+	}).(ChangeBackupPolicyQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o ChangeBackupPolicyQueryParamsPtrOutput) Create() ChangeBackupPolicyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *ChangeBackupPolicyQueryParams) *ChangeBackupPolicyCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(ChangeBackupPolicyCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -744,6 +2758,81 @@ func (o ChangeKernelQueryParamsPtrOutput) Create() ChangeKernelCreateQueryParams
 		}
 		return v.Create
 	}).(ChangeKernelCreateQueryParamsPtrOutput)
+}
+
+type CurrentUtilization struct {
+	// The average CPU utilization of the autoscale pool.
+	Cpu *float64 `pulumi:"cpu"`
+	// The average memory utilization of the autoscale pool.
+	Memory *float64 `pulumi:"memory"`
+}
+
+type CurrentUtilizationOutput struct{ *pulumi.OutputState }
+
+func (CurrentUtilizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CurrentUtilization)(nil)).Elem()
+}
+
+func (o CurrentUtilizationOutput) ToCurrentUtilizationOutput() CurrentUtilizationOutput {
+	return o
+}
+
+func (o CurrentUtilizationOutput) ToCurrentUtilizationOutputWithContext(ctx context.Context) CurrentUtilizationOutput {
+	return o
+}
+
+// The average CPU utilization of the autoscale pool.
+func (o CurrentUtilizationOutput) Cpu() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v CurrentUtilization) *float64 { return v.Cpu }).(pulumi.Float64PtrOutput)
+}
+
+// The average memory utilization of the autoscale pool.
+func (o CurrentUtilizationOutput) Memory() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v CurrentUtilization) *float64 { return v.Memory }).(pulumi.Float64PtrOutput)
+}
+
+type CurrentUtilizationPtrOutput struct{ *pulumi.OutputState }
+
+func (CurrentUtilizationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CurrentUtilization)(nil)).Elem()
+}
+
+func (o CurrentUtilizationPtrOutput) ToCurrentUtilizationPtrOutput() CurrentUtilizationPtrOutput {
+	return o
+}
+
+func (o CurrentUtilizationPtrOutput) ToCurrentUtilizationPtrOutputWithContext(ctx context.Context) CurrentUtilizationPtrOutput {
+	return o
+}
+
+func (o CurrentUtilizationPtrOutput) Elem() CurrentUtilizationOutput {
+	return o.ApplyT(func(v *CurrentUtilization) CurrentUtilization {
+		if v != nil {
+			return *v
+		}
+		var ret CurrentUtilization
+		return ret
+	}).(CurrentUtilizationOutput)
+}
+
+// The average CPU utilization of the autoscale pool.
+func (o CurrentUtilizationPtrOutput) Cpu() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *CurrentUtilization) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Cpu
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The average memory utilization of the autoscale pool.
+func (o CurrentUtilizationPtrOutput) Memory() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *CurrentUtilization) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.Memory
+	}).(pulumi.Float64PtrOutput)
 }
 
 // An object containing information about a resource scheduled for deletion.
@@ -1157,22 +3246,157 @@ func (o DisableBackupsQueryParamsPtrOutput) Create() DisableBackupsCreateQueryPa
 	}).(DisableBackupsCreateQueryParamsPtrOutput)
 }
 
+type DiskInfo struct {
+	// Indicates an ephemeral (non-persistent) disk.
+	Ephemeral *bool                   `pulumi:"ephemeral"`
+	Size      *DiskInfoSizeProperties `pulumi:"size"`
+	// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+	Type *DiskInfoType `pulumi:"type"`
+}
+
+type DiskInfoOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfo)(nil)).Elem()
+}
+
+func (o DiskInfoOutput) ToDiskInfoOutput() DiskInfoOutput {
+	return o
+}
+
+func (o DiskInfoOutput) ToDiskInfoOutputWithContext(ctx context.Context) DiskInfoOutput {
+	return o
+}
+
+// Indicates an ephemeral (non-persistent) disk.
+func (o DiskInfoOutput) Ephemeral() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DiskInfo) *bool { return v.Ephemeral }).(pulumi.BoolPtrOutput)
+}
+
+func (o DiskInfoOutput) Size() DiskInfoSizePropertiesPtrOutput {
+	return o.ApplyT(func(v DiskInfo) *DiskInfoSizeProperties { return v.Size }).(DiskInfoSizePropertiesPtrOutput)
+}
+
+// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+func (o DiskInfoOutput) Type() DiskInfoTypePtrOutput {
+	return o.ApplyT(func(v DiskInfo) *DiskInfoType { return v.Type }).(DiskInfoTypePtrOutput)
+}
+
+type DiskInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DiskInfo)(nil)).Elem()
+}
+
+func (o DiskInfoArrayOutput) ToDiskInfoArrayOutput() DiskInfoArrayOutput {
+	return o
+}
+
+func (o DiskInfoArrayOutput) ToDiskInfoArrayOutputWithContext(ctx context.Context) DiskInfoArrayOutput {
+	return o
+}
+
+func (o DiskInfoArrayOutput) Index(i pulumi.IntInput) DiskInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DiskInfo {
+		return vs[0].([]DiskInfo)[vs[1].(int)]
+	}).(DiskInfoOutput)
+}
+
+type DiskInfoSizeProperties struct {
+	// The amount of space allocated to the disk.
+	Amount *int `pulumi:"amount"`
+	// The unit of measure for the disk size.
+	Unit *string `pulumi:"unit"`
+}
+
+type DiskInfoSizePropertiesOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoSizePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfoSizeProperties)(nil)).Elem()
+}
+
+func (o DiskInfoSizePropertiesOutput) ToDiskInfoSizePropertiesOutput() DiskInfoSizePropertiesOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesOutput) ToDiskInfoSizePropertiesOutputWithContext(ctx context.Context) DiskInfoSizePropertiesOutput {
+	return o
+}
+
+// The amount of space allocated to the disk.
+func (o DiskInfoSizePropertiesOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DiskInfoSizeProperties) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the disk size.
+func (o DiskInfoSizePropertiesOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiskInfoSizeProperties) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type DiskInfoSizePropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoSizePropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskInfoSizeProperties)(nil)).Elem()
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) ToDiskInfoSizePropertiesPtrOutput() DiskInfoSizePropertiesPtrOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) ToDiskInfoSizePropertiesPtrOutputWithContext(ctx context.Context) DiskInfoSizePropertiesPtrOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) Elem() DiskInfoSizePropertiesOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) DiskInfoSizeProperties {
+		if v != nil {
+			return *v
+		}
+		var ret DiskInfoSizeProperties
+		return ret
+	}).(DiskInfoSizePropertiesOutput)
+}
+
+// The amount of space allocated to the disk.
+func (o DiskInfoSizePropertiesPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the disk size.
+func (o DiskInfoSizePropertiesPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
 type DropletType struct {
-	// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+	// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
 	BackupIds []int `pulumi:"backupIds"`
 	// A time value given in ISO8601 combined date and time format that represents when the Droplet was created.
 	CreatedAt string `pulumi:"createdAt"`
 	// The size of the Droplet's disk in gigabytes.
 	Disk int `pulumi:"disk"`
+	// An array of objects containing information about the disks available to the Droplet.
+	DiskInfo []DiskInfo `pulumi:"diskInfo"`
 	// An array of features enabled on this Droplet.
 	Features []string `pulumi:"features"`
+	// An object containing information about the GPU capabilities of Droplets created with this size.
+	GpuInfo *GpuInfo `pulumi:"gpuInfo"`
 	// A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
-	Id    int   `pulumi:"id"`
-	Image Image `pulumi:"image"`
+	Id    int          `pulumi:"id"`
+	Image DropletImage `pulumi:"image"`
 	// **Note**: All Droplets created after March 2017 use internal kernels by default.
 	// These Droplets will have this attribute set to `null`.
 	//
-	// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+	// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 	// for Droplets with externally managed kernels. This will initially be set to
 	// the kernel of the base image when the Droplet is created.
 	Kernel *Kernel `pulumi:"kernel"`
@@ -1183,24 +3407,25 @@ type DropletType struct {
 	// The human-readable name set for the Droplet instance.
 	Name string `pulumi:"name"`
 	// The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
-	Networks DropletNetworksProperties `pulumi:"networks"`
-	// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-	NextBackupWindow DropletNextBackupWindowProperties `pulumi:"nextBackupWindow"`
-	Region           Region                            `pulumi:"region"`
-	Size             Size                              `pulumi:"size"`
+	Networks         DropletNetworksProperties       `pulumi:"networks"`
+	NextBackupWindow DropletsDropletNextBackupWindow `pulumi:"nextBackupWindow"`
+	Region           Region                          `pulumi:"region"`
+	Size             Size                            `pulumi:"size"`
 	// The unique slug identifier for the size of this Droplet.
 	SizeSlug string `pulumi:"sizeSlug"`
-	// An array of snapshot IDs of any snapshots created from the Droplet instance.
+	// An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
 	SnapshotIds []int `pulumi:"snapshotIds"`
 	// A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
 	Status DropletStatus `pulumi:"status"`
-	// An array of Tags the Droplet has been tagged with.
+	// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+	SubnetUuid *string `pulumi:"subnetUuid"`
+	// An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 	// The number of virtual CPUs.
 	Vcpus int `pulumi:"vcpus"`
-	// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+	// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
 	VolumeIds []string `pulumi:"volumeIds"`
-	// A string specifying the UUID of the VPC to which the Droplet is assigned.
+	// A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
 	VpcUuid *string `pulumi:"vpcUuid"`
 }
 
@@ -1229,7 +3454,7 @@ func (o DropletTypeOutput) ToDropletTypeOutputWithContext(ctx context.Context) D
 	return o
 }
 
-// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
 func (o DropletTypeOutput) BackupIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v DropletType) []int { return v.BackupIds }).(pulumi.IntArrayOutput)
 }
@@ -1244,9 +3469,19 @@ func (o DropletTypeOutput) Disk() pulumi.IntOutput {
 	return o.ApplyT(func(v DropletType) int { return v.Disk }).(pulumi.IntOutput)
 }
 
+// An array of objects containing information about the disks available to the Droplet.
+func (o DropletTypeOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v DropletType) []DiskInfo { return v.DiskInfo }).(DiskInfoArrayOutput)
+}
+
 // An array of features enabled on this Droplet.
 func (o DropletTypeOutput) Features() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DropletType) []string { return v.Features }).(pulumi.StringArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o DropletTypeOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v DropletType) *GpuInfo { return v.GpuInfo }).(GpuInfoPtrOutput)
 }
 
 // A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
@@ -1254,14 +3489,14 @@ func (o DropletTypeOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v DropletType) int { return v.Id }).(pulumi.IntOutput)
 }
 
-func (o DropletTypeOutput) Image() ImageOutput {
-	return o.ApplyT(func(v DropletType) Image { return v.Image }).(ImageOutput)
+func (o DropletTypeOutput) Image() DropletImageOutput {
+	return o.ApplyT(func(v DropletType) DropletImage { return v.Image }).(DropletImageOutput)
 }
 
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 func (o DropletTypeOutput) Kernel() KernelPtrOutput {
@@ -1288,9 +3523,8 @@ func (o DropletTypeOutput) Networks() DropletNetworksPropertiesOutput {
 	return o.ApplyT(func(v DropletType) DropletNetworksProperties { return v.Networks }).(DropletNetworksPropertiesOutput)
 }
 
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-func (o DropletTypeOutput) NextBackupWindow() DropletNextBackupWindowPropertiesOutput {
-	return o.ApplyT(func(v DropletType) DropletNextBackupWindowProperties { return v.NextBackupWindow }).(DropletNextBackupWindowPropertiesOutput)
+func (o DropletTypeOutput) NextBackupWindow() DropletsDropletNextBackupWindowOutput {
+	return o.ApplyT(func(v DropletType) DropletsDropletNextBackupWindow { return v.NextBackupWindow }).(DropletsDropletNextBackupWindowOutput)
 }
 
 func (o DropletTypeOutput) Region() RegionOutput {
@@ -1306,7 +3540,7 @@ func (o DropletTypeOutput) SizeSlug() pulumi.StringOutput {
 	return o.ApplyT(func(v DropletType) string { return v.SizeSlug }).(pulumi.StringOutput)
 }
 
-// An array of snapshot IDs of any snapshots created from the Droplet instance.
+// An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
 func (o DropletTypeOutput) SnapshotIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v DropletType) []int { return v.SnapshotIds }).(pulumi.IntArrayOutput)
 }
@@ -1316,7 +3550,12 @@ func (o DropletTypeOutput) Status() DropletStatusOutput {
 	return o.ApplyT(func(v DropletType) DropletStatus { return v.Status }).(DropletStatusOutput)
 }
 
-// An array of Tags the Droplet has been tagged with.
+// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+func (o DropletTypeOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletType) *string { return v.SubnetUuid }).(pulumi.StringPtrOutput)
+}
+
+// An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
 func (o DropletTypeOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DropletType) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -1326,12 +3565,12 @@ func (o DropletTypeOutput) Vcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v DropletType) int { return v.Vcpus }).(pulumi.IntOutput)
 }
 
-// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
 func (o DropletTypeOutput) VolumeIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DropletType) []string { return v.VolumeIds }).(pulumi.StringArrayOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Droplet is assigned.
+// A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
 func (o DropletTypeOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DropletType) *string { return v.VpcUuid }).(pulumi.StringPtrOutput)
 }
@@ -1360,7 +3599,7 @@ func (o DropletTypePtrOutput) Elem() DropletTypeOutput {
 	}).(DropletTypeOutput)
 }
 
-// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
 func (o DropletTypePtrOutput) BackupIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *DropletType) []int {
 		if v == nil {
@@ -1390,6 +3629,16 @@ func (o DropletTypePtrOutput) Disk() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// An array of objects containing information about the disks available to the Droplet.
+func (o DropletTypePtrOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v *DropletType) []DiskInfo {
+		if v == nil {
+			return nil
+		}
+		return v.DiskInfo
+	}).(DiskInfoArrayOutput)
+}
+
 // An array of features enabled on this Droplet.
 func (o DropletTypePtrOutput) Features() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DropletType) []string {
@@ -1398,6 +3647,16 @@ func (o DropletTypePtrOutput) Features() pulumi.StringArrayOutput {
 		}
 		return v.Features
 	}).(pulumi.StringArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o DropletTypePtrOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v *DropletType) *GpuInfo {
+		if v == nil {
+			return nil
+		}
+		return v.GpuInfo
+	}).(GpuInfoPtrOutput)
 }
 
 // A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
@@ -1410,19 +3669,19 @@ func (o DropletTypePtrOutput) Id() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-func (o DropletTypePtrOutput) Image() ImagePtrOutput {
-	return o.ApplyT(func(v *DropletType) *Image {
+func (o DropletTypePtrOutput) Image() DropletImagePtrOutput {
+	return o.ApplyT(func(v *DropletType) *DropletImage {
 		if v == nil {
 			return nil
 		}
 		return &v.Image
-	}).(ImagePtrOutput)
+	}).(DropletImagePtrOutput)
 }
 
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 func (o DropletTypePtrOutput) Kernel() KernelPtrOutput {
@@ -1474,14 +3733,13 @@ func (o DropletTypePtrOutput) Networks() DropletNetworksPropertiesPtrOutput {
 	}).(DropletNetworksPropertiesPtrOutput)
 }
 
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-func (o DropletTypePtrOutput) NextBackupWindow() DropletNextBackupWindowPropertiesPtrOutput {
-	return o.ApplyT(func(v *DropletType) *DropletNextBackupWindowProperties {
+func (o DropletTypePtrOutput) NextBackupWindow() DropletsDropletNextBackupWindowPtrOutput {
+	return o.ApplyT(func(v *DropletType) *DropletsDropletNextBackupWindow {
 		if v == nil {
 			return nil
 		}
 		return &v.NextBackupWindow
-	}).(DropletNextBackupWindowPropertiesPtrOutput)
+	}).(DropletsDropletNextBackupWindowPtrOutput)
 }
 
 func (o DropletTypePtrOutput) Region() RegionPtrOutput {
@@ -1512,7 +3770,7 @@ func (o DropletTypePtrOutput) SizeSlug() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An array of snapshot IDs of any snapshots created from the Droplet instance.
+// An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
 func (o DropletTypePtrOutput) SnapshotIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *DropletType) []int {
 		if v == nil {
@@ -1532,7 +3790,17 @@ func (o DropletTypePtrOutput) Status() DropletStatusPtrOutput {
 	}).(DropletStatusPtrOutput)
 }
 
-// An array of Tags the Droplet has been tagged with.
+// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+func (o DropletTypePtrOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
 func (o DropletTypePtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DropletType) []string {
 		if v == nil {
@@ -1552,7 +3820,7 @@ func (o DropletTypePtrOutput) Vcpus() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
 func (o DropletTypePtrOutput) VolumeIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DropletType) []string {
 		if v == nil {
@@ -1562,7 +3830,7 @@ func (o DropletTypePtrOutput) VolumeIds() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Droplet is assigned.
+// A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
 func (o DropletTypePtrOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DropletType) *string {
 		if v == nil {
@@ -1590,6 +3858,525 @@ func (o DropletTypeArrayOutput) Index(i pulumi.IntInput) DropletTypeOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DropletType {
 		return vs[0].([]DropletType)[vs[1].(int)]
 	}).(DropletTypeOutput)
+}
+
+type DropletBackupPolicyRecord struct {
+	// A boolean value indicating whether backups are enabled for the Droplet.
+	BackupEnabled *bool                                  `pulumi:"backupEnabled"`
+	BackupPolicy  *DropletBackupPolicyRecordBackupPolicy `pulumi:"backupPolicy"`
+	// The unique identifier for the Droplet.
+	DropletId        *int                                       `pulumi:"dropletId"`
+	NextBackupWindow *DropletBackupPolicyRecordNextBackupWindow `pulumi:"nextBackupWindow"`
+}
+
+type DropletBackupPolicyRecordOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyRecordOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyRecord)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyRecordOutput) ToDropletBackupPolicyRecordOutput() DropletBackupPolicyRecordOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordOutput) ToDropletBackupPolicyRecordOutputWithContext(ctx context.Context) DropletBackupPolicyRecordOutput {
+	return o
+}
+
+// A boolean value indicating whether backups are enabled for the Droplet.
+func (o DropletBackupPolicyRecordOutput) BackupEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecord) *bool { return v.BackupEnabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o DropletBackupPolicyRecordOutput) BackupPolicy() DropletBackupPolicyRecordBackupPolicyPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecord) *DropletBackupPolicyRecordBackupPolicy { return v.BackupPolicy }).(DropletBackupPolicyRecordBackupPolicyPtrOutput)
+}
+
+// The unique identifier for the Droplet.
+func (o DropletBackupPolicyRecordOutput) DropletId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecord) *int { return v.DropletId }).(pulumi.IntPtrOutput)
+}
+
+func (o DropletBackupPolicyRecordOutput) NextBackupWindow() DropletBackupPolicyRecordNextBackupWindowPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecord) *DropletBackupPolicyRecordNextBackupWindow {
+		return v.NextBackupWindow
+	}).(DropletBackupPolicyRecordNextBackupWindowPtrOutput)
+}
+
+type DropletBackupPolicyRecordPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyRecordPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletBackupPolicyRecord)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyRecordPtrOutput) ToDropletBackupPolicyRecordPtrOutput() DropletBackupPolicyRecordPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordPtrOutput) ToDropletBackupPolicyRecordPtrOutputWithContext(ctx context.Context) DropletBackupPolicyRecordPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordPtrOutput) Elem() DropletBackupPolicyRecordOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecord) DropletBackupPolicyRecord {
+		if v != nil {
+			return *v
+		}
+		var ret DropletBackupPolicyRecord
+		return ret
+	}).(DropletBackupPolicyRecordOutput)
+}
+
+// A boolean value indicating whether backups are enabled for the Droplet.
+func (o DropletBackupPolicyRecordPtrOutput) BackupEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecord) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BackupEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o DropletBackupPolicyRecordPtrOutput) BackupPolicy() DropletBackupPolicyRecordBackupPolicyPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecord) *DropletBackupPolicyRecordBackupPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.BackupPolicy
+	}).(DropletBackupPolicyRecordBackupPolicyPtrOutput)
+}
+
+// The unique identifier for the Droplet.
+func (o DropletBackupPolicyRecordPtrOutput) DropletId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecord) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DropletId
+	}).(pulumi.IntPtrOutput)
+}
+
+func (o DropletBackupPolicyRecordPtrOutput) NextBackupWindow() DropletBackupPolicyRecordNextBackupWindowPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecord) *DropletBackupPolicyRecordNextBackupWindow {
+		if v == nil {
+			return nil
+		}
+		return v.NextBackupWindow
+	}).(DropletBackupPolicyRecordNextBackupWindowPtrOutput)
+}
+
+type DropletBackupPolicyRecordBackupPolicy struct {
+	// The hour of the day that the backup window will start.
+	Hour *DropletBackupPolicyHour `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan *DropletBackupPolicyPlan `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays *int `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday *DropletBackupPolicyWeekday `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours *int `pulumi:"windowLengthHours"`
+}
+
+type DropletBackupPolicyRecordBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyRecordBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyRecordBackupPolicy)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyRecordBackupPolicyOutput) ToDropletBackupPolicyRecordBackupPolicyOutput() DropletBackupPolicyRecordBackupPolicyOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordBackupPolicyOutput) ToDropletBackupPolicyRecordBackupPolicyOutputWithContext(ctx context.Context) DropletBackupPolicyRecordBackupPolicyOutput {
+	return o
+}
+
+// The hour of the day that the backup window will start.
+func (o DropletBackupPolicyRecordBackupPolicyOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordBackupPolicy) *DropletBackupPolicyHour { return v.Hour }).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o DropletBackupPolicyRecordBackupPolicyOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordBackupPolicy) *DropletBackupPolicyPlan { return v.Plan }).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o DropletBackupPolicyRecordBackupPolicyOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordBackupPolicy) *int { return v.RetentionPeriodDays }).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o DropletBackupPolicyRecordBackupPolicyOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordBackupPolicy) *DropletBackupPolicyWeekday { return v.Weekday }).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o DropletBackupPolicyRecordBackupPolicyOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordBackupPolicy) *int { return v.WindowLengthHours }).(pulumi.IntPtrOutput)
+}
+
+type DropletBackupPolicyRecordBackupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyRecordBackupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletBackupPolicyRecordBackupPolicy)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) ToDropletBackupPolicyRecordBackupPolicyPtrOutput() DropletBackupPolicyRecordBackupPolicyPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) ToDropletBackupPolicyRecordBackupPolicyPtrOutputWithContext(ctx context.Context) DropletBackupPolicyRecordBackupPolicyPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) Elem() DropletBackupPolicyRecordBackupPolicyOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordBackupPolicy) DropletBackupPolicyRecordBackupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret DropletBackupPolicyRecordBackupPolicy
+		return ret
+	}).(DropletBackupPolicyRecordBackupPolicyOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordBackupPolicy) *DropletBackupPolicyHour {
+		if v == nil {
+			return nil
+		}
+		return v.Hour
+	}).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordBackupPolicy) *DropletBackupPolicyPlan {
+		if v == nil {
+			return nil
+		}
+		return v.Plan
+	}).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordBackupPolicy) *DropletBackupPolicyWeekday {
+		if v == nil {
+			return nil
+		}
+		return v.Weekday
+	}).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o DropletBackupPolicyRecordBackupPolicyPtrOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.WindowLengthHours
+	}).(pulumi.IntPtrOutput)
+}
+
+type DropletBackupPolicyRecordNextBackupWindow struct {
+	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+	End *string `pulumi:"end"`
+	// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+	Start *string `pulumi:"start"`
+}
+
+type DropletBackupPolicyRecordNextBackupWindowOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyRecordNextBackupWindowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletBackupPolicyRecordNextBackupWindow)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyRecordNextBackupWindowOutput) ToDropletBackupPolicyRecordNextBackupWindowOutput() DropletBackupPolicyRecordNextBackupWindowOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordNextBackupWindowOutput) ToDropletBackupPolicyRecordNextBackupWindowOutputWithContext(ctx context.Context) DropletBackupPolicyRecordNextBackupWindowOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o DropletBackupPolicyRecordNextBackupWindowOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordNextBackupWindow) *string { return v.End }).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o DropletBackupPolicyRecordNextBackupWindowOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletBackupPolicyRecordNextBackupWindow) *string { return v.Start }).(pulumi.StringPtrOutput)
+}
+
+type DropletBackupPolicyRecordNextBackupWindowPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletBackupPolicyRecordNextBackupWindowPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletBackupPolicyRecordNextBackupWindow)(nil)).Elem()
+}
+
+func (o DropletBackupPolicyRecordNextBackupWindowPtrOutput) ToDropletBackupPolicyRecordNextBackupWindowPtrOutput() DropletBackupPolicyRecordNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordNextBackupWindowPtrOutput) ToDropletBackupPolicyRecordNextBackupWindowPtrOutputWithContext(ctx context.Context) DropletBackupPolicyRecordNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o DropletBackupPolicyRecordNextBackupWindowPtrOutput) Elem() DropletBackupPolicyRecordNextBackupWindowOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordNextBackupWindow) DropletBackupPolicyRecordNextBackupWindow {
+		if v != nil {
+			return *v
+		}
+		var ret DropletBackupPolicyRecordNextBackupWindow
+		return ret
+	}).(DropletBackupPolicyRecordNextBackupWindowOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o DropletBackupPolicyRecordNextBackupWindowPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o DropletBackupPolicyRecordNextBackupWindowPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletBackupPolicyRecordNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+type DropletCreateBackupPolicy struct {
+	// The hour of the day that the backup window will start.
+	Hour *DropletBackupPolicyHour `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan *DropletBackupPolicyPlan `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays *int `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday *DropletBackupPolicyWeekday `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours *int `pulumi:"windowLengthHours"`
+}
+
+// DropletCreateBackupPolicyInput is an input type that accepts DropletCreateBackupPolicyArgs and DropletCreateBackupPolicyOutput values.
+// You can construct a concrete instance of `DropletCreateBackupPolicyInput` via:
+//
+//	DropletCreateBackupPolicyArgs{...}
+type DropletCreateBackupPolicyInput interface {
+	pulumi.Input
+
+	ToDropletCreateBackupPolicyOutput() DropletCreateBackupPolicyOutput
+	ToDropletCreateBackupPolicyOutputWithContext(context.Context) DropletCreateBackupPolicyOutput
+}
+
+type DropletCreateBackupPolicyArgs struct {
+	// The hour of the day that the backup window will start.
+	Hour DropletBackupPolicyHourPtrInput `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan DropletBackupPolicyPlanPtrInput `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays pulumi.IntPtrInput `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday DropletBackupPolicyWeekdayPtrInput `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours pulumi.IntPtrInput `pulumi:"windowLengthHours"`
+}
+
+func (DropletCreateBackupPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletCreateBackupPolicy)(nil)).Elem()
+}
+
+func (i DropletCreateBackupPolicyArgs) ToDropletCreateBackupPolicyOutput() DropletCreateBackupPolicyOutput {
+	return i.ToDropletCreateBackupPolicyOutputWithContext(context.Background())
+}
+
+func (i DropletCreateBackupPolicyArgs) ToDropletCreateBackupPolicyOutputWithContext(ctx context.Context) DropletCreateBackupPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletCreateBackupPolicyOutput)
+}
+
+func (i DropletCreateBackupPolicyArgs) ToDropletCreateBackupPolicyPtrOutput() DropletCreateBackupPolicyPtrOutput {
+	return i.ToDropletCreateBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i DropletCreateBackupPolicyArgs) ToDropletCreateBackupPolicyPtrOutputWithContext(ctx context.Context) DropletCreateBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletCreateBackupPolicyOutput).ToDropletCreateBackupPolicyPtrOutputWithContext(ctx)
+}
+
+// DropletCreateBackupPolicyPtrInput is an input type that accepts DropletCreateBackupPolicyArgs, DropletCreateBackupPolicyPtr and DropletCreateBackupPolicyPtrOutput values.
+// You can construct a concrete instance of `DropletCreateBackupPolicyPtrInput` via:
+//
+//	        DropletCreateBackupPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type DropletCreateBackupPolicyPtrInput interface {
+	pulumi.Input
+
+	ToDropletCreateBackupPolicyPtrOutput() DropletCreateBackupPolicyPtrOutput
+	ToDropletCreateBackupPolicyPtrOutputWithContext(context.Context) DropletCreateBackupPolicyPtrOutput
+}
+
+type dropletCreateBackupPolicyPtrType DropletCreateBackupPolicyArgs
+
+func DropletCreateBackupPolicyPtr(v *DropletCreateBackupPolicyArgs) DropletCreateBackupPolicyPtrInput {
+	return (*dropletCreateBackupPolicyPtrType)(v)
+}
+
+func (*dropletCreateBackupPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletCreateBackupPolicy)(nil)).Elem()
+}
+
+func (i *dropletCreateBackupPolicyPtrType) ToDropletCreateBackupPolicyPtrOutput() DropletCreateBackupPolicyPtrOutput {
+	return i.ToDropletCreateBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *dropletCreateBackupPolicyPtrType) ToDropletCreateBackupPolicyPtrOutputWithContext(ctx context.Context) DropletCreateBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletCreateBackupPolicyPtrOutput)
+}
+
+type DropletCreateBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (DropletCreateBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletCreateBackupPolicy)(nil)).Elem()
+}
+
+func (o DropletCreateBackupPolicyOutput) ToDropletCreateBackupPolicyOutput() DropletCreateBackupPolicyOutput {
+	return o
+}
+
+func (o DropletCreateBackupPolicyOutput) ToDropletCreateBackupPolicyOutputWithContext(ctx context.Context) DropletCreateBackupPolicyOutput {
+	return o
+}
+
+func (o DropletCreateBackupPolicyOutput) ToDropletCreateBackupPolicyPtrOutput() DropletCreateBackupPolicyPtrOutput {
+	return o.ToDropletCreateBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o DropletCreateBackupPolicyOutput) ToDropletCreateBackupPolicyPtrOutputWithContext(ctx context.Context) DropletCreateBackupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DropletCreateBackupPolicy) *DropletCreateBackupPolicy {
+		return &v
+	}).(DropletCreateBackupPolicyPtrOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o DropletCreateBackupPolicyOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v DropletCreateBackupPolicy) *DropletBackupPolicyHour { return v.Hour }).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o DropletCreateBackupPolicyOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v DropletCreateBackupPolicy) *DropletBackupPolicyPlan { return v.Plan }).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o DropletCreateBackupPolicyOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletCreateBackupPolicy) *int { return v.RetentionPeriodDays }).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o DropletCreateBackupPolicyOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v DropletCreateBackupPolicy) *DropletBackupPolicyWeekday { return v.Weekday }).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o DropletCreateBackupPolicyOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletCreateBackupPolicy) *int { return v.WindowLengthHours }).(pulumi.IntPtrOutput)
+}
+
+type DropletCreateBackupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletCreateBackupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletCreateBackupPolicy)(nil)).Elem()
+}
+
+func (o DropletCreateBackupPolicyPtrOutput) ToDropletCreateBackupPolicyPtrOutput() DropletCreateBackupPolicyPtrOutput {
+	return o
+}
+
+func (o DropletCreateBackupPolicyPtrOutput) ToDropletCreateBackupPolicyPtrOutputWithContext(ctx context.Context) DropletCreateBackupPolicyPtrOutput {
+	return o
+}
+
+func (o DropletCreateBackupPolicyPtrOutput) Elem() DropletCreateBackupPolicyOutput {
+	return o.ApplyT(func(v *DropletCreateBackupPolicy) DropletCreateBackupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret DropletCreateBackupPolicy
+		return ret
+	}).(DropletCreateBackupPolicyOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o DropletCreateBackupPolicyPtrOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v *DropletCreateBackupPolicy) *DropletBackupPolicyHour {
+		if v == nil {
+			return nil
+		}
+		return v.Hour
+	}).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o DropletCreateBackupPolicyPtrOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v *DropletCreateBackupPolicy) *DropletBackupPolicyPlan {
+		if v == nil {
+			return nil
+		}
+		return v.Plan
+	}).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o DropletCreateBackupPolicyPtrOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletCreateBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o DropletCreateBackupPolicyPtrOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v *DropletCreateBackupPolicy) *DropletBackupPolicyWeekday {
+		if v == nil {
+			return nil
+		}
+		return v.Weekday
+	}).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o DropletCreateBackupPolicyPtrOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletCreateBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.WindowLengthHours
+	}).(pulumi.IntPtrOutput)
 }
 
 // Query params for the API request.
@@ -1872,6 +4659,295 @@ func (o DropletDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOu
 	}).(pulumi.StringMapOutput)
 }
 
+type DropletImage struct {
+	// A time value given in ISO8601 combined date and time format that represents when the image was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// An optional free-form text field to describe an image.
+	Description *string `pulumi:"description"`
+	// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+	Distribution *ImageDistribution `pulumi:"distribution"`
+	// A string containing information about errors that may occur when importing
+	//  a custom image.
+	ErrorMessage *string `pulumi:"errorMessage"`
+	// A unique number that can be used to identify and reference a specific image.
+	Id *int `pulumi:"id"`
+	// The minimum disk size in GB required for a Droplet to use this image.
+	MinDiskSize *int `pulumi:"minDiskSize"`
+	// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+	Name *string `pulumi:"name"`
+	// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+	Public *bool `pulumi:"public"`
+	// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+	Regions []ImageRegionsItem `pulumi:"regions"`
+	// The size of the image in gigabytes.
+	SizeGigabytes *float64 `pulumi:"sizeGigabytes"`
+	// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+	Slug *string `pulumi:"slug"`
+	// A status string indicating the state of a custom image. This may be `NEW`,
+	//  `available`, `pending`, `deleted`, or `retired`.
+	Status *ImageStatus `pulumi:"status"`
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+	Tags []string `pulumi:"tags"`
+	// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+	Type *ImageType `pulumi:"type"`
+}
+
+type DropletImageOutput struct{ *pulumi.OutputState }
+
+func (DropletImageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletImage)(nil)).Elem()
+}
+
+func (o DropletImageOutput) ToDropletImageOutput() DropletImageOutput {
+	return o
+}
+
+func (o DropletImageOutput) ToDropletImageOutputWithContext(ctx context.Context) DropletImageOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the image was created.
+func (o DropletImageOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// An optional free-form text field to describe an image.
+func (o DropletImageOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+func (o DropletImageOutput) Distribution() ImageDistributionPtrOutput {
+	return o.ApplyT(func(v DropletImage) *ImageDistribution { return v.Distribution }).(ImageDistributionPtrOutput)
+}
+
+// A string containing information about errors that may occur when importing
+//
+//	a custom image.
+func (o DropletImageOutput) ErrorMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.ErrorMessage }).(pulumi.StringPtrOutput)
+}
+
+// A unique number that can be used to identify and reference a specific image.
+func (o DropletImageOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletImage) *int { return v.Id }).(pulumi.IntPtrOutput)
+}
+
+// The minimum disk size in GB required for a Droplet to use this image.
+func (o DropletImageOutput) MinDiskSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletImage) *int { return v.MinDiskSize }).(pulumi.IntPtrOutput)
+}
+
+// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+func (o DropletImageOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+func (o DropletImageOutput) Public() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DropletImage) *bool { return v.Public }).(pulumi.BoolPtrOutput)
+}
+
+// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+func (o DropletImageOutput) Regions() ImageRegionsItemArrayOutput {
+	return o.ApplyT(func(v DropletImage) []ImageRegionsItem { return v.Regions }).(ImageRegionsItemArrayOutput)
+}
+
+// The size of the image in gigabytes.
+func (o DropletImageOutput) SizeGigabytes() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v DropletImage) *float64 { return v.SizeGigabytes }).(pulumi.Float64PtrOutput)
+}
+
+// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+func (o DropletImageOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.Slug }).(pulumi.StringPtrOutput)
+}
+
+// A status string indicating the state of a custom image. This may be `NEW`,
+//
+//	`available`, `pending`, `deleted`, or `retired`.
+func (o DropletImageOutput) Status() ImageStatusPtrOutput {
+	return o.ApplyT(func(v DropletImage) *ImageStatus { return v.Status }).(ImageStatusPtrOutput)
+}
+
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+func (o DropletImageOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DropletImage) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+func (o DropletImageOutput) Type() ImageTypePtrOutput {
+	return o.ApplyT(func(v DropletImage) *ImageType { return v.Type }).(ImageTypePtrOutput)
+}
+
+type DropletImagePtrOutput struct{ *pulumi.OutputState }
+
+func (DropletImagePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletImage)(nil)).Elem()
+}
+
+func (o DropletImagePtrOutput) ToDropletImagePtrOutput() DropletImagePtrOutput {
+	return o
+}
+
+func (o DropletImagePtrOutput) ToDropletImagePtrOutputWithContext(ctx context.Context) DropletImagePtrOutput {
+	return o
+}
+
+func (o DropletImagePtrOutput) Elem() DropletImageOutput {
+	return o.ApplyT(func(v *DropletImage) DropletImage {
+		if v != nil {
+			return *v
+		}
+		var ret DropletImage
+		return ret
+	}).(DropletImageOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the image was created.
+func (o DropletImagePtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// An optional free-form text field to describe an image.
+func (o DropletImagePtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+func (o DropletImagePtrOutput) Distribution() ImageDistributionPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *ImageDistribution {
+		if v == nil {
+			return nil
+		}
+		return v.Distribution
+	}).(ImageDistributionPtrOutput)
+}
+
+// A string containing information about errors that may occur when importing
+//
+//	a custom image.
+func (o DropletImagePtrOutput) ErrorMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ErrorMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// A unique number that can be used to identify and reference a specific image.
+func (o DropletImagePtrOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimum disk size in GB required for a Droplet to use this image.
+func (o DropletImagePtrOutput) MinDiskSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinDiskSize
+	}).(pulumi.IntPtrOutput)
+}
+
+// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+func (o DropletImagePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+func (o DropletImagePtrOutput) Public() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Public
+	}).(pulumi.BoolPtrOutput)
+}
+
+// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+func (o DropletImagePtrOutput) Regions() ImageRegionsItemArrayOutput {
+	return o.ApplyT(func(v *DropletImage) []ImageRegionsItem {
+		if v == nil {
+			return nil
+		}
+		return v.Regions
+	}).(ImageRegionsItemArrayOutput)
+}
+
+// The size of the image in gigabytes.
+func (o DropletImagePtrOutput) SizeGigabytes() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *DropletImage) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.SizeGigabytes
+	}).(pulumi.Float64PtrOutput)
+}
+
+// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+func (o DropletImagePtrOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Slug
+	}).(pulumi.StringPtrOutput)
+}
+
+// A status string indicating the state of a custom image. This may be `NEW`,
+//
+//	`available`, `pending`, `deleted`, or `retired`.
+func (o DropletImagePtrOutput) Status() ImageStatusPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *ImageStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ImageStatusPtrOutput)
+}
+
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+func (o DropletImagePtrOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DropletImage) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
+}
+
+// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+func (o DropletImagePtrOutput) Type() ImageTypePtrOutput {
+	return o.ApplyT(func(v *DropletImage) *ImageType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(ImageTypePtrOutput)
+}
+
 // The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
 type DropletNetworksProperties struct {
 	V4 []NetworkV4 `pulumi:"v4"`
@@ -1941,83 +5017,6 @@ func (o DropletNetworksPropertiesPtrOutput) V6() NetworkV6ArrayOutput {
 		}
 		return v.V6
 	}).(NetworkV6ArrayOutput)
-}
-
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-type DropletNextBackupWindowProperties struct {
-	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-	End *string `pulumi:"end"`
-	// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-	Start *string `pulumi:"start"`
-}
-
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-type DropletNextBackupWindowPropertiesOutput struct{ *pulumi.OutputState }
-
-func (DropletNextBackupWindowPropertiesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DropletNextBackupWindowProperties)(nil)).Elem()
-}
-
-func (o DropletNextBackupWindowPropertiesOutput) ToDropletNextBackupWindowPropertiesOutput() DropletNextBackupWindowPropertiesOutput {
-	return o
-}
-
-func (o DropletNextBackupWindowPropertiesOutput) ToDropletNextBackupWindowPropertiesOutputWithContext(ctx context.Context) DropletNextBackupWindowPropertiesOutput {
-	return o
-}
-
-// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DropletNextBackupWindowProperties) *string { return v.End }).(pulumi.StringPtrOutput)
-}
-
-// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DropletNextBackupWindowProperties) *string { return v.Start }).(pulumi.StringPtrOutput)
-}
-
-type DropletNextBackupWindowPropertiesPtrOutput struct{ *pulumi.OutputState }
-
-func (DropletNextBackupWindowPropertiesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DropletNextBackupWindowProperties)(nil)).Elem()
-}
-
-func (o DropletNextBackupWindowPropertiesPtrOutput) ToDropletNextBackupWindowPropertiesPtrOutput() DropletNextBackupWindowPropertiesPtrOutput {
-	return o
-}
-
-func (o DropletNextBackupWindowPropertiesPtrOutput) ToDropletNextBackupWindowPropertiesPtrOutputWithContext(ctx context.Context) DropletNextBackupWindowPropertiesPtrOutput {
-	return o
-}
-
-func (o DropletNextBackupWindowPropertiesPtrOutput) Elem() DropletNextBackupWindowPropertiesOutput {
-	return o.ApplyT(func(v *DropletNextBackupWindowProperties) DropletNextBackupWindowProperties {
-		if v != nil {
-			return *v
-		}
-		var ret DropletNextBackupWindowProperties
-		return ret
-	}).(DropletNextBackupWindowPropertiesOutput)
-}
-
-// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesPtrOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DropletNextBackupWindowProperties) *string {
-		if v == nil {
-			return nil
-		}
-		return v.End
-	}).(pulumi.StringPtrOutput)
-}
-
-// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesPtrOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DropletNextBackupWindowProperties) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Start
-	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for each of the operations of the resource.
@@ -2417,6 +5416,81 @@ func (o DropletSnapshotArrayOutput) Index(i pulumi.IntInput) DropletSnapshotOutp
 	}).(DropletSnapshotOutput)
 }
 
+type DropletsDropletNextBackupWindow struct {
+	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+	End *string `pulumi:"end"`
+	// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+	Start *string `pulumi:"start"`
+}
+
+type DropletsDropletNextBackupWindowOutput struct{ *pulumi.OutputState }
+
+func (DropletsDropletNextBackupWindowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletsDropletNextBackupWindow)(nil)).Elem()
+}
+
+func (o DropletsDropletNextBackupWindowOutput) ToDropletsDropletNextBackupWindowOutput() DropletsDropletNextBackupWindowOutput {
+	return o
+}
+
+func (o DropletsDropletNextBackupWindowOutput) ToDropletsDropletNextBackupWindowOutputWithContext(ctx context.Context) DropletsDropletNextBackupWindowOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o DropletsDropletNextBackupWindowOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletsDropletNextBackupWindow) *string { return v.End }).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o DropletsDropletNextBackupWindowOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletsDropletNextBackupWindow) *string { return v.Start }).(pulumi.StringPtrOutput)
+}
+
+type DropletsDropletNextBackupWindowPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletsDropletNextBackupWindowPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletsDropletNextBackupWindow)(nil)).Elem()
+}
+
+func (o DropletsDropletNextBackupWindowPtrOutput) ToDropletsDropletNextBackupWindowPtrOutput() DropletsDropletNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o DropletsDropletNextBackupWindowPtrOutput) ToDropletsDropletNextBackupWindowPtrOutputWithContext(ctx context.Context) DropletsDropletNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o DropletsDropletNextBackupWindowPtrOutput) Elem() DropletsDropletNextBackupWindowOutput {
+	return o.ApplyT(func(v *DropletsDropletNextBackupWindow) DropletsDropletNextBackupWindow {
+		if v != nil {
+			return *v
+		}
+		var ret DropletsDropletNextBackupWindow
+		return ret
+	}).(DropletsDropletNextBackupWindowOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o DropletsDropletNextBackupWindowPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletsDropletNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o DropletsDropletNextBackupWindowPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletsDropletNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
 // Query params for the API request.
 type EnableBackupsCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -2555,6 +5629,219 @@ func (o EnableBackupsCreateQueryParamsPtrOutput) AdditionalParams() pulumi.Strin
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+type EnableBackupsPropertiesBackupPolicy struct {
+	// The hour of the day that the backup window will start.
+	Hour *DropletBackupPolicyHour `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan *DropletBackupPolicyPlan `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays *int `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday *DropletBackupPolicyWeekday `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours *int `pulumi:"windowLengthHours"`
+}
+
+// EnableBackupsPropertiesBackupPolicyInput is an input type that accepts EnableBackupsPropertiesBackupPolicyArgs and EnableBackupsPropertiesBackupPolicyOutput values.
+// You can construct a concrete instance of `EnableBackupsPropertiesBackupPolicyInput` via:
+//
+//	EnableBackupsPropertiesBackupPolicyArgs{...}
+type EnableBackupsPropertiesBackupPolicyInput interface {
+	pulumi.Input
+
+	ToEnableBackupsPropertiesBackupPolicyOutput() EnableBackupsPropertiesBackupPolicyOutput
+	ToEnableBackupsPropertiesBackupPolicyOutputWithContext(context.Context) EnableBackupsPropertiesBackupPolicyOutput
+}
+
+type EnableBackupsPropertiesBackupPolicyArgs struct {
+	// The hour of the day that the backup window will start.
+	Hour DropletBackupPolicyHourPtrInput `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan DropletBackupPolicyPlanPtrInput `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays pulumi.IntPtrInput `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday DropletBackupPolicyWeekdayPtrInput `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours pulumi.IntPtrInput `pulumi:"windowLengthHours"`
+}
+
+func (EnableBackupsPropertiesBackupPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnableBackupsPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (i EnableBackupsPropertiesBackupPolicyArgs) ToEnableBackupsPropertiesBackupPolicyOutput() EnableBackupsPropertiesBackupPolicyOutput {
+	return i.ToEnableBackupsPropertiesBackupPolicyOutputWithContext(context.Background())
+}
+
+func (i EnableBackupsPropertiesBackupPolicyArgs) ToEnableBackupsPropertiesBackupPolicyOutputWithContext(ctx context.Context) EnableBackupsPropertiesBackupPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnableBackupsPropertiesBackupPolicyOutput)
+}
+
+func (i EnableBackupsPropertiesBackupPolicyArgs) ToEnableBackupsPropertiesBackupPolicyPtrOutput() EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return i.ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i EnableBackupsPropertiesBackupPolicyArgs) ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnableBackupsPropertiesBackupPolicyOutput).ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(ctx)
+}
+
+// EnableBackupsPropertiesBackupPolicyPtrInput is an input type that accepts EnableBackupsPropertiesBackupPolicyArgs, EnableBackupsPropertiesBackupPolicyPtr and EnableBackupsPropertiesBackupPolicyPtrOutput values.
+// You can construct a concrete instance of `EnableBackupsPropertiesBackupPolicyPtrInput` via:
+//
+//	        EnableBackupsPropertiesBackupPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type EnableBackupsPropertiesBackupPolicyPtrInput interface {
+	pulumi.Input
+
+	ToEnableBackupsPropertiesBackupPolicyPtrOutput() EnableBackupsPropertiesBackupPolicyPtrOutput
+	ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(context.Context) EnableBackupsPropertiesBackupPolicyPtrOutput
+}
+
+type enableBackupsPropertiesBackupPolicyPtrType EnableBackupsPropertiesBackupPolicyArgs
+
+func EnableBackupsPropertiesBackupPolicyPtr(v *EnableBackupsPropertiesBackupPolicyArgs) EnableBackupsPropertiesBackupPolicyPtrInput {
+	return (*enableBackupsPropertiesBackupPolicyPtrType)(v)
+}
+
+func (*enableBackupsPropertiesBackupPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EnableBackupsPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (i *enableBackupsPropertiesBackupPolicyPtrType) ToEnableBackupsPropertiesBackupPolicyPtrOutput() EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return i.ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *enableBackupsPropertiesBackupPolicyPtrType) ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnableBackupsPropertiesBackupPolicyPtrOutput)
+}
+
+type EnableBackupsPropertiesBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (EnableBackupsPropertiesBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnableBackupsPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (o EnableBackupsPropertiesBackupPolicyOutput) ToEnableBackupsPropertiesBackupPolicyOutput() EnableBackupsPropertiesBackupPolicyOutput {
+	return o
+}
+
+func (o EnableBackupsPropertiesBackupPolicyOutput) ToEnableBackupsPropertiesBackupPolicyOutputWithContext(ctx context.Context) EnableBackupsPropertiesBackupPolicyOutput {
+	return o
+}
+
+func (o EnableBackupsPropertiesBackupPolicyOutput) ToEnableBackupsPropertiesBackupPolicyPtrOutput() EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return o.ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o EnableBackupsPropertiesBackupPolicyOutput) ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EnableBackupsPropertiesBackupPolicy) *EnableBackupsPropertiesBackupPolicy {
+		return &v
+	}).(EnableBackupsPropertiesBackupPolicyPtrOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o EnableBackupsPropertiesBackupPolicyOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v EnableBackupsPropertiesBackupPolicy) *DropletBackupPolicyHour { return v.Hour }).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o EnableBackupsPropertiesBackupPolicyOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v EnableBackupsPropertiesBackupPolicy) *DropletBackupPolicyPlan { return v.Plan }).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o EnableBackupsPropertiesBackupPolicyOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v EnableBackupsPropertiesBackupPolicy) *int { return v.RetentionPeriodDays }).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o EnableBackupsPropertiesBackupPolicyOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v EnableBackupsPropertiesBackupPolicy) *DropletBackupPolicyWeekday { return v.Weekday }).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o EnableBackupsPropertiesBackupPolicyOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v EnableBackupsPropertiesBackupPolicy) *int { return v.WindowLengthHours }).(pulumi.IntPtrOutput)
+}
+
+type EnableBackupsPropertiesBackupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (EnableBackupsPropertiesBackupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EnableBackupsPropertiesBackupPolicy)(nil)).Elem()
+}
+
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) ToEnableBackupsPropertiesBackupPolicyPtrOutput() EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return o
+}
+
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) ToEnableBackupsPropertiesBackupPolicyPtrOutputWithContext(ctx context.Context) EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return o
+}
+
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) Elem() EnableBackupsPropertiesBackupPolicyOutput {
+	return o.ApplyT(func(v *EnableBackupsPropertiesBackupPolicy) EnableBackupsPropertiesBackupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret EnableBackupsPropertiesBackupPolicy
+		return ret
+	}).(EnableBackupsPropertiesBackupPolicyOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v *EnableBackupsPropertiesBackupPolicy) *DropletBackupPolicyHour {
+		if v == nil {
+			return nil
+		}
+		return v.Hour
+	}).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v *EnableBackupsPropertiesBackupPolicy) *DropletBackupPolicyPlan {
+		if v == nil {
+			return nil
+		}
+		return v.Plan
+	}).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EnableBackupsPropertiesBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v *EnableBackupsPropertiesBackupPolicy) *DropletBackupPolicyWeekday {
+		if v == nil {
+			return nil
+		}
+		return v.Weekday
+	}).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o EnableBackupsPropertiesBackupPolicyPtrOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EnableBackupsPropertiesBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.WindowLengthHours
+	}).(pulumi.IntPtrOutput)
 }
 
 // Query params for each of the operations of the resource.
@@ -2980,7 +6267,7 @@ func (o EnableIpv6QueryParamsPtrOutput) Create() EnableIpv6CreateQueryParamsPtrO
 type Firewall struct {
 	// A time value given in ISO8601 combined date and time format that represents when the firewall was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// An array containing the IDs of the Droplets assigned to the firewall.
+	// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 	DropletIds []int `pulumi:"dropletIds"`
 	// A unique ID that can be used to identify and reference a firewall.
 	Id           *string                         `pulumi:"id"`
@@ -3014,7 +6301,7 @@ func (o FirewallOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Firewall) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// An array containing the IDs of the Droplets assigned to the firewall.
+// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 func (o FirewallOutput) DropletIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v Firewall) []int { return v.DropletIds }).(pulumi.IntArrayOutput)
 }
@@ -3165,10 +6452,25 @@ func (o FirewallPropertiesTagsPtrOutput) Elem() FirewallPropertiesTagsOutput {
 }
 
 type FirewallRulesInboundRulesItem struct {
+	// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+	Action *FirewallRuleBaseAction `pulumi:"action"`
 	// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 	Ports string `pulumi:"ports"`
 	// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 	Protocol FirewallRuleBaseProtocol `pulumi:"protocol"`
+}
+
+// Defaults sets the appropriate defaults for FirewallRulesInboundRulesItem
+func (val *FirewallRulesInboundRulesItem) Defaults() *FirewallRulesInboundRulesItem {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Action == nil {
+		action_ := FirewallRuleBaseAction("allow")
+		tmp.Action = &action_
+	}
+	return &tmp
 }
 
 type FirewallRulesInboundRulesItemOutput struct{ *pulumi.OutputState }
@@ -3183,6 +6485,11 @@ func (o FirewallRulesInboundRulesItemOutput) ToFirewallRulesInboundRulesItemOutp
 
 func (o FirewallRulesInboundRulesItemOutput) ToFirewallRulesInboundRulesItemOutputWithContext(ctx context.Context) FirewallRulesInboundRulesItemOutput {
 	return o
+}
+
+// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+func (o FirewallRulesInboundRulesItemOutput) Action() FirewallRuleBaseActionPtrOutput {
+	return o.ApplyT(func(v FirewallRulesInboundRulesItem) *FirewallRuleBaseAction { return v.Action }).(FirewallRuleBaseActionPtrOutput)
 }
 
 // The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
@@ -3216,10 +6523,25 @@ func (o FirewallRulesInboundRulesItemArrayOutput) Index(i pulumi.IntInput) Firew
 }
 
 type FirewallRulesOutboundRulesItem struct {
+	// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+	Action *FirewallRuleBaseAction `pulumi:"action"`
 	// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 	Ports string `pulumi:"ports"`
 	// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 	Protocol FirewallRuleBaseProtocol `pulumi:"protocol"`
+}
+
+// Defaults sets the appropriate defaults for FirewallRulesOutboundRulesItem
+func (val *FirewallRulesOutboundRulesItem) Defaults() *FirewallRulesOutboundRulesItem {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Action == nil {
+		action_ := FirewallRuleBaseAction("allow")
+		tmp.Action = &action_
+	}
+	return &tmp
 }
 
 type FirewallRulesOutboundRulesItemOutput struct{ *pulumi.OutputState }
@@ -3234,6 +6556,11 @@ func (o FirewallRulesOutboundRulesItemOutput) ToFirewallRulesOutboundRulesItemOu
 
 func (o FirewallRulesOutboundRulesItemOutput) ToFirewallRulesOutboundRulesItemOutputWithContext(ctx context.Context) FirewallRulesOutboundRulesItemOutput {
 	return o
+}
+
+// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+func (o FirewallRulesOutboundRulesItemOutput) Action() FirewallRuleBaseActionPtrOutput {
+	return o.ApplyT(func(v FirewallRulesOutboundRulesItem) *FirewallRuleBaseAction { return v.Action }).(FirewallRuleBaseActionPtrOutput)
 }
 
 // The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
@@ -3264,6 +6591,161 @@ func (o FirewallRulesOutboundRulesItemArrayOutput) Index(i pulumi.IntInput) Fire
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FirewallRulesOutboundRulesItem {
 		return vs[0].([]FirewallRulesOutboundRulesItem)[vs[1].(int)]
 	}).(FirewallRulesOutboundRulesItemOutput)
+}
+
+type GetAutoscalepoolProperties struct {
+	AutoscalePool *AutoscalePoolType `pulumi:"autoscalePool"`
+}
+
+// Defaults sets the appropriate defaults for GetAutoscalepoolProperties
+func (val *GetAutoscalepoolProperties) Defaults() *GetAutoscalepoolProperties {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	tmp.AutoscalePool = tmp.AutoscalePool.Defaults()
+
+	return &tmp
+}
+
+// Query params for the API request.
+type GetAutoscalepoolQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetAutoscalepoolQueryParamsInput is an input type that accepts GetAutoscalepoolQueryParamsArgs and GetAutoscalepoolQueryParamsOutput values.
+// You can construct a concrete instance of `GetAutoscalepoolQueryParamsInput` via:
+//
+//	GetAutoscalepoolQueryParamsArgs{...}
+type GetAutoscalepoolQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetAutoscalepoolQueryParamsOutput() GetAutoscalepoolQueryParamsOutput
+	ToGetAutoscalepoolQueryParamsOutputWithContext(context.Context) GetAutoscalepoolQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetAutoscalepoolQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetAutoscalepoolQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (i GetAutoscalepoolQueryParamsArgs) ToGetAutoscalepoolQueryParamsOutput() GetAutoscalepoolQueryParamsOutput {
+	return i.ToGetAutoscalepoolQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetAutoscalepoolQueryParamsArgs) ToGetAutoscalepoolQueryParamsOutputWithContext(ctx context.Context) GetAutoscalepoolQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoscalepoolQueryParamsOutput)
+}
+
+func (i GetAutoscalepoolQueryParamsArgs) ToGetAutoscalepoolQueryParamsPtrOutput() GetAutoscalepoolQueryParamsPtrOutput {
+	return i.ToGetAutoscalepoolQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetAutoscalepoolQueryParamsArgs) ToGetAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) GetAutoscalepoolQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoscalepoolQueryParamsOutput).ToGetAutoscalepoolQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetAutoscalepoolQueryParamsPtrInput is an input type that accepts GetAutoscalepoolQueryParamsArgs, GetAutoscalepoolQueryParamsPtr and GetAutoscalepoolQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAutoscalepoolQueryParamsPtrInput` via:
+//
+//	        GetAutoscalepoolQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetAutoscalepoolQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetAutoscalepoolQueryParamsPtrOutput() GetAutoscalepoolQueryParamsPtrOutput
+	ToGetAutoscalepoolQueryParamsPtrOutputWithContext(context.Context) GetAutoscalepoolQueryParamsPtrOutput
+}
+
+type getAutoscalepoolQueryParamsPtrType GetAutoscalepoolQueryParamsArgs
+
+func GetAutoscalepoolQueryParamsPtr(v *GetAutoscalepoolQueryParamsArgs) GetAutoscalepoolQueryParamsPtrInput {
+	return (*getAutoscalepoolQueryParamsPtrType)(v)
+}
+
+func (*getAutoscalepoolQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (i *getAutoscalepoolQueryParamsPtrType) ToGetAutoscalepoolQueryParamsPtrOutput() GetAutoscalepoolQueryParamsPtrOutput {
+	return i.ToGetAutoscalepoolQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getAutoscalepoolQueryParamsPtrType) ToGetAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) GetAutoscalepoolQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutoscalepoolQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetAutoscalepoolQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetAutoscalepoolQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (o GetAutoscalepoolQueryParamsOutput) ToGetAutoscalepoolQueryParamsOutput() GetAutoscalepoolQueryParamsOutput {
+	return o
+}
+
+func (o GetAutoscalepoolQueryParamsOutput) ToGetAutoscalepoolQueryParamsOutputWithContext(ctx context.Context) GetAutoscalepoolQueryParamsOutput {
+	return o
+}
+
+func (o GetAutoscalepoolQueryParamsOutput) ToGetAutoscalepoolQueryParamsPtrOutput() GetAutoscalepoolQueryParamsPtrOutput {
+	return o.ToGetAutoscalepoolQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetAutoscalepoolQueryParamsOutput) ToGetAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) GetAutoscalepoolQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAutoscalepoolQueryParams) *GetAutoscalepoolQueryParams {
+		return &v
+	}).(GetAutoscalepoolQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAutoscalepoolQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAutoscalepoolQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetAutoscalepoolQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetAutoscalepoolQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAutoscalepoolQueryParams)(nil)).Elem()
+}
+
+func (o GetAutoscalepoolQueryParamsPtrOutput) ToGetAutoscalepoolQueryParamsPtrOutput() GetAutoscalepoolQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAutoscalepoolQueryParamsPtrOutput) ToGetAutoscalepoolQueryParamsPtrOutputWithContext(ctx context.Context) GetAutoscalepoolQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetAutoscalepoolQueryParamsPtrOutput) Elem() GetAutoscalepoolQueryParamsOutput {
+	return o.ApplyT(func(v *GetAutoscalepoolQueryParams) GetAutoscalepoolQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetAutoscalepoolQueryParams
+		return ret
+	}).(GetAutoscalepoolQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetAutoscalepoolQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAutoscalepoolQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 type GetDropletActionProperties struct {
@@ -3576,6 +7058,150 @@ func (o GetDropletQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutpu
 	}).(pulumi.StringMapOutput)
 }
 
+type GetDropletsBackupPolicyProperties struct {
+	Policy *DropletBackupPolicyRecord `pulumi:"policy"`
+}
+
+// Query params for the API request.
+type GetDropletsBackupPolicyQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetDropletsBackupPolicyQueryParamsInput is an input type that accepts GetDropletsBackupPolicyQueryParamsArgs and GetDropletsBackupPolicyQueryParamsOutput values.
+// You can construct a concrete instance of `GetDropletsBackupPolicyQueryParamsInput` via:
+//
+//	GetDropletsBackupPolicyQueryParamsArgs{...}
+type GetDropletsBackupPolicyQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetDropletsBackupPolicyQueryParamsOutput() GetDropletsBackupPolicyQueryParamsOutput
+	ToGetDropletsBackupPolicyQueryParamsOutputWithContext(context.Context) GetDropletsBackupPolicyQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetDropletsBackupPolicyQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetDropletsBackupPolicyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDropletsBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (i GetDropletsBackupPolicyQueryParamsArgs) ToGetDropletsBackupPolicyQueryParamsOutput() GetDropletsBackupPolicyQueryParamsOutput {
+	return i.ToGetDropletsBackupPolicyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetDropletsBackupPolicyQueryParamsArgs) ToGetDropletsBackupPolicyQueryParamsOutputWithContext(ctx context.Context) GetDropletsBackupPolicyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsBackupPolicyQueryParamsOutput)
+}
+
+func (i GetDropletsBackupPolicyQueryParamsArgs) ToGetDropletsBackupPolicyQueryParamsPtrOutput() GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return i.ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetDropletsBackupPolicyQueryParamsArgs) ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsBackupPolicyQueryParamsOutput).ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetDropletsBackupPolicyQueryParamsPtrInput is an input type that accepts GetDropletsBackupPolicyQueryParamsArgs, GetDropletsBackupPolicyQueryParamsPtr and GetDropletsBackupPolicyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetDropletsBackupPolicyQueryParamsPtrInput` via:
+//
+//	        GetDropletsBackupPolicyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDropletsBackupPolicyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetDropletsBackupPolicyQueryParamsPtrOutput() GetDropletsBackupPolicyQueryParamsPtrOutput
+	ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(context.Context) GetDropletsBackupPolicyQueryParamsPtrOutput
+}
+
+type getDropletsBackupPolicyQueryParamsPtrType GetDropletsBackupPolicyQueryParamsArgs
+
+func GetDropletsBackupPolicyQueryParamsPtr(v *GetDropletsBackupPolicyQueryParamsArgs) GetDropletsBackupPolicyQueryParamsPtrInput {
+	return (*getDropletsBackupPolicyQueryParamsPtrType)(v)
+}
+
+func (*getDropletsBackupPolicyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDropletsBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (i *getDropletsBackupPolicyQueryParamsPtrType) ToGetDropletsBackupPolicyQueryParamsPtrOutput() GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return i.ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getDropletsBackupPolicyQueryParamsPtrType) ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsBackupPolicyQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetDropletsBackupPolicyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetDropletsBackupPolicyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDropletsBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (o GetDropletsBackupPolicyQueryParamsOutput) ToGetDropletsBackupPolicyQueryParamsOutput() GetDropletsBackupPolicyQueryParamsOutput {
+	return o
+}
+
+func (o GetDropletsBackupPolicyQueryParamsOutput) ToGetDropletsBackupPolicyQueryParamsOutputWithContext(ctx context.Context) GetDropletsBackupPolicyQueryParamsOutput {
+	return o
+}
+
+func (o GetDropletsBackupPolicyQueryParamsOutput) ToGetDropletsBackupPolicyQueryParamsPtrOutput() GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return o.ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetDropletsBackupPolicyQueryParamsOutput) ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDropletsBackupPolicyQueryParams) *GetDropletsBackupPolicyQueryParams {
+		return &v
+	}).(GetDropletsBackupPolicyQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetDropletsBackupPolicyQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetDropletsBackupPolicyQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetDropletsBackupPolicyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDropletsBackupPolicyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDropletsBackupPolicyQueryParams)(nil)).Elem()
+}
+
+func (o GetDropletsBackupPolicyQueryParamsPtrOutput) ToGetDropletsBackupPolicyQueryParamsPtrOutput() GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetDropletsBackupPolicyQueryParamsPtrOutput) ToGetDropletsBackupPolicyQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsBackupPolicyQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetDropletsBackupPolicyQueryParamsPtrOutput) Elem() GetDropletsBackupPolicyQueryParamsOutput {
+	return o.ApplyT(func(v *GetDropletsBackupPolicyQueryParams) GetDropletsBackupPolicyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetDropletsBackupPolicyQueryParams
+		return ret
+	}).(GetDropletsBackupPolicyQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetDropletsBackupPolicyQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetDropletsBackupPolicyQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for the API request.
 type GetDropletsDestroyAssociatedResourcesStatuQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -3718,299 +7344,279 @@ func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput) Addition
 	}).(pulumi.StringMapOutput)
 }
 
-type Image struct {
-	// A time value given in ISO8601 combined date and time format that represents when the image was created.
-	CreatedAt *string `pulumi:"createdAt"`
-	// An optional free-form text field to describe an image.
-	Description *string `pulumi:"description"`
-	// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-	Distribution *ImageDistribution `pulumi:"distribution"`
-	// A string containing information about errors that may occur when importing
-	//  a custom image.
-	ErrorMessage *string `pulumi:"errorMessage"`
-	// A unique number that can be used to identify and reference a specific image.
-	Id *int `pulumi:"id"`
-	// The minimum disk size in GB required for a Droplet to use this image.
-	MinDiskSize *int `pulumi:"minDiskSize"`
-	// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-	Name *string `pulumi:"name"`
-	// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-	Public *bool `pulumi:"public"`
-	// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-	Regions []ImageRegionsItem `pulumi:"regions"`
-	// The size of the image in gigabytes.
-	SizeGigabytes *float64 `pulumi:"sizeGigabytes"`
-	// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-	Slug *string `pulumi:"slug"`
-	// A status string indicating the state of a custom image. This may be `NEW`,
-	//  `available`, `pending`, `deleted`, or `retired`.
-	Status *ImageStatus `pulumi:"status"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-	Tags []string `pulumi:"tags"`
-	// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-	Type *ImageType `pulumi:"type"`
+// An object containing information about the GPU capabilities of Droplets created with this size.
+type GpuInfo struct {
+	// The number of GPUs allocated to the Droplet.
+	Count *int `pulumi:"count"`
+	// If GPU fabric networking is enabled.
+	Fabric *bool `pulumi:"fabric"`
+	// The model of the GPU.
+	Model *string                `pulumi:"model"`
+	Vram  *GpuInfoVramProperties `pulumi:"vram"`
 }
 
-type ImageOutput struct{ *pulumi.OutputState }
+// An object containing information about the GPU capabilities of Droplets created with this size.
+type GpuInfoOutput struct{ *pulumi.OutputState }
 
-func (ImageOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*Image)(nil)).Elem()
+func (GpuInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GpuInfo)(nil)).Elem()
 }
 
-func (o ImageOutput) ToImageOutput() ImageOutput {
+func (o GpuInfoOutput) ToGpuInfoOutput() GpuInfoOutput {
 	return o
 }
 
-func (o ImageOutput) ToImageOutputWithContext(ctx context.Context) ImageOutput {
+func (o GpuInfoOutput) ToGpuInfoOutputWithContext(ctx context.Context) GpuInfoOutput {
 	return o
 }
 
-// A time value given in ISO8601 combined date and time format that represents when the image was created.
-func (o ImageOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+// The number of GPUs allocated to the Droplet.
+func (o GpuInfoOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// An optional free-form text field to describe an image.
-func (o ImageOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.Description }).(pulumi.StringPtrOutput)
+// If GPU fabric networking is enabled.
+func (o GpuInfoOutput) Fabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *bool { return v.Fabric }).(pulumi.BoolPtrOutput)
 }
 
-// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-func (o ImageOutput) Distribution() ImageDistributionPtrOutput {
-	return o.ApplyT(func(v Image) *ImageDistribution { return v.Distribution }).(ImageDistributionPtrOutput)
+// The model of the GPU.
+func (o GpuInfoOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *string { return v.Model }).(pulumi.StringPtrOutput)
 }
 
-// A string containing information about errors that may occur when importing
-//
-//	a custom image.
-func (o ImageOutput) ErrorMessage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.ErrorMessage }).(pulumi.StringPtrOutput)
+func (o GpuInfoOutput) Vram() GpuInfoVramPropertiesPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *GpuInfoVramProperties { return v.Vram }).(GpuInfoVramPropertiesPtrOutput)
 }
 
-// A unique number that can be used to identify and reference a specific image.
-func (o ImageOutput) Id() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v Image) *int { return v.Id }).(pulumi.IntPtrOutput)
+type GpuInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GpuInfo)(nil)).Elem()
 }
 
-// The minimum disk size in GB required for a Droplet to use this image.
-func (o ImageOutput) MinDiskSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v Image) *int { return v.MinDiskSize }).(pulumi.IntPtrOutput)
-}
-
-// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-func (o ImageOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-func (o ImageOutput) Public() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v Image) *bool { return v.Public }).(pulumi.BoolPtrOutput)
-}
-
-// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-func (o ImageOutput) Regions() ImageRegionsItemArrayOutput {
-	return o.ApplyT(func(v Image) []ImageRegionsItem { return v.Regions }).(ImageRegionsItemArrayOutput)
-}
-
-// The size of the image in gigabytes.
-func (o ImageOutput) SizeGigabytes() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v Image) *float64 { return v.SizeGigabytes }).(pulumi.Float64PtrOutput)
-}
-
-// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-func (o ImageOutput) Slug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.Slug }).(pulumi.StringPtrOutput)
-}
-
-// A status string indicating the state of a custom image. This may be `NEW`,
-//
-//	`available`, `pending`, `deleted`, or `retired`.
-func (o ImageOutput) Status() ImageStatusPtrOutput {
-	return o.ApplyT(func(v Image) *ImageStatus { return v.Status }).(ImageStatusPtrOutput)
-}
-
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-func (o ImageOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v Image) []string { return v.Tags }).(pulumi.StringArrayOutput)
-}
-
-// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-func (o ImageOutput) Type() ImageTypePtrOutput {
-	return o.ApplyT(func(v Image) *ImageType { return v.Type }).(ImageTypePtrOutput)
-}
-
-type ImagePtrOutput struct{ *pulumi.OutputState }
-
-func (ImagePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**Image)(nil)).Elem()
-}
-
-func (o ImagePtrOutput) ToImagePtrOutput() ImagePtrOutput {
+func (o GpuInfoPtrOutput) ToGpuInfoPtrOutput() GpuInfoPtrOutput {
 	return o
 }
 
-func (o ImagePtrOutput) ToImagePtrOutputWithContext(ctx context.Context) ImagePtrOutput {
+func (o GpuInfoPtrOutput) ToGpuInfoPtrOutputWithContext(ctx context.Context) GpuInfoPtrOutput {
 	return o
 }
 
-func (o ImagePtrOutput) Elem() ImageOutput {
-	return o.ApplyT(func(v *Image) Image {
+func (o GpuInfoPtrOutput) Elem() GpuInfoOutput {
+	return o.ApplyT(func(v *GpuInfo) GpuInfo {
 		if v != nil {
 			return *v
 		}
-		var ret Image
+		var ret GpuInfo
 		return ret
-	}).(ImageOutput)
+	}).(GpuInfoOutput)
 }
 
-// A time value given in ISO8601 combined date and time format that represents when the image was created.
-func (o ImagePtrOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
+// The number of GPUs allocated to the Droplet.
+func (o GpuInfoPtrOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *int {
 		if v == nil {
 			return nil
 		}
-		return v.CreatedAt
-	}).(pulumi.StringPtrOutput)
-}
-
-// An optional free-form text field to describe an image.
-func (o ImagePtrOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-func (o ImagePtrOutput) Distribution() ImageDistributionPtrOutput {
-	return o.ApplyT(func(v *Image) *ImageDistribution {
-		if v == nil {
-			return nil
-		}
-		return v.Distribution
-	}).(ImageDistributionPtrOutput)
-}
-
-// A string containing information about errors that may occur when importing
-//
-//	a custom image.
-func (o ImagePtrOutput) ErrorMessage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ErrorMessage
-	}).(pulumi.StringPtrOutput)
-}
-
-// A unique number that can be used to identify and reference a specific image.
-func (o ImagePtrOutput) Id() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Image) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Id
+		return v.Count
 	}).(pulumi.IntPtrOutput)
 }
 
-// The minimum disk size in GB required for a Droplet to use this image.
-func (o ImagePtrOutput) MinDiskSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Image) *int {
+// If GPU fabric networking is enabled.
+func (o GpuInfoPtrOutput) Fabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.MinDiskSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-func (o ImagePtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-func (o ImagePtrOutput) Public() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *Image) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.Public
+		return v.Fabric
 	}).(pulumi.BoolPtrOutput)
 }
 
-// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-func (o ImagePtrOutput) Regions() ImageRegionsItemArrayOutput {
-	return o.ApplyT(func(v *Image) []ImageRegionsItem {
+// The model of the GPU.
+func (o GpuInfoPtrOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *string {
 		if v == nil {
 			return nil
 		}
-		return v.Regions
-	}).(ImageRegionsItemArrayOutput)
-}
-
-// The size of the image in gigabytes.
-func (o ImagePtrOutput) SizeGigabytes() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *Image) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.SizeGigabytes
-	}).(pulumi.Float64PtrOutput)
-}
-
-// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-func (o ImagePtrOutput) Slug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Slug
+		return v.Model
 	}).(pulumi.StringPtrOutput)
 }
 
-// A status string indicating the state of a custom image. This may be `NEW`,
-//
-//	`available`, `pending`, `deleted`, or `retired`.
-func (o ImagePtrOutput) Status() ImageStatusPtrOutput {
-	return o.ApplyT(func(v *Image) *ImageStatus {
+func (o GpuInfoPtrOutput) Vram() GpuInfoVramPropertiesPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *GpuInfoVramProperties {
 		if v == nil {
 			return nil
 		}
-		return v.Status
-	}).(ImageStatusPtrOutput)
+		return v.Vram
+	}).(GpuInfoVramPropertiesPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-func (o ImagePtrOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *Image) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Tags
-	}).(pulumi.StringArrayOutput)
+type GpuInfoVramProperties struct {
+	// The amount of VRAM allocated to the GPU.
+	Amount *int `pulumi:"amount"`
+	// The unit of measure for the VRAM.
+	Unit *string `pulumi:"unit"`
 }
 
-// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-func (o ImagePtrOutput) Type() ImageTypePtrOutput {
-	return o.ApplyT(func(v *Image) *ImageType {
+type GpuInfoVramPropertiesOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoVramPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GpuInfoVramProperties)(nil)).Elem()
+}
+
+func (o GpuInfoVramPropertiesOutput) ToGpuInfoVramPropertiesOutput() GpuInfoVramPropertiesOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesOutput) ToGpuInfoVramPropertiesOutputWithContext(ctx context.Context) GpuInfoVramPropertiesOutput {
+	return o
+}
+
+// The amount of VRAM allocated to the GPU.
+func (o GpuInfoVramPropertiesOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GpuInfoVramProperties) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the VRAM.
+func (o GpuInfoVramPropertiesOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GpuInfoVramProperties) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type GpuInfoVramPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoVramPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GpuInfoVramProperties)(nil)).Elem()
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) ToGpuInfoVramPropertiesPtrOutput() GpuInfoVramPropertiesPtrOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) ToGpuInfoVramPropertiesPtrOutputWithContext(ctx context.Context) GpuInfoVramPropertiesPtrOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) Elem() GpuInfoVramPropertiesOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) GpuInfoVramProperties {
+		if v != nil {
+			return *v
+		}
+		var ret GpuInfoVramProperties
+		return ret
+	}).(GpuInfoVramPropertiesOutput)
+}
+
+// The amount of VRAM allocated to the GPU.
+func (o GpuInfoVramPropertiesPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) *int {
 		if v == nil {
 			return nil
 		}
-		return v.Type
-	}).(ImageTypePtrOutput)
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the VRAM.
+func (o GpuInfoVramPropertiesPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
+type History struct {
+	// The creation time of the history event in ISO8601 combined date and time format.
+	CreatedAt string `pulumi:"createdAt"`
+	// The current number of Droplets in the autoscale pool.
+	CurrentInstanceCount int `pulumi:"currentInstanceCount"`
+	// The target number of Droplets for the autoscale pool after the scaling event.
+	DesiredInstanceCount int `pulumi:"desiredInstanceCount"`
+	// The unique identifier of the history event.
+	HistoryEventId string `pulumi:"historyEventId"`
+	// The reason for the scaling event.
+	Reason HistoryReason `pulumi:"reason"`
+	// The status of the scaling event.
+	Status HistoryStatus `pulumi:"status"`
+	// The last updated time of the history event in ISO8601 combined date and time format.
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+type HistoryOutput struct{ *pulumi.OutputState }
+
+func (HistoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*History)(nil)).Elem()
+}
+
+func (o HistoryOutput) ToHistoryOutput() HistoryOutput {
+	return o
+}
+
+func (o HistoryOutput) ToHistoryOutputWithContext(ctx context.Context) HistoryOutput {
+	return o
+}
+
+// The creation time of the history event in ISO8601 combined date and time format.
+func (o HistoryOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v History) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The current number of Droplets in the autoscale pool.
+func (o HistoryOutput) CurrentInstanceCount() pulumi.IntOutput {
+	return o.ApplyT(func(v History) int { return v.CurrentInstanceCount }).(pulumi.IntOutput)
+}
+
+// The target number of Droplets for the autoscale pool after the scaling event.
+func (o HistoryOutput) DesiredInstanceCount() pulumi.IntOutput {
+	return o.ApplyT(func(v History) int { return v.DesiredInstanceCount }).(pulumi.IntOutput)
+}
+
+// The unique identifier of the history event.
+func (o HistoryOutput) HistoryEventId() pulumi.StringOutput {
+	return o.ApplyT(func(v History) string { return v.HistoryEventId }).(pulumi.StringOutput)
+}
+
+// The reason for the scaling event.
+func (o HistoryOutput) Reason() HistoryReasonOutput {
+	return o.ApplyT(func(v History) HistoryReason { return v.Reason }).(HistoryReasonOutput)
+}
+
+// The status of the scaling event.
+func (o HistoryOutput) Status() HistoryStatusOutput {
+	return o.ApplyT(func(v History) HistoryStatus { return v.Status }).(HistoryStatusOutput)
+}
+
+// The last updated time of the history event in ISO8601 combined date and time format.
+func (o HistoryOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v History) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type HistoryArrayOutput struct{ *pulumi.OutputState }
+
+func (HistoryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]History)(nil)).Elem()
+}
+
+func (o HistoryArrayOutput) ToHistoryArrayOutput() HistoryArrayOutput {
+	return o
+}
+
+func (o HistoryArrayOutput) ToHistoryArrayOutputWithContext(ctx context.Context) HistoryArrayOutput {
+	return o
+}
+
+func (o HistoryArrayOutput) Index(i pulumi.IntInput) HistoryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) History {
+		return vs[0].([]History)[vs[1].(int)]
+	}).(HistoryOutput)
 }
 
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 type Kernel struct {
@@ -4025,7 +7631,7 @@ type Kernel struct {
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 type KernelOutput struct{ *pulumi.OutputState }
@@ -4129,6 +7735,670 @@ func (o KernelArrayOutput) Index(i pulumi.IntInput) KernelOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Kernel {
 		return vs[0].([]Kernel)[vs[1].(int)]
 	}).(KernelOutput)
+}
+
+type ListAutoscalepoolsHistoryItems struct {
+	History []History  `pulumi:"history"`
+	Links   *PageLinks `pulumi:"links"`
+	Meta    MetaMeta   `pulumi:"meta"`
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsHistoryQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAutoscalepoolsHistoryQueryParams
+func (val *ListAutoscalepoolsHistoryQueryParams) Defaults() *ListAutoscalepoolsHistoryQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListAutoscalepoolsHistoryQueryParamsInput is an input type that accepts ListAutoscalepoolsHistoryQueryParamsArgs and ListAutoscalepoolsHistoryQueryParamsOutput values.
+// You can construct a concrete instance of `ListAutoscalepoolsHistoryQueryParamsInput` via:
+//
+//	ListAutoscalepoolsHistoryQueryParamsArgs{...}
+type ListAutoscalepoolsHistoryQueryParamsInput interface {
+	pulumi.Input
+
+	ToListAutoscalepoolsHistoryQueryParamsOutput() ListAutoscalepoolsHistoryQueryParamsOutput
+	ToListAutoscalepoolsHistoryQueryParamsOutputWithContext(context.Context) ListAutoscalepoolsHistoryQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsHistoryQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAutoscalepoolsHistoryQueryParamsArgs
+func (val *ListAutoscalepoolsHistoryQueryParamsArgs) Defaults() *ListAutoscalepoolsHistoryQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListAutoscalepoolsHistoryQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAutoscalepoolsHistoryQueryParams)(nil)).Elem()
+}
+
+func (i ListAutoscalepoolsHistoryQueryParamsArgs) ToListAutoscalepoolsHistoryQueryParamsOutput() ListAutoscalepoolsHistoryQueryParamsOutput {
+	return i.ToListAutoscalepoolsHistoryQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListAutoscalepoolsHistoryQueryParamsArgs) ToListAutoscalepoolsHistoryQueryParamsOutputWithContext(ctx context.Context) ListAutoscalepoolsHistoryQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsHistoryQueryParamsOutput)
+}
+
+func (i ListAutoscalepoolsHistoryQueryParamsArgs) ToListAutoscalepoolsHistoryQueryParamsPtrOutput() ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return i.ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListAutoscalepoolsHistoryQueryParamsArgs) ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsHistoryQueryParamsOutput).ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListAutoscalepoolsHistoryQueryParamsPtrInput is an input type that accepts ListAutoscalepoolsHistoryQueryParamsArgs, ListAutoscalepoolsHistoryQueryParamsPtr and ListAutoscalepoolsHistoryQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListAutoscalepoolsHistoryQueryParamsPtrInput` via:
+//
+//	        ListAutoscalepoolsHistoryQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListAutoscalepoolsHistoryQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListAutoscalepoolsHistoryQueryParamsPtrOutput() ListAutoscalepoolsHistoryQueryParamsPtrOutput
+	ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(context.Context) ListAutoscalepoolsHistoryQueryParamsPtrOutput
+}
+
+type listAutoscalepoolsHistoryQueryParamsPtrType ListAutoscalepoolsHistoryQueryParamsArgs
+
+func ListAutoscalepoolsHistoryQueryParamsPtr(v *ListAutoscalepoolsHistoryQueryParamsArgs) ListAutoscalepoolsHistoryQueryParamsPtrInput {
+	return (*listAutoscalepoolsHistoryQueryParamsPtrType)(v)
+}
+
+func (*listAutoscalepoolsHistoryQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAutoscalepoolsHistoryQueryParams)(nil)).Elem()
+}
+
+func (i *listAutoscalepoolsHistoryQueryParamsPtrType) ToListAutoscalepoolsHistoryQueryParamsPtrOutput() ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return i.ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listAutoscalepoolsHistoryQueryParamsPtrType) ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsHistoryQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsHistoryQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListAutoscalepoolsHistoryQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAutoscalepoolsHistoryQueryParams)(nil)).Elem()
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) ToListAutoscalepoolsHistoryQueryParamsOutput() ListAutoscalepoolsHistoryQueryParamsOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) ToListAutoscalepoolsHistoryQueryParamsOutputWithContext(ctx context.Context) ListAutoscalepoolsHistoryQueryParamsOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) ToListAutoscalepoolsHistoryQueryParamsPtrOutput() ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return o.ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAutoscalepoolsHistoryQueryParams) *ListAutoscalepoolsHistoryQueryParams {
+		return &v
+	}).(ListAutoscalepoolsHistoryQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsHistoryQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsHistoryQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAutoscalepoolsHistoryQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsHistoryQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListAutoscalepoolsHistoryQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListAutoscalepoolsHistoryQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAutoscalepoolsHistoryQueryParams)(nil)).Elem()
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsPtrOutput) ToListAutoscalepoolsHistoryQueryParamsPtrOutput() ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsPtrOutput) ToListAutoscalepoolsHistoryQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsHistoryQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsHistoryQueryParamsPtrOutput) Elem() ListAutoscalepoolsHistoryQueryParamsOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsHistoryQueryParams) ListAutoscalepoolsHistoryQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListAutoscalepoolsHistoryQueryParams
+		return ret
+	}).(ListAutoscalepoolsHistoryQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAutoscalepoolsHistoryQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsHistoryQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAutoscalepoolsHistoryQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsHistoryQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAutoscalepoolsHistoryQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsHistoryQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+type ListAutoscalepoolsItems struct {
+	AutoscalePools []AutoscalePoolType `pulumi:"autoscalePools"`
+	Links          *PageLinks          `pulumi:"links"`
+	Meta           MetaMeta            `pulumi:"meta"`
+}
+
+type ListAutoscalepoolsMembersItems struct {
+	Droplets []Member   `pulumi:"droplets"`
+	Links    *PageLinks `pulumi:"links"`
+	Meta     MetaMeta   `pulumi:"meta"`
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsMembersQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAutoscalepoolsMembersQueryParams
+func (val *ListAutoscalepoolsMembersQueryParams) Defaults() *ListAutoscalepoolsMembersQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListAutoscalepoolsMembersQueryParamsInput is an input type that accepts ListAutoscalepoolsMembersQueryParamsArgs and ListAutoscalepoolsMembersQueryParamsOutput values.
+// You can construct a concrete instance of `ListAutoscalepoolsMembersQueryParamsInput` via:
+//
+//	ListAutoscalepoolsMembersQueryParamsArgs{...}
+type ListAutoscalepoolsMembersQueryParamsInput interface {
+	pulumi.Input
+
+	ToListAutoscalepoolsMembersQueryParamsOutput() ListAutoscalepoolsMembersQueryParamsOutput
+	ToListAutoscalepoolsMembersQueryParamsOutputWithContext(context.Context) ListAutoscalepoolsMembersQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsMembersQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAutoscalepoolsMembersQueryParamsArgs
+func (val *ListAutoscalepoolsMembersQueryParamsArgs) Defaults() *ListAutoscalepoolsMembersQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListAutoscalepoolsMembersQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAutoscalepoolsMembersQueryParams)(nil)).Elem()
+}
+
+func (i ListAutoscalepoolsMembersQueryParamsArgs) ToListAutoscalepoolsMembersQueryParamsOutput() ListAutoscalepoolsMembersQueryParamsOutput {
+	return i.ToListAutoscalepoolsMembersQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListAutoscalepoolsMembersQueryParamsArgs) ToListAutoscalepoolsMembersQueryParamsOutputWithContext(ctx context.Context) ListAutoscalepoolsMembersQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsMembersQueryParamsOutput)
+}
+
+func (i ListAutoscalepoolsMembersQueryParamsArgs) ToListAutoscalepoolsMembersQueryParamsPtrOutput() ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return i.ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListAutoscalepoolsMembersQueryParamsArgs) ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsMembersQueryParamsOutput).ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListAutoscalepoolsMembersQueryParamsPtrInput is an input type that accepts ListAutoscalepoolsMembersQueryParamsArgs, ListAutoscalepoolsMembersQueryParamsPtr and ListAutoscalepoolsMembersQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListAutoscalepoolsMembersQueryParamsPtrInput` via:
+//
+//	        ListAutoscalepoolsMembersQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListAutoscalepoolsMembersQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListAutoscalepoolsMembersQueryParamsPtrOutput() ListAutoscalepoolsMembersQueryParamsPtrOutput
+	ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(context.Context) ListAutoscalepoolsMembersQueryParamsPtrOutput
+}
+
+type listAutoscalepoolsMembersQueryParamsPtrType ListAutoscalepoolsMembersQueryParamsArgs
+
+func ListAutoscalepoolsMembersQueryParamsPtr(v *ListAutoscalepoolsMembersQueryParamsArgs) ListAutoscalepoolsMembersQueryParamsPtrInput {
+	return (*listAutoscalepoolsMembersQueryParamsPtrType)(v)
+}
+
+func (*listAutoscalepoolsMembersQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAutoscalepoolsMembersQueryParams)(nil)).Elem()
+}
+
+func (i *listAutoscalepoolsMembersQueryParamsPtrType) ToListAutoscalepoolsMembersQueryParamsPtrOutput() ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return i.ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listAutoscalepoolsMembersQueryParamsPtrType) ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsMembersQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsMembersQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListAutoscalepoolsMembersQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAutoscalepoolsMembersQueryParams)(nil)).Elem()
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsOutput) ToListAutoscalepoolsMembersQueryParamsOutput() ListAutoscalepoolsMembersQueryParamsOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsOutput) ToListAutoscalepoolsMembersQueryParamsOutputWithContext(ctx context.Context) ListAutoscalepoolsMembersQueryParamsOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsOutput) ToListAutoscalepoolsMembersQueryParamsPtrOutput() ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return o.ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsOutput) ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAutoscalepoolsMembersQueryParams) *ListAutoscalepoolsMembersQueryParams {
+		return &v
+	}).(ListAutoscalepoolsMembersQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAutoscalepoolsMembersQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsMembersQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAutoscalepoolsMembersQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsMembersQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAutoscalepoolsMembersQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsMembersQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListAutoscalepoolsMembersQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListAutoscalepoolsMembersQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAutoscalepoolsMembersQueryParams)(nil)).Elem()
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsPtrOutput) ToListAutoscalepoolsMembersQueryParamsPtrOutput() ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsPtrOutput) ToListAutoscalepoolsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsMembersQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsMembersQueryParamsPtrOutput) Elem() ListAutoscalepoolsMembersQueryParamsOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsMembersQueryParams) ListAutoscalepoolsMembersQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListAutoscalepoolsMembersQueryParams
+		return ret
+	}).(ListAutoscalepoolsMembersQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAutoscalepoolsMembersQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsMembersQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAutoscalepoolsMembersQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsMembersQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAutoscalepoolsMembersQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsMembersQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// The name of the autoscale pool
+	Name *string `pulumi:"name"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAutoscalepoolsQueryParams
+func (val *ListAutoscalepoolsQueryParams) Defaults() *ListAutoscalepoolsQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListAutoscalepoolsQueryParamsInput is an input type that accepts ListAutoscalepoolsQueryParamsArgs and ListAutoscalepoolsQueryParamsOutput values.
+// You can construct a concrete instance of `ListAutoscalepoolsQueryParamsInput` via:
+//
+//	ListAutoscalepoolsQueryParamsArgs{...}
+type ListAutoscalepoolsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListAutoscalepoolsQueryParamsOutput() ListAutoscalepoolsQueryParamsOutput
+	ToListAutoscalepoolsQueryParamsOutputWithContext(context.Context) ListAutoscalepoolsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// The name of the autoscale pool
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListAutoscalepoolsQueryParamsArgs
+func (val *ListAutoscalepoolsQueryParamsArgs) Defaults() *ListAutoscalepoolsQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListAutoscalepoolsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAutoscalepoolsQueryParams)(nil)).Elem()
+}
+
+func (i ListAutoscalepoolsQueryParamsArgs) ToListAutoscalepoolsQueryParamsOutput() ListAutoscalepoolsQueryParamsOutput {
+	return i.ToListAutoscalepoolsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListAutoscalepoolsQueryParamsArgs) ToListAutoscalepoolsQueryParamsOutputWithContext(ctx context.Context) ListAutoscalepoolsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsQueryParamsOutput)
+}
+
+func (i ListAutoscalepoolsQueryParamsArgs) ToListAutoscalepoolsQueryParamsPtrOutput() ListAutoscalepoolsQueryParamsPtrOutput {
+	return i.ToListAutoscalepoolsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListAutoscalepoolsQueryParamsArgs) ToListAutoscalepoolsQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsQueryParamsOutput).ToListAutoscalepoolsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListAutoscalepoolsQueryParamsPtrInput is an input type that accepts ListAutoscalepoolsQueryParamsArgs, ListAutoscalepoolsQueryParamsPtr and ListAutoscalepoolsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListAutoscalepoolsQueryParamsPtrInput` via:
+//
+//	        ListAutoscalepoolsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListAutoscalepoolsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListAutoscalepoolsQueryParamsPtrOutput() ListAutoscalepoolsQueryParamsPtrOutput
+	ToListAutoscalepoolsQueryParamsPtrOutputWithContext(context.Context) ListAutoscalepoolsQueryParamsPtrOutput
+}
+
+type listAutoscalepoolsQueryParamsPtrType ListAutoscalepoolsQueryParamsArgs
+
+func ListAutoscalepoolsQueryParamsPtr(v *ListAutoscalepoolsQueryParamsArgs) ListAutoscalepoolsQueryParamsPtrInput {
+	return (*listAutoscalepoolsQueryParamsPtrType)(v)
+}
+
+func (*listAutoscalepoolsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAutoscalepoolsQueryParams)(nil)).Elem()
+}
+
+func (i *listAutoscalepoolsQueryParamsPtrType) ToListAutoscalepoolsQueryParamsPtrOutput() ListAutoscalepoolsQueryParamsPtrOutput {
+	return i.ToListAutoscalepoolsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listAutoscalepoolsQueryParamsPtrType) ToListAutoscalepoolsQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAutoscalepoolsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListAutoscalepoolsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListAutoscalepoolsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAutoscalepoolsQueryParams)(nil)).Elem()
+}
+
+func (o ListAutoscalepoolsQueryParamsOutput) ToListAutoscalepoolsQueryParamsOutput() ListAutoscalepoolsQueryParamsOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsQueryParamsOutput) ToListAutoscalepoolsQueryParamsOutputWithContext(ctx context.Context) ListAutoscalepoolsQueryParamsOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsQueryParamsOutput) ToListAutoscalepoolsQueryParamsPtrOutput() ListAutoscalepoolsQueryParamsPtrOutput {
+	return o.ToListAutoscalepoolsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListAutoscalepoolsQueryParamsOutput) ToListAutoscalepoolsQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAutoscalepoolsQueryParams) *ListAutoscalepoolsQueryParams {
+		return &v
+	}).(ListAutoscalepoolsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAutoscalepoolsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// The name of the autoscale pool
+func (o ListAutoscalepoolsQueryParamsOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsQueryParams) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAutoscalepoolsQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAutoscalepoolsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAutoscalepoolsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListAutoscalepoolsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListAutoscalepoolsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAutoscalepoolsQueryParams)(nil)).Elem()
+}
+
+func (o ListAutoscalepoolsQueryParamsPtrOutput) ToListAutoscalepoolsQueryParamsPtrOutput() ListAutoscalepoolsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsQueryParamsPtrOutput) ToListAutoscalepoolsQueryParamsPtrOutputWithContext(ctx context.Context) ListAutoscalepoolsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAutoscalepoolsQueryParamsPtrOutput) Elem() ListAutoscalepoolsQueryParamsOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsQueryParams) ListAutoscalepoolsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListAutoscalepoolsQueryParams
+		return ret
+	}).(ListAutoscalepoolsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAutoscalepoolsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// The name of the autoscale pool
+func (o ListAutoscalepoolsQueryParamsPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAutoscalepoolsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAutoscalepoolsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAutoscalepoolsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
 }
 
 type ListDropletActionsItems struct {
@@ -4347,11 +8617,16 @@ func (o ListDropletActionsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 }
 
 type ListDropletsAssociatedResourcesItems struct {
-	FloatingIps     []AssociatedResource `pulumi:"floatingIps"`
-	ReservedIps     []AssociatedResource `pulumi:"reservedIps"`
-	Snapshots       []AssociatedResource `pulumi:"snapshots"`
+	// Floating IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+	FloatingIps []AssociatedResource `pulumi:"floatingIps"`
+	// Reserved IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+	ReservedIps []AssociatedResource `pulumi:"reservedIps"`
+	// Snapshots that are associated with this Droplet.<br>Requires `image:read` scope.
+	Snapshots []AssociatedResource `pulumi:"snapshots"`
+	// Volume Snapshots that are associated with this Droplet.<br>Requires `block_storage_snapshot:read` scope.
 	VolumeSnapshots []AssociatedResource `pulumi:"volumeSnapshots"`
-	Volumes         []AssociatedResource `pulumi:"volumes"`
+	// Volumes that are associated with this Droplet.<br>Requires `block_storage:read` scope.
+	Volumes []AssociatedResource `pulumi:"volumes"`
 }
 
 // Query params for the API request.
@@ -4492,6 +8767,292 @@ func (o ListDropletsAssociatedResourcesQueryParamsPtrOutput) AdditionalParams() 
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+type ListDropletsBackupPoliciesItems struct {
+	Links *PageLinks `pulumi:"links"`
+	Meta  MetaMeta   `pulumi:"meta"`
+	// A map where the keys are the Droplet IDs and the values are
+	// objects containing the backup policy information for each Droplet.
+	Policies map[string]ListDropletsBackupPoliciesPropertiesPoliciesProperties `pulumi:"policies"`
+}
+
+// A map where the keys are the Droplet IDs and the values are
+// objects containing the backup policy information for each Droplet.
+type ListDropletsBackupPoliciesPropertiesPoliciesProperties struct {
+	// A boolean value indicating whether backups are enabled for the Droplet.
+	BackupEnabled *bool                 `pulumi:"backupEnabled"`
+	BackupPolicy  *PoliciesBackupPolicy `pulumi:"backupPolicy"`
+	// The unique identifier for the Droplet.
+	DropletId        *int                      `pulumi:"dropletId"`
+	NextBackupWindow *PoliciesNextBackupWindow `pulumi:"nextBackupWindow"`
+}
+
+// A map where the keys are the Droplet IDs and the values are
+// objects containing the backup policy information for each Droplet.
+type ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsBackupPoliciesPropertiesPoliciesProperties)(nil)).Elem()
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) ToListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput() ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) ToListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput {
+	return o
+}
+
+// A boolean value indicating whether backups are enabled for the Droplet.
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) BackupEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesPropertiesPoliciesProperties) *bool { return v.BackupEnabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) BackupPolicy() PoliciesBackupPolicyPtrOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesPropertiesPoliciesProperties) *PoliciesBackupPolicy {
+		return v.BackupPolicy
+	}).(PoliciesBackupPolicyPtrOutput)
+}
+
+// The unique identifier for the Droplet.
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) DropletId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesPropertiesPoliciesProperties) *int { return v.DropletId }).(pulumi.IntPtrOutput)
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput) NextBackupWindow() PoliciesNextBackupWindowPtrOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesPropertiesPoliciesProperties) *PoliciesNextBackupWindow {
+		return v.NextBackupWindow
+	}).(PoliciesNextBackupWindowPtrOutput)
+}
+
+type ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]ListDropletsBackupPoliciesPropertiesPoliciesProperties)(nil)).Elem()
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput) ToListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput() ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput) ToListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput) MapIndex(k pulumi.StringInput) ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) ListDropletsBackupPoliciesPropertiesPoliciesProperties {
+		return vs[0].(map[string]ListDropletsBackupPoliciesPropertiesPoliciesProperties)[vs[1].(string)]
+	}).(ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput)
+}
+
+// Query params for the API request.
+type ListDropletsBackupPoliciesQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListDropletsBackupPoliciesQueryParams
+func (val *ListDropletsBackupPoliciesQueryParams) Defaults() *ListDropletsBackupPoliciesQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListDropletsBackupPoliciesQueryParamsInput is an input type that accepts ListDropletsBackupPoliciesQueryParamsArgs and ListDropletsBackupPoliciesQueryParamsOutput values.
+// You can construct a concrete instance of `ListDropletsBackupPoliciesQueryParamsInput` via:
+//
+//	ListDropletsBackupPoliciesQueryParamsArgs{...}
+type ListDropletsBackupPoliciesQueryParamsInput interface {
+	pulumi.Input
+
+	ToListDropletsBackupPoliciesQueryParamsOutput() ListDropletsBackupPoliciesQueryParamsOutput
+	ToListDropletsBackupPoliciesQueryParamsOutputWithContext(context.Context) ListDropletsBackupPoliciesQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListDropletsBackupPoliciesQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListDropletsBackupPoliciesQueryParamsArgs
+func (val *ListDropletsBackupPoliciesQueryParamsArgs) Defaults() *ListDropletsBackupPoliciesQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListDropletsBackupPoliciesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (i ListDropletsBackupPoliciesQueryParamsArgs) ToListDropletsBackupPoliciesQueryParamsOutput() ListDropletsBackupPoliciesQueryParamsOutput {
+	return i.ToListDropletsBackupPoliciesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListDropletsBackupPoliciesQueryParamsArgs) ToListDropletsBackupPoliciesQueryParamsOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsBackupPoliciesQueryParamsOutput)
+}
+
+func (i ListDropletsBackupPoliciesQueryParamsArgs) ToListDropletsBackupPoliciesQueryParamsPtrOutput() ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return i.ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListDropletsBackupPoliciesQueryParamsArgs) ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsBackupPoliciesQueryParamsOutput).ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListDropletsBackupPoliciesQueryParamsPtrInput is an input type that accepts ListDropletsBackupPoliciesQueryParamsArgs, ListDropletsBackupPoliciesQueryParamsPtr and ListDropletsBackupPoliciesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListDropletsBackupPoliciesQueryParamsPtrInput` via:
+//
+//	        ListDropletsBackupPoliciesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListDropletsBackupPoliciesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListDropletsBackupPoliciesQueryParamsPtrOutput() ListDropletsBackupPoliciesQueryParamsPtrOutput
+	ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(context.Context) ListDropletsBackupPoliciesQueryParamsPtrOutput
+}
+
+type listDropletsBackupPoliciesQueryParamsPtrType ListDropletsBackupPoliciesQueryParamsArgs
+
+func ListDropletsBackupPoliciesQueryParamsPtr(v *ListDropletsBackupPoliciesQueryParamsArgs) ListDropletsBackupPoliciesQueryParamsPtrInput {
+	return (*listDropletsBackupPoliciesQueryParamsPtrType)(v)
+}
+
+func (*listDropletsBackupPoliciesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (i *listDropletsBackupPoliciesQueryParamsPtrType) ToListDropletsBackupPoliciesQueryParamsPtrOutput() ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return i.ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listDropletsBackupPoliciesQueryParamsPtrType) ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsBackupPoliciesQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListDropletsBackupPoliciesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsBackupPoliciesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsOutput) ToListDropletsBackupPoliciesQueryParamsOutput() ListDropletsBackupPoliciesQueryParamsOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsOutput) ToListDropletsBackupPoliciesQueryParamsOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesQueryParamsOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsOutput) ToListDropletsBackupPoliciesQueryParamsPtrOutput() ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return o.ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsOutput) ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListDropletsBackupPoliciesQueryParams) *ListDropletsBackupPoliciesQueryParams {
+		return &v
+	}).(ListDropletsBackupPoliciesQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListDropletsBackupPoliciesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListDropletsBackupPoliciesQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListDropletsBackupPoliciesQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListDropletsBackupPoliciesQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListDropletsBackupPoliciesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsBackupPoliciesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsPtrOutput) ToListDropletsBackupPoliciesQueryParamsPtrOutput() ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsPtrOutput) ToListDropletsBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsBackupPoliciesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListDropletsBackupPoliciesQueryParamsPtrOutput) Elem() ListDropletsBackupPoliciesQueryParamsOutput {
+	return o.ApplyT(func(v *ListDropletsBackupPoliciesQueryParams) ListDropletsBackupPoliciesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListDropletsBackupPoliciesQueryParams
+		return ret
+	}).(ListDropletsBackupPoliciesQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListDropletsBackupPoliciesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListDropletsBackupPoliciesQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListDropletsBackupPoliciesQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListDropletsBackupPoliciesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListDropletsBackupPoliciesQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListDropletsBackupPoliciesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
 }
 
 type ListDropletsBackupsItems struct {
@@ -5299,8 +9860,10 @@ type ListDropletsQueryParams struct {
 	Page *int `pulumi:"page"`
 	// Number of items returned per page
 	PerPage *int `pulumi:"perPage"`
-	// Used to filter Droplets by a specific tag. Can not be combined with `name`.
+	// Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
 	TagName *string `pulumi:"tagName"`
+	// When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
+	Type *ListDropletsQueryParamsType `pulumi:"type"`
 }
 
 // Defaults sets the appropriate defaults for ListDropletsQueryParams
@@ -5341,8 +9904,10 @@ type ListDropletsQueryParamsArgs struct {
 	Page pulumi.IntPtrInput `pulumi:"page"`
 	// Number of items returned per page
 	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
-	// Used to filter Droplets by a specific tag. Can not be combined with `name`.
+	// Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
 	TagName pulumi.StringPtrInput `pulumi:"tagName"`
+	// When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
+	Type ListDropletsQueryParamsTypePtrInput `pulumi:"type"`
 }
 
 // Defaults sets the appropriate defaults for ListDropletsQueryParamsArgs
@@ -5457,9 +10022,14 @@ func (o ListDropletsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ListDropletsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
 }
 
-// Used to filter Droplets by a specific tag. Can not be combined with `name`.
+// Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
 func (o ListDropletsQueryParamsOutput) TagName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListDropletsQueryParams) *string { return v.TagName }).(pulumi.StringPtrOutput)
+}
+
+// When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
+func (o ListDropletsQueryParamsOutput) Type() ListDropletsQueryParamsTypePtrOutput {
+	return o.ApplyT(func(v ListDropletsQueryParams) *ListDropletsQueryParamsType { return v.Type }).(ListDropletsQueryParamsTypePtrOutput)
 }
 
 type ListDropletsQueryParamsPtrOutput struct{ *pulumi.OutputState }
@@ -5526,7 +10096,7 @@ func (o ListDropletsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Used to filter Droplets by a specific tag. Can not be combined with `name`.
+// Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
 func (o ListDropletsQueryParamsPtrOutput) TagName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ListDropletsQueryParams) *string {
 		if v == nil {
@@ -5534,6 +10104,16 @@ func (o ListDropletsQueryParamsPtrOutput) TagName() pulumi.StringPtrOutput {
 		}
 		return v.TagName
 	}).(pulumi.StringPtrOutput)
+}
+
+// When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
+func (o ListDropletsQueryParamsPtrOutput) Type() ListDropletsQueryParamsTypePtrOutput {
+	return o.ApplyT(func(v *ListDropletsQueryParams) *ListDropletsQueryParamsType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(ListDropletsQueryParamsTypePtrOutput)
 }
 
 type ListDropletsSnapshotsItems struct {
@@ -5749,6 +10329,267 @@ func (o ListDropletsSnapshotsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput
 		}
 		return v.PerPage
 	}).(pulumi.IntPtrOutput)
+}
+
+type ListDropletsSupportedBackupPoliciesProperties struct {
+	SupportedPolicies []SupportedDropletBackupPolicy `pulumi:"supportedPolicies"`
+}
+
+// Query params for the API request.
+type ListDropletsSupportedBackupPoliciesQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ListDropletsSupportedBackupPoliciesQueryParamsInput is an input type that accepts ListDropletsSupportedBackupPoliciesQueryParamsArgs and ListDropletsSupportedBackupPoliciesQueryParamsOutput values.
+// You can construct a concrete instance of `ListDropletsSupportedBackupPoliciesQueryParamsInput` via:
+//
+//	ListDropletsSupportedBackupPoliciesQueryParamsArgs{...}
+type ListDropletsSupportedBackupPoliciesQueryParamsInput interface {
+	pulumi.Input
+
+	ToListDropletsSupportedBackupPoliciesQueryParamsOutput() ListDropletsSupportedBackupPoliciesQueryParamsOutput
+	ToListDropletsSupportedBackupPoliciesQueryParamsOutputWithContext(context.Context) ListDropletsSupportedBackupPoliciesQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListDropletsSupportedBackupPoliciesQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ListDropletsSupportedBackupPoliciesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsSupportedBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (i ListDropletsSupportedBackupPoliciesQueryParamsArgs) ToListDropletsSupportedBackupPoliciesQueryParamsOutput() ListDropletsSupportedBackupPoliciesQueryParamsOutput {
+	return i.ToListDropletsSupportedBackupPoliciesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListDropletsSupportedBackupPoliciesQueryParamsArgs) ToListDropletsSupportedBackupPoliciesQueryParamsOutputWithContext(ctx context.Context) ListDropletsSupportedBackupPoliciesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsSupportedBackupPoliciesQueryParamsOutput)
+}
+
+func (i ListDropletsSupportedBackupPoliciesQueryParamsArgs) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutput() ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return i.ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListDropletsSupportedBackupPoliciesQueryParamsArgs) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsSupportedBackupPoliciesQueryParamsOutput).ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListDropletsSupportedBackupPoliciesQueryParamsPtrInput is an input type that accepts ListDropletsSupportedBackupPoliciesQueryParamsArgs, ListDropletsSupportedBackupPoliciesQueryParamsPtr and ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListDropletsSupportedBackupPoliciesQueryParamsPtrInput` via:
+//
+//	        ListDropletsSupportedBackupPoliciesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListDropletsSupportedBackupPoliciesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutput() ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput
+	ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(context.Context) ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput
+}
+
+type listDropletsSupportedBackupPoliciesQueryParamsPtrType ListDropletsSupportedBackupPoliciesQueryParamsArgs
+
+func ListDropletsSupportedBackupPoliciesQueryParamsPtr(v *ListDropletsSupportedBackupPoliciesQueryParamsArgs) ListDropletsSupportedBackupPoliciesQueryParamsPtrInput {
+	return (*listDropletsSupportedBackupPoliciesQueryParamsPtrType)(v)
+}
+
+func (*listDropletsSupportedBackupPoliciesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsSupportedBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (i *listDropletsSupportedBackupPoliciesQueryParamsPtrType) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutput() ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return i.ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listDropletsSupportedBackupPoliciesQueryParamsPtrType) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListDropletsSupportedBackupPoliciesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsSupportedBackupPoliciesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsSupportedBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsOutput) ToListDropletsSupportedBackupPoliciesQueryParamsOutput() ListDropletsSupportedBackupPoliciesQueryParamsOutput {
+	return o
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsOutput) ToListDropletsSupportedBackupPoliciesQueryParamsOutputWithContext(ctx context.Context) ListDropletsSupportedBackupPoliciesQueryParamsOutput {
+	return o
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsOutput) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutput() ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return o.ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsOutput) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListDropletsSupportedBackupPoliciesQueryParams) *ListDropletsSupportedBackupPoliciesQueryParams {
+		return &v
+	}).(ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListDropletsSupportedBackupPoliciesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListDropletsSupportedBackupPoliciesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsSupportedBackupPoliciesQueryParams)(nil)).Elem()
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutput() ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput) ToListDropletsSupportedBackupPoliciesQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput) Elem() ListDropletsSupportedBackupPoliciesQueryParamsOutput {
+	return o.ApplyT(func(v *ListDropletsSupportedBackupPoliciesQueryParams) ListDropletsSupportedBackupPoliciesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListDropletsSupportedBackupPoliciesQueryParams
+		return ret
+	}).(ListDropletsSupportedBackupPoliciesQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListDropletsSupportedBackupPoliciesQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+type Member struct {
+	// The creation time of the Droplet in ISO8601 combined date and time format.
+	CreatedAt          string                   `pulumi:"createdAt"`
+	CurrentUtilization MemberCurrentUtilization `pulumi:"currentUtilization"`
+	// The unique identifier of the Droplet.
+	DropletId int `pulumi:"dropletId"`
+	// The health status of the Droplet.
+	HealthStatus MemberHealthStatus `pulumi:"healthStatus"`
+	// The power status of the Droplet.
+	Status MemberStatus `pulumi:"status"`
+	// A human-readable description of why the Droplet is unhealthy. Only
+	// present when `health_status` is `unhealthy`.
+	UnhealthyReason *string `pulumi:"unhealthyReason"`
+	// The last updated time of the Droplet in ISO8601 combined date and time format.
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+type MemberOutput struct{ *pulumi.OutputState }
+
+func (MemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Member)(nil)).Elem()
+}
+
+func (o MemberOutput) ToMemberOutput() MemberOutput {
+	return o
+}
+
+func (o MemberOutput) ToMemberOutputWithContext(ctx context.Context) MemberOutput {
+	return o
+}
+
+// The creation time of the Droplet in ISO8601 combined date and time format.
+func (o MemberOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v Member) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+func (o MemberOutput) CurrentUtilization() MemberCurrentUtilizationOutput {
+	return o.ApplyT(func(v Member) MemberCurrentUtilization { return v.CurrentUtilization }).(MemberCurrentUtilizationOutput)
+}
+
+// The unique identifier of the Droplet.
+func (o MemberOutput) DropletId() pulumi.IntOutput {
+	return o.ApplyT(func(v Member) int { return v.DropletId }).(pulumi.IntOutput)
+}
+
+// The health status of the Droplet.
+func (o MemberOutput) HealthStatus() MemberHealthStatusOutput {
+	return o.ApplyT(func(v Member) MemberHealthStatus { return v.HealthStatus }).(MemberHealthStatusOutput)
+}
+
+// The power status of the Droplet.
+func (o MemberOutput) Status() MemberStatusOutput {
+	return o.ApplyT(func(v Member) MemberStatus { return v.Status }).(MemberStatusOutput)
+}
+
+// A human-readable description of why the Droplet is unhealthy. Only
+// present when `health_status` is `unhealthy`.
+func (o MemberOutput) UnhealthyReason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Member) *string { return v.UnhealthyReason }).(pulumi.StringPtrOutput)
+}
+
+// The last updated time of the Droplet in ISO8601 combined date and time format.
+func (o MemberOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v Member) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type MemberArrayOutput struct{ *pulumi.OutputState }
+
+func (MemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Member)(nil)).Elem()
+}
+
+func (o MemberArrayOutput) ToMemberArrayOutput() MemberArrayOutput {
+	return o
+}
+
+func (o MemberArrayOutput) ToMemberArrayOutputWithContext(ctx context.Context) MemberArrayOutput {
+	return o
+}
+
+func (o MemberArrayOutput) Index(i pulumi.IntInput) MemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Member {
+		return vs[0].([]Member)[vs[1].(int)]
+	}).(MemberOutput)
+}
+
+type MemberCurrentUtilization struct {
+	// The CPU utilization average of the individual Droplet.
+	Cpu *float64 `pulumi:"cpu"`
+	// The memory utilization average of the individual Droplet.
+	Memory *float64 `pulumi:"memory"`
+}
+
+type MemberCurrentUtilizationOutput struct{ *pulumi.OutputState }
+
+func (MemberCurrentUtilizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MemberCurrentUtilization)(nil)).Elem()
+}
+
+func (o MemberCurrentUtilizationOutput) ToMemberCurrentUtilizationOutput() MemberCurrentUtilizationOutput {
+	return o
+}
+
+func (o MemberCurrentUtilizationOutput) ToMemberCurrentUtilizationOutputWithContext(ctx context.Context) MemberCurrentUtilizationOutput {
+	return o
+}
+
+// The CPU utilization average of the individual Droplet.
+func (o MemberCurrentUtilizationOutput) Cpu() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v MemberCurrentUtilization) *float64 { return v.Cpu }).(pulumi.Float64PtrOutput)
+}
+
+// The memory utilization average of the individual Droplet.
+func (o MemberCurrentUtilizationOutput) Memory() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v MemberCurrentUtilization) *float64 { return v.Memory }).(pulumi.Float64PtrOutput)
 }
 
 type MetaMeta struct {
@@ -6345,6 +11186,207 @@ func (o PasswordResetQueryParamsPtrOutput) Create() PasswordResetCreateQueryPara
 		}
 		return v.Create
 	}).(PasswordResetCreateQueryParamsPtrOutput)
+}
+
+type PoliciesBackupPolicy struct {
+	// The hour of the day that the backup window will start.
+	Hour *DropletBackupPolicyHour `pulumi:"hour"`
+	// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+	Plan *DropletBackupPolicyPlan `pulumi:"plan"`
+	// The number of days the backup will be retained.
+	RetentionPeriodDays *int `pulumi:"retentionPeriodDays"`
+	// The day of the week on which the backup will occur.
+	Weekday *DropletBackupPolicyWeekday `pulumi:"weekday"`
+	// The length of the backup window starting from `hour`.
+	WindowLengthHours *int `pulumi:"windowLengthHours"`
+}
+
+type PoliciesBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (PoliciesBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PoliciesBackupPolicy)(nil)).Elem()
+}
+
+func (o PoliciesBackupPolicyOutput) ToPoliciesBackupPolicyOutput() PoliciesBackupPolicyOutput {
+	return o
+}
+
+func (o PoliciesBackupPolicyOutput) ToPoliciesBackupPolicyOutputWithContext(ctx context.Context) PoliciesBackupPolicyOutput {
+	return o
+}
+
+// The hour of the day that the backup window will start.
+func (o PoliciesBackupPolicyOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v PoliciesBackupPolicy) *DropletBackupPolicyHour { return v.Hour }).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o PoliciesBackupPolicyOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v PoliciesBackupPolicy) *DropletBackupPolicyPlan { return v.Plan }).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o PoliciesBackupPolicyOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PoliciesBackupPolicy) *int { return v.RetentionPeriodDays }).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o PoliciesBackupPolicyOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v PoliciesBackupPolicy) *DropletBackupPolicyWeekday { return v.Weekday }).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o PoliciesBackupPolicyOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v PoliciesBackupPolicy) *int { return v.WindowLengthHours }).(pulumi.IntPtrOutput)
+}
+
+type PoliciesBackupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (PoliciesBackupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PoliciesBackupPolicy)(nil)).Elem()
+}
+
+func (o PoliciesBackupPolicyPtrOutput) ToPoliciesBackupPolicyPtrOutput() PoliciesBackupPolicyPtrOutput {
+	return o
+}
+
+func (o PoliciesBackupPolicyPtrOutput) ToPoliciesBackupPolicyPtrOutputWithContext(ctx context.Context) PoliciesBackupPolicyPtrOutput {
+	return o
+}
+
+func (o PoliciesBackupPolicyPtrOutput) Elem() PoliciesBackupPolicyOutput {
+	return o.ApplyT(func(v *PoliciesBackupPolicy) PoliciesBackupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret PoliciesBackupPolicy
+		return ret
+	}).(PoliciesBackupPolicyOutput)
+}
+
+// The hour of the day that the backup window will start.
+func (o PoliciesBackupPolicyPtrOutput) Hour() DropletBackupPolicyHourPtrOutput {
+	return o.ApplyT(func(v *PoliciesBackupPolicy) *DropletBackupPolicyHour {
+		if v == nil {
+			return nil
+		}
+		return v.Hour
+	}).(DropletBackupPolicyHourPtrOutput)
+}
+
+// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+func (o PoliciesBackupPolicyPtrOutput) Plan() DropletBackupPolicyPlanPtrOutput {
+	return o.ApplyT(func(v *PoliciesBackupPolicy) *DropletBackupPolicyPlan {
+		if v == nil {
+			return nil
+		}
+		return v.Plan
+	}).(DropletBackupPolicyPlanPtrOutput)
+}
+
+// The number of days the backup will be retained.
+func (o PoliciesBackupPolicyPtrOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PoliciesBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The day of the week on which the backup will occur.
+func (o PoliciesBackupPolicyPtrOutput) Weekday() DropletBackupPolicyWeekdayPtrOutput {
+	return o.ApplyT(func(v *PoliciesBackupPolicy) *DropletBackupPolicyWeekday {
+		if v == nil {
+			return nil
+		}
+		return v.Weekday
+	}).(DropletBackupPolicyWeekdayPtrOutput)
+}
+
+// The length of the backup window starting from `hour`.
+func (o PoliciesBackupPolicyPtrOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *PoliciesBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.WindowLengthHours
+	}).(pulumi.IntPtrOutput)
+}
+
+type PoliciesNextBackupWindow struct {
+	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+	End *string `pulumi:"end"`
+	// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+	Start *string `pulumi:"start"`
+}
+
+type PoliciesNextBackupWindowOutput struct{ *pulumi.OutputState }
+
+func (PoliciesNextBackupWindowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PoliciesNextBackupWindow)(nil)).Elem()
+}
+
+func (o PoliciesNextBackupWindowOutput) ToPoliciesNextBackupWindowOutput() PoliciesNextBackupWindowOutput {
+	return o
+}
+
+func (o PoliciesNextBackupWindowOutput) ToPoliciesNextBackupWindowOutputWithContext(ctx context.Context) PoliciesNextBackupWindowOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o PoliciesNextBackupWindowOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PoliciesNextBackupWindow) *string { return v.End }).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o PoliciesNextBackupWindowOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PoliciesNextBackupWindow) *string { return v.Start }).(pulumi.StringPtrOutput)
+}
+
+type PoliciesNextBackupWindowPtrOutput struct{ *pulumi.OutputState }
+
+func (PoliciesNextBackupWindowPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PoliciesNextBackupWindow)(nil)).Elem()
+}
+
+func (o PoliciesNextBackupWindowPtrOutput) ToPoliciesNextBackupWindowPtrOutput() PoliciesNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o PoliciesNextBackupWindowPtrOutput) ToPoliciesNextBackupWindowPtrOutputWithContext(ctx context.Context) PoliciesNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o PoliciesNextBackupWindowPtrOutput) Elem() PoliciesNextBackupWindowOutput {
+	return o.ApplyT(func(v *PoliciesNextBackupWindow) PoliciesNextBackupWindow {
+		if v != nil {
+			return *v
+		}
+		var ret PoliciesNextBackupWindow
+		return ret
+	}).(PoliciesNextBackupWindowOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o PoliciesNextBackupWindowPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PoliciesNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o PoliciesNextBackupWindowPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PoliciesNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for the API request.
@@ -7754,7 +12796,7 @@ type Region struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -7789,7 +12831,7 @@ func (o RegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Region) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Region) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -7853,7 +12895,7 @@ func (o RegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Region) []string {
 		if v == nil {
@@ -9000,6 +14042,10 @@ type Size struct {
 	Description string `pulumi:"description"`
 	// The amount of disk space set aside for Droplets of this size. The value is represented in gigabytes.
 	Disk int `pulumi:"disk"`
+	// An array of objects containing information about the disks available to Droplets created with this size.
+	DiskInfo []DiskInfo `pulumi:"diskInfo"`
+	// An object containing information about the GPU capabilities of Droplets created with this size.
+	GpuInfo *GpuInfo `pulumi:"gpuInfo"`
 	// The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
 	Memory int `pulumi:"memory"`
 	// This describes the price of the Droplet size as measured hourly. The value is measured in US dollars.
@@ -9012,7 +14058,7 @@ type Size struct {
 	Slug string `pulumi:"slug"`
 	// The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes.
 	Transfer float64 `pulumi:"transfer"`
-	// The integer of number CPUs allocated to Droplets of this size.
+	// The number of CPUs allocated to Droplets of this size.
 	Vcpus int `pulumi:"vcpus"`
 }
 
@@ -9057,6 +14103,16 @@ func (o SizeOutput) Disk() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Disk }).(pulumi.IntOutput)
 }
 
+// An array of objects containing information about the disks available to Droplets created with this size.
+func (o SizeOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v Size) []DiskInfo { return v.DiskInfo }).(DiskInfoArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o SizeOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v Size) *GpuInfo { return v.GpuInfo }).(GpuInfoPtrOutput)
+}
+
 // The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
 func (o SizeOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Memory }).(pulumi.IntOutput)
@@ -9087,7 +14143,7 @@ func (o SizeOutput) Transfer() pulumi.Float64Output {
 	return o.ApplyT(func(v Size) float64 { return v.Transfer }).(pulumi.Float64Output)
 }
 
-// The integer of number CPUs allocated to Droplets of this size.
+// The number of CPUs allocated to Droplets of this size.
 func (o SizeOutput) Vcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Vcpus }).(pulumi.IntOutput)
 }
@@ -9144,6 +14200,26 @@ func (o SizePtrOutput) Disk() pulumi.IntPtrOutput {
 		}
 		return &v.Disk
 	}).(pulumi.IntPtrOutput)
+}
+
+// An array of objects containing information about the disks available to Droplets created with this size.
+func (o SizePtrOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v *Size) []DiskInfo {
+		if v == nil {
+			return nil
+		}
+		return v.DiskInfo
+	}).(DiskInfoArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o SizePtrOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v *Size) *GpuInfo {
+		if v == nil {
+			return nil
+		}
+		return v.GpuInfo
+	}).(GpuInfoPtrOutput)
 }
 
 // The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
@@ -9206,7 +14282,7 @@ func (o SizePtrOutput) Transfer() pulumi.Float64PtrOutput {
 	}).(pulumi.Float64PtrOutput)
 }
 
-// The integer of number CPUs allocated to Droplets of this size.
+// The number of CPUs allocated to Droplets of this size.
 func (o SizePtrOutput) Vcpus() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Size) *int {
 		if v == nil {
@@ -9496,7 +14572,100 @@ func (o SnapshotQueryParamsPtrOutput) Create() SnapshotCreateQueryParamsPtrOutpu
 	}).(SnapshotCreateQueryParamsPtrOutput)
 }
 
+type SupportedDropletBackupPolicy struct {
+	// The name of the Droplet backup plan.
+	Name *string `pulumi:"name"`
+	// The day of the week the backup will occur.
+	PossibleDays []string `pulumi:"possibleDays"`
+	// An array of integers representing the hours of the day that a backup can
+	// start.
+	PossibleWindowStarts []int `pulumi:"possibleWindowStarts"`
+	// The number of days that a backup will be kept.
+	RetentionPeriodDays *int `pulumi:"retentionPeriodDays"`
+	// The number of hours that a backup window is open.
+	WindowLengthHours *int `pulumi:"windowLengthHours"`
+}
+
+type SupportedDropletBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (SupportedDropletBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SupportedDropletBackupPolicy)(nil)).Elem()
+}
+
+func (o SupportedDropletBackupPolicyOutput) ToSupportedDropletBackupPolicyOutput() SupportedDropletBackupPolicyOutput {
+	return o
+}
+
+func (o SupportedDropletBackupPolicyOutput) ToSupportedDropletBackupPolicyOutputWithContext(ctx context.Context) SupportedDropletBackupPolicyOutput {
+	return o
+}
+
+// The name of the Droplet backup plan.
+func (o SupportedDropletBackupPolicyOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SupportedDropletBackupPolicy) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The day of the week the backup will occur.
+func (o SupportedDropletBackupPolicyOutput) PossibleDays() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SupportedDropletBackupPolicy) []string { return v.PossibleDays }).(pulumi.StringArrayOutput)
+}
+
+// An array of integers representing the hours of the day that a backup can
+// start.
+func (o SupportedDropletBackupPolicyOutput) PossibleWindowStarts() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v SupportedDropletBackupPolicy) []int { return v.PossibleWindowStarts }).(pulumi.IntArrayOutput)
+}
+
+// The number of days that a backup will be kept.
+func (o SupportedDropletBackupPolicyOutput) RetentionPeriodDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SupportedDropletBackupPolicy) *int { return v.RetentionPeriodDays }).(pulumi.IntPtrOutput)
+}
+
+// The number of hours that a backup window is open.
+func (o SupportedDropletBackupPolicyOutput) WindowLengthHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SupportedDropletBackupPolicy) *int { return v.WindowLengthHours }).(pulumi.IntPtrOutput)
+}
+
+type SupportedDropletBackupPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (SupportedDropletBackupPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SupportedDropletBackupPolicy)(nil)).Elem()
+}
+
+func (o SupportedDropletBackupPolicyArrayOutput) ToSupportedDropletBackupPolicyArrayOutput() SupportedDropletBackupPolicyArrayOutput {
+	return o
+}
+
+func (o SupportedDropletBackupPolicyArrayOutput) ToSupportedDropletBackupPolicyArrayOutputWithContext(ctx context.Context) SupportedDropletBackupPolicyArrayOutput {
+	return o
+}
+
+func (o SupportedDropletBackupPolicyArrayOutput) Index(i pulumi.IntInput) SupportedDropletBackupPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SupportedDropletBackupPolicy {
+		return vs[0].([]SupportedDropletBackupPolicy)[vs[1].(int)]
+	}).(SupportedDropletBackupPolicyOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalePoolDropletTemplateInput)(nil)).Elem(), AutoscalePoolDropletTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalePoolDynamicConfigInput)(nil)).Elem(), AutoscalePoolDynamicConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalePoolStaticConfigInput)(nil)).Elem(), AutoscalePoolStaticConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolCreateQueryParamsInput)(nil)).Elem(), AutoscalepoolCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolCreateQueryParamsPtrInput)(nil)).Elem(), AutoscalepoolCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolDeleteQueryParamsInput)(nil)).Elem(), AutoscalepoolDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolDeleteQueryParamsPtrInput)(nil)).Elem(), AutoscalepoolDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolPutQueryParamsInput)(nil)).Elem(), AutoscalepoolPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolPutQueryParamsPtrInput)(nil)).Elem(), AutoscalepoolPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolQueryParamsInput)(nil)).Elem(), AutoscalepoolQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolQueryParamsPtrInput)(nil)).Elem(), AutoscalepoolQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolReadQueryParamsInput)(nil)).Elem(), AutoscalepoolReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutoscalepoolReadQueryParamsPtrInput)(nil)).Elem(), AutoscalepoolReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ChangeBackupPolicyCreateQueryParamsInput)(nil)).Elem(), ChangeBackupPolicyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ChangeBackupPolicyCreateQueryParamsPtrInput)(nil)).Elem(), ChangeBackupPolicyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ChangeBackupPolicyPropertiesBackupPolicyInput)(nil)).Elem(), ChangeBackupPolicyPropertiesBackupPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ChangeBackupPolicyPropertiesBackupPolicyPtrInput)(nil)).Elem(), ChangeBackupPolicyPropertiesBackupPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ChangeBackupPolicyQueryParamsInput)(nil)).Elem(), ChangeBackupPolicyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ChangeBackupPolicyQueryParamsPtrInput)(nil)).Elem(), ChangeBackupPolicyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ChangeKernelCreateQueryParamsInput)(nil)).Elem(), ChangeKernelCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ChangeKernelCreateQueryParamsPtrInput)(nil)).Elem(), ChangeKernelCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ChangeKernelQueryParamsInput)(nil)).Elem(), ChangeKernelQueryParamsArgs{})
@@ -9505,6 +14674,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DisableBackupsCreateQueryParamsPtrInput)(nil)).Elem(), DisableBackupsCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DisableBackupsQueryParamsInput)(nil)).Elem(), DisableBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DisableBackupsQueryParamsPtrInput)(nil)).Elem(), DisableBackupsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletCreateBackupPolicyInput)(nil)).Elem(), DropletCreateBackupPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletCreateBackupPolicyPtrInput)(nil)).Elem(), DropletCreateBackupPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletCreateQueryParamsInput)(nil)).Elem(), DropletCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletCreateQueryParamsPtrInput)(nil)).Elem(), DropletCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletDeleteQueryParamsInput)(nil)).Elem(), DropletDeleteQueryParamsArgs{})
@@ -9515,22 +14686,36 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletReadQueryParamsPtrInput)(nil)).Elem(), DropletReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsCreateQueryParamsInput)(nil)).Elem(), EnableBackupsCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsCreateQueryParamsPtrInput)(nil)).Elem(), EnableBackupsCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsPropertiesBackupPolicyInput)(nil)).Elem(), EnableBackupsPropertiesBackupPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsPropertiesBackupPolicyPtrInput)(nil)).Elem(), EnableBackupsPropertiesBackupPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsQueryParamsInput)(nil)).Elem(), EnableBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsQueryParamsPtrInput)(nil)).Elem(), EnableBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableIpv6CreateQueryParamsInput)(nil)).Elem(), EnableIpv6CreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableIpv6CreateQueryParamsPtrInput)(nil)).Elem(), EnableIpv6CreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableIpv6QueryParamsInput)(nil)).Elem(), EnableIpv6QueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableIpv6QueryParamsPtrInput)(nil)).Elem(), EnableIpv6QueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoscalepoolQueryParamsInput)(nil)).Elem(), GetAutoscalepoolQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutoscalepoolQueryParamsPtrInput)(nil)).Elem(), GetAutoscalepoolQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletActionQueryParamsInput)(nil)).Elem(), GetDropletActionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletActionQueryParamsPtrInput)(nil)).Elem(), GetDropletActionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletQueryParamsInput)(nil)).Elem(), GetDropletQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletQueryParamsPtrInput)(nil)).Elem(), GetDropletQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsBackupPolicyQueryParamsInput)(nil)).Elem(), GetDropletsBackupPolicyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsBackupPolicyQueryParamsPtrInput)(nil)).Elem(), GetDropletsBackupPolicyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatuQueryParamsInput)(nil)).Elem(), GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrInput)(nil)).Elem(), GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsHistoryQueryParamsInput)(nil)).Elem(), ListAutoscalepoolsHistoryQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsHistoryQueryParamsPtrInput)(nil)).Elem(), ListAutoscalepoolsHistoryQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsMembersQueryParamsInput)(nil)).Elem(), ListAutoscalepoolsMembersQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsMembersQueryParamsPtrInput)(nil)).Elem(), ListAutoscalepoolsMembersQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsQueryParamsInput)(nil)).Elem(), ListAutoscalepoolsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsQueryParamsPtrInput)(nil)).Elem(), ListAutoscalepoolsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletActionsQueryParamsInput)(nil)).Elem(), ListDropletActionsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletActionsQueryParamsPtrInput)(nil)).Elem(), ListDropletActionsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsAssociatedResourcesQueryParamsInput)(nil)).Elem(), ListDropletsAssociatedResourcesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsAssociatedResourcesQueryParamsPtrInput)(nil)).Elem(), ListDropletsAssociatedResourcesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsBackupPoliciesQueryParamsInput)(nil)).Elem(), ListDropletsBackupPoliciesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsBackupPoliciesQueryParamsPtrInput)(nil)).Elem(), ListDropletsBackupPoliciesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsBackupsQueryParamsInput)(nil)).Elem(), ListDropletsBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsBackupsQueryParamsPtrInput)(nil)).Elem(), ListDropletsBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsFirewallsQueryParamsInput)(nil)).Elem(), ListDropletsFirewallsQueryParamsArgs{})
@@ -9543,6 +14728,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsQueryParamsPtrInput)(nil)).Elem(), ListDropletsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsSnapshotsQueryParamsInput)(nil)).Elem(), ListDropletsSnapshotsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsSnapshotsQueryParamsPtrInput)(nil)).Elem(), ListDropletsSnapshotsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsSupportedBackupPoliciesQueryParamsInput)(nil)).Elem(), ListDropletsSupportedBackupPoliciesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsSupportedBackupPoliciesQueryParamsPtrInput)(nil)).Elem(), ListDropletsSupportedBackupPoliciesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PasswordResetCreateQueryParamsInput)(nil)).Elem(), PasswordResetCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PasswordResetCreateQueryParamsPtrInput)(nil)).Elem(), PasswordResetCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PasswordResetQueryParamsInput)(nil)).Elem(), PasswordResetQueryParamsArgs{})
@@ -9590,16 +14777,41 @@ func init() {
 	pulumi.RegisterOutputType(ActionOutput{})
 	pulumi.RegisterOutputType(ActionPtrOutput{})
 	pulumi.RegisterOutputType(ActionArrayOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugPtrOutput{})
 	pulumi.RegisterOutputType(AssociatedResourceOutput{})
 	pulumi.RegisterOutputType(AssociatedResourceArrayOutput{})
 	pulumi.RegisterOutputType(AssociatedResourceStatusResourcesPropertiesOutput{})
 	pulumi.RegisterOutputType(AssociatedResourceStatusResourcesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolTypeOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolTypePtrOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolTypeArrayOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolDropletTemplateOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolDropletTemplatePtrOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolDynamicConfigOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolDynamicConfigPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolStaticConfigOutput{})
+	pulumi.RegisterOutputType(AutoscalePoolStaticConfigPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolPutQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolQueryParamsOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(AutoscalepoolReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ChangeBackupPolicyCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(ChangeBackupPolicyCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ChangeBackupPolicyPropertiesBackupPolicyOutput{})
+	pulumi.RegisterOutputType(ChangeBackupPolicyPropertiesBackupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(ChangeBackupPolicyQueryParamsOutput{})
+	pulumi.RegisterOutputType(ChangeBackupPolicyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ChangeKernelCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(ChangeKernelCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ChangeKernelQueryParamsOutput{})
 	pulumi.RegisterOutputType(ChangeKernelQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(CurrentUtilizationOutput{})
+	pulumi.RegisterOutputType(CurrentUtilizationPtrOutput{})
 	pulumi.RegisterOutputType(DestroyedAssociatedResourceOutput{})
 	pulumi.RegisterOutputType(DestroyedAssociatedResourcePtrOutput{})
 	pulumi.RegisterOutputType(DestroyedAssociatedResourceArrayOutput{})
@@ -9607,25 +14819,41 @@ func init() {
 	pulumi.RegisterOutputType(DisableBackupsCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DisableBackupsQueryParamsOutput{})
 	pulumi.RegisterOutputType(DisableBackupsQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DiskInfoOutput{})
+	pulumi.RegisterOutputType(DiskInfoArrayOutput{})
+	pulumi.RegisterOutputType(DiskInfoSizePropertiesOutput{})
+	pulumi.RegisterOutputType(DiskInfoSizePropertiesPtrOutput{})
 	pulumi.RegisterOutputType(DropletTypeOutput{})
 	pulumi.RegisterOutputType(DropletTypePtrOutput{})
 	pulumi.RegisterOutputType(DropletTypeArrayOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyRecordOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyRecordPtrOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyRecordBackupPolicyOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyRecordBackupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyRecordNextBackupWindowOutput{})
+	pulumi.RegisterOutputType(DropletBackupPolicyRecordNextBackupWindowPtrOutput{})
+	pulumi.RegisterOutputType(DropletCreateBackupPolicyOutput{})
+	pulumi.RegisterOutputType(DropletCreateBackupPolicyPtrOutput{})
 	pulumi.RegisterOutputType(DropletCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(DropletCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DropletDeleteQueryParamsOutput{})
 	pulumi.RegisterOutputType(DropletDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DropletImageOutput{})
+	pulumi.RegisterOutputType(DropletImagePtrOutput{})
 	pulumi.RegisterOutputType(DropletNetworksPropertiesOutput{})
 	pulumi.RegisterOutputType(DropletNetworksPropertiesPtrOutput{})
-	pulumi.RegisterOutputType(DropletNextBackupWindowPropertiesOutput{})
-	pulumi.RegisterOutputType(DropletNextBackupWindowPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(DropletQueryParamsOutput{})
 	pulumi.RegisterOutputType(DropletQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DropletReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(DropletReadQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DropletSnapshotOutput{})
 	pulumi.RegisterOutputType(DropletSnapshotArrayOutput{})
+	pulumi.RegisterOutputType(DropletsDropletNextBackupWindowOutput{})
+	pulumi.RegisterOutputType(DropletsDropletNextBackupWindowPtrOutput{})
 	pulumi.RegisterOutputType(EnableBackupsCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(EnableBackupsCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(EnableBackupsPropertiesBackupPolicyOutput{})
+	pulumi.RegisterOutputType(EnableBackupsPropertiesBackupPolicyPtrOutput{})
 	pulumi.RegisterOutputType(EnableBackupsQueryParamsOutput{})
 	pulumi.RegisterOutputType(EnableBackupsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(EnableIpv6CreateQueryParamsOutput{})
@@ -9642,21 +14870,39 @@ func init() {
 	pulumi.RegisterOutputType(FirewallRulesInboundRulesItemArrayOutput{})
 	pulumi.RegisterOutputType(FirewallRulesOutboundRulesItemOutput{})
 	pulumi.RegisterOutputType(FirewallRulesOutboundRulesItemArrayOutput{})
+	pulumi.RegisterOutputType(GetAutoscalepoolQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAutoscalepoolQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDropletActionQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetDropletActionQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDropletQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetDropletQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetDropletsBackupPolicyQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetDropletsBackupPolicyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(ImageOutput{})
-	pulumi.RegisterOutputType(ImagePtrOutput{})
+	pulumi.RegisterOutputType(GpuInfoOutput{})
+	pulumi.RegisterOutputType(GpuInfoPtrOutput{})
+	pulumi.RegisterOutputType(GpuInfoVramPropertiesOutput{})
+	pulumi.RegisterOutputType(GpuInfoVramPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(HistoryOutput{})
+	pulumi.RegisterOutputType(HistoryArrayOutput{})
 	pulumi.RegisterOutputType(KernelOutput{})
 	pulumi.RegisterOutputType(KernelPtrOutput{})
 	pulumi.RegisterOutputType(KernelArrayOutput{})
+	pulumi.RegisterOutputType(ListAutoscalepoolsHistoryQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListAutoscalepoolsHistoryQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListAutoscalepoolsMembersQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListAutoscalepoolsMembersQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListAutoscalepoolsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListAutoscalepoolsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListDropletActionsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListDropletActionsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListDropletsAssociatedResourcesQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListDropletsAssociatedResourcesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListDropletsBackupPoliciesPropertiesPoliciesPropertiesOutput{})
+	pulumi.RegisterOutputType(ListDropletsBackupPoliciesPropertiesPoliciesPropertiesMapOutput{})
+	pulumi.RegisterOutputType(ListDropletsBackupPoliciesQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListDropletsBackupPoliciesQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListDropletsBackupsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListDropletsBackupsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListDropletsFirewallsQueryParamsOutput{})
@@ -9669,6 +14915,11 @@ func init() {
 	pulumi.RegisterOutputType(ListDropletsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListDropletsSnapshotsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListDropletsSnapshotsQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListDropletsSupportedBackupPoliciesQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListDropletsSupportedBackupPoliciesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MemberOutput{})
+	pulumi.RegisterOutputType(MemberArrayOutput{})
+	pulumi.RegisterOutputType(MemberCurrentUtilizationOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})
 	pulumi.RegisterOutputType(NetworkV4Output{})
 	pulumi.RegisterOutputType(NetworkV4ArrayOutput{})
@@ -9682,6 +14933,10 @@ func init() {
 	pulumi.RegisterOutputType(PasswordResetCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PasswordResetQueryParamsOutput{})
 	pulumi.RegisterOutputType(PasswordResetQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(PoliciesBackupPolicyOutput{})
+	pulumi.RegisterOutputType(PoliciesBackupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(PoliciesNextBackupWindowOutput{})
+	pulumi.RegisterOutputType(PoliciesNextBackupWindowPtrOutput{})
 	pulumi.RegisterOutputType(PowerCycleCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(PowerCycleCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PowerCycleQueryParamsOutput{})
@@ -9726,4 +14981,6 @@ func init() {
 	pulumi.RegisterOutputType(SnapshotCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SnapshotQueryParamsOutput{})
 	pulumi.RegisterOutputType(SnapshotQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(SupportedDropletBackupPolicyOutput{})
+	pulumi.RegisterOutputType(SupportedDropletBackupPolicyArrayOutput{})
 }

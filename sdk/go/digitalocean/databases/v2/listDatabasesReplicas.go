@@ -29,7 +29,7 @@ type ListDatabasesReplicasArgs struct {
 }
 
 type ListDatabasesReplicasResult struct {
-	Replicas []DatabaseReplica `pulumi:"replicas"`
+	Replicas []DatabaseReplicaRead `pulumi:"replicas"`
 }
 
 func ListDatabasesReplicasOutput(ctx *pulumi.Context, args ListDatabasesReplicasOutputArgs, opts ...pulumi.InvokeOption) ListDatabasesReplicasResultOutput {
@@ -62,8 +62,8 @@ func (o ListDatabasesReplicasResultOutput) ToListDatabasesReplicasResultOutputWi
 	return o
 }
 
-func (o ListDatabasesReplicasResultOutput) Replicas() DatabaseReplicaArrayOutput {
-	return o.ApplyT(func(v ListDatabasesReplicasResult) []DatabaseReplica { return v.Replicas }).(DatabaseReplicaArrayOutput)
+func (o ListDatabasesReplicasResultOutput) Replicas() DatabaseReplicaReadArrayOutput {
+	return o.ApplyT(func(v ListDatabasesReplicasResult) []DatabaseReplicaRead { return v.Replicas }).(DatabaseReplicaReadArrayOutput)
 }
 
 func init() {

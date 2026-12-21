@@ -32,7 +32,7 @@ class GetKubernetesClusterUserResult:
 
     @_builtins.property
     @pulumi.getter(name="kubernetesClusterUser")
-    def kubernetes_cluster_user(self) -> Optional['outputs.UserKubernetesClusterUserProperties']:
+    def kubernetes_cluster_user(self) -> Optional['outputs.User2KubernetesClusterUserProperties']:
         return pulumi.get(self, "kubernetes_cluster_user")
 
 

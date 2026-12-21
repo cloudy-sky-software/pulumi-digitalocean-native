@@ -27,7 +27,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.RegionsV2.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        /// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         /// </summary>
         public readonly ImmutableArray<string> Sizes;
         /// <summary>

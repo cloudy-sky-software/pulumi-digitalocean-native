@@ -19,6 +19,7 @@ from ._enums import *
 __all__ = [
     'AlertPolicy',
     'Alerts',
+    'DestinationOmitCredentials',
     'MetaMeta',
     'MetricsData',
     'MetricsResult',
@@ -27,8 +28,23 @@ __all__ = [
     'MonitoringAlertPolicyPutQueryParams',
     'MonitoringAlertPolicyQueryParams',
     'MonitoringAlertPolicyReadQueryParams',
+    'MonitoringDestinationCreateQueryParams',
+    'MonitoringDestinationDeleteQueryParams',
+    'MonitoringDestinationQueryParams',
+    'MonitoringDestinationReadQueryParams',
+    'MonitoringSinkCreateQueryParams',
+    'MonitoringSinkDeleteQueryParams',
+    'MonitoringSinkQueryParams',
+    'MonitoringSinkReadQueryParams',
+    'MonitoringUpdateDestinationCreateQueryParams',
+    'MonitoringUpdateDestinationQueryParams',
+    'OpensearchConfigOmitCredentials',
+    'OpensearchConfigRequest',
+    'OpensearchConfigRequestCredentialsProperties',
     'PageLinks',
     'PageLinksPagesProperties',
+    'SinkResource',
+    'SinksResponse',
     'SlackDetails',
 ]
 
@@ -137,6 +153,63 @@ class Alerts(dict):
 
 
 @pulumi.output_type
+class DestinationOmitCredentials(dict):
+    def __init__(__self__, *,
+                 config: Optional['outputs.OpensearchConfigOmitCredentials'] = None,
+                 id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 type: Optional['DestinationOmitCredentialsType'] = None):
+        """
+        :param 'OpensearchConfigOmitCredentials' config: OpenSearch destination configuration with `credentials` omitted.
+        :param _builtins.str id: A unique identifier for a destination.
+        :param _builtins.str name: destination name
+        :param 'DestinationOmitCredentialsType' type: The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+               cluster or `opensearch_ext` for an externally managed one.
+        """
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Optional['outputs.OpensearchConfigOmitCredentials']:
+        """
+        OpenSearch destination configuration with `credentials` omitted.
+        """
+        return pulumi.get(self, "config")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        A unique identifier for a destination.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        destination name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['DestinationOmitCredentialsType']:
+        """
+        The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+        cluster or `opensearch_ext` for an externally managed one.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class MetaMeta(dict):
     def __init__(__self__, *,
                  total: Optional[_builtins.int] = None):
@@ -186,7 +259,8 @@ class MetricsResult(dict):
                  metric: Mapping[str, _builtins.str],
                  values: Sequence[Sequence[Union[_builtins.int, _builtins.str]]]):
         """
-        :param Mapping[str, _builtins.str] metric: An object containing the metric labels.
+        :param Mapping[str, _builtins.str] metric: An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a `host_id` label, and App Platform metrics contain a `app_component` label.
+        :param Sequence[Sequence[Union[_builtins.int, _builtins.str]]] values: An array of values for the metric.
         """
         pulumi.set(__self__, "metric", metric)
         pulumi.set(__self__, "values", values)
@@ -195,13 +269,16 @@ class MetricsResult(dict):
     @pulumi.getter
     def metric(self) -> Mapping[str, _builtins.str]:
         """
-        An object containing the metric labels.
+        An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a `host_id` label, and App Platform metrics contain a `app_component` label.
         """
         return pulumi.get(self, "metric")
 
     @_builtins.property
     @pulumi.getter
     def values(self) -> Sequence[Sequence[Union[_builtins.int, _builtins.str]]]:
+        """
+        An array of values for the metric.
+        """
         return pulumi.get(self, "values")
 
 
@@ -430,6 +507,652 @@ class MonitoringAlertPolicyReadQueryParams(dict):
 
 
 @pulumi.output_type
+class MonitoringDestinationCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringDestinationCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringDestinationCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringDestinationCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringDestinationDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringDestinationDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringDestinationDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringDestinationDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringDestinationQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.MonitoringDestinationCreateQueryParams'] = None,
+                 delete: Optional['outputs.MonitoringDestinationDeleteQueryParams'] = None,
+                 read: Optional['outputs.MonitoringDestinationReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'MonitoringDestinationCreateQueryParams' create: Query params for the create operation.
+        :param 'MonitoringDestinationDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'MonitoringDestinationReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.MonitoringDestinationCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.MonitoringDestinationDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.MonitoringDestinationReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class MonitoringDestinationReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringDestinationReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringDestinationReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringDestinationReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringSinkCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringSinkCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringSinkCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringSinkCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringSinkDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringSinkDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringSinkDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringSinkDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringSinkQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.MonitoringSinkCreateQueryParams'] = None,
+                 delete: Optional['outputs.MonitoringSinkDeleteQueryParams'] = None,
+                 read: Optional['outputs.MonitoringSinkReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'MonitoringSinkCreateQueryParams' create: Query params for the create operation.
+        :param 'MonitoringSinkDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'MonitoringSinkReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.MonitoringSinkCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.MonitoringSinkDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.MonitoringSinkReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class MonitoringSinkReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringSinkReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringSinkReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringSinkReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringUpdateDestinationCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MonitoringUpdateDestinationCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MonitoringUpdateDestinationCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MonitoringUpdateDestinationCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MonitoringUpdateDestinationQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.MonitoringUpdateDestinationCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'MonitoringUpdateDestinationCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.MonitoringUpdateDestinationCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class OpensearchConfigOmitCredentials(dict):
+    """
+    OpenSearch destination configuration with `credentials` omitted.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clusterName":
+            suggest = "cluster_name"
+        elif key == "clusterUuid":
+            suggest = "cluster_uuid"
+        elif key == "indexName":
+            suggest = "index_name"
+        elif key == "retentionDays":
+            suggest = "retention_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OpensearchConfigOmitCredentials. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OpensearchConfigOmitCredentials.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OpensearchConfigOmitCredentials.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cluster_name: Optional[_builtins.str] = None,
+                 cluster_uuid: Optional[_builtins.str] = None,
+                 endpoint: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.str] = None,
+                 index_name: Optional[_builtins.str] = None,
+                 retention_days: Optional[_builtins.int] = None):
+        """
+        OpenSearch destination configuration with `credentials` omitted.
+
+        :param _builtins.str cluster_name: Name of a managed OpenSearch cluster.
+        :param _builtins.str cluster_uuid: A unique identifier for a managed OpenSearch cluster.
+        :param _builtins.str endpoint: host of the OpenSearch cluster
+        :param _builtins.str id: A unique identifier for a configuration.
+        :param _builtins.str index_name: OpenSearch index to send logs to.
+        :param _builtins.int retention_days: Number of days to retain logs in OpenSearch.
+        """
+        if cluster_name is not None:
+            pulumi.set(__self__, "cluster_name", cluster_name)
+        if cluster_uuid is not None:
+            pulumi.set(__self__, "cluster_uuid", cluster_uuid)
+        if endpoint is not None:
+            pulumi.set(__self__, "endpoint", endpoint)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if index_name is not None:
+            pulumi.set(__self__, "index_name", index_name)
+        if retention_days is None:
+            retention_days = 14
+        if retention_days is not None:
+            pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterName")
+    def cluster_name(self) -> Optional[_builtins.str]:
+        """
+        Name of a managed OpenSearch cluster.
+        """
+        return pulumi.get(self, "cluster_name")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterUuid")
+    def cluster_uuid(self) -> Optional[_builtins.str]:
+        """
+        A unique identifier for a managed OpenSearch cluster.
+        """
+        return pulumi.get(self, "cluster_uuid")
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> Optional[_builtins.str]:
+        """
+        host of the OpenSearch cluster
+        """
+        return pulumi.get(self, "endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        A unique identifier for a configuration.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="indexName")
+    def index_name(self) -> Optional[_builtins.str]:
+        """
+        OpenSearch index to send logs to.
+        """
+        return pulumi.get(self, "index_name")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> Optional[_builtins.int]:
+        """
+        Number of days to retain logs in OpenSearch.
+        """
+        return pulumi.get(self, "retention_days")
+
+
+@pulumi.output_type
+class OpensearchConfigRequest(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clusterName":
+            suggest = "cluster_name"
+        elif key == "clusterUuid":
+            suggest = "cluster_uuid"
+        elif key == "indexName":
+            suggest = "index_name"
+        elif key == "retentionDays":
+            suggest = "retention_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OpensearchConfigRequest. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OpensearchConfigRequest.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OpensearchConfigRequest.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 endpoint: _builtins.str,
+                 cluster_name: Optional[_builtins.str] = None,
+                 cluster_uuid: Optional[_builtins.str] = None,
+                 credentials: Optional['outputs.OpensearchConfigRequestCredentialsProperties'] = None,
+                 index_name: Optional[_builtins.str] = None,
+                 retention_days: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str endpoint: host of the OpenSearch cluster
+        :param _builtins.str cluster_name: Name of a managed OpenSearch cluster.
+        :param _builtins.str cluster_uuid: A unique identifier for a managed OpenSearch cluster.
+        :param 'OpensearchConfigRequestCredentialsProperties' credentials: Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        :param _builtins.str index_name: OpenSearch index to send logs to.
+        :param _builtins.int retention_days: Number of days to retain logs in an OpenSearch cluster.
+        """
+        pulumi.set(__self__, "endpoint", endpoint)
+        if cluster_name is not None:
+            pulumi.set(__self__, "cluster_name", cluster_name)
+        if cluster_uuid is not None:
+            pulumi.set(__self__, "cluster_uuid", cluster_uuid)
+        if credentials is not None:
+            pulumi.set(__self__, "credentials", credentials)
+        if index_name is not None:
+            pulumi.set(__self__, "index_name", index_name)
+        if retention_days is None:
+            retention_days = 14
+        if retention_days is not None:
+            pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> _builtins.str:
+        """
+        host of the OpenSearch cluster
+        """
+        return pulumi.get(self, "endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterName")
+    def cluster_name(self) -> Optional[_builtins.str]:
+        """
+        Name of a managed OpenSearch cluster.
+        """
+        return pulumi.get(self, "cluster_name")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterUuid")
+    def cluster_uuid(self) -> Optional[_builtins.str]:
+        """
+        A unique identifier for a managed OpenSearch cluster.
+        """
+        return pulumi.get(self, "cluster_uuid")
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> Optional['outputs.OpensearchConfigRequestCredentialsProperties']:
+        """
+        Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        """
+        return pulumi.get(self, "credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="indexName")
+    def index_name(self) -> Optional[_builtins.str]:
+        """
+        OpenSearch index to send logs to.
+        """
+        return pulumi.get(self, "index_name")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> Optional[_builtins.int]:
+        """
+        Number of days to retain logs in an OpenSearch cluster.
+        """
+        return pulumi.get(self, "retention_days")
+
+
+@pulumi.output_type
+class OpensearchConfigRequestCredentialsProperties(dict):
+    """
+    Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+    """
+    def __init__(__self__, *,
+                 password: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        """
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
 class PageLinks(dict):
     def __init__(__self__, *,
                  pages: Optional['outputs.PageLinksPagesProperties'] = None):
@@ -477,6 +1200,74 @@ class PageLinksPagesProperties(dict):
     @pulumi.getter
     def prev(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "prev")
+
+
+@pulumi.output_type
+class SinkResource(dict):
+    def __init__(__self__, *,
+                 urn: _builtins.str,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str urn: The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
+        :param _builtins.str name: resource name
+        """
+        pulumi.set(__self__, "urn", urn)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def urn(self) -> _builtins.str:
+        """
+        The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
+        """
+        return pulumi.get(self, "urn")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        resource name
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class SinksResponse(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 destination: Optional['outputs.DestinationOmitCredentials'] = None,
+                 resources: Optional[Sequence['outputs.SinkResource']] = None):
+        """
+        :param _builtins.str id: A unique identifier for a sink.
+        :param Sequence['SinkResource'] resources: List of resources identified by their URNs.
+        """
+        pulumi.set(__self__, "id", id)
+        if destination is not None:
+            pulumi.set(__self__, "destination", destination)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        A unique identifier for a sink.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def destination(self) -> Optional['outputs.DestinationOmitCredentials']:
+        return pulumi.get(self, "destination")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional[Sequence['outputs.SinkResource']]:
+        """
+        List of resources identified by their URNs.
+        """
+        return pulumi.get(self, "resources")
 
 
 @pulumi.output_type

@@ -16,6 +16,28 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
+    'AutoscalePoolDropletTemplateArgs',
+    'AutoscalePoolDropletTemplateArgsDict',
+    'AutoscalePoolDynamicConfigArgs',
+    'AutoscalePoolDynamicConfigArgsDict',
+    'AutoscalePoolStaticConfigArgs',
+    'AutoscalePoolStaticConfigArgsDict',
+    'AutoscalepoolCreateQueryParamsArgs',
+    'AutoscalepoolCreateQueryParamsArgsDict',
+    'AutoscalepoolDeleteQueryParamsArgs',
+    'AutoscalepoolDeleteQueryParamsArgsDict',
+    'AutoscalepoolPutQueryParamsArgs',
+    'AutoscalepoolPutQueryParamsArgsDict',
+    'AutoscalepoolQueryParamsArgs',
+    'AutoscalepoolQueryParamsArgsDict',
+    'AutoscalepoolReadQueryParamsArgs',
+    'AutoscalepoolReadQueryParamsArgsDict',
+    'ChangeBackupPolicyCreateQueryParamsArgs',
+    'ChangeBackupPolicyCreateQueryParamsArgsDict',
+    'ChangeBackupPolicyPropertiesBackupPolicyArgs',
+    'ChangeBackupPolicyPropertiesBackupPolicyArgsDict',
+    'ChangeBackupPolicyQueryParamsArgs',
+    'ChangeBackupPolicyQueryParamsArgsDict',
     'ChangeKernelCreateQueryParamsArgs',
     'ChangeKernelCreateQueryParamsArgsDict',
     'ChangeKernelQueryParamsArgs',
@@ -24,6 +46,8 @@ __all__ = [
     'DisableBackupsCreateQueryParamsArgsDict',
     'DisableBackupsQueryParamsArgs',
     'DisableBackupsQueryParamsArgsDict',
+    'DropletCreateBackupPolicyArgs',
+    'DropletCreateBackupPolicyArgsDict',
     'DropletCreateQueryParamsArgs',
     'DropletCreateQueryParamsArgsDict',
     'DropletDeleteQueryParamsArgs',
@@ -34,22 +58,36 @@ __all__ = [
     'DropletReadQueryParamsArgsDict',
     'EnableBackupsCreateQueryParamsArgs',
     'EnableBackupsCreateQueryParamsArgsDict',
+    'EnableBackupsPropertiesBackupPolicyArgs',
+    'EnableBackupsPropertiesBackupPolicyArgsDict',
     'EnableBackupsQueryParamsArgs',
     'EnableBackupsQueryParamsArgsDict',
     'EnableIpv6CreateQueryParamsArgs',
     'EnableIpv6CreateQueryParamsArgsDict',
     'EnableIpv6QueryParamsArgs',
     'EnableIpv6QueryParamsArgsDict',
+    'GetAutoscalepoolQueryParams',
+    'GetAutoscalepoolQueryParamsDict',
     'GetDropletActionQueryParams',
     'GetDropletActionQueryParamsDict',
     'GetDropletQueryParams',
     'GetDropletQueryParamsDict',
+    'GetDropletsBackupPolicyQueryParams',
+    'GetDropletsBackupPolicyQueryParamsDict',
     'GetDropletsDestroyAssociatedResourcesStatuQueryParams',
     'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict',
+    'ListAutoscalepoolsHistoryQueryParams',
+    'ListAutoscalepoolsHistoryQueryParamsDict',
+    'ListAutoscalepoolsMembersQueryParams',
+    'ListAutoscalepoolsMembersQueryParamsDict',
+    'ListAutoscalepoolsQueryParams',
+    'ListAutoscalepoolsQueryParamsDict',
     'ListDropletActionsQueryParams',
     'ListDropletActionsQueryParamsDict',
     'ListDropletsAssociatedResourcesQueryParams',
     'ListDropletsAssociatedResourcesQueryParamsDict',
+    'ListDropletsBackupPoliciesQueryParams',
+    'ListDropletsBackupPoliciesQueryParamsDict',
     'ListDropletsBackupsQueryParams',
     'ListDropletsBackupsQueryParamsDict',
     'ListDropletsFirewallsQueryParams',
@@ -62,6 +100,8 @@ __all__ = [
     'ListDropletsQueryParamsDict',
     'ListDropletsSnapshotsQueryParams',
     'ListDropletsSnapshotsQueryParamsDict',
+    'ListDropletsSupportedBackupPoliciesQueryParams',
+    'ListDropletsSupportedBackupPoliciesQueryParamsDict',
     'PasswordResetCreateQueryParamsArgs',
     'PasswordResetCreateQueryParamsArgsDict',
     'PasswordResetQueryParamsArgs',
@@ -107,6 +147,807 @@ __all__ = [
     'SnapshotQueryParamsArgs',
     'SnapshotQueryParamsArgsDict',
 ]
+
+class AutoscalePoolDropletTemplateArgsDict(TypedDict):
+    image: pulumi.Input[_builtins.str]
+    """
+    The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+    """
+    region: pulumi.Input['AutoscalePoolDropletTemplateRegion']
+    """
+    The datacenter in which all of the Droplets will be created.
+    """
+    size: pulumi.Input[_builtins.str]
+    """
+    The Droplet size to be used for all Droplets in the autoscale pool.
+    """
+    ssh_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+    Requires `ssh_key:read` scope.
+    """
+    ipv6: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name(s) to be applied to all Droplets in the autoscale pool.
+    """
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The project that the Droplets in the autoscale pool will belong to.
+    Requires `project:read` scope.
+    """
+    public_networking: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+    """
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The tags to apply to each of the Droplets in the autoscale pool.
+    Requires `tag:read` scope.
+    """
+    user_data: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+    """
+    vpc_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+    Requires `vpc:read` scope.
+    """
+    with_droplet_agent: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+    """
+
+@pulumi.input_type
+class AutoscalePoolDropletTemplateArgs:
+    def __init__(__self__, *,
+                 image: pulumi.Input[_builtins.str],
+                 region: pulumi.Input['AutoscalePoolDropletTemplateRegion'],
+                 size: pulumi.Input[_builtins.str],
+                 ssh_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_networking: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 user_data: pulumi.Input[Optional[_builtins.str]] = None,
+                 vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 with_droplet_agent: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] image: The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+        :param pulumi.Input['AutoscalePoolDropletTemplateRegion'] region: The datacenter in which all of the Droplets will be created.
+        :param pulumi.Input[_builtins.str] size: The Droplet size to be used for all Droplets in the autoscale pool.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_keys: The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+               Requires `ssh_key:read` scope.
+        :param pulumi.Input[_builtins.bool] ipv6: Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+        :param pulumi.Input[_builtins.str] name: The name(s) to be applied to all Droplets in the autoscale pool.
+        :param pulumi.Input[_builtins.str] project_id: The project that the Droplets in the autoscale pool will belong to.
+               Requires `project:read` scope.
+        :param pulumi.Input[_builtins.bool] public_networking: An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: The tags to apply to each of the Droplets in the autoscale pool.
+               Requires `tag:read` scope.
+        :param pulumi.Input[_builtins.str] user_data: A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+        :param pulumi.Input[_builtins.str] vpc_uuid: The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+               Requires `vpc:read` scope.
+        :param pulumi.Input[_builtins.bool] with_droplet_agent: Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+        """
+        pulumi.set(__self__, "image", image)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "ssh_keys", ssh_keys)
+        if ipv6 is not None:
+            pulumi.set(__self__, "ipv6", ipv6)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+        if public_networking is None:
+            public_networking = True
+        if public_networking is not None:
+            pulumi.set(__self__, "public_networking", public_networking)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
+        if user_data is not None:
+            pulumi.set(__self__, "user_data", user_data)
+        if vpc_uuid is not None:
+            pulumi.set(__self__, "vpc_uuid", vpc_uuid)
+        if with_droplet_agent is not None:
+            pulumi.set(__self__, "with_droplet_agent", with_droplet_agent)
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
+        """
+        return pulumi.get(self, "image")
+
+    @image.setter
+    def image(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "image", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input['AutoscalePoolDropletTemplateRegion']:
+        """
+        The datacenter in which all of the Droplets will be created.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input['AutoscalePoolDropletTemplateRegion']):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Droplet size to be used for all Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "size")
+
+    @size.setter
+    def size(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "size", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sshKeys")
+    def ssh_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the fingerprint.
+        Requires `ssh_key:read` scope.
+        """
+        return pulumi.get(self, "ssh_keys")
+
+    @ssh_keys.setter
+    def ssh_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "ssh_keys", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ipv6(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "ipv6")
+
+    @ipv6.setter
+    def ipv6(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "ipv6", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name(s) to be applied to all Droplets in the autoscale pool.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The project that the Droplets in the autoscale pool will belong to.
+        Requires `project:read` scope.
+        """
+        return pulumi.get(self, "project_id")
+
+    @project_id.setter
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicNetworking")
+    def public_networking(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        An optional boolean indicating whether the Droplets should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        """
+        return pulumi.get(self, "public_networking")
+
+    @public_networking.setter
+    def public_networking(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "public_networking", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The tags to apply to each of the Droplets in the autoscale pool.
+        Requires `tag:read` scope.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userData")
+    def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
+        """
+        return pulumi.get(self, "user_data")
+
+    @user_data.setter
+    def user_data(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_data", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcUuid")
+    def vpc_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to create the Droplets.
+        Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "vpc_uuid")
+
+    @vpc_uuid.setter
+    def vpc_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_uuid", value)
+
+    @_builtins.property
+    @pulumi.getter(name="withDropletAgent")
+    def with_droplet_agent(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
+        """
+        return pulumi.get(self, "with_droplet_agent")
+
+    @with_droplet_agent.setter
+    def with_droplet_agent(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "with_droplet_agent", value)
+
+
+class AutoscalePoolDynamicConfigArgsDict(TypedDict):
+    max_instances: pulumi.Input[_builtins.int]
+    """
+    The maximum number of Droplets in an autoscale pool.
+    """
+    min_instances: pulumi.Input[_builtins.int]
+    """
+    The minimum number of Droplets in an autoscale pool.
+    """
+    cooldown_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+    """
+    target_cpu_utilization: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Target CPU utilization as a decimal.
+    """
+    target_memory_utilization: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Target memory utilization as a decimal.
+    """
+
+@pulumi.input_type
+class AutoscalePoolDynamicConfigArgs:
+    def __init__(__self__, *,
+                 max_instances: pulumi.Input[_builtins.int],
+                 min_instances: pulumi.Input[_builtins.int],
+                 cooldown_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+                 target_cpu_utilization: pulumi.Input[Optional[_builtins.float]] = None,
+                 target_memory_utilization: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        :param pulumi.Input[_builtins.int] max_instances: The maximum number of Droplets in an autoscale pool.
+        :param pulumi.Input[_builtins.int] min_instances: The minimum number of Droplets in an autoscale pool.
+        :param pulumi.Input[_builtins.int] cooldown_minutes: The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+        :param pulumi.Input[_builtins.float] target_cpu_utilization: Target CPU utilization as a decimal.
+        :param pulumi.Input[_builtins.float] target_memory_utilization: Target memory utilization as a decimal.
+        """
+        pulumi.set(__self__, "max_instances", max_instances)
+        pulumi.set(__self__, "min_instances", min_instances)
+        if cooldown_minutes is not None:
+            pulumi.set(__self__, "cooldown_minutes", cooldown_minutes)
+        if target_cpu_utilization is not None:
+            pulumi.set(__self__, "target_cpu_utilization", target_cpu_utilization)
+        if target_memory_utilization is not None:
+            pulumi.set(__self__, "target_memory_utilization", target_memory_utilization)
+
+    @_builtins.property
+    @pulumi.getter(name="maxInstances")
+    def max_instances(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of Droplets in an autoscale pool.
+        """
+        return pulumi.get(self, "max_instances")
+
+    @max_instances.setter
+    def max_instances(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_instances", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minInstances")
+    def min_instances(self) -> pulumi.Input[_builtins.int]:
+        """
+        The minimum number of Droplets in an autoscale pool.
+        """
+        return pulumi.get(self, "min_instances")
+
+    @min_instances.setter
+    def min_instances(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "min_instances", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cooldownMinutes")
+    def cooldown_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of minutes to wait between scaling events in an autoscale pool. Defaults to 10 minutes.
+        """
+        return pulumi.get(self, "cooldown_minutes")
+
+    @cooldown_minutes.setter
+    def cooldown_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cooldown_minutes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetCpuUtilization")
+    def target_cpu_utilization(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Target CPU utilization as a decimal.
+        """
+        return pulumi.get(self, "target_cpu_utilization")
+
+    @target_cpu_utilization.setter
+    def target_cpu_utilization(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "target_cpu_utilization", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetMemoryUtilization")
+    def target_memory_utilization(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Target memory utilization as a decimal.
+        """
+        return pulumi.get(self, "target_memory_utilization")
+
+    @target_memory_utilization.setter
+    def target_memory_utilization(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "target_memory_utilization", value)
+
+
+class AutoscalePoolStaticConfigArgsDict(TypedDict):
+    target_number_instances: pulumi.Input[_builtins.int]
+    """
+    Fixed number of instances in an autoscale pool.
+    """
+
+@pulumi.input_type
+class AutoscalePoolStaticConfigArgs:
+    def __init__(__self__, *,
+                 target_number_instances: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] target_number_instances: Fixed number of instances in an autoscale pool.
+        """
+        pulumi.set(__self__, "target_number_instances", target_number_instances)
+
+    @_builtins.property
+    @pulumi.getter(name="targetNumberInstances")
+    def target_number_instances(self) -> pulumi.Input[_builtins.int]:
+        """
+        Fixed number of instances in an autoscale pool.
+        """
+        return pulumi.get(self, "target_number_instances")
+
+    @target_number_instances.setter
+    def target_number_instances(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "target_number_instances", value)
+
+
+class AutoscalepoolCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AutoscalepoolCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class AutoscalepoolDeleteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AutoscalepoolDeleteQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class AutoscalepoolPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AutoscalepoolPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class AutoscalepoolQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['AutoscalepoolCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['AutoscalepoolDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['AutoscalepoolPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
+    read: NotRequired[pulumi.Input[Optional['AutoscalepoolReadQueryParamsArgsDict']]]
+    """
+    Query params for the read operation.
+    """
+
+@pulumi.input_type
+class AutoscalepoolQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['AutoscalepoolCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['AutoscalepoolDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['AutoscalepoolPutQueryParamsArgs']] = None,
+                 read: pulumi.Input[Optional['AutoscalepoolReadQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['AutoscalepoolCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['AutoscalepoolDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['AutoscalepoolPutQueryParamsArgs'] put: Query params for the put operation.
+        :param pulumi.Input['AutoscalepoolReadQueryParamsArgs'] read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['AutoscalepoolCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['AutoscalepoolCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['AutoscalepoolDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['AutoscalepoolDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['AutoscalepoolPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['AutoscalepoolPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional['AutoscalepoolReadQueryParamsArgs']]:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional['AutoscalepoolReadQueryParamsArgs']]):
+        pulumi.set(self, "read", value)
+
+
+class AutoscalepoolReadQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AutoscalepoolReadQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class ChangeBackupPolicyCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class ChangeBackupPolicyCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class ChangeBackupPolicyPropertiesBackupPolicyArgsDict(TypedDict):
+    hour: NotRequired[pulumi.Input[Optional['DropletBackupPolicyHour']]]
+    """
+    The hour of the day that the backup window will start.
+    """
+    plan: NotRequired[pulumi.Input[Optional['DropletBackupPolicyPlan']]]
+    """
+    The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+    """
+    retention_period_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of days the backup will be retained.
+    """
+    weekday: NotRequired[pulumi.Input[Optional['DropletBackupPolicyWeekday']]]
+    """
+    The day of the week on which the backup will occur.
+    """
+    window_length_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The length of the backup window starting from `hour`.
+    """
+
+@pulumi.input_type
+class ChangeBackupPolicyPropertiesBackupPolicyArgs:
+    def __init__(__self__, *,
+                 hour: pulumi.Input[Optional['DropletBackupPolicyHour']] = None,
+                 plan: pulumi.Input[Optional['DropletBackupPolicyPlan']] = None,
+                 retention_period_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekday: pulumi.Input[Optional['DropletBackupPolicyWeekday']] = None,
+                 window_length_hours: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['DropletBackupPolicyHour'] hour: The hour of the day that the backup window will start.
+        :param pulumi.Input['DropletBackupPolicyPlan'] plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param pulumi.Input[_builtins.int] retention_period_days: The number of days the backup will be retained.
+        :param pulumi.Input['DropletBackupPolicyWeekday'] weekday: The day of the week on which the backup will occur.
+        :param pulumi.Input[_builtins.int] window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> pulumi.Input[Optional['DropletBackupPolicyHour']]:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @hour.setter
+    def hour(self, value: pulumi.Input[Optional['DropletBackupPolicyHour']]):
+        pulumi.set(self, "hour", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> pulumi.Input[Optional['DropletBackupPolicyPlan']]:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @plan.setter
+    def plan(self, value: pulumi.Input[Optional['DropletBackupPolicyPlan']]):
+        pulumi.set(self, "plan", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @retention_period_days.setter
+    def retention_period_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retention_period_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> pulumi.Input[Optional['DropletBackupPolicyWeekday']]:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @weekday.setter
+    def weekday(self, value: pulumi.Input[Optional['DropletBackupPolicyWeekday']]):
+        pulumi.set(self, "weekday", value)
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
+
+    @window_length_hours.setter
+    def window_length_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "window_length_hours", value)
+
+
+class ChangeBackupPolicyQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+
+@pulumi.input_type
+class ChangeBackupPolicyQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['ChangeBackupPolicyCreateQueryParamsArgs'] create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
 
 class ChangeKernelCreateQueryParamsArgsDict(TypedDict):
     """
@@ -242,6 +1083,115 @@ class DisableBackupsQueryParamsArgs:
     @create.setter
     def create(self, value: pulumi.Input[Optional['DisableBackupsCreateQueryParamsArgs']]):
         pulumi.set(self, "create", value)
+
+
+class DropletCreateBackupPolicyArgsDict(TypedDict):
+    hour: NotRequired[pulumi.Input[Optional['DropletBackupPolicyHour']]]
+    """
+    The hour of the day that the backup window will start.
+    """
+    plan: NotRequired[pulumi.Input[Optional['DropletBackupPolicyPlan']]]
+    """
+    The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+    """
+    retention_period_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of days the backup will be retained.
+    """
+    weekday: NotRequired[pulumi.Input[Optional['DropletBackupPolicyWeekday']]]
+    """
+    The day of the week on which the backup will occur.
+    """
+    window_length_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The length of the backup window starting from `hour`.
+    """
+
+@pulumi.input_type
+class DropletCreateBackupPolicyArgs:
+    def __init__(__self__, *,
+                 hour: pulumi.Input[Optional['DropletBackupPolicyHour']] = None,
+                 plan: pulumi.Input[Optional['DropletBackupPolicyPlan']] = None,
+                 retention_period_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekday: pulumi.Input[Optional['DropletBackupPolicyWeekday']] = None,
+                 window_length_hours: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['DropletBackupPolicyHour'] hour: The hour of the day that the backup window will start.
+        :param pulumi.Input['DropletBackupPolicyPlan'] plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param pulumi.Input[_builtins.int] retention_period_days: The number of days the backup will be retained.
+        :param pulumi.Input['DropletBackupPolicyWeekday'] weekday: The day of the week on which the backup will occur.
+        :param pulumi.Input[_builtins.int] window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> pulumi.Input[Optional['DropletBackupPolicyHour']]:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @hour.setter
+    def hour(self, value: pulumi.Input[Optional['DropletBackupPolicyHour']]):
+        pulumi.set(self, "hour", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> pulumi.Input[Optional['DropletBackupPolicyPlan']]:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @plan.setter
+    def plan(self, value: pulumi.Input[Optional['DropletBackupPolicyPlan']]):
+        pulumi.set(self, "plan", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @retention_period_days.setter
+    def retention_period_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retention_period_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> pulumi.Input[Optional['DropletBackupPolicyWeekday']]:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @weekday.setter
+    def weekday(self, value: pulumi.Input[Optional['DropletBackupPolicyWeekday']]):
+        pulumi.set(self, "weekday", value)
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
+
+    @window_length_hours.setter
+    def window_length_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "window_length_hours", value)
 
 
 class DropletCreateQueryParamsArgsDict(TypedDict):
@@ -454,6 +1404,115 @@ class EnableBackupsCreateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
+class EnableBackupsPropertiesBackupPolicyArgsDict(TypedDict):
+    hour: NotRequired[pulumi.Input[Optional['DropletBackupPolicyHour']]]
+    """
+    The hour of the day that the backup window will start.
+    """
+    plan: NotRequired[pulumi.Input[Optional['DropletBackupPolicyPlan']]]
+    """
+    The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+    """
+    retention_period_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The number of days the backup will be retained.
+    """
+    weekday: NotRequired[pulumi.Input[Optional['DropletBackupPolicyWeekday']]]
+    """
+    The day of the week on which the backup will occur.
+    """
+    window_length_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The length of the backup window starting from `hour`.
+    """
+
+@pulumi.input_type
+class EnableBackupsPropertiesBackupPolicyArgs:
+    def __init__(__self__, *,
+                 hour: pulumi.Input[Optional['DropletBackupPolicyHour']] = None,
+                 plan: pulumi.Input[Optional['DropletBackupPolicyPlan']] = None,
+                 retention_period_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 weekday: pulumi.Input[Optional['DropletBackupPolicyWeekday']] = None,
+                 window_length_hours: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['DropletBackupPolicyHour'] hour: The hour of the day that the backup window will start.
+        :param pulumi.Input['DropletBackupPolicyPlan'] plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param pulumi.Input[_builtins.int] retention_period_days: The number of days the backup will be retained.
+        :param pulumi.Input['DropletBackupPolicyWeekday'] weekday: The day of the week on which the backup will occur.
+        :param pulumi.Input[_builtins.int] window_length_hours: The length of the backup window starting from `hour`.
+        """
+        if hour is not None:
+            pulumi.set(__self__, "hour", hour)
+        if plan is not None:
+            pulumi.set(__self__, "plan", plan)
+        if retention_period_days is not None:
+            pulumi.set(__self__, "retention_period_days", retention_period_days)
+        if weekday is not None:
+            pulumi.set(__self__, "weekday", weekday)
+        if window_length_hours is not None:
+            pulumi.set(__self__, "window_length_hours", window_length_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def hour(self) -> pulumi.Input[Optional['DropletBackupPolicyHour']]:
+        """
+        The hour of the day that the backup window will start.
+        """
+        return pulumi.get(self, "hour")
+
+    @hour.setter
+    def hour(self, value: pulumi.Input[Optional['DropletBackupPolicyHour']]):
+        pulumi.set(self, "hour", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def plan(self) -> pulumi.Input[Optional['DropletBackupPolicyPlan']]:
+        """
+        The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        """
+        return pulumi.get(self, "plan")
+
+    @plan.setter
+    def plan(self, value: pulumi.Input[Optional['DropletBackupPolicyPlan']]):
+        pulumi.set(self, "plan", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodDays")
+    def retention_period_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of days the backup will be retained.
+        """
+        return pulumi.get(self, "retention_period_days")
+
+    @retention_period_days.setter
+    def retention_period_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retention_period_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def weekday(self) -> pulumi.Input[Optional['DropletBackupPolicyWeekday']]:
+        """
+        The day of the week on which the backup will occur.
+        """
+        return pulumi.get(self, "weekday")
+
+    @weekday.setter
+    def weekday(self, value: pulumi.Input[Optional['DropletBackupPolicyWeekday']]):
+        pulumi.set(self, "weekday", value)
+
+    @_builtins.property
+    @pulumi.getter(name="windowLengthHours")
+    def window_length_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The length of the backup window starting from `hour`.
+        """
+        return pulumi.get(self, "window_length_hours")
+
+    @window_length_hours.setter
+    def window_length_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "window_length_hours", value)
+
+
 class EnableBackupsQueryParamsArgsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
@@ -556,6 +1615,40 @@ class EnableIpv6QueryParamsArgs:
         pulumi.set(self, "create", value)
 
 
+class GetAutoscalepoolQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GetAutoscalepoolQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class GetDropletActionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
@@ -624,6 +1717,40 @@ class GetDropletQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
+class GetDropletsBackupPolicyQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GetDropletsBackupPolicyQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict(TypedDict):
     """
     Query params for the API request.
@@ -656,6 +1783,260 @@ class GetDropletsDestroyAssociatedResourcesStatuQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+
+class ListAutoscalepoolsHistoryQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListAutoscalepoolsHistoryQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+
+class ListAutoscalepoolsMembersQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListAutoscalepoolsMembersQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
+
+
+class ListAutoscalepoolsQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    name: NotRequired[_builtins.str]
+    """
+    The name of the autoscale pool
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListAutoscalepoolsQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 name: Optional[_builtins.str] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str name: The name of the autoscale pool
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the autoscale pool
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
 
 
 class ListDropletActionsQueryParamsDict(TypedDict):
@@ -768,6 +2149,84 @@ class ListDropletsAssociatedResourcesQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+
+class ListDropletsBackupPoliciesQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    page: NotRequired[_builtins.int]
+    """
+    Which 'page' of paginated results to return.
+    """
+    per_page: NotRequired[_builtins.int]
+    """
+    Number of items returned per page
+    """
+
+@pulumi.input_type
+class ListDropletsBackupPoliciesQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 page: Optional[_builtins.int] = None,
+                 per_page: Optional[_builtins.int] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int page: Which 'page' of paginated results to return.
+        :param _builtins.int per_page: Number of items returned per page
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if page is None:
+            page = 1
+        if page is not None:
+            pulumi.set(__self__, "page", page)
+        if per_page is None:
+            per_page = 20
+        if per_page is not None:
+            pulumi.set(__self__, "per_page", per_page)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def page(self) -> Optional[_builtins.int]:
+        """
+        Which 'page' of paginated results to return.
+        """
+        return pulumi.get(self, "page")
+
+    @page.setter
+    def page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="perPage")
+    def per_page(self) -> Optional[_builtins.int]:
+        """
+        Number of items returned per page
+        """
+        return pulumi.get(self, "per_page")
+
+    @per_page.setter
+    def per_page(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "per_page", value)
 
 
 class ListDropletsBackupsQueryParamsDict(TypedDict):
@@ -1060,7 +2519,11 @@ class ListDropletsQueryParamsDict(TypedDict):
     """
     tag_name: NotRequired[_builtins.str]
     """
-    Used to filter Droplets by a specific tag. Can not be combined with `name`.
+    Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
+    """
+    type: NotRequired['ListDropletsQueryParamsType']
+    """
+    When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
     """
 
 @pulumi.input_type
@@ -1070,7 +2533,8 @@ class ListDropletsQueryParams:
                  name: Optional[_builtins.str] = None,
                  page: Optional[_builtins.int] = None,
                  per_page: Optional[_builtins.int] = None,
-                 tag_name: Optional[_builtins.str] = None):
+                 tag_name: Optional[_builtins.str] = None,
+                 type: Optional['ListDropletsQueryParamsType'] = None):
         """
         Query params for the API request.
 
@@ -1078,7 +2542,8 @@ class ListDropletsQueryParams:
         :param _builtins.str name: Used to filter list response by Droplet name returning only exact matches. It is case-insensitive and can not be combined with `tag_name`.
         :param _builtins.int page: Which 'page' of paginated results to return.
         :param _builtins.int per_page: Number of items returned per page
-        :param _builtins.str tag_name: Used to filter Droplets by a specific tag. Can not be combined with `name`.
+        :param _builtins.str tag_name: Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
+        :param 'ListDropletsQueryParamsType' type: When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1094,6 +2559,8 @@ class ListDropletsQueryParams:
             pulumi.set(__self__, "per_page", per_page)
         if tag_name is not None:
             pulumi.set(__self__, "tag_name", tag_name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
@@ -1147,13 +2614,25 @@ class ListDropletsQueryParams:
     @pulumi.getter(name="tagName")
     def tag_name(self) -> Optional[_builtins.str]:
         """
-        Used to filter Droplets by a specific tag. Can not be combined with `name`.
+        Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tag_name")
 
     @tag_name.setter
     def tag_name(self, value: Optional[_builtins.str]):
         pulumi.set(self, "tag_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional['ListDropletsQueryParamsType']:
+        """
+        When `type` is set to `gpus`, only GPU Droplets will be returned. By default, only non-GPU Droplets are returned. Can not be combined with `tag_name`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: Optional['ListDropletsQueryParamsType']):
+        pulumi.set(self, "type", value)
 
 
 class ListDropletsSnapshotsQueryParamsDict(TypedDict):
@@ -1232,6 +2711,40 @@ class ListDropletsSnapshotsQueryParams:
     @per_page.setter
     def per_page(self, value: Optional[_builtins.int]):
         pulumi.set(self, "per_page", value)
+
+
+class ListDropletsSupportedBackupPoliciesQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class ListDropletsSupportedBackupPoliciesQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
 
 
 class PasswordResetCreateQueryParamsArgsDict(TypedDict):

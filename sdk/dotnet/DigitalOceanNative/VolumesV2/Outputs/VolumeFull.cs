@@ -48,7 +48,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2.Outputs
         /// </summary>
         public readonly int? SizeGigabytes;
         /// <summary>
-        /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        /// A flat array of tag names as strings applied to the resource. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
 

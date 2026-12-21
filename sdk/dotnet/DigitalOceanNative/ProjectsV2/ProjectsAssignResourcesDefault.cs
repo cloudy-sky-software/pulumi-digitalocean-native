@@ -19,6 +19,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ProjectsV2
         [Output("queryParams")]
         public Output<Outputs.ProjectsAssignResourcesDefaultQueryParams?> QueryParams { get; private set; } = null!;
 
+        /// <summary>
+        /// All resources, including the ones added in the request, that are assigned to the project. Only resources that you are authorized to see will be returned.
+        /// </summary>
         [Output("resources")]
         public Output<ImmutableArray<Outputs.Resource>> Resources { get; private set; } = null!;
 
@@ -78,7 +81,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ProjectsV2
         private InputList<string>? _resources;
 
         /// <summary>
-        /// A list of uniform resource names (URNs) to be added to a project.
+        /// A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
         /// </summary>
         public InputList<string> Resources
         {

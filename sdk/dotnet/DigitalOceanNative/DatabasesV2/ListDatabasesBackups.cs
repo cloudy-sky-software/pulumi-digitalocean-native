@@ -67,12 +67,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [OutputType]
     public sealed class ListDatabasesBackupsResult
     {
+        /// <summary>
+        /// If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden.
+        /// **Note**: This attribute is not available for PostgreSQL and MySQL Advanced Edition clusters.
+        /// </summary>
+        public readonly string? BackupProgress;
         public readonly ImmutableArray<Outputs.Backup> Backups;
+        public readonly Outputs.ListDatabasesBackupsPropertiesScheduledBackupTimeProperties? ScheduledBackupTime;
 
         [OutputConstructor]
-        private ListDatabasesBackupsResult(ImmutableArray<Outputs.Backup> backups)
+        private ListDatabasesBackupsResult(
+            string? backupProgress,
+
+            ImmutableArray<Outputs.Backup> backups,
+
+            Outputs.ListDatabasesBackupsPropertiesScheduledBackupTimeProperties? scheduledBackupTime)
         {
+            BackupProgress = backupProgress;
             Backups = backups;
+            ScheduledBackupTime = scheduledBackupTime;
         }
     }
 }

@@ -582,7 +582,7 @@ type Snapshots struct {
 	ResourceType SnapshotsPropertiesResourceType `pulumi:"resourceType"`
 	// The billable size of the snapshot in gigabytes.
 	SizeGigabytes float64 `pulumi:"sizeGigabytes"`
-	// An array of Tags the snapshot has been tagged with.
+	// An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -635,7 +635,7 @@ func (o SnapshotsOutput) SizeGigabytes() pulumi.Float64Output {
 	return o.ApplyT(func(v Snapshots) float64 { return v.SizeGigabytes }).(pulumi.Float64Output)
 }
 
-// An array of Tags the snapshot has been tagged with.
+// An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
 func (o SnapshotsOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Snapshots) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -734,7 +734,7 @@ func (o SnapshotsPtrOutput) SizeGigabytes() pulumi.Float64PtrOutput {
 	}).(pulumi.Float64PtrOutput)
 }
 
-// An array of Tags the snapshot has been tagged with.
+// An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
 func (o SnapshotsPtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Snapshots) []string {
 		if v == nil {

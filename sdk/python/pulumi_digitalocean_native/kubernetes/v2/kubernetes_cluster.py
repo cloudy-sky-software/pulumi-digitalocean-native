@@ -25,46 +25,133 @@ class KubernetesClusterArgs:
                  node_pools: pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolArgs']]],
                  region: pulumi.Input[_builtins.str],
                  version: pulumi.Input[_builtins.str],
+                 amd_gpu_device_metrics_exporter_plugin: pulumi.Input[Optional['AmdGpuDeviceMetricsExporterPluginArgs']] = None,
+                 amd_gpu_device_plugin: pulumi.Input[Optional['AmdGpuDevicePluginArgs']] = None,
+                 amd_gpu_dra_driver: pulumi.Input[Optional['AmdGpuDraDriverArgs']] = None,
                  auto_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_autoscaler_configuration: pulumi.Input[Optional['ClusterAutoscalerConfigurationArgs']] = None,
+                 cluster_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 control_plane_firewall: pulumi.Input[Optional['ControlPlaneFirewallArgs']] = None,
+                 coredns_autoscaler: pulumi.Input[Optional['CorednsAutoscalerArgs']] = None,
+                 gpu_operator_ready: pulumi.Input[Optional[_builtins.bool]] = None,
                  ha: pulumi.Input[Optional[_builtins.bool]] = None,
+                 insights: pulumi.Input[Optional['InsightsOptIn2Args']] = None,
+                 isolated_workers: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_policy: pulumi.Input[Optional['MaintenancePolicyArgs']] = None,
+                 max_pods_per_node: pulumi.Input[Optional['MaxPodsPerNode']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nfs_csi_plugin: pulumi.Input[Optional['NfsCsiPluginArgs']] = None,
+                 nvidia_gpu_device_plugin: pulumi.Input[Optional['NvidiaGpuDevicePluginArgs']] = None,
+                 nvidia_gpu_dra_driver: pulumi.Input[Optional['NvidiaGpuDraDriverArgs']] = None,
+                 p2p_oci_registry_plugin: pulumi.Input[Optional['P2pOciRegistryPluginArgs']] = None,
                  query_params: pulumi.Input[Optional['KubernetesClusterQueryParamsArgs']] = None,
+                 rdma_shared_dev_plugin: pulumi.Input[Optional['RdmaSharedDevPluginArgs']] = None,
+                 routing_agent: pulumi.Input[Optional['RoutingAgentArgs']] = None,
+                 service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 sso: pulumi.Input[Optional['SsoArgs']] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None):
+                 vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 worker_subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a KubernetesCluster resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolArgs']]] node_pools: An object specifying the details of the worker nodes available to the Kubernetes cluster.
         :param pulumi.Input[_builtins.str] region: The slug identifier for the region where the Kubernetes cluster is located.
         :param pulumi.Input[_builtins.str] version: The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+        :param pulumi.Input['AmdGpuDeviceMetricsExporterPluginArgs'] amd_gpu_device_metrics_exporter_plugin: An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+        :param pulumi.Input['AmdGpuDevicePluginArgs'] amd_gpu_device_plugin: An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+        :param pulumi.Input['AmdGpuDraDriverArgs'] amd_gpu_dra_driver: An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
         :param pulumi.Input[_builtins.bool] auto_upgrade: A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
-        :param pulumi.Input[_builtins.bool] ha: A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+        :param pulumi.Input['ClusterAutoscalerConfigurationArgs'] cluster_autoscaler_configuration: An object specifying custom cluster autoscaler configuration.
+        :param pulumi.Input[_builtins.str] cluster_subnet: The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+        :param pulumi.Input['ControlPlaneFirewallArgs'] control_plane_firewall: An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+        :param pulumi.Input['CorednsAutoscalerArgs'] coredns_autoscaler: An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+        :param pulumi.Input[_builtins.bool] gpu_operator_ready: A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+        :param pulumi.Input[_builtins.bool] ha: A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+        :param pulumi.Input['InsightsOptIn2Args'] insights: An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+        :param pulumi.Input[_builtins.bool] isolated_workers: A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
         :param pulumi.Input['MaintenancePolicyArgs'] maintenance_policy: An object specifying the maintenance window policy for the Kubernetes cluster.
+        :param pulumi.Input['MaxPodsPerNode'] max_pods_per_node: The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
         :param pulumi.Input[_builtins.str] name: A human-readable name for a Kubernetes cluster.
+        :param pulumi.Input['NfsCsiPluginArgs'] nfs_csi_plugin: An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+        :param pulumi.Input['NvidiaGpuDevicePluginArgs'] nvidia_gpu_device_plugin: An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+        :param pulumi.Input['NvidiaGpuDraDriverArgs'] nvidia_gpu_dra_driver: An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+        :param pulumi.Input['P2pOciRegistryPluginArgs'] p2p_oci_registry_plugin: An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
         :param pulumi.Input['KubernetesClusterQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
+        :param pulumi.Input['RdmaSharedDevPluginArgs'] rdma_shared_dev_plugin: An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+        :param pulumi.Input['RoutingAgentArgs'] routing_agent: An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+        :param pulumi.Input[_builtins.str] service_subnet: The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+        :param pulumi.Input['SsoArgs'] sso: An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
         :param pulumi.Input[_builtins.bool] surge_upgrade: A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
-        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
+        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
+        :param pulumi.Input[_builtins.str] worker_subnet_uuid: The UUID of the VPC subnet to attach worker nodes to. When omitted on
+               create, the default subnet for the VPC is used. This value cannot be changed
+               after the cluster is created.
+               
+               `vpc_uuid` must also be set.
+               <br><br>Requires `vpc:read` scope.
         """
         pulumi.set(__self__, "node_pools", node_pools)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "version", version)
+        if amd_gpu_device_metrics_exporter_plugin is not None:
+            pulumi.set(__self__, "amd_gpu_device_metrics_exporter_plugin", amd_gpu_device_metrics_exporter_plugin)
+        if amd_gpu_device_plugin is not None:
+            pulumi.set(__self__, "amd_gpu_device_plugin", amd_gpu_device_plugin)
+        if amd_gpu_dra_driver is not None:
+            pulumi.set(__self__, "amd_gpu_dra_driver", amd_gpu_dra_driver)
         if auto_upgrade is None:
             auto_upgrade = False
         if auto_upgrade is not None:
             pulumi.set(__self__, "auto_upgrade", auto_upgrade)
-        if ha is None:
-            ha = False
+        if cluster_autoscaler_configuration is not None:
+            pulumi.set(__self__, "cluster_autoscaler_configuration", cluster_autoscaler_configuration)
+        if cluster_subnet is not None:
+            pulumi.set(__self__, "cluster_subnet", cluster_subnet)
+        if control_plane_firewall is not None:
+            pulumi.set(__self__, "control_plane_firewall", control_plane_firewall)
+        if coredns_autoscaler is not None:
+            pulumi.set(__self__, "coredns_autoscaler", coredns_autoscaler)
+        if gpu_operator_ready is None:
+            gpu_operator_ready = False
+        if gpu_operator_ready is not None:
+            pulumi.set(__self__, "gpu_operator_ready", gpu_operator_ready)
         if ha is not None:
             pulumi.set(__self__, "ha", ha)
+        if insights is not None:
+            pulumi.set(__self__, "insights", insights)
+        if isolated_workers is None:
+            isolated_workers = False
+        if isolated_workers is not None:
+            pulumi.set(__self__, "isolated_workers", isolated_workers)
         if maintenance_policy is not None:
             pulumi.set(__self__, "maintenance_policy", maintenance_policy)
+        if max_pods_per_node is None:
+            max_pods_per_node = 110
+        if max_pods_per_node is not None:
+            pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if nfs_csi_plugin is not None:
+            pulumi.set(__self__, "nfs_csi_plugin", nfs_csi_plugin)
+        if nvidia_gpu_device_plugin is not None:
+            pulumi.set(__self__, "nvidia_gpu_device_plugin", nvidia_gpu_device_plugin)
+        if nvidia_gpu_dra_driver is not None:
+            pulumi.set(__self__, "nvidia_gpu_dra_driver", nvidia_gpu_dra_driver)
+        if p2p_oci_registry_plugin is not None:
+            pulumi.set(__self__, "p2p_oci_registry_plugin", p2p_oci_registry_plugin)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
+        if rdma_shared_dev_plugin is not None:
+            pulumi.set(__self__, "rdma_shared_dev_plugin", rdma_shared_dev_plugin)
+        if routing_agent is not None:
+            pulumi.set(__self__, "routing_agent", routing_agent)
+        if service_subnet is not None:
+            pulumi.set(__self__, "service_subnet", service_subnet)
+        if sso is not None:
+            pulumi.set(__self__, "sso", sso)
         if surge_upgrade is None:
             surge_upgrade = False
         if surge_upgrade is not None:
@@ -73,6 +160,8 @@ class KubernetesClusterArgs:
             pulumi.set(__self__, "tags", tags)
         if vpc_uuid is not None:
             pulumi.set(__self__, "vpc_uuid", vpc_uuid)
+        if worker_subnet_uuid is not None:
+            pulumi.set(__self__, "worker_subnet_uuid", worker_subnet_uuid)
 
     @_builtins.property
     @pulumi.getter(name="nodePools")
@@ -111,6 +200,42 @@ class KubernetesClusterArgs:
         pulumi.set(self, "version", value)
 
     @_builtins.property
+    @pulumi.getter(name="amdGpuDeviceMetricsExporterPlugin")
+    def amd_gpu_device_metrics_exporter_plugin(self) -> pulumi.Input[Optional['AmdGpuDeviceMetricsExporterPluginArgs']]:
+        """
+        An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+        """
+        return pulumi.get(self, "amd_gpu_device_metrics_exporter_plugin")
+
+    @amd_gpu_device_metrics_exporter_plugin.setter
+    def amd_gpu_device_metrics_exporter_plugin(self, value: pulumi.Input[Optional['AmdGpuDeviceMetricsExporterPluginArgs']]):
+        pulumi.set(self, "amd_gpu_device_metrics_exporter_plugin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="amdGpuDevicePlugin")
+    def amd_gpu_device_plugin(self) -> pulumi.Input[Optional['AmdGpuDevicePluginArgs']]:
+        """
+        An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+        """
+        return pulumi.get(self, "amd_gpu_device_plugin")
+
+    @amd_gpu_device_plugin.setter
+    def amd_gpu_device_plugin(self, value: pulumi.Input[Optional['AmdGpuDevicePluginArgs']]):
+        pulumi.set(self, "amd_gpu_device_plugin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="amdGpuDraDriver")
+    def amd_gpu_dra_driver(self) -> pulumi.Input[Optional['AmdGpuDraDriverArgs']]:
+        """
+        An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+        """
+        return pulumi.get(self, "amd_gpu_dra_driver")
+
+    @amd_gpu_dra_driver.setter
+    def amd_gpu_dra_driver(self, value: pulumi.Input[Optional['AmdGpuDraDriverArgs']]):
+        pulumi.set(self, "amd_gpu_dra_driver", value)
+
+    @_builtins.property
     @pulumi.getter(name="autoUpgrade")
     def auto_upgrade(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -123,16 +248,100 @@ class KubernetesClusterArgs:
         pulumi.set(self, "auto_upgrade", value)
 
     @_builtins.property
+    @pulumi.getter(name="clusterAutoscalerConfiguration")
+    def cluster_autoscaler_configuration(self) -> pulumi.Input[Optional['ClusterAutoscalerConfigurationArgs']]:
+        """
+        An object specifying custom cluster autoscaler configuration.
+        """
+        return pulumi.get(self, "cluster_autoscaler_configuration")
+
+    @cluster_autoscaler_configuration.setter
+    def cluster_autoscaler_configuration(self, value: pulumi.Input[Optional['ClusterAutoscalerConfigurationArgs']]):
+        pulumi.set(self, "cluster_autoscaler_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterSubnet")
+    def cluster_subnet(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+        """
+        return pulumi.get(self, "cluster_subnet")
+
+    @cluster_subnet.setter
+    def cluster_subnet(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cluster_subnet", value)
+
+    @_builtins.property
+    @pulumi.getter(name="controlPlaneFirewall")
+    def control_plane_firewall(self) -> pulumi.Input[Optional['ControlPlaneFirewallArgs']]:
+        """
+        An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+        """
+        return pulumi.get(self, "control_plane_firewall")
+
+    @control_plane_firewall.setter
+    def control_plane_firewall(self, value: pulumi.Input[Optional['ControlPlaneFirewallArgs']]):
+        pulumi.set(self, "control_plane_firewall", value)
+
+    @_builtins.property
+    @pulumi.getter(name="corednsAutoscaler")
+    def coredns_autoscaler(self) -> pulumi.Input[Optional['CorednsAutoscalerArgs']]:
+        """
+        An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "coredns_autoscaler")
+
+    @coredns_autoscaler.setter
+    def coredns_autoscaler(self, value: pulumi.Input[Optional['CorednsAutoscalerArgs']]):
+        pulumi.set(self, "coredns_autoscaler", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuOperatorReady")
+    def gpu_operator_ready(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+        """
+        return pulumi.get(self, "gpu_operator_ready")
+
+    @gpu_operator_ready.setter
+    def gpu_operator_ready(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "gpu_operator_ready", value)
+
+    @_builtins.property
     @pulumi.getter
     def ha(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+        A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
         """
         return pulumi.get(self, "ha")
 
     @ha.setter
     def ha(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ha", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Input[Optional['InsightsOptIn2Args']]:
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+        """
+        return pulumi.get(self, "insights")
+
+    @insights.setter
+    def insights(self, value: pulumi.Input[Optional['InsightsOptIn2Args']]):
+        pulumi.set(self, "insights", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isolatedWorkers")
+    def isolated_workers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+        """
+        return pulumi.get(self, "isolated_workers")
+
+    @isolated_workers.setter
+    def isolated_workers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "isolated_workers", value)
 
     @_builtins.property
     @pulumi.getter(name="maintenancePolicy")
@@ -147,6 +356,18 @@ class KubernetesClusterArgs:
         pulumi.set(self, "maintenance_policy", value)
 
     @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> pulumi.Input[Optional['MaxPodsPerNode']]:
+        """
+        The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @max_pods_per_node.setter
+    def max_pods_per_node(self, value: pulumi.Input[Optional['MaxPodsPerNode']]):
+        pulumi.set(self, "max_pods_per_node", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -159,6 +380,54 @@ class KubernetesClusterArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="nfsCsiPlugin")
+    def nfs_csi_plugin(self) -> pulumi.Input[Optional['NfsCsiPluginArgs']]:
+        """
+        An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "nfs_csi_plugin")
+
+    @nfs_csi_plugin.setter
+    def nfs_csi_plugin(self, value: pulumi.Input[Optional['NfsCsiPluginArgs']]):
+        pulumi.set(self, "nfs_csi_plugin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nvidiaGpuDevicePlugin")
+    def nvidia_gpu_device_plugin(self) -> pulumi.Input[Optional['NvidiaGpuDevicePluginArgs']]:
+        """
+        An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+        """
+        return pulumi.get(self, "nvidia_gpu_device_plugin")
+
+    @nvidia_gpu_device_plugin.setter
+    def nvidia_gpu_device_plugin(self, value: pulumi.Input[Optional['NvidiaGpuDevicePluginArgs']]):
+        pulumi.set(self, "nvidia_gpu_device_plugin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nvidiaGpuDraDriver")
+    def nvidia_gpu_dra_driver(self) -> pulumi.Input[Optional['NvidiaGpuDraDriverArgs']]:
+        """
+        An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+        """
+        return pulumi.get(self, "nvidia_gpu_dra_driver")
+
+    @nvidia_gpu_dra_driver.setter
+    def nvidia_gpu_dra_driver(self, value: pulumi.Input[Optional['NvidiaGpuDraDriverArgs']]):
+        pulumi.set(self, "nvidia_gpu_dra_driver", value)
+
+    @_builtins.property
+    @pulumi.getter(name="p2pOciRegistryPlugin")
+    def p2p_oci_registry_plugin(self) -> pulumi.Input[Optional['P2pOciRegistryPluginArgs']]:
+        """
+        An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "p2p_oci_registry_plugin")
+
+    @p2p_oci_registry_plugin.setter
+    def p2p_oci_registry_plugin(self, value: pulumi.Input[Optional['P2pOciRegistryPluginArgs']]):
+        pulumi.set(self, "p2p_oci_registry_plugin", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Input[Optional['KubernetesClusterQueryParamsArgs']]:
         """
@@ -169,6 +438,54 @@ class KubernetesClusterArgs:
     @query_params.setter
     def query_params(self, value: pulumi.Input[Optional['KubernetesClusterQueryParamsArgs']]):
         pulumi.set(self, "query_params", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rdmaSharedDevPlugin")
+    def rdma_shared_dev_plugin(self) -> pulumi.Input[Optional['RdmaSharedDevPluginArgs']]:
+        """
+        An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+        """
+        return pulumi.get(self, "rdma_shared_dev_plugin")
+
+    @rdma_shared_dev_plugin.setter
+    def rdma_shared_dev_plugin(self, value: pulumi.Input[Optional['RdmaSharedDevPluginArgs']]):
+        pulumi.set(self, "rdma_shared_dev_plugin", value)
+
+    @_builtins.property
+    @pulumi.getter(name="routingAgent")
+    def routing_agent(self) -> pulumi.Input[Optional['RoutingAgentArgs']]:
+        """
+        An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "routing_agent")
+
+    @routing_agent.setter
+    def routing_agent(self, value: pulumi.Input[Optional['RoutingAgentArgs']]):
+        pulumi.set(self, "routing_agent", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceSubnet")
+    def service_subnet(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+        """
+        return pulumi.get(self, "service_subnet")
+
+    @service_subnet.setter
+    def service_subnet(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "service_subnet", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sso(self) -> pulumi.Input[Optional['SsoArgs']]:
+        """
+        An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "sso")
+
+    @sso.setter
+    def sso(self, value: pulumi.Input[Optional['SsoArgs']]):
+        pulumi.set(self, "sso", value)
 
     @_builtins.property
     @pulumi.getter(name="surgeUpgrade")
@@ -186,7 +503,7 @@ class KubernetesClusterArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+        An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
         """
         return pulumi.get(self, "tags")
 
@@ -198,13 +515,30 @@ class KubernetesClusterArgs:
     @pulumi.getter(name="vpcUuid")
     def vpc_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+        A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "vpc_uuid")
 
     @vpc_uuid.setter
     def vpc_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vpc_uuid", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workerSubnetUuid")
+    def worker_subnet_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The UUID of the VPC subnet to attach worker nodes to. When omitted on
+        create, the default subnet for the VPC is used. This value cannot be changed
+        after the cluster is created.
+
+        `vpc_uuid` must also be set.
+        <br><br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "worker_subnet_uuid")
+
+    @worker_subnet_uuid.setter
+    def worker_subnet_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "worker_subnet_uuid", value)
 
 
 @pulumi.type_token("digitalocean-native:kubernetes/v2:KubernetesCluster")
@@ -213,34 +547,79 @@ class KubernetesCluster(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 amd_gpu_device_metrics_exporter_plugin: pulumi.Input[Optional[Union['AmdGpuDeviceMetricsExporterPluginArgs', 'AmdGpuDeviceMetricsExporterPluginArgsDict', 'outputs.AmdGpuDeviceMetricsExporterPlugin']]] = None,
+                 amd_gpu_device_plugin: pulumi.Input[Optional[Union['AmdGpuDevicePluginArgs', 'AmdGpuDevicePluginArgsDict', 'outputs.AmdGpuDevicePlugin']]] = None,
+                 amd_gpu_dra_driver: pulumi.Input[Optional[Union['AmdGpuDraDriverArgs', 'AmdGpuDraDriverArgsDict', 'outputs.AmdGpuDraDriver']]] = None,
                  auto_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_autoscaler_configuration: pulumi.Input[Optional[Union['ClusterAutoscalerConfigurationArgs', 'ClusterAutoscalerConfigurationArgsDict', 'outputs.ClusterAutoscalerConfiguration']]] = None,
+                 cluster_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 control_plane_firewall: pulumi.Input[Optional[Union['ControlPlaneFirewallArgs', 'ControlPlaneFirewallArgsDict', 'outputs.ControlPlaneFirewall']]] = None,
+                 coredns_autoscaler: pulumi.Input[Optional[Union['CorednsAutoscalerArgs', 'CorednsAutoscalerArgsDict', 'outputs.CorednsAutoscaler']]] = None,
+                 gpu_operator_ready: pulumi.Input[Optional[_builtins.bool]] = None,
                  ha: pulumi.Input[Optional[_builtins.bool]] = None,
+                 insights: pulumi.Input[Optional[Union['InsightsOptIn2Args', 'InsightsOptIn2ArgsDict', 'outputs.InsightsOptIn2']]] = None,
+                 isolated_workers: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_policy: pulumi.Input[Optional[Union['MaintenancePolicyArgs', 'MaintenancePolicyArgsDict', 'outputs.MaintenancePolicy']]] = None,
+                 max_pods_per_node: pulumi.Input[Optional['MaxPodsPerNode']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nfs_csi_plugin: pulumi.Input[Optional[Union['NfsCsiPluginArgs', 'NfsCsiPluginArgsDict', 'outputs.NfsCsiPlugin']]] = None,
                  node_pools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolArgs', 'KubernetesNodePoolArgsDict', 'outputs.KubernetesNodePool']]]]] = None,
+                 nvidia_gpu_device_plugin: pulumi.Input[Optional[Union['NvidiaGpuDevicePluginArgs', 'NvidiaGpuDevicePluginArgsDict', 'outputs.NvidiaGpuDevicePlugin']]] = None,
+                 nvidia_gpu_dra_driver: pulumi.Input[Optional[Union['NvidiaGpuDraDriverArgs', 'NvidiaGpuDraDriverArgsDict', 'outputs.NvidiaGpuDraDriver']]] = None,
+                 p2p_oci_registry_plugin: pulumi.Input[Optional[Union['P2pOciRegistryPluginArgs', 'P2pOciRegistryPluginArgsDict', 'outputs.P2pOciRegistryPlugin']]] = None,
                  query_params: pulumi.Input[Optional[Union['KubernetesClusterQueryParamsArgs', 'KubernetesClusterQueryParamsArgsDict', 'outputs.KubernetesClusterQueryParams']]] = None,
+                 rdma_shared_dev_plugin: pulumi.Input[Optional[Union['RdmaSharedDevPluginArgs', 'RdmaSharedDevPluginArgsDict', 'outputs.RdmaSharedDevPlugin']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 routing_agent: pulumi.Input[Optional[Union['RoutingAgentArgs', 'RoutingAgentArgsDict', 'outputs.RoutingAgent']]] = None,
+                 service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 sso: pulumi.Input[Optional[Union['SsoArgs', 'SsoArgsDict', 'outputs.Sso']]] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 worker_subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Create a KubernetesCluster resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['AmdGpuDeviceMetricsExporterPluginArgs', 'AmdGpuDeviceMetricsExporterPluginArgsDict', 'outputs.AmdGpuDeviceMetricsExporterPlugin']] amd_gpu_device_metrics_exporter_plugin: An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+        :param pulumi.Input[Union['AmdGpuDevicePluginArgs', 'AmdGpuDevicePluginArgsDict', 'outputs.AmdGpuDevicePlugin']] amd_gpu_device_plugin: An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+        :param pulumi.Input[Union['AmdGpuDraDriverArgs', 'AmdGpuDraDriverArgsDict', 'outputs.AmdGpuDraDriver']] amd_gpu_dra_driver: An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
         :param pulumi.Input[_builtins.bool] auto_upgrade: A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
-        :param pulumi.Input[_builtins.bool] ha: A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+        :param pulumi.Input[Union['ClusterAutoscalerConfigurationArgs', 'ClusterAutoscalerConfigurationArgsDict', 'outputs.ClusterAutoscalerConfiguration']] cluster_autoscaler_configuration: An object specifying custom cluster autoscaler configuration.
+        :param pulumi.Input[_builtins.str] cluster_subnet: The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+        :param pulumi.Input[Union['ControlPlaneFirewallArgs', 'ControlPlaneFirewallArgsDict', 'outputs.ControlPlaneFirewall']] control_plane_firewall: An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+        :param pulumi.Input[Union['CorednsAutoscalerArgs', 'CorednsAutoscalerArgsDict', 'outputs.CorednsAutoscaler']] coredns_autoscaler: An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+        :param pulumi.Input[_builtins.bool] gpu_operator_ready: A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+        :param pulumi.Input[_builtins.bool] ha: A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+        :param pulumi.Input[Union['InsightsOptIn2Args', 'InsightsOptIn2ArgsDict', 'outputs.InsightsOptIn2']] insights: An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+        :param pulumi.Input[_builtins.bool] isolated_workers: A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
         :param pulumi.Input[Union['MaintenancePolicyArgs', 'MaintenancePolicyArgsDict', 'outputs.MaintenancePolicy']] maintenance_policy: An object specifying the maintenance window policy for the Kubernetes cluster.
+        :param pulumi.Input['MaxPodsPerNode'] max_pods_per_node: The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
         :param pulumi.Input[_builtins.str] name: A human-readable name for a Kubernetes cluster.
+        :param pulumi.Input[Union['NfsCsiPluginArgs', 'NfsCsiPluginArgsDict', 'outputs.NfsCsiPlugin']] nfs_csi_plugin: An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolArgs', 'KubernetesNodePoolArgsDict', 'outputs.KubernetesNodePool']]]] node_pools: An object specifying the details of the worker nodes available to the Kubernetes cluster.
+        :param pulumi.Input[Union['NvidiaGpuDevicePluginArgs', 'NvidiaGpuDevicePluginArgsDict', 'outputs.NvidiaGpuDevicePlugin']] nvidia_gpu_device_plugin: An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+        :param pulumi.Input[Union['NvidiaGpuDraDriverArgs', 'NvidiaGpuDraDriverArgsDict', 'outputs.NvidiaGpuDraDriver']] nvidia_gpu_dra_driver: An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+        :param pulumi.Input[Union['P2pOciRegistryPluginArgs', 'P2pOciRegistryPluginArgsDict', 'outputs.P2pOciRegistryPlugin']] p2p_oci_registry_plugin: An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
         :param pulumi.Input[Union['KubernetesClusterQueryParamsArgs', 'KubernetesClusterQueryParamsArgsDict', 'outputs.KubernetesClusterQueryParams']] query_params: Query params to send with the API requests for this resource.
+        :param pulumi.Input[Union['RdmaSharedDevPluginArgs', 'RdmaSharedDevPluginArgsDict', 'outputs.RdmaSharedDevPlugin']] rdma_shared_dev_plugin: An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
         :param pulumi.Input[_builtins.str] region: The slug identifier for the region where the Kubernetes cluster is located.
+        :param pulumi.Input[Union['RoutingAgentArgs', 'RoutingAgentArgsDict', 'outputs.RoutingAgent']] routing_agent: An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+        :param pulumi.Input[_builtins.str] service_subnet: The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+        :param pulumi.Input[Union['SsoArgs', 'SsoArgsDict', 'outputs.Sso']] sso: An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
         :param pulumi.Input[_builtins.bool] surge_upgrade: A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
         :param pulumi.Input[_builtins.str] version: The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
-        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
+        :param pulumi.Input[_builtins.str] worker_subnet_uuid: The UUID of the VPC subnet to attach worker nodes to. When omitted on
+               create, the default subnet for the VPC is used. This value cannot be changed
+               after the cluster is created.
+               
+               `vpc_uuid` must also be set.
+               <br><br>Requires `vpc:read` scope.
         """
         ...
     @overload
@@ -266,17 +645,37 @@ class KubernetesCluster(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 amd_gpu_device_metrics_exporter_plugin: pulumi.Input[Optional[Union['AmdGpuDeviceMetricsExporterPluginArgs', 'AmdGpuDeviceMetricsExporterPluginArgsDict', 'outputs.AmdGpuDeviceMetricsExporterPlugin']]] = None,
+                 amd_gpu_device_plugin: pulumi.Input[Optional[Union['AmdGpuDevicePluginArgs', 'AmdGpuDevicePluginArgsDict', 'outputs.AmdGpuDevicePlugin']]] = None,
+                 amd_gpu_dra_driver: pulumi.Input[Optional[Union['AmdGpuDraDriverArgs', 'AmdGpuDraDriverArgsDict', 'outputs.AmdGpuDraDriver']]] = None,
                  auto_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_autoscaler_configuration: pulumi.Input[Optional[Union['ClusterAutoscalerConfigurationArgs', 'ClusterAutoscalerConfigurationArgsDict', 'outputs.ClusterAutoscalerConfiguration']]] = None,
+                 cluster_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 control_plane_firewall: pulumi.Input[Optional[Union['ControlPlaneFirewallArgs', 'ControlPlaneFirewallArgsDict', 'outputs.ControlPlaneFirewall']]] = None,
+                 coredns_autoscaler: pulumi.Input[Optional[Union['CorednsAutoscalerArgs', 'CorednsAutoscalerArgsDict', 'outputs.CorednsAutoscaler']]] = None,
+                 gpu_operator_ready: pulumi.Input[Optional[_builtins.bool]] = None,
                  ha: pulumi.Input[Optional[_builtins.bool]] = None,
+                 insights: pulumi.Input[Optional[Union['InsightsOptIn2Args', 'InsightsOptIn2ArgsDict', 'outputs.InsightsOptIn2']]] = None,
+                 isolated_workers: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_policy: pulumi.Input[Optional[Union['MaintenancePolicyArgs', 'MaintenancePolicyArgsDict', 'outputs.MaintenancePolicy']]] = None,
+                 max_pods_per_node: pulumi.Input[Optional['MaxPodsPerNode']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 nfs_csi_plugin: pulumi.Input[Optional[Union['NfsCsiPluginArgs', 'NfsCsiPluginArgsDict', 'outputs.NfsCsiPlugin']]] = None,
                  node_pools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolArgs', 'KubernetesNodePoolArgsDict', 'outputs.KubernetesNodePool']]]]] = None,
+                 nvidia_gpu_device_plugin: pulumi.Input[Optional[Union['NvidiaGpuDevicePluginArgs', 'NvidiaGpuDevicePluginArgsDict', 'outputs.NvidiaGpuDevicePlugin']]] = None,
+                 nvidia_gpu_dra_driver: pulumi.Input[Optional[Union['NvidiaGpuDraDriverArgs', 'NvidiaGpuDraDriverArgsDict', 'outputs.NvidiaGpuDraDriver']]] = None,
+                 p2p_oci_registry_plugin: pulumi.Input[Optional[Union['P2pOciRegistryPluginArgs', 'P2pOciRegistryPluginArgsDict', 'outputs.P2pOciRegistryPlugin']]] = None,
                  query_params: pulumi.Input[Optional[Union['KubernetesClusterQueryParamsArgs', 'KubernetesClusterQueryParamsArgsDict', 'outputs.KubernetesClusterQueryParams']]] = None,
+                 rdma_shared_dev_plugin: pulumi.Input[Optional[Union['RdmaSharedDevPluginArgs', 'RdmaSharedDevPluginArgsDict', 'outputs.RdmaSharedDevPlugin']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
+                 routing_agent: pulumi.Input[Optional[Union['RoutingAgentArgs', 'RoutingAgentArgsDict', 'outputs.RoutingAgent']]] = None,
+                 service_subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 sso: pulumi.Input[Optional[Union['SsoArgs', 'SsoArgsDict', 'outputs.Sso']]] = None,
                  surge_upgrade: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 worker_subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -286,21 +685,44 @@ class KubernetesCluster(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = KubernetesClusterArgs.__new__(KubernetesClusterArgs)
 
+            __props__.__dict__["amd_gpu_device_metrics_exporter_plugin"] = amd_gpu_device_metrics_exporter_plugin
+            __props__.__dict__["amd_gpu_device_plugin"] = amd_gpu_device_plugin
+            __props__.__dict__["amd_gpu_dra_driver"] = amd_gpu_dra_driver
             if auto_upgrade is None:
                 auto_upgrade = False
             __props__.__dict__["auto_upgrade"] = auto_upgrade
-            if ha is None:
-                ha = False
+            __props__.__dict__["cluster_autoscaler_configuration"] = cluster_autoscaler_configuration
+            __props__.__dict__["cluster_subnet"] = cluster_subnet
+            __props__.__dict__["control_plane_firewall"] = control_plane_firewall
+            __props__.__dict__["coredns_autoscaler"] = coredns_autoscaler
+            if gpu_operator_ready is None:
+                gpu_operator_ready = False
+            __props__.__dict__["gpu_operator_ready"] = gpu_operator_ready
             __props__.__dict__["ha"] = ha
+            __props__.__dict__["insights"] = insights
+            if isolated_workers is None:
+                isolated_workers = False
+            __props__.__dict__["isolated_workers"] = isolated_workers
             __props__.__dict__["maintenance_policy"] = maintenance_policy
+            if max_pods_per_node is None:
+                max_pods_per_node = 110
+            __props__.__dict__["max_pods_per_node"] = max_pods_per_node
             __props__.__dict__["name"] = name
+            __props__.__dict__["nfs_csi_plugin"] = nfs_csi_plugin
             if node_pools is None and not opts.urn:
                 raise TypeError("Missing required property 'node_pools'")
             __props__.__dict__["node_pools"] = node_pools
+            __props__.__dict__["nvidia_gpu_device_plugin"] = nvidia_gpu_device_plugin
+            __props__.__dict__["nvidia_gpu_dra_driver"] = nvidia_gpu_dra_driver
+            __props__.__dict__["p2p_oci_registry_plugin"] = p2p_oci_registry_plugin
             __props__.__dict__["query_params"] = query_params
+            __props__.__dict__["rdma_shared_dev_plugin"] = rdma_shared_dev_plugin
             if region is None and not opts.urn:
                 raise TypeError("Missing required property 'region'")
             __props__.__dict__["region"] = region
+            __props__.__dict__["routing_agent"] = routing_agent
+            __props__.__dict__["service_subnet"] = service_subnet
+            __props__.__dict__["sso"] = sso
             if surge_upgrade is None:
                 surge_upgrade = False
             __props__.__dict__["surge_upgrade"] = surge_upgrade
@@ -309,13 +731,12 @@ class KubernetesCluster(pulumi.CustomResource):
                 raise TypeError("Missing required property 'version'")
             __props__.__dict__["version"] = version
             __props__.__dict__["vpc_uuid"] = vpc_uuid
-            __props__.__dict__["cluster_subnet"] = None
+            __props__.__dict__["worker_subnet_uuid"] = worker_subnet_uuid
             __props__.__dict__["created_at"] = None
             __props__.__dict__["endpoint"] = None
             __props__.__dict__["ipv4"] = None
             __props__.__dict__["kubernetes_cluster"] = None
             __props__.__dict__["registry_enabled"] = None
-            __props__.__dict__["service_subnet"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
         super(KubernetesCluster, __self__).__init__(
@@ -340,26 +761,44 @@ class KubernetesCluster(pulumi.CustomResource):
 
         __props__ = KubernetesClusterArgs.__new__(KubernetesClusterArgs)
 
+        __props__.__dict__["amd_gpu_device_metrics_exporter_plugin"] = None
+        __props__.__dict__["amd_gpu_device_plugin"] = None
+        __props__.__dict__["amd_gpu_dra_driver"] = None
         __props__.__dict__["auto_upgrade"] = None
+        __props__.__dict__["cluster_autoscaler_configuration"] = None
         __props__.__dict__["cluster_subnet"] = None
+        __props__.__dict__["control_plane_firewall"] = None
+        __props__.__dict__["coredns_autoscaler"] = None
         __props__.__dict__["created_at"] = None
         __props__.__dict__["endpoint"] = None
+        __props__.__dict__["gpu_operator_ready"] = None
         __props__.__dict__["ha"] = None
+        __props__.__dict__["insights"] = None
         __props__.__dict__["ipv4"] = None
+        __props__.__dict__["isolated_workers"] = None
         __props__.__dict__["kubernetes_cluster"] = None
         __props__.__dict__["maintenance_policy"] = None
+        __props__.__dict__["max_pods_per_node"] = None
         __props__.__dict__["name"] = None
+        __props__.__dict__["nfs_csi_plugin"] = None
         __props__.__dict__["node_pools"] = None
+        __props__.__dict__["nvidia_gpu_device_plugin"] = None
+        __props__.__dict__["nvidia_gpu_dra_driver"] = None
+        __props__.__dict__["p2p_oci_registry_plugin"] = None
         __props__.__dict__["query_params"] = None
+        __props__.__dict__["rdma_shared_dev_plugin"] = None
         __props__.__dict__["region"] = None
         __props__.__dict__["registry_enabled"] = None
+        __props__.__dict__["routing_agent"] = None
         __props__.__dict__["service_subnet"] = None
+        __props__.__dict__["sso"] = None
         __props__.__dict__["status"] = None
         __props__.__dict__["surge_upgrade"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["updated_at"] = None
         __props__.__dict__["version"] = None
         __props__.__dict__["vpc_uuid"] = None
+        __props__.__dict__["worker_subnet_uuid"] = None
         return KubernetesCluster(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -367,6 +806,30 @@ class KubernetesCluster(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'digitalocean-native:kubernetes/v2:KubernetesCluster', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="amdGpuDeviceMetricsExporterPlugin")
+    def amd_gpu_device_metrics_exporter_plugin(self) -> pulumi.Output[Optional['outputs.AmdGpuDeviceMetricsExporterPlugin']]:
+        """
+        An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+        """
+        return pulumi.get(self, "amd_gpu_device_metrics_exporter_plugin")
+
+    @_builtins.property
+    @pulumi.getter(name="amdGpuDevicePlugin")
+    def amd_gpu_device_plugin(self) -> pulumi.Output[Optional['outputs.AmdGpuDevicePlugin']]:
+        """
+        An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+        """
+        return pulumi.get(self, "amd_gpu_device_plugin")
+
+    @_builtins.property
+    @pulumi.getter(name="amdGpuDraDriver")
+    def amd_gpu_dra_driver(self) -> pulumi.Output[Optional['outputs.AmdGpuDraDriver']]:
+        """
+        An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+        """
+        return pulumi.get(self, "amd_gpu_dra_driver")
 
     @_builtins.property
     @pulumi.getter(name="autoUpgrade")
@@ -377,12 +840,36 @@ class KubernetesCluster(pulumi.CustomResource):
         return pulumi.get(self, "auto_upgrade")
 
     @_builtins.property
+    @pulumi.getter(name="clusterAutoscalerConfiguration")
+    def cluster_autoscaler_configuration(self) -> pulumi.Output[Optional['outputs.ClusterAutoscalerConfiguration']]:
+        """
+        An object specifying custom cluster autoscaler configuration.
+        """
+        return pulumi.get(self, "cluster_autoscaler_configuration")
+
+    @_builtins.property
     @pulumi.getter(name="clusterSubnet")
     def cluster_subnet(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+        The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
         """
         return pulumi.get(self, "cluster_subnet")
+
+    @_builtins.property
+    @pulumi.getter(name="controlPlaneFirewall")
+    def control_plane_firewall(self) -> pulumi.Output[Optional['outputs.ControlPlaneFirewall']]:
+        """
+        An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+        """
+        return pulumi.get(self, "control_plane_firewall")
+
+    @_builtins.property
+    @pulumi.getter(name="corednsAutoscaler")
+    def coredns_autoscaler(self) -> pulumi.Output[Optional['outputs.CorednsAutoscaler']]:
+        """
+        An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "coredns_autoscaler")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -401,12 +888,28 @@ class KubernetesCluster(pulumi.CustomResource):
         return pulumi.get(self, "endpoint")
 
     @_builtins.property
+    @pulumi.getter(name="gpuOperatorReady")
+    def gpu_operator_ready(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+        """
+        return pulumi.get(self, "gpu_operator_ready")
+
+    @_builtins.property
     @pulumi.getter
     def ha(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+        A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
         """
         return pulumi.get(self, "ha")
+
+    @_builtins.property
+    @pulumi.getter
+    def insights(self) -> pulumi.Output[Optional['outputs.InsightsOptIn2']]:
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+        """
+        return pulumi.get(self, "insights")
 
     @_builtins.property
     @pulumi.getter
@@ -415,6 +918,14 @@ class KubernetesCluster(pulumi.CustomResource):
         The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
         """
         return pulumi.get(self, "ipv4")
+
+    @_builtins.property
+    @pulumi.getter(name="isolatedWorkers")
+    def isolated_workers(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+        """
+        return pulumi.get(self, "isolated_workers")
 
     @_builtins.property
     @pulumi.getter(name="kubernetesCluster")
@@ -430,12 +941,28 @@ class KubernetesCluster(pulumi.CustomResource):
         return pulumi.get(self, "maintenance_policy")
 
     @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> pulumi.Output[Optional['MaxPodsPerNode']]:
+        """
+        The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         A human-readable name for a Kubernetes cluster.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="nfsCsiPlugin")
+    def nfs_csi_plugin(self) -> pulumi.Output[Optional['outputs.NfsCsiPlugin']]:
+        """
+        An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "nfs_csi_plugin")
 
     @_builtins.property
     @pulumi.getter(name="nodePools")
@@ -446,12 +973,44 @@ class KubernetesCluster(pulumi.CustomResource):
         return pulumi.get(self, "node_pools")
 
     @_builtins.property
+    @pulumi.getter(name="nvidiaGpuDevicePlugin")
+    def nvidia_gpu_device_plugin(self) -> pulumi.Output[Optional['outputs.NvidiaGpuDevicePlugin']]:
+        """
+        An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+        """
+        return pulumi.get(self, "nvidia_gpu_device_plugin")
+
+    @_builtins.property
+    @pulumi.getter(name="nvidiaGpuDraDriver")
+    def nvidia_gpu_dra_driver(self) -> pulumi.Output[Optional['outputs.NvidiaGpuDraDriver']]:
+        """
+        An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+        """
+        return pulumi.get(self, "nvidia_gpu_dra_driver")
+
+    @_builtins.property
+    @pulumi.getter(name="p2pOciRegistryPlugin")
+    def p2p_oci_registry_plugin(self) -> pulumi.Output[Optional['outputs.P2pOciRegistryPlugin']]:
+        """
+        An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "p2p_oci_registry_plugin")
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Output[Optional['outputs.KubernetesClusterQueryParams']]:
         """
         Query params to send with the API requests for this resource.
         """
         return pulumi.get(self, "query_params")
+
+    @_builtins.property
+    @pulumi.getter(name="rdmaSharedDevPlugin")
+    def rdma_shared_dev_plugin(self) -> pulumi.Output[Optional['outputs.RdmaSharedDevPlugin']]:
+        """
+        An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+        """
+        return pulumi.get(self, "rdma_shared_dev_plugin")
 
     @_builtins.property
     @pulumi.getter
@@ -465,9 +1024,17 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter(name="registryEnabled")
     def registry_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        A read-only boolean value indicating if a container registry is integrated with the cluster.
+        A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
         """
         return pulumi.get(self, "registry_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="routingAgent")
+    def routing_agent(self) -> pulumi.Output[Optional['outputs.RoutingAgent']]:
+        """
+        An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "routing_agent")
 
     @_builtins.property
     @pulumi.getter(name="serviceSubnet")
@@ -476,6 +1043,14 @@ class KubernetesCluster(pulumi.CustomResource):
         The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
         """
         return pulumi.get(self, "service_subnet")
+
+    @_builtins.property
+    @pulumi.getter
+    def sso(self) -> pulumi.Output[Optional['outputs.Sso']]:
+        """
+        An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+        """
+        return pulumi.get(self, "sso")
 
     @_builtins.property
     @pulumi.getter
@@ -497,7 +1072,7 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+        An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
         """
         return pulumi.get(self, "tags")
 
@@ -521,7 +1096,20 @@ class KubernetesCluster(pulumi.CustomResource):
     @pulumi.getter(name="vpcUuid")
     def vpc_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+        A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "vpc_uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="workerSubnetUuid")
+    def worker_subnet_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The UUID of the VPC subnet to attach worker nodes to. When omitted on
+        create, the default subnet for the VPC is used. This value cannot be changed
+        after the cluster is created.
+
+        `vpc_uuid` must also be set.
+        <br><br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "worker_subnet_uuid")
 

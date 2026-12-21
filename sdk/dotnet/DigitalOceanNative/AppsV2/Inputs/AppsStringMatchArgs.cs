@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
     public sealed class AppsStringMatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+        /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
         /// </summary>
         [Input("exact")]
         public Input<string>? Exact { get; set; }

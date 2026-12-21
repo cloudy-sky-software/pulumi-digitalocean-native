@@ -23,6 +23,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:monitoring/v2:MonitoringAlertPolicy":
 		r = &MonitoringAlertPolicy{}
+	case "digitalocean-native:monitoring/v2:MonitoringDestination":
+		r = &MonitoringDestination{}
+	case "digitalocean-native:monitoring/v2:MonitoringSink":
+		r = &MonitoringSink{}
+	case "digitalocean-native:monitoring/v2:MonitoringUpdateDestination":
+		r = &MonitoringUpdateDestination{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

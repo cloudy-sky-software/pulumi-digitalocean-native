@@ -25,6 +25,7 @@ class KubernetesNodePoolInitArgs:
                  auto_scale: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  count: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu_partition_mode: pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']] = None,
                  labels: Optional[Any] = None,
                  max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -32,6 +33,7 @@ class KubernetesNodePoolInitArgs:
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['NodeArgs']]]] = None,
                  query_params: pulumi.Input[Optional['KubernetesNodePoolQueryParamsArgs']] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 spot_reclaimed_at: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]]] = None):
         """
@@ -40,6 +42,7 @@ class KubernetesNodePoolInitArgs:
         :param pulumi.Input[_builtins.bool] auto_scale: A boolean value indicating whether auto-scaling is enabled for this node pool.
         :param pulumi.Input[_builtins.str] cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
         :param pulumi.Input[_builtins.int] count: The number of Droplet instances in the node pool.
+        :param pulumi.Input['KubernetesNodePoolGpuPartitionGpuPartitionMode'] gpu_partition_mode: The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
         :param Any labels: An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
         :param pulumi.Input[_builtins.int] max_nodes: The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
         :param pulumi.Input[_builtins.int] min_nodes: The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
@@ -47,7 +50,8 @@ class KubernetesNodePoolInitArgs:
         :param pulumi.Input[Sequence[pulumi.Input['NodeArgs']]] nodes: An object specifying the details of a specific worker node in a node pool.
         :param pulumi.Input['KubernetesNodePoolQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] size: The slug identifier for the type of Droplet used as workers in the node pool.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        :param pulumi.Input[_builtins.str] spot_reclaimed_at: A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
         """
         if auto_scale is not None:
@@ -56,6 +60,8 @@ class KubernetesNodePoolInitArgs:
             pulumi.set(__self__, "cluster_id", cluster_id)
         if count is not None:
             pulumi.set(__self__, "count", count)
+        if gpu_partition_mode is not None:
+            pulumi.set(__self__, "gpu_partition_mode", gpu_partition_mode)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if max_nodes is not None:
@@ -70,6 +76,8 @@ class KubernetesNodePoolInitArgs:
             pulumi.set(__self__, "query_params", query_params)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if spot_reclaimed_at is not None:
+            pulumi.set(__self__, "spot_reclaimed_at", spot_reclaimed_at)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if taints is not None:
@@ -110,6 +118,18 @@ class KubernetesNodePoolInitArgs:
     @count.setter
     def count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuPartitionMode")
+    def gpu_partition_mode(self) -> pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']]:
+        """
+        The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        """
+        return pulumi.get(self, "gpu_partition_mode")
+
+    @gpu_partition_mode.setter
+    def gpu_partition_mode(self, value: pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']]):
+        pulumi.set(self, "gpu_partition_mode", value)
 
     @_builtins.property
     @pulumi.getter
@@ -196,10 +216,22 @@ class KubernetesNodePoolInitArgs:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter(name="spotReclaimedAt")
+    def spot_reclaimed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        """
+        return pulumi.get(self, "spot_reclaimed_at")
+
+    @spot_reclaimed_at.setter
+    def spot_reclaimed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "spot_reclaimed_at", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -229,6 +261,7 @@ class KubernetesNodePool(pulumi.CustomResource):
                  auto_scale: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  count: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu_partition_mode: pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']] = None,
                  labels: Optional[Any] = None,
                  max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -236,6 +269,7 @@ class KubernetesNodePool(pulumi.CustomResource):
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeArgs', 'NodeArgsDict', 'outputs.Node']]]]] = None,
                  query_params: pulumi.Input[Optional[Union['KubernetesNodePoolQueryParamsArgs', 'KubernetesNodePoolQueryParamsArgsDict', 'outputs.KubernetesNodePoolQueryParams']]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 spot_reclaimed_at: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]]] = None,
                  __props__=None):
@@ -247,6 +281,7 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_scale: A boolean value indicating whether auto-scaling is enabled for this node pool.
         :param pulumi.Input[_builtins.str] cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
         :param pulumi.Input[_builtins.int] count: The number of Droplet instances in the node pool.
+        :param pulumi.Input['KubernetesNodePoolGpuPartitionGpuPartitionMode'] gpu_partition_mode: The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
         :param Any labels: An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
         :param pulumi.Input[_builtins.int] max_nodes: The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
         :param pulumi.Input[_builtins.int] min_nodes: The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
@@ -254,7 +289,8 @@ class KubernetesNodePool(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['NodeArgs', 'NodeArgsDict', 'outputs.Node']]]] nodes: An object specifying the details of a specific worker node in a node pool.
         :param pulumi.Input[Union['KubernetesNodePoolQueryParamsArgs', 'KubernetesNodePoolQueryParamsArgsDict', 'outputs.KubernetesNodePoolQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] size: The slug identifier for the type of Droplet used as workers in the node pool.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        :param pulumi.Input[_builtins.str] spot_reclaimed_at: A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
         :param pulumi.Input[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]] taints: An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
         """
         ...
@@ -284,6 +320,7 @@ class KubernetesNodePool(pulumi.CustomResource):
                  auto_scale: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  count: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu_partition_mode: pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']] = None,
                  labels: Optional[Any] = None,
                  max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -291,6 +328,7 @@ class KubernetesNodePool(pulumi.CustomResource):
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NodeArgs', 'NodeArgsDict', 'outputs.Node']]]]] = None,
                  query_params: pulumi.Input[Optional[Union['KubernetesNodePoolQueryParamsArgs', 'KubernetesNodePoolQueryParamsArgsDict', 'outputs.KubernetesNodePoolQueryParams']]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 spot_reclaimed_at: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KubernetesNodePoolTaintArgs', 'KubernetesNodePoolTaintArgsDict', 'outputs.KubernetesNodePoolTaint']]]]] = None,
                  __props__=None):
@@ -305,6 +343,7 @@ class KubernetesNodePool(pulumi.CustomResource):
             __props__.__dict__["auto_scale"] = auto_scale
             __props__.__dict__["cluster_id"] = cluster_id
             __props__.__dict__["count"] = count
+            __props__.__dict__["gpu_partition_mode"] = gpu_partition_mode
             __props__.__dict__["labels"] = labels
             __props__.__dict__["max_nodes"] = max_nodes
             __props__.__dict__["min_nodes"] = min_nodes
@@ -312,6 +351,7 @@ class KubernetesNodePool(pulumi.CustomResource):
             __props__.__dict__["nodes"] = nodes
             __props__.__dict__["query_params"] = query_params
             __props__.__dict__["size"] = size
+            __props__.__dict__["spot_reclaimed_at"] = spot_reclaimed_at
             __props__.__dict__["tags"] = tags
             __props__.__dict__["taints"] = taints
             __props__.__dict__["node_pool"] = None
@@ -339,6 +379,7 @@ class KubernetesNodePool(pulumi.CustomResource):
 
         __props__.__dict__["auto_scale"] = None
         __props__.__dict__["count"] = None
+        __props__.__dict__["gpu_partition_mode"] = None
         __props__.__dict__["labels"] = None
         __props__.__dict__["max_nodes"] = None
         __props__.__dict__["min_nodes"] = None
@@ -347,6 +388,7 @@ class KubernetesNodePool(pulumi.CustomResource):
         __props__.__dict__["nodes"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["size"] = None
+        __props__.__dict__["spot_reclaimed_at"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["taints"] = None
         return KubernetesNodePool(resource_name, opts=opts, __props__=__props__)
@@ -372,6 +414,14 @@ class KubernetesNodePool(pulumi.CustomResource):
         The number of Droplet instances in the node pool.
         """
         return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter(name="gpuPartitionMode")
+    def gpu_partition_mode(self) -> pulumi.Output[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']]:
+        """
+        The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        """
+        return pulumi.get(self, "gpu_partition_mode")
 
     @_builtins.property
     @pulumi.getter
@@ -435,10 +485,18 @@ class KubernetesNodePool(pulumi.CustomResource):
         return pulumi.get(self, "size")
 
     @_builtins.property
+    @pulumi.getter(name="spotReclaimedAt")
+    def spot_reclaimed_at(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        """
+        return pulumi.get(self, "spot_reclaimed_at")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 

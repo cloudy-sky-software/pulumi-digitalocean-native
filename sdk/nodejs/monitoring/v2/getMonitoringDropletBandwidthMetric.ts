@@ -23,7 +23,7 @@ export interface GetMonitoringDropletBandwidthMetricArgs {
 
 export interface GetMonitoringDropletBandwidthMetricResult {
     readonly data: outputs.monitoring.v2.MetricsData;
-    readonly status: enums.monitoring.v2.MetricsStatus;
+    readonly status: enums.monitoring.v2.Metrics2Status;
 }
 export function getMonitoringDropletBandwidthMetricOutput(args: GetMonitoringDropletBandwidthMetricOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMonitoringDropletBandwidthMetricResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

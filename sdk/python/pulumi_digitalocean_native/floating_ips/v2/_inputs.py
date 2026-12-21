@@ -404,19 +404,45 @@ class ListFloatingIPsQueryParamsDict(TypedDict):
     """
     Number of items returned per page
     """
+    sort: NotRequired['ListFloatingIPsQueryParamsSort']
+    """
+    Field to sort results by. Possible values are `created_at`, `updated_at`,
+    `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+    as `id`.
+
+    Sorting by `droplet_id` orders floating IPs by the Droplet they are
+    assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+    lowest value, so they are returned first when `sort_direction` is `asc`
+    and last when it is `desc`.
+    """
+    sort_direction: NotRequired['ListFloatingIPsQueryParamsSortDirection']
+    """
+    Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+    """
 
 @pulumi.input_type
 class ListFloatingIPsQueryParams:
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 per_page: Optional[_builtins.int] = None,
+                 sort: Optional['ListFloatingIPsQueryParamsSort'] = None,
+                 sort_direction: Optional['ListFloatingIPsQueryParamsSortDirection'] = None):
         """
         Query params for the API request.
 
         :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         :param _builtins.int page: Which 'page' of paginated results to return.
         :param _builtins.int per_page: Number of items returned per page
+        :param 'ListFloatingIPsQueryParamsSort' sort: Field to sort results by. Possible values are `created_at`, `updated_at`,
+               `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+               as `id`.
+               
+               Sorting by `droplet_id` orders floating IPs by the Droplet they are
+               assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+               lowest value, so they are returned first when `sort_direction` is `asc`
+               and last when it is `desc`.
+        :param 'ListFloatingIPsQueryParamsSortDirection' sort_direction: Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -428,6 +454,10 @@ class ListFloatingIPsQueryParams:
             per_page = 20
         if per_page is not None:
             pulumi.set(__self__, "per_page", per_page)
+        if sort is not None:
+            pulumi.set(__self__, "sort", sort)
+        if sort_direction is not None:
+            pulumi.set(__self__, "sort_direction", sort_direction)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
@@ -464,6 +494,37 @@ class ListFloatingIPsQueryParams:
     @per_page.setter
     def per_page(self, value: Optional[_builtins.int]):
         pulumi.set(self, "per_page", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sort(self) -> Optional['ListFloatingIPsQueryParamsSort']:
+        """
+        Field to sort results by. Possible values are `created_at`, `updated_at`,
+        `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+        as `id`.
+
+        Sorting by `droplet_id` orders floating IPs by the Droplet they are
+        assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+        lowest value, so they are returned first when `sort_direction` is `asc`
+        and last when it is `desc`.
+        """
+        return pulumi.get(self, "sort")
+
+    @sort.setter
+    def sort(self, value: Optional['ListFloatingIPsQueryParamsSort']):
+        pulumi.set(self, "sort", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sortDirection")
+    def sort_direction(self) -> Optional['ListFloatingIPsQueryParamsSortDirection']:
+        """
+        Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+        """
+        return pulumi.get(self, "sort_direction")
+
+    @sort_direction.setter
+    def sort_direction(self, value: Optional['ListFloatingIPsQueryParamsSortDirection']):
+        pulumi.set(self, "sort_direction", value)
 
 
 class UnassignCreateQueryParamsArgsDict(TypedDict):

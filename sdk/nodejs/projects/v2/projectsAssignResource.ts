@@ -48,6 +48,9 @@ export class ProjectsAssignResource extends pulumi.CustomResource {
      * Query params to send with the API requests for this resource.
      */
     declare public readonly queryParams: pulumi.Output<outputs.projects.v2.ProjectsAssignResourceQueryParams | undefined>;
+    /**
+     * All resources, including the ones added in the request, that are assigned to the project. Only resources that you are authorized to see will be returned.
+     */
     declare public readonly resources: pulumi.Output<outputs.projects.v2.Resource[] | undefined>;
 
     /**
@@ -86,7 +89,7 @@ export interface ProjectsAssignResourceArgs {
      */
     queryParams?: pulumi.Input<inputs.projects.v2.ProjectsAssignResourceQueryParamsArgs | undefined>;
     /**
-     * A list of uniform resource names (URNs) to be added to a project.
+     * A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
      */
     resources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

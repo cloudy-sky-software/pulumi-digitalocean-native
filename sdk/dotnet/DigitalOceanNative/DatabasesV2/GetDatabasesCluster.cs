@@ -67,10 +67,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [OutputType]
     public sealed class GetDatabasesClusterResult
     {
-        public readonly Outputs.DatabaseCluster Database;
+        public readonly Outputs.DatabaseClusterRead Database;
 
         [OutputConstructor]
-        private GetDatabasesClusterResult(Outputs.DatabaseCluster database)
+        private GetDatabasesClusterResult(Outputs.DatabaseClusterRead database)
         {
             Database = database;
         }

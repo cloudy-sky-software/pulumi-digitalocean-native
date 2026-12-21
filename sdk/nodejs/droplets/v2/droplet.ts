@@ -44,12 +44,13 @@ export class Droplet extends pulumi.CustomResource {
         return obj['__pulumiType'] === Droplet.__pulumiType;
     }
 
+    declare public readonly backupPolicy: pulumi.Output<outputs.droplets.v2.DropletCreateBackupPolicy | undefined>;
     /**
      * A boolean indicating whether automated backups should be enabled for the Droplet.
      */
     declare public readonly backups: pulumi.Output<boolean | undefined>;
     /**
-     * The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+     * The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
      */
     declare public readonly image: pulumi.Output<string | number | undefined>;
     /**
@@ -69,6 +70,10 @@ export class Droplet extends pulumi.CustomResource {
      */
     declare public readonly privateNetworking: pulumi.Output<boolean | undefined>;
     /**
+     * An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+     */
+    declare public readonly publicNetworking: pulumi.Output<boolean | undefined>;
+    /**
      * Query params to send with the API requests for this resource.
      */
     declare public readonly queryParams: pulumi.Output<outputs.droplets.v2.DropletQueryParams | undefined>;
@@ -81,11 +86,15 @@ export class Droplet extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<string | undefined>;
     /**
-     * An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+     * An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
      */
     declare public readonly sshKeys: pulumi.Output<(string | number)[] | undefined>;
     /**
-     * A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+     * An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+     */
+    declare public readonly subnetUuid: pulumi.Output<string | undefined>;
+    /**
+     * A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
@@ -93,11 +102,11 @@ export class Droplet extends pulumi.CustomResource {
      */
     declare public readonly userData: pulumi.Output<string | undefined>;
     /**
-     * An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+     * An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
      */
     declare public readonly volumes: pulumi.Output<string[] | undefined>;
     /**
-     * A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+     * A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
      */
     declare public readonly vpcUuid: pulumi.Output<string | undefined>;
     /**
@@ -125,32 +134,38 @@ export class Droplet extends pulumi.CustomResource {
             if (args?.size === undefined && !opts.urn) {
                 throw new Error("Missing required property 'size'");
             }
+            resourceInputs["backupPolicy"] = args?.backupPolicy;
             resourceInputs["backups"] = (args?.backups) ?? false;
             resourceInputs["image"] = args?.image;
             resourceInputs["ipv6"] = (args?.ipv6) ?? false;
             resourceInputs["monitoring"] = (args?.monitoring) ?? false;
             resourceInputs["name"] = args?.name;
             resourceInputs["privateNetworking"] = (args?.privateNetworking) ?? false;
+            resourceInputs["publicNetworking"] = (args?.publicNetworking) ?? true;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["region"] = args?.region;
             resourceInputs["size"] = args?.size;
             resourceInputs["sshKeys"] = args?.sshKeys;
+            resourceInputs["subnetUuid"] = args?.subnetUuid;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["userData"] = args?.userData;
             resourceInputs["volumes"] = args?.volumes;
             resourceInputs["vpcUuid"] = args?.vpcUuid;
             resourceInputs["withDropletAgent"] = args?.withDropletAgent;
         } else {
+            resourceInputs["backupPolicy"] = undefined /*out*/;
             resourceInputs["backups"] = undefined /*out*/;
             resourceInputs["image"] = undefined /*out*/;
             resourceInputs["ipv6"] = undefined /*out*/;
             resourceInputs["monitoring"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["privateNetworking"] = undefined /*out*/;
+            resourceInputs["publicNetworking"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["region"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
             resourceInputs["sshKeys"] = undefined /*out*/;
+            resourceInputs["subnetUuid"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["userData"] = undefined /*out*/;
             resourceInputs["volumes"] = undefined /*out*/;
@@ -166,12 +181,13 @@ export class Droplet extends pulumi.CustomResource {
  * The set of arguments for constructing a Droplet resource.
  */
 export interface DropletArgs {
+    backupPolicy?: pulumi.Input<inputs.droplets.v2.DropletCreateBackupPolicyArgs | undefined>;
     /**
      * A boolean indicating whether automated backups should be enabled for the Droplet.
      */
     backups?: pulumi.Input<boolean | undefined>;
     /**
-     * The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+     * The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
      */
     image: pulumi.Input<string | number>;
     /**
@@ -191,6 +207,10 @@ export interface DropletArgs {
      */
     privateNetworking?: pulumi.Input<boolean | undefined>;
     /**
+     * An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+     */
+    publicNetworking?: pulumi.Input<boolean | undefined>;
+    /**
      * Query params to send with the API requests for this resource.
      */
     queryParams?: pulumi.Input<inputs.droplets.v2.DropletQueryParamsArgs | undefined>;
@@ -203,11 +223,15 @@ export interface DropletArgs {
      */
     size: pulumi.Input<string>;
     /**
-     * An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+     * An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
      */
     sshKeys?: pulumi.Input<pulumi.Input<string | number>[] | undefined>;
     /**
-     * A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+     * An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+     */
+    subnetUuid?: pulumi.Input<string | undefined>;
+    /**
+     * A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -215,11 +239,11 @@ export interface DropletArgs {
      */
     userData?: pulumi.Input<string | undefined>;
     /**
-     * An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+     * An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
      */
     volumes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+     * A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
      */
     vpcUuid?: pulumi.Input<string | undefined>;
     /**

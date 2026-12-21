@@ -62,7 +62,7 @@ class GetKubernetesCredentialResult:
 
         Newly created Kubernetes clusters do not return credentials using
         certificate-based authentication. For additional information,
-        [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+        [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
         """
         return pulumi.get(self, "client_certificate_data")
 
@@ -76,7 +76,7 @@ class GetKubernetesCredentialResult:
 
         Newly created Kubernetes clusters do not return credentials using
         certificate-based authentication. For additional information,
-        [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+        [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
         """
         return pulumi.get(self, "client_key_data")
 
