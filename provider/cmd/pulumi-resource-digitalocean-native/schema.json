@@ -58907,23 +58907,10 @@
                 }
             ]
         },
-        "digitalocean-native:partner_network_connect/v2:GetPartnerAttachment": {
+        "digitalocean-native:partner_network_connect/v2:GetPartnerAttachments": {
             "properties": {
                 "partnerAttachment": {
                     "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachment"
-                }
-            },
-            "type": "object"
-        },
-        "digitalocean-native:partner_network_connect/v2:GetPartnerAttachmentQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
                 }
             },
             "type": "object"
@@ -58937,6 +58924,19 @@
             "type": "object"
         },
         "digitalocean-native:partner_network_connect/v2:GetPartnerAttachmentsBgpAuthKeyQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:partner_network_connect/v2:GetPartnerAttachmentsQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -59177,67 +59177,6 @@
             },
             "type": "object"
         },
-        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentCreateQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentDeleteQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentQueryParams": {
-            "description": "Query params for each of the operations of the resource.",
-            "properties": {
-                "create": {
-                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentCreateQueryParams",
-                    "description": "Query params for the create operation."
-                },
-                "delete": {
-                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentDeleteQueryParams",
-                    "description": "Query params for the delete operation."
-                },
-                "read": {
-                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentReadQueryParams",
-                    "description": "Query params for the read operation."
-                },
-                "update": {
-                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentUpdateQueryParams",
-                    "description": "Query params for the update operation."
-                }
-            },
-            "type": "object"
-        },
-        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentReadQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
         "digitalocean-native:partner_network_connect/v2:PartnerAttachmentRemoteRoute": {
             "properties": {
                 "cidr": {
@@ -59247,7 +59186,55 @@
             },
             "type": "object"
         },
-        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentUpdateQueryParams": {
+        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentsCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentsDeleteQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentsQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentsCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "delete": {
+                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentsDeleteQueryParams",
+                    "description": "Query params for the delete operation."
+                },
+                "read": {
+                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentsReadQueryParams",
+                    "description": "Query params for the read operation."
+                },
+                "update": {
+                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentsUpdateQueryParams",
+                    "description": "Query params for the update operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentsReadQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -59288,6 +59275,19 @@
             "type": "object"
         },
         "digitalocean-native:partner_network_connect/v2:PartnerAttachmentsServiceKeyReadQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:partner_network_connect/v2:PartnerAttachmentsUpdateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -88540,7 +88540,7 @@
                 }
             }
         },
-        "digitalocean-native:partner_network_connect/v2:PartnerAttachment": {
+        "digitalocean-native:partner_network_connect/v2:PartnerAttachments": {
             "properties": {
                 "bgp": {
                     "$ref": "#/types/digitalocean-native:partner_network_connect/v2:BgpProperties",
@@ -88565,7 +88565,7 @@
                     "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachment"
                 },
                 "queryParams": {
-                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentQueryParams",
+                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentsQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 },
                 "redundancyZone": {
@@ -88613,7 +88613,7 @@
                     "description": "Optional associated partner attachment UUID"
                 },
                 "queryParams": {
-                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentQueryParams",
+                    "$ref": "#/types/digitalocean-native:partner_network_connect/v2:PartnerAttachmentsQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 },
                 "redundancyZone": {
@@ -99370,7 +99370,7 @@
                 "$ref": "#/types/digitalocean-native:organizations/v2:ListOrganizationsTeamsProperties"
             }
         },
-        "digitalocean-native:partner_network_connect/v2:getPartnerAttachment": {
+        "digitalocean-native:partner_network_connect/v2:getPartnerAttachments": {
             "inputs": {
                 "properties": {
                     "paId": {
@@ -99378,7 +99378,7 @@
                         "description": "A unique identifier for a partner attachment."
                     },
                     "queryParams": {
-                        "$ref": "#/types/digitalocean-native:partner_network_connect/v2:GetPartnerAttachmentQueryParams",
+                        "$ref": "#/types/digitalocean-native:partner_network_connect/v2:GetPartnerAttachmentsQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },
@@ -99387,7 +99387,7 @@
                 ]
             },
             "outputs": {
-                "$ref": "#/types/digitalocean-native:partner_network_connect/v2:GetPartnerAttachment"
+                "$ref": "#/types/digitalocean-native:partner_network_connect/v2:GetPartnerAttachments"
             }
         },
         "digitalocean-native:partner_network_connect/v2:getPartnerAttachmentsBgpAuthKey": {
