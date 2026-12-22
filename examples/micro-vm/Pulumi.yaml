@@ -1,0 +1,4 @@
+name: micro-vm
+description: Deploy a DigitalOcean MicroVM.
+runtime:
+    name: nodejs

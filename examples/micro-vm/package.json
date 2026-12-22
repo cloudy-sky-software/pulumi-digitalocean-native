@@ -1,0 +1,13 @@
+{
+    "name": "micro-vm",
+    "main": "index.ts",
+    "devDependencies": {
+        "@types/node": "latest",
+        "typescript": "6",
+        "ts-node": "10.9.2"
+    },
+    "dependencies": {
+        "@cloudyskysoftware/pulumi-digitalocean-native": "latest",
+        "@pulumi/pulumi": "latest"
+    }
+}
