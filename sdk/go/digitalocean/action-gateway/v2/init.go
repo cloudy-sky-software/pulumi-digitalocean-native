@@ -21,46 +21,24 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "digitalocean-native:action-gateway/v2:ActorLimitsDelete":
-		r = &ActorLimitsDelete{}
-	case "digitalocean-native:action-gateway/v2:ActorLimitsUpdate":
-		r = &ActorLimitsUpdate{}
 	case "digitalocean-native:action-gateway/v2:Connection":
 		r = &Connection{}
-	case "digitalocean-native:action-gateway/v2:ConnectionsRestart":
-		r = &ConnectionsRestart{}
-	case "digitalocean-native:action-gateway/v2:ConnectionsRunAuthorizationComplete":
-		r = &ConnectionsRunAuthorizationComplete{}
-	case "digitalocean-native:action-gateway/v2:ConnectionsRunAuthorizationStart":
-		r = &ConnectionsRunAuthorizationStart{}
 	case "digitalocean-native:action-gateway/v2:Endpoint":
 		r = &Endpoint{}
 	case "digitalocean-native:action-gateway/v2:EndpointVersion":
 		r = &EndpointVersion{}
-	case "digitalocean-native:action-gateway/v2:EndpointVersionsPromotion":
-		r = &EndpointVersionsPromotion{}
 	case "digitalocean-native:action-gateway/v2:McpServer":
 		r = &McpServer{}
 	case "digitalocean-native:action-gateway/v2:McpServersOpenapi":
 		r = &McpServersOpenapi{}
-	case "digitalocean-native:action-gateway/v2:McpServersRunResync":
-		r = &McpServersRunResync{}
 	case "digitalocean-native:action-gateway/v2:McpServersTool":
 		r = &McpServersTool{}
-	case "digitalocean-native:action-gateway/v2:OutView":
-		r = &OutView{}
-	case "digitalocean-native:action-gateway/v2:OutViewsValidate":
-		r = &OutViewsValidate{}
 	case "digitalocean-native:action-gateway/v2:ProviderCredential":
 		r = &ProviderCredential{}
 	case "digitalocean-native:action-gateway/v2:Session":
 		r = &Session{}
 	case "digitalocean-native:action-gateway/v2:Toolbelt":
 		r = &Toolbelt{}
-	case "digitalocean-native:action-gateway/v2:ToolbeltsDeleteTool":
-		r = &ToolbeltsDeleteTool{}
-	case "digitalocean-native:action-gateway/v2:ToolbeltsTool":
-		r = &ToolbeltsTool{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

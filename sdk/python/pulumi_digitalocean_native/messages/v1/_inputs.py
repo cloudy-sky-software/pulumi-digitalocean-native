@@ -16,155 +16,155 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
-    'InferenceMessageCreateQueryParamsArgs',
-    'InferenceMessageCreateQueryParamsArgsDict',
-    'InferenceMessageQueryParamsArgs',
-    'InferenceMessageQueryParamsArgsDict',
-    'MessagesApiMessageParamArgs',
-    'MessagesApiMessageParamArgsDict',
-    'MessagesRequestContentBlockParamArgs',
-    'MessagesRequestContentBlockParamArgsDict',
-    'MessagesRequestTextBlockParamArgs',
-    'MessagesRequestTextBlockParamArgsDict',
-    'MessagesThinkingConfigParamArgs',
-    'MessagesThinkingConfigParamArgsDict',
-    'MessagesToolChoiceParamArgs',
-    'MessagesToolChoiceParamArgsDict',
-    'MessagesToolDefinitionParamArgs',
-    'MessagesToolDefinitionParamArgsDict',
-    'MetadataPropertiesArgs',
-    'MetadataPropertiesArgsDict',
+    'InferenceMessageCreateQueryParams',
+    'InferenceMessageCreateQueryParamsDict',
+    'InferenceMessageQueryParams',
+    'InferenceMessageQueryParamsDict',
+    'MessagesApiMessageParam',
+    'MessagesApiMessageParamDict',
+    'MessagesRequestContentBlockParam',
+    'MessagesRequestContentBlockParamDict',
+    'MessagesRequestTextBlockParam',
+    'MessagesRequestTextBlockParamDict',
+    'MessagesThinkingConfigParam',
+    'MessagesThinkingConfigParamDict',
+    'MessagesToolChoiceParam',
+    'MessagesToolChoiceParamDict',
+    'MessagesToolDefinitionParam',
+    'MessagesToolDefinitionParamDict',
+    'MetadataProperties',
+    'MetadataPropertiesDict',
 ]
 
-class InferenceMessageCreateQueryParamsArgsDict(TypedDict):
+class InferenceMessageCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class InferenceMessageCreateQueryParamsArgs:
+class InferenceMessageCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceMessageQueryParamsArgsDict(TypedDict):
+class InferenceMessageQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['InferenceMessageCreateQueryParamsArgsDict']]]
+    create: NotRequired['InferenceMessageCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class InferenceMessageQueryParamsArgs:
+class InferenceMessageQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['InferenceMessageCreateQueryParamsArgs']] = None):
+                 create: Optional['InferenceMessageCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['InferenceMessageCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'InferenceMessageCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['InferenceMessageCreateQueryParamsArgs']]:
+    def create(self) -> Optional['InferenceMessageCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['InferenceMessageCreateQueryParamsArgs']]):
+    def create(self, value: Optional['InferenceMessageCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class MessagesApiMessageParamArgsDict(TypedDict):
+class MessagesApiMessageParamDict(TypedDict):
     """
     One turn in the conversation. Roles are `user` or `assistant` (no `system` role; use the top-level `system` field). Content may be a string (equivalent to a single text block) or an array of content blocks.
     """
-    content: pulumi.Input[Union[_builtins.str, Sequence[pulumi.Input['MessagesRequestContentBlockParamArgsDict']]]]
+    content: Union[_builtins.str, Sequence['MessagesRequestContentBlockParamDict']]
     """
     Message body as plain text or structured blocks.
     """
-    role: pulumi.Input['MessagesApiMessageParamRole']
+    role: 'MessagesApiMessageParamRole'
     """
     Speaker role for this message.
     """
 
 @pulumi.input_type
-class MessagesApiMessageParamArgs:
+class MessagesApiMessageParam:
     def __init__(__self__, *,
-                 content: pulumi.Input[Union[_builtins.str, Sequence[pulumi.Input['MessagesRequestContentBlockParamArgs']]]],
-                 role: pulumi.Input['MessagesApiMessageParamRole']):
+                 content: Union[_builtins.str, Sequence['MessagesRequestContentBlockParam']],
+                 role: 'MessagesApiMessageParamRole'):
         """
         One turn in the conversation. Roles are `user` or `assistant` (no `system` role; use the top-level `system` field). Content may be a string (equivalent to a single text block) or an array of content blocks.
 
 
-        :param pulumi.Input[Union[_builtins.str, Sequence[pulumi.Input['MessagesRequestContentBlockParamArgs']]]] content: Message body as plain text or structured blocks.
-        :param pulumi.Input['MessagesApiMessageParamRole'] role: Speaker role for this message.
+        :param Union[_builtins.str, Sequence['MessagesRequestContentBlockParam']] content: Message body as plain text or structured blocks.
+        :param 'MessagesApiMessageParamRole' role: Speaker role for this message.
         """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "role", role)
 
     @_builtins.property
     @pulumi.getter
-    def content(self) -> pulumi.Input[Union[_builtins.str, Sequence[pulumi.Input['MessagesRequestContentBlockParamArgs']]]]:
+    def content(self) -> Union[_builtins.str, Sequence['MessagesRequestContentBlockParam']]:
         """
         Message body as plain text or structured blocks.
         """
         return pulumi.get(self, "content")
 
     @content.setter
-    def content(self, value: pulumi.Input[Union[_builtins.str, Sequence[pulumi.Input['MessagesRequestContentBlockParamArgs']]]]):
+    def content(self, value: Union[_builtins.str, Sequence['MessagesRequestContentBlockParam']]):
         pulumi.set(self, "content", value)
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> pulumi.Input['MessagesApiMessageParamRole']:
+    def role(self) -> 'MessagesApiMessageParamRole':
         """
         Speaker role for this message.
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: pulumi.Input['MessagesApiMessageParamRole']):
+    def role(self, value: 'MessagesApiMessageParamRole'):
         pulumi.set(self, "role", value)
 
 
-class MessagesRequestContentBlockParamArgsDict(TypedDict):
+class MessagesRequestContentBlockParamDict(TypedDict):
     """
     Structured message content. Block `type` is one of `text`, `image`, `tool_use`, or `tool_result`. Some tool definitions may be rejected by server policy even when valid here.
     """
     pass
 
 @pulumi.input_type
-class MessagesRequestContentBlockParamArgs:
+class MessagesRequestContentBlockParam:
     def __init__(__self__):
         """
         Structured message content. Block `type` is one of `text`, `image`, `tool_use`, or `tool_result`. Some tool definitions may be rejected by server policy even when valid here.
@@ -172,100 +172,100 @@ class MessagesRequestContentBlockParamArgs:
         pass
 
 
-class MessagesRequestTextBlockParamArgsDict(TypedDict):
+class MessagesRequestTextBlockParamDict(TypedDict):
     """
     A text content block in a request message.
     """
-    text: pulumi.Input[_builtins.str]
+    text: _builtins.str
     """
     Plain text for this block.
     """
-    type: pulumi.Input['MessagesRequestTextBlockParamType']
+    type: 'MessagesRequestTextBlockParamType'
     """
     Block type identifier.
     """
 
 @pulumi.input_type
-class MessagesRequestTextBlockParamArgs:
+class MessagesRequestTextBlockParam:
     def __init__(__self__, *,
-                 text: pulumi.Input[_builtins.str],
-                 type: pulumi.Input['MessagesRequestTextBlockParamType']):
+                 text: _builtins.str,
+                 type: 'MessagesRequestTextBlockParamType'):
         """
         A text content block in a request message.
 
-        :param pulumi.Input[_builtins.str] text: Plain text for this block.
-        :param pulumi.Input['MessagesRequestTextBlockParamType'] type: Block type identifier.
+        :param _builtins.str text: Plain text for this block.
+        :param 'MessagesRequestTextBlockParamType' type: Block type identifier.
         """
         pulumi.set(__self__, "text", text)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def text(self) -> pulumi.Input[_builtins.str]:
+    def text(self) -> _builtins.str:
         """
         Plain text for this block.
         """
         return pulumi.get(self, "text")
 
     @text.setter
-    def text(self, value: pulumi.Input[_builtins.str]):
+    def text(self, value: _builtins.str):
         pulumi.set(self, "text", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input['MessagesRequestTextBlockParamType']:
+    def type(self) -> 'MessagesRequestTextBlockParamType':
         """
         Block type identifier.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input['MessagesRequestTextBlockParamType']):
+    def type(self, value: 'MessagesRequestTextBlockParamType'):
         pulumi.set(self, "type", value)
 
 
-class MessagesThinkingConfigParamArgsDict(TypedDict):
+class MessagesThinkingConfigParamDict(TypedDict):
     """
     Extended thinking configuration. Executors that do not support thinking may ignore this field.
     """
-    type: pulumi.Input[_builtins.str]
+    type: _builtins.str
     """
     Thinking mode discriminator (for example enabled or disabled).
     """
 
 @pulumi.input_type
-class MessagesThinkingConfigParamArgs:
+class MessagesThinkingConfigParam:
     def __init__(__self__, *,
-                 type: pulumi.Input[_builtins.str]):
+                 type: _builtins.str):
         """
         Extended thinking configuration. Executors that do not support thinking may ignore this field.
 
 
-        :param pulumi.Input[_builtins.str] type: Thinking mode discriminator (for example enabled or disabled).
+        :param _builtins.str type: Thinking mode discriminator (for example enabled or disabled).
         """
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input[_builtins.str]:
+    def type(self) -> _builtins.str:
         """
         Thinking mode discriminator (for example enabled or disabled).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input[_builtins.str]):
+    def type(self, value: _builtins.str):
         pulumi.set(self, "type", value)
 
 
-class MessagesToolChoiceParamArgsDict(TypedDict):
+class MessagesToolChoiceParamDict(TypedDict):
     """
     Controls how the model uses tools: automatic selection, require any tool, force a specific tool, or a string form accepted by the service.
     """
     pass
 
 @pulumi.input_type
-class MessagesToolChoiceParamArgs:
+class MessagesToolChoiceParam:
     def __init__(__self__):
         """
         Controls how the model uses tools: automatic selection, require any tool, force a specific tool, or a string form accepted by the service.
@@ -273,35 +273,35 @@ class MessagesToolChoiceParamArgs:
         pass
 
 
-class MessagesToolDefinitionParamArgsDict(TypedDict):
+class MessagesToolDefinitionParamDict(TypedDict):
     """
     Tool definition the model may call (`name`, JSON Schema for `input`).
     """
-    input_schema: pulumi.Input[Mapping[str, Any]]
+    input_schema: Mapping[str, Any]
     """
     JSON Schema (draft 2020-12 style) describing the tool input object.
     """
-    name: pulumi.Input[_builtins.str]
+    name: _builtins.str
     """
     Tool name referenced in `tool_use` blocks.
     """
-    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[_builtins.str]
     """
     Human-readable description of what the tool does.
     """
 
 @pulumi.input_type
-class MessagesToolDefinitionParamArgs:
+class MessagesToolDefinitionParam:
     def __init__(__self__, *,
-                 input_schema: pulumi.Input[Mapping[str, Any]],
-                 name: pulumi.Input[_builtins.str],
-                 description: pulumi.Input[Optional[_builtins.str]] = None):
+                 input_schema: Mapping[str, Any],
+                 name: _builtins.str,
+                 description: Optional[_builtins.str] = None):
         """
         Tool definition the model may call (`name`, JSON Schema for `input`).
 
-        :param pulumi.Input[Mapping[str, Any]] input_schema: JSON Schema (draft 2020-12 style) describing the tool input object.
-        :param pulumi.Input[_builtins.str] name: Tool name referenced in `tool_use` blocks.
-        :param pulumi.Input[_builtins.str] description: Human-readable description of what the tool does.
+        :param Mapping[str, Any] input_schema: JSON Schema (draft 2020-12 style) describing the tool input object.
+        :param _builtins.str name: Tool name referenced in `tool_use` blocks.
+        :param _builtins.str description: Human-readable description of what the tool does.
         """
         pulumi.set(__self__, "input_schema", input_schema)
         pulumi.set(__self__, "name", name)
@@ -310,72 +310,72 @@ class MessagesToolDefinitionParamArgs:
 
     @_builtins.property
     @pulumi.getter(name="inputSchema")
-    def input_schema(self) -> pulumi.Input[Mapping[str, Any]]:
+    def input_schema(self) -> Mapping[str, Any]:
         """
         JSON Schema (draft 2020-12 style) describing the tool input object.
         """
         return pulumi.get(self, "input_schema")
 
     @input_schema.setter
-    def input_schema(self, value: pulumi.Input[Mapping[str, Any]]):
+    def input_schema(self, value: Mapping[str, Any]):
         pulumi.set(self, "input_schema", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
+    def name(self) -> _builtins.str:
         """
         Tool name referenced in `tool_use` blocks.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
+    def name(self, value: _builtins.str):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[_builtins.str]:
         """
         Human-readable description of what the tool does.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[_builtins.str]):
         pulumi.set(self, "description", value)
 
 
-class MetadataPropertiesArgsDict(TypedDict):
+class MetadataPropertiesDict(TypedDict):
     """
     Optional request metadata.
     """
-    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    user_id: NotRequired[_builtins.str]
     """
     Opaque identifier for the end user (for example a UUID or hash). Do not include PII.
     """
 
 @pulumi.input_type
-class MetadataPropertiesArgs:
+class MetadataProperties:
     def __init__(__self__, *,
-                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 user_id: Optional[_builtins.str] = None):
         """
         Optional request metadata.
 
-        :param pulumi.Input[_builtins.str] user_id: Opaque identifier for the end user (for example a UUID or hash). Do not include PII.
+        :param _builtins.str user_id: Opaque identifier for the end user (for example a UUID or hash). Do not include PII.
         """
         if user_id is not None:
             pulumi.set(__self__, "user_id", user_id)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def user_id(self) -> Optional[_builtins.str]:
         """
         Opaque identifier for the end user (for example a UUID or hash). Do not include PII.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def user_id(self, value: Optional[_builtins.str]):
         pulumi.set(self, "user_id", value)
 
 

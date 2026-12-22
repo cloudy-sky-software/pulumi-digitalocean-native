@@ -44,18 +44,18 @@ __all__ = [
     'RegistrieQueryParamsArgsDict',
     'RegistrieReadQueryParamsArgs',
     'RegistrieReadQueryParamsArgsDict',
-    'RegistriesRunGarbageCollectionCreateQueryParamsArgs',
-    'RegistriesRunGarbageCollectionCreateQueryParamsArgsDict',
-    'RegistriesRunGarbageCollectionQueryParamsArgs',
-    'RegistriesRunGarbageCollectionQueryParamsArgsDict',
-    'RegistriesUpdateSubscriptionCreateQueryParamsArgs',
-    'RegistriesUpdateSubscriptionCreateQueryParamsArgsDict',
-    'RegistriesUpdateSubscriptionQueryParamsArgs',
-    'RegistriesUpdateSubscriptionQueryParamsArgsDict',
-    'RegistriesValidateNameCreateQueryParamsArgs',
-    'RegistriesValidateNameCreateQueryParamsArgsDict',
-    'RegistriesValidateNameQueryParamsArgs',
-    'RegistriesValidateNameQueryParamsArgsDict',
+    'RegistriesRunGarbageCollectionCreateQueryParams',
+    'RegistriesRunGarbageCollectionCreateQueryParamsDict',
+    'RegistriesRunGarbageCollectionQueryParams',
+    'RegistriesRunGarbageCollectionQueryParamsDict',
+    'RegistriesUpdateSubscriptionCreateQueryParams',
+    'RegistriesUpdateSubscriptionCreateQueryParamsDict',
+    'RegistriesUpdateSubscriptionQueryParams',
+    'RegistriesUpdateSubscriptionQueryParamsDict',
+    'RegistriesValidateNameCreateQueryParams',
+    'RegistriesValidateNameCreateQueryParamsDict',
+    'RegistriesValidateNameQueryParams',
+    'RegistriesValidateNameQueryParamsDict',
     'RegistryInsightsOptInArgs',
     'RegistryInsightsOptInArgsDict',
 ]
@@ -772,207 +772,207 @@ class RegistrieReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class RegistriesRunGarbageCollectionCreateQueryParamsArgsDict(TypedDict):
+class RegistriesRunGarbageCollectionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RegistriesRunGarbageCollectionCreateQueryParamsArgs:
+class RegistriesRunGarbageCollectionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RegistriesRunGarbageCollectionQueryParamsArgsDict(TypedDict):
+class RegistriesRunGarbageCollectionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RegistriesRunGarbageCollectionCreateQueryParamsArgsDict']]]
+    create: NotRequired['RegistriesRunGarbageCollectionCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RegistriesRunGarbageCollectionQueryParamsArgs:
+class RegistriesRunGarbageCollectionQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RegistriesRunGarbageCollectionCreateQueryParamsArgs']] = None):
+                 create: Optional['RegistriesRunGarbageCollectionCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RegistriesRunGarbageCollectionCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RegistriesRunGarbageCollectionCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RegistriesRunGarbageCollectionCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RegistriesRunGarbageCollectionCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RegistriesRunGarbageCollectionCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RegistriesRunGarbageCollectionCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class RegistriesUpdateSubscriptionCreateQueryParamsArgsDict(TypedDict):
+class RegistriesUpdateSubscriptionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RegistriesUpdateSubscriptionCreateQueryParamsArgs:
+class RegistriesUpdateSubscriptionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RegistriesUpdateSubscriptionQueryParamsArgsDict(TypedDict):
+class RegistriesUpdateSubscriptionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RegistriesUpdateSubscriptionCreateQueryParamsArgsDict']]]
+    create: NotRequired['RegistriesUpdateSubscriptionCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RegistriesUpdateSubscriptionQueryParamsArgs:
+class RegistriesUpdateSubscriptionQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RegistriesUpdateSubscriptionCreateQueryParamsArgs']] = None):
+                 create: Optional['RegistriesUpdateSubscriptionCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RegistriesUpdateSubscriptionCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RegistriesUpdateSubscriptionCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RegistriesUpdateSubscriptionCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RegistriesUpdateSubscriptionCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RegistriesUpdateSubscriptionCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RegistriesUpdateSubscriptionCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class RegistriesValidateNameCreateQueryParamsArgsDict(TypedDict):
+class RegistriesValidateNameCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RegistriesValidateNameCreateQueryParamsArgs:
+class RegistriesValidateNameCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RegistriesValidateNameQueryParamsArgsDict(TypedDict):
+class RegistriesValidateNameQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RegistriesValidateNameCreateQueryParamsArgsDict']]]
+    create: NotRequired['RegistriesValidateNameCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RegistriesValidateNameQueryParamsArgs:
+class RegistriesValidateNameQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RegistriesValidateNameCreateQueryParamsArgs']] = None):
+                 create: Optional['RegistriesValidateNameCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RegistriesValidateNameCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RegistriesValidateNameCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RegistriesValidateNameCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RegistriesValidateNameCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RegistriesValidateNameCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RegistriesValidateNameCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

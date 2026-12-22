@@ -5,6 +5,21 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteMicrovmsPauseArgs, ExecuteMicrovmsPauseResult, ExecuteMicrovmsPauseOutputArgs } from "./executeMicrovmsPause";
+export const executeMicrovmsPause: typeof import("./executeMicrovmsPause").executeMicrovmsPause = null as any;
+export const executeMicrovmsPauseOutput: typeof import("./executeMicrovmsPause").executeMicrovmsPauseOutput = null as any;
+utilities.lazyLoad(exports, ["executeMicrovmsPause","executeMicrovmsPauseOutput"], () => require("./executeMicrovmsPause"));
+
+export { ExecuteMicrovmsResumeArgs, ExecuteMicrovmsResumeResult, ExecuteMicrovmsResumeOutputArgs } from "./executeMicrovmsResume";
+export const executeMicrovmsResume: typeof import("./executeMicrovmsResume").executeMicrovmsResume = null as any;
+export const executeMicrovmsResumeOutput: typeof import("./executeMicrovmsResume").executeMicrovmsResumeOutput = null as any;
+utilities.lazyLoad(exports, ["executeMicrovmsResume","executeMicrovmsResumeOutput"], () => require("./executeMicrovmsResume"));
+
+export { ExecuteMicrovmsRunCommandArgs, ExecuteMicrovmsRunCommandResult, ExecuteMicrovmsRunCommandOutputArgs } from "./executeMicrovmsRunCommand";
+export const executeMicrovmsRunCommand: typeof import("./executeMicrovmsRunCommand").executeMicrovmsRunCommand = null as any;
+export const executeMicrovmsRunCommandOutput: typeof import("./executeMicrovmsRunCommand").executeMicrovmsRunCommandOutput = null as any;
+utilities.lazyLoad(exports, ["executeMicrovmsRunCommand","executeMicrovmsRunCommandOutput"], () => require("./executeMicrovmsRunCommand"));
+
 export { GetMicrovmArgs, GetMicrovmResult, GetMicrovmOutputArgs } from "./getMicrovm";
 export const getMicrovm: typeof import("./getMicrovm").getMicrovm = null as any;
 export const getMicrovmOutput: typeof import("./getMicrovm").getMicrovmOutput = null as any;
@@ -82,21 +97,6 @@ export type MicrovmURL = import("./microvmURL").MicrovmURL;
 export const MicrovmURL: typeof import("./microvmURL").MicrovmURL = null as any;
 utilities.lazyLoad(exports, ["MicrovmURL"], () => require("./microvmURL"));
 
-export { MicrovmsPauseArgs } from "./microvmsPause";
-export type MicrovmsPause = import("./microvmsPause").MicrovmsPause;
-export const MicrovmsPause: typeof import("./microvmsPause").MicrovmsPause = null as any;
-utilities.lazyLoad(exports, ["MicrovmsPause"], () => require("./microvmsPause"));
-
-export { MicrovmsResumeArgs } from "./microvmsResume";
-export type MicrovmsResume = import("./microvmsResume").MicrovmsResume;
-export const MicrovmsResume: typeof import("./microvmsResume").MicrovmsResume = null as any;
-utilities.lazyLoad(exports, ["MicrovmsResume"], () => require("./microvmsResume"));
-
-export { MicrovmsRunCommandArgs } from "./microvmsRunCommand";
-export type MicrovmsRunCommand = import("./microvmsRunCommand").MicrovmsRunCommand;
-export const MicrovmsRunCommand: typeof import("./microvmsRunCommand").MicrovmsRunCommand = null as any;
-utilities.lazyLoad(exports, ["MicrovmsRunCommand"], () => require("./microvmsRunCommand"));
-
 
 // Export enums:
 export * from "../../types/enums/microvms/v2";
@@ -113,12 +113,6 @@ const _module = {
                 return new MicrovmCheckpoint(name, <any>undefined, { urn })
             case "digitalocean-native:microvms/v2:MicrovmURL":
                 return new MicrovmURL(name, <any>undefined, { urn })
-            case "digitalocean-native:microvms/v2:MicrovmsPause":
-                return new MicrovmsPause(name, <any>undefined, { urn })
-            case "digitalocean-native:microvms/v2:MicrovmsResume":
-                return new MicrovmsResume(name, <any>undefined, { urn })
-            case "digitalocean-native:microvms/v2:MicrovmsRunCommand":
-                return new MicrovmsRunCommand(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

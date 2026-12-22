@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteVectorDatabasesResizeArgs, ExecuteVectorDatabasesResizeResult, ExecuteVectorDatabasesResizeOutputArgs } from "./executeVectorDatabasesResize";
+export const executeVectorDatabasesResize: typeof import("./executeVectorDatabasesResize").executeVectorDatabasesResize = null as any;
+export const executeVectorDatabasesResizeOutput: typeof import("./executeVectorDatabasesResize").executeVectorDatabasesResizeOutput = null as any;
+utilities.lazyLoad(exports, ["executeVectorDatabasesResize","executeVectorDatabasesResizeOutput"], () => require("./executeVectorDatabasesResize"));
+
+export { ExecuteVectorDatabasesRestoreBackupArgs, ExecuteVectorDatabasesRestoreBackupResult, ExecuteVectorDatabasesRestoreBackupOutputArgs } from "./executeVectorDatabasesRestoreBackup";
+export const executeVectorDatabasesRestoreBackup: typeof import("./executeVectorDatabasesRestoreBackup").executeVectorDatabasesRestoreBackup = null as any;
+export const executeVectorDatabasesRestoreBackupOutput: typeof import("./executeVectorDatabasesRestoreBackup").executeVectorDatabasesRestoreBackupOutput = null as any;
+utilities.lazyLoad(exports, ["executeVectorDatabasesRestoreBackup","executeVectorDatabasesRestoreBackupOutput"], () => require("./executeVectorDatabasesRestoreBackup"));
+
 export { GetVectorDatabaseArgs, GetVectorDatabaseResult, GetVectorDatabaseOutputArgs } from "./getVectorDatabase";
 export const getVectorDatabase: typeof import("./getVectorDatabase").getVectorDatabase = null as any;
 export const getVectorDatabaseOutput: typeof import("./getVectorDatabase").getVectorDatabaseOutput = null as any;
@@ -35,16 +45,6 @@ export type VectorDatabase = import("./vectorDatabase").VectorDatabase;
 export const VectorDatabase: typeof import("./vectorDatabase").VectorDatabase = null as any;
 utilities.lazyLoad(exports, ["VectorDatabase"], () => require("./vectorDatabase"));
 
-export { VectorDatabasesResizeArgs } from "./vectorDatabasesResize";
-export type VectorDatabasesResize = import("./vectorDatabasesResize").VectorDatabasesResize;
-export const VectorDatabasesResize: typeof import("./vectorDatabasesResize").VectorDatabasesResize = null as any;
-utilities.lazyLoad(exports, ["VectorDatabasesResize"], () => require("./vectorDatabasesResize"));
-
-export { VectorDatabasesRestoreBackupArgs } from "./vectorDatabasesRestoreBackup";
-export type VectorDatabasesRestoreBackup = import("./vectorDatabasesRestoreBackup").VectorDatabasesRestoreBackup;
-export const VectorDatabasesRestoreBackup: typeof import("./vectorDatabasesRestoreBackup").VectorDatabasesRestoreBackup = null as any;
-utilities.lazyLoad(exports, ["VectorDatabasesRestoreBackup"], () => require("./vectorDatabasesRestoreBackup"));
-
 export { VectorDatabasesTagArgs } from "./vectorDatabasesTag";
 export type VectorDatabasesTag = import("./vectorDatabasesTag").VectorDatabasesTag;
 export const VectorDatabasesTag: typeof import("./vectorDatabasesTag").VectorDatabasesTag = null as any;
@@ -57,10 +57,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:vector-databases/v2:VectorDatabase":
                 return new VectorDatabase(name, <any>undefined, { urn })
-            case "digitalocean-native:vector-databases/v2:VectorDatabasesResize":
-                return new VectorDatabasesResize(name, <any>undefined, { urn })
-            case "digitalocean-native:vector-databases/v2:VectorDatabasesRestoreBackup":
-                return new VectorDatabasesRestoreBackup(name, <any>undefined, { urn })
             case "digitalocean-native:vector-databases/v2:VectorDatabasesTag":
                 return new VectorDatabasesTag(name, <any>undefined, { urn })
             default:

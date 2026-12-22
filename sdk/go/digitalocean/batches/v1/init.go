@@ -23,10 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:batches/v1:InferenceBatch":
 		r = &InferenceBatch{}
-	case "digitalocean-native:batches/v1:InferenceBatchFile":
-		r = &InferenceBatchFile{}
-	case "digitalocean-native:batches/v1:InferenceCancelBatch":
-		r = &InferenceCancelBatch{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

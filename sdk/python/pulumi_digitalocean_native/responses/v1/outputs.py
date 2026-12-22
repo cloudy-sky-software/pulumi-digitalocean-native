@@ -34,23 +34,6 @@ class InferenceResponseCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InferenceResponseCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        InferenceResponseCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        InferenceResponseCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -126,23 +109,6 @@ class InputItemProperties(dict):
 
 @pulumi.output_type
 class OutputItemProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "callId":
-            suggest = "call_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in OutputItemProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        OutputItemProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        OutputItemProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  content: Sequence['outputs.OutputItemPropertiesContentItemProperties'],
                  type: 'OutputItemPropertiesType',
@@ -276,31 +242,6 @@ class ResponseUsage(dict):
     """
     Detailed usage statistics for the Responses API request, including input/output token counts and detailed breakdowns.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "inputTokens":
-            suggest = "input_tokens"
-        elif key == "inputTokensDetails":
-            suggest = "input_tokens_details"
-        elif key == "outputTokens":
-            suggest = "output_tokens"
-        elif key == "outputTokensDetails":
-            suggest = "output_tokens_details"
-        elif key == "totalTokens":
-            suggest = "total_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ResponseUsage. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ResponseUsage.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ResponseUsage.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  input_tokens: _builtins.int,
                  input_tokens_details: 'outputs.ResponseUsageInputTokensDetailsProperties',
@@ -369,23 +310,6 @@ class ResponseUsageInputTokensDetailsProperties(dict):
     """
     A detailed breakdown of the input tokens.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "cachedTokens":
-            suggest = "cached_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ResponseUsageInputTokensDetailsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ResponseUsageInputTokensDetailsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ResponseUsageInputTokensDetailsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  cached_tokens: _builtins.int):
         """
@@ -409,25 +333,6 @@ class ResponseUsageOutputTokensDetailsProperties(dict):
     """
     A detailed breakdown of the output tokens.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "reasoningTokens":
-            suggest = "reasoning_tokens"
-        elif key == "toolOutputTokens":
-            suggest = "tool_output_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ResponseUsageOutputTokensDetailsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ResponseUsageOutputTokensDetailsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ResponseUsageOutputTokensDetailsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  reasoning_tokens: _builtins.int,
                  tool_output_tokens: _builtins.int):
@@ -462,23 +367,6 @@ class StreamOptionsProperties(dict):
     """
     Options for streaming response. Only set this when you set stream to true.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "includeUsage":
-            suggest = "include_usage"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in StreamOptionsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        StreamOptionsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        StreamOptionsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  include_usage: Optional[_builtins.bool] = None):
         """

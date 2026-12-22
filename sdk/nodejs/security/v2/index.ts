@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteSecurityRestoreSecretArgs, ExecuteSecurityRestoreSecretResult, ExecuteSecurityRestoreSecretOutputArgs } from "./executeSecurityRestoreSecret";
+export const executeSecurityRestoreSecret: typeof import("./executeSecurityRestoreSecret").executeSecurityRestoreSecret = null as any;
+export const executeSecurityRestoreSecretOutput: typeof import("./executeSecurityRestoreSecret").executeSecurityRestoreSecretOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecurityRestoreSecret","executeSecurityRestoreSecretOutput"], () => require("./executeSecurityRestoreSecret"));
+
+export { ExecuteSecurityScanRuleArgs, ExecuteSecurityScanRuleResult, ExecuteSecurityScanRuleOutputArgs } from "./executeSecurityScanRule";
+export const executeSecurityScanRule: typeof import("./executeSecurityScanRule").executeSecurityScanRule = null as any;
+export const executeSecurityScanRuleOutput: typeof import("./executeSecurityScanRule").executeSecurityScanRuleOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecurityScanRule","executeSecurityScanRuleOutput"], () => require("./executeSecurityScanRule"));
+
 export { GetSecurityLatestScanArgs, GetSecurityLatestScanResult, GetSecurityLatestScanOutputArgs } from "./getSecurityLatestScan";
 export const getSecurityLatestScan: typeof import("./getSecurityLatestScan").getSecurityLatestScan = null as any;
 export const getSecurityLatestScanOutput: typeof import("./getSecurityLatestScan").getSecurityLatestScanOutput = null as any;
@@ -45,20 +55,10 @@ export const listSecuritySettings: typeof import("./listSecuritySettings").listS
 export const listSecuritySettingsOutput: typeof import("./listSecuritySettings").listSecuritySettingsOutput = null as any;
 utilities.lazyLoad(exports, ["listSecuritySettings","listSecuritySettingsOutput"], () => require("./listSecuritySettings"));
 
-export { SecurityRestoreSecretArgs } from "./securityRestoreSecret";
-export type SecurityRestoreSecret = import("./securityRestoreSecret").SecurityRestoreSecret;
-export const SecurityRestoreSecret: typeof import("./securityRestoreSecret").SecurityRestoreSecret = null as any;
-utilities.lazyLoad(exports, ["SecurityRestoreSecret"], () => require("./securityRestoreSecret"));
-
 export { SecurityScanArgs } from "./securityScan";
 export type SecurityScan = import("./securityScan").SecurityScan;
 export const SecurityScan: typeof import("./securityScan").SecurityScan = null as any;
 utilities.lazyLoad(exports, ["SecurityScan"], () => require("./securityScan"));
-
-export { SecurityScanRuleArgs } from "./securityScanRule";
-export type SecurityScanRule = import("./securityScanRule").SecurityScanRule;
-export const SecurityScanRule: typeof import("./securityScanRule").SecurityScanRule = null as any;
-utilities.lazyLoad(exports, ["SecurityScanRule"], () => require("./securityScanRule"));
 
 export { SecuritySecretArgs } from "./securitySecret";
 export type SecuritySecret = import("./securitySecret").SecuritySecret;
@@ -83,12 +83,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "digitalocean-native:security/v2:SecurityRestoreSecret":
-                return new SecurityRestoreSecret(name, <any>undefined, { urn })
             case "digitalocean-native:security/v2:SecurityScan":
                 return new SecurityScan(name, <any>undefined, { urn })
-            case "digitalocean-native:security/v2:SecurityScanRule":
-                return new SecurityScanRule(name, <any>undefined, { urn })
             case "digitalocean-native:security/v2:SecuritySecret":
                 return new SecuritySecret(name, <any>undefined, { urn })
             case "digitalocean-native:security/v2:SecuritySettingsPlan":

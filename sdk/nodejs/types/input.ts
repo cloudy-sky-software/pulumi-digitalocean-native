@@ -240,11 +240,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ActorLimitsDeleteCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ActorLimitsDeleteCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ActorLimitsDeleteQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ActorLimitsDeleteCreateQueryParams;
         }
 
         /**
@@ -260,11 +280,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ActorLimitsUpdateCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ActorLimitsUpdateCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ActorLimitsUpdateQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ActorLimitsUpdateCreateQueryParams;
         }
 
         /**
@@ -364,11 +404,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ConnectionsRestartCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ConnectionsRestartCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ConnectionsRestartQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ConnectionsRestartCreateQueryParams;
         }
 
         /**
@@ -384,11 +444,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ConnectionsRunAuthorizationCompleteCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ConnectionsRunAuthorizationCompleteCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ConnectionsRunAuthorizationCompleteQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ConnectionsRunAuthorizationCompleteCreateQueryParams;
         }
 
         /**
@@ -404,11 +484,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ConnectionsRunAuthorizationStartCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ConnectionsRunAuthorizationStartCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ConnectionsRunAuthorizationStartQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ConnectionsRunAuthorizationStartCreateQueryParams;
         }
 
         /**
@@ -713,11 +813,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface EndpointVersionsPromotionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface EndpointVersionsPromotionCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface EndpointVersionsPromotionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.EndpointVersionsPromotionCreateQueryParams;
         }
 
         /**
@@ -1049,6 +1169,20 @@ export namespace action_gateway {
         /**
          * Actor's limit for one category.
          */
+        export interface LimitOverride {
+            /**
+             * The category the limit applies to.
+             */
+            category: inputs.action_gateway.v2.LimitOverrideCategory;
+            /**
+             * Calls allowed per minute. 0 blocks every call in the category.
+             */
+            requestsPerMinute: string;
+        }
+
+        /**
+         * Actor's limit for one category.
+         */
         export interface LimitOverrideArgs {
             /**
              * The category the limit applies to.
@@ -1058,6 +1192,12 @@ export namespace action_gateway {
              * Calls allowed per minute. 0 blocks every call in the category.
              */
             requestsPerMinute: pulumi.Input<string>;
+        }
+
+        /**
+         * The category the limit applies to.
+         */
+        export interface LimitOverrideCategory {
         }
 
         /**
@@ -2619,11 +2759,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface McpServersRunResyncCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface McpServersRunResyncCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface McpServersRunResyncQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.McpServersRunResyncCreateQueryParams;
         }
 
         /**
@@ -2722,11 +2882,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface OutViewCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface OutViewCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface OutViewQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.OutViewCreateQueryParams;
         }
 
         /**
@@ -2742,11 +2922,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface OutViewsValidateCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface OutViewsValidateCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface OutViewsValidateQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.OutViewsValidateCreateQueryParams;
         }
 
         /**
@@ -2969,11 +3169,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ToolbeltsDeleteToolCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ToolbeltsDeleteToolCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ToolbeltsDeleteToolQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ToolbeltsDeleteToolCreateQueryParams;
         }
 
         /**
@@ -2989,11 +3209,31 @@ export namespace action_gateway {
         /**
          * Query params for the API request.
          */
+        export interface ToolbeltsToolCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ToolbeltsToolCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ToolbeltsToolQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.action_gateway.v2.ToolbeltsToolCreateQueryParams;
         }
 
         /**
@@ -3223,6 +3463,29 @@ export namespace api {
     /**
      * Query params for the API request.
      */
+    export interface AgentInferenceChatCompletionCreateQueryParams {
+        /**
+         * Additional query params to send with the request that are not defined in the API spec.
+         */
+        additionalParams?: {[key: string]: string};
+        /**
+         * Must be set to true for agent-based completion behavior.
+         */
+        agent: boolean;
+    }
+    /**
+     * agentInferenceChatCompletionCreateQueryParamsProvideDefaults sets the appropriate defaults for AgentInferenceChatCompletionCreateQueryParams
+     */
+    export function agentInferenceChatCompletionCreateQueryParamsProvideDefaults(val: AgentInferenceChatCompletionCreateQueryParams): AgentInferenceChatCompletionCreateQueryParams {
+        return {
+            ...val,
+            agent: (val.agent) ?? true,
+        };
+    }
+
+    /**
+     * Query params for the API request.
+     */
     export interface AgentInferenceChatCompletionCreateQueryParamsArgs {
         /**
          * Additional query params to send with the request that are not defined in the API spec.
@@ -3246,6 +3509,25 @@ export namespace api {
     /**
      * Query params for each of the operations of the resource.
      */
+    export interface AgentInferenceChatCompletionQueryParams {
+        /**
+         * Query params for the create operation.
+         */
+        create: inputs.api.AgentInferenceChatCompletionCreateQueryParams;
+    }
+    /**
+     * agentInferenceChatCompletionQueryParamsProvideDefaults sets the appropriate defaults for AgentInferenceChatCompletionQueryParams
+     */
+    export function agentInferenceChatCompletionQueryParamsProvideDefaults(val: AgentInferenceChatCompletionQueryParams): AgentInferenceChatCompletionQueryParams {
+        return {
+            ...val,
+            create: inputs.api.agentInferenceChatCompletionCreateQueryParamsProvideDefaults(val.create),
+        };
+    }
+
+    /**
+     * Query params for each of the operations of the resource.
+     */
     export interface AgentInferenceChatCompletionQueryParamsArgs {
         /**
          * Query params for the create operation.
@@ -3262,12 +3544,32 @@ export namespace api {
         };
     }
 
+    export interface ChatCompletionTool {
+        function: inputs.api.FunctionObject;
+        /**
+         * The type of the tool. Currently, only function is supported.
+         */
+        type: enums.api.ChatCompletionToolType;
+    }
+
     export interface ChatCompletionToolArgs {
         function: pulumi.Input<inputs.api.FunctionObjectArgs>;
         /**
          * The type of the tool. Currently, only function is supported.
          */
         type: pulumi.Input<enums.api.ChatCompletionToolType>;
+    }
+
+    export interface ChatCompletionToolCall {
+        function: inputs.api.ChatCompletionToolCallFunctionProperties;
+        /**
+         * The ID of the tool call.
+         */
+        id: string;
+        /**
+         * The type of the tool. Currently, only function is supported.
+         */
+        type: enums.api.ChatCompletionToolCallType;
     }
 
     export interface ChatCompletionToolCallArgs {
@@ -3282,6 +3584,17 @@ export namespace api {
         type: pulumi.Input<enums.api.ChatCompletionToolCallType>;
     }
 
+    export interface ChatCompletionToolCallFunctionProperties {
+        /**
+         * The arguments to call the function with, as generated by the model in JSON format.
+         */
+        arguments: string;
+        /**
+         * The name of the function to call.
+         */
+        name: string;
+    }
+
     export interface ChatCompletionToolCallFunctionPropertiesArgs {
         /**
          * The arguments to call the function with, as generated by the model in JSON format.
@@ -3291,6 +3604,36 @@ export namespace api {
          * The name of the function to call.
          */
         name: pulumi.Input<string>;
+    }
+
+    /**
+     * A message in the chat conversation.
+     */
+    export interface ChatMessage {
+        /**
+         * The contents of the message.
+         */
+        content?: string;
+        /**
+         * The reasoning content generated by the model (assistant messages only).
+         */
+        reasoningContent?: string;
+        /**
+         * The refusal message generated by the model (assistant messages only).
+         */
+        refusal?: string;
+        /**
+         * The role of the message author.
+         */
+        role: enums.api.ChatMessageRole;
+        /**
+         * Tool call that this message is responding to (tool messages only).
+         */
+        toolCallId?: string;
+        /**
+         * The tool calls generated by the model (assistant messages only).
+         */
+        toolCalls?: inputs.api.ChatCompletionToolCall[];
     }
 
     /**
@@ -3323,6 +3666,21 @@ export namespace api {
         toolCalls?: pulumi.Input<pulumi.Input<inputs.api.ChatCompletionToolCallArgs>[] | undefined>;
     }
 
+    export interface FunctionObject {
+        /**
+         * A description of what the function does, used by the model to choose when and how to call the function.
+         */
+        description?: string;
+        /**
+         * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
+         */
+        name: string;
+        /**
+         * The parameters the function accepts, described as a JSON Schema object.
+         */
+        parameters?: {[key: string]: any};
+    }
+
     export interface FunctionObjectArgs {
         /**
          * A description of what the function does, used by the model to choose when and how to call the function.
@@ -3341,6 +3699,16 @@ export namespace api {
     /**
      * Options for streaming response. Only set this when you set stream to true.
      */
+    export interface StreamOptionsProperties {
+        /**
+         * If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
+         */
+        includeUsage?: boolean;
+    }
+
+    /**
+     * Options for streaming response. Only set this when you set stream to true.
+     */
     export interface StreamOptionsPropertiesArgs {
         /**
          * If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
@@ -3351,9 +3719,24 @@ export namespace api {
     /**
      * Force a specific tool to be called.
      */
+    export interface ToolChoiceProperties {
+        function: inputs.api.ToolChoicePropertiesFunctionProperties;
+        type: enums.api.ToolChoicePropertiesType;
+    }
+
+    /**
+     * Force a specific tool to be called.
+     */
     export interface ToolChoicePropertiesArgs {
         function: pulumi.Input<inputs.api.ToolChoicePropertiesFunctionPropertiesArgs>;
         type: pulumi.Input<enums.api.ToolChoicePropertiesType>;
+    }
+
+    export interface ToolChoicePropertiesFunctionProperties {
+        /**
+         * The name of the function to call.
+         */
+        name: string;
     }
 
     export interface ToolChoicePropertiesFunctionPropertiesArgs {
@@ -3368,11 +3751,31 @@ export namespace approvals {
     /**
      * Query params for the API request.
      */
+    export interface GatewayApprovalsUpdateCreateQueryParams {
+        /**
+         * Additional query params to send with the request that are not defined in the API spec.
+         */
+        additionalParams?: {[key: string]: string};
+    }
+
+    /**
+     * Query params for the API request.
+     */
     export interface GatewayApprovalsUpdateCreateQueryParamsArgs {
         /**
          * Additional query params to send with the request that are not defined in the API spec.
          */
         additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    /**
+     * Query params for each of the operations of the resource.
+     */
+    export interface GatewayApprovalsUpdateQueryParams {
+        /**
+         * Query params for the create operation.
+         */
+        create?: inputs.approvals.GatewayApprovalsUpdateCreateQueryParams;
     }
 
     /**
@@ -3388,11 +3791,31 @@ export namespace approvals {
     /**
      * Query params for the API request.
      */
+    export interface GatewaySessionApprovalsUpdateCreateQueryParams {
+        /**
+         * Additional query params to send with the request that are not defined in the API spec.
+         */
+        additionalParams?: {[key: string]: string};
+    }
+
+    /**
+     * Query params for the API request.
+     */
     export interface GatewaySessionApprovalsUpdateCreateQueryParamsArgs {
         /**
          * Additional query params to send with the request that are not defined in the API spec.
          */
         additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    /**
+     * Query params for each of the operations of the resource.
+     */
+    export interface GatewaySessionApprovalsUpdateQueryParams {
+        /**
+         * Query params for the create operation.
+         */
+        create?: inputs.approvals.GatewaySessionApprovalsUpdateCreateQueryParams;
     }
 
     /**
@@ -3408,9 +3831,39 @@ export namespace approvals {
 
 export namespace apps {
     export namespace v2 {
+        export interface AppAlertSlackWebhook {
+            channel?: string;
+            url?: string;
+        }
+
         export interface AppAlertSlackWebhookArgs {
             channel?: pulumi.Input<string | undefined>;
             url?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppAlertSpec {
+            /**
+             * Is the alert disabled?
+             */
+            disabled?: boolean;
+            operator?: enums.apps.v2.AppAlertSpecOperator;
+            rule?: enums.apps.v2.AppAlertSpecRule;
+            /**
+             * Threshold value for alert
+             */
+            value?: number;
+            window?: enums.apps.v2.AppAlertSpecWindow;
+        }
+        /**
+         * appAlertSpecProvideDefaults sets the appropriate defaults for AppAlertSpec
+         */
+        export function appAlertSpecProvideDefaults(val: AppAlertSpec): AppAlertSpec {
+            return {
+                ...val,
+                operator: (val.operator) ?? "UNSPECIFIED_OPERATOR",
+                rule: (val.rule) ?? "UNSPECIFIED_RULE",
+                window: (val.window) ?? "UNSPECIFIED_WINDOW",
+            };
         }
 
         export interface AppAlertSpecArgs {
@@ -3435,6 +3888,33 @@ export namespace apps {
                 operator: (val.operator) ?? "UNSPECIFIED_OPERATOR",
                 rule: (val.rule) ?? "UNSPECIFIED_RULE",
                 window: (val.window) ?? "UNSPECIFIED_WINDOW",
+            };
+        }
+
+        /**
+         * Configuration for automatically scaling this component based on metrics.
+         */
+        export interface AppAutoscalingSpec {
+            /**
+             * The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+             */
+            maxInstanceCount?: number;
+            /**
+             * The metrics that the component is scaled on.
+             */
+            metrics?: inputs.apps.v2.AppAutoscalingSpecMetricsProperties;
+            /**
+             * The minimum amount of instances for this component.
+             */
+            minInstanceCount?: number;
+        }
+        /**
+         * appAutoscalingSpecProvideDefaults sets the appropriate defaults for AppAutoscalingSpec
+         */
+        export function appAutoscalingSpecProvideDefaults(val: AppAutoscalingSpec): AppAutoscalingSpec {
+            return {
+                ...val,
+                metrics: (val.metrics ? inputs.apps.v2.appAutoscalingSpecMetricsPropertiesProvideDefaults(val.metrics) : undefined),
             };
         }
 
@@ -3468,6 +3948,25 @@ export namespace apps {
         /**
          * The metrics that the component is scaled on.
          */
+        export interface AppAutoscalingSpecMetricsProperties {
+            /**
+             * Settings for scaling the component based on CPU utilization.
+             */
+            cpu?: inputs.apps.v2.AppAutoscalingSpecMetricsPropertiesCpuProperties;
+        }
+        /**
+         * appAutoscalingSpecMetricsPropertiesProvideDefaults sets the appropriate defaults for AppAutoscalingSpecMetricsProperties
+         */
+        export function appAutoscalingSpecMetricsPropertiesProvideDefaults(val: AppAutoscalingSpecMetricsProperties): AppAutoscalingSpecMetricsProperties {
+            return {
+                ...val,
+                cpu: (val.cpu ? inputs.apps.v2.appAutoscalingSpecMetricsPropertiesCpuPropertiesProvideDefaults(val.cpu) : undefined),
+            };
+        }
+
+        /**
+         * The metrics that the component is scaled on.
+         */
         export interface AppAutoscalingSpecMetricsPropertiesArgs {
             /**
              * Settings for scaling the component based on CPU utilization.
@@ -3481,6 +3980,25 @@ export namespace apps {
             return {
                 ...val,
                 cpu: pulumi.output(val.cpu).apply(v => v === undefined ? undefined : inputs.apps.v2.appAutoscalingSpecMetricsPropertiesCpuPropertiesArgsProvideDefaults(v)),
+            };
+        }
+
+        /**
+         * Settings for scaling the component based on CPU utilization.
+         */
+        export interface AppAutoscalingSpecMetricsPropertiesCpuProperties {
+            /**
+             * The average target CPU utilization for the component.
+             */
+            percent?: number;
+        }
+        /**
+         * appAutoscalingSpecMetricsPropertiesCpuPropertiesProvideDefaults sets the appropriate defaults for AppAutoscalingSpecMetricsPropertiesCpuProperties
+         */
+        export function appAutoscalingSpecMetricsPropertiesCpuPropertiesProvideDefaults(val: AppAutoscalingSpecMetricsPropertiesCpuProperties): AppAutoscalingSpecMetricsPropertiesCpuProperties {
+            return {
+                ...val,
+                percent: (val.percent) ?? 80,
             };
         }
 
@@ -3503,6 +4021,18 @@ export namespace apps {
             };
         }
 
+        export interface AppAutoscalingSpecService {
+            /**
+             * The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+             */
+            maxInstanceCount?: number;
+            metrics?: inputs.apps.v2.AppAutoscalingSpecServicePropertiesMetricsProperties;
+            /**
+             * The minimum amount of instances for this component.
+             */
+            minInstanceCount?: number;
+        }
+
         export interface AppAutoscalingSpecServiceArgs {
             /**
              * The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
@@ -3513,6 +4043,17 @@ export namespace apps {
              * The minimum amount of instances for this component.
              */
             minInstanceCount?: pulumi.Input<number | undefined>;
+        }
+
+        export interface AppAutoscalingSpecServicePropertiesMetricsProperties {
+            /**
+             * Settings for scaling the component based on request duration.
+             */
+            requestDuration?: inputs.apps.v2.AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties;
+            /**
+             * Settings for scaling the component based on requests per second.
+             */
+            requestsPerSecond?: inputs.apps.v2.AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties;
         }
 
         export interface AppAutoscalingSpecServicePropertiesMetricsPropertiesArgs {
@@ -3529,11 +4070,31 @@ export namespace apps {
         /**
          * Settings for scaling the component based on request duration.
          */
+        export interface AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties {
+            /**
+             * The p95 target request duration in milliseconds for the component.
+             */
+            p95Milliseconds?: number;
+        }
+
+        /**
+         * Settings for scaling the component based on request duration.
+         */
         export interface AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesArgs {
             /**
              * The p95 target request duration in milliseconds for the component.
              */
             p95Milliseconds?: pulumi.Input<number | undefined>;
+        }
+
+        /**
+         * Settings for scaling the component based on requests per second.
+         */
+        export interface AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties {
+            /**
+             * The target number of requests per second per instance for the component.
+             */
+            perInstance?: number;
         }
 
         /**
@@ -3554,6 +4115,52 @@ export namespace apps {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        export interface AppDatabaseSpec {
+            /**
+             * The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
+             */
+            clusterName?: string;
+            /**
+             * The name of the MySQL or PostgreSQL database to configure.
+             */
+            dbName?: string;
+            /**
+             * The name of the MySQL or PostgreSQL user to configure.
+             */
+            dbUser?: string;
+            /**
+             * - MYSQL: MySQL
+             * - PG: PostgreSQL
+             * - REDIS: Caching
+             * - MONGODB: MongoDB
+             * - KAFKA: Kafka
+             * - OPENSEARCH: OpenSearch
+             * - VALKEY: ValKey
+             */
+            engine?: enums.apps.v2.AppDatabaseSpecEngine;
+            /**
+             * The database's name. The name must be unique across all components within the same app and cannot use capital letters.
+             */
+            name: string;
+            /**
+             * Whether this is a production or dev database.
+             */
+            production?: boolean;
+            /**
+             * The version of the database engine
+             */
+            version?: string;
+        }
+        /**
+         * appDatabaseSpecProvideDefaults sets the appropriate defaults for AppDatabaseSpec
+         */
+        export function appDatabaseSpecProvideDefaults(val: AppDatabaseSpec): AppDatabaseSpec {
+            return {
+                ...val,
+                engine: (val.engine) ?? "UNSET",
+            };
         }
 
         export interface AppDatabaseSpecArgs {
@@ -3612,6 +4219,45 @@ export namespace apps {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface AppDomainSpec {
+            /**
+             * The hostname for the domain
+             */
+            domain: string;
+            /**
+             * The minimum version of TLS a client application can use to access resources for the domain.  Must be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
+             */
+            minimumTlsVersion?: enums.apps.v2.AppDomainSpecMinimumTlsVersion;
+            /**
+             * - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
+             * - PRIMARY: The primary domain for this app that is displayed as the default in the control panel, used in bindable environment variables, and any other places that reference an app's live URL. Only one domain may be set as primary.
+             * - ALIAS: A non-primary domain
+             */
+            type?: enums.apps.v2.AppDomainSpecType;
+            /**
+             * Indicates whether the domain includes all sub-domains, in addition to the given domain
+             */
+            wildcard?: boolean;
+            /**
+             * Optional. If the domain uses DigitalOcean DNS and you would like App
+             * Platform to automatically manage it for you, set this to the name of the
+             * domain on your account.
+             *
+             * For example, If the domain you are adding is `app.domain.com`, the zone
+             * could be `domain.com`.
+             */
+            zone?: string;
+        }
+        /**
+         * appDomainSpecProvideDefaults sets the appropriate defaults for AppDomainSpec
+         */
+        export function appDomainSpecProvideDefaults(val: AppDomainSpec): AppDomainSpec {
+            return {
+                ...val,
+                type: (val.type) ?? "UNSPECIFIED",
+            };
+        }
+
         export interface AppDomainSpecArgs {
             /**
              * The hostname for the domain
@@ -3654,6 +4300,22 @@ export namespace apps {
         /**
          * Specification for app egress configurations.
          */
+        export interface AppEgressSpec {
+            type?: enums.apps.v2.AppEgressSpecType;
+        }
+        /**
+         * appEgressSpecProvideDefaults sets the appropriate defaults for AppEgressSpec
+         */
+        export function appEgressSpecProvideDefaults(val: AppEgressSpec): AppEgressSpec {
+            return {
+                ...val,
+                type: (val.type) ?? "AUTOASSIGN",
+            };
+        }
+
+        /**
+         * Specification for app egress configurations.
+         */
         export interface AppEgressSpecArgs {
             type?: pulumi.Input<enums.apps.v2.AppEgressSpecType | undefined>;
         }
@@ -3665,6 +4327,35 @@ export namespace apps {
                 ...val,
                 type: (val.type) ?? "AUTOASSIGN",
             };
+        }
+
+        export interface AppFunctionsSpec {
+            alerts?: inputs.apps.v2.AppAlertSpec[];
+            bitbucket?: inputs.apps.v2.AppsBitbucketSourceSpec;
+            cors?: inputs.apps.v2.AppFunctionsSpecCors;
+            /**
+             * A list of environment variables made available to the component.
+             */
+            envs?: inputs.apps.v2.AppVariableDefinition[];
+            git?: inputs.apps.v2.AppsGitSourceSpec;
+            github?: inputs.apps.v2.AppsGithubSourceSpec;
+            gitlab?: inputs.apps.v2.AppsGitlabSourceSpec;
+            /**
+             * A list of configured log forwarding destinations.
+             */
+            logDestinations?: inputs.apps.v2.AppLogDestinationDefinition[];
+            /**
+             * The name. Must be unique across all components within the same app.
+             */
+            name: string;
+            /**
+             * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+             */
+            routes?: inputs.apps.v2.AppRouteSpec[];
+            /**
+             * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+             */
+            sourceDir?: string;
         }
 
         export interface AppFunctionsSpecArgs {
@@ -3696,6 +4387,33 @@ export namespace apps {
             sourceDir?: pulumi.Input<string | undefined>;
         }
 
+        export interface AppFunctionsSpecCors {
+            /**
+             * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+             */
+            allowCredentials?: boolean;
+            /**
+             * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+             */
+            allowHeaders?: string[];
+            /**
+             * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+             */
+            allowMethods?: string[];
+            /**
+             * The set of allowed CORS origins.
+             */
+            allowOrigins?: inputs.apps.v2.AppsStringMatch[];
+            /**
+             * The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+             */
+            exposeHeaders?: string[];
+            /**
+             * An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+             */
+            maxAge?: string;
+        }
+
         export interface AppFunctionsSpecCorsArgs {
             /**
              * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
@@ -3721,6 +4439,37 @@ export namespace apps {
              * An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
              */
             maxAge?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppHealthCheckSpec {
+            /**
+             * The number of failed health checks before considered unhealthy.
+             */
+            failureThreshold?: number;
+            /**
+             * The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+             */
+            httpPath?: string;
+            /**
+             * The number of seconds to wait before beginning health checks.
+             */
+            initialDelaySeconds?: number;
+            /**
+             * The number of seconds to wait between health checks.
+             */
+            periodSeconds?: number;
+            /**
+             * The port on which the health check will be performed.
+             */
+            port?: number;
+            /**
+             * The number of successful health checks before considered healthy.
+             */
+            successThreshold?: number;
+            /**
+             * The number of seconds after which the check times out.
+             */
+            timeoutSeconds?: number;
         }
 
         export interface AppHealthCheckSpecArgs {
@@ -3757,6 +4506,23 @@ export namespace apps {
         /**
          * Specification for app ingress configurations.
          */
+        export interface AppIngressSpec {
+            /**
+             * Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+             * page is shown in a full-viewport iframe. The target must allow framing: avoid
+             * `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+             * that blocks the platform. If omitted, the default platform error page is used.
+             */
+            customErrorPageUrl?: string;
+            /**
+             * Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
+             */
+            rules?: inputs.apps.v2.AppIngressSpecRule[];
+        }
+
+        /**
+         * Specification for app ingress configurations.
+         */
         export interface AppIngressSpecArgs {
             /**
              * Optional HTTPS URL of a custom error page to display when the app is unreachable. The
@@ -3769,6 +4535,22 @@ export namespace apps {
              * Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
              */
             rules?: pulumi.Input<pulumi.Input<inputs.apps.v2.AppIngressSpecRuleArgs>[] | undefined>;
+        }
+
+        export interface AppIngressSpecRule {
+            /**
+             * The component to route to. Only one of `component` or `redirect` may be set.
+             */
+            component?: inputs.apps.v2.AppIngressSpecRuleRoutingComponent;
+            cors?: inputs.apps.v2.AppsCorsPolicy;
+            /**
+             * The match configuration for the rule.
+             */
+            match?: inputs.apps.v2.AppIngressSpecRuleMatch;
+            /**
+             * The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
+             */
+            redirect?: inputs.apps.v2.AppIngressSpecRuleRoutingRedirect;
         }
 
         export interface AppIngressSpecRuleArgs {
@@ -3790,6 +4572,20 @@ export namespace apps {
         /**
          * The match configuration for the rule.
          */
+        export interface AppIngressSpecRuleMatch {
+            /**
+             * The authority to match on.
+             */
+            authority?: inputs.apps.v2.AppIngressSpecRuleStringMatchExact;
+            /**
+             * The path to match on.
+             */
+            path?: inputs.apps.v2.AppIngressSpecRuleStringMatchPrefix;
+        }
+
+        /**
+         * The match configuration for the rule.
+         */
         export interface AppIngressSpecRuleMatchArgs {
             /**
              * The authority to match on.
@@ -3799,6 +4595,24 @@ export namespace apps {
              * The path to match on.
              */
             path?: pulumi.Input<inputs.apps.v2.AppIngressSpecRuleStringMatchPrefixArgs | undefined>;
+        }
+
+        /**
+         * The component to route to. Only one of `component` or `redirect` may be set.
+         */
+        export interface AppIngressSpecRuleRoutingComponent {
+            /**
+             * The name of the component to route to.
+             */
+            name: string;
+            /**
+             * An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for Functions Components and is mutually exclusive with `rewrite`.
+             */
+            preservePathPrefix?: string;
+            /**
+             * An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
+             */
+            rewrite?: string;
         }
 
         /**
@@ -3817,6 +4631,32 @@ export namespace apps {
              * An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
              */
             rewrite?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
+         */
+        export interface AppIngressSpecRuleRoutingRedirect {
+            /**
+             * The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port.
+             */
+            authority?: string;
+            /**
+             * The port to redirect to.
+             */
+            port?: number;
+            /**
+             * The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
+             */
+            redirectCode?: number;
+            /**
+             * The scheme to redirect to. Supported values are `http` or `https`. Default: `https`.
+             */
+            scheme?: string;
+            /**
+             * An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be overwritten to this value, irrespective of the original request URI being matched.
+             */
+            uri?: string;
         }
 
         /**
@@ -3848,11 +4688,31 @@ export namespace apps {
         /**
          * The authority to match on.
          */
+        export interface AppIngressSpecRuleStringMatchExact {
+            /**
+             * Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+             */
+            exact: string;
+        }
+
+        /**
+         * The authority to match on.
+         */
         export interface AppIngressSpecRuleStringMatchExactArgs {
             /**
              * Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
              */
             exact: pulumi.Input<string>;
+        }
+
+        /**
+         * The path to match on.
+         */
+        export interface AppIngressSpecRuleStringMatchPrefix {
+            /**
+             * Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
+             */
+            prefix: string;
         }
 
         /**
@@ -3868,6 +4728,16 @@ export namespace apps {
         /**
          * Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
          */
+        export interface AppInsightsSpec {
+            /**
+             * Runtime logs shipped to Insights.
+             */
+            logs?: inputs.apps.v2.AppInsightsSpecLogsProperties;
+        }
+
+        /**
+         * Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+         */
         export interface AppInsightsSpecArgs {
             /**
              * Runtime logs shipped to Insights.
@@ -3878,11 +4748,92 @@ export namespace apps {
         /**
          * Runtime logs shipped to Insights.
          */
+        export interface AppInsightsSpecLogsProperties {
+            /**
+             * Whether these logs are collected for the component.
+             */
+            enabled?: boolean;
+        }
+
+        /**
+         * Runtime logs shipped to Insights.
+         */
         export interface AppInsightsSpecLogsPropertiesArgs {
             /**
              * Whether these logs are collected for the component.
              */
             enabled?: pulumi.Input<boolean | undefined>;
+        }
+
+        export interface AppJobSpec {
+            bitbucket?: inputs.apps.v2.AppsBitbucketSourceSpec;
+            /**
+             * An optional build command to run while building this component from source.
+             */
+            buildCommand?: string;
+            /**
+             * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+             */
+            dockerfilePath?: string;
+            /**
+             * An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+             */
+            environmentSlug?: string;
+            /**
+             * A list of environment variables made available to the component.
+             */
+            envs?: inputs.apps.v2.AppVariableDefinition[];
+            git?: inputs.apps.v2.AppsGitSourceSpec;
+            github?: inputs.apps.v2.AppsGithubSourceSpec;
+            gitlab?: inputs.apps.v2.AppsGitlabSourceSpec;
+            image?: inputs.apps.v2.AppsImageSourceSpec;
+            /**
+             * Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+             */
+            insights?: inputs.apps.v2.AppInsightsSpec;
+            /**
+             * The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
+             */
+            instanceCount?: number;
+            /**
+             * The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+             */
+            instanceSizeSlug?: enums.apps.v2.AppComponentInstanceBaseInstanceSizeSlug | enums.apps.v2.AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug;
+            /**
+             * - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
+             * - PRE_DEPLOY: Indicates a job that runs before an app deployment.
+             * - POST_DEPLOY: Indicates a job that runs after an app deployment.
+             * - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
+             */
+            kind?: enums.apps.v2.AppJobSpecPropertiesKind;
+            /**
+             * A list of configured log forwarding destinations.
+             */
+            logDestinations?: inputs.apps.v2.AppLogDestinationDefinition[];
+            /**
+             * The name. Must be unique across all components within the same app.
+             */
+            name?: string;
+            /**
+             * An optional run command to override the component's default.
+             */
+            runCommand?: string;
+            /**
+             * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+             */
+            sourceDir?: string;
+            termination?: inputs.apps.v2.AppJobSpecTermination;
+        }
+        /**
+         * appJobSpecProvideDefaults sets the appropriate defaults for AppJobSpec
+         */
+        export function appJobSpecProvideDefaults(val: AppJobSpec): AppJobSpec {
+            return {
+                ...val,
+                image: (val.image ? inputs.apps.v2.appsImageSourceSpecProvideDefaults(val.image) : undefined),
+                instanceCount: (val.instanceCount) ?? 1,
+                kind: (val.kind) ?? "UNSPECIFIED",
+            };
         }
 
         export interface AppJobSpecArgs {
@@ -3956,11 +4907,32 @@ export namespace apps {
             };
         }
 
+        export interface AppJobSpecTermination {
+            /**
+             * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+             */
+            gracePeriodSeconds?: number;
+        }
+
         export interface AppJobSpecTerminationArgs {
             /**
              * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
              */
             gracePeriodSeconds?: pulumi.Input<number | undefined>;
+        }
+
+        /**
+         * DataDog configuration.
+         */
+        export interface AppLogDestinationDatadogSpec {
+            /**
+             * Datadog API key.
+             */
+            apiKey: string;
+            /**
+             * Datadog HTTP log intake endpoint.
+             */
+            endpoint?: string;
         }
 
         /**
@@ -3975,6 +4947,35 @@ export namespace apps {
              * Datadog HTTP log intake endpoint.
              */
             endpoint?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppLogDestinationDefinition {
+            /**
+             * DataDog configuration.
+             */
+            datadog?: inputs.apps.v2.AppLogDestinationDatadogSpec;
+            /**
+             * Logtail configuration.
+             */
+            logtail?: inputs.apps.v2.AppLogDestinationLogtailSpec;
+            name: string;
+            /**
+             * OpenSearch configuration.
+             */
+            openSearch?: inputs.apps.v2.AppLogDestinationOpenSearchSpec;
+            /**
+             * Papertrail configuration.
+             */
+            papertrail?: inputs.apps.v2.AppLogDestinationPapertrailSpec;
+        }
+        /**
+         * appLogDestinationDefinitionProvideDefaults sets the appropriate defaults for AppLogDestinationDefinition
+         */
+        export function appLogDestinationDefinitionProvideDefaults(val: AppLogDestinationDefinition): AppLogDestinationDefinition {
+            return {
+                ...val,
+                openSearch: (val.openSearch ? inputs.apps.v2.appLogDestinationOpenSearchSpecProvideDefaults(val.openSearch) : undefined),
+            };
         }
 
         export interface AppLogDestinationDefinitionArgs {
@@ -4009,11 +5010,54 @@ export namespace apps {
         /**
          * Logtail configuration.
          */
+        export interface AppLogDestinationLogtailSpec {
+            /**
+             * Logtail token.
+             */
+            token?: string;
+        }
+
+        /**
+         * Logtail configuration.
+         */
         export interface AppLogDestinationLogtailSpecArgs {
             /**
              * Logtail token.
              */
             token?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * OpenSearch configuration.
+         */
+        export interface AppLogDestinationOpenSearchSpec {
+            /**
+             * Configure Username and/or Password for Basic authentication.
+             */
+            basicAuth?: inputs.apps.v2.AppLogDestinationOpenSearchSpecBasicAuth;
+            /**
+             * The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
+             * Cannot be specified if `endpoint` is also specified.
+             */
+            clusterName?: string;
+            /**
+             * OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+             * Cannot be specified if `cluster_name` is also specified.
+             */
+            endpoint?: string;
+            /**
+             * The index name to use for the logs. If not set, the default index name is "logs".
+             */
+            indexName?: string;
+        }
+        /**
+         * appLogDestinationOpenSearchSpecProvideDefaults sets the appropriate defaults for AppLogDestinationOpenSearchSpec
+         */
+        export function appLogDestinationOpenSearchSpecProvideDefaults(val: AppLogDestinationOpenSearchSpec): AppLogDestinationOpenSearchSpec {
+            return {
+                ...val,
+                indexName: (val.indexName) ?? "logs",
+            };
         }
 
         /**
@@ -4052,6 +5096,22 @@ export namespace apps {
         /**
          * Configure Username and/or Password for Basic authentication.
          */
+        export interface AppLogDestinationOpenSearchSpecBasicAuth {
+            /**
+             * Password for user defined in User. Is required when `endpoint` is set.
+             * Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
+             */
+            password?: string;
+            /**
+             * Username to authenticate with. Only required when `endpoint` is set.
+             * Defaults to `doadmin` when `cluster_name` is set.
+             */
+            user?: string;
+        }
+
+        /**
+         * Configure Username and/or Password for Basic authentication.
+         */
         export interface AppLogDestinationOpenSearchSpecBasicAuthArgs {
             /**
              * Password for user defined in User. Is required when `endpoint` is set.
@@ -4068,11 +5128,39 @@ export namespace apps {
         /**
          * Papertrail configuration.
          */
+        export interface AppLogDestinationPapertrailSpec {
+            /**
+             * Papertrail syslog endpoint.
+             */
+            endpoint: string;
+        }
+
+        /**
+         * Papertrail configuration.
+         */
         export interface AppLogDestinationPapertrailSpecArgs {
             /**
              * Papertrail syslog endpoint.
              */
             endpoint: pulumi.Input<string>;
+        }
+
+        /**
+         * Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+         */
+        export interface AppMaintenanceSpec {
+            /**
+             * Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+             */
+            archive?: boolean;
+            /**
+             * Indicates whether maintenance mode should be enabled for the app.
+             */
+            enabled?: boolean;
+            /**
+             * A custom offline page to display when maintenance mode is enabled or the app is archived.
+             */
+            offlinePageUrl?: string;
         }
 
         /**
@@ -4139,6 +5227,17 @@ export namespace apps {
             name?: pulumi.Input<string | undefined>;
         }
 
+        export interface AppRouteSpec {
+            /**
+             * (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+             */
+            path?: string;
+            /**
+             * An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
+             */
+            preservePathPrefix?: boolean;
+        }
+
         export interface AppRouteSpecArgs {
             /**
              * (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
@@ -4148,6 +5247,93 @@ export namespace apps {
              * An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
              */
             preservePathPrefix?: pulumi.Input<boolean | undefined>;
+        }
+
+        export interface AppServiceSpec {
+            autoscaling?: inputs.apps.v2.AppAutoscalingSpecService;
+            bitbucket?: inputs.apps.v2.AppsBitbucketSourceSpec;
+            /**
+             * An optional build command to run while building this component from source.
+             */
+            buildCommand?: string;
+            cors?: inputs.apps.v2.AppServiceSpecPropertiesCors;
+            /**
+             * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+             */
+            dockerfilePath?: string;
+            /**
+             * An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+             */
+            environmentSlug?: string;
+            /**
+             * A list of environment variables made available to the component.
+             */
+            envs?: inputs.apps.v2.AppVariableDefinition[];
+            git?: inputs.apps.v2.AppsGitSourceSpec;
+            github?: inputs.apps.v2.AppsGithubSourceSpec;
+            gitlab?: inputs.apps.v2.AppsGitlabSourceSpec;
+            healthCheck?: inputs.apps.v2.AppServiceSpecHealthCheck;
+            /**
+             * The internal port on which this service's run command will listen. Default: 8080
+             * If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.
+             */
+            httpPort?: number;
+            image?: inputs.apps.v2.AppsImageSourceSpec;
+            /**
+             * Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+             */
+            insights?: inputs.apps.v2.AppInsightsSpec;
+            /**
+             * The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
+             */
+            instanceCount?: number;
+            /**
+             * The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+             */
+            instanceSizeSlug?: enums.apps.v2.AppComponentInstanceBaseInstanceSizeSlug | enums.apps.v2.AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug;
+            /**
+             * The ports on which this service will listen for internal traffic.
+             */
+            internalPorts?: number[];
+            livenessHealthCheck?: inputs.apps.v2.AppHealthCheckSpec;
+            /**
+             * A list of configured log forwarding destinations.
+             */
+            logDestinations?: inputs.apps.v2.AppLogDestinationDefinition[];
+            /**
+             * The name. Must be unique across all components within the same app.
+             */
+            name?: string;
+            /**
+             * The protocol which the service uses to serve traffic on the http_port.
+             *
+             * - `HTTP`: The app is serving the HTTP protocol. Default.
+             * - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+             */
+            protocol?: enums.apps.v2.AppServiceSpecPropertiesProtocol;
+            /**
+             * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+             */
+            routes?: inputs.apps.v2.AppRouteSpec[];
+            /**
+             * An optional run command to override the component's default.
+             */
+            runCommand?: string;
+            /**
+             * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+             */
+            sourceDir?: string;
+            termination?: inputs.apps.v2.AppServiceSpecTermination;
+        }
+        /**
+         * appServiceSpecProvideDefaults sets the appropriate defaults for AppServiceSpec
+         */
+        export function appServiceSpecProvideDefaults(val: AppServiceSpec): AppServiceSpec {
+            return {
+                ...val,
+                image: (val.image ? inputs.apps.v2.appsImageSourceSpecProvideDefaults(val.image) : undefined),
+                instanceCount: (val.instanceCount) ?? 1,
+            };
         }
 
         export interface AppServiceSpecArgs {
@@ -4237,6 +5423,37 @@ export namespace apps {
             };
         }
 
+        export interface AppServiceSpecHealthCheck {
+            /**
+             * The number of failed health checks before considered unhealthy.
+             */
+            failureThreshold?: number;
+            /**
+             * The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+             */
+            httpPath?: string;
+            /**
+             * The number of seconds to wait before beginning health checks.
+             */
+            initialDelaySeconds?: number;
+            /**
+             * The number of seconds to wait between health checks.
+             */
+            periodSeconds?: number;
+            /**
+             * The port on which the health check will be performed. If not set, the health check will be performed on the component's http_port.
+             */
+            port?: number;
+            /**
+             * The number of successful health checks before considered healthy.
+             */
+            successThreshold?: number;
+            /**
+             * The number of seconds after which the check times out.
+             */
+            timeoutSeconds?: number;
+        }
+
         export interface AppServiceSpecHealthCheckArgs {
             /**
              * The number of failed health checks before considered unhealthy.
@@ -4268,6 +5485,33 @@ export namespace apps {
             timeoutSeconds?: pulumi.Input<number | undefined>;
         }
 
+        export interface AppServiceSpecPropertiesCors {
+            /**
+             * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+             */
+            allowCredentials?: boolean;
+            /**
+             * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+             */
+            allowHeaders?: string[];
+            /**
+             * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+             */
+            allowMethods?: string[];
+            /**
+             * The set of allowed CORS origins.
+             */
+            allowOrigins?: inputs.apps.v2.AppsStringMatch[];
+            /**
+             * The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+             */
+            exposeHeaders?: string[];
+            /**
+             * An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+             */
+            maxAge?: string;
+        }
+
         export interface AppServiceSpecPropertiesCorsArgs {
             /**
              * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
@@ -4295,6 +5539,17 @@ export namespace apps {
             maxAge?: pulumi.Input<string | undefined>;
         }
 
+        export interface AppServiceSpecTermination {
+            /**
+             * The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
+             */
+            drainSeconds?: number;
+            /**
+             * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+             */
+            gracePeriodSeconds?: number;
+        }
+
         export interface AppServiceSpecTerminationArgs {
             /**
              * The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
@@ -4304,6 +5559,89 @@ export namespace apps {
              * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
              */
             gracePeriodSeconds?: pulumi.Input<number | undefined>;
+        }
+
+        /**
+         * The desired configuration of an application.
+         */
+        export interface AppSpec {
+            /**
+             * Database instances which can provide persistence to workloads within the
+             * application.
+             */
+            databases?: inputs.apps.v2.AppDatabaseSpec[];
+            /**
+             * If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+             * **Note:** This feature is not available for static site components.\
+             * For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+             */
+            disableEdgeCache?: boolean;
+            /**
+             * If set to `true`, email addresses in the app will not be obfuscated. This is
+             * useful for apps that require email addresses to be visible (in the HTML markup).
+             */
+            disableEmailObfuscation?: boolean;
+            /**
+             * A set of hostnames where the application will be available.
+             */
+            domains?: inputs.apps.v2.AppDomainSpec[];
+            /**
+             * Specification for app egress configurations.
+             */
+            egress?: inputs.apps.v2.AppEgressSpec;
+            /**
+             * If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+             */
+            enhancedThreatControlEnabled?: boolean;
+            /**
+             * Workloads which expose publicly-accessible HTTP services via Functions Components.
+             */
+            functions?: inputs.apps.v2.AppFunctionsSpec[];
+            /**
+             * Specification for app ingress configurations.
+             */
+            ingress?: inputs.apps.v2.AppIngressSpec;
+            /**
+             * Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
+             */
+            jobs?: inputs.apps.v2.AppJobSpec[];
+            /**
+             * Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+             */
+            maintenance?: inputs.apps.v2.AppMaintenanceSpec;
+            /**
+             * The name of the app. Must be unique across all apps in the same account.
+             */
+            name: string;
+            /**
+             * The slug form of the geographical origin of the app. Default: `nearest available`
+             */
+            region?: enums.apps.v2.AppSpecRegion;
+            /**
+             * Workloads which expose publicly-accessible HTTP services.
+             */
+            services?: inputs.apps.v2.AppServiceSpec[];
+            /**
+             * Content which can be rendered to static web assets.
+             */
+            staticSites?: inputs.apps.v2.AppStaticSiteSpec[];
+            vpc?: inputs.apps.v2.AppsVpc;
+            /**
+             * Workloads which do not expose publicly-accessible HTTP services.
+             */
+            workers?: inputs.apps.v2.AppWorkerSpec[];
+        }
+        /**
+         * appSpecProvideDefaults sets the appropriate defaults for AppSpec
+         */
+        export function appSpecProvideDefaults(val: AppSpec): AppSpec {
+            return {
+                ...val,
+                disableEdgeCache: (val.disableEdgeCache) ?? false,
+                disableEmailObfuscation: (val.disableEmailObfuscation) ?? false,
+                egress: (val.egress ? inputs.apps.v2.appEgressSpecProvideDefaults(val.egress) : undefined),
+                enhancedThreatControlEnabled: (val.enhancedThreatControlEnabled) ?? false,
+            };
         }
 
         /**
@@ -4389,6 +5727,78 @@ export namespace apps {
             };
         }
 
+        export interface AppStaticSiteSpec {
+            bitbucket?: inputs.apps.v2.AppsBitbucketSourceSpec;
+            /**
+             * An optional build command to run while building this component from source.
+             */
+            buildCommand?: string;
+            /**
+             * The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
+             */
+            catchallDocument?: string;
+            cors?: inputs.apps.v2.AppStaticSiteSpecPropertiesCors;
+            /**
+             * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+             */
+            dockerfilePath?: string;
+            /**
+             * An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+             */
+            environmentSlug?: string;
+            /**
+             * A list of environment variables made available to the component.
+             */
+            envs?: inputs.apps.v2.AppVariableDefinition[];
+            /**
+             * The name of the error document to use when serving this static site. Default: 404.html. If no such file exists within the built assets, App Platform will supply one.
+             */
+            errorDocument?: string;
+            git?: inputs.apps.v2.AppsGitSourceSpec;
+            github?: inputs.apps.v2.AppsGithubSourceSpec;
+            gitlab?: inputs.apps.v2.AppsGitlabSourceSpec;
+            image?: inputs.apps.v2.AppsImageSourceSpec;
+            /**
+             * The name of the index document to use when serving this static site. Default: index.html
+             */
+            indexDocument?: string;
+            /**
+             * A list of configured log forwarding destinations.
+             */
+            logDestinations?: inputs.apps.v2.AppLogDestinationDefinition[];
+            /**
+             * The name. Must be unique across all components within the same app.
+             */
+            name?: string;
+            /**
+             * An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
+             */
+            outputDir?: string;
+            /**
+             * (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+             */
+            routes?: inputs.apps.v2.AppRouteSpec[];
+            /**
+             * An optional run command to override the component's default.
+             */
+            runCommand?: string;
+            /**
+             * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+             */
+            sourceDir?: string;
+        }
+        /**
+         * appStaticSiteSpecProvideDefaults sets the appropriate defaults for AppStaticSiteSpec
+         */
+        export function appStaticSiteSpecProvideDefaults(val: AppStaticSiteSpec): AppStaticSiteSpec {
+            return {
+                ...val,
+                errorDocument: (val.errorDocument) ?? "404.html",
+                image: (val.image ? inputs.apps.v2.appsImageSourceSpecProvideDefaults(val.image) : undefined),
+                indexDocument: (val.indexDocument) ?? "index.html",
+            };
+        }
+
         export interface AppStaticSiteSpecArgs {
             bitbucket?: pulumi.Input<inputs.apps.v2.AppsBitbucketSourceSpecArgs | undefined>;
             /**
@@ -4461,6 +5871,33 @@ export namespace apps {
             };
         }
 
+        export interface AppStaticSiteSpecPropertiesCors {
+            /**
+             * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+             */
+            allowCredentials?: boolean;
+            /**
+             * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+             */
+            allowHeaders?: string[];
+            /**
+             * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+             */
+            allowMethods?: string[];
+            /**
+             * The set of allowed CORS origins.
+             */
+            allowOrigins?: inputs.apps.v2.AppsStringMatch[];
+            /**
+             * The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+             */
+            exposeHeaders?: string[];
+            /**
+             * An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+             */
+            maxAge?: string;
+        }
+
         export interface AppStaticSiteSpecPropertiesCorsArgs {
             /**
              * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
@@ -4486,6 +5923,38 @@ export namespace apps {
              * An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
              */
             maxAge?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppVariableDefinition {
+            /**
+             * The variable name
+             */
+            key: string;
+            /**
+             * - RUN_TIME: Made available only at run-time
+             * - BUILD_TIME: Made available only at build-time
+             * - RUN_AND_BUILD_TIME: Made available at both build and run-time
+             */
+            scope?: enums.apps.v2.AppVariableDefinitionScope;
+            /**
+             * - GENERAL: A plain-text environment variable
+             * - SECRET: A secret encrypted environment variable
+             */
+            type?: enums.apps.v2.AppVariableDefinitionType;
+            /**
+             * The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+             */
+            value?: string;
+        }
+        /**
+         * appVariableDefinitionProvideDefaults sets the appropriate defaults for AppVariableDefinition
+         */
+        export function appVariableDefinitionProvideDefaults(val: AppVariableDefinition): AppVariableDefinition {
+            return {
+                ...val,
+                scope: (val.scope) ?? "RUN_AND_BUILD_TIME",
+                type: (val.type) ?? "GENERAL",
+            };
         }
 
         export interface AppVariableDefinitionArgs {
@@ -4517,6 +5986,75 @@ export namespace apps {
                 ...val,
                 scope: (val.scope) ?? "RUN_AND_BUILD_TIME",
                 type: (val.type) ?? "GENERAL",
+            };
+        }
+
+        export interface AppWorkerSpec {
+            /**
+             * Configuration for automatically scaling this component based on metrics.
+             */
+            autoscaling?: inputs.apps.v2.AppAutoscalingSpec;
+            bitbucket?: inputs.apps.v2.AppsBitbucketSourceSpec;
+            /**
+             * An optional build command to run while building this component from source.
+             */
+            buildCommand?: string;
+            /**
+             * The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+             */
+            dockerfilePath?: string;
+            /**
+             * An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+             */
+            environmentSlug?: string;
+            /**
+             * A list of environment variables made available to the component.
+             */
+            envs?: inputs.apps.v2.AppVariableDefinition[];
+            git?: inputs.apps.v2.AppsGitSourceSpec;
+            github?: inputs.apps.v2.AppsGithubSourceSpec;
+            gitlab?: inputs.apps.v2.AppsGitlabSourceSpec;
+            image?: inputs.apps.v2.AppsImageSourceSpec;
+            /**
+             * Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+             */
+            insights?: inputs.apps.v2.AppInsightsSpec;
+            /**
+             * The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
+             */
+            instanceCount?: number;
+            /**
+             * The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+             */
+            instanceSizeSlug?: enums.apps.v2.AppComponentInstanceBaseInstanceSizeSlug | enums.apps.v2.AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug;
+            livenessHealthCheck?: inputs.apps.v2.AppHealthCheckSpec;
+            /**
+             * A list of configured log forwarding destinations.
+             */
+            logDestinations?: inputs.apps.v2.AppLogDestinationDefinition[];
+            /**
+             * The name. Must be unique across all components within the same app.
+             */
+            name?: string;
+            /**
+             * An optional run command to override the component's default.
+             */
+            runCommand?: string;
+            /**
+             * An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+             */
+            sourceDir?: string;
+            termination?: inputs.apps.v2.AppWorkerSpecTermination;
+        }
+        /**
+         * appWorkerSpecProvideDefaults sets the appropriate defaults for AppWorkerSpec
+         */
+        export function appWorkerSpecProvideDefaults(val: AppWorkerSpec): AppWorkerSpec {
+            return {
+                ...val,
+                autoscaling: (val.autoscaling ? inputs.apps.v2.appAutoscalingSpecProvideDefaults(val.autoscaling) : undefined),
+                image: (val.image ? inputs.apps.v2.appsImageSourceSpecProvideDefaults(val.image) : undefined),
+                instanceCount: (val.instanceCount) ?? 1,
             };
         }
 
@@ -4589,11 +6127,28 @@ export namespace apps {
             };
         }
 
+        export interface AppWorkerSpecTermination {
+            /**
+             * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+             */
+            gracePeriodSeconds?: number;
+        }
+
         export interface AppWorkerSpecTerminationArgs {
             /**
              * The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
              */
             gracePeriodSeconds?: pulumi.Input<number | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsAssignAlertDestinationCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -4609,11 +6164,36 @@ export namespace apps {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AppsAssignAlertDestinationQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsAssignAlertDestinationCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AppsAssignAlertDestinationQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsAssignAlertDestinationCreateQueryParamsArgs | undefined>;
+        }
+
+        export interface AppsBitbucketSourceSpec {
+            /**
+             * The name of the branch to use
+             */
+            branch?: string;
+            /**
+             * Whether to automatically deploy new commits made to the repo
+             */
+            deployOnPush?: boolean;
+            /**
+             * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+             */
+            repo?: string;
         }
 
         export interface AppsBitbucketSourceSpecArgs {
@@ -4634,6 +6214,16 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface AppsCancelEventCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AppsCancelEventCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -4644,11 +6234,35 @@ export namespace apps {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AppsCancelEventQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsCancelEventCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AppsCancelEventQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsCancelEventCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsCancelJobInvocationCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * The job name to list job invocations for.
+             */
+            jobName?: string;
         }
 
         /**
@@ -4668,11 +6282,48 @@ export namespace apps {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AppsCancelJobInvocationQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsCancelJobInvocationCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AppsCancelJobInvocationQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsCancelJobInvocationCreateQueryParamsArgs | undefined>;
+        }
+
+        export interface AppsCorsPolicy {
+            /**
+             * Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+             */
+            allowCredentials?: boolean;
+            /**
+             * The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+             */
+            allowHeaders?: string[];
+            /**
+             * The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+             */
+            allowMethods?: string[];
+            /**
+             * The set of allowed CORS origins.
+             */
+            allowOrigins?: inputs.apps.v2.AppsStringMatch[];
+            /**
+             * The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+             */
+            exposeHeaders?: string[];
+            /**
+             * An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+             */
+            maxAge?: string;
         }
 
         export interface AppsCorsPolicyArgs {
@@ -4736,6 +6387,17 @@ export namespace apps {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface AppsGitSourceSpec {
+            /**
+             * The name of the branch to use
+             */
+            branch?: string;
+            /**
+             * The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
+             */
+            repoCloneUrl?: string;
+        }
+
         export interface AppsGitSourceSpecArgs {
             /**
              * The name of the branch to use
@@ -4745,6 +6407,21 @@ export namespace apps {
              * The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
              */
             repoCloneUrl?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppsGithubSourceSpec {
+            /**
+             * The name of the branch to use
+             */
+            branch?: string;
+            /**
+             * Whether to automatically deploy new commits made to the repo
+             */
+            deployOnPush?: boolean;
+            /**
+             * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+             */
+            repo?: string;
         }
 
         export interface AppsGithubSourceSpecArgs {
@@ -4762,6 +6439,21 @@ export namespace apps {
             repo?: pulumi.Input<string | undefined>;
         }
 
+        export interface AppsGitlabSourceSpec {
+            /**
+             * The name of the branch to use
+             */
+            branch?: string;
+            /**
+             * Whether to automatically deploy new commits made to the repo
+             */
+            deployOnPush?: boolean;
+            /**
+             * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+             */
+            repo?: string;
+        }
+
         export interface AppsGitlabSourceSpecArgs {
             /**
              * The name of the branch to use
@@ -4775,6 +6467,47 @@ export namespace apps {
              * The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
              */
             repo?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppsImageSourceSpec {
+            deployOnPush?: inputs.apps.v2.AppsImageSourceSpecDeployOnPushProperties;
+            /**
+             * The image digest. Cannot be specified if tag is provided.
+             */
+            digest?: string;
+            /**
+             * The registry name. Must be left empty for the `DOCR` registry type.
+             */
+            registry?: string;
+            /**
+             * The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+             * - "$username:$access_token" for registries of type `DOCKER_HUB`.
+             * - "$username:$access_token" for registries of type `GHCR`.
+             */
+            registryCredentials?: string;
+            /**
+             * - DOCKER_HUB: The DockerHub container registry type.
+             * - DOCR: The DigitalOcean container registry type.
+             * - GHCR: The Github container registry type.
+             */
+            registryType?: enums.apps.v2.AppsImageSourceSpecRegistryType;
+            /**
+             * The repository name.
+             */
+            repository?: string;
+            /**
+             * The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
+             */
+            tag?: string;
+        }
+        /**
+         * appsImageSourceSpecProvideDefaults sets the appropriate defaults for AppsImageSourceSpec
+         */
+        export function appsImageSourceSpecProvideDefaults(val: AppsImageSourceSpec): AppsImageSourceSpec {
+            return {
+                ...val,
+                tag: (val.tag) ?? "latest",
+            };
         }
 
         export interface AppsImageSourceSpecArgs {
@@ -4818,11 +6551,28 @@ export namespace apps {
             };
         }
 
+        export interface AppsImageSourceSpecDeployOnPushProperties {
+            /**
+             * Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
+             */
+            enabled?: boolean;
+        }
+
         export interface AppsImageSourceSpecDeployOnPushPropertiesArgs {
             /**
              * Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
              */
             enabled?: pulumi.Input<boolean | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsListMetricsBandwidthDailyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -4838,11 +6588,31 @@ export namespace apps {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AppsListMetricsBandwidthDailyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsListMetricsBandwidthDailyCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AppsListMetricsBandwidthDailyQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsListMetricsBandwidthDailyCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsRestartCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -4858,11 +6628,31 @@ export namespace apps {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AppsRestartQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsRestartCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AppsRestartQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsRestartCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -4878,11 +6668,36 @@ export namespace apps {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AppsRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsRollbackCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AppsRollbackQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsRollbackCreateQueryParamsArgs | undefined>;
+        }
+
+        export interface AppsStringMatch {
+            /**
+             * Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+             */
+            exact?: string;
+            /**
+             * Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+             */
+            prefix?: string;
+            /**
+             * RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2 syntax, see: https://github.com/google/re2/wiki/Syntax
+             */
+            regex?: string;
         }
 
         export interface AppsStringMatchArgs {
@@ -4903,11 +6718,31 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface AppsValidateAppSpecCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AppsValidateAppSpecCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsValidateAppSpecQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsValidateAppSpecCreateQueryParams;
         }
 
         /**
@@ -4923,11 +6758,31 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface AppsValidateRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AppsValidateRollbackCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsValidateRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsValidateRollbackCreateQueryParams;
         }
 
         /**
@@ -4940,9 +6795,18 @@ export namespace apps {
             create?: pulumi.Input<inputs.apps.v2.AppsValidateRollbackCreateQueryParamsArgs | undefined>;
         }
 
+        export interface AppsVpc {
+            egressIps?: inputs.apps.v2.AppsVpcEgressIp[];
+            id?: string;
+        }
+
         export interface AppsVpcArgs {
             egressIps?: pulumi.Input<pulumi.Input<inputs.apps.v2.AppsVpcEgressIpArgs>[] | undefined>;
             id?: pulumi.Input<string | undefined>;
+        }
+
+        export interface AppsVpcEgressIp {
+            ip?: string;
         }
 
         export interface AppsVpcEgressIpArgs {
@@ -5955,6 +7819,16 @@ export namespace async_invoke {
         /**
          * Query params for the API request.
          */
+        export interface InferenceAsyncInvokeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceAsyncInvokeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -5965,11 +7839,32 @@ export namespace async_invoke {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface InferenceAsyncInvokeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.async_invoke.v1.InferenceAsyncInvokeCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface InferenceAsyncInvokeQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.async_invoke.v1.InferenceAsyncInvokeCreateQueryParamsArgs | undefined>;
+        }
+
+        export interface TagsItemProperties {
+            /**
+             * The tag key.
+             */
+            key: string;
+            /**
+             * The tag value.
+             */
+            value: string;
         }
 
         export interface TagsItemPropertiesArgs {
@@ -5990,11 +7885,31 @@ export namespace audio {
         /**
          * Query params for the API request.
          */
+        export interface InferenceSpeechCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceSpeechCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface InferenceSpeechQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.audio.v1.InferenceSpeechCreateQueryParams;
         }
 
         /**
@@ -6065,11 +7980,31 @@ export namespace batches {
         /**
          * Query params for the API request.
          */
+        export interface InferenceBatchFileCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceBatchFileCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface InferenceBatchFileQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.batches.v1.InferenceBatchFileCreateQueryParams;
         }
 
         /**
@@ -6109,11 +8044,31 @@ export namespace batches {
         /**
          * Query params for the API request.
          */
+        export interface InferenceCancelBatchCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceCancelBatchCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface InferenceCancelBatchQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.batches.v1.InferenceCancelBatchCreateQueryParams;
         }
 
         /**
@@ -6911,12 +8866,32 @@ export namespace certificates {
 
 export namespace chat {
     export namespace v1 {
+        export interface ChatCompletionTool {
+            function: inputs.chat.v1.FunctionObject;
+            /**
+             * The type of the tool. Currently, only function is supported.
+             */
+            type: enums.chat.v1.ChatCompletionToolType;
+        }
+
         export interface ChatCompletionToolArgs {
             function: pulumi.Input<inputs.chat.v1.FunctionObjectArgs>;
             /**
              * The type of the tool. Currently, only function is supported.
              */
             type: pulumi.Input<enums.chat.v1.ChatCompletionToolType>;
+        }
+
+        export interface ChatCompletionToolCall {
+            function: inputs.chat.v1.ChatCompletionToolCallFunctionProperties;
+            /**
+             * The ID of the tool call.
+             */
+            id: string;
+            /**
+             * The type of the tool. Currently, only function is supported.
+             */
+            type: enums.chat.v1.ChatCompletionToolCallType;
         }
 
         export interface ChatCompletionToolCallArgs {
@@ -6931,6 +8906,17 @@ export namespace chat {
             type: pulumi.Input<enums.chat.v1.ChatCompletionToolCallType>;
         }
 
+        export interface ChatCompletionToolCallFunctionProperties {
+            /**
+             * The arguments to call the function with, as generated by the model in JSON format.
+             */
+            arguments: string;
+            /**
+             * The name of the function to call.
+             */
+            name: string;
+        }
+
         export interface ChatCompletionToolCallFunctionPropertiesArgs {
             /**
              * The arguments to call the function with, as generated by the model in JSON format.
@@ -6940,6 +8926,36 @@ export namespace chat {
              * The name of the function to call.
              */
             name: pulumi.Input<string>;
+        }
+
+        /**
+         * A message in the chat conversation.
+         */
+        export interface ChatMessage {
+            /**
+             * The contents of the message.
+             */
+            content?: string;
+            /**
+             * The reasoning content generated by the model (assistant messages only).
+             */
+            reasoningContent?: string;
+            /**
+             * The refusal message generated by the model (assistant messages only).
+             */
+            refusal?: string;
+            /**
+             * The role of the message author.
+             */
+            role: enums.chat.v1.ChatMessageRole;
+            /**
+             * Tool call that this message is responding to (tool messages only).
+             */
+            toolCallId?: string;
+            /**
+             * The tool calls generated by the model (assistant messages only).
+             */
+            toolCalls?: inputs.chat.v1.ChatCompletionToolCall[];
         }
 
         /**
@@ -6972,6 +8988,21 @@ export namespace chat {
             toolCalls?: pulumi.Input<pulumi.Input<inputs.chat.v1.ChatCompletionToolCallArgs>[] | undefined>;
         }
 
+        export interface FunctionObject {
+            /**
+             * A description of what the function does, used by the model to choose when and how to call the function.
+             */
+            description?: string;
+            /**
+             * The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
+             */
+            name: string;
+            /**
+             * The parameters the function accepts, described as a JSON Schema object.
+             */
+            parameters?: {[key: string]: any};
+        }
+
         export interface FunctionObjectArgs {
             /**
              * A description of what the function does, used by the model to choose when and how to call the function.
@@ -6990,11 +9021,31 @@ export namespace chat {
         /**
          * Query params for the API request.
          */
+        export interface InferenceChatCompletionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceChatCompletionCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface InferenceChatCompletionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.chat.v1.InferenceChatCompletionCreateQueryParams;
         }
 
         /**
@@ -7010,6 +9061,16 @@ export namespace chat {
         /**
          * Options for streaming response. Only set this when you set stream to true.
          */
+        export interface StreamOptionsProperties {
+            /**
+             * If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
+             */
+            includeUsage?: boolean;
+        }
+
+        /**
+         * Options for streaming response. Only set this when you set stream to true.
+         */
         export interface StreamOptionsPropertiesArgs {
             /**
              * If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
@@ -7020,9 +9081,24 @@ export namespace chat {
         /**
          * Force a specific tool to be called.
          */
+        export interface ToolChoiceProperties {
+            function: inputs.chat.v1.ToolChoicePropertiesFunctionProperties;
+            type: enums.chat.v1.ToolChoicePropertiesType;
+        }
+
+        /**
+         * Force a specific tool to be called.
+         */
         export interface ToolChoicePropertiesArgs {
             function: pulumi.Input<inputs.chat.v1.ToolChoicePropertiesFunctionPropertiesArgs>;
             type: pulumi.Input<enums.chat.v1.ToolChoicePropertiesType>;
+        }
+
+        export interface ToolChoicePropertiesFunctionProperties {
+            /**
+             * The name of the function to call.
+             */
+            name: string;
         }
 
         export interface ToolChoicePropertiesFunctionPropertiesArgs {
@@ -7038,11 +9114,31 @@ export namespace code {
     /**
      * Query params for the API request.
      */
+    export interface GatewayCodeRunCreateQueryParams {
+        /**
+         * Additional query params to send with the request that are not defined in the API spec.
+         */
+        additionalParams?: {[key: string]: string};
+    }
+
+    /**
+     * Query params for the API request.
+     */
     export interface GatewayCodeRunCreateQueryParamsArgs {
         /**
          * Additional query params to send with the request that are not defined in the API spec.
          */
         additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    /**
+     * Query params for each of the operations of the resource.
+     */
+    export interface GatewayCodeRunQueryParams {
+        /**
+         * Query params for the create operation.
+         */
+        create?: inputs.code.GatewayCodeRunCreateQueryParams;
     }
 
     /**
@@ -8516,11 +10612,31 @@ export namespace databases {
         /**
          * Query params for the API request.
          */
+        export interface DatabasesReAuthCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface DatabasesReAuthCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DatabasesReAuthQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.databases.v2.DatabasesReAuthCreateQueryParams;
         }
 
         /**
@@ -9568,6 +11684,17 @@ export namespace databases {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        export interface MysqlSettings {
+            /**
+             * A string specifying the authentication method to be used for connections
+             * to the MySQL user account. The valid values are `mysql_native_password`
+             * or `caching_sha2_password`. If excluded when creating a new user, the
+             * default for the version of MySQL in use will be used. As of MySQL 8.0, the
+             * default is `caching_sha2_password`.
+             */
+            authPlugin: enums.databases.v2.MysqlSettingsAuthPlugin;
         }
 
         export interface MysqlSettingsArgs {
@@ -10806,11 +12933,44 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface ChangeBackupPolicyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ChangeBackupPolicyCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        export interface ChangeBackupPolicyPropertiesBackupPolicy {
+            /**
+             * The hour of the day that the backup window will start.
+             */
+            hour?: enums.droplets.v2.DropletBackupPolicyHour;
+            /**
+             * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+             */
+            plan?: enums.droplets.v2.DropletBackupPolicyPlan;
+            /**
+             * The number of days the backup will be retained.
+             */
+            retentionPeriodDays?: number;
+            /**
+             * The day of the week on which the backup will occur.
+             */
+            weekday?: enums.droplets.v2.DropletBackupPolicyWeekday;
+            /**
+             * The length of the backup window starting from `hour`.
+             */
+            windowLengthHours?: number;
         }
 
         export interface ChangeBackupPolicyPropertiesBackupPolicyArgs {
@@ -10839,11 +12999,31 @@ export namespace droplets {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface ChangeBackupPolicyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.ChangeBackupPolicyCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface ChangeBackupPolicyQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.droplets.v2.ChangeBackupPolicyCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface ChangeKernelCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -10859,6 +13039,16 @@ export namespace droplets {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface ChangeKernelQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.ChangeKernelCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface ChangeKernelQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -10869,11 +13059,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface DisableBackupsCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface DisableBackupsCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DisableBackupsQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.DisableBackupsCreateQueryParams;
         }
 
         /**
@@ -10960,11 +13170,44 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface EnableBackupsCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface EnableBackupsCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        export interface EnableBackupsPropertiesBackupPolicy {
+            /**
+             * The hour of the day that the backup window will start.
+             */
+            hour?: enums.droplets.v2.DropletBackupPolicyHour;
+            /**
+             * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+             */
+            plan?: enums.droplets.v2.DropletBackupPolicyPlan;
+            /**
+             * The number of days the backup will be retained.
+             */
+            retentionPeriodDays?: number;
+            /**
+             * The day of the week on which the backup will occur.
+             */
+            weekday?: enums.droplets.v2.DropletBackupPolicyWeekday;
+            /**
+             * The length of the backup window starting from `hour`.
+             */
+            windowLengthHours?: number;
         }
 
         export interface EnableBackupsPropertiesBackupPolicyArgs {
@@ -10993,6 +13236,16 @@ export namespace droplets {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface EnableBackupsQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.EnableBackupsCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface EnableBackupsQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -11003,11 +13256,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface EnableIpv6CreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface EnableIpv6CreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface EnableIpv6QueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.EnableIpv6CreateQueryParams;
         }
 
         /**
@@ -11775,11 +14048,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface PasswordResetCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface PasswordResetCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface PasswordResetQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.PasswordResetCreateQueryParams;
         }
 
         /**
@@ -11795,11 +14088,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface PowerCycleCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface PowerCycleCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface PowerCycleQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.PowerCycleCreateQueryParams;
         }
 
         /**
@@ -11815,11 +14128,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface PowerOffCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface PowerOffCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface PowerOffQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.PowerOffCreateQueryParams;
         }
 
         /**
@@ -11835,11 +14168,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface PowerOnCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface PowerOnCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface PowerOnQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.PowerOnCreateQueryParams;
         }
 
         /**
@@ -11855,11 +14208,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface RebootCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RebootCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RebootQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.RebootCreateQueryParams;
         }
 
         /**
@@ -11875,11 +14248,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface RebuildCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RebuildCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RebuildQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.RebuildCreateQueryParams;
         }
 
         /**
@@ -11895,11 +14288,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface RenameCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RenameCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RenameQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.RenameCreateQueryParams;
         }
 
         /**
@@ -11915,11 +14328,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface ResizeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ResizeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ResizeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.ResizeCreateQueryParams;
         }
 
         /**
@@ -11935,11 +14368,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface RestoreCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RestoreCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RestoreQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.RestoreCreateQueryParams;
         }
 
         /**
@@ -11955,11 +14408,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface ShutdownCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ShutdownCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ShutdownQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.ShutdownCreateQueryParams;
         }
 
         /**
@@ -11975,11 +14448,31 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
+        export interface SnapshotCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SnapshotCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SnapshotQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.SnapshotCreateQueryParams;
         }
 
         /**
@@ -12000,11 +14493,31 @@ export namespace embeddings {
         /**
          * Query params for the API request.
          */
+        export interface InferenceEmbeddingCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceEmbeddingCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface InferenceEmbeddingQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.embeddings.v1.InferenceEmbeddingCreateQueryParams;
         }
 
         /**
@@ -12143,11 +14656,31 @@ export namespace firewalls {
         /**
          * Query params for the API request.
          */
+        export interface FirewallsAssignDropletCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface FirewallsAssignDropletCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface FirewallsAssignDropletQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.firewalls.v2.FirewallsAssignDropletCreateQueryParams;
         }
 
         /**
@@ -12315,11 +14848,31 @@ export namespace floating_ips {
         /**
          * Query params for the API request.
          */
+        export interface AssignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AssignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AssignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.floating_ips.v2.AssignCreateQueryParams;
         }
 
         /**
@@ -12529,11 +15082,31 @@ export namespace floating_ips {
         /**
          * Query params for the API request.
          */
+        export interface UnassignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface UnassignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface UnassignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.floating_ips.v2.UnassignCreateQueryParams;
         }
 
         /**
@@ -12857,6 +15430,17 @@ export namespace gen_ai {
             secretKey?: pulumi.Input<string | undefined>;
         }
 
+        export interface ApiAgentGuardrailInput {
+            /**
+             * Guardrail uuid
+             */
+            guardrailUuid?: string;
+            /**
+             * Priority of the guardrail
+             */
+            priority?: number;
+        }
+
         export interface ApiAgentGuardrailInputArgs {
             /**
              * Guardrail uuid
@@ -12962,6 +15546,24 @@ export namespace gen_ai {
              * Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens for reference.
              */
             refreshToken?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * File to upload as data source for knowledge base.
+         */
+        export interface ApiFileUploadDataSource {
+            /**
+             * The original file name
+             */
+            originalFileName?: string;
+            /**
+             * The size of the file in bytes
+             */
+            sizeInBytes?: string;
+            /**
+             * The object key the file was stored as
+             */
+            storedObjectKey?: string;
         }
 
         /**
@@ -13116,6 +15718,20 @@ export namespace gen_ai {
         /**
          * A single file’s metadata in the request.
          */
+        export interface ApiPresignedUrlFile {
+            /**
+             * Local filename
+             */
+            fileName?: string;
+            /**
+             * The size of the file in bytes.
+             */
+            fileSize?: string;
+        }
+
+        /**
+         * A single file’s metadata in the request.
+         */
         export interface ApiPresignedUrlFileArgs {
             /**
              * Local filename
@@ -13264,6 +15880,49 @@ export namespace gen_ai {
         /**
          * Reference to the original source of the model
          */
+        export interface CustomModelSourceRef {
+            /**
+             * Access level required for the model repository
+             */
+            accessType?: enums.gen_ai.v2.CustomModelSourceRefAccessType;
+            /**
+             * Spaces bucket name
+             */
+            bucket?: string;
+            /**
+             * Git commit SHA of the model version
+             */
+            commitSha?: string;
+            /**
+             * User-provided HuggingFace token for gated/private models (not persisted in source_ref)
+             */
+            hfToken?: string;
+            /**
+             * Object prefix path in the bucket
+             */
+            prefix?: string;
+            /**
+             * Spaces bucket region
+             */
+            region?: string;
+            /**
+             * Huggingface repository identifier
+             */
+            repoId?: string;
+        }
+        /**
+         * customModelSourceRefProvideDefaults sets the appropriate defaults for CustomModelSourceRef
+         */
+        export function customModelSourceRefProvideDefaults(val: CustomModelSourceRef): CustomModelSourceRef {
+            return {
+                ...val,
+                accessType: (val.accessType) ?? "ACCESS_TYPE_UNSPECIFIED",
+            };
+        }
+
+        /**
+         * Reference to the original source of the model
+         */
         export interface CustomModelSourceRefArgs {
             /**
              * Access level required for the model repository
@@ -13302,6 +15961,16 @@ export namespace gen_ai {
                 ...val,
                 accessType: (val.accessType) ?? "ACCESS_TYPE_UNSPECIFIED",
             };
+        }
+
+        /**
+         * User-defined tags for organizing models
+         */
+        export interface CustomModelTags {
+            /**
+             * List of tag strings
+             */
+            tags?: string[];
         }
 
         /**
@@ -13575,11 +16244,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiAttachAgentCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiAttachAgentCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiAttachAgentFunctionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -13595,11 +16284,31 @@ export namespace gen_ai {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface GenaiAttachAgentFunctionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiAttachAgentFunctionCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface GenaiAttachAgentFunctionQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.gen_ai.v2.GenaiAttachAgentFunctionCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiAttachAgentGuardrailCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -13615,11 +16324,31 @@ export namespace gen_ai {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface GenaiAttachAgentGuardrailQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiAttachAgentGuardrailCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface GenaiAttachAgentGuardrailQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.gen_ai.v2.GenaiAttachAgentGuardrailCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiAttachAgentQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiAttachAgentCreateQueryParams;
         }
 
         /**
@@ -13635,11 +16364,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiAttachKnowledgeBaseCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiAttachKnowledgeBaseCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiAttachKnowledgeBaseQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiAttachKnowledgeBaseCreateQueryParams;
         }
 
         /**
@@ -13771,11 +16520,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiDataSourceFileUploadPresignedUrlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiDataSourceFileUploadPresignedUrlCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiDataSourceFileUploadPresignedUrlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiDataSourceFileUploadPresignedUrlCreateQueryParams;
         }
 
         /**
@@ -13791,11 +16560,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiDuplicateScenarioCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiDuplicateScenarioCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiDuplicateScenarioQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiDuplicateScenarioCreateQueryParams;
         }
 
         /**
@@ -13811,11 +16600,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiEvaluationDataCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiEvaluationDataCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -13831,11 +16640,31 @@ export namespace gen_ai {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface GenaiEvaluationDataFileUploadPresignedUrlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface GenaiEvaluationDataFileUploadPresignedUrlQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.gen_ai.v2.GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiEvaluationDataQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiEvaluationDataCreateQueryParams;
         }
 
         /**
@@ -13903,11 +16732,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiGeneratedScenarioCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiGeneratedScenarioCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiGeneratedScenarioQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiGeneratedScenarioCreateQueryParams;
         }
 
         /**
@@ -13923,11 +16772,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiImportCustomModelCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiImportCustomModelCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiImportCustomModelQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiImportCustomModelCreateQueryParams;
         }
 
         /**
@@ -14135,11 +17004,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiModelEvalDataUploadPresignedUrlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiModelEvalDataUploadPresignedUrlCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiModelEvalDataUploadPresignedUrlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiModelEvalDataUploadPresignedUrlCreateQueryParams;
         }
 
         /**
@@ -14287,11 +17176,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiOauth2DropboxTokenCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiOauth2DropboxTokenCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiOauth2DropboxTokenQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiOauth2DropboxTokenCreateQueryParams;
         }
 
         /**
@@ -14403,11 +17312,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiRunEvaluationTestCaseCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiRunEvaluationTestCaseCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiRunEvaluationTestCaseQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiRunEvaluationTestCaseCreateQueryParams;
         }
 
         /**
@@ -14433,11 +17362,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiScenarioFromLibraryCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiScenarioFromLibraryCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiScenarioFromLibraryQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiScenarioFromLibraryCreateQueryParams;
         }
 
         /**
@@ -14477,11 +17426,31 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiScenarioUploadPresignedUrlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiScenarioUploadPresignedUrlCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiScenarioUploadPresignedUrlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.gen_ai.v2.GenaiScenarioUploadPresignedUrlCreateQueryParams;
         }
 
         /**
@@ -17967,11 +20936,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessCancelSessionTurnCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessCancelSessionTurnCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessCancelSessionTurnQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessCancelSessionTurnCreateQueryParams;
         }
 
         /**
@@ -17987,6 +20976,16 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessCancelSessionWorkspaceTransferCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessCancelSessionWorkspaceTransferCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -17997,11 +20996,35 @@ export namespace harness_runtime {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface HarnessCancelSessionWorkspaceTransferQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessCancelSessionWorkspaceTransferCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface HarnessCancelSessionWorkspaceTransferQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.harness_runtime.v2.HarnessCancelSessionWorkspaceTransferCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface HarnessCancelTriggerExecutionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Cancel even if the execution has not started a run yet (the worker's own dispatch may still be in flight). Without this, that case returns 409; reclaim clears it automatically within 15m regardless.
+             */
+            force?: boolean;
         }
 
         /**
@@ -18021,11 +21044,31 @@ export namespace harness_runtime {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface HarnessCancelTriggerExecutionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessCancelTriggerExecutionCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface HarnessCancelTriggerExecutionQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.harness_runtime.v2.HarnessCancelTriggerExecutionCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface HarnessCommitSessionWorkspaceTransferCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -18041,6 +21084,16 @@ export namespace harness_runtime {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface HarnessCommitSessionWorkspaceTransferQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessCommitSessionWorkspaceTransferCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface HarnessCommitSessionWorkspaceTransferQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -18051,11 +21104,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessConfigCloneCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessConfigCloneCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessConfigCloneQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessConfigCloneCreateQueryParams;
         }
 
         /**
@@ -18205,11 +21278,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessProviderConnectionReconnectCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessProviderConnectionReconnectCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessProviderConnectionReconnectQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessProviderConnectionReconnectCreateQueryParams;
         }
 
         /**
@@ -18225,11 +21318,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessRevertSessionCheckpointCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessRevertSessionCheckpointCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessRevertSessionCheckpointQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessRevertSessionCheckpointCreateQueryParams;
         }
 
         /**
@@ -18321,11 +21434,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionForkCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionForkCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionForkQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionForkCreateQueryParams;
         }
 
         /**
@@ -18341,11 +21474,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionHitlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionHitlCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionHitlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionHitlCreateQueryParams;
         }
 
         /**
@@ -18361,11 +21514,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionInCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionInCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionInQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionInCreateQueryParams;
         }
 
         /**
@@ -18381,11 +21554,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionPauseCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionPauseCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionPauseQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionPauseCreateQueryParams;
         }
 
         /**
@@ -18433,11 +21626,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionResumeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionResumeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionResumeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionResumeCreateQueryParams;
         }
 
         /**
@@ -18453,11 +21666,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionSandboxExecCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionSandboxExecCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionSandboxExecQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionSandboxExecCreateQueryParams;
         }
 
         /**
@@ -18473,11 +21706,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionSandboxExecStdinCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionSandboxExecStdinCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionSandboxExecStdinQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionSandboxExecStdinCreateQueryParams;
         }
 
         /**
@@ -18537,11 +21790,31 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessSessionWorkspacePartUploadUrlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessSessionWorkspacePartUploadUrlCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessSessionWorkspacePartUploadUrlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessSessionWorkspacePartUploadUrlCreateQueryParams;
         }
 
         /**
@@ -18705,6 +21978,20 @@ export namespace harness_runtime {
         /**
          * Query params for the API request.
          */
+        export interface HarnessTriggerRotateSecretCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * How long the outgoing secret keeps verifying deliveries. Omit for the default (5 minutes). 0 retires the old secret immediately (compromised-secret path). Positive values set a custom window up to the server max (default 1 hour); above the max is 400. Send at most once with an explicit non-negative integer - bare keys, empty values, non-integers, negatives, and duplicates are 400.
+             */
+            gracePeriodSeconds?: number;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface HarnessTriggerRotateSecretCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -18714,6 +22001,16 @@ export namespace harness_runtime {
              * How long the outgoing secret keeps verifying deliveries. Omit for the default (5 minutes). 0 retires the old secret immediately (compromised-secret path). Positive values set a custom window up to the server max (default 1 hour); above the max is 400. Send at most once with an explicit non-negative integer - bare keys, empty values, non-integers, negatives, and duplicates are 400.
              */
             gracePeriodSeconds?: pulumi.Input<number | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface HarnessTriggerRotateSecretQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.harness_runtime.v2.HarnessTriggerRotateSecretCreateQueryParams;
         }
 
         /**
@@ -19513,11 +22810,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface InferenceImageCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceImageCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface InferenceImageQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v1.InferenceImageCreateQueryParams;
         }
 
         /**
@@ -19536,11 +22853,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface ConvertCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ConvertCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ConvertQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.ConvertCreateQueryParams;
         }
 
         /**
@@ -19596,11 +22933,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface ImagesAccountTransferAcceptCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ImagesAccountTransferAcceptCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ImagesAccountTransferAcceptQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.ImagesAccountTransferAcceptCreateQueryParams;
         }
 
         /**
@@ -19616,11 +22973,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface ImagesAccountTransferCancelCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ImagesAccountTransferCancelCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ImagesAccountTransferCancelQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.ImagesAccountTransferCancelCreateQueryParams;
         }
 
         /**
@@ -19636,11 +23013,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface ImagesAccountTransferCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ImagesAccountTransferCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface ImagesAccountTransferDeclineCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -19656,11 +23053,31 @@ export namespace images {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface ImagesAccountTransferDeclineQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.ImagesAccountTransferDeclineCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface ImagesAccountTransferDeclineQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.images.v2.ImagesAccountTransferDeclineCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ImagesAccountTransferQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.ImagesAccountTransferCreateQueryParams;
         }
 
         /**
@@ -19676,11 +23093,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface ImagesCustomCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ImagesCustomCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ImagesCustomQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.ImagesCustomCreateQueryParams;
         }
 
         /**
@@ -19796,11 +23233,31 @@ export namespace images {
         /**
          * Query params for the API request.
          */
+        export interface TransferCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface TransferCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface TransferQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.images.v2.TransferCreateQueryParams;
         }
 
         /**
@@ -20287,11 +23744,31 @@ export namespace kubernetes {
         /**
          * Query params for the API request.
          */
+        export interface KubernetesRecycleNodePoolCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface KubernetesRecycleNodePoolCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface KubernetesRecycleNodePoolQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.kubernetes.v2.KubernetesRecycleNodePoolCreateQueryParams;
         }
 
         /**
@@ -20375,11 +23852,31 @@ export namespace kubernetes {
         /**
          * Query params for the API request.
          */
+        export interface KubernetesRunClusterLintCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface KubernetesRunClusterLintCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface KubernetesRunClusterLintQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.kubernetes.v2.KubernetesRunClusterLintCreateQueryParams;
         }
 
         /**
@@ -20395,11 +23892,31 @@ export namespace kubernetes {
         /**
          * Query params for the API request.
          */
+        export interface KubernetesUpgradeClusterCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface KubernetesUpgradeClusterCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface KubernetesUpgradeClusterQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.kubernetes.v2.KubernetesUpgradeClusterCreateQueryParams;
         }
 
         /**
@@ -21071,6 +24588,16 @@ export namespace messages {
         /**
          * Query params for the API request.
          */
+        export interface InferenceMessageCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceMessageCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -21081,11 +24608,35 @@ export namespace messages {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface InferenceMessageQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.messages.v1.InferenceMessageCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface InferenceMessageQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.messages.v1.InferenceMessageCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * One turn in the conversation. Roles are `user` or `assistant` (no `system` role; use the top-level `system` field). Content may be a string (equivalent to a single text block) or an array of content blocks.
+         */
+        export interface MessagesApiMessageParam {
+            /**
+             * Message body as plain text or structured blocks.
+             */
+            content: string | inputs.messages.v1.MessagesRequestContentBlockParam[];
+            /**
+             * Speaker role for this message.
+             */
+            role: enums.messages.v1.MessagesApiMessageParamRole;
         }
 
         /**
@@ -21105,7 +24656,27 @@ export namespace messages {
         /**
          * Structured message content. Block `type` is one of `text`, `image`, `tool_use`, or `tool_result`. Some tool definitions may be rejected by server policy even when valid here.
          */
+        export interface MessagesRequestContentBlockParam {
+        }
+
+        /**
+         * Structured message content. Block `type` is one of `text`, `image`, `tool_use`, or `tool_result`. Some tool definitions may be rejected by server policy even when valid here.
+         */
         export interface MessagesRequestContentBlockParamArgs {
+        }
+
+        /**
+         * A text content block in a request message.
+         */
+        export interface MessagesRequestTextBlockParam {
+            /**
+             * Plain text for this block.
+             */
+            text: string;
+            /**
+             * Block type identifier.
+             */
+            type: enums.messages.v1.MessagesRequestTextBlockParamType;
         }
 
         /**
@@ -21125,6 +24696,16 @@ export namespace messages {
         /**
          * Extended thinking configuration. Executors that do not support thinking may ignore this field.
          */
+        export interface MessagesThinkingConfigParam {
+            /**
+             * Thinking mode discriminator (for example enabled or disabled).
+             */
+            type: string;
+        }
+
+        /**
+         * Extended thinking configuration. Executors that do not support thinking may ignore this field.
+         */
         export interface MessagesThinkingConfigParamArgs {
             /**
              * Thinking mode discriminator (for example enabled or disabled).
@@ -21135,7 +24716,31 @@ export namespace messages {
         /**
          * Controls how the model uses tools: automatic selection, require any tool, force a specific tool, or a string form accepted by the service.
          */
+        export interface MessagesToolChoiceParam {
+        }
+
+        /**
+         * Controls how the model uses tools: automatic selection, require any tool, force a specific tool, or a string form accepted by the service.
+         */
         export interface MessagesToolChoiceParamArgs {
+        }
+
+        /**
+         * Tool definition the model may call (`name`, JSON Schema for `input`).
+         */
+        export interface MessagesToolDefinitionParam {
+            /**
+             * Human-readable description of what the tool does.
+             */
+            description?: string;
+            /**
+             * JSON Schema (draft 2020-12 style) describing the tool input object.
+             */
+            inputSchema: {[key: string]: any};
+            /**
+             * Tool name referenced in `tool_use` blocks.
+             */
+            name: string;
         }
 
         /**
@@ -21154,6 +24759,16 @@ export namespace messages {
              * Tool name referenced in `tool_use` blocks.
              */
             name: pulumi.Input<string>;
+        }
+
+        /**
+         * Optional request metadata.
+         */
+        export interface MetadataProperties {
+            /**
+             * Opaque identifier for the end user (for example a UUID or hash). Do not include PII.
+             */
+            userId?: string;
         }
 
         /**
@@ -21915,11 +25530,31 @@ export namespace microvms {
         /**
          * Query params for the API request.
          */
+        export interface MicrovmsPauseCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MicrovmsPauseCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MicrovmsPauseQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.microvms.v2.MicrovmsPauseCreateQueryParams;
         }
 
         /**
@@ -21935,11 +25570,31 @@ export namespace microvms {
         /**
          * Query params for the API request.
          */
+        export interface MicrovmsResumeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MicrovmsResumeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MicrovmsResumeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.microvms.v2.MicrovmsResumeCreateQueryParams;
         }
 
         /**
@@ -21955,11 +25610,31 @@ export namespace microvms {
         /**
          * Query params for the API request.
          */
+        export interface MicrovmsRunCommandCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MicrovmsRunCommandCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MicrovmsRunCommandQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.microvms.v2.MicrovmsRunCommandCreateQueryParams;
         }
 
         /**
@@ -25010,6 +28685,16 @@ export namespace monitoring {
         /**
          * Query params for the API request.
          */
+        export interface MonitoringUpdateDestinationCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MonitoringUpdateDestinationCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -25020,11 +28705,57 @@ export namespace monitoring {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface MonitoringUpdateDestinationQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.monitoring.v2.MonitoringUpdateDestinationCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface MonitoringUpdateDestinationQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.monitoring.v2.MonitoringUpdateDestinationCreateQueryParamsArgs | undefined>;
+        }
+
+        export interface OpensearchConfigRequest {
+            /**
+             * Name of a managed OpenSearch cluster.
+             */
+            clusterName?: string;
+            /**
+             * A unique identifier for a managed OpenSearch cluster.
+             */
+            clusterUuid?: string;
+            /**
+             * Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+             */
+            credentials?: inputs.monitoring.v2.OpensearchConfigRequestCredentialsProperties;
+            /**
+             * host of the OpenSearch cluster
+             */
+            endpoint: string;
+            /**
+             * OpenSearch index to send logs to.
+             */
+            indexName?: string;
+            /**
+             * Number of days to retain logs in an OpenSearch cluster.
+             */
+            retentionDays?: number;
+        }
+        /**
+         * opensearchConfigRequestProvideDefaults sets the appropriate defaults for OpensearchConfigRequest
+         */
+        export function opensearchConfigRequestProvideDefaults(val: OpensearchConfigRequest): OpensearchConfigRequest {
+            return {
+                ...val,
+                retentionDays: (val.retentionDays) ?? 14,
+            };
         }
 
         export interface OpensearchConfigRequestArgs {
@@ -25061,6 +28792,14 @@ export namespace monitoring {
                 ...val,
                 retentionDays: (val.retentionDays) ?? 14,
             };
+        }
+
+        /**
+         * Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+         */
+        export interface OpensearchConfigRequestCredentialsProperties {
+            password?: string;
+            username?: string;
         }
 
         /**
@@ -25128,6 +28867,16 @@ export namespace nfs {
         /**
          * Query params for the API request.
          */
+        export interface AttachCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AttachCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -25135,11 +28884,28 @@ export namespace nfs {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface AttachPropertiesParamsProperties {
+            /**
+             * The ID of the VPC to which the NFS share will be attached
+             */
+            vpcId: string;
+        }
+
         export interface AttachPropertiesParamsPropertiesArgs {
             /**
              * The ID of the VPC to which the NFS share will be attached
              */
             vpcId: pulumi.Input<string>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AttachQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.nfs.v2.AttachCreateQueryParams;
         }
 
         /**
@@ -25155,6 +28921,16 @@ export namespace nfs {
         /**
          * Query params for the API request.
          */
+        export interface DetachCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface DetachCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -25162,11 +28938,28 @@ export namespace nfs {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface DetachPropertiesParamsProperties {
+            /**
+             * The ID of the VPC from which the NFS share will be detached
+             */
+            vpcId: string;
+        }
+
         export interface DetachPropertiesParamsPropertiesArgs {
             /**
              * The ID of the VPC from which the NFS share will be detached
              */
             vpcId: pulumi.Input<string>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DetachQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.nfs.v2.DetachCreateQueryParams;
         }
 
         /**
@@ -25454,11 +29247,32 @@ export namespace nfs {
         /**
          * Query params for the API request.
          */
+        export interface ReassignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ReassignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        export interface ReassignPropertiesParamsProperties {
+            /**
+             * The ID of the VPC to which the NFS share will be reassigned
+             */
+            newVpcId: string;
+            /**
+             * The ID of the VPC from which the NFS share will be reassigned
+             */
+            oldVpcId: string;
         }
 
         export interface ReassignPropertiesParamsPropertiesArgs {
@@ -25475,11 +29289,31 @@ export namespace nfs {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface ReassignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.nfs.v2.ReassignCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface ReassignQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.nfs.v2.ReassignCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface ResizeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -25492,11 +29326,28 @@ export namespace nfs {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface ResizePropertiesParamsProperties {
+            /**
+             * The new size for the NFS share.
+             */
+            sizeGib: number;
+        }
+
         export interface ResizePropertiesParamsPropertiesArgs {
             /**
              * The new size for the NFS share.
              */
             sizeGib: pulumi.Input<number>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ResizeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.nfs.v2.ResizeCreateQueryParams;
         }
 
         /**
@@ -25512,6 +29363,16 @@ export namespace nfs {
         /**
          * Query params for the API request.
          */
+        export interface SnapshotCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SnapshotCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -25519,11 +29380,28 @@ export namespace nfs {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface SnapshotPropertiesParamsProperties {
+            /**
+             * Snapshot name of the NFS share
+             */
+            name: string;
+        }
+
         export interface SnapshotPropertiesParamsPropertiesArgs {
             /**
              * Snapshot name of the NFS share
              */
             name: pulumi.Input<string>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SnapshotQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.nfs.v2.SnapshotCreateQueryParams;
         }
 
         /**
@@ -25539,6 +29417,16 @@ export namespace nfs {
         /**
          * Query params for the API request.
          */
+        export interface SwitchPerformanceTierCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SwitchPerformanceTierCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -25546,11 +29434,28 @@ export namespace nfs {
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
+        export interface SwitchPerformanceTierPropertiesParamsProperties {
+            /**
+             * The performance tier to which the NFS share will be switched (e.g., standard, high).
+             */
+            performanceTier: string;
+        }
+
         export interface SwitchPerformanceTierPropertiesParamsPropertiesArgs {
             /**
              * The performance tier to which the NFS share will be switched (e.g., standard, high).
              */
             performanceTier: pulumi.Input<string>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SwitchPerformanceTierQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.nfs.v2.SwitchPerformanceTierCreateQueryParams;
         }
 
         /**
@@ -25598,11 +29503,31 @@ export namespace one_clicks {
         /**
          * Query params for the API request.
          */
+        export interface OneClicksInstallKubernetesCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface OneClicksInstallKubernetesCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface OneClicksInstallKubernetesQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.one_clicks.v2.OneClicksInstallKubernetesCreateQueryParams;
         }
 
         /**
@@ -25642,6 +29567,16 @@ export namespace organizations {
         /**
          * Query params for the API request.
          */
+        export interface OrganizationsTeamCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface OrganizationsTeamCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -25652,11 +29587,35 @@ export namespace organizations {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface OrganizationsTeamQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.organizations.v2.OrganizationsTeamCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface OrganizationsTeamQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.organizations.v2.OrganizationsTeamCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * An invitation to join a newly created team.
+         */
+        export interface TeamInvitation {
+            /**
+             * The email address of the user to invite.
+             */
+            email: string;
+            /**
+             * The role to assign to the invited user. The `owner` role cannot be assigned via invitation.
+             */
+            role: enums.organizations.v2.TeamInvitationRole;
         }
 
         /**
@@ -26222,11 +30181,31 @@ export namespace projects {
         /**
          * Query params for the API request.
          */
+        export interface ProjectsAssignResourceCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ProjectsAssignResourceCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ProjectsAssignResourceQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.projects.v2.ProjectsAssignResourceCreateQueryParams;
         }
 
         /**
@@ -26242,11 +30221,31 @@ export namespace projects {
         /**
          * Query params for the API request.
          */
+        export interface ProjectsAssignResourcesDefaultCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ProjectsAssignResourcesDefaultCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface ProjectsAssignResourcesDefaultQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.projects.v2.ProjectsAssignResourcesDefaultCreateQueryParams;
         }
 
         /**
@@ -26790,11 +30789,31 @@ export namespace registries {
         /**
          * Query params for the API request.
          */
+        export interface RegistriesRunGarbageCollectionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RegistriesRunGarbageCollectionCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistriesRunGarbageCollectionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.registries.v2.RegistriesRunGarbageCollectionCreateQueryParams;
         }
 
         /**
@@ -26810,11 +30829,31 @@ export namespace registries {
         /**
          * Query params for the API request.
          */
+        export interface RegistriesUpdateSubscriptionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RegistriesUpdateSubscriptionCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistriesUpdateSubscriptionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.registries.v2.RegistriesUpdateSubscriptionCreateQueryParams;
         }
 
         /**
@@ -26830,11 +30869,31 @@ export namespace registries {
         /**
          * Query params for the API request.
          */
+        export interface RegistriesValidateNameCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RegistriesValidateNameCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistriesValidateNameQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.registries.v2.RegistriesValidateNameCreateQueryParams;
         }
 
         /**
@@ -27327,11 +31386,31 @@ export namespace registry {
         /**
          * Query params for the API request.
          */
+        export interface RegistryUpdateSubscriptionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RegistryUpdateSubscriptionCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistryUpdateSubscriptionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.registry.v2.RegistryUpdateSubscriptionCreateQueryParams;
         }
 
         /**
@@ -27347,11 +31426,31 @@ export namespace registry {
         /**
          * Query params for the API request.
          */
+        export interface RegistryValidateNameCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface RegistryValidateNameCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistryValidateNameQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.registry.v2.RegistryValidateNameCreateQueryParams;
         }
 
         /**
@@ -27453,11 +31552,31 @@ export namespace reserved_ips {
         /**
          * Query params for the API request.
          */
+        export interface AssignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AssignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AssignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.reserved_ips.v2.AssignCreateQueryParams;
         }
 
         /**
@@ -27667,11 +31786,31 @@ export namespace reserved_ips {
         /**
          * Query params for the API request.
          */
+        export interface UnassignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface UnassignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface UnassignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.reserved_ips.v2.UnassignCreateQueryParams;
         }
 
         /**
@@ -27691,11 +31830,31 @@ export namespace reserved_ipv6 {
         /**
          * Query params for the API request.
          */
+        export interface AssignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AssignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AssignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.reserved_ipv6.v2.AssignCreateQueryParams;
         }
 
         /**
@@ -27835,11 +31994,31 @@ export namespace reserved_ipv6 {
         /**
          * Query params for the API request.
          */
+        export interface UnassignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface UnassignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface UnassignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.reserved_ipv6.v2.UnassignCreateQueryParams;
         }
 
         /**
@@ -27859,6 +32038,16 @@ export namespace responses {
         /**
          * Query params for the API request.
          */
+        export interface InferenceResponseCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceResponseCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -27869,11 +32058,32 @@ export namespace responses {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface InferenceResponseQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.responses.v1.InferenceResponseCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface InferenceResponseQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.responses.v1.InferenceResponseCreateQueryParamsArgs | undefined>;
+        }
+
+        export interface InputItemProperties {
+            /**
+             * The content of the message.
+             */
+            content: string;
+            /**
+             * The role of the message author.
+             */
+            role?: enums.responses.v1.InputItemPropertiesRole;
         }
 
         export interface InputItemPropertiesArgs {
@@ -27890,6 +32100,16 @@ export namespace responses {
         /**
          * Options for streaming response. Only set this when you set stream to true.
          */
+        export interface StreamOptionsProperties {
+            /**
+             * If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the entire request.
+             */
+            includeUsage?: boolean;
+        }
+
+        /**
+         * Options for streaming response. Only set this when you set stream to true.
+         */
         export interface StreamOptionsPropertiesArgs {
             /**
              * If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the entire request.
@@ -27897,9 +32117,21 @@ export namespace responses {
             includeUsage?: pulumi.Input<boolean | undefined>;
         }
 
+        export interface ToolChoiceProperties {
+            function: inputs.responses.v1.ToolChoicePropertiesFunctionProperties;
+            type: enums.responses.v1.ToolChoicePropertiesType;
+        }
+
         export interface ToolChoicePropertiesArgs {
             function: pulumi.Input<inputs.responses.v1.ToolChoicePropertiesFunctionPropertiesArgs>;
             type: pulumi.Input<enums.responses.v1.ToolChoicePropertiesType>;
+        }
+
+        export interface ToolChoicePropertiesFunctionProperties {
+            /**
+             * The name of the function to call.
+             */
+            name: string;
         }
 
         export interface ToolChoicePropertiesFunctionPropertiesArgs {
@@ -27907,6 +32139,25 @@ export namespace responses {
              * The name of the function to call.
              */
             name: pulumi.Input<string>;
+        }
+
+        export interface ToolsItemProperties {
+            /**
+             * A description of what the function does.
+             */
+            description?: string;
+            /**
+             * The name of the function.
+             */
+            name?: string;
+            /**
+             * The parameters the function accepts.
+             */
+            parameters?: {[key: string]: any};
+            /**
+             * The type of the tool.
+             */
+            type: enums.responses.v1.ToolsItemPropertiesType;
         }
 
         export interface ToolsItemPropertiesArgs {
@@ -28960,11 +33211,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesAgentApprovalCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesAgentApprovalCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesAgentApprovalQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesAgentApprovalCreateQueryParams;
         }
 
         /**
@@ -28980,11 +33251,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesAgentCancelCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesAgentCancelCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesAgentCancelQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesAgentCancelCreateQueryParams;
         }
 
         /**
@@ -29000,6 +33291,16 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesAgentRunCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesAgentRunCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -29010,11 +33311,35 @@ export namespace sandboxes {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface SandboxesAgentRunQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesAgentRunCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface SandboxesAgentRunQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.sandboxes.v2.SandboxesAgentRunCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface SandboxesCommandCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * When true, block until the process exits and fill `stdout`, `stderr`, and `exit_code` in the response. Example: `POST /v2/sandboxes/{id}/commands?wait=true`.
+             */
+            wait?: boolean;
         }
 
         /**
@@ -29034,11 +33359,31 @@ export namespace sandboxes {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface SandboxesCommandQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesCommandCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface SandboxesCommandQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.sandboxes.v2.SandboxesCommandCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface SandboxesCommandsSignalCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -29054,6 +33399,16 @@ export namespace sandboxes {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface SandboxesCommandsSignalQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesCommandsSignalCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface SandboxesCommandsSignalQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -29064,11 +33419,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesCommandsStdinCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesCommandsStdinCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesCommandsStdinQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesCommandsStdinCreateQueryParams;
         }
 
         /**
@@ -29094,11 +33469,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesExecKillCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesExecKillCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesExecKillQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesExecKillCreateQueryParams;
         }
 
         /**
@@ -29138,11 +33533,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesExecResizeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesExecResizeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesExecResizeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesExecResizeCreateQueryParams;
         }
 
         /**
@@ -29158,11 +33573,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesExecStdinCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesExecStdinCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesExecStdinQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesExecStdinCreateQueryParams;
         }
 
         /**
@@ -29178,11 +33613,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesDownloadCancelCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesDownloadCancelCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesDownloadCancelQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesDownloadCancelCreateQueryParams;
         }
 
         /**
@@ -29232,11 +33687,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesMakeDirectoryCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesMakeDirectoryCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesMakeDirectoryQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesMakeDirectoryCreateQueryParams;
         }
 
         /**
@@ -29252,11 +33727,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesMoveCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesMoveCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesMoveQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesMoveCreateQueryParams;
         }
 
         /**
@@ -29272,11 +33767,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesRemoveCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesRemoveCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesRemoveQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesRemoveCreateQueryParams;
         }
 
         /**
@@ -29292,11 +33807,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesUploadCancelCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesUploadCancelCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesUploadCancelQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesUploadCancelCreateQueryParams;
         }
 
         /**
@@ -29312,11 +33847,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesUploadCommitCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesUploadCommitCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesUploadCommitQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesUploadCommitCreateQueryParams;
         }
 
         /**
@@ -29342,11 +33897,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesFilesUploadPartUploadUrlCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesFilesUploadPartUploadUrlCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesFilesUploadPartUploadUrlQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesFilesUploadPartUploadUrlCreateQueryParams;
         }
 
         /**
@@ -29386,11 +33961,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesForkCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesForkCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesForkQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesForkCreateQueryParams;
         }
 
         /**
@@ -29406,11 +34001,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesPauseCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesPauseCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesPauseQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesPauseCreateQueryParams;
         }
 
         /**
@@ -29426,11 +34041,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesResumeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesResumeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesResumeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesResumeCreateQueryParams;
         }
 
         /**
@@ -29446,11 +34081,31 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface SandboxesRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SandboxesRollbackCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SandboxesRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.sandboxes.v2.SandboxesRollbackCreateQueryParams;
         }
 
         /**
@@ -30099,6 +34754,20 @@ export namespace security {
         /**
          * Query params for the API request.
          */
+        export interface SecurityRestoreSecretCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * The region where the secret is stored.
+             */
+            region: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecurityRestoreSecretCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -30108,6 +34777,16 @@ export namespace security {
              * The region where the secret is stored.
              */
             region: pulumi.Input<string>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecurityRestoreSecretQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create: inputs.security.v2.SecurityRestoreSecretCreateQueryParams;
         }
 
         /**
@@ -30192,11 +34871,31 @@ export namespace security {
         /**
          * Query params for the API request.
          */
+        export interface SecurityScanRuleCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecurityScanRuleCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecurityScanRuleQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.security.v2.SecurityScanRuleCreateQueryParams;
         }
 
         /**
@@ -31240,6 +35939,16 @@ export namespace systemone {
         /**
          * Query params for the API request.
          */
+        export interface InferenceSystemoneCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface InferenceSystemoneCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -31250,11 +35959,39 @@ export namespace systemone {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface InferenceSystemoneQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.systemone.v1.InferenceSystemoneCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface InferenceSystemoneQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.systemone.v1.InferenceSystemoneCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * A map of question name to question definition. Each key becomes the corresponding key in the response's `answers` object.
+         */
+        export interface QuestionsProperties {
+            /**
+             * Optional criteria payload. The expected shape depends on `type`: for `noul`, an optional object describing the true/false semantics; for `choice`, an object mapping each option name to a description of that option (minimum 2 options, maximum 255 options); for `score`, an ordered array of descriptive rubric levels (minimum 2, maximum 10 levels). Score levels must be descriptive labels, such as `["poor", "average", "excellent"]`, not numeric values.
+             */
+            criteria?: any | string[];
+            /**
+             * The prompt describing what the question is asking the model to evaluate.
+             */
+            instructions: string;
+            /**
+             * Question discriminator. Use `noul` for a boolean-like true/false check, `choice` to select one option from a fixed set, and `score` to rate against an ordered rubric.
+             */
+            type: enums.systemone.v1.QuestionsType;
         }
 
         /**
@@ -31356,6 +36093,17 @@ export namespace tags {
             };
         }
 
+        export interface ResourcesItemProperties {
+            /**
+             * The identifier of a resource.
+             */
+            resourceId?: string;
+            /**
+             * The type of the resource.
+             */
+            resourceType?: enums.tags.v2.ResourcesItemPropertiesResourceType;
+        }
+
         export interface ResourcesItemPropertiesArgs {
             /**
              * The identifier of a resource.
@@ -31418,11 +36166,31 @@ export namespace tags {
         /**
          * Query params for the API request.
          */
+        export interface TagsAssignResourceCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface TagsAssignResourceCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface TagsAssignResourceQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.tags.v2.TagsAssignResourceCreateQueryParams;
         }
 
         /**
@@ -31439,6 +36207,29 @@ export namespace tags {
 }
 
 export namespace tools {
+    /**
+     * Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
+     */
+    export interface CacheControls {
+        /**
+         * Oldest cached result this call accepts, in seconds. Zero bypasses caching. Values above 300 are clamped to 300; larger values cannot increase the session or tool lifetime. This controls accepted result age, not the lifetime of a newly stored entry.
+         */
+        maxAgeSeconds?: number;
+        /**
+         * auto uses a sufficiently recent cached result or calls the provider and can store a successful result. bypass skips lookup and storage without clearing or refreshing existing entries.
+         */
+        mode?: enums.tools.CacheControlsMode;
+    }
+    /**
+     * cacheControlsProvideDefaults sets the appropriate defaults for CacheControls
+     */
+    export function cacheControlsProvideDefaults(val: CacheControls): CacheControls {
+        return {
+            ...val,
+            mode: (val.mode) ?? "auto",
+        };
+    }
+
     /**
      * Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
      */
@@ -31465,11 +36256,31 @@ export namespace tools {
     /**
      * Query params for the API request.
      */
+    export interface GatewayToolsListSearchCreateQueryParams {
+        /**
+         * Additional query params to send with the request that are not defined in the API spec.
+         */
+        additionalParams?: {[key: string]: string};
+    }
+
+    /**
+     * Query params for the API request.
+     */
     export interface GatewayToolsListSearchCreateQueryParamsArgs {
         /**
          * Additional query params to send with the request that are not defined in the API spec.
          */
         additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    /**
+     * Query params for each of the operations of the resource.
+     */
+    export interface GatewayToolsListSearchQueryParams {
+        /**
+         * Query params for the create operation.
+         */
+        create?: inputs.tools.GatewayToolsListSearchCreateQueryParams;
     }
 
     /**
@@ -31485,11 +36296,31 @@ export namespace tools {
     /**
      * Query params for the API request.
      */
+    export interface GatewayToolsRunCreateQueryParams {
+        /**
+         * Additional query params to send with the request that are not defined in the API spec.
+         */
+        additionalParams?: {[key: string]: string};
+    }
+
+    /**
+     * Query params for the API request.
+     */
     export interface GatewayToolsRunCreateQueryParamsArgs {
         /**
          * Additional query params to send with the request that are not defined in the API spec.
          */
         additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    /**
+     * Query params for each of the operations of the resource.
+     */
+    export interface GatewayToolsRunQueryParams {
+        /**
+         * Query params for the create operation.
+         */
+        create?: inputs.tools.GatewayToolsRunCreateQueryParams;
     }
 
     /**
@@ -31556,6 +36387,21 @@ export namespace tools {
         };
     }
 
+    export interface SearchQuery {
+        /**
+         * Limits the query to tools that require this connection's provider. The endpoint version must include the connection. Search can return results for a revoked connection. Check its `status` before calling a tool. Endpoints only.
+         */
+        connectionId?: string;
+        /**
+         * Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as context, not for keyword matching.
+         */
+        knownFields?: string;
+        /**
+         * A normalized English description of one complete use case: the action and the intended outcome, including any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at least one letter or digit.
+         */
+        useCase: string;
+    }
+
     export interface SearchQueryArgs {
         /**
          * Limits the query to tools that require this connection's provider. The endpoint version must include the connection. Search can return results for a revoked connection. Check its `status` before calling a tool. Endpoints only.
@@ -31569,6 +36415,38 @@ export namespace tools {
          * A normalized English description of one complete use case: the action and the intended outcome, including any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at least one letter or digit.
          */
         useCase: pulumi.Input<string>;
+    }
+
+    export interface ToolCall {
+        /**
+         * The tool's arguments, matching its `inputSchema`.
+         */
+        arguments?: {[key: string]: any};
+        /**
+         * Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
+         */
+        cache?: inputs.tools.CacheControls;
+        /**
+         * Runs the call on this connection, or fails if the endpoint version cannot use it. Omit or send `null` to use the version's selection for the provider. Required when the version can use several connections for the tool's provider in `multiple` or `selected` mode. Invalid for tools that need no connection. Endpoints only.
+         */
+        connectionId?: string;
+        /**
+         * The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
+         */
+        tool: string;
+        /**
+         * An immutable tool version. Omit to use the released version.
+         */
+        version?: string;
+    }
+    /**
+     * toolCallProvideDefaults sets the appropriate defaults for ToolCall
+     */
+    export function toolCallProvideDefaults(val: ToolCall): ToolCall {
+        return {
+            ...val,
+            cache: (val.cache ? inputs.tools.cacheControlsProvideDefaults(val.cache) : undefined),
+        };
     }
 
     export interface ToolCallArgs {
@@ -32101,11 +36979,31 @@ export namespace vector_databases {
         /**
          * Query params for the API request.
          */
+        export interface VectorDatabasesResizeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface VectorDatabasesResizeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface VectorDatabasesResizeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.vector_databases.v2.VectorDatabasesResizeCreateQueryParams;
         }
 
         /**
@@ -32121,11 +37019,31 @@ export namespace vector_databases {
         /**
          * Query params for the API request.
          */
+        export interface VectorDatabasesRestoreBackupCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface VectorDatabasesRestoreBackupCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface VectorDatabasesRestoreBackupQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.vector_databases.v2.VectorDatabasesRestoreBackupCreateQueryParams;
         }
 
         /**
@@ -32249,6 +37167,34 @@ export namespace volumes {
         /**
          * Query params for the API request.
          */
+        export interface AttachCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Which 'page' of paginated results to return.
+             */
+            page?: number;
+            /**
+             * Number of items returned per page
+             */
+            perPage?: number;
+        }
+        /**
+         * attachCreateQueryParamsProvideDefaults sets the appropriate defaults for AttachCreateQueryParams
+         */
+        export function attachCreateQueryParamsProvideDefaults(val: AttachCreateQueryParams): AttachCreateQueryParams {
+            return {
+                ...val,
+                page: (val.page) ?? 1,
+                perPage: (val.perPage) ?? 20,
+            };
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AttachCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -32277,6 +37223,25 @@ export namespace volumes {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface AttachQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.volumes.v2.AttachCreateQueryParams;
+        }
+        /**
+         * attachQueryParamsProvideDefaults sets the appropriate defaults for AttachQueryParams
+         */
+        export function attachQueryParamsProvideDefaults(val: AttachQueryParams): AttachQueryParams {
+            return {
+                ...val,
+                create: (val.create ? inputs.volumes.v2.attachCreateQueryParamsProvideDefaults(val.create) : undefined),
+            };
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface AttachQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -32290,6 +37255,34 @@ export namespace volumes {
             return {
                 ...val,
                 create: pulumi.output(val.create).apply(v => v === undefined ? undefined : inputs.volumes.v2.attachCreateQueryParamsArgsProvideDefaults(v)),
+            };
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DetachCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Which 'page' of paginated results to return.
+             */
+            page?: number;
+            /**
+             * Number of items returned per page
+             */
+            perPage?: number;
+        }
+        /**
+         * detachCreateQueryParamsProvideDefaults sets the appropriate defaults for DetachCreateQueryParams
+         */
+        export function detachCreateQueryParamsProvideDefaults(val: DetachCreateQueryParams): DetachCreateQueryParams {
+            return {
+                ...val,
+                page: (val.page) ?? 1,
+                perPage: (val.perPage) ?? 20,
             };
         }
 
@@ -32324,6 +37317,25 @@ export namespace volumes {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface DetachQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.volumes.v2.DetachCreateQueryParams;
+        }
+        /**
+         * detachQueryParamsProvideDefaults sets the appropriate defaults for DetachQueryParams
+         */
+        export function detachQueryParamsProvideDefaults(val: DetachQueryParams): DetachQueryParams {
+            return {
+                ...val,
+                create: (val.create ? inputs.volumes.v2.detachCreateQueryParamsProvideDefaults(val.create) : undefined),
+            };
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface DetachQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -32343,11 +37355,31 @@ export namespace volumes {
         /**
          * Query params for the API request.
          */
+        export interface Ext4CreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface Ext4CreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface Ext4QueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.volumes.v2.Ext4CreateQueryParams;
         }
 
         /**
@@ -32643,6 +37675,34 @@ export namespace volumes {
         /**
          * Query params for the API request.
          */
+        export interface ResizeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Which 'page' of paginated results to return.
+             */
+            page?: number;
+            /**
+             * Number of items returned per page
+             */
+            perPage?: number;
+        }
+        /**
+         * resizeCreateQueryParamsProvideDefaults sets the appropriate defaults for ResizeCreateQueryParams
+         */
+        export function resizeCreateQueryParamsProvideDefaults(val: ResizeCreateQueryParams): ResizeCreateQueryParams {
+            return {
+                ...val,
+                page: (val.page) ?? 1,
+                perPage: (val.perPage) ?? 20,
+            };
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface ResizeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -32671,6 +37731,25 @@ export namespace volumes {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface ResizeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.volumes.v2.ResizeCreateQueryParams;
+        }
+        /**
+         * resizeQueryParamsProvideDefaults sets the appropriate defaults for ResizeQueryParams
+         */
+        export function resizeQueryParamsProvideDefaults(val: ResizeQueryParams): ResizeQueryParams {
+            return {
+                ...val,
+                create: (val.create ? inputs.volumes.v2.resizeCreateQueryParamsProvideDefaults(val.create) : undefined),
+            };
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface ResizeQueryParamsArgs {
             /**
              * Query params for the create operation.
@@ -32690,11 +37769,31 @@ export namespace volumes {
         /**
          * Query params for the API request.
          */
+        export interface VolumeSnapshotCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface VolumeSnapshotCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface VolumeSnapshotQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.volumes.v2.VolumeSnapshotCreateQueryParams;
         }
 
         /**
@@ -32710,11 +37809,31 @@ export namespace volumes {
         /**
          * Query params for the API request.
          */
+        export interface XfsCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface XfsCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface XfsQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.volumes.v2.XfsCreateQueryParams;
         }
 
         /**

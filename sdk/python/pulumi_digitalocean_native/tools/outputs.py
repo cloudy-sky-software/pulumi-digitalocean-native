@@ -41,23 +41,6 @@ class CacheAdvertisement(dict):
     """
     Present when this tool accepts cache controls in the session. Unlike the catalog's cache.ttlSeconds, this describes the session's caching opt-in.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "maxAgeSeconds":
-            suggest = "max_age_seconds"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in CacheAdvertisement. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        CacheAdvertisement.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        CacheAdvertisement.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  max_age_seconds: _builtins.int):
         """
@@ -81,23 +64,6 @@ class CacheControls(dict):
     """
     Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "maxAgeSeconds":
-            suggest = "max_age_seconds"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in CacheControls. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        CacheControls.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        CacheControls.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  max_age_seconds: Optional[_builtins.int] = None,
                  mode: Optional['CacheControlsMode'] = None):
@@ -136,25 +102,6 @@ class ErrorEnvelope(dict):
     """
     Describes why a request or tool call failed and whether retrying can help.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "class":
-            suggest = "class_"
-        elif key == "recoveryHint":
-            suggest = "recovery_hint"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ErrorEnvelope. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ErrorEnvelope.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ErrorEnvelope.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  class_: Optional['ErrorEnvelopeClass'] = None,
                  message: Optional[_builtins.str] = None,
@@ -215,23 +162,6 @@ class GatewayToolsListSearchCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GatewayToolsListSearchCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GatewayToolsListSearchCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GatewayToolsListSearchCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -299,23 +229,6 @@ class GatewayToolsRunCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GatewayToolsRunCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GatewayToolsRunCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GatewayToolsRunCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -419,31 +332,6 @@ class SearchConnection(dict):
     """
     A connection for the tool's provider and its current status.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "actorId":
-            suggest = "actor_id"
-        elif key == "connectionId":
-            suggest = "connection_id"
-        elif key == "credentialKind":
-            suggest = "credential_kind"
-        elif key == "providerData":
-            suggest = "provider_data"
-        elif key == "reusableByTeam":
-            suggest = "reusable_by_team"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SearchConnection. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SearchConnection.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SearchConnection.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  actor_id: Optional[_builtins.str] = None,
                  connection_id: Optional[_builtins.str] = None,
@@ -545,27 +433,6 @@ class SearchConnection(dict):
 
 @pulumi.output_type
 class SearchQuery(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "useCase":
-            suggest = "use_case"
-        elif key == "connectionId":
-            suggest = "connection_id"
-        elif key == "knownFields":
-            suggest = "known_fields"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SearchQuery. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SearchQuery.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SearchQuery.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  use_case: _builtins.str,
                  connection_id: Optional[_builtins.str] = None,
@@ -611,23 +478,6 @@ class SearchToolsGroup(dict):
     """
     The results for one query, in request order.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "useCase":
-            suggest = "use_case"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SearchToolsGroup. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SearchToolsGroup.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SearchToolsGroup.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  guidance: Optional[_builtins.str] = None,
                  index: Optional[_builtins.int] = None,
@@ -684,23 +534,6 @@ class SearchToolsResult(dict):
     """
     A tool that matched a query.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "inputSchema":
-            suggest = "input_schema"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SearchToolsResult. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SearchToolsResult.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SearchToolsResult.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  cache: Optional['outputs.CacheAdvertisement'] = None,
                  connections: Optional[Sequence['outputs.SearchConnection']] = None,
@@ -986,23 +819,6 @@ class ToolAnnotations(dict):
 
 @pulumi.output_type
 class ToolCall(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "connectionId":
-            suggest = "connection_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ToolCall. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ToolCall.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ToolCall.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  tool: _builtins.str,
                  arguments: Optional[Mapping[str, Any]] = None,
@@ -1072,25 +888,6 @@ class ToolResult(dict):
     """
     The result of one tool call. Check `status` before reading `output`. A call that needs approval, authorization, or connection setup fails with a `_meta.status` that names the step to complete.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "callId":
-            suggest = "call_id"
-        elif key == "Meta":
-            suggest = "meta"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ToolResult. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ToolResult.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ToolResult.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  call_id: _builtins.str,
                  status: 'ToolResultStatus',

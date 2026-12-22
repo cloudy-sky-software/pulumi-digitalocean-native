@@ -21,12 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "digitalocean-native:security/v2:SecurityRestoreSecret":
-		r = &SecurityRestoreSecret{}
 	case "digitalocean-native:security/v2:SecurityScan":
 		r = &SecurityScan{}
-	case "digitalocean-native:security/v2:SecurityScanRule":
-		r = &SecurityScanRule{}
 	case "digitalocean-native:security/v2:SecuritySecret":
 		r = &SecuritySecret{}
 	case "digitalocean-native:security/v2:SecuritySettingsPlan":

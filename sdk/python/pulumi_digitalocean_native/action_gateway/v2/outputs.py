@@ -197,23 +197,6 @@ class ActorLimitsDeleteCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ActorLimitsDeleteCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ActorLimitsDeleteCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ActorLimitsDeleteCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -262,23 +245,6 @@ class ActorLimitsUpdateCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ActorLimitsUpdateCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ActorLimitsUpdateCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ActorLimitsUpdateCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -434,53 +400,6 @@ class Connection(dict):
     """
     One connection of any kind. Everything every kind has stays on the envelope, so a reader takes an ID, a status or a provider without first asking what kind it is; only the members a kind alone has move into details.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "apiKey":
-            suggest = "api_key"
-        elif key == "connectionParameters":
-            suggest = "connection_parameters"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "credentialId":
-            suggest = "credential_id"
-        elif key == "credentialKind":
-            suggest = "credential_kind"
-        elif key == "deletionProtected":
-            suggest = "deletion_protected"
-        elif key == "grantedAt":
-            suggest = "granted_at"
-        elif key == "isDefault":
-            suggest = "is_default"
-        elif key == "owningUserId":
-            suggest = "owning_user_id"
-        elif key == "providerData":
-            suggest = "provider_data"
-        elif key == "providerDisplayName":
-            suggest = "provider_display_name"
-        elif key == "reusableByTeam":
-            suggest = "reusable_by_team"
-        elif key == "revokedAt":
-            suggest = "revoked_at"
-        elif key == "sourceConnectionId":
-            suggest = "source_connection_id"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-        elif key == "userId":
-            suggest = "user_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Connection. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Connection.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Connection.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  api_key: Optional[Any] = None,
                  connection_parameters: Optional[Any] = None,
@@ -1840,53 +1759,6 @@ class ConnectionsRestartConnection(dict):
     """
     The connection.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "apiKey":
-            suggest = "api_key"
-        elif key == "connectionParameters":
-            suggest = "connection_parameters"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "credentialId":
-            suggest = "credential_id"
-        elif key == "credentialKind":
-            suggest = "credential_kind"
-        elif key == "deletionProtected":
-            suggest = "deletion_protected"
-        elif key == "grantedAt":
-            suggest = "granted_at"
-        elif key == "isDefault":
-            suggest = "is_default"
-        elif key == "owningUserId":
-            suggest = "owning_user_id"
-        elif key == "providerData":
-            suggest = "provider_data"
-        elif key == "providerDisplayName":
-            suggest = "provider_display_name"
-        elif key == "reusableByTeam":
-            suggest = "reusable_by_team"
-        elif key == "revokedAt":
-            suggest = "revoked_at"
-        elif key == "sourceConnectionId":
-            suggest = "source_connection_id"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-        elif key == "userId":
-            suggest = "user_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ConnectionsRestartConnection. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ConnectionsRestartConnection.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ConnectionsRestartConnection.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  api_key: Optional[Any] = None,
                  connection_parameters: Optional[Any] = None,
@@ -2175,23 +2047,6 @@ class ConnectionsRestartCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ConnectionsRestartCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ConnectionsRestartCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ConnectionsRestartCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -2240,23 +2095,6 @@ class ConnectionsRunAuthorizationCompleteCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ConnectionsRunAuthorizationCompleteCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ConnectionsRunAuthorizationCompleteCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ConnectionsRunAuthorizationCompleteCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -2305,53 +2143,6 @@ class ConnectionsRunAuthorizationStartConnection(dict):
     """
     The connection.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "apiKey":
-            suggest = "api_key"
-        elif key == "connectionParameters":
-            suggest = "connection_parameters"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "credentialId":
-            suggest = "credential_id"
-        elif key == "credentialKind":
-            suggest = "credential_kind"
-        elif key == "deletionProtected":
-            suggest = "deletion_protected"
-        elif key == "grantedAt":
-            suggest = "granted_at"
-        elif key == "isDefault":
-            suggest = "is_default"
-        elif key == "owningUserId":
-            suggest = "owning_user_id"
-        elif key == "providerData":
-            suggest = "provider_data"
-        elif key == "providerDisplayName":
-            suggest = "provider_display_name"
-        elif key == "reusableByTeam":
-            suggest = "reusable_by_team"
-        elif key == "revokedAt":
-            suggest = "revoked_at"
-        elif key == "sourceConnectionId":
-            suggest = "source_connection_id"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-        elif key == "userId":
-            suggest = "user_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ConnectionsRunAuthorizationStartConnection. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ConnectionsRunAuthorizationStartConnection.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ConnectionsRunAuthorizationStartConnection.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  api_key: Optional[Any] = None,
                  connection_parameters: Optional[Any] = None,
@@ -2640,23 +2431,6 @@ class ConnectionsRunAuthorizationStartCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ConnectionsRunAuthorizationStartCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ConnectionsRunAuthorizationStartCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ConnectionsRunAuthorizationStartCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -4503,23 +4277,6 @@ class EndpointVersionsPromotionCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in EndpointVersionsPromotionCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        EndpointVersionsPromotionCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        EndpointVersionsPromotionCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -5499,23 +5256,6 @@ class LimitOverride(dict):
     """
     Actor's limit for one category.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "requestsPerMinute":
-            suggest = "requests_per_minute"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in LimitOverride. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        LimitOverride.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        LimitOverride.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  category: 'outputs.LimitOverrideCategory',
                  requests_per_minute: _builtins.str):
@@ -7870,23 +7610,6 @@ class McpServersRunResyncCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in McpServersRunResyncCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        McpServersRunResyncCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        McpServersRunResyncCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -7911,53 +7634,6 @@ class McpServersRunResyncMcpServer(dict):
     """
     The server, including `syncStatus` and `syncError`.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "accessMode":
-            suggest = "access_mode"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "credentialId":
-            suggest = "credential_id"
-        elif key == "credentialRef":
-            suggest = "credential_ref"
-        elif key == "credentialRefSource":
-            suggest = "credential_ref_source"
-        elif key == "discoveriesPerMinute":
-            suggest = "discoveries_per_minute"
-        elif key == "lastSyncedAt":
-            suggest = "last_synced_at"
-        elif key == "oauthAuthorizationTtlSeconds":
-            suggest = "oauth_authorization_ttl_seconds"
-        elif key == "oauthAuthorizeUrl":
-            suggest = "oauth_authorize_url"
-        elif key == "oauthScopes":
-            suggest = "oauth_scopes"
-        elif key == "protocolVersion":
-            suggest = "protocol_version"
-        elif key == "serverRef":
-            suggest = "server_ref"
-        elif key == "syncError":
-            suggest = "sync_error"
-        elif key == "syncStatus":
-            suggest = "sync_status"
-        elif key == "toolCount":
-            suggest = "tool_count"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in McpServersRunResyncMcpServer. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        McpServersRunResyncMcpServer.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        McpServersRunResyncMcpServer.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  access_mode: Optional[_builtins.str] = None,
                  created_at: Optional[_builtins.str] = None,
@@ -8542,23 +8218,6 @@ class OutViewCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in OutViewCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        OutViewCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        OutViewCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -8607,23 +8266,6 @@ class OutViewsValidateCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in OutViewsValidateCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        OutViewsValidateCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        OutViewsValidateCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -8816,27 +8458,6 @@ class OutputViewAuditProperties(dict):
     """
     Null on a preview, which stores nothing.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "deletedAt":
-            suggest = "deleted_at"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in OutputViewAuditProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        OutputViewAuditProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        OutputViewAuditProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
                  deleted_at: Optional[_builtins.str] = None,
@@ -12523,23 +12144,6 @@ class ToolbeltsDeleteToolCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ToolbeltsDeleteToolCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ToolbeltsDeleteToolCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ToolbeltsDeleteToolCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -12588,31 +12192,6 @@ class ToolbeltsDeleteToolToolbelt(dict):
     """
     After adding or removing tools: the new version, or the current version when membership did not change. After a delete: the latest version, with status deprecated.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "displayName":
-            suggest = "display_name"
-        elif key == "referenceLatest":
-            suggest = "reference_latest"
-        elif key == "toolCount":
-            suggest = "tool_count"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ToolbeltsDeleteToolToolbelt. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ToolbeltsDeleteToolToolbelt.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ToolbeltsDeleteToolToolbelt.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
                  description: Optional[_builtins.str] = None,
@@ -12805,23 +12384,6 @@ class ToolbeltsToolCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ToolbeltsToolCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ToolbeltsToolCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ToolbeltsToolCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -12870,31 +12432,6 @@ class ToolbeltsToolToolbelt(dict):
     """
     After adding or removing tools: the new version, or the current version when membership did not change. After a delete: the latest version, with status deprecated.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "displayName":
-            suggest = "display_name"
-        elif key == "referenceLatest":
-            suggest = "reference_latest"
-        elif key == "toolCount":
-            suggest = "tool_count"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ToolbeltsToolToolbelt. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ToolbeltsToolToolbelt.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ToolbeltsToolToolbelt.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
                  description: Optional[_builtins.str] = None,
@@ -13516,29 +13053,6 @@ class View(dict):
     """
     The output view.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "outputSchema":
-            suggest = "output_schema"
-        elif key == "teamId":
-            suggest = "team_id"
-        elif key == "toolId":
-            suggest = "tool_id"
-        elif key == "viewId":
-            suggest = "view_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in View. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        View.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        View.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  audit: Optional['outputs.OutputViewAuditProperties'] = None,
                  description: Optional[_builtins.str] = None,

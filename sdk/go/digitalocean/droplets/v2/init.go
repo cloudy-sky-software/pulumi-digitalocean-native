@@ -23,40 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:droplets/v2:Autoscalepool":
 		r = &Autoscalepool{}
-	case "digitalocean-native:droplets/v2:ChangeBackupPolicy":
-		r = &ChangeBackupPolicy{}
-	case "digitalocean-native:droplets/v2:ChangeKernel":
-		r = &ChangeKernel{}
-	case "digitalocean-native:droplets/v2:DisableBackups":
-		r = &DisableBackups{}
 	case "digitalocean-native:droplets/v2:Droplet":
 		r = &Droplet{}
-	case "digitalocean-native:droplets/v2:EnableBackups":
-		r = &EnableBackups{}
-	case "digitalocean-native:droplets/v2:EnableIpv6":
-		r = &EnableIpv6{}
-	case "digitalocean-native:droplets/v2:PasswordReset":
-		r = &PasswordReset{}
-	case "digitalocean-native:droplets/v2:PowerCycle":
-		r = &PowerCycle{}
-	case "digitalocean-native:droplets/v2:PowerOff":
-		r = &PowerOff{}
-	case "digitalocean-native:droplets/v2:PowerOn":
-		r = &PowerOn{}
-	case "digitalocean-native:droplets/v2:Reboot":
-		r = &Reboot{}
-	case "digitalocean-native:droplets/v2:Rebuild":
-		r = &Rebuild{}
-	case "digitalocean-native:droplets/v2:Rename":
-		r = &Rename{}
-	case "digitalocean-native:droplets/v2:Resize":
-		r = &Resize{}
-	case "digitalocean-native:droplets/v2:Restore":
-		r = &Restore{}
-	case "digitalocean-native:droplets/v2:Shutdown":
-		r = &Shutdown{}
-	case "digitalocean-native:droplets/v2:Snapshot":
-		r = &Snapshot{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

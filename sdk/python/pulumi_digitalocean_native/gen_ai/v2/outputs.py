@@ -1713,23 +1713,6 @@ class ApiAgentGuardrail(dict):
 
 @pulumi.output_type
 class ApiAgentGuardrailInput(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "guardrailUuid":
-            suggest = "guardrail_uuid"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ApiAgentGuardrailInput. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ApiAgentGuardrailInput.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ApiAgentGuardrailInput.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  guardrail_uuid: Optional[_builtins.str] = None,
                  priority: Optional[_builtins.int] = None):
@@ -3826,51 +3809,6 @@ class ApiCustomModel(dict):
     """
     Custom model - user-imported model from HuggingFace, Spaces, etc.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "activeDeployments":
-            suggest = "active_deployments"
-        elif key == "configJson":
-            suggest = "config_json"
-        elif key == "contextLength":
-            suggest = "context_length"
-        elif key == "costEstimatePerMonth":
-            suggest = "cost_estimate_per_month"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "errorMessage":
-            suggest = "error_message"
-        elif key == "fileCount":
-            suggest = "file_count"
-        elif key == "inputModalities":
-            suggest = "input_modalities"
-        elif key == "outputModalities":
-            suggest = "output_modalities"
-        elif key == "sourceRef":
-            suggest = "source_ref"
-        elif key == "sourceType":
-            suggest = "source_type"
-        elif key == "storageRegion":
-            suggest = "storage_region"
-        elif key == "teamId":
-            suggest = "team_id"
-        elif key == "totalSizeBytes":
-            suggest = "total_size_bytes"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ApiCustomModel. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ApiCustomModel.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ApiCustomModel.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  active_deployments: Optional[Sequence['outputs.CustomModelActiveDeployment']] = None,
                  architecture: Optional[_builtins.str] = None,
@@ -4163,39 +4101,6 @@ class ApiCustomModelImportJob(dict):
     """
     Import job tracking for a custom model
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "bytesDone":
-            suggest = "bytes_done"
-        elif key == "bytesTotal":
-            suggest = "bytes_total"
-        elif key == "completedAt":
-            suggest = "completed_at"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "errorMessage":
-            suggest = "error_message"
-        elif key == "errorStep":
-            suggest = "error_step"
-        elif key == "filesDone":
-            suggest = "files_done"
-        elif key == "filesTotal":
-            suggest = "files_total"
-        elif key == "startedAt":
-            suggest = "started_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ApiCustomModelImportJob. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ApiCustomModelImportJob.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ApiCustomModelImportJob.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  bytes_done: Optional[_builtins.str] = None,
                  bytes_total: Optional[_builtins.str] = None,
@@ -5771,29 +5676,6 @@ class ApiFilePresignedUrlResponse(dict):
     """
     Detailed info about each presigned URL returned to the client.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "expiresAt":
-            suggest = "expires_at"
-        elif key == "objectKey":
-            suggest = "object_key"
-        elif key == "originalFileName":
-            suggest = "original_file_name"
-        elif key == "presignedUrl":
-            suggest = "presigned_url"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ApiFilePresignedUrlResponse. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ApiFilePresignedUrlResponse.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ApiFilePresignedUrlResponse.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  expires_at: Optional[_builtins.str] = None,
                  object_key: Optional[_builtins.str] = None,
@@ -12564,25 +12446,6 @@ class ApiPresignedUrlFile(dict):
     """
     A single file’s metadata in the request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "fileName":
-            suggest = "file_name"
-        elif key == "fileSize":
-            suggest = "file_size"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ApiPresignedUrlFile. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ApiPresignedUrlFile.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ApiPresignedUrlFile.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  file_name: Optional[_builtins.str] = None,
                  file_size: Optional[_builtins.str] = None):
@@ -15912,27 +15775,6 @@ class CustomModelActiveDeployment(dict):
     """
     An active dedicated inference deployment using this custom model.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "regionSlug":
-            suggest = "region_slug"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in CustomModelActiveDeployment. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        CustomModelActiveDeployment.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        CustomModelActiveDeployment.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
                  endpoints: Optional['outputs.CustomModelActiveDeploymentEndpoints'] = None,
@@ -16029,25 +15871,6 @@ class CustomModelActiveDeploymentEndpoints(dict):
     """
     Endpoint URLs for a dedicated inference deployment associated with a custom model.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "privateEndpointFqdn":
-            suggest = "private_endpoint_fqdn"
-        elif key == "publicEndpointFqdn":
-            suggest = "public_endpoint_fqdn"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in CustomModelActiveDeploymentEndpoints. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        CustomModelActiveDeploymentEndpoints.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        CustomModelActiveDeploymentEndpoints.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  private_endpoint_fqdn: Optional[_builtins.str] = None,
                  public_endpoint_fqdn: Optional[_builtins.str] = None):
@@ -16084,29 +15907,6 @@ class CustomModelSourceRef(dict):
     """
     Reference to the original source of the model
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "accessType":
-            suggest = "access_type"
-        elif key == "commitSha":
-            suggest = "commit_sha"
-        elif key == "hfToken":
-            suggest = "hf_token"
-        elif key == "repoId":
-            suggest = "repo_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in CustomModelSourceRef. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        CustomModelSourceRef.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        CustomModelSourceRef.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  access_type: Optional['CustomModelSourceRefAccessType'] = None,
                  bucket: Optional[_builtins.str] = None,
@@ -17153,23 +16953,6 @@ class GenaiAttachAgentCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiAttachAgentCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiAttachAgentCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiAttachAgentCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17194,23 +16977,6 @@ class GenaiAttachAgentFunctionCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiAttachAgentFunctionCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiAttachAgentFunctionCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiAttachAgentFunctionCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17259,23 +17025,6 @@ class GenaiAttachAgentGuardrailCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiAttachAgentGuardrailCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiAttachAgentGuardrailCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiAttachAgentGuardrailCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17348,23 +17097,6 @@ class GenaiAttachKnowledgeBaseCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiAttachKnowledgeBaseCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiAttachKnowledgeBaseCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiAttachKnowledgeBaseCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17820,23 +17552,6 @@ class GenaiDataSourceFileUploadPresignedUrlCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiDataSourceFileUploadPresignedUrlCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiDataSourceFileUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiDataSourceFileUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17885,23 +17600,6 @@ class GenaiDuplicateScenarioCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiDuplicateScenarioCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiDuplicateScenarioCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiDuplicateScenarioCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17950,23 +17648,6 @@ class GenaiEvaluationDataCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiEvaluationDataCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiEvaluationDataCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiEvaluationDataCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -17991,23 +17672,6 @@ class GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -18265,23 +17929,6 @@ class GenaiGeneratedScenarioCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiGeneratedScenarioCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiGeneratedScenarioCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiGeneratedScenarioCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -18330,23 +17977,6 @@ class GenaiImportCustomModelCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiImportCustomModelCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiImportCustomModelCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiImportCustomModelCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -19079,23 +18709,6 @@ class GenaiModelEvalDataUploadPresignedUrlCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiModelEvalDataUploadPresignedUrlCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiModelEvalDataUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiModelEvalDataUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -19618,23 +19231,6 @@ class GenaiOauth2DropboxTokenCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiOauth2DropboxTokenCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiOauth2DropboxTokenCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiOauth2DropboxTokenCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -20025,23 +19621,6 @@ class GenaiRunEvaluationTestCaseCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiRunEvaluationTestCaseCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiRunEvaluationTestCaseCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiRunEvaluationTestCaseCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -20131,23 +19710,6 @@ class GenaiScenarioFromLibraryCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiScenarioFromLibraryCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiScenarioFromLibraryCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiScenarioFromLibraryCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -20273,23 +19835,6 @@ class GenaiScenarioUploadPresignedUrlCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GenaiScenarioUploadPresignedUrlCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GenaiScenarioUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GenaiScenarioUploadPresignedUrlCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """

@@ -4,6 +4,10 @@
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteSnapshotsRegionArgs } from "./executeSnapshotsRegion";
+export const executeSnapshotsRegion: typeof import("./executeSnapshotsRegion").executeSnapshotsRegion = null as any;
+utilities.lazyLoad(exports, ["executeSnapshotsRegion"], () => require("./executeSnapshotsRegion"));
+
 export { GetSnapshotArgs, GetSnapshotResult, GetSnapshotOutputArgs } from "./getSnapshot";
 export const getSnapshot: typeof import("./getSnapshot").getSnapshot = null as any;
 export const getSnapshotOutput: typeof import("./getSnapshot").getSnapshotOutput = null as any;

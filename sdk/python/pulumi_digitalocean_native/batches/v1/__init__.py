@@ -7,11 +7,11 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_inference_batch_file import *
+from .execute_inference_cancel_batch import *
 from .get_inference_batch import *
 from .get_inference_batch_results import *
 from .inference_batch import *
-from .inference_batch_file import *
-from .inference_cancel_batch import *
 from .list_inference_batches import *
 from ._inputs import *
 from . import outputs

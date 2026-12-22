@@ -889,35 +889,6 @@ class MicrovmBase(dict):
     """
     A MicroVM without its tags. Pause and resume return this shape; read tags with GET `/v2/microvms/{microvm_id}`.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "autoPause":
-            suggest = "auto_pause"
-        elif key == "autoResume":
-            suggest = "auto_resume"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "egressPolicy":
-            suggest = "egress_policy"
-        elif key == "failureReason":
-            suggest = "failure_reason"
-        elif key == "httpProtocol":
-            suggest = "http_protocol"
-        elif key == "imageMounts":
-            suggest = "image_mounts"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MicrovmBase. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MicrovmBase.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MicrovmBase.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  auto_pause: Optional['outputs.MicrovmAutoPause'] = None,
                  auto_resume: Optional[_builtins.bool] = None,
@@ -3074,23 +3045,6 @@ class MicrovmsPauseCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MicrovmsPauseCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MicrovmsPauseCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MicrovmsPauseCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -3139,23 +3093,6 @@ class MicrovmsResumeCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MicrovmsResumeCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MicrovmsResumeCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MicrovmsResumeCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -3204,23 +3141,6 @@ class MicrovmsRunCommandCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MicrovmsRunCommandCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MicrovmsRunCommandCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MicrovmsRunCommandCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """

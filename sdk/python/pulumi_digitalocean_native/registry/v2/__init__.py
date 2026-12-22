@@ -7,6 +7,11 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_registry_garbage_collection import *
+from .execute_registry_repository_manifest import *
+from .execute_registry_repository_tag import *
+from .execute_registry_update_subscription import *
+from .execute_registry_validate_name import *
 from .get_registry import *
 from .get_registry_docker_credential import *
 from .get_registry_option import *
@@ -17,7 +22,5 @@ from .list_registry_repositories_v2 import *
 from .list_registry_repository_manifests import *
 from .list_registry_repository_tags import *
 from .registry import *
-from .registry_update_subscription import *
-from .registry_validate_name import *
 from ._inputs import *
 from . import outputs

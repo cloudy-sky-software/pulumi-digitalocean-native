@@ -7,8 +7,9 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_firewalls_assign_droplet import *
+from .execute_firewalls_droplet import *
 from .firewall import *
-from .firewalls_assign_droplet import *
 from .firewalls_rule import *
 from .firewalls_tag import *
 from .get_firewall import *

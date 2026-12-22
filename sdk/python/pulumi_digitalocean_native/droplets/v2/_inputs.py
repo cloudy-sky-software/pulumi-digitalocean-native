@@ -32,20 +32,20 @@ __all__ = [
     'AutoscalepoolQueryParamsArgsDict',
     'AutoscalepoolReadQueryParamsArgs',
     'AutoscalepoolReadQueryParamsArgsDict',
-    'ChangeBackupPolicyCreateQueryParamsArgs',
-    'ChangeBackupPolicyCreateQueryParamsArgsDict',
-    'ChangeBackupPolicyPropertiesBackupPolicyArgs',
-    'ChangeBackupPolicyPropertiesBackupPolicyArgsDict',
-    'ChangeBackupPolicyQueryParamsArgs',
-    'ChangeBackupPolicyQueryParamsArgsDict',
-    'ChangeKernelCreateQueryParamsArgs',
-    'ChangeKernelCreateQueryParamsArgsDict',
-    'ChangeKernelQueryParamsArgs',
-    'ChangeKernelQueryParamsArgsDict',
-    'DisableBackupsCreateQueryParamsArgs',
-    'DisableBackupsCreateQueryParamsArgsDict',
-    'DisableBackupsQueryParamsArgs',
-    'DisableBackupsQueryParamsArgsDict',
+    'ChangeBackupPolicyCreateQueryParams',
+    'ChangeBackupPolicyCreateQueryParamsDict',
+    'ChangeBackupPolicyPropertiesBackupPolicy',
+    'ChangeBackupPolicyPropertiesBackupPolicyDict',
+    'ChangeBackupPolicyQueryParams',
+    'ChangeBackupPolicyQueryParamsDict',
+    'ChangeKernelCreateQueryParams',
+    'ChangeKernelCreateQueryParamsDict',
+    'ChangeKernelQueryParams',
+    'ChangeKernelQueryParamsDict',
+    'DisableBackupsCreateQueryParams',
+    'DisableBackupsCreateQueryParamsDict',
+    'DisableBackupsQueryParams',
+    'DisableBackupsQueryParamsDict',
     'DropletCreateBackupPolicyArgs',
     'DropletCreateBackupPolicyArgsDict',
     'DropletCreateQueryParamsArgs',
@@ -56,16 +56,16 @@ __all__ = [
     'DropletQueryParamsArgsDict',
     'DropletReadQueryParamsArgs',
     'DropletReadQueryParamsArgsDict',
-    'EnableBackupsCreateQueryParamsArgs',
-    'EnableBackupsCreateQueryParamsArgsDict',
-    'EnableBackupsPropertiesBackupPolicyArgs',
-    'EnableBackupsPropertiesBackupPolicyArgsDict',
-    'EnableBackupsQueryParamsArgs',
-    'EnableBackupsQueryParamsArgsDict',
-    'EnableIpv6CreateQueryParamsArgs',
-    'EnableIpv6CreateQueryParamsArgsDict',
-    'EnableIpv6QueryParamsArgs',
-    'EnableIpv6QueryParamsArgsDict',
+    'EnableBackupsCreateQueryParams',
+    'EnableBackupsCreateQueryParamsDict',
+    'EnableBackupsPropertiesBackupPolicy',
+    'EnableBackupsPropertiesBackupPolicyDict',
+    'EnableBackupsQueryParams',
+    'EnableBackupsQueryParamsDict',
+    'EnableIpv6CreateQueryParams',
+    'EnableIpv6CreateQueryParamsDict',
+    'EnableIpv6QueryParams',
+    'EnableIpv6QueryParamsDict',
     'GetAutoscalepoolQueryParams',
     'GetAutoscalepoolQueryParamsDict',
     'GetDropletActionQueryParams',
@@ -102,50 +102,50 @@ __all__ = [
     'ListDropletsSnapshotsQueryParamsDict',
     'ListDropletsSupportedBackupPoliciesQueryParams',
     'ListDropletsSupportedBackupPoliciesQueryParamsDict',
-    'PasswordResetCreateQueryParamsArgs',
-    'PasswordResetCreateQueryParamsArgsDict',
-    'PasswordResetQueryParamsArgs',
-    'PasswordResetQueryParamsArgsDict',
-    'PowerCycleCreateQueryParamsArgs',
-    'PowerCycleCreateQueryParamsArgsDict',
-    'PowerCycleQueryParamsArgs',
-    'PowerCycleQueryParamsArgsDict',
-    'PowerOffCreateQueryParamsArgs',
-    'PowerOffCreateQueryParamsArgsDict',
-    'PowerOffQueryParamsArgs',
-    'PowerOffQueryParamsArgsDict',
-    'PowerOnCreateQueryParamsArgs',
-    'PowerOnCreateQueryParamsArgsDict',
-    'PowerOnQueryParamsArgs',
-    'PowerOnQueryParamsArgsDict',
-    'RebootCreateQueryParamsArgs',
-    'RebootCreateQueryParamsArgsDict',
-    'RebootQueryParamsArgs',
-    'RebootQueryParamsArgsDict',
-    'RebuildCreateQueryParamsArgs',
-    'RebuildCreateQueryParamsArgsDict',
-    'RebuildQueryParamsArgs',
-    'RebuildQueryParamsArgsDict',
-    'RenameCreateQueryParamsArgs',
-    'RenameCreateQueryParamsArgsDict',
-    'RenameQueryParamsArgs',
-    'RenameQueryParamsArgsDict',
-    'ResizeCreateQueryParamsArgs',
-    'ResizeCreateQueryParamsArgsDict',
-    'ResizeQueryParamsArgs',
-    'ResizeQueryParamsArgsDict',
-    'RestoreCreateQueryParamsArgs',
-    'RestoreCreateQueryParamsArgsDict',
-    'RestoreQueryParamsArgs',
-    'RestoreQueryParamsArgsDict',
-    'ShutdownCreateQueryParamsArgs',
-    'ShutdownCreateQueryParamsArgsDict',
-    'ShutdownQueryParamsArgs',
-    'ShutdownQueryParamsArgsDict',
-    'SnapshotCreateQueryParamsArgs',
-    'SnapshotCreateQueryParamsArgsDict',
-    'SnapshotQueryParamsArgs',
-    'SnapshotQueryParamsArgsDict',
+    'PasswordResetCreateQueryParams',
+    'PasswordResetCreateQueryParamsDict',
+    'PasswordResetQueryParams',
+    'PasswordResetQueryParamsDict',
+    'PowerCycleCreateQueryParams',
+    'PowerCycleCreateQueryParamsDict',
+    'PowerCycleQueryParams',
+    'PowerCycleQueryParamsDict',
+    'PowerOffCreateQueryParams',
+    'PowerOffCreateQueryParamsDict',
+    'PowerOffQueryParams',
+    'PowerOffQueryParamsDict',
+    'PowerOnCreateQueryParams',
+    'PowerOnCreateQueryParamsDict',
+    'PowerOnQueryParams',
+    'PowerOnQueryParamsDict',
+    'RebootCreateQueryParams',
+    'RebootCreateQueryParamsDict',
+    'RebootQueryParams',
+    'RebootQueryParamsDict',
+    'RebuildCreateQueryParams',
+    'RebuildCreateQueryParamsDict',
+    'RebuildQueryParams',
+    'RebuildQueryParamsDict',
+    'RenameCreateQueryParams',
+    'RenameCreateQueryParamsDict',
+    'RenameQueryParams',
+    'RenameQueryParamsDict',
+    'ResizeCreateQueryParams',
+    'ResizeCreateQueryParamsDict',
+    'ResizeQueryParams',
+    'ResizeQueryParamsDict',
+    'RestoreCreateQueryParams',
+    'RestoreCreateQueryParamsDict',
+    'RestoreQueryParams',
+    'RestoreQueryParamsDict',
+    'ShutdownCreateQueryParams',
+    'ShutdownCreateQueryParamsDict',
+    'ShutdownQueryParams',
+    'ShutdownQueryParamsDict',
+    'SnapshotCreateQueryParams',
+    'SnapshotCreateQueryParamsDict',
+    'SnapshotQueryParams',
+    'SnapshotQueryParamsDict',
 ]
 
 class AutoscalePoolDropletTemplateArgsDict(TypedDict):
@@ -772,76 +772,76 @@ class AutoscalepoolReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class ChangeBackupPolicyCreateQueryParamsArgsDict(TypedDict):
+class ChangeBackupPolicyCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class ChangeBackupPolicyCreateQueryParamsArgs:
+class ChangeBackupPolicyCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class ChangeBackupPolicyPropertiesBackupPolicyArgsDict(TypedDict):
-    hour: NotRequired[pulumi.Input[Optional['DropletBackupPolicyHour']]]
+class ChangeBackupPolicyPropertiesBackupPolicyDict(TypedDict):
+    hour: NotRequired['DropletBackupPolicyHour']
     """
     The hour of the day that the backup window will start.
     """
-    plan: NotRequired[pulumi.Input[Optional['DropletBackupPolicyPlan']]]
+    plan: NotRequired['DropletBackupPolicyPlan']
     """
     The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
     """
-    retention_period_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    retention_period_days: NotRequired[_builtins.int]
     """
     The number of days the backup will be retained.
     """
-    weekday: NotRequired[pulumi.Input[Optional['DropletBackupPolicyWeekday']]]
+    weekday: NotRequired['DropletBackupPolicyWeekday']
     """
     The day of the week on which the backup will occur.
     """
-    window_length_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    window_length_hours: NotRequired[_builtins.int]
     """
     The length of the backup window starting from `hour`.
     """
 
 @pulumi.input_type
-class ChangeBackupPolicyPropertiesBackupPolicyArgs:
+class ChangeBackupPolicyPropertiesBackupPolicy:
     def __init__(__self__, *,
-                 hour: pulumi.Input[Optional['DropletBackupPolicyHour']] = None,
-                 plan: pulumi.Input[Optional['DropletBackupPolicyPlan']] = None,
-                 retention_period_days: pulumi.Input[Optional[_builtins.int]] = None,
-                 weekday: pulumi.Input[Optional['DropletBackupPolicyWeekday']] = None,
-                 window_length_hours: pulumi.Input[Optional[_builtins.int]] = None):
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
         """
-        :param pulumi.Input['DropletBackupPolicyHour'] hour: The hour of the day that the backup window will start.
-        :param pulumi.Input['DropletBackupPolicyPlan'] plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
-        :param pulumi.Input[_builtins.int] retention_period_days: The number of days the backup will be retained.
-        :param pulumi.Input['DropletBackupPolicyWeekday'] weekday: The day of the week on which the backup will occur.
-        :param pulumi.Input[_builtins.int] window_length_hours: The length of the backup window starting from `hour`.
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
         """
         if hour is not None:
             pulumi.set(__self__, "hour", hour)
@@ -856,232 +856,232 @@ class ChangeBackupPolicyPropertiesBackupPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def hour(self) -> pulumi.Input[Optional['DropletBackupPolicyHour']]:
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
         """
         The hour of the day that the backup window will start.
         """
         return pulumi.get(self, "hour")
 
     @hour.setter
-    def hour(self, value: pulumi.Input[Optional['DropletBackupPolicyHour']]):
+    def hour(self, value: Optional['DropletBackupPolicyHour']):
         pulumi.set(self, "hour", value)
 
     @_builtins.property
     @pulumi.getter
-    def plan(self) -> pulumi.Input[Optional['DropletBackupPolicyPlan']]:
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
         """
         The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
         """
         return pulumi.get(self, "plan")
 
     @plan.setter
-    def plan(self, value: pulumi.Input[Optional['DropletBackupPolicyPlan']]):
+    def plan(self, value: Optional['DropletBackupPolicyPlan']):
         pulumi.set(self, "plan", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionPeriodDays")
-    def retention_period_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def retention_period_days(self) -> Optional[_builtins.int]:
         """
         The number of days the backup will be retained.
         """
         return pulumi.get(self, "retention_period_days")
 
     @retention_period_days.setter
-    def retention_period_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def retention_period_days(self, value: Optional[_builtins.int]):
         pulumi.set(self, "retention_period_days", value)
 
     @_builtins.property
     @pulumi.getter
-    def weekday(self) -> pulumi.Input[Optional['DropletBackupPolicyWeekday']]:
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
         """
         The day of the week on which the backup will occur.
         """
         return pulumi.get(self, "weekday")
 
     @weekday.setter
-    def weekday(self, value: pulumi.Input[Optional['DropletBackupPolicyWeekday']]):
+    def weekday(self, value: Optional['DropletBackupPolicyWeekday']):
         pulumi.set(self, "weekday", value)
 
     @_builtins.property
     @pulumi.getter(name="windowLengthHours")
-    def window_length_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def window_length_hours(self) -> Optional[_builtins.int]:
         """
         The length of the backup window starting from `hour`.
         """
         return pulumi.get(self, "window_length_hours")
 
     @window_length_hours.setter
-    def window_length_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def window_length_hours(self, value: Optional[_builtins.int]):
         pulumi.set(self, "window_length_hours", value)
 
 
-class ChangeBackupPolicyQueryParamsArgsDict(TypedDict):
+class ChangeBackupPolicyQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgsDict']]]
+    create: NotRequired['ChangeBackupPolicyCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class ChangeBackupPolicyQueryParamsArgs:
+class ChangeBackupPolicyQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgs']] = None):
+                 create: Optional['ChangeBackupPolicyCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['ChangeBackupPolicyCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'ChangeBackupPolicyCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgs']]:
+    def create(self) -> Optional['ChangeBackupPolicyCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['ChangeBackupPolicyCreateQueryParamsArgs']]):
+    def create(self, value: Optional['ChangeBackupPolicyCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class ChangeKernelCreateQueryParamsArgsDict(TypedDict):
+class ChangeKernelCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class ChangeKernelCreateQueryParamsArgs:
+class ChangeKernelCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class ChangeKernelQueryParamsArgsDict(TypedDict):
+class ChangeKernelQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['ChangeKernelCreateQueryParamsArgsDict']]]
+    create: NotRequired['ChangeKernelCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class ChangeKernelQueryParamsArgs:
+class ChangeKernelQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['ChangeKernelCreateQueryParamsArgs']] = None):
+                 create: Optional['ChangeKernelCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['ChangeKernelCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'ChangeKernelCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['ChangeKernelCreateQueryParamsArgs']]:
+    def create(self) -> Optional['ChangeKernelCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['ChangeKernelCreateQueryParamsArgs']]):
+    def create(self, value: Optional['ChangeKernelCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class DisableBackupsCreateQueryParamsArgsDict(TypedDict):
+class DisableBackupsCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class DisableBackupsCreateQueryParamsArgs:
+class DisableBackupsCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class DisableBackupsQueryParamsArgsDict(TypedDict):
+class DisableBackupsQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['DisableBackupsCreateQueryParamsArgsDict']]]
+    create: NotRequired['DisableBackupsCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class DisableBackupsQueryParamsArgs:
+class DisableBackupsQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['DisableBackupsCreateQueryParamsArgs']] = None):
+                 create: Optional['DisableBackupsCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['DisableBackupsCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'DisableBackupsCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['DisableBackupsCreateQueryParamsArgs']]:
+    def create(self) -> Optional['DisableBackupsCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['DisableBackupsCreateQueryParamsArgs']]):
+    def create(self, value: Optional['DisableBackupsCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -1370,76 +1370,76 @@ class DropletReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class EnableBackupsCreateQueryParamsArgsDict(TypedDict):
+class EnableBackupsCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class EnableBackupsCreateQueryParamsArgs:
+class EnableBackupsCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class EnableBackupsPropertiesBackupPolicyArgsDict(TypedDict):
-    hour: NotRequired[pulumi.Input[Optional['DropletBackupPolicyHour']]]
+class EnableBackupsPropertiesBackupPolicyDict(TypedDict):
+    hour: NotRequired['DropletBackupPolicyHour']
     """
     The hour of the day that the backup window will start.
     """
-    plan: NotRequired[pulumi.Input[Optional['DropletBackupPolicyPlan']]]
+    plan: NotRequired['DropletBackupPolicyPlan']
     """
     The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
     """
-    retention_period_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    retention_period_days: NotRequired[_builtins.int]
     """
     The number of days the backup will be retained.
     """
-    weekday: NotRequired[pulumi.Input[Optional['DropletBackupPolicyWeekday']]]
+    weekday: NotRequired['DropletBackupPolicyWeekday']
     """
     The day of the week on which the backup will occur.
     """
-    window_length_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    window_length_hours: NotRequired[_builtins.int]
     """
     The length of the backup window starting from `hour`.
     """
 
 @pulumi.input_type
-class EnableBackupsPropertiesBackupPolicyArgs:
+class EnableBackupsPropertiesBackupPolicy:
     def __init__(__self__, *,
-                 hour: pulumi.Input[Optional['DropletBackupPolicyHour']] = None,
-                 plan: pulumi.Input[Optional['DropletBackupPolicyPlan']] = None,
-                 retention_period_days: pulumi.Input[Optional[_builtins.int]] = None,
-                 weekday: pulumi.Input[Optional['DropletBackupPolicyWeekday']] = None,
-                 window_length_hours: pulumi.Input[Optional[_builtins.int]] = None):
+                 hour: Optional['DropletBackupPolicyHour'] = None,
+                 plan: Optional['DropletBackupPolicyPlan'] = None,
+                 retention_period_days: Optional[_builtins.int] = None,
+                 weekday: Optional['DropletBackupPolicyWeekday'] = None,
+                 window_length_hours: Optional[_builtins.int] = None):
         """
-        :param pulumi.Input['DropletBackupPolicyHour'] hour: The hour of the day that the backup window will start.
-        :param pulumi.Input['DropletBackupPolicyPlan'] plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
-        :param pulumi.Input[_builtins.int] retention_period_days: The number of days the backup will be retained.
-        :param pulumi.Input['DropletBackupPolicyWeekday'] weekday: The day of the week on which the backup will occur.
-        :param pulumi.Input[_builtins.int] window_length_hours: The length of the backup window starting from `hour`.
+        :param 'DropletBackupPolicyHour' hour: The hour of the day that the backup window will start.
+        :param 'DropletBackupPolicyPlan' plan: The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+        :param _builtins.int retention_period_days: The number of days the backup will be retained.
+        :param 'DropletBackupPolicyWeekday' weekday: The day of the week on which the backup will occur.
+        :param _builtins.int window_length_hours: The length of the backup window starting from `hour`.
         """
         if hour is not None:
             pulumi.set(__self__, "hour", hour)
@@ -1454,164 +1454,164 @@ class EnableBackupsPropertiesBackupPolicyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def hour(self) -> pulumi.Input[Optional['DropletBackupPolicyHour']]:
+    def hour(self) -> Optional['DropletBackupPolicyHour']:
         """
         The hour of the day that the backup window will start.
         """
         return pulumi.get(self, "hour")
 
     @hour.setter
-    def hour(self, value: pulumi.Input[Optional['DropletBackupPolicyHour']]):
+    def hour(self, value: Optional['DropletBackupPolicyHour']):
         pulumi.set(self, "hour", value)
 
     @_builtins.property
     @pulumi.getter
-    def plan(self) -> pulumi.Input[Optional['DropletBackupPolicyPlan']]:
+    def plan(self) -> Optional['DropletBackupPolicyPlan']:
         """
         The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
         """
         return pulumi.get(self, "plan")
 
     @plan.setter
-    def plan(self, value: pulumi.Input[Optional['DropletBackupPolicyPlan']]):
+    def plan(self, value: Optional['DropletBackupPolicyPlan']):
         pulumi.set(self, "plan", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionPeriodDays")
-    def retention_period_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def retention_period_days(self) -> Optional[_builtins.int]:
         """
         The number of days the backup will be retained.
         """
         return pulumi.get(self, "retention_period_days")
 
     @retention_period_days.setter
-    def retention_period_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def retention_period_days(self, value: Optional[_builtins.int]):
         pulumi.set(self, "retention_period_days", value)
 
     @_builtins.property
     @pulumi.getter
-    def weekday(self) -> pulumi.Input[Optional['DropletBackupPolicyWeekday']]:
+    def weekday(self) -> Optional['DropletBackupPolicyWeekday']:
         """
         The day of the week on which the backup will occur.
         """
         return pulumi.get(self, "weekday")
 
     @weekday.setter
-    def weekday(self, value: pulumi.Input[Optional['DropletBackupPolicyWeekday']]):
+    def weekday(self, value: Optional['DropletBackupPolicyWeekday']):
         pulumi.set(self, "weekday", value)
 
     @_builtins.property
     @pulumi.getter(name="windowLengthHours")
-    def window_length_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def window_length_hours(self) -> Optional[_builtins.int]:
         """
         The length of the backup window starting from `hour`.
         """
         return pulumi.get(self, "window_length_hours")
 
     @window_length_hours.setter
-    def window_length_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def window_length_hours(self, value: Optional[_builtins.int]):
         pulumi.set(self, "window_length_hours", value)
 
 
-class EnableBackupsQueryParamsArgsDict(TypedDict):
+class EnableBackupsQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['EnableBackupsCreateQueryParamsArgsDict']]]
+    create: NotRequired['EnableBackupsCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class EnableBackupsQueryParamsArgs:
+class EnableBackupsQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['EnableBackupsCreateQueryParamsArgs']] = None):
+                 create: Optional['EnableBackupsCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['EnableBackupsCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'EnableBackupsCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['EnableBackupsCreateQueryParamsArgs']]:
+    def create(self) -> Optional['EnableBackupsCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['EnableBackupsCreateQueryParamsArgs']]):
+    def create(self, value: Optional['EnableBackupsCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class EnableIpv6CreateQueryParamsArgsDict(TypedDict):
+class EnableIpv6CreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class EnableIpv6CreateQueryParamsArgs:
+class EnableIpv6CreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class EnableIpv6QueryParamsArgsDict(TypedDict):
+class EnableIpv6QueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['EnableIpv6CreateQueryParamsArgsDict']]]
+    create: NotRequired['EnableIpv6CreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class EnableIpv6QueryParamsArgs:
+class EnableIpv6QueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['EnableIpv6CreateQueryParamsArgs']] = None):
+                 create: Optional['EnableIpv6CreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['EnableIpv6CreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'EnableIpv6CreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['EnableIpv6CreateQueryParamsArgs']]:
+    def create(self) -> Optional['EnableIpv6CreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['EnableIpv6CreateQueryParamsArgs']]):
+    def create(self, value: Optional['EnableIpv6CreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -2747,751 +2747,751 @@ class ListDropletsSupportedBackupPoliciesQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class PasswordResetCreateQueryParamsArgsDict(TypedDict):
+class PasswordResetCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class PasswordResetCreateQueryParamsArgs:
+class PasswordResetCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class PasswordResetQueryParamsArgsDict(TypedDict):
+class PasswordResetQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['PasswordResetCreateQueryParamsArgsDict']]]
+    create: NotRequired['PasswordResetCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class PasswordResetQueryParamsArgs:
+class PasswordResetQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['PasswordResetCreateQueryParamsArgs']] = None):
+                 create: Optional['PasswordResetCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['PasswordResetCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'PasswordResetCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['PasswordResetCreateQueryParamsArgs']]:
+    def create(self) -> Optional['PasswordResetCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['PasswordResetCreateQueryParamsArgs']]):
+    def create(self, value: Optional['PasswordResetCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class PowerCycleCreateQueryParamsArgsDict(TypedDict):
+class PowerCycleCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class PowerCycleCreateQueryParamsArgs:
+class PowerCycleCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class PowerCycleQueryParamsArgsDict(TypedDict):
+class PowerCycleQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['PowerCycleCreateQueryParamsArgsDict']]]
+    create: NotRequired['PowerCycleCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class PowerCycleQueryParamsArgs:
+class PowerCycleQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['PowerCycleCreateQueryParamsArgs']] = None):
+                 create: Optional['PowerCycleCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['PowerCycleCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'PowerCycleCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['PowerCycleCreateQueryParamsArgs']]:
+    def create(self) -> Optional['PowerCycleCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['PowerCycleCreateQueryParamsArgs']]):
+    def create(self, value: Optional['PowerCycleCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class PowerOffCreateQueryParamsArgsDict(TypedDict):
+class PowerOffCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class PowerOffCreateQueryParamsArgs:
+class PowerOffCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class PowerOffQueryParamsArgsDict(TypedDict):
+class PowerOffQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['PowerOffCreateQueryParamsArgsDict']]]
+    create: NotRequired['PowerOffCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class PowerOffQueryParamsArgs:
+class PowerOffQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['PowerOffCreateQueryParamsArgs']] = None):
+                 create: Optional['PowerOffCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['PowerOffCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'PowerOffCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['PowerOffCreateQueryParamsArgs']]:
+    def create(self) -> Optional['PowerOffCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['PowerOffCreateQueryParamsArgs']]):
+    def create(self, value: Optional['PowerOffCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class PowerOnCreateQueryParamsArgsDict(TypedDict):
+class PowerOnCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class PowerOnCreateQueryParamsArgs:
+class PowerOnCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class PowerOnQueryParamsArgsDict(TypedDict):
+class PowerOnQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['PowerOnCreateQueryParamsArgsDict']]]
+    create: NotRequired['PowerOnCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class PowerOnQueryParamsArgs:
+class PowerOnQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['PowerOnCreateQueryParamsArgs']] = None):
+                 create: Optional['PowerOnCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['PowerOnCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'PowerOnCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['PowerOnCreateQueryParamsArgs']]:
+    def create(self) -> Optional['PowerOnCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['PowerOnCreateQueryParamsArgs']]):
+    def create(self, value: Optional['PowerOnCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class RebootCreateQueryParamsArgsDict(TypedDict):
+class RebootCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RebootCreateQueryParamsArgs:
+class RebootCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RebootQueryParamsArgsDict(TypedDict):
+class RebootQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RebootCreateQueryParamsArgsDict']]]
+    create: NotRequired['RebootCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RebootQueryParamsArgs:
+class RebootQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RebootCreateQueryParamsArgs']] = None):
+                 create: Optional['RebootCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RebootCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RebootCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RebootCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RebootCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RebootCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RebootCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class RebuildCreateQueryParamsArgsDict(TypedDict):
+class RebuildCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RebuildCreateQueryParamsArgs:
+class RebuildCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RebuildQueryParamsArgsDict(TypedDict):
+class RebuildQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RebuildCreateQueryParamsArgsDict']]]
+    create: NotRequired['RebuildCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RebuildQueryParamsArgs:
+class RebuildQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RebuildCreateQueryParamsArgs']] = None):
+                 create: Optional['RebuildCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RebuildCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RebuildCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RebuildCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RebuildCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RebuildCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RebuildCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class RenameCreateQueryParamsArgsDict(TypedDict):
+class RenameCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RenameCreateQueryParamsArgs:
+class RenameCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RenameQueryParamsArgsDict(TypedDict):
+class RenameQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RenameCreateQueryParamsArgsDict']]]
+    create: NotRequired['RenameCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RenameQueryParamsArgs:
+class RenameQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RenameCreateQueryParamsArgs']] = None):
+                 create: Optional['RenameCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RenameCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RenameCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RenameCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RenameCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RenameCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RenameCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class ResizeCreateQueryParamsArgsDict(TypedDict):
+class ResizeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class ResizeCreateQueryParamsArgs:
+class ResizeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class ResizeQueryParamsArgsDict(TypedDict):
+class ResizeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['ResizeCreateQueryParamsArgsDict']]]
+    create: NotRequired['ResizeCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class ResizeQueryParamsArgs:
+class ResizeQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['ResizeCreateQueryParamsArgs']] = None):
+                 create: Optional['ResizeCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['ResizeCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'ResizeCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['ResizeCreateQueryParamsArgs']]:
+    def create(self) -> Optional['ResizeCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['ResizeCreateQueryParamsArgs']]):
+    def create(self, value: Optional['ResizeCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class RestoreCreateQueryParamsArgsDict(TypedDict):
+class RestoreCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class RestoreCreateQueryParamsArgs:
+class RestoreCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class RestoreQueryParamsArgsDict(TypedDict):
+class RestoreQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['RestoreCreateQueryParamsArgsDict']]]
+    create: NotRequired['RestoreCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class RestoreQueryParamsArgs:
+class RestoreQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['RestoreCreateQueryParamsArgs']] = None):
+                 create: Optional['RestoreCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['RestoreCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'RestoreCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['RestoreCreateQueryParamsArgs']]:
+    def create(self) -> Optional['RestoreCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['RestoreCreateQueryParamsArgs']]):
+    def create(self, value: Optional['RestoreCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class ShutdownCreateQueryParamsArgsDict(TypedDict):
+class ShutdownCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class ShutdownCreateQueryParamsArgs:
+class ShutdownCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class ShutdownQueryParamsArgsDict(TypedDict):
+class ShutdownQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['ShutdownCreateQueryParamsArgsDict']]]
+    create: NotRequired['ShutdownCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class ShutdownQueryParamsArgs:
+class ShutdownQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['ShutdownCreateQueryParamsArgs']] = None):
+                 create: Optional['ShutdownCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['ShutdownCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'ShutdownCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['ShutdownCreateQueryParamsArgs']]:
+    def create(self) -> Optional['ShutdownCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['ShutdownCreateQueryParamsArgs']]):
+    def create(self, value: Optional['ShutdownCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class SnapshotCreateQueryParamsArgsDict(TypedDict):
+class SnapshotCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class SnapshotCreateQueryParamsArgs:
+class SnapshotCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class SnapshotQueryParamsArgsDict(TypedDict):
+class SnapshotQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SnapshotCreateQueryParamsArgsDict']]]
+    create: NotRequired['SnapshotCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SnapshotQueryParamsArgs:
+class SnapshotQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SnapshotCreateQueryParamsArgs']] = None):
+                 create: Optional['SnapshotCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SnapshotCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SnapshotCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SnapshotCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SnapshotCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SnapshotCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SnapshotCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

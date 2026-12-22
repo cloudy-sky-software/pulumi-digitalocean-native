@@ -44,25 +44,6 @@ class AttachCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "perPage":
-            suggest = "per_page"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AttachCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AttachCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AttachCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  page: Optional[_builtins.int] = None,
@@ -139,25 +120,6 @@ class DetachCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "perPage":
-            suggest = "per_page"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in DetachCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        DetachCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        DetachCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  page: Optional[_builtins.int] = None,
@@ -234,23 +196,6 @@ class Ext4CreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Ext4CreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Ext4CreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Ext4CreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -430,25 +375,6 @@ class ResizeCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "perPage":
-            suggest = "per_page"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ResizeCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ResizeCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ResizeCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  page: Optional[_builtins.int] = None,
@@ -522,31 +448,6 @@ class ResizeQueryParams(dict):
 
 @pulumi.output_type
 class Snapshots(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "minDiskSize":
-            suggest = "min_disk_size"
-        elif key == "resourceId":
-            suggest = "resource_id"
-        elif key == "resourceType":
-            suggest = "resource_type"
-        elif key == "sizeGigabytes":
-            suggest = "size_gigabytes"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Snapshots. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Snapshots.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Snapshots.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: _builtins.str,
                  min_disk_size: _builtins.int,
@@ -642,31 +543,6 @@ class Snapshots(dict):
 
 @pulumi.output_type
 class VolumeAction(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "completedAt":
-            suggest = "completed_at"
-        elif key == "regionSlug":
-            suggest = "region_slug"
-        elif key == "resourceId":
-            suggest = "resource_id"
-        elif key == "resourceType":
-            suggest = "resource_type"
-        elif key == "startedAt":
-            suggest = "started_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumeAction. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumeAction.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumeAction.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
@@ -780,31 +656,6 @@ class VolumeAction(dict):
 
 @pulumi.output_type
 class VolumeFull(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "dropletIds":
-            suggest = "droplet_ids"
-        elif key == "filesystemLabel":
-            suggest = "filesystem_label"
-        elif key == "filesystemType":
-            suggest = "filesystem_type"
-        elif key == "sizeGigabytes":
-            suggest = "size_gigabytes"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumeFull. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumeFull.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumeFull.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
                  description: Optional[_builtins.str] = None,
@@ -993,23 +844,6 @@ class VolumeSnapshotCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumeSnapshotCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumeSnapshotCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumeSnapshotCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1058,23 +892,6 @@ class XfsCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in XfsCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        XfsCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        XfsCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """

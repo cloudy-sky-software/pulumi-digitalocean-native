@@ -5,10 +5,15 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
-export { AssignArgs } from "./assign";
-export type Assign = import("./assign").Assign;
-export const Assign: typeof import("./assign").Assign = null as any;
-utilities.lazyLoad(exports, ["Assign"], () => require("./assign"));
+export { ExecuteAssignArgs, ExecuteAssignResult, ExecuteAssignOutputArgs } from "./executeAssign";
+export const executeAssign: typeof import("./executeAssign").executeAssign = null as any;
+export const executeAssignOutput: typeof import("./executeAssign").executeAssignOutput = null as any;
+utilities.lazyLoad(exports, ["executeAssign","executeAssignOutput"], () => require("./executeAssign"));
+
+export { ExecuteUnassignArgs, ExecuteUnassignResult, ExecuteUnassignOutputArgs } from "./executeUnassign";
+export const executeUnassign: typeof import("./executeUnassign").executeUnassign = null as any;
+export const executeUnassignOutput: typeof import("./executeUnassign").executeUnassignOutput = null as any;
+utilities.lazyLoad(exports, ["executeUnassign","executeUnassignOutput"], () => require("./executeUnassign"));
 
 export { GetReservedIPArgs, GetReservedIPResult, GetReservedIPOutputArgs } from "./getReservedIP";
 export const getReservedIP: typeof import("./getReservedIP").getReservedIP = null as any;
@@ -35,11 +40,6 @@ export type ReservedIP = import("./reservedIP").ReservedIP;
 export const ReservedIP: typeof import("./reservedIP").ReservedIP = null as any;
 utilities.lazyLoad(exports, ["ReservedIP"], () => require("./reservedIP"));
 
-export { UnassignArgs } from "./unassign";
-export type Unassign = import("./unassign").Unassign;
-export const Unassign: typeof import("./unassign").Unassign = null as any;
-utilities.lazyLoad(exports, ["Unassign"], () => require("./unassign"));
-
 
 // Export enums:
 export * from "../../types/enums/reserved_ips/v2";
@@ -48,12 +48,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "digitalocean-native:reserved_ips/v2:Assign":
-                return new Assign(name, <any>undefined, { urn })
             case "digitalocean-native:reserved_ips/v2:ReservedIP":
                 return new ReservedIP(name, <any>undefined, { urn })
-            case "digitalocean-native:reserved_ips/v2:Unassign":
-                return new Unassign(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

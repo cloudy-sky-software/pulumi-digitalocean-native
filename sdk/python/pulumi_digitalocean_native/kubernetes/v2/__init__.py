@@ -7,6 +7,12 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_kubernetes_associated_resources_dangerou import *
+from .execute_kubernetes_associated_resources_selective import *
+from .execute_kubernetes_node import *
+from .execute_kubernetes_recycle_node_pool import *
+from .execute_kubernetes_run_cluster_lint import *
+from .execute_kubernetes_upgrade_cluster import *
 from .get_kubernetes_available_upgrade import *
 from .get_kubernetes_cluster import *
 from .get_kubernetes_cluster_lint_result import *
@@ -16,11 +22,8 @@ from .get_kubernetes_node_pool import *
 from .get_kubernetes_status_message import *
 from .kubernetes_cluster import *
 from .kubernetes_node_pool import *
-from .kubernetes_recycle_node_pool import *
 from .kubernetes_registrie import *
 from .kubernetes_registry import *
-from .kubernetes_run_cluster_lint import *
-from .kubernetes_upgrade_cluster import *
 from .list_kubernetes_associated_resources import *
 from .list_kubernetes_clusters import *
 from .list_kubernetes_node_pools import *

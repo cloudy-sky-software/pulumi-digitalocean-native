@@ -31,34 +31,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GenaiAgentsWorkspace{}
 	case "digitalocean-native:gen-ai/v2:GenaiAnthropicApiKey":
 		r = &GenaiAnthropicApiKey{}
-	case "digitalocean-native:gen-ai/v2:GenaiAttachAgent":
-		r = &GenaiAttachAgent{}
-	case "digitalocean-native:gen-ai/v2:GenaiAttachAgentFunction":
-		r = &GenaiAttachAgentFunction{}
-	case "digitalocean-native:gen-ai/v2:GenaiAttachAgentGuardrail":
-		r = &GenaiAttachAgentGuardrail{}
-	case "digitalocean-native:gen-ai/v2:GenaiAttachKnowledgeBase":
-		r = &GenaiAttachKnowledgeBase{}
 	case "digitalocean-native:gen-ai/v2:GenaiCancelIndexingJob":
 		r = &GenaiCancelIndexingJob{}
 	case "digitalocean-native:gen-ai/v2:GenaiCancelModelEvaluationRun":
 		r = &GenaiCancelModelEvaluationRun{}
 	case "digitalocean-native:gen-ai/v2:GenaiCustomEvaluationMetric":
 		r = &GenaiCustomEvaluationMetric{}
-	case "digitalocean-native:gen-ai/v2:GenaiDataSourceFileUploadPresignedUrl":
-		r = &GenaiDataSourceFileUploadPresignedUrl{}
-	case "digitalocean-native:gen-ai/v2:GenaiDuplicateScenario":
-		r = &GenaiDuplicateScenario{}
-	case "digitalocean-native:gen-ai/v2:GenaiEvaluationData":
-		r = &GenaiEvaluationData{}
-	case "digitalocean-native:gen-ai/v2:GenaiEvaluationDataFileUploadPresignedUrl":
-		r = &GenaiEvaluationDataFileUploadPresignedUrl{}
 	case "digitalocean-native:gen-ai/v2:GenaiEvaluationTestCase":
 		r = &GenaiEvaluationTestCase{}
-	case "digitalocean-native:gen-ai/v2:GenaiGeneratedScenario":
-		r = &GenaiGeneratedScenario{}
-	case "digitalocean-native:gen-ai/v2:GenaiImportCustomModel":
-		r = &GenaiImportCustomModel{}
 	case "digitalocean-native:gen-ai/v2:GenaiIndexingJob":
 		r = &GenaiIndexingJob{}
 	case "digitalocean-native:gen-ai/v2:GenaiKnowledgeBase":
@@ -67,26 +47,16 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GenaiKnowledgeBaseDataSource{}
 	case "digitalocean-native:gen-ai/v2:GenaiModelApiKey":
 		r = &GenaiModelApiKey{}
-	case "digitalocean-native:gen-ai/v2:GenaiModelEvalDataUploadPresignedUrl":
-		r = &GenaiModelEvalDataUploadPresignedUrl{}
 	case "digitalocean-native:gen-ai/v2:GenaiModelEvaluationRun":
 		r = &GenaiModelEvaluationRun{}
 	case "digitalocean-native:gen-ai/v2:GenaiModelRouter":
 		r = &GenaiModelRouter{}
-	case "digitalocean-native:gen-ai/v2:GenaiOauth2DropboxToken":
-		r = &GenaiOauth2DropboxToken{}
 	case "digitalocean-native:gen-ai/v2:GenaiOpenaiApiKey":
 		r = &GenaiOpenaiApiKey{}
 	case "digitalocean-native:gen-ai/v2:GenaiRollbackToAgentVersion":
 		r = &GenaiRollbackToAgentVersion{}
-	case "digitalocean-native:gen-ai/v2:GenaiRunEvaluationTestCase":
-		r = &GenaiRunEvaluationTestCase{}
 	case "digitalocean-native:gen-ai/v2:GenaiScenario":
 		r = &GenaiScenario{}
-	case "digitalocean-native:gen-ai/v2:GenaiScenarioFromLibrary":
-		r = &GenaiScenarioFromLibrary{}
-	case "digitalocean-native:gen-ai/v2:GenaiScenarioUploadPresignedUrl":
-		r = &GenaiScenarioUploadPresignedUrl{}
 	case "digitalocean-native:gen-ai/v2:GenaiScheduledIndexing":
 		r = &GenaiScheduledIndexing{}
 	case "digitalocean-native:gen-ai/v2:GenaiSimulationRun":

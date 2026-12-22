@@ -55,8 +55,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DatabasesMajorVersion{}
 	case "digitalocean-native:databases/v2:DatabasesOnlineMigration":
 		r = &DatabasesOnlineMigration{}
-	case "digitalocean-native:databases/v2:DatabasesReAuth":
-		r = &DatabasesReAuth{}
 	case "digitalocean-native:databases/v2:DatabasesRegion":
 		r = &DatabasesRegion{}
 	case "digitalocean-native:databases/v2:DatabasesReplica":

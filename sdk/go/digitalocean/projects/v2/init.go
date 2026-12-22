@@ -23,10 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:projects/v2:Project":
 		r = &Project{}
-	case "digitalocean-native:projects/v2:ProjectsAssignResource":
-		r = &ProjectsAssignResource{}
-	case "digitalocean-native:projects/v2:ProjectsAssignResourcesDefault":
-		r = &ProjectsAssignResourcesDefault{}
 	case "digitalocean-native:projects/v2:ProjectsDefault":
 		r = &ProjectsDefault{}
 	default:

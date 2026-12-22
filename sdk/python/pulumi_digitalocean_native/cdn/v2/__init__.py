@@ -8,6 +8,7 @@ import typing
 # Export this package's modules as members:
 from ._enums import *
 from .cdn_endpoint import *
+from .execute_cdn_purge_cache import *
 from .get_cdn_endpoint import *
 from .list_cdn_endpoints import *
 from ._inputs import *

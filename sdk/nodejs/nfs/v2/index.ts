@@ -5,15 +5,35 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
-export { AttachArgs } from "./attach";
-export type Attach = import("./attach").Attach;
-export const Attach: typeof import("./attach").Attach = null as any;
-utilities.lazyLoad(exports, ["Attach"], () => require("./attach"));
+export { ExecuteAttachArgs, ExecuteAttachResult, ExecuteAttachOutputArgs } from "./executeAttach";
+export const executeAttach: typeof import("./executeAttach").executeAttach = null as any;
+export const executeAttachOutput: typeof import("./executeAttach").executeAttachOutput = null as any;
+utilities.lazyLoad(exports, ["executeAttach","executeAttachOutput"], () => require("./executeAttach"));
 
-export { DetachArgs } from "./detach";
-export type Detach = import("./detach").Detach;
-export const Detach: typeof import("./detach").Detach = null as any;
-utilities.lazyLoad(exports, ["Detach"], () => require("./detach"));
+export { ExecuteDetachArgs, ExecuteDetachResult, ExecuteDetachOutputArgs } from "./executeDetach";
+export const executeDetach: typeof import("./executeDetach").executeDetach = null as any;
+export const executeDetachOutput: typeof import("./executeDetach").executeDetachOutput = null as any;
+utilities.lazyLoad(exports, ["executeDetach","executeDetachOutput"], () => require("./executeDetach"));
+
+export { ExecuteReassignArgs, ExecuteReassignResult, ExecuteReassignOutputArgs } from "./executeReassign";
+export const executeReassign: typeof import("./executeReassign").executeReassign = null as any;
+export const executeReassignOutput: typeof import("./executeReassign").executeReassignOutput = null as any;
+utilities.lazyLoad(exports, ["executeReassign","executeReassignOutput"], () => require("./executeReassign"));
+
+export { ExecuteResizeArgs, ExecuteResizeResult, ExecuteResizeOutputArgs } from "./executeResize";
+export const executeResize: typeof import("./executeResize").executeResize = null as any;
+export const executeResizeOutput: typeof import("./executeResize").executeResizeOutput = null as any;
+utilities.lazyLoad(exports, ["executeResize","executeResizeOutput"], () => require("./executeResize"));
+
+export { ExecuteSnapshotArgs, ExecuteSnapshotResult, ExecuteSnapshotOutputArgs } from "./executeSnapshot";
+export const executeSnapshot: typeof import("./executeSnapshot").executeSnapshot = null as any;
+export const executeSnapshotOutput: typeof import("./executeSnapshot").executeSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["executeSnapshot","executeSnapshotOutput"], () => require("./executeSnapshot"));
+
+export { ExecuteSwitchPerformanceTierArgs, ExecuteSwitchPerformanceTierResult, ExecuteSwitchPerformanceTierOutputArgs } from "./executeSwitchPerformanceTier";
+export const executeSwitchPerformanceTier: typeof import("./executeSwitchPerformanceTier").executeSwitchPerformanceTier = null as any;
+export const executeSwitchPerformanceTierOutput: typeof import("./executeSwitchPerformanceTier").executeSwitchPerformanceTierOutput = null as any;
+utilities.lazyLoad(exports, ["executeSwitchPerformanceTier","executeSwitchPerformanceTierOutput"], () => require("./executeSwitchPerformanceTier"));
 
 export { GetNfArgs, GetNfResult, GetNfOutputArgs } from "./getNf";
 export const getNf: typeof import("./getNf").getNf = null as any;
@@ -55,26 +75,6 @@ export type NfsAccessPoint = import("./nfsAccessPoint").NfsAccessPoint;
 export const NfsAccessPoint: typeof import("./nfsAccessPoint").NfsAccessPoint = null as any;
 utilities.lazyLoad(exports, ["NfsAccessPoint"], () => require("./nfsAccessPoint"));
 
-export { ReassignArgs } from "./reassign";
-export type Reassign = import("./reassign").Reassign;
-export const Reassign: typeof import("./reassign").Reassign = null as any;
-utilities.lazyLoad(exports, ["Reassign"], () => require("./reassign"));
-
-export { ResizeArgs } from "./resize";
-export type Resize = import("./resize").Resize;
-export const Resize: typeof import("./resize").Resize = null as any;
-utilities.lazyLoad(exports, ["Resize"], () => require("./resize"));
-
-export { SnapshotArgs } from "./snapshot";
-export type Snapshot = import("./snapshot").Snapshot;
-export const Snapshot: typeof import("./snapshot").Snapshot = null as any;
-utilities.lazyLoad(exports, ["Snapshot"], () => require("./snapshot"));
-
-export { SwitchPerformanceTierArgs } from "./switchPerformanceTier";
-export type SwitchPerformanceTier = import("./switchPerformanceTier").SwitchPerformanceTier;
-export const SwitchPerformanceTier: typeof import("./switchPerformanceTier").SwitchPerformanceTier = null as any;
-utilities.lazyLoad(exports, ["SwitchPerformanceTier"], () => require("./switchPerformanceTier"));
-
 
 // Export enums:
 export * from "../../types/enums/nfs/v2";
@@ -83,22 +83,10 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "digitalocean-native:nfs/v2:Attach":
-                return new Attach(name, <any>undefined, { urn })
-            case "digitalocean-native:nfs/v2:Detach":
-                return new Detach(name, <any>undefined, { urn })
             case "digitalocean-native:nfs/v2:Nf":
                 return new Nf(name, <any>undefined, { urn })
             case "digitalocean-native:nfs/v2:NfsAccessPoint":
                 return new NfsAccessPoint(name, <any>undefined, { urn })
-            case "digitalocean-native:nfs/v2:Reassign":
-                return new Reassign(name, <any>undefined, { urn })
-            case "digitalocean-native:nfs/v2:Resize":
-                return new Resize(name, <any>undefined, { urn })
-            case "digitalocean-native:nfs/v2:Snapshot":
-                return new Snapshot(name, <any>undefined, { urn })
-            case "digitalocean-native:nfs/v2:SwitchPerformanceTier":
-                return new SwitchPerformanceTier(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

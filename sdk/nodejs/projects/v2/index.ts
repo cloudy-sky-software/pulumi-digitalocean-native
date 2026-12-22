@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteProjectsAssignResourceArgs, ExecuteProjectsAssignResourceResult, ExecuteProjectsAssignResourceOutputArgs } from "./executeProjectsAssignResource";
+export const executeProjectsAssignResource: typeof import("./executeProjectsAssignResource").executeProjectsAssignResource = null as any;
+export const executeProjectsAssignResourceOutput: typeof import("./executeProjectsAssignResource").executeProjectsAssignResourceOutput = null as any;
+utilities.lazyLoad(exports, ["executeProjectsAssignResource","executeProjectsAssignResourceOutput"], () => require("./executeProjectsAssignResource"));
+
+export { ExecuteProjectsAssignResourcesDefaultArgs, ExecuteProjectsAssignResourcesDefaultResult, ExecuteProjectsAssignResourcesDefaultOutputArgs } from "./executeProjectsAssignResourcesDefault";
+export const executeProjectsAssignResourcesDefault: typeof import("./executeProjectsAssignResourcesDefault").executeProjectsAssignResourcesDefault = null as any;
+export const executeProjectsAssignResourcesDefaultOutput: typeof import("./executeProjectsAssignResourcesDefault").executeProjectsAssignResourcesDefaultOutput = null as any;
+utilities.lazyLoad(exports, ["executeProjectsAssignResourcesDefault","executeProjectsAssignResourcesDefaultOutput"], () => require("./executeProjectsAssignResourcesDefault"));
+
 export { GetProjectArgs, GetProjectResult, GetProjectOutputArgs } from "./getProject";
 export const getProject: typeof import("./getProject").getProject = null as any;
 export const getProjectOutput: typeof import("./getProject").getProjectOutput = null as any;
@@ -35,16 +45,6 @@ export type Project = import("./project").Project;
 export const Project: typeof import("./project").Project = null as any;
 utilities.lazyLoad(exports, ["Project"], () => require("./project"));
 
-export { ProjectsAssignResourceArgs } from "./projectsAssignResource";
-export type ProjectsAssignResource = import("./projectsAssignResource").ProjectsAssignResource;
-export const ProjectsAssignResource: typeof import("./projectsAssignResource").ProjectsAssignResource = null as any;
-utilities.lazyLoad(exports, ["ProjectsAssignResource"], () => require("./projectsAssignResource"));
-
-export { ProjectsAssignResourcesDefaultArgs } from "./projectsAssignResourcesDefault";
-export type ProjectsAssignResourcesDefault = import("./projectsAssignResourcesDefault").ProjectsAssignResourcesDefault;
-export const ProjectsAssignResourcesDefault: typeof import("./projectsAssignResourcesDefault").ProjectsAssignResourcesDefault = null as any;
-utilities.lazyLoad(exports, ["ProjectsAssignResourcesDefault"], () => require("./projectsAssignResourcesDefault"));
-
 export { ProjectsDefaultArgs } from "./projectsDefault";
 export type ProjectsDefault = import("./projectsDefault").ProjectsDefault;
 export const ProjectsDefault: typeof import("./projectsDefault").ProjectsDefault = null as any;
@@ -60,10 +60,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:projects/v2:Project":
                 return new Project(name, <any>undefined, { urn })
-            case "digitalocean-native:projects/v2:ProjectsAssignResource":
-                return new ProjectsAssignResource(name, <any>undefined, { urn })
-            case "digitalocean-native:projects/v2:ProjectsAssignResourcesDefault":
-                return new ProjectsAssignResourcesDefault(name, <any>undefined, { urn })
             case "digitalocean-native:projects/v2:ProjectsDefault":
                 return new ProjectsDefault(name, <any>undefined, { urn })
             default:

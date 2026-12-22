@@ -5,6 +5,10 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteAddonsPlanArgs } from "./executeAddonsPlan";
+export const executeAddonsPlan: typeof import("./executeAddonsPlan").executeAddonsPlan = null as any;
+utilities.lazyLoad(exports, ["executeAddonsPlan"], () => require("./executeAddonsPlan"));
+
 export { GetAddonArgs, GetAddonResult, GetAddonOutputArgs } from "./getAddon";
 export const getAddon: typeof import("./getAddon").getAddon = null as any;
 export const getAddonOutput: typeof import("./getAddon").getAddonOutput = null as any;

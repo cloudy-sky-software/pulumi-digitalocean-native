@@ -7,14 +7,14 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_projects_assign_resource import *
+from .execute_projects_assign_resources_default import *
 from .get_project import *
 from .get_projects_default import *
 from .list_projects import *
 from .list_projects_resources import *
 from .list_projects_resources_default import *
 from .project import *
-from .projects_assign_resource import *
-from .projects_assign_resources_default import *
 from .projects_default import *
 from ._inputs import *
 from . import outputs

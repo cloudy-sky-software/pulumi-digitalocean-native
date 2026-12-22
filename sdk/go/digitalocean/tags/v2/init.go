@@ -23,8 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:tags/v2:Tag":
 		r = &Tag{}
-	case "digitalocean-native:tags/v2:TagsAssignResource":
-		r = &TagsAssignResource{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

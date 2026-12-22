@@ -16,108 +16,108 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
-    'InferenceResponseCreateQueryParamsArgs',
-    'InferenceResponseCreateQueryParamsArgsDict',
-    'InferenceResponseQueryParamsArgs',
-    'InferenceResponseQueryParamsArgsDict',
-    'InputItemPropertiesArgs',
-    'InputItemPropertiesArgsDict',
-    'StreamOptionsPropertiesArgs',
-    'StreamOptionsPropertiesArgsDict',
-    'ToolChoicePropertiesArgs',
-    'ToolChoicePropertiesArgsDict',
-    'ToolChoicePropertiesFunctionPropertiesArgs',
-    'ToolChoicePropertiesFunctionPropertiesArgsDict',
-    'ToolsItemPropertiesArgs',
-    'ToolsItemPropertiesArgsDict',
+    'InferenceResponseCreateQueryParams',
+    'InferenceResponseCreateQueryParamsDict',
+    'InferenceResponseQueryParams',
+    'InferenceResponseQueryParamsDict',
+    'InputItemProperties',
+    'InputItemPropertiesDict',
+    'StreamOptionsProperties',
+    'StreamOptionsPropertiesDict',
+    'ToolChoiceProperties',
+    'ToolChoicePropertiesDict',
+    'ToolChoicePropertiesFunctionProperties',
+    'ToolChoicePropertiesFunctionPropertiesDict',
+    'ToolsItemProperties',
+    'ToolsItemPropertiesDict',
 ]
 
-class InferenceResponseCreateQueryParamsArgsDict(TypedDict):
+class InferenceResponseCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class InferenceResponseCreateQueryParamsArgs:
+class InferenceResponseCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceResponseQueryParamsArgsDict(TypedDict):
+class InferenceResponseQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['InferenceResponseCreateQueryParamsArgsDict']]]
+    create: NotRequired['InferenceResponseCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class InferenceResponseQueryParamsArgs:
+class InferenceResponseQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['InferenceResponseCreateQueryParamsArgs']] = None):
+                 create: Optional['InferenceResponseCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['InferenceResponseCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'InferenceResponseCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['InferenceResponseCreateQueryParamsArgs']]:
+    def create(self) -> Optional['InferenceResponseCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['InferenceResponseCreateQueryParamsArgs']]):
+    def create(self, value: Optional['InferenceResponseCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class InputItemPropertiesArgsDict(TypedDict):
-    content: pulumi.Input[_builtins.str]
+class InputItemPropertiesDict(TypedDict):
+    content: _builtins.str
     """
     The content of the message.
     """
-    role: NotRequired[pulumi.Input[Optional['InputItemPropertiesRole']]]
+    role: NotRequired['InputItemPropertiesRole']
     """
     The role of the message author.
     """
 
 @pulumi.input_type
-class InputItemPropertiesArgs:
+class InputItemProperties:
     def __init__(__self__, *,
-                 content: pulumi.Input[_builtins.str],
-                 role: pulumi.Input[Optional['InputItemPropertiesRole']] = None):
+                 content: _builtins.str,
+                 role: Optional['InputItemPropertiesRole'] = None):
         """
-        :param pulumi.Input[_builtins.str] content: The content of the message.
-        :param pulumi.Input['InputItemPropertiesRole'] role: The role of the message author.
+        :param _builtins.str content: The content of the message.
+        :param 'InputItemPropertiesRole' role: The role of the message author.
         """
         pulumi.set(__self__, "content", content)
         if role is not None:
@@ -125,152 +125,152 @@ class InputItemPropertiesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def content(self) -> pulumi.Input[_builtins.str]:
+    def content(self) -> _builtins.str:
         """
         The content of the message.
         """
         return pulumi.get(self, "content")
 
     @content.setter
-    def content(self, value: pulumi.Input[_builtins.str]):
+    def content(self, value: _builtins.str):
         pulumi.set(self, "content", value)
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> pulumi.Input[Optional['InputItemPropertiesRole']]:
+    def role(self) -> Optional['InputItemPropertiesRole']:
         """
         The role of the message author.
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: pulumi.Input[Optional['InputItemPropertiesRole']]):
+    def role(self, value: Optional['InputItemPropertiesRole']):
         pulumi.set(self, "role", value)
 
 
-class StreamOptionsPropertiesArgsDict(TypedDict):
+class StreamOptionsPropertiesDict(TypedDict):
     """
     Options for streaming response. Only set this when you set stream to true.
     """
-    include_usage: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    include_usage: NotRequired[_builtins.bool]
     """
     If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the entire request.
     """
 
 @pulumi.input_type
-class StreamOptionsPropertiesArgs:
+class StreamOptionsProperties:
     def __init__(__self__, *,
-                 include_usage: pulumi.Input[Optional[_builtins.bool]] = None):
+                 include_usage: Optional[_builtins.bool] = None):
         """
         Options for streaming response. Only set this when you set stream to true.
 
-        :param pulumi.Input[_builtins.bool] include_usage: If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the entire request.
+        :param _builtins.bool include_usage: If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the entire request.
         """
         if include_usage is not None:
             pulumi.set(__self__, "include_usage", include_usage)
 
     @_builtins.property
     @pulumi.getter(name="includeUsage")
-    def include_usage(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    def include_usage(self) -> Optional[_builtins.bool]:
         """
         If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the entire request.
         """
         return pulumi.get(self, "include_usage")
 
     @include_usage.setter
-    def include_usage(self, value: pulumi.Input[Optional[_builtins.bool]]):
+    def include_usage(self, value: Optional[_builtins.bool]):
         pulumi.set(self, "include_usage", value)
 
 
-class ToolChoicePropertiesArgsDict(TypedDict):
-    function: pulumi.Input['ToolChoicePropertiesFunctionPropertiesArgsDict']
-    type: pulumi.Input['ToolChoicePropertiesType']
+class ToolChoicePropertiesDict(TypedDict):
+    function: 'ToolChoicePropertiesFunctionPropertiesDict'
+    type: 'ToolChoicePropertiesType'
 
 @pulumi.input_type
-class ToolChoicePropertiesArgs:
+class ToolChoiceProperties:
     def __init__(__self__, *,
-                 function: pulumi.Input['ToolChoicePropertiesFunctionPropertiesArgs'],
-                 type: pulumi.Input['ToolChoicePropertiesType']):
+                 function: 'ToolChoicePropertiesFunctionProperties',
+                 type: 'ToolChoicePropertiesType'):
         pulumi.set(__self__, "function", function)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def function(self) -> pulumi.Input['ToolChoicePropertiesFunctionPropertiesArgs']:
+    def function(self) -> 'ToolChoicePropertiesFunctionProperties':
         return pulumi.get(self, "function")
 
     @function.setter
-    def function(self, value: pulumi.Input['ToolChoicePropertiesFunctionPropertiesArgs']):
+    def function(self, value: 'ToolChoicePropertiesFunctionProperties'):
         pulumi.set(self, "function", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input['ToolChoicePropertiesType']:
+    def type(self) -> 'ToolChoicePropertiesType':
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input['ToolChoicePropertiesType']):
+    def type(self, value: 'ToolChoicePropertiesType'):
         pulumi.set(self, "type", value)
 
 
-class ToolChoicePropertiesFunctionPropertiesArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
+class ToolChoicePropertiesFunctionPropertiesDict(TypedDict):
+    name: _builtins.str
     """
     The name of the function to call.
     """
 
 @pulumi.input_type
-class ToolChoicePropertiesFunctionPropertiesArgs:
+class ToolChoicePropertiesFunctionProperties:
     def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str]):
+                 name: _builtins.str):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the function to call.
+        :param _builtins.str name: The name of the function to call.
         """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
+    def name(self) -> _builtins.str:
         """
         The name of the function to call.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
+    def name(self, value: _builtins.str):
         pulumi.set(self, "name", value)
 
 
-class ToolsItemPropertiesArgsDict(TypedDict):
-    type: pulumi.Input['ToolsItemPropertiesType']
+class ToolsItemPropertiesDict(TypedDict):
+    type: 'ToolsItemPropertiesType'
     """
     The type of the tool.
     """
-    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[_builtins.str]
     """
     A description of what the function does.
     """
-    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[_builtins.str]
     """
     The name of the function.
     """
-    parameters: NotRequired[pulumi.Input[Optional[Mapping[str, Any]]]]
+    parameters: NotRequired[Mapping[str, Any]]
     """
     The parameters the function accepts.
     """
 
 @pulumi.input_type
-class ToolsItemPropertiesArgs:
+class ToolsItemProperties:
     def __init__(__self__, *,
-                 type: pulumi.Input['ToolsItemPropertiesType'],
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 parameters: pulumi.Input[Optional[Mapping[str, Any]]] = None):
+                 type: 'ToolsItemPropertiesType',
+                 description: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 parameters: Optional[Mapping[str, Any]] = None):
         """
-        :param pulumi.Input['ToolsItemPropertiesType'] type: The type of the tool.
-        :param pulumi.Input[_builtins.str] description: A description of what the function does.
-        :param pulumi.Input[_builtins.str] name: The name of the function.
-        :param pulumi.Input[Mapping[str, Any]] parameters: The parameters the function accepts.
+        :param 'ToolsItemPropertiesType' type: The type of the tool.
+        :param _builtins.str description: A description of what the function does.
+        :param _builtins.str name: The name of the function.
+        :param Mapping[str, Any] parameters: The parameters the function accepts.
         """
         pulumi.set(__self__, "type", type)
         if description is not None:
@@ -282,50 +282,50 @@ class ToolsItemPropertiesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input['ToolsItemPropertiesType']:
+    def type(self) -> 'ToolsItemPropertiesType':
         """
         The type of the tool.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input['ToolsItemPropertiesType']):
+    def type(self, value: 'ToolsItemPropertiesType'):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def description(self) -> Optional[_builtins.str]:
         """
         A description of what the function does.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def description(self, value: Optional[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def name(self) -> Optional[_builtins.str]:
         """
         The name of the function.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def name(self, value: Optional[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def parameters(self) -> pulumi.Input[Optional[Mapping[str, Any]]]:
+    def parameters(self) -> Optional[Mapping[str, Any]]:
         """
         The parameters the function accepts.
         """
         return pulumi.get(self, "parameters")
 
     @parameters.setter
-    def parameters(self, value: pulumi.Input[Optional[Mapping[str, Any]]]):
+    def parameters(self, value: Optional[Mapping[str, Any]]):
         pulumi.set(self, "parameters", value)
 
 

@@ -5,6 +5,15 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteTagsAssignResourceArgs, ExecuteTagsAssignResourceResult, ExecuteTagsAssignResourceOutputArgs } from "./executeTagsAssignResource";
+export const executeTagsAssignResource: typeof import("./executeTagsAssignResource").executeTagsAssignResource = null as any;
+export const executeTagsAssignResourceOutput: typeof import("./executeTagsAssignResource").executeTagsAssignResourceOutput = null as any;
+utilities.lazyLoad(exports, ["executeTagsAssignResource","executeTagsAssignResourceOutput"], () => require("./executeTagsAssignResource"));
+
+export { ExecuteTagsUnassignResourceArgs } from "./executeTagsUnassignResource";
+export const executeTagsUnassignResource: typeof import("./executeTagsUnassignResource").executeTagsUnassignResource = null as any;
+utilities.lazyLoad(exports, ["executeTagsUnassignResource"], () => require("./executeTagsUnassignResource"));
+
 export { GetTagArgs, GetTagResult, GetTagOutputArgs } from "./getTag";
 export const getTag: typeof import("./getTag").getTag = null as any;
 export const getTagOutput: typeof import("./getTag").getTagOutput = null as any;
@@ -20,11 +29,6 @@ export type Tag = import("./tag").Tag;
 export const Tag: typeof import("./tag").Tag = null as any;
 utilities.lazyLoad(exports, ["Tag"], () => require("./tag"));
 
-export { TagsAssignResourceArgs } from "./tagsAssignResource";
-export type TagsAssignResource = import("./tagsAssignResource").TagsAssignResource;
-export const TagsAssignResource: typeof import("./tagsAssignResource").TagsAssignResource = null as any;
-utilities.lazyLoad(exports, ["TagsAssignResource"], () => require("./tagsAssignResource"));
-
 
 // Export enums:
 export * from "../../types/enums/tags/v2";
@@ -35,8 +39,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:tags/v2:Tag":
                 return new Tag(name, <any>undefined, { urn })
-            case "digitalocean-native:tags/v2:TagsAssignResource":
-                return new TagsAssignResource(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

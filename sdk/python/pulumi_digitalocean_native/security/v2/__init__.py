@@ -7,6 +7,8 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_security_restore_secret import *
+from .execute_security_scan_rule import *
 from .get_security_latest_scan import *
 from .get_security_scan import *
 from .get_security_secret import *
@@ -15,9 +17,7 @@ from .list_security_scans import *
 from .list_security_secret_versions import *
 from .list_security_secrets import *
 from .list_security_settings import *
-from .security_restore_secret import *
 from .security_scan import *
-from .security_scan_rule import *
 from .security_secret import *
 from .security_settings_plan import *
 from .security_suppression import *

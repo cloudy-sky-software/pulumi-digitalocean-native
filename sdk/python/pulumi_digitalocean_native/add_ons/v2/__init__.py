@@ -7,6 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_addons_plan import *
 from .get_addon import *
 from .get_addons_app import *
 from .get_addons_app_metadata import *

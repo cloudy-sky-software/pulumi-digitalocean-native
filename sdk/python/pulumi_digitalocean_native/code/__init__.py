@@ -7,6 +7,6 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .gateway_code_run import *
+from .execute_gateway_code_run import *
 from ._inputs import *
 from . import outputs

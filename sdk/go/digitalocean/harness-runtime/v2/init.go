@@ -21,56 +21,24 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "digitalocean-native:harness-runtime/v2:HarnessCancelSessionTurn":
-		r = &HarnessCancelSessionTurn{}
-	case "digitalocean-native:harness-runtime/v2:HarnessCancelSessionWorkspaceTransfer":
-		r = &HarnessCancelSessionWorkspaceTransfer{}
-	case "digitalocean-native:harness-runtime/v2:HarnessCancelTriggerExecution":
-		r = &HarnessCancelTriggerExecution{}
-	case "digitalocean-native:harness-runtime/v2:HarnessCommitSessionWorkspaceTransfer":
-		r = &HarnessCommitSessionWorkspaceTransfer{}
 	case "digitalocean-native:harness-runtime/v2:HarnessConfig":
 		r = &HarnessConfig{}
-	case "digitalocean-native:harness-runtime/v2:HarnessConfigClone":
-		r = &HarnessConfigClone{}
 	case "digitalocean-native:harness-runtime/v2:HarnessProviderConnect":
 		r = &HarnessProviderConnect{}
 	case "digitalocean-native:harness-runtime/v2:HarnessProviderConnection":
 		r = &HarnessProviderConnection{}
-	case "digitalocean-native:harness-runtime/v2:HarnessProviderConnectionReconnect":
-		r = &HarnessProviderConnectionReconnect{}
-	case "digitalocean-native:harness-runtime/v2:HarnessRevertSessionCheckpoint":
-		r = &HarnessRevertSessionCheckpoint{}
 	case "digitalocean-native:harness-runtime/v2:HarnessSession":
 		r = &HarnessSession{}
 	case "digitalocean-native:harness-runtime/v2:HarnessSessionCheckpoint":
 		r = &HarnessSessionCheckpoint{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionFork":
-		r = &HarnessSessionFork{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionHitl":
-		r = &HarnessSessionHitl{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionIn":
-		r = &HarnessSessionIn{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionPause":
-		r = &HarnessSessionPause{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionResume":
-		r = &HarnessSessionResume{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionSandboxExec":
-		r = &HarnessSessionSandboxExec{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionSandboxExecStdin":
-		r = &HarnessSessionSandboxExecStdin{}
 	case "digitalocean-native:harness-runtime/v2:HarnessSessionUpgrade":
 		r = &HarnessSessionUpgrade{}
-	case "digitalocean-native:harness-runtime/v2:HarnessSessionWorkspacePartUploadUrl":
-		r = &HarnessSessionWorkspacePartUploadUrl{}
 	case "digitalocean-native:harness-runtime/v2:HarnessSessionWorkspaceTransfer":
 		r = &HarnessSessionWorkspaceTransfer{}
 	case "digitalocean-native:harness-runtime/v2:HarnessTemplate":
 		r = &HarnessTemplate{}
 	case "digitalocean-native:harness-runtime/v2:HarnessTrigger":
 		r = &HarnessTrigger{}
-	case "digitalocean-native:harness-runtime/v2:HarnessTriggerRotateSecret":
-		r = &HarnessTriggerRotateSecret{}
 	case "digitalocean-native:harness-runtime/v2:HarnessWorkspace":
 		r = &HarnessWorkspace{}
 	default:

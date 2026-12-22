@@ -7,6 +7,6 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .agent_inference_chat_completion import *
+from .execute_agent_inference_chat_completion import *
 from ._inputs import *
 from . import outputs

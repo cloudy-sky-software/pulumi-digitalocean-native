@@ -20,8 +20,8 @@ __all__ = [
     'GetTagQueryParamsDict',
     'ListTagsQueryParams',
     'ListTagsQueryParamsDict',
-    'ResourcesItemPropertiesArgs',
-    'ResourcesItemPropertiesArgsDict',
+    'ResourcesItemProperties',
+    'ResourcesItemPropertiesDict',
     'TagCreateQueryParamsArgs',
     'TagCreateQueryParamsArgsDict',
     'TagDeleteQueryParamsArgs',
@@ -30,10 +30,10 @@ __all__ = [
     'TagQueryParamsArgsDict',
     'TagReadQueryParamsArgs',
     'TagReadQueryParamsArgsDict',
-    'TagsAssignResourceCreateQueryParamsArgs',
-    'TagsAssignResourceCreateQueryParamsArgsDict',
-    'TagsAssignResourceQueryParamsArgs',
-    'TagsAssignResourceQueryParamsArgsDict',
+    'TagsAssignResourceCreateQueryParams',
+    'TagsAssignResourceCreateQueryParamsDict',
+    'TagsAssignResourceQueryParams',
+    'TagsAssignResourceQueryParamsDict',
 ]
 
 class GetTagQueryParamsDict(TypedDict):
@@ -148,24 +148,24 @@ class ListTagsQueryParams:
         pulumi.set(self, "per_page", value)
 
 
-class ResourcesItemPropertiesArgsDict(TypedDict):
-    resource_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+class ResourcesItemPropertiesDict(TypedDict):
+    resource_id: NotRequired[_builtins.str]
     """
     The identifier of a resource.
     """
-    resource_type: NotRequired[pulumi.Input[Optional['ResourcesItemPropertiesResourceType']]]
+    resource_type: NotRequired['ResourcesItemPropertiesResourceType']
     """
     The type of the resource.
     """
 
 @pulumi.input_type
-class ResourcesItemPropertiesArgs:
+class ResourcesItemProperties:
     def __init__(__self__, *,
-                 resource_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 resource_type: pulumi.Input[Optional['ResourcesItemPropertiesResourceType']] = None):
+                 resource_id: Optional[_builtins.str] = None,
+                 resource_type: Optional['ResourcesItemPropertiesResourceType'] = None):
         """
-        :param pulumi.Input[_builtins.str] resource_id: The identifier of a resource.
-        :param pulumi.Input['ResourcesItemPropertiesResourceType'] resource_type: The type of the resource.
+        :param _builtins.str resource_id: The identifier of a resource.
+        :param 'ResourcesItemPropertiesResourceType' resource_type: The type of the resource.
         """
         if resource_id is not None:
             pulumi.set(__self__, "resource_id", resource_id)
@@ -174,26 +174,26 @@ class ResourcesItemPropertiesArgs:
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
-    def resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def resource_id(self) -> Optional[_builtins.str]:
         """
         The identifier of a resource.
         """
         return pulumi.get(self, "resource_id")
 
     @resource_id.setter
-    def resource_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def resource_id(self, value: Optional[_builtins.str]):
         pulumi.set(self, "resource_id", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceType")
-    def resource_type(self) -> pulumi.Input[Optional['ResourcesItemPropertiesResourceType']]:
+    def resource_type(self) -> Optional['ResourcesItemPropertiesResourceType']:
         """
         The type of the resource.
         """
         return pulumi.get(self, "resource_type")
 
     @resource_type.setter
-    def resource_type(self, value: pulumi.Input[Optional['ResourcesItemPropertiesResourceType']]):
+    def resource_type(self, value: Optional['ResourcesItemPropertiesResourceType']):
         pulumi.set(self, "resource_type", value)
 
 
@@ -373,71 +373,71 @@ class TagReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class TagsAssignResourceCreateQueryParamsArgsDict(TypedDict):
+class TagsAssignResourceCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class TagsAssignResourceCreateQueryParamsArgs:
+class TagsAssignResourceCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class TagsAssignResourceQueryParamsArgsDict(TypedDict):
+class TagsAssignResourceQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['TagsAssignResourceCreateQueryParamsArgsDict']]]
+    create: NotRequired['TagsAssignResourceCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class TagsAssignResourceQueryParamsArgs:
+class TagsAssignResourceQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['TagsAssignResourceCreateQueryParamsArgs']] = None):
+                 create: Optional['TagsAssignResourceCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['TagsAssignResourceCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'TagsAssignResourceCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['TagsAssignResourceCreateQueryParamsArgs']]:
+    def create(self) -> Optional['TagsAssignResourceCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['TagsAssignResourceCreateQueryParamsArgs']]):
+    def create(self, value: Optional['TagsAssignResourceCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

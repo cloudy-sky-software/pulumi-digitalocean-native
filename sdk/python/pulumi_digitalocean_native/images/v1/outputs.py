@@ -29,25 +29,6 @@ class GeneratedImage(dict):
     """
     Represents the content of a generated image.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "b64Json":
-            suggest = "b64_json"
-        elif key == "revisedPrompt":
-            suggest = "revised_prompt"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GeneratedImage. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GeneratedImage.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GeneratedImage.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  b64_json: _builtins.str,
                  revised_prompt: Optional[_builtins.str] = None):
@@ -83,25 +64,6 @@ class ImagesUsageInputTokensDetailsProperties(dict):
     """
     Detailed breakdown of input tokens.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "imageTokens":
-            suggest = "image_tokens"
-        elif key == "textTokens":
-            suggest = "text_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ImagesUsageInputTokensDetailsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ImagesUsageInputTokensDetailsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ImagesUsageInputTokensDetailsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  image_tokens: _builtins.int,
                  text_tokens: _builtins.int):
@@ -136,23 +98,6 @@ class InferenceImageCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InferenceImageCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        InferenceImageCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        InferenceImageCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -201,29 +146,6 @@ class Usage(dict):
     """
     Usage statistics for the image generation request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "inputTokens":
-            suggest = "input_tokens"
-        elif key == "inputTokensDetails":
-            suggest = "input_tokens_details"
-        elif key == "outputTokens":
-            suggest = "output_tokens"
-        elif key == "totalTokens":
-            suggest = "total_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Usage. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Usage.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Usage.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  input_tokens: _builtins.int,
                  input_tokens_details: 'outputs.ImagesUsageInputTokensDetailsProperties',

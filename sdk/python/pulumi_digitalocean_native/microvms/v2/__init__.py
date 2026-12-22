@@ -7,6 +7,9 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_microvms_pause import *
+from .execute_microvms_resume import *
+from .execute_microvms_run_command import *
 from .get_microvm import *
 from .get_microvm_checkpoint import *
 from .get_microvm_image import *
@@ -23,8 +26,5 @@ from .microvm import *
 from .microvm_access_token import *
 from .microvm_checkpoint import *
 from .microvm_url import *
-from .microvms_pause import *
-from .microvms_resume import *
-from .microvms_run_command import *
 from ._inputs import *
 from . import outputs

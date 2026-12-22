@@ -310,23 +310,6 @@ class AttachCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AttachCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AttachCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AttachCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -348,23 +331,6 @@ class AttachCreateQueryParams(dict):
 
 @pulumi.output_type
 class AttachPropertiesParamsProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "vpcId":
-            suggest = "vpc_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AttachPropertiesParamsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AttachPropertiesParamsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AttachPropertiesParamsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  vpc_id: _builtins.str):
         """
@@ -410,23 +376,6 @@ class DetachCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in DetachCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        DetachCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        DetachCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -448,23 +397,6 @@ class DetachCreateQueryParams(dict):
 
 @pulumi.output_type
 class DetachPropertiesParamsProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "vpcId":
-            suggest = "vpc_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in DetachPropertiesParamsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        DetachPropertiesParamsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        DetachPropertiesParamsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  vpc_id: _builtins.str):
         """
@@ -1246,23 +1178,6 @@ class ReassignCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ReassignCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ReassignCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ReassignCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1284,25 +1199,6 @@ class ReassignCreateQueryParams(dict):
 
 @pulumi.output_type
 class ReassignPropertiesParamsProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "newVpcId":
-            suggest = "new_vpc_id"
-        elif key == "oldVpcId":
-            suggest = "old_vpc_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ReassignPropertiesParamsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ReassignPropertiesParamsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ReassignPropertiesParamsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  new_vpc_id: _builtins.str,
                  old_vpc_id: _builtins.str):
@@ -1359,23 +1255,6 @@ class ResizeCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ResizeCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ResizeCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ResizeCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1397,23 +1276,6 @@ class ResizeCreateQueryParams(dict):
 
 @pulumi.output_type
 class ResizePropertiesParamsProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "sizeGib":
-            suggest = "size_gib"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ResizePropertiesParamsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ResizePropertiesParamsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ResizePropertiesParamsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  size_gib: _builtins.int):
         """
@@ -1459,23 +1321,6 @@ class SnapshotCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SnapshotCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SnapshotCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SnapshotCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1542,23 +1387,6 @@ class SwitchPerformanceTierCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SwitchPerformanceTierCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SwitchPerformanceTierCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SwitchPerformanceTierCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1580,23 +1408,6 @@ class SwitchPerformanceTierCreateQueryParams(dict):
 
 @pulumi.output_type
 class SwitchPerformanceTierPropertiesParamsProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "performanceTier":
-            suggest = "performance_tier"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SwitchPerformanceTierPropertiesParamsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SwitchPerformanceTierPropertiesParamsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SwitchPerformanceTierPropertiesParamsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  performance_tier: _builtins.str):
         """

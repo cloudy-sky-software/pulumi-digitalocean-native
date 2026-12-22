@@ -10,35 +10,102 @@ export type Autoscalepool = import("./autoscalepool").Autoscalepool;
 export const Autoscalepool: typeof import("./autoscalepool").Autoscalepool = null as any;
 utilities.lazyLoad(exports, ["Autoscalepool"], () => require("./autoscalepool"));
 
-export { ChangeBackupPolicyArgs } from "./changeBackupPolicy";
-export type ChangeBackupPolicy = import("./changeBackupPolicy").ChangeBackupPolicy;
-export const ChangeBackupPolicy: typeof import("./changeBackupPolicy").ChangeBackupPolicy = null as any;
-utilities.lazyLoad(exports, ["ChangeBackupPolicy"], () => require("./changeBackupPolicy"));
-
-export { ChangeKernelArgs } from "./changeKernel";
-export type ChangeKernel = import("./changeKernel").ChangeKernel;
-export const ChangeKernel: typeof import("./changeKernel").ChangeKernel = null as any;
-utilities.lazyLoad(exports, ["ChangeKernel"], () => require("./changeKernel"));
-
-export { DisableBackupsArgs } from "./disableBackups";
-export type DisableBackups = import("./disableBackups").DisableBackups;
-export const DisableBackups: typeof import("./disableBackups").DisableBackups = null as any;
-utilities.lazyLoad(exports, ["DisableBackups"], () => require("./disableBackups"));
-
 export { DropletArgs } from "./droplet";
 export type Droplet = import("./droplet").Droplet;
 export const Droplet: typeof import("./droplet").Droplet = null as any;
 utilities.lazyLoad(exports, ["Droplet"], () => require("./droplet"));
 
-export { EnableBackupsArgs } from "./enableBackups";
-export type EnableBackups = import("./enableBackups").EnableBackups;
-export const EnableBackups: typeof import("./enableBackups").EnableBackups = null as any;
-utilities.lazyLoad(exports, ["EnableBackups"], () => require("./enableBackups"));
+export { ExecuteAutoscalepoolsDangerouArgs } from "./executeAutoscalepoolsDangerou";
+export const executeAutoscalepoolsDangerou: typeof import("./executeAutoscalepoolsDangerou").executeAutoscalepoolsDangerou = null as any;
+utilities.lazyLoad(exports, ["executeAutoscalepoolsDangerou"], () => require("./executeAutoscalepoolsDangerou"));
 
-export { EnableIpv6Args } from "./enableIpv6";
-export type EnableIpv6 = import("./enableIpv6").EnableIpv6;
-export const EnableIpv6: typeof import("./enableIpv6").EnableIpv6 = null as any;
-utilities.lazyLoad(exports, ["EnableIpv6"], () => require("./enableIpv6"));
+export { ExecuteChangeBackupPolicyArgs, ExecuteChangeBackupPolicyResult, ExecuteChangeBackupPolicyOutputArgs } from "./executeChangeBackupPolicy";
+export const executeChangeBackupPolicy: typeof import("./executeChangeBackupPolicy").executeChangeBackupPolicy = null as any;
+export const executeChangeBackupPolicyOutput: typeof import("./executeChangeBackupPolicy").executeChangeBackupPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["executeChangeBackupPolicy","executeChangeBackupPolicyOutput"], () => require("./executeChangeBackupPolicy"));
+
+export { ExecuteChangeKernelArgs, ExecuteChangeKernelResult, ExecuteChangeKernelOutputArgs } from "./executeChangeKernel";
+export const executeChangeKernel: typeof import("./executeChangeKernel").executeChangeKernel = null as any;
+export const executeChangeKernelOutput: typeof import("./executeChangeKernel").executeChangeKernelOutput = null as any;
+utilities.lazyLoad(exports, ["executeChangeKernel","executeChangeKernelOutput"], () => require("./executeChangeKernel"));
+
+export { ExecuteDisableBackupsArgs, ExecuteDisableBackupsResult, ExecuteDisableBackupsOutputArgs } from "./executeDisableBackups";
+export const executeDisableBackups: typeof import("./executeDisableBackups").executeDisableBackups = null as any;
+export const executeDisableBackupsOutput: typeof import("./executeDisableBackups").executeDisableBackupsOutput = null as any;
+utilities.lazyLoad(exports, ["executeDisableBackups","executeDisableBackupsOutput"], () => require("./executeDisableBackups"));
+
+export { ExecuteDropletsWithAssociatedResourcesDangerouArgs } from "./executeDropletsWithAssociatedResourcesDangerou";
+export const executeDropletsWithAssociatedResourcesDangerou: typeof import("./executeDropletsWithAssociatedResourcesDangerou").executeDropletsWithAssociatedResourcesDangerou = null as any;
+utilities.lazyLoad(exports, ["executeDropletsWithAssociatedResourcesDangerou"], () => require("./executeDropletsWithAssociatedResourcesDangerou"));
+
+export { ExecuteDropletsWithAssociatedResourcesSelectiveArgs } from "./executeDropletsWithAssociatedResourcesSelective";
+export const executeDropletsWithAssociatedResourcesSelective: typeof import("./executeDropletsWithAssociatedResourcesSelective").executeDropletsWithAssociatedResourcesSelective = null as any;
+utilities.lazyLoad(exports, ["executeDropletsWithAssociatedResourcesSelective"], () => require("./executeDropletsWithAssociatedResourcesSelective"));
+
+export { ExecuteEnableBackupsArgs, ExecuteEnableBackupsResult, ExecuteEnableBackupsOutputArgs } from "./executeEnableBackups";
+export const executeEnableBackups: typeof import("./executeEnableBackups").executeEnableBackups = null as any;
+export const executeEnableBackupsOutput: typeof import("./executeEnableBackups").executeEnableBackupsOutput = null as any;
+utilities.lazyLoad(exports, ["executeEnableBackups","executeEnableBackupsOutput"], () => require("./executeEnableBackups"));
+
+export { ExecuteEnableIpv6Args, ExecuteEnableIpv6Result, ExecuteEnableIpv6OutputArgs } from "./executeEnableIpv6";
+export const executeEnableIpv6: typeof import("./executeEnableIpv6").executeEnableIpv6 = null as any;
+export const executeEnableIpv6Output: typeof import("./executeEnableIpv6").executeEnableIpv6Output = null as any;
+utilities.lazyLoad(exports, ["executeEnableIpv6","executeEnableIpv6Output"], () => require("./executeEnableIpv6"));
+
+export { ExecutePasswordResetArgs, ExecutePasswordResetResult, ExecutePasswordResetOutputArgs } from "./executePasswordReset";
+export const executePasswordReset: typeof import("./executePasswordReset").executePasswordReset = null as any;
+export const executePasswordResetOutput: typeof import("./executePasswordReset").executePasswordResetOutput = null as any;
+utilities.lazyLoad(exports, ["executePasswordReset","executePasswordResetOutput"], () => require("./executePasswordReset"));
+
+export { ExecutePowerCycleArgs, ExecutePowerCycleResult, ExecutePowerCycleOutputArgs } from "./executePowerCycle";
+export const executePowerCycle: typeof import("./executePowerCycle").executePowerCycle = null as any;
+export const executePowerCycleOutput: typeof import("./executePowerCycle").executePowerCycleOutput = null as any;
+utilities.lazyLoad(exports, ["executePowerCycle","executePowerCycleOutput"], () => require("./executePowerCycle"));
+
+export { ExecutePowerOffArgs, ExecutePowerOffResult, ExecutePowerOffOutputArgs } from "./executePowerOff";
+export const executePowerOff: typeof import("./executePowerOff").executePowerOff = null as any;
+export const executePowerOffOutput: typeof import("./executePowerOff").executePowerOffOutput = null as any;
+utilities.lazyLoad(exports, ["executePowerOff","executePowerOffOutput"], () => require("./executePowerOff"));
+
+export { ExecutePowerOnArgs, ExecutePowerOnResult, ExecutePowerOnOutputArgs } from "./executePowerOn";
+export const executePowerOn: typeof import("./executePowerOn").executePowerOn = null as any;
+export const executePowerOnOutput: typeof import("./executePowerOn").executePowerOnOutput = null as any;
+utilities.lazyLoad(exports, ["executePowerOn","executePowerOnOutput"], () => require("./executePowerOn"));
+
+export { ExecuteRebootArgs, ExecuteRebootResult, ExecuteRebootOutputArgs } from "./executeReboot";
+export const executeReboot: typeof import("./executeReboot").executeReboot = null as any;
+export const executeRebootOutput: typeof import("./executeReboot").executeRebootOutput = null as any;
+utilities.lazyLoad(exports, ["executeReboot","executeRebootOutput"], () => require("./executeReboot"));
+
+export { ExecuteRebuildArgs, ExecuteRebuildResult, ExecuteRebuildOutputArgs } from "./executeRebuild";
+export const executeRebuild: typeof import("./executeRebuild").executeRebuild = null as any;
+export const executeRebuildOutput: typeof import("./executeRebuild").executeRebuildOutput = null as any;
+utilities.lazyLoad(exports, ["executeRebuild","executeRebuildOutput"], () => require("./executeRebuild"));
+
+export { ExecuteRenameArgs, ExecuteRenameResult, ExecuteRenameOutputArgs } from "./executeRename";
+export const executeRename: typeof import("./executeRename").executeRename = null as any;
+export const executeRenameOutput: typeof import("./executeRename").executeRenameOutput = null as any;
+utilities.lazyLoad(exports, ["executeRename","executeRenameOutput"], () => require("./executeRename"));
+
+export { ExecuteResizeArgs, ExecuteResizeResult, ExecuteResizeOutputArgs } from "./executeResize";
+export const executeResize: typeof import("./executeResize").executeResize = null as any;
+export const executeResizeOutput: typeof import("./executeResize").executeResizeOutput = null as any;
+utilities.lazyLoad(exports, ["executeResize","executeResizeOutput"], () => require("./executeResize"));
+
+export { ExecuteRestoreArgs, ExecuteRestoreResult, ExecuteRestoreOutputArgs } from "./executeRestore";
+export const executeRestore: typeof import("./executeRestore").executeRestore = null as any;
+export const executeRestoreOutput: typeof import("./executeRestore").executeRestoreOutput = null as any;
+utilities.lazyLoad(exports, ["executeRestore","executeRestoreOutput"], () => require("./executeRestore"));
+
+export { ExecuteShutdownArgs, ExecuteShutdownResult, ExecuteShutdownOutputArgs } from "./executeShutdown";
+export const executeShutdown: typeof import("./executeShutdown").executeShutdown = null as any;
+export const executeShutdownOutput: typeof import("./executeShutdown").executeShutdownOutput = null as any;
+utilities.lazyLoad(exports, ["executeShutdown","executeShutdownOutput"], () => require("./executeShutdown"));
+
+export { ExecuteSnapshotArgs, ExecuteSnapshotResult, ExecuteSnapshotOutputArgs } from "./executeSnapshot";
+export const executeSnapshot: typeof import("./executeSnapshot").executeSnapshot = null as any;
+export const executeSnapshotOutput: typeof import("./executeSnapshot").executeSnapshotOutput = null as any;
+utilities.lazyLoad(exports, ["executeSnapshot","executeSnapshotOutput"], () => require("./executeSnapshot"));
 
 export { GetAutoscalepoolArgs, GetAutoscalepoolResult, GetAutoscalepoolOutputArgs } from "./getAutoscalepool";
 export const getAutoscalepool: typeof import("./getAutoscalepool").getAutoscalepool = null as any;
@@ -130,61 +197,6 @@ export const listDropletsSupportedBackupPolicies: typeof import("./listDropletsS
 export const listDropletsSupportedBackupPoliciesOutput: typeof import("./listDropletsSupportedBackupPolicies").listDropletsSupportedBackupPoliciesOutput = null as any;
 utilities.lazyLoad(exports, ["listDropletsSupportedBackupPolicies","listDropletsSupportedBackupPoliciesOutput"], () => require("./listDropletsSupportedBackupPolicies"));
 
-export { PasswordResetArgs } from "./passwordReset";
-export type PasswordReset = import("./passwordReset").PasswordReset;
-export const PasswordReset: typeof import("./passwordReset").PasswordReset = null as any;
-utilities.lazyLoad(exports, ["PasswordReset"], () => require("./passwordReset"));
-
-export { PowerCycleArgs } from "./powerCycle";
-export type PowerCycle = import("./powerCycle").PowerCycle;
-export const PowerCycle: typeof import("./powerCycle").PowerCycle = null as any;
-utilities.lazyLoad(exports, ["PowerCycle"], () => require("./powerCycle"));
-
-export { PowerOffArgs } from "./powerOff";
-export type PowerOff = import("./powerOff").PowerOff;
-export const PowerOff: typeof import("./powerOff").PowerOff = null as any;
-utilities.lazyLoad(exports, ["PowerOff"], () => require("./powerOff"));
-
-export { PowerOnArgs } from "./powerOn";
-export type PowerOn = import("./powerOn").PowerOn;
-export const PowerOn: typeof import("./powerOn").PowerOn = null as any;
-utilities.lazyLoad(exports, ["PowerOn"], () => require("./powerOn"));
-
-export { RebootArgs } from "./reboot";
-export type Reboot = import("./reboot").Reboot;
-export const Reboot: typeof import("./reboot").Reboot = null as any;
-utilities.lazyLoad(exports, ["Reboot"], () => require("./reboot"));
-
-export { RebuildArgs } from "./rebuild";
-export type Rebuild = import("./rebuild").Rebuild;
-export const Rebuild: typeof import("./rebuild").Rebuild = null as any;
-utilities.lazyLoad(exports, ["Rebuild"], () => require("./rebuild"));
-
-export { RenameArgs } from "./rename";
-export type Rename = import("./rename").Rename;
-export const Rename: typeof import("./rename").Rename = null as any;
-utilities.lazyLoad(exports, ["Rename"], () => require("./rename"));
-
-export { ResizeArgs } from "./resize";
-export type Resize = import("./resize").Resize;
-export const Resize: typeof import("./resize").Resize = null as any;
-utilities.lazyLoad(exports, ["Resize"], () => require("./resize"));
-
-export { RestoreArgs } from "./restore";
-export type Restore = import("./restore").Restore;
-export const Restore: typeof import("./restore").Restore = null as any;
-utilities.lazyLoad(exports, ["Restore"], () => require("./restore"));
-
-export { ShutdownArgs } from "./shutdown";
-export type Shutdown = import("./shutdown").Shutdown;
-export const Shutdown: typeof import("./shutdown").Shutdown = null as any;
-utilities.lazyLoad(exports, ["Shutdown"], () => require("./shutdown"));
-
-export { SnapshotArgs } from "./snapshot";
-export type Snapshot = import("./snapshot").Snapshot;
-export const Snapshot: typeof import("./snapshot").Snapshot = null as any;
-utilities.lazyLoad(exports, ["Snapshot"], () => require("./snapshot"));
-
 
 // Export enums:
 export * from "../../types/enums/droplets/v2";
@@ -195,40 +207,8 @@ const _module = {
         switch (type) {
             case "digitalocean-native:droplets/v2:Autoscalepool":
                 return new Autoscalepool(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:ChangeBackupPolicy":
-                return new ChangeBackupPolicy(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:ChangeKernel":
-                return new ChangeKernel(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:DisableBackups":
-                return new DisableBackups(name, <any>undefined, { urn })
             case "digitalocean-native:droplets/v2:Droplet":
                 return new Droplet(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:EnableBackups":
-                return new EnableBackups(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:EnableIpv6":
-                return new EnableIpv6(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:PasswordReset":
-                return new PasswordReset(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:PowerCycle":
-                return new PowerCycle(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:PowerOff":
-                return new PowerOff(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:PowerOn":
-                return new PowerOn(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Reboot":
-                return new Reboot(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Rebuild":
-                return new Rebuild(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Rename":
-                return new Rename(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Resize":
-                return new Resize(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Restore":
-                return new Restore(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Shutdown":
-                return new Shutdown(name, <any>undefined, { urn })
-            case "digitalocean-native:droplets/v2:Snapshot":
-                return new Snapshot(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

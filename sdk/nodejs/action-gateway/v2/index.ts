@@ -5,35 +5,10 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
-export { ActorLimitsDeleteArgs } from "./actorLimitsDelete";
-export type ActorLimitsDelete = import("./actorLimitsDelete").ActorLimitsDelete;
-export const ActorLimitsDelete: typeof import("./actorLimitsDelete").ActorLimitsDelete = null as any;
-utilities.lazyLoad(exports, ["ActorLimitsDelete"], () => require("./actorLimitsDelete"));
-
-export { ActorLimitsUpdateArgs } from "./actorLimitsUpdate";
-export type ActorLimitsUpdate = import("./actorLimitsUpdate").ActorLimitsUpdate;
-export const ActorLimitsUpdate: typeof import("./actorLimitsUpdate").ActorLimitsUpdate = null as any;
-utilities.lazyLoad(exports, ["ActorLimitsUpdate"], () => require("./actorLimitsUpdate"));
-
 export { ConnectionArgs } from "./connection";
 export type Connection = import("./connection").Connection;
 export const Connection: typeof import("./connection").Connection = null as any;
 utilities.lazyLoad(exports, ["Connection"], () => require("./connection"));
-
-export { ConnectionsRestartArgs } from "./connectionsRestart";
-export type ConnectionsRestart = import("./connectionsRestart").ConnectionsRestart;
-export const ConnectionsRestart: typeof import("./connectionsRestart").ConnectionsRestart = null as any;
-utilities.lazyLoad(exports, ["ConnectionsRestart"], () => require("./connectionsRestart"));
-
-export { ConnectionsRunAuthorizationCompleteArgs } from "./connectionsRunAuthorizationComplete";
-export type ConnectionsRunAuthorizationComplete = import("./connectionsRunAuthorizationComplete").ConnectionsRunAuthorizationComplete;
-export const ConnectionsRunAuthorizationComplete: typeof import("./connectionsRunAuthorizationComplete").ConnectionsRunAuthorizationComplete = null as any;
-utilities.lazyLoad(exports, ["ConnectionsRunAuthorizationComplete"], () => require("./connectionsRunAuthorizationComplete"));
-
-export { ConnectionsRunAuthorizationStartArgs } from "./connectionsRunAuthorizationStart";
-export type ConnectionsRunAuthorizationStart = import("./connectionsRunAuthorizationStart").ConnectionsRunAuthorizationStart;
-export const ConnectionsRunAuthorizationStart: typeof import("./connectionsRunAuthorizationStart").ConnectionsRunAuthorizationStart = null as any;
-utilities.lazyLoad(exports, ["ConnectionsRunAuthorizationStart"], () => require("./connectionsRunAuthorizationStart"));
 
 export { EndpointArgs } from "./endpoint";
 export type Endpoint = import("./endpoint").Endpoint;
@@ -45,10 +20,60 @@ export type EndpointVersion = import("./endpointVersion").EndpointVersion;
 export const EndpointVersion: typeof import("./endpointVersion").EndpointVersion = null as any;
 utilities.lazyLoad(exports, ["EndpointVersion"], () => require("./endpointVersion"));
 
-export { EndpointVersionsPromotionArgs } from "./endpointVersionsPromotion";
-export type EndpointVersionsPromotion = import("./endpointVersionsPromotion").EndpointVersionsPromotion;
-export const EndpointVersionsPromotion: typeof import("./endpointVersionsPromotion").EndpointVersionsPromotion = null as any;
-utilities.lazyLoad(exports, ["EndpointVersionsPromotion"], () => require("./endpointVersionsPromotion"));
+export { ExecuteActorLimitsDeleteArgs, ExecuteActorLimitsDeleteResult, ExecuteActorLimitsDeleteOutputArgs } from "./executeActorLimitsDelete";
+export const executeActorLimitsDelete: typeof import("./executeActorLimitsDelete").executeActorLimitsDelete = null as any;
+export const executeActorLimitsDeleteOutput: typeof import("./executeActorLimitsDelete").executeActorLimitsDeleteOutput = null as any;
+utilities.lazyLoad(exports, ["executeActorLimitsDelete","executeActorLimitsDeleteOutput"], () => require("./executeActorLimitsDelete"));
+
+export { ExecuteActorLimitsUpdateArgs, ExecuteActorLimitsUpdateResult, ExecuteActorLimitsUpdateOutputArgs } from "./executeActorLimitsUpdate";
+export const executeActorLimitsUpdate: typeof import("./executeActorLimitsUpdate").executeActorLimitsUpdate = null as any;
+export const executeActorLimitsUpdateOutput: typeof import("./executeActorLimitsUpdate").executeActorLimitsUpdateOutput = null as any;
+utilities.lazyLoad(exports, ["executeActorLimitsUpdate","executeActorLimitsUpdateOutput"], () => require("./executeActorLimitsUpdate"));
+
+export { ExecuteConnectionsRestartArgs, ExecuteConnectionsRestartResult, ExecuteConnectionsRestartOutputArgs } from "./executeConnectionsRestart";
+export const executeConnectionsRestart: typeof import("./executeConnectionsRestart").executeConnectionsRestart = null as any;
+export const executeConnectionsRestartOutput: typeof import("./executeConnectionsRestart").executeConnectionsRestartOutput = null as any;
+utilities.lazyLoad(exports, ["executeConnectionsRestart","executeConnectionsRestartOutput"], () => require("./executeConnectionsRestart"));
+
+export { ExecuteConnectionsRunAuthorizationCompleteArgs, ExecuteConnectionsRunAuthorizationCompleteResult, ExecuteConnectionsRunAuthorizationCompleteOutputArgs } from "./executeConnectionsRunAuthorizationComplete";
+export const executeConnectionsRunAuthorizationComplete: typeof import("./executeConnectionsRunAuthorizationComplete").executeConnectionsRunAuthorizationComplete = null as any;
+export const executeConnectionsRunAuthorizationCompleteOutput: typeof import("./executeConnectionsRunAuthorizationComplete").executeConnectionsRunAuthorizationCompleteOutput = null as any;
+utilities.lazyLoad(exports, ["executeConnectionsRunAuthorizationComplete","executeConnectionsRunAuthorizationCompleteOutput"], () => require("./executeConnectionsRunAuthorizationComplete"));
+
+export { ExecuteConnectionsRunAuthorizationStartArgs, ExecuteConnectionsRunAuthorizationStartResult, ExecuteConnectionsRunAuthorizationStartOutputArgs } from "./executeConnectionsRunAuthorizationStart";
+export const executeConnectionsRunAuthorizationStart: typeof import("./executeConnectionsRunAuthorizationStart").executeConnectionsRunAuthorizationStart = null as any;
+export const executeConnectionsRunAuthorizationStartOutput: typeof import("./executeConnectionsRunAuthorizationStart").executeConnectionsRunAuthorizationStartOutput = null as any;
+utilities.lazyLoad(exports, ["executeConnectionsRunAuthorizationStart","executeConnectionsRunAuthorizationStartOutput"], () => require("./executeConnectionsRunAuthorizationStart"));
+
+export { ExecuteEndpointVersionsPromotionArgs, ExecuteEndpointVersionsPromotionResult, ExecuteEndpointVersionsPromotionOutputArgs } from "./executeEndpointVersionsPromotion";
+export const executeEndpointVersionsPromotion: typeof import("./executeEndpointVersionsPromotion").executeEndpointVersionsPromotion = null as any;
+export const executeEndpointVersionsPromotionOutput: typeof import("./executeEndpointVersionsPromotion").executeEndpointVersionsPromotionOutput = null as any;
+utilities.lazyLoad(exports, ["executeEndpointVersionsPromotion","executeEndpointVersionsPromotionOutput"], () => require("./executeEndpointVersionsPromotion"));
+
+export { ExecuteMcpServersRunResyncArgs, ExecuteMcpServersRunResyncResult, ExecuteMcpServersRunResyncOutputArgs } from "./executeMcpServersRunResync";
+export const executeMcpServersRunResync: typeof import("./executeMcpServersRunResync").executeMcpServersRunResync = null as any;
+export const executeMcpServersRunResyncOutput: typeof import("./executeMcpServersRunResync").executeMcpServersRunResyncOutput = null as any;
+utilities.lazyLoad(exports, ["executeMcpServersRunResync","executeMcpServersRunResyncOutput"], () => require("./executeMcpServersRunResync"));
+
+export { ExecuteOutViewArgs, ExecuteOutViewResult, ExecuteOutViewOutputArgs } from "./executeOutView";
+export const executeOutView: typeof import("./executeOutView").executeOutView = null as any;
+export const executeOutViewOutput: typeof import("./executeOutView").executeOutViewOutput = null as any;
+utilities.lazyLoad(exports, ["executeOutView","executeOutViewOutput"], () => require("./executeOutView"));
+
+export { ExecuteOutViewsValidateArgs, ExecuteOutViewsValidateResult, ExecuteOutViewsValidateOutputArgs } from "./executeOutViewsValidate";
+export const executeOutViewsValidate: typeof import("./executeOutViewsValidate").executeOutViewsValidate = null as any;
+export const executeOutViewsValidateOutput: typeof import("./executeOutViewsValidate").executeOutViewsValidateOutput = null as any;
+utilities.lazyLoad(exports, ["executeOutViewsValidate","executeOutViewsValidateOutput"], () => require("./executeOutViewsValidate"));
+
+export { ExecuteToolbeltsDeleteToolArgs, ExecuteToolbeltsDeleteToolResult, ExecuteToolbeltsDeleteToolOutputArgs } from "./executeToolbeltsDeleteTool";
+export const executeToolbeltsDeleteTool: typeof import("./executeToolbeltsDeleteTool").executeToolbeltsDeleteTool = null as any;
+export const executeToolbeltsDeleteToolOutput: typeof import("./executeToolbeltsDeleteTool").executeToolbeltsDeleteToolOutput = null as any;
+utilities.lazyLoad(exports, ["executeToolbeltsDeleteTool","executeToolbeltsDeleteToolOutput"], () => require("./executeToolbeltsDeleteTool"));
+
+export { ExecuteToolbeltsToolArgs, ExecuteToolbeltsToolResult, ExecuteToolbeltsToolOutputArgs } from "./executeToolbeltsTool";
+export const executeToolbeltsTool: typeof import("./executeToolbeltsTool").executeToolbeltsTool = null as any;
+export const executeToolbeltsToolOutput: typeof import("./executeToolbeltsTool").executeToolbeltsToolOutput = null as any;
+utilities.lazyLoad(exports, ["executeToolbeltsTool","executeToolbeltsToolOutput"], () => require("./executeToolbeltsTool"));
 
 export { GetActorLimitArgs, GetActorLimitResult, GetActorLimitOutputArgs } from "./getActorLimit";
 export const getActorLimit: typeof import("./getActorLimit").getActorLimit = null as any;
@@ -225,25 +250,10 @@ export type McpServersOpenapi = import("./mcpServersOpenapi").McpServersOpenapi;
 export const McpServersOpenapi: typeof import("./mcpServersOpenapi").McpServersOpenapi = null as any;
 utilities.lazyLoad(exports, ["McpServersOpenapi"], () => require("./mcpServersOpenapi"));
 
-export { McpServersRunResyncArgs } from "./mcpServersRunResync";
-export type McpServersRunResync = import("./mcpServersRunResync").McpServersRunResync;
-export const McpServersRunResync: typeof import("./mcpServersRunResync").McpServersRunResync = null as any;
-utilities.lazyLoad(exports, ["McpServersRunResync"], () => require("./mcpServersRunResync"));
-
 export { McpServersToolArgs } from "./mcpServersTool";
 export type McpServersTool = import("./mcpServersTool").McpServersTool;
 export const McpServersTool: typeof import("./mcpServersTool").McpServersTool = null as any;
 utilities.lazyLoad(exports, ["McpServersTool"], () => require("./mcpServersTool"));
-
-export { OutViewArgs } from "./outView";
-export type OutView = import("./outView").OutView;
-export const OutView: typeof import("./outView").OutView = null as any;
-utilities.lazyLoad(exports, ["OutView"], () => require("./outView"));
-
-export { OutViewsValidateArgs } from "./outViewsValidate";
-export type OutViewsValidate = import("./outViewsValidate").OutViewsValidate;
-export const OutViewsValidate: typeof import("./outViewsValidate").OutViewsValidate = null as any;
-utilities.lazyLoad(exports, ["OutViewsValidate"], () => require("./outViewsValidate"));
 
 export { ProviderCredentialArgs } from "./providerCredential";
 export type ProviderCredential = import("./providerCredential").ProviderCredential;
@@ -260,16 +270,6 @@ export type Toolbelt = import("./toolbelt").Toolbelt;
 export const Toolbelt: typeof import("./toolbelt").Toolbelt = null as any;
 utilities.lazyLoad(exports, ["Toolbelt"], () => require("./toolbelt"));
 
-export { ToolbeltsDeleteToolArgs } from "./toolbeltsDeleteTool";
-export type ToolbeltsDeleteTool = import("./toolbeltsDeleteTool").ToolbeltsDeleteTool;
-export const ToolbeltsDeleteTool: typeof import("./toolbeltsDeleteTool").ToolbeltsDeleteTool = null as any;
-utilities.lazyLoad(exports, ["ToolbeltsDeleteTool"], () => require("./toolbeltsDeleteTool"));
-
-export { ToolbeltsToolArgs } from "./toolbeltsTool";
-export type ToolbeltsTool = import("./toolbeltsTool").ToolbeltsTool;
-export const ToolbeltsTool: typeof import("./toolbeltsTool").ToolbeltsTool = null as any;
-utilities.lazyLoad(exports, ["ToolbeltsTool"], () => require("./toolbeltsTool"));
-
 
 // Export enums:
 export * from "../../types/enums/action-gateway/v2";
@@ -278,46 +278,24 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "digitalocean-native:action-gateway/v2:ActorLimitsDelete":
-                return new ActorLimitsDelete(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:ActorLimitsUpdate":
-                return new ActorLimitsUpdate(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:Connection":
                 return new Connection(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:ConnectionsRestart":
-                return new ConnectionsRestart(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:ConnectionsRunAuthorizationComplete":
-                return new ConnectionsRunAuthorizationComplete(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:ConnectionsRunAuthorizationStart":
-                return new ConnectionsRunAuthorizationStart(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:Endpoint":
                 return new Endpoint(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:EndpointVersion":
                 return new EndpointVersion(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:EndpointVersionsPromotion":
-                return new EndpointVersionsPromotion(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:McpServer":
                 return new McpServer(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:McpServersOpenapi":
                 return new McpServersOpenapi(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:McpServersRunResync":
-                return new McpServersRunResync(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:McpServersTool":
                 return new McpServersTool(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:OutView":
-                return new OutView(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:OutViewsValidate":
-                return new OutViewsValidate(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:ProviderCredential":
                 return new ProviderCredential(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:Session":
                 return new Session(name, <any>undefined, { urn })
             case "digitalocean-native:action-gateway/v2:Toolbelt":
                 return new Toolbelt(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:ToolbeltsDeleteTool":
-                return new ToolbeltsDeleteTool(name, <any>undefined, { urn })
-            case "digitalocean-native:action-gateway/v2:ToolbeltsTool":
-                return new ToolbeltsTool(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

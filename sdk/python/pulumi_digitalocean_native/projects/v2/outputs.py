@@ -571,23 +571,6 @@ class ProjectsAssignResourceCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ProjectsAssignResourceCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ProjectsAssignResourceCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ProjectsAssignResourceCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -636,23 +619,6 @@ class ProjectsAssignResourcesDefaultCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ProjectsAssignResourcesDefaultCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ProjectsAssignResourcesDefaultCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ProjectsAssignResourcesDefaultCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -922,23 +888,6 @@ class ProjectsDefaultUpdateQueryParams(dict):
 
 @pulumi.output_type
 class Resource(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "assignedAt":
-            suggest = "assigned_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Resource. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Resource.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Resource.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  assigned_at: Optional[_builtins.str] = None,
                  links: Optional['outputs.ResourceLinksProperties'] = None,

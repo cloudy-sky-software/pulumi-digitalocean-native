@@ -370,25 +370,6 @@ class App(dict):
 
 @pulumi.output_type
 class AppAlert(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "componentName":
-            suggest = "component_name"
-        elif key == "slackWebhooks":
-            suggest = "slack_webhooks"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppAlert. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppAlert.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppAlert.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  component_name: Optional[_builtins.str] = None,
                  emails: Optional[Sequence[_builtins.str]] = None,
@@ -465,25 +446,6 @@ class AppAlertProgress(dict):
 
 @pulumi.output_type
 class AppAlertProgressStep(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "endedAt":
-            suggest = "ended_at"
-        elif key == "startedAt":
-            suggest = "started_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppAlertProgressStep. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppAlertProgressStep.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppAlertProgressStep.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  ended_at: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
@@ -1363,25 +1325,6 @@ class AppEgressSpec(dict):
 
 @pulumi.output_type
 class AppEvent(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "deploymentId":
-            suggest = "deployment_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppEvent. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppEvent.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppEvent.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  autoscaling: Optional['outputs.AppEventAutoscalingProperties'] = None,
                  created_at: Optional[_builtins.str] = None,
@@ -1488,25 +1431,6 @@ class AppEventAutoscalingPropertiesComponentsProperties(dict):
     """
     Map of component names to their scale changes
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "from":
-            suggest = "from_"
-        elif key == "triggeringMetric":
-            suggest = "triggering_metric"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppEventAutoscalingPropertiesComponentsProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppEventAutoscalingPropertiesComponentsProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppEventAutoscalingPropertiesComponentsProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  from_: Optional[_builtins.int] = None,
                  to: Optional[_builtins.int] = None,
@@ -3307,25 +3231,6 @@ class AppMetricsBandwidthUsageDetails(dict):
     """
     Bandwidth usage for an app.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "appId":
-            suggest = "app_id"
-        elif key == "bandwidthBytes":
-            suggest = "bandwidth_bytes"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppMetricsBandwidthUsageDetails. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppMetricsBandwidthUsageDetails.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppMetricsBandwidthUsageDetails.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  app_id: Optional[_builtins.str] = None,
                  bandwidth_bytes: Optional[_builtins.str] = None):
@@ -5471,23 +5376,6 @@ class AppsAssignAlertDestinationCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsAssignAlertDestinationCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsAssignAlertDestinationCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsAssignAlertDestinationCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -5596,23 +5484,6 @@ class AppsCancelEventCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsCancelEventCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsCancelEventCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsCancelEventCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -5661,25 +5532,6 @@ class AppsCancelJobInvocationCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "jobName":
-            suggest = "job_name"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsCancelJobInvocationCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsCancelJobInvocationCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsCancelJobInvocationCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  job_name: Optional[_builtins.str] = None):
@@ -7097,23 +6949,6 @@ class AppsListMetricsBandwidthDailyCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsListMetricsBandwidthDailyCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsListMetricsBandwidthDailyCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsListMetricsBandwidthDailyCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -7254,23 +7089,6 @@ class AppsRestartCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsRestartCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsRestartCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsRestartCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -7319,23 +7137,6 @@ class AppsRollbackCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsRollbackCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsRollbackCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsRollbackCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -7427,23 +7228,6 @@ class AppsValidateAppSpecCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsValidateAppSpecCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsValidateAppSpecCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsValidateAppSpecCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -7492,23 +7276,6 @@ class AppsValidateRollbackCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppsValidateRollbackCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppsValidateRollbackCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppsValidateRollbackCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -7809,23 +7576,6 @@ class TriggerPropertiesManualPropertiesUserProperties(dict):
     """
     The user who triggered the job
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "fullName":
-            suggest = "full_name"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in TriggerPropertiesManualPropertiesUserProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        TriggerPropertiesManualPropertiesUserProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        TriggerPropertiesManualPropertiesUserProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  email: Optional[_builtins.str] = None,
                  full_name: Optional[_builtins.str] = None,
@@ -7877,23 +7627,6 @@ class TriggerPropertiesScheduledProperties(dict):
 
 @pulumi.output_type
 class TriggerPropertiesScheduledPropertiesScheduleProperties(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "timeZone":
-            suggest = "time_zone"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in TriggerPropertiesScheduledPropertiesScheduleProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        TriggerPropertiesScheduledPropertiesScheduleProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        TriggerPropertiesScheduledPropertiesScheduleProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  cron: Optional[_builtins.str] = None,
                  time_zone: Optional[_builtins.str] = None):
