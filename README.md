@@ -15,7 +15,7 @@ Despite the fact that all Pulumi providers created by Cloudy Sky Software being 
 - Node.js: https://www.npmjs.com/package/@cloudyskysoftware/pulumi-digitalocean-native
 - Python: https://pypi.org/project/pulumi_digitalocean_native/
 - .NET: https://www.nuget.org/packages/CloudySkySoftware.Pulumi.DigitalOceanNative
-- Go: `import github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/dgtlocn`
+- Go: `import github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean`
 
 ## Using The Provider
 
@@ -33,13 +33,13 @@ Then set the token as a secret with `pulumi config set --secret digitalocean-nat
 1. Commit the changelog with `git commit -am "vX.Y.Z"` or something similar and push `git push origin main`.
 1. Tag the commit with the release version by running
 
-   ```bash
-   git tag vX.Y.Z
-   git tag sdk/vX.Y.Z
-   ```
+    ```bash
+    git tag vX.Y.Z
+    git tag sdk/vX.Y.Z
+    ```
 
 1. Push the tags.
 
-   ```bash
-   git push --tags
-   ```
+    ```bash
+    git push --tags
+    ```

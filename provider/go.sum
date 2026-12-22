@@ -84,8 +84,6 @@ github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJ
 github.com/clipperhouse/uax29/v2 v2.7.0/go.mod h1:EFJ2TJMRUaplDxHKj1qAEhCtQPW2tJSwu5BF98AuoVM=
 github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=
 github.com/cloudflare/circl v1.6.5/go.mod h1:h5LNyxAc5nTue9DS5jT+48en2PSDYt3zdGnz5OstK6c=
-github.com/cloudy-sky-software/pulschema v0.0.0-20261221195133-2d089d5da32b h1:A+fCPonf2OJjrQknTG41WS63uHggrUr4YjuHzlqWmXI=
-github.com/cloudy-sky-software/pulschema v0.0.0-20261221195133-2d089d5da32b/go.mod h1:HmRiGbaIBoDqUNlbaYXa6qni5Q7+cfoZgVOPvSXIHtk=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261222020903-2d7ecd931c2a h1:9iB/IflQOuIJJ3vF9AGnw2LH+JFZE6IcT4F3CtiZOCU=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261222020903-2d7ecd931c2a/go.mod h1:HmRiGbaIBoDqUNlbaYXa6qni5Q7+cfoZgVOPvSXIHtk=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261220192518-23928a3fbe48 h1:Ic9iJ4tNNCmHvIY6EyXhM0IYztbd8z7g65YQo5C3k9g=
