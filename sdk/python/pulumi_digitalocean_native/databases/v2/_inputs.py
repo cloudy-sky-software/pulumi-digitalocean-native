@@ -124,6 +124,12 @@ __all__ = [
     'DatabasesFirewallRulesPutQueryParamsArgsDict',
     'DatabasesFirewallRulesQueryParamsArgs',
     'DatabasesFirewallRulesQueryParamsArgsDict',
+    'DatabasesInstallCreateQueryParamsArgs',
+    'DatabasesInstallCreateQueryParamsArgsDict',
+    'DatabasesInstallPutQueryParamsArgs',
+    'DatabasesInstallPutQueryParamsArgsDict',
+    'DatabasesInstallQueryParamsArgs',
+    'DatabasesInstallQueryParamsArgsDict',
     'DatabasesKafkaSchemaConfigCreateQueryParamsArgs',
     'DatabasesKafkaSchemaConfigCreateQueryParamsArgsDict',
     'DatabasesKafkaSchemaConfigPutQueryParamsArgs',
@@ -188,6 +194,12 @@ __all__ = [
     'DatabasesOnlineMigrationPutQueryParamsArgsDict',
     'DatabasesOnlineMigrationQueryParamsArgs',
     'DatabasesOnlineMigrationQueryParamsArgsDict',
+    'DatabasesPromoteReplicaCreateQueryParamsArgs',
+    'DatabasesPromoteReplicaCreateQueryParamsArgsDict',
+    'DatabasesPromoteReplicaPutQueryParamsArgs',
+    'DatabasesPromoteReplicaPutQueryParamsArgsDict',
+    'DatabasesPromoteReplicaQueryParamsArgs',
+    'DatabasesPromoteReplicaQueryParamsArgsDict',
     'DatabasesReAuthCreateQueryParams',
     'DatabasesReAuthCreateQueryParamsDict',
     'DatabasesReAuthQueryParams',
@@ -3765,6 +3777,128 @@ class DatabasesFirewallRulesQueryParamsArgs:
         pulumi.set(self, "put", value)
 
 
+class DatabasesInstallCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class DatabasesInstallCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class DatabasesInstallPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class DatabasesInstallPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class DatabasesInstallQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['DatabasesInstallCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['DatabasesInstallPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
+
+@pulumi.input_type
+class DatabasesInstallQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['DatabasesInstallCreateQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['DatabasesInstallPutQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['DatabasesInstallCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['DatabasesInstallPutQueryParamsArgs'] put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['DatabasesInstallCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['DatabasesInstallCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['DatabasesInstallPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['DatabasesInstallPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
+
+
 class DatabasesKafkaSchemaConfigCreateQueryParamsArgsDict(TypedDict):
     """
     Query params for the API request.
@@ -5170,6 +5304,128 @@ class DatabasesOnlineMigrationQueryParamsArgs:
 
     @put.setter
     def put(self, value: pulumi.Input[Optional['DatabasesOnlineMigrationPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
+
+
+class DatabasesPromoteReplicaCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class DatabasesPromoteReplicaCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class DatabasesPromoteReplicaPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class DatabasesPromoteReplicaPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class DatabasesPromoteReplicaQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['DatabasesPromoteReplicaCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['DatabasesPromoteReplicaPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
+
+@pulumi.input_type
+class DatabasesPromoteReplicaQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['DatabasesPromoteReplicaCreateQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['DatabasesPromoteReplicaPutQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['DatabasesPromoteReplicaCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['DatabasesPromoteReplicaPutQueryParamsArgs'] put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['DatabasesPromoteReplicaCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['DatabasesPromoteReplicaCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['DatabasesPromoteReplicaPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['DatabasesPromoteReplicaPutQueryParamsArgs']]):
         pulumi.set(self, "put", value)
 
 

@@ -18,6 +18,8 @@ from ._enums import *
 __all__ = [
     'GetRegistryDockerCredentialQueryParams',
     'GetRegistryDockerCredentialQueryParamsDict',
+    'GetRegistryGarbageCollectionQueryParams',
+    'GetRegistryGarbageCollectionQueryParamsDict',
     'GetRegistryOptionQueryParams',
     'GetRegistryOptionQueryParamsDict',
     'GetRegistryQueryParams',
@@ -44,6 +46,10 @@ __all__ = [
     'RegistryQueryParamsArgsDict',
     'RegistryReadQueryParamsArgs',
     'RegistryReadQueryParamsArgsDict',
+    'RegistryRunGarbageCollectionCreateQueryParams',
+    'RegistryRunGarbageCollectionCreateQueryParamsDict',
+    'RegistryRunGarbageCollectionQueryParams',
+    'RegistryRunGarbageCollectionQueryParamsDict',
     'RegistryUpdateSubscriptionCreateQueryParams',
     'RegistryUpdateSubscriptionCreateQueryParamsDict',
     'RegistryUpdateSubscriptionQueryParams',
@@ -130,6 +136,40 @@ class GetRegistryDockerCredentialQueryParams:
     @read_write.setter
     def read_write(self, value: Optional[_builtins.bool]):
         pulumi.set(self, "read_write", value)
+
+
+class GetRegistryGarbageCollectionQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GetRegistryGarbageCollectionQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
 
 
 class GetRegistryOptionQueryParamsDict(TypedDict):
@@ -852,6 +892,74 @@ class RegistryReadQueryParamsArgs:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
+
+
+class RegistryRunGarbageCollectionCreateQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class RegistryRunGarbageCollectionCreateQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class RegistryRunGarbageCollectionQueryParamsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired['RegistryRunGarbageCollectionCreateQueryParamsDict']
+    """
+    Query params for the create operation.
+    """
+
+@pulumi.input_type
+class RegistryRunGarbageCollectionQueryParams:
+    def __init__(__self__, *,
+                 create: Optional['RegistryRunGarbageCollectionCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'RegistryRunGarbageCollectionCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['RegistryRunGarbageCollectionCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: Optional['RegistryRunGarbageCollectionCreateQueryParams']):
+        pulumi.set(self, "create", value)
 
 
 class RegistryUpdateSubscriptionCreateQueryParamsDict(TypedDict):

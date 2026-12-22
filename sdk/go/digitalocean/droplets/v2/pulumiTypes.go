@@ -5416,6 +5416,290 @@ func (o DropletSnapshotArrayOutput) Index(i pulumi.IntInput) DropletSnapshotOutp
 	}).(DropletSnapshotOutput)
 }
 
+// Query params for the API request.
+type DropletsDestroyRetryWithAssociatedResourceCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsInput is an input type that accepts DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs and DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput values.
+// You can construct a concrete instance of `DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsInput` via:
+//
+//	DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs{...}
+type DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput
+	ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutputWithContext(context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceCreateQueryParams)(nil)).Elem()
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput {
+	return i.ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput)
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return i.ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput).ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrInput is an input type that accepts DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs, DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtr and DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrInput` via:
+//
+//	        DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput
+	ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput
+}
+
+type dropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrType DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs
+
+func DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtr(v *DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrInput {
+	return (*dropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrType)(v)
+}
+
+func (*dropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletsDestroyRetryWithAssociatedResourceCreateQueryParams)(nil)).Elem()
+}
+
+func (i *dropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrType) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return i.ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *dropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrType) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceCreateQueryParams)(nil)).Elem()
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return o.ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DropletsDestroyRetryWithAssociatedResourceCreateQueryParams) *DropletsDestroyRetryWithAssociatedResourceCreateQueryParams {
+		return &v
+	}).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v DropletsDestroyRetryWithAssociatedResourceCreateQueryParams) map[string]string {
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+type DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletsDestroyRetryWithAssociatedResourceCreateQueryParams)(nil)).Elem()
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput) ToDropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput) Elem() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput {
+	return o.ApplyT(func(v *DropletsDestroyRetryWithAssociatedResourceCreateQueryParams) DropletsDestroyRetryWithAssociatedResourceCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DropletsDestroyRetryWithAssociatedResourceCreateQueryParams
+		return ret
+	}).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *DropletsDestroyRetryWithAssociatedResourceCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type DropletsDestroyRetryWithAssociatedResourceQueryParams struct {
+	// Query params for the create operation.
+	Create *DropletsDestroyRetryWithAssociatedResourceCreateQueryParams `pulumi:"create"`
+}
+
+// DropletsDestroyRetryWithAssociatedResourceQueryParamsInput is an input type that accepts DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs and DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput values.
+// You can construct a concrete instance of `DropletsDestroyRetryWithAssociatedResourceQueryParamsInput` via:
+//
+//	DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs{...}
+type DropletsDestroyRetryWithAssociatedResourceQueryParamsInput interface {
+	pulumi.Input
+
+	ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput
+	ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutputWithContext(context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceQueryParams)(nil)).Elem()
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput {
+	return i.ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput)
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return i.ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput).ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrInput is an input type that accepts DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs, DropletsDestroyRetryWithAssociatedResourceQueryParamsPtr and DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrInput` via:
+//
+//	        DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput
+	ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput
+}
+
+type dropletsDestroyRetryWithAssociatedResourceQueryParamsPtrType DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs
+
+func DropletsDestroyRetryWithAssociatedResourceQueryParamsPtr(v *DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs) DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrInput {
+	return (*dropletsDestroyRetryWithAssociatedResourceQueryParamsPtrType)(v)
+}
+
+func (*dropletsDestroyRetryWithAssociatedResourceQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletsDestroyRetryWithAssociatedResourceQueryParams)(nil)).Elem()
+}
+
+func (i *dropletsDestroyRetryWithAssociatedResourceQueryParamsPtrType) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return i.ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *dropletsDestroyRetryWithAssociatedResourceQueryParamsPtrType) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceQueryParams)(nil)).Elem()
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return o.ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DropletsDestroyRetryWithAssociatedResourceQueryParams) *DropletsDestroyRetryWithAssociatedResourceQueryParams {
+		return &v
+	}).(DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput) Create() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v DropletsDestroyRetryWithAssociatedResourceQueryParams) *DropletsDestroyRetryWithAssociatedResourceCreateQueryParams {
+		return v.Create
+	}).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput)
+}
+
+type DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletsDestroyRetryWithAssociatedResourceQueryParams)(nil)).Elem()
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput() DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput) ToDropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutputWithContext(ctx context.Context) DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput {
+	return o
+}
+
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput) Elem() DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput {
+	return o.ApplyT(func(v *DropletsDestroyRetryWithAssociatedResourceQueryParams) DropletsDestroyRetryWithAssociatedResourceQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DropletsDestroyRetryWithAssociatedResourceQueryParams
+		return ret
+	}).(DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput) Create() DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *DropletsDestroyRetryWithAssociatedResourceQueryParams) *DropletsDestroyRetryWithAssociatedResourceCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput)
+}
+
 type DropletsDropletNextBackupWindow struct {
 	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
 	End *string `pulumi:"end"`
@@ -14684,6 +14968,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletQueryParamsPtrInput)(nil)).Elem(), DropletQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletReadQueryParamsInput)(nil)).Elem(), DropletReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DropletReadQueryParamsPtrInput)(nil)).Elem(), DropletReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsInput)(nil)).Elem(), DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrInput)(nil)).Elem(), DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceQueryParamsInput)(nil)).Elem(), DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrInput)(nil)).Elem(), DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsCreateQueryParamsInput)(nil)).Elem(), EnableBackupsCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsCreateQueryParamsPtrInput)(nil)).Elem(), EnableBackupsCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnableBackupsPropertiesBackupPolicyInput)(nil)).Elem(), EnableBackupsPropertiesBackupPolicyArgs{})
@@ -14848,6 +15136,10 @@ func init() {
 	pulumi.RegisterOutputType(DropletReadQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DropletSnapshotOutput{})
 	pulumi.RegisterOutputType(DropletSnapshotArrayOutput{})
+	pulumi.RegisterOutputType(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DropletsDestroyRetryWithAssociatedResourceQueryParamsOutput{})
+	pulumi.RegisterOutputType(DropletsDestroyRetryWithAssociatedResourceQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DropletsDropletNextBackupWindowOutput{})
 	pulumi.RegisterOutputType(DropletsDropletNextBackupWindowPtrOutput{})
 	pulumi.RegisterOutputType(EnableBackupsCreateQueryParamsOutput{})

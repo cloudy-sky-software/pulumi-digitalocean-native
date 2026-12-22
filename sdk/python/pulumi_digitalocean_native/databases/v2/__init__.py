@@ -16,6 +16,7 @@ from .databases_connection_pool import *
 from .databases_do_setting import *
 from .databases_eviction_policy import *
 from .databases_firewall_rules import *
+from .databases_install import *
 from .databases_kafka_schema import *
 from .databases_kafka_schema_config import *
 from .databases_kafka_schema_subject_config import *
@@ -24,6 +25,7 @@ from .databases_logsink import *
 from .databases_maintenance_window import *
 from .databases_major_version import *
 from .databases_online_migration import *
+from .databases_promote_replica import *
 from .databases_region import *
 from .databases_replica import *
 from .databases_sql_mode import *

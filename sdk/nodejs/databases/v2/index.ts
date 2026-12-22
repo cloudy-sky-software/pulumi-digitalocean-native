@@ -50,6 +50,11 @@ export type DatabasesFirewallRules = import("./databasesFirewallRules").Database
 export const DatabasesFirewallRules: typeof import("./databasesFirewallRules").DatabasesFirewallRules = null as any;
 utilities.lazyLoad(exports, ["DatabasesFirewallRules"], () => require("./databasesFirewallRules"));
 
+export { DatabasesInstallArgs } from "./databasesInstall";
+export type DatabasesInstall = import("./databasesInstall").DatabasesInstall;
+export const DatabasesInstall: typeof import("./databasesInstall").DatabasesInstall = null as any;
+utilities.lazyLoad(exports, ["DatabasesInstall"], () => require("./databasesInstall"));
+
 export { DatabasesKafkaSchemaArgs } from "./databasesKafkaSchema";
 export type DatabasesKafkaSchema = import("./databasesKafkaSchema").DatabasesKafkaSchema;
 export const DatabasesKafkaSchema: typeof import("./databasesKafkaSchema").DatabasesKafkaSchema = null as any;
@@ -89,6 +94,11 @@ export { DatabasesOnlineMigrationArgs } from "./databasesOnlineMigration";
 export type DatabasesOnlineMigration = import("./databasesOnlineMigration").DatabasesOnlineMigration;
 export const DatabasesOnlineMigration: typeof import("./databasesOnlineMigration").DatabasesOnlineMigration = null as any;
 utilities.lazyLoad(exports, ["DatabasesOnlineMigration"], () => require("./databasesOnlineMigration"));
+
+export { DatabasesPromoteReplicaArgs } from "./databasesPromoteReplica";
+export type DatabasesPromoteReplica = import("./databasesPromoteReplica").DatabasesPromoteReplica;
+export const DatabasesPromoteReplica: typeof import("./databasesPromoteReplica").DatabasesPromoteReplica = null as any;
+utilities.lazyLoad(exports, ["DatabasesPromoteReplica"], () => require("./databasesPromoteReplica"));
 
 export { DatabasesRegionArgs } from "./databasesRegion";
 export type DatabasesRegion = import("./databasesRegion").DatabasesRegion;
@@ -305,6 +315,8 @@ const _module = {
                 return new DatabasesEvictionPolicy(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesFirewallRules":
                 return new DatabasesFirewallRules(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesInstall":
+                return new DatabasesInstall(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesKafkaSchema":
                 return new DatabasesKafkaSchema(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesKafkaSchemaConfig":
@@ -321,6 +333,8 @@ const _module = {
                 return new DatabasesMajorVersion(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesOnlineMigration":
                 return new DatabasesOnlineMigration(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesPromoteReplica":
+                return new DatabasesPromoteReplica(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesRegion":
                 return new DatabasesRegion(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesReplica":

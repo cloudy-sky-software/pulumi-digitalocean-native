@@ -196,6 +196,16 @@ export type GenaiOpenaiApiKey = import("./genaiOpenaiApiKey").GenaiOpenaiApiKey;
 export const GenaiOpenaiApiKey: typeof import("./genaiOpenaiApiKey").GenaiOpenaiApiKey = null as any;
 utilities.lazyLoad(exports, ["GenaiOpenaiApiKey"], () => require("./genaiOpenaiApiKey"));
 
+export { GenaiRegenerateAgentApiKeyArgs } from "./genaiRegenerateAgentApiKey";
+export type GenaiRegenerateAgentApiKey = import("./genaiRegenerateAgentApiKey").GenaiRegenerateAgentApiKey;
+export const GenaiRegenerateAgentApiKey: typeof import("./genaiRegenerateAgentApiKey").GenaiRegenerateAgentApiKey = null as any;
+utilities.lazyLoad(exports, ["GenaiRegenerateAgentApiKey"], () => require("./genaiRegenerateAgentApiKey"));
+
+export { GenaiRegenerateModelApiKeyArgs } from "./genaiRegenerateModelApiKey";
+export type GenaiRegenerateModelApiKey = import("./genaiRegenerateModelApiKey").GenaiRegenerateModelApiKey;
+export const GenaiRegenerateModelApiKey: typeof import("./genaiRegenerateModelApiKey").GenaiRegenerateModelApiKey = null as any;
+utilities.lazyLoad(exports, ["GenaiRegenerateModelApiKey"], () => require("./genaiRegenerateModelApiKey"));
+
 export { GenaiRollbackToAgentVersionArgs } from "./genaiRollbackToAgentVersion";
 export type GenaiRollbackToAgentVersion = import("./genaiRollbackToAgentVersion").GenaiRollbackToAgentVersion;
 export const GenaiRollbackToAgentVersion: typeof import("./genaiRollbackToAgentVersion").GenaiRollbackToAgentVersion = null as any;
@@ -591,6 +601,10 @@ const _module = {
                 return new GenaiModelRouter(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiOpenaiApiKey":
                 return new GenaiOpenaiApiKey(name, <any>undefined, { urn })
+            case "digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKey":
+                return new GenaiRegenerateAgentApiKey(name, <any>undefined, { urn })
+            case "digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKey":
+                return new GenaiRegenerateModelApiKey(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiRollbackToAgentVersion":
                 return new GenaiRollbackToAgentVersion(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiScenario":

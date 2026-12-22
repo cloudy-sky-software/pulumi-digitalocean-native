@@ -53,6 +53,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GenaiModelRouter{}
 	case "digitalocean-native:gen-ai/v2:GenaiOpenaiApiKey":
 		r = &GenaiOpenaiApiKey{}
+	case "digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKey":
+		r = &GenaiRegenerateAgentApiKey{}
+	case "digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKey":
+		r = &GenaiRegenerateModelApiKey{}
 	case "digitalocean-native:gen-ai/v2:GenaiRollbackToAgentVersion":
 		r = &GenaiRollbackToAgentVersion{}
 	case "digitalocean-native:gen-ai/v2:GenaiScenario":

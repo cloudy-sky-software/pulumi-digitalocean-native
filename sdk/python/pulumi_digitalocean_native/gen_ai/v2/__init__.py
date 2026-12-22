@@ -47,6 +47,8 @@ from .genai_model_api_key import *
 from .genai_model_evaluation_run import *
 from .genai_model_router import *
 from .genai_openai_api_key import *
+from .genai_regenerate_agent_api_key import *
+from .genai_regenerate_model_api_key import *
 from .genai_rollback_to_agent_version import *
 from .genai_scenario import *
 from .genai_scheduled_indexing import *

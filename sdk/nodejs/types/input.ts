@@ -6214,6 +6214,46 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface AppsCancelDeploymentCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsCancelDeploymentCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsCancelDeploymentQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsCancelDeploymentCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsCancelDeploymentQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v2.AppsCancelDeploymentCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AppsCancelEventCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -6297,6 +6337,46 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsCancelJobInvocationCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsCommitRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsCommitRollbackCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsCommitRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsCommitRollbackCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsCommitRollbackQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v2.AppsCommitRollbackCreateQueryParamsArgs | undefined>;
         }
 
         export interface AppsCorsPolicy {
@@ -6643,6 +6723,46 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v2.AppsRestartCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsRevertRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsRevertRollbackCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsRevertRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v2.AppsRevertRollbackCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsRevertRollbackQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v2.AppsRevertRollbackCreateQueryParamsArgs | undefined>;
         }
 
         /**
@@ -10228,6 +10348,40 @@ export namespace databases {
         /**
          * Query params for the API request.
          */
+        export interface DatabasesInstallCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DatabasesInstallPutQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DatabasesInstallQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.databases.v2.DatabasesInstallCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the put operation.
+             */
+            put?: pulumi.Input<inputs.databases.v2.DatabasesInstallPutQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface DatabasesKafkaSchemaConfigCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -10607,6 +10761,40 @@ export namespace databases {
              * Query params for the put operation.
              */
             put?: pulumi.Input<inputs.databases.v2.DatabasesOnlineMigrationPutQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DatabasesPromoteReplicaCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DatabasesPromoteReplicaPutQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DatabasesPromoteReplicaQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.databases.v2.DatabasesPromoteReplicaCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the put operation.
+             */
+            put?: pulumi.Input<inputs.databases.v2.DatabasesPromoteReplicaPutQueryParamsArgs | undefined>;
         }
 
         /**
@@ -13165,6 +13353,46 @@ export namespace droplets {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DropletsDestroyRetryWithAssociatedResourceCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DropletsDestroyRetryWithAssociatedResourceQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.droplets.v2.DropletsDestroyRetryWithAssociatedResourceCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DropletsDestroyRetryWithAssociatedResourceQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.droplets.v2.DropletsDestroyRetryWithAssociatedResourceCreateQueryParamsArgs | undefined>;
         }
 
         /**
@@ -17273,6 +17501,74 @@ export namespace gen_ai {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateAgentApiKeyCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateAgentApiKeyPutQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiRegenerateAgentApiKeyQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.gen_ai.v2.GenaiRegenerateAgentApiKeyCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the put operation.
+             */
+            put?: pulumi.Input<inputs.gen_ai.v2.GenaiRegenerateAgentApiKeyPutQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateModelApiKeyCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateModelApiKeyPutQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiRegenerateModelApiKeyQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.gen_ai.v2.GenaiRegenerateModelApiKeyCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the put operation.
+             */
+            put?: pulumi.Input<inputs.gen_ai.v2.GenaiRegenerateModelApiKeyPutQueryParamsArgs | undefined>;
         }
 
         /**
@@ -30980,6 +31276,26 @@ export namespace registry {
         /**
          * Query params for the API request.
          */
+        export interface GetRegistryGarbageCollectionQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GetRegistryGarbageCollectionQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GetRegistryOptionQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -31381,6 +31697,46 @@ export namespace registry {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface RegistryRunGarbageCollectionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface RegistryRunGarbageCollectionCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistryRunGarbageCollectionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.registry.v2.RegistryRunGarbageCollectionCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistryRunGarbageCollectionQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.registry.v2.RegistryRunGarbageCollectionCreateQueryParamsArgs | undefined>;
         }
 
         /**

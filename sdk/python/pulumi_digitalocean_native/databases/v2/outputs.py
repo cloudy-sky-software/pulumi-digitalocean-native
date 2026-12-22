@@ -95,6 +95,9 @@ __all__ = [
     'DatabasesFirewallRulesCreateQueryParams',
     'DatabasesFirewallRulesPutQueryParams',
     'DatabasesFirewallRulesQueryParams',
+    'DatabasesInstallCreateQueryParams',
+    'DatabasesInstallPutQueryParams',
+    'DatabasesInstallQueryParams',
     'DatabasesKafkaSchemaConfigCreateQueryParams',
     'DatabasesKafkaSchemaConfigPutQueryParams',
     'DatabasesKafkaSchemaConfigQueryParams',
@@ -127,6 +130,9 @@ __all__ = [
     'DatabasesOnlineMigrationDeleteQueryParams',
     'DatabasesOnlineMigrationPutQueryParams',
     'DatabasesOnlineMigrationQueryParams',
+    'DatabasesPromoteReplicaCreateQueryParams',
+    'DatabasesPromoteReplicaPutQueryParams',
+    'DatabasesPromoteReplicaQueryParams',
     'DatabasesReAuthCreateQueryParams',
     'DatabasesReAuthQueryParams',
     'DatabasesRegionCreateQueryParams',
@@ -4992,6 +4998,124 @@ class DatabasesFirewallRulesQueryParams(dict):
 
 
 @pulumi.output_type
+class DatabasesInstallCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesInstallCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesInstallCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesInstallCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesInstallPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesInstallPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesInstallPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesInstallPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesInstallQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesInstallCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesInstallPutQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesInstallCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesInstallPutQueryParams' put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesInstallCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesInstallPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+
+@pulumi.output_type
 class DatabasesKafkaSchemaConfigCreateQueryParams(dict):
     """
     Query params for the API request.
@@ -6353,6 +6477,124 @@ class DatabasesOnlineMigrationQueryParams(dict):
     @_builtins.property
     @pulumi.getter
     def put(self) -> Optional['outputs.DatabasesOnlineMigrationPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+
+@pulumi.output_type
+class DatabasesPromoteReplicaCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesPromoteReplicaCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesPromoteReplicaCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesPromoteReplicaCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesPromoteReplicaPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DatabasesPromoteReplicaPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DatabasesPromoteReplicaPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DatabasesPromoteReplicaPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class DatabasesPromoteReplicaQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.DatabasesPromoteReplicaCreateQueryParams'] = None,
+                 put: Optional['outputs.DatabasesPromoteReplicaPutQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'DatabasesPromoteReplicaCreateQueryParams' create: Query params for the create operation.
+        :param 'DatabasesPromoteReplicaPutQueryParams' put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.DatabasesPromoteReplicaCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.DatabasesPromoteReplicaPutQueryParams']:
         """
         Query params for the put operation.
         """

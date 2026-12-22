@@ -12,6 +12,7 @@ __all__ = [
     'SubscriptionTierExtendedEligibilityReasonsItem',
     'SubscriptionTierSlug',
     'TierSlug',
+    'Type',
 ]
 
 
@@ -66,3 +67,13 @@ class TierSlug(_builtins.str, Enum):
     STARTER = "starter"
     BASIC = "basic"
     PROFESSIONAL = "professional"
+
+
+@pulumi.type_token("digitalocean-native:registry/v2:Type")
+class Type(_builtins.str, Enum):
+    """
+    Type of the garbage collection to run against this registry
+    """
+    UNTAGGED_MANIFESTS_ONLY = "untagged manifests only"
+    UNREFERENCED_BLOBS_ONLY = "unreferenced blobs only"
+    UNTAGGED_MANIFESTS_AND_UNREFERENCED_BLOBS = "untagged manifests and unreferenced blobs"

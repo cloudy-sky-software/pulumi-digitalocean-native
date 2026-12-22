@@ -11984,6 +11984,445 @@ func (o DatabasesFirewallRulesQueryParamsPtrOutput) Put() DatabasesFirewallRules
 }
 
 // Query params for the API request.
+type DatabasesInstallCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// DatabasesInstallCreateQueryParamsInput is an input type that accepts DatabasesInstallCreateQueryParamsArgs and DatabasesInstallCreateQueryParamsOutput values.
+// You can construct a concrete instance of `DatabasesInstallCreateQueryParamsInput` via:
+//
+//	DatabasesInstallCreateQueryParamsArgs{...}
+type DatabasesInstallCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToDatabasesInstallCreateQueryParamsOutput() DatabasesInstallCreateQueryParamsOutput
+	ToDatabasesInstallCreateQueryParamsOutputWithContext(context.Context) DatabasesInstallCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type DatabasesInstallCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (DatabasesInstallCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesInstallCreateQueryParams)(nil)).Elem()
+}
+
+func (i DatabasesInstallCreateQueryParamsArgs) ToDatabasesInstallCreateQueryParamsOutput() DatabasesInstallCreateQueryParamsOutput {
+	return i.ToDatabasesInstallCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DatabasesInstallCreateQueryParamsArgs) ToDatabasesInstallCreateQueryParamsOutputWithContext(ctx context.Context) DatabasesInstallCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallCreateQueryParamsOutput)
+}
+
+func (i DatabasesInstallCreateQueryParamsArgs) ToDatabasesInstallCreateQueryParamsPtrOutput() DatabasesInstallCreateQueryParamsPtrOutput {
+	return i.ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabasesInstallCreateQueryParamsArgs) ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallCreateQueryParamsOutput).ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DatabasesInstallCreateQueryParamsPtrInput is an input type that accepts DatabasesInstallCreateQueryParamsArgs, DatabasesInstallCreateQueryParamsPtr and DatabasesInstallCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DatabasesInstallCreateQueryParamsPtrInput` via:
+//
+//	        DatabasesInstallCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabasesInstallCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDatabasesInstallCreateQueryParamsPtrOutput() DatabasesInstallCreateQueryParamsPtrOutput
+	ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(context.Context) DatabasesInstallCreateQueryParamsPtrOutput
+}
+
+type databasesInstallCreateQueryParamsPtrType DatabasesInstallCreateQueryParamsArgs
+
+func DatabasesInstallCreateQueryParamsPtr(v *DatabasesInstallCreateQueryParamsArgs) DatabasesInstallCreateQueryParamsPtrInput {
+	return (*databasesInstallCreateQueryParamsPtrType)(v)
+}
+
+func (*databasesInstallCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesInstallCreateQueryParams)(nil)).Elem()
+}
+
+func (i *databasesInstallCreateQueryParamsPtrType) ToDatabasesInstallCreateQueryParamsPtrOutput() DatabasesInstallCreateQueryParamsPtrOutput {
+	return i.ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *databasesInstallCreateQueryParamsPtrType) ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type DatabasesInstallCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DatabasesInstallCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesInstallCreateQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesInstallCreateQueryParamsOutput) ToDatabasesInstallCreateQueryParamsOutput() DatabasesInstallCreateQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesInstallCreateQueryParamsOutput) ToDatabasesInstallCreateQueryParamsOutputWithContext(ctx context.Context) DatabasesInstallCreateQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesInstallCreateQueryParamsOutput) ToDatabasesInstallCreateQueryParamsPtrOutput() DatabasesInstallCreateQueryParamsPtrOutput {
+	return o.ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabasesInstallCreateQueryParamsOutput) ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabasesInstallCreateQueryParams) *DatabasesInstallCreateQueryParams {
+		return &v
+	}).(DatabasesInstallCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesInstallCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v DatabasesInstallCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type DatabasesInstallCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabasesInstallCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesInstallCreateQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesInstallCreateQueryParamsPtrOutput) ToDatabasesInstallCreateQueryParamsPtrOutput() DatabasesInstallCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesInstallCreateQueryParamsPtrOutput) ToDatabasesInstallCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesInstallCreateQueryParamsPtrOutput) Elem() DatabasesInstallCreateQueryParamsOutput {
+	return o.ApplyT(func(v *DatabasesInstallCreateQueryParams) DatabasesInstallCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DatabasesInstallCreateQueryParams
+		return ret
+	}).(DatabasesInstallCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesInstallCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *DatabasesInstallCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type DatabasesInstallPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// DatabasesInstallPutQueryParamsInput is an input type that accepts DatabasesInstallPutQueryParamsArgs and DatabasesInstallPutQueryParamsOutput values.
+// You can construct a concrete instance of `DatabasesInstallPutQueryParamsInput` via:
+//
+//	DatabasesInstallPutQueryParamsArgs{...}
+type DatabasesInstallPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToDatabasesInstallPutQueryParamsOutput() DatabasesInstallPutQueryParamsOutput
+	ToDatabasesInstallPutQueryParamsOutputWithContext(context.Context) DatabasesInstallPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type DatabasesInstallPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (DatabasesInstallPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesInstallPutQueryParams)(nil)).Elem()
+}
+
+func (i DatabasesInstallPutQueryParamsArgs) ToDatabasesInstallPutQueryParamsOutput() DatabasesInstallPutQueryParamsOutput {
+	return i.ToDatabasesInstallPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DatabasesInstallPutQueryParamsArgs) ToDatabasesInstallPutQueryParamsOutputWithContext(ctx context.Context) DatabasesInstallPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallPutQueryParamsOutput)
+}
+
+func (i DatabasesInstallPutQueryParamsArgs) ToDatabasesInstallPutQueryParamsPtrOutput() DatabasesInstallPutQueryParamsPtrOutput {
+	return i.ToDatabasesInstallPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabasesInstallPutQueryParamsArgs) ToDatabasesInstallPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallPutQueryParamsOutput).ToDatabasesInstallPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DatabasesInstallPutQueryParamsPtrInput is an input type that accepts DatabasesInstallPutQueryParamsArgs, DatabasesInstallPutQueryParamsPtr and DatabasesInstallPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DatabasesInstallPutQueryParamsPtrInput` via:
+//
+//	        DatabasesInstallPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabasesInstallPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDatabasesInstallPutQueryParamsPtrOutput() DatabasesInstallPutQueryParamsPtrOutput
+	ToDatabasesInstallPutQueryParamsPtrOutputWithContext(context.Context) DatabasesInstallPutQueryParamsPtrOutput
+}
+
+type databasesInstallPutQueryParamsPtrType DatabasesInstallPutQueryParamsArgs
+
+func DatabasesInstallPutQueryParamsPtr(v *DatabasesInstallPutQueryParamsArgs) DatabasesInstallPutQueryParamsPtrInput {
+	return (*databasesInstallPutQueryParamsPtrType)(v)
+}
+
+func (*databasesInstallPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesInstallPutQueryParams)(nil)).Elem()
+}
+
+func (i *databasesInstallPutQueryParamsPtrType) ToDatabasesInstallPutQueryParamsPtrOutput() DatabasesInstallPutQueryParamsPtrOutput {
+	return i.ToDatabasesInstallPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *databasesInstallPutQueryParamsPtrType) ToDatabasesInstallPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type DatabasesInstallPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DatabasesInstallPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesInstallPutQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesInstallPutQueryParamsOutput) ToDatabasesInstallPutQueryParamsOutput() DatabasesInstallPutQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesInstallPutQueryParamsOutput) ToDatabasesInstallPutQueryParamsOutputWithContext(ctx context.Context) DatabasesInstallPutQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesInstallPutQueryParamsOutput) ToDatabasesInstallPutQueryParamsPtrOutput() DatabasesInstallPutQueryParamsPtrOutput {
+	return o.ToDatabasesInstallPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabasesInstallPutQueryParamsOutput) ToDatabasesInstallPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabasesInstallPutQueryParams) *DatabasesInstallPutQueryParams {
+		return &v
+	}).(DatabasesInstallPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesInstallPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v DatabasesInstallPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type DatabasesInstallPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabasesInstallPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesInstallPutQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesInstallPutQueryParamsPtrOutput) ToDatabasesInstallPutQueryParamsPtrOutput() DatabasesInstallPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesInstallPutQueryParamsPtrOutput) ToDatabasesInstallPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesInstallPutQueryParamsPtrOutput) Elem() DatabasesInstallPutQueryParamsOutput {
+	return o.ApplyT(func(v *DatabasesInstallPutQueryParams) DatabasesInstallPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DatabasesInstallPutQueryParams
+		return ret
+	}).(DatabasesInstallPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesInstallPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *DatabasesInstallPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type DatabasesInstallQueryParams struct {
+	// Query params for the create operation.
+	Create *DatabasesInstallCreateQueryParams `pulumi:"create"`
+	// Query params for the put operation.
+	Put *DatabasesInstallPutQueryParams `pulumi:"put"`
+}
+
+// DatabasesInstallQueryParamsInput is an input type that accepts DatabasesInstallQueryParamsArgs and DatabasesInstallQueryParamsOutput values.
+// You can construct a concrete instance of `DatabasesInstallQueryParamsInput` via:
+//
+//	DatabasesInstallQueryParamsArgs{...}
+type DatabasesInstallQueryParamsInput interface {
+	pulumi.Input
+
+	ToDatabasesInstallQueryParamsOutput() DatabasesInstallQueryParamsOutput
+	ToDatabasesInstallQueryParamsOutputWithContext(context.Context) DatabasesInstallQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type DatabasesInstallQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create DatabasesInstallCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the put operation.
+	Put DatabasesInstallPutQueryParamsPtrInput `pulumi:"put"`
+}
+
+func (DatabasesInstallQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesInstallQueryParams)(nil)).Elem()
+}
+
+func (i DatabasesInstallQueryParamsArgs) ToDatabasesInstallQueryParamsOutput() DatabasesInstallQueryParamsOutput {
+	return i.ToDatabasesInstallQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DatabasesInstallQueryParamsArgs) ToDatabasesInstallQueryParamsOutputWithContext(ctx context.Context) DatabasesInstallQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallQueryParamsOutput)
+}
+
+func (i DatabasesInstallQueryParamsArgs) ToDatabasesInstallQueryParamsPtrOutput() DatabasesInstallQueryParamsPtrOutput {
+	return i.ToDatabasesInstallQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabasesInstallQueryParamsArgs) ToDatabasesInstallQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallQueryParamsOutput).ToDatabasesInstallQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DatabasesInstallQueryParamsPtrInput is an input type that accepts DatabasesInstallQueryParamsArgs, DatabasesInstallQueryParamsPtr and DatabasesInstallQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DatabasesInstallQueryParamsPtrInput` via:
+//
+//	        DatabasesInstallQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabasesInstallQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDatabasesInstallQueryParamsPtrOutput() DatabasesInstallQueryParamsPtrOutput
+	ToDatabasesInstallQueryParamsPtrOutputWithContext(context.Context) DatabasesInstallQueryParamsPtrOutput
+}
+
+type databasesInstallQueryParamsPtrType DatabasesInstallQueryParamsArgs
+
+func DatabasesInstallQueryParamsPtr(v *DatabasesInstallQueryParamsArgs) DatabasesInstallQueryParamsPtrInput {
+	return (*databasesInstallQueryParamsPtrType)(v)
+}
+
+func (*databasesInstallQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesInstallQueryParams)(nil)).Elem()
+}
+
+func (i *databasesInstallQueryParamsPtrType) ToDatabasesInstallQueryParamsPtrOutput() DatabasesInstallQueryParamsPtrOutput {
+	return i.ToDatabasesInstallQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *databasesInstallQueryParamsPtrType) ToDatabasesInstallQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesInstallQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type DatabasesInstallQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DatabasesInstallQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesInstallQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesInstallQueryParamsOutput) ToDatabasesInstallQueryParamsOutput() DatabasesInstallQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesInstallQueryParamsOutput) ToDatabasesInstallQueryParamsOutputWithContext(ctx context.Context) DatabasesInstallQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesInstallQueryParamsOutput) ToDatabasesInstallQueryParamsPtrOutput() DatabasesInstallQueryParamsPtrOutput {
+	return o.ToDatabasesInstallQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabasesInstallQueryParamsOutput) ToDatabasesInstallQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabasesInstallQueryParams) *DatabasesInstallQueryParams {
+		return &v
+	}).(DatabasesInstallQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o DatabasesInstallQueryParamsOutput) Create() DatabasesInstallCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v DatabasesInstallQueryParams) *DatabasesInstallCreateQueryParams { return v.Create }).(DatabasesInstallCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o DatabasesInstallQueryParamsOutput) Put() DatabasesInstallPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v DatabasesInstallQueryParams) *DatabasesInstallPutQueryParams { return v.Put }).(DatabasesInstallPutQueryParamsPtrOutput)
+}
+
+type DatabasesInstallQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabasesInstallQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesInstallQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesInstallQueryParamsPtrOutput) ToDatabasesInstallQueryParamsPtrOutput() DatabasesInstallQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesInstallQueryParamsPtrOutput) ToDatabasesInstallQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesInstallQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesInstallQueryParamsPtrOutput) Elem() DatabasesInstallQueryParamsOutput {
+	return o.ApplyT(func(v *DatabasesInstallQueryParams) DatabasesInstallQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DatabasesInstallQueryParams
+		return ret
+	}).(DatabasesInstallQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o DatabasesInstallQueryParamsPtrOutput) Create() DatabasesInstallCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *DatabasesInstallQueryParams) *DatabasesInstallCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(DatabasesInstallCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o DatabasesInstallQueryParamsPtrOutput) Put() DatabasesInstallPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *DatabasesInstallQueryParams) *DatabasesInstallPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(DatabasesInstallPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
 type DatabasesKafkaSchemaConfigCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -16783,6 +17222,445 @@ func (o DatabasesOnlineMigrationQueryParamsPtrOutput) Put() DatabasesOnlineMigra
 		}
 		return v.Put
 	}).(DatabasesOnlineMigrationPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type DatabasesPromoteReplicaCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// DatabasesPromoteReplicaCreateQueryParamsInput is an input type that accepts DatabasesPromoteReplicaCreateQueryParamsArgs and DatabasesPromoteReplicaCreateQueryParamsOutput values.
+// You can construct a concrete instance of `DatabasesPromoteReplicaCreateQueryParamsInput` via:
+//
+//	DatabasesPromoteReplicaCreateQueryParamsArgs{...}
+type DatabasesPromoteReplicaCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToDatabasesPromoteReplicaCreateQueryParamsOutput() DatabasesPromoteReplicaCreateQueryParamsOutput
+	ToDatabasesPromoteReplicaCreateQueryParamsOutputWithContext(context.Context) DatabasesPromoteReplicaCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type DatabasesPromoteReplicaCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (DatabasesPromoteReplicaCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesPromoteReplicaCreateQueryParams)(nil)).Elem()
+}
+
+func (i DatabasesPromoteReplicaCreateQueryParamsArgs) ToDatabasesPromoteReplicaCreateQueryParamsOutput() DatabasesPromoteReplicaCreateQueryParamsOutput {
+	return i.ToDatabasesPromoteReplicaCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DatabasesPromoteReplicaCreateQueryParamsArgs) ToDatabasesPromoteReplicaCreateQueryParamsOutputWithContext(ctx context.Context) DatabasesPromoteReplicaCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaCreateQueryParamsOutput)
+}
+
+func (i DatabasesPromoteReplicaCreateQueryParamsArgs) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutput() DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return i.ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabasesPromoteReplicaCreateQueryParamsArgs) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaCreateQueryParamsOutput).ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DatabasesPromoteReplicaCreateQueryParamsPtrInput is an input type that accepts DatabasesPromoteReplicaCreateQueryParamsArgs, DatabasesPromoteReplicaCreateQueryParamsPtr and DatabasesPromoteReplicaCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DatabasesPromoteReplicaCreateQueryParamsPtrInput` via:
+//
+//	        DatabasesPromoteReplicaCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabasesPromoteReplicaCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDatabasesPromoteReplicaCreateQueryParamsPtrOutput() DatabasesPromoteReplicaCreateQueryParamsPtrOutput
+	ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(context.Context) DatabasesPromoteReplicaCreateQueryParamsPtrOutput
+}
+
+type databasesPromoteReplicaCreateQueryParamsPtrType DatabasesPromoteReplicaCreateQueryParamsArgs
+
+func DatabasesPromoteReplicaCreateQueryParamsPtr(v *DatabasesPromoteReplicaCreateQueryParamsArgs) DatabasesPromoteReplicaCreateQueryParamsPtrInput {
+	return (*databasesPromoteReplicaCreateQueryParamsPtrType)(v)
+}
+
+func (*databasesPromoteReplicaCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesPromoteReplicaCreateQueryParams)(nil)).Elem()
+}
+
+func (i *databasesPromoteReplicaCreateQueryParamsPtrType) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutput() DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return i.ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *databasesPromoteReplicaCreateQueryParamsPtrType) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type DatabasesPromoteReplicaCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DatabasesPromoteReplicaCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesPromoteReplicaCreateQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsOutput) ToDatabasesPromoteReplicaCreateQueryParamsOutput() DatabasesPromoteReplicaCreateQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsOutput) ToDatabasesPromoteReplicaCreateQueryParamsOutputWithContext(ctx context.Context) DatabasesPromoteReplicaCreateQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsOutput) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutput() DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return o.ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsOutput) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabasesPromoteReplicaCreateQueryParams) *DatabasesPromoteReplicaCreateQueryParams {
+		return &v
+	}).(DatabasesPromoteReplicaCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesPromoteReplicaCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v DatabasesPromoteReplicaCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type DatabasesPromoteReplicaCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabasesPromoteReplicaCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesPromoteReplicaCreateQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsPtrOutput) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutput() DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsPtrOutput) ToDatabasesPromoteReplicaCreateQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaCreateQueryParamsPtrOutput) Elem() DatabasesPromoteReplicaCreateQueryParamsOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaCreateQueryParams) DatabasesPromoteReplicaCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DatabasesPromoteReplicaCreateQueryParams
+		return ret
+	}).(DatabasesPromoteReplicaCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesPromoteReplicaCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type DatabasesPromoteReplicaPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// DatabasesPromoteReplicaPutQueryParamsInput is an input type that accepts DatabasesPromoteReplicaPutQueryParamsArgs and DatabasesPromoteReplicaPutQueryParamsOutput values.
+// You can construct a concrete instance of `DatabasesPromoteReplicaPutQueryParamsInput` via:
+//
+//	DatabasesPromoteReplicaPutQueryParamsArgs{...}
+type DatabasesPromoteReplicaPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToDatabasesPromoteReplicaPutQueryParamsOutput() DatabasesPromoteReplicaPutQueryParamsOutput
+	ToDatabasesPromoteReplicaPutQueryParamsOutputWithContext(context.Context) DatabasesPromoteReplicaPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type DatabasesPromoteReplicaPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (DatabasesPromoteReplicaPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesPromoteReplicaPutQueryParams)(nil)).Elem()
+}
+
+func (i DatabasesPromoteReplicaPutQueryParamsArgs) ToDatabasesPromoteReplicaPutQueryParamsOutput() DatabasesPromoteReplicaPutQueryParamsOutput {
+	return i.ToDatabasesPromoteReplicaPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DatabasesPromoteReplicaPutQueryParamsArgs) ToDatabasesPromoteReplicaPutQueryParamsOutputWithContext(ctx context.Context) DatabasesPromoteReplicaPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaPutQueryParamsOutput)
+}
+
+func (i DatabasesPromoteReplicaPutQueryParamsArgs) ToDatabasesPromoteReplicaPutQueryParamsPtrOutput() DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return i.ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabasesPromoteReplicaPutQueryParamsArgs) ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaPutQueryParamsOutput).ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DatabasesPromoteReplicaPutQueryParamsPtrInput is an input type that accepts DatabasesPromoteReplicaPutQueryParamsArgs, DatabasesPromoteReplicaPutQueryParamsPtr and DatabasesPromoteReplicaPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DatabasesPromoteReplicaPutQueryParamsPtrInput` via:
+//
+//	        DatabasesPromoteReplicaPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabasesPromoteReplicaPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDatabasesPromoteReplicaPutQueryParamsPtrOutput() DatabasesPromoteReplicaPutQueryParamsPtrOutput
+	ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(context.Context) DatabasesPromoteReplicaPutQueryParamsPtrOutput
+}
+
+type databasesPromoteReplicaPutQueryParamsPtrType DatabasesPromoteReplicaPutQueryParamsArgs
+
+func DatabasesPromoteReplicaPutQueryParamsPtr(v *DatabasesPromoteReplicaPutQueryParamsArgs) DatabasesPromoteReplicaPutQueryParamsPtrInput {
+	return (*databasesPromoteReplicaPutQueryParamsPtrType)(v)
+}
+
+func (*databasesPromoteReplicaPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesPromoteReplicaPutQueryParams)(nil)).Elem()
+}
+
+func (i *databasesPromoteReplicaPutQueryParamsPtrType) ToDatabasesPromoteReplicaPutQueryParamsPtrOutput() DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return i.ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *databasesPromoteReplicaPutQueryParamsPtrType) ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type DatabasesPromoteReplicaPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DatabasesPromoteReplicaPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesPromoteReplicaPutQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsOutput) ToDatabasesPromoteReplicaPutQueryParamsOutput() DatabasesPromoteReplicaPutQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsOutput) ToDatabasesPromoteReplicaPutQueryParamsOutputWithContext(ctx context.Context) DatabasesPromoteReplicaPutQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsOutput) ToDatabasesPromoteReplicaPutQueryParamsPtrOutput() DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return o.ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsOutput) ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabasesPromoteReplicaPutQueryParams) *DatabasesPromoteReplicaPutQueryParams {
+		return &v
+	}).(DatabasesPromoteReplicaPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesPromoteReplicaPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v DatabasesPromoteReplicaPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type DatabasesPromoteReplicaPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabasesPromoteReplicaPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesPromoteReplicaPutQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsPtrOutput) ToDatabasesPromoteReplicaPutQueryParamsPtrOutput() DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsPtrOutput) ToDatabasesPromoteReplicaPutQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaPutQueryParamsPtrOutput) Elem() DatabasesPromoteReplicaPutQueryParamsOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaPutQueryParams) DatabasesPromoteReplicaPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DatabasesPromoteReplicaPutQueryParams
+		return ret
+	}).(DatabasesPromoteReplicaPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o DatabasesPromoteReplicaPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type DatabasesPromoteReplicaQueryParams struct {
+	// Query params for the create operation.
+	Create *DatabasesPromoteReplicaCreateQueryParams `pulumi:"create"`
+	// Query params for the put operation.
+	Put *DatabasesPromoteReplicaPutQueryParams `pulumi:"put"`
+}
+
+// DatabasesPromoteReplicaQueryParamsInput is an input type that accepts DatabasesPromoteReplicaQueryParamsArgs and DatabasesPromoteReplicaQueryParamsOutput values.
+// You can construct a concrete instance of `DatabasesPromoteReplicaQueryParamsInput` via:
+//
+//	DatabasesPromoteReplicaQueryParamsArgs{...}
+type DatabasesPromoteReplicaQueryParamsInput interface {
+	pulumi.Input
+
+	ToDatabasesPromoteReplicaQueryParamsOutput() DatabasesPromoteReplicaQueryParamsOutput
+	ToDatabasesPromoteReplicaQueryParamsOutputWithContext(context.Context) DatabasesPromoteReplicaQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type DatabasesPromoteReplicaQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create DatabasesPromoteReplicaCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the put operation.
+	Put DatabasesPromoteReplicaPutQueryParamsPtrInput `pulumi:"put"`
+}
+
+func (DatabasesPromoteReplicaQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesPromoteReplicaQueryParams)(nil)).Elem()
+}
+
+func (i DatabasesPromoteReplicaQueryParamsArgs) ToDatabasesPromoteReplicaQueryParamsOutput() DatabasesPromoteReplicaQueryParamsOutput {
+	return i.ToDatabasesPromoteReplicaQueryParamsOutputWithContext(context.Background())
+}
+
+func (i DatabasesPromoteReplicaQueryParamsArgs) ToDatabasesPromoteReplicaQueryParamsOutputWithContext(ctx context.Context) DatabasesPromoteReplicaQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaQueryParamsOutput)
+}
+
+func (i DatabasesPromoteReplicaQueryParamsArgs) ToDatabasesPromoteReplicaQueryParamsPtrOutput() DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return i.ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabasesPromoteReplicaQueryParamsArgs) ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaQueryParamsOutput).ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(ctx)
+}
+
+// DatabasesPromoteReplicaQueryParamsPtrInput is an input type that accepts DatabasesPromoteReplicaQueryParamsArgs, DatabasesPromoteReplicaQueryParamsPtr and DatabasesPromoteReplicaQueryParamsPtrOutput values.
+// You can construct a concrete instance of `DatabasesPromoteReplicaQueryParamsPtrInput` via:
+//
+//	        DatabasesPromoteReplicaQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabasesPromoteReplicaQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToDatabasesPromoteReplicaQueryParamsPtrOutput() DatabasesPromoteReplicaQueryParamsPtrOutput
+	ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(context.Context) DatabasesPromoteReplicaQueryParamsPtrOutput
+}
+
+type databasesPromoteReplicaQueryParamsPtrType DatabasesPromoteReplicaQueryParamsArgs
+
+func DatabasesPromoteReplicaQueryParamsPtr(v *DatabasesPromoteReplicaQueryParamsArgs) DatabasesPromoteReplicaQueryParamsPtrInput {
+	return (*databasesPromoteReplicaQueryParamsPtrType)(v)
+}
+
+func (*databasesPromoteReplicaQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesPromoteReplicaQueryParams)(nil)).Elem()
+}
+
+func (i *databasesPromoteReplicaQueryParamsPtrType) ToDatabasesPromoteReplicaQueryParamsPtrOutput() DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return i.ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *databasesPromoteReplicaQueryParamsPtrType) ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabasesPromoteReplicaQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type DatabasesPromoteReplicaQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (DatabasesPromoteReplicaQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabasesPromoteReplicaQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesPromoteReplicaQueryParamsOutput) ToDatabasesPromoteReplicaQueryParamsOutput() DatabasesPromoteReplicaQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaQueryParamsOutput) ToDatabasesPromoteReplicaQueryParamsOutputWithContext(ctx context.Context) DatabasesPromoteReplicaQueryParamsOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaQueryParamsOutput) ToDatabasesPromoteReplicaQueryParamsPtrOutput() DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return o.ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabasesPromoteReplicaQueryParamsOutput) ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabasesPromoteReplicaQueryParams) *DatabasesPromoteReplicaQueryParams {
+		return &v
+	}).(DatabasesPromoteReplicaQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o DatabasesPromoteReplicaQueryParamsOutput) Create() DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v DatabasesPromoteReplicaQueryParams) *DatabasesPromoteReplicaCreateQueryParams { return v.Create }).(DatabasesPromoteReplicaCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o DatabasesPromoteReplicaQueryParamsOutput) Put() DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v DatabasesPromoteReplicaQueryParams) *DatabasesPromoteReplicaPutQueryParams { return v.Put }).(DatabasesPromoteReplicaPutQueryParamsPtrOutput)
+}
+
+type DatabasesPromoteReplicaQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabasesPromoteReplicaQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabasesPromoteReplicaQueryParams)(nil)).Elem()
+}
+
+func (o DatabasesPromoteReplicaQueryParamsPtrOutput) ToDatabasesPromoteReplicaQueryParamsPtrOutput() DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaQueryParamsPtrOutput) ToDatabasesPromoteReplicaQueryParamsPtrOutputWithContext(ctx context.Context) DatabasesPromoteReplicaQueryParamsPtrOutput {
+	return o
+}
+
+func (o DatabasesPromoteReplicaQueryParamsPtrOutput) Elem() DatabasesPromoteReplicaQueryParamsOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaQueryParams) DatabasesPromoteReplicaQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret DatabasesPromoteReplicaQueryParams
+		return ret
+	}).(DatabasesPromoteReplicaQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o DatabasesPromoteReplicaQueryParamsPtrOutput) Create() DatabasesPromoteReplicaCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaQueryParams) *DatabasesPromoteReplicaCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(DatabasesPromoteReplicaCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o DatabasesPromoteReplicaQueryParamsPtrOutput) Put() DatabasesPromoteReplicaPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *DatabasesPromoteReplicaQueryParams) *DatabasesPromoteReplicaPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(DatabasesPromoteReplicaPutQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -34829,6 +35707,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesFirewallRulesPutQueryParamsPtrInput)(nil)).Elem(), DatabasesFirewallRulesPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesFirewallRulesQueryParamsInput)(nil)).Elem(), DatabasesFirewallRulesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesFirewallRulesQueryParamsPtrInput)(nil)).Elem(), DatabasesFirewallRulesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesInstallCreateQueryParamsInput)(nil)).Elem(), DatabasesInstallCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesInstallCreateQueryParamsPtrInput)(nil)).Elem(), DatabasesInstallCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesInstallPutQueryParamsInput)(nil)).Elem(), DatabasesInstallPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesInstallPutQueryParamsPtrInput)(nil)).Elem(), DatabasesInstallPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesInstallQueryParamsInput)(nil)).Elem(), DatabasesInstallQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesInstallQueryParamsPtrInput)(nil)).Elem(), DatabasesInstallQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesKafkaSchemaConfigCreateQueryParamsInput)(nil)).Elem(), DatabasesKafkaSchemaConfigCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesKafkaSchemaConfigCreateQueryParamsPtrInput)(nil)).Elem(), DatabasesKafkaSchemaConfigCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesKafkaSchemaConfigPutQueryParamsInput)(nil)).Elem(), DatabasesKafkaSchemaConfigPutQueryParamsArgs{})
@@ -34893,6 +35777,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesOnlineMigrationPutQueryParamsPtrInput)(nil)).Elem(), DatabasesOnlineMigrationPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesOnlineMigrationQueryParamsInput)(nil)).Elem(), DatabasesOnlineMigrationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesOnlineMigrationQueryParamsPtrInput)(nil)).Elem(), DatabasesOnlineMigrationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesPromoteReplicaCreateQueryParamsInput)(nil)).Elem(), DatabasesPromoteReplicaCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesPromoteReplicaCreateQueryParamsPtrInput)(nil)).Elem(), DatabasesPromoteReplicaCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesPromoteReplicaPutQueryParamsInput)(nil)).Elem(), DatabasesPromoteReplicaPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesPromoteReplicaPutQueryParamsPtrInput)(nil)).Elem(), DatabasesPromoteReplicaPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesPromoteReplicaQueryParamsInput)(nil)).Elem(), DatabasesPromoteReplicaQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesPromoteReplicaQueryParamsPtrInput)(nil)).Elem(), DatabasesPromoteReplicaQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesReAuthCreateQueryParamsInput)(nil)).Elem(), DatabasesReAuthCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesReAuthCreateQueryParamsPtrInput)(nil)).Elem(), DatabasesReAuthCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabasesReAuthQueryParamsInput)(nil)).Elem(), DatabasesReAuthQueryParamsArgs{})
@@ -35181,6 +36071,12 @@ func init() {
 	pulumi.RegisterOutputType(DatabasesFirewallRulesPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DatabasesFirewallRulesQueryParamsOutput{})
 	pulumi.RegisterOutputType(DatabasesFirewallRulesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DatabasesInstallCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(DatabasesInstallCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DatabasesInstallPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(DatabasesInstallPutQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DatabasesInstallQueryParamsOutput{})
+	pulumi.RegisterOutputType(DatabasesInstallQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DatabasesKafkaSchemaConfigCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(DatabasesKafkaSchemaConfigCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DatabasesKafkaSchemaConfigPutQueryParamsOutput{})
@@ -35245,6 +36141,12 @@ func init() {
 	pulumi.RegisterOutputType(DatabasesOnlineMigrationPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DatabasesOnlineMigrationQueryParamsOutput{})
 	pulumi.RegisterOutputType(DatabasesOnlineMigrationQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DatabasesPromoteReplicaCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(DatabasesPromoteReplicaCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DatabasesPromoteReplicaPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(DatabasesPromoteReplicaPutQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DatabasesPromoteReplicaQueryParamsOutput{})
+	pulumi.RegisterOutputType(DatabasesPromoteReplicaQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DatabasesReAuthCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(DatabasesReAuthCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(DatabasesReAuthQueryParamsOutput{})

@@ -20,6 +20,11 @@ export const executeAppsAssignAlertDestination: typeof import("./executeAppsAssi
 export const executeAppsAssignAlertDestinationOutput: typeof import("./executeAppsAssignAlertDestination").executeAppsAssignAlertDestinationOutput = null as any;
 utilities.lazyLoad(exports, ["executeAppsAssignAlertDestination","executeAppsAssignAlertDestinationOutput"], () => require("./executeAppsAssignAlertDestination"));
 
+export { ExecuteAppsCancelDeploymentArgs, ExecuteAppsCancelDeploymentResult, ExecuteAppsCancelDeploymentOutputArgs } from "./executeAppsCancelDeployment";
+export const executeAppsCancelDeployment: typeof import("./executeAppsCancelDeployment").executeAppsCancelDeployment = null as any;
+export const executeAppsCancelDeploymentOutput: typeof import("./executeAppsCancelDeployment").executeAppsCancelDeploymentOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsCancelDeployment","executeAppsCancelDeploymentOutput"], () => require("./executeAppsCancelDeployment"));
+
 export { ExecuteAppsCancelEventArgs, ExecuteAppsCancelEventResult, ExecuteAppsCancelEventOutputArgs } from "./executeAppsCancelEvent";
 export const executeAppsCancelEvent: typeof import("./executeAppsCancelEvent").executeAppsCancelEvent = null as any;
 export const executeAppsCancelEventOutput: typeof import("./executeAppsCancelEvent").executeAppsCancelEventOutput = null as any;
@@ -30,6 +35,11 @@ export const executeAppsCancelJobInvocation: typeof import("./executeAppsCancelJ
 export const executeAppsCancelJobInvocationOutput: typeof import("./executeAppsCancelJobInvocation").executeAppsCancelJobInvocationOutput = null as any;
 utilities.lazyLoad(exports, ["executeAppsCancelJobInvocation","executeAppsCancelJobInvocationOutput"], () => require("./executeAppsCancelJobInvocation"));
 
+export { ExecuteAppsCommitRollbackArgs, ExecuteAppsCommitRollbackResult, ExecuteAppsCommitRollbackOutputArgs } from "./executeAppsCommitRollback";
+export const executeAppsCommitRollback: typeof import("./executeAppsCommitRollback").executeAppsCommitRollback = null as any;
+export const executeAppsCommitRollbackOutput: typeof import("./executeAppsCommitRollback").executeAppsCommitRollbackOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsCommitRollback","executeAppsCommitRollbackOutput"], () => require("./executeAppsCommitRollback"));
+
 export { ExecuteAppsListMetricsBandwidthDailyArgs, ExecuteAppsListMetricsBandwidthDailyResult, ExecuteAppsListMetricsBandwidthDailyOutputArgs } from "./executeAppsListMetricsBandwidthDaily";
 export const executeAppsListMetricsBandwidthDaily: typeof import("./executeAppsListMetricsBandwidthDaily").executeAppsListMetricsBandwidthDaily = null as any;
 export const executeAppsListMetricsBandwidthDailyOutput: typeof import("./executeAppsListMetricsBandwidthDaily").executeAppsListMetricsBandwidthDailyOutput = null as any;
@@ -39,6 +49,11 @@ export { ExecuteAppsRestartArgs, ExecuteAppsRestartResult, ExecuteAppsRestartOut
 export const executeAppsRestart: typeof import("./executeAppsRestart").executeAppsRestart = null as any;
 export const executeAppsRestartOutput: typeof import("./executeAppsRestart").executeAppsRestartOutput = null as any;
 utilities.lazyLoad(exports, ["executeAppsRestart","executeAppsRestartOutput"], () => require("./executeAppsRestart"));
+
+export { ExecuteAppsRevertRollbackArgs, ExecuteAppsRevertRollbackResult, ExecuteAppsRevertRollbackOutputArgs } from "./executeAppsRevertRollback";
+export const executeAppsRevertRollback: typeof import("./executeAppsRevertRollback").executeAppsRevertRollback = null as any;
+export const executeAppsRevertRollbackOutput: typeof import("./executeAppsRevertRollback").executeAppsRevertRollbackOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsRevertRollback","executeAppsRevertRollbackOutput"], () => require("./executeAppsRevertRollback"));
 
 export { ExecuteAppsRollbackArgs, ExecuteAppsRollbackResult, ExecuteAppsRollbackOutputArgs } from "./executeAppsRollback";
 export const executeAppsRollback: typeof import("./executeAppsRollback").executeAppsRollback = null as any;

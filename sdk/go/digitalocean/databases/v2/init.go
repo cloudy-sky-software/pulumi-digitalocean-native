@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DatabasesEvictionPolicy{}
 	case "digitalocean-native:databases/v2:DatabasesFirewallRules":
 		r = &DatabasesFirewallRules{}
+	case "digitalocean-native:databases/v2:DatabasesInstall":
+		r = &DatabasesInstall{}
 	case "digitalocean-native:databases/v2:DatabasesKafkaSchema":
 		r = &DatabasesKafkaSchema{}
 	case "digitalocean-native:databases/v2:DatabasesKafkaSchemaConfig":
@@ -55,6 +57,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DatabasesMajorVersion{}
 	case "digitalocean-native:databases/v2:DatabasesOnlineMigration":
 		r = &DatabasesOnlineMigration{}
+	case "digitalocean-native:databases/v2:DatabasesPromoteReplica":
+		r = &DatabasesPromoteReplica{}
 	case "digitalocean-native:databases/v2:DatabasesRegion":
 		r = &DatabasesRegion{}
 	case "digitalocean-native:databases/v2:DatabasesReplica":

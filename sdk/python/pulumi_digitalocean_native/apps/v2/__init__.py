@@ -10,10 +10,13 @@ from ._enums import *
 from .app import *
 from .apps_deployment import *
 from .execute_apps_assign_alert_destination import *
+from .execute_apps_cancel_deployment import *
 from .execute_apps_cancel_event import *
 from .execute_apps_cancel_job_invocation import *
+from .execute_apps_commit_rollback import *
 from .execute_apps_list_metrics_bandwidth_daily import *
 from .execute_apps_restart import *
+from .execute_apps_revert_rollback import *
 from .execute_apps_rollback import *
 from .execute_apps_validate_app_spec import *
 from .execute_apps_validate_rollback import *
