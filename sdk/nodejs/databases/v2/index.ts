@@ -90,11 +90,6 @@ export type DatabasesOnlineMigration = import("./databasesOnlineMigration").Data
 export const DatabasesOnlineMigration: typeof import("./databasesOnlineMigration").DatabasesOnlineMigration = null as any;
 utilities.lazyLoad(exports, ["DatabasesOnlineMigration"], () => require("./databasesOnlineMigration"));
 
-export { DatabasesReAuthArgs } from "./databasesReAuth";
-export type DatabasesReAuth = import("./databasesReAuth").DatabasesReAuth;
-export const DatabasesReAuth: typeof import("./databasesReAuth").DatabasesReAuth = null as any;
-utilities.lazyLoad(exports, ["DatabasesReAuth"], () => require("./databasesReAuth"));
-
 export { DatabasesRegionArgs } from "./databasesRegion";
 export type DatabasesRegion = import("./databasesRegion").DatabasesRegion;
 export const DatabasesRegion: typeof import("./databasesRegion").DatabasesRegion = null as any;
@@ -114,6 +109,15 @@ export { DatabasesUserArgs } from "./databasesUser";
 export type DatabasesUser = import("./databasesUser").DatabasesUser;
 export const DatabasesUser: typeof import("./databasesUser").DatabasesUser = null as any;
 utilities.lazyLoad(exports, ["DatabasesUser"], () => require("./databasesUser"));
+
+export { ExecuteDatabasesOpensearchIndexArgs } from "./executeDatabasesOpensearchIndex";
+export const executeDatabasesOpensearchIndex: typeof import("./executeDatabasesOpensearchIndex").executeDatabasesOpensearchIndex = null as any;
+utilities.lazyLoad(exports, ["executeDatabasesOpensearchIndex"], () => require("./executeDatabasesOpensearchIndex"));
+
+export { ExecuteDatabasesReAuthArgs, ExecuteDatabasesReAuthResult, ExecuteDatabasesReAuthOutputArgs } from "./executeDatabasesReAuth";
+export const executeDatabasesReAuth: typeof import("./executeDatabasesReAuth").executeDatabasesReAuth = null as any;
+export const executeDatabasesReAuthOutput: typeof import("./executeDatabasesReAuth").executeDatabasesReAuthOutput = null as any;
+utilities.lazyLoad(exports, ["executeDatabasesReAuth","executeDatabasesReAuthOutput"], () => require("./executeDatabasesReAuth"));
 
 export { GetDatabaseArgs, GetDatabaseResult, GetDatabaseOutputArgs } from "./getDatabase";
 export const getDatabase: typeof import("./getDatabase").getDatabase = null as any;
@@ -317,8 +321,6 @@ const _module = {
                 return new DatabasesMajorVersion(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesOnlineMigration":
                 return new DatabasesOnlineMigration(name, <any>undefined, { urn })
-            case "digitalocean-native:databases/v2:DatabasesReAuth":
-                return new DatabasesReAuth(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesRegion":
                 return new DatabasesRegion(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesReplica":

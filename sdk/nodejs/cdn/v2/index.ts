@@ -10,6 +10,10 @@ export type CdnEndpoint = import("./cdnEndpoint").CdnEndpoint;
 export const CdnEndpoint: typeof import("./cdnEndpoint").CdnEndpoint = null as any;
 utilities.lazyLoad(exports, ["CdnEndpoint"], () => require("./cdnEndpoint"));
 
+export { ExecuteCdnPurgeCacheArgs } from "./executeCdnPurgeCache";
+export const executeCdnPurgeCache: typeof import("./executeCdnPurgeCache").executeCdnPurgeCache = null as any;
+utilities.lazyLoad(exports, ["executeCdnPurgeCache"], () => require("./executeCdnPurgeCache"));
+
 export { GetCdnEndpointArgs, GetCdnEndpointResult, GetCdnEndpointOutputArgs } from "./getCdnEndpoint";
 export const getCdnEndpoint: typeof import("./getCdnEndpoint").getCdnEndpoint = null as any;
 export const getCdnEndpointOutput: typeof import("./getCdnEndpoint").getCdnEndpointOutput = null as any;

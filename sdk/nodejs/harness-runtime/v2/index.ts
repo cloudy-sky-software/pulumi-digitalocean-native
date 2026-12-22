@@ -5,6 +5,86 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteHarnessCancelSessionTurnArgs, ExecuteHarnessCancelSessionTurnResult, ExecuteHarnessCancelSessionTurnOutputArgs } from "./executeHarnessCancelSessionTurn";
+export const executeHarnessCancelSessionTurn: typeof import("./executeHarnessCancelSessionTurn").executeHarnessCancelSessionTurn = null as any;
+export const executeHarnessCancelSessionTurnOutput: typeof import("./executeHarnessCancelSessionTurn").executeHarnessCancelSessionTurnOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessCancelSessionTurn","executeHarnessCancelSessionTurnOutput"], () => require("./executeHarnessCancelSessionTurn"));
+
+export { ExecuteHarnessCancelSessionWorkspaceTransferArgs, ExecuteHarnessCancelSessionWorkspaceTransferResult, ExecuteHarnessCancelSessionWorkspaceTransferOutputArgs } from "./executeHarnessCancelSessionWorkspaceTransfer";
+export const executeHarnessCancelSessionWorkspaceTransfer: typeof import("./executeHarnessCancelSessionWorkspaceTransfer").executeHarnessCancelSessionWorkspaceTransfer = null as any;
+export const executeHarnessCancelSessionWorkspaceTransferOutput: typeof import("./executeHarnessCancelSessionWorkspaceTransfer").executeHarnessCancelSessionWorkspaceTransferOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessCancelSessionWorkspaceTransfer","executeHarnessCancelSessionWorkspaceTransferOutput"], () => require("./executeHarnessCancelSessionWorkspaceTransfer"));
+
+export { ExecuteHarnessCancelTriggerExecutionArgs, ExecuteHarnessCancelTriggerExecutionResult, ExecuteHarnessCancelTriggerExecutionOutputArgs } from "./executeHarnessCancelTriggerExecution";
+export const executeHarnessCancelTriggerExecution: typeof import("./executeHarnessCancelTriggerExecution").executeHarnessCancelTriggerExecution = null as any;
+export const executeHarnessCancelTriggerExecutionOutput: typeof import("./executeHarnessCancelTriggerExecution").executeHarnessCancelTriggerExecutionOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessCancelTriggerExecution","executeHarnessCancelTriggerExecutionOutput"], () => require("./executeHarnessCancelTriggerExecution"));
+
+export { ExecuteHarnessCommitSessionWorkspaceTransferArgs, ExecuteHarnessCommitSessionWorkspaceTransferResult, ExecuteHarnessCommitSessionWorkspaceTransferOutputArgs } from "./executeHarnessCommitSessionWorkspaceTransfer";
+export const executeHarnessCommitSessionWorkspaceTransfer: typeof import("./executeHarnessCommitSessionWorkspaceTransfer").executeHarnessCommitSessionWorkspaceTransfer = null as any;
+export const executeHarnessCommitSessionWorkspaceTransferOutput: typeof import("./executeHarnessCommitSessionWorkspaceTransfer").executeHarnessCommitSessionWorkspaceTransferOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessCommitSessionWorkspaceTransfer","executeHarnessCommitSessionWorkspaceTransferOutput"], () => require("./executeHarnessCommitSessionWorkspaceTransfer"));
+
+export { ExecuteHarnessConfigCloneArgs, ExecuteHarnessConfigCloneResult, ExecuteHarnessConfigCloneOutputArgs } from "./executeHarnessConfigClone";
+export const executeHarnessConfigClone: typeof import("./executeHarnessConfigClone").executeHarnessConfigClone = null as any;
+export const executeHarnessConfigCloneOutput: typeof import("./executeHarnessConfigClone").executeHarnessConfigCloneOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessConfigClone","executeHarnessConfigCloneOutput"], () => require("./executeHarnessConfigClone"));
+
+export { ExecuteHarnessProviderConnectionReconnectArgs, ExecuteHarnessProviderConnectionReconnectResult, ExecuteHarnessProviderConnectionReconnectOutputArgs } from "./executeHarnessProviderConnectionReconnect";
+export const executeHarnessProviderConnectionReconnect: typeof import("./executeHarnessProviderConnectionReconnect").executeHarnessProviderConnectionReconnect = null as any;
+export const executeHarnessProviderConnectionReconnectOutput: typeof import("./executeHarnessProviderConnectionReconnect").executeHarnessProviderConnectionReconnectOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessProviderConnectionReconnect","executeHarnessProviderConnectionReconnectOutput"], () => require("./executeHarnessProviderConnectionReconnect"));
+
+export { ExecuteHarnessRevertSessionCheckpointArgs, ExecuteHarnessRevertSessionCheckpointResult, ExecuteHarnessRevertSessionCheckpointOutputArgs } from "./executeHarnessRevertSessionCheckpoint";
+export const executeHarnessRevertSessionCheckpoint: typeof import("./executeHarnessRevertSessionCheckpoint").executeHarnessRevertSessionCheckpoint = null as any;
+export const executeHarnessRevertSessionCheckpointOutput: typeof import("./executeHarnessRevertSessionCheckpoint").executeHarnessRevertSessionCheckpointOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessRevertSessionCheckpoint","executeHarnessRevertSessionCheckpointOutput"], () => require("./executeHarnessRevertSessionCheckpoint"));
+
+export { ExecuteHarnessSessionForkArgs, ExecuteHarnessSessionForkResult, ExecuteHarnessSessionForkOutputArgs } from "./executeHarnessSessionFork";
+export const executeHarnessSessionFork: typeof import("./executeHarnessSessionFork").executeHarnessSessionFork = null as any;
+export const executeHarnessSessionForkOutput: typeof import("./executeHarnessSessionFork").executeHarnessSessionForkOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionFork","executeHarnessSessionForkOutput"], () => require("./executeHarnessSessionFork"));
+
+export { ExecuteHarnessSessionHitlArgs, ExecuteHarnessSessionHitlResult, ExecuteHarnessSessionHitlOutputArgs } from "./executeHarnessSessionHitl";
+export const executeHarnessSessionHitl: typeof import("./executeHarnessSessionHitl").executeHarnessSessionHitl = null as any;
+export const executeHarnessSessionHitlOutput: typeof import("./executeHarnessSessionHitl").executeHarnessSessionHitlOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionHitl","executeHarnessSessionHitlOutput"], () => require("./executeHarnessSessionHitl"));
+
+export { ExecuteHarnessSessionInArgs, ExecuteHarnessSessionInResult, ExecuteHarnessSessionInOutputArgs } from "./executeHarnessSessionIn";
+export const executeHarnessSessionIn: typeof import("./executeHarnessSessionIn").executeHarnessSessionIn = null as any;
+export const executeHarnessSessionInOutput: typeof import("./executeHarnessSessionIn").executeHarnessSessionInOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionIn","executeHarnessSessionInOutput"], () => require("./executeHarnessSessionIn"));
+
+export { ExecuteHarnessSessionPauseArgs, ExecuteHarnessSessionPauseResult, ExecuteHarnessSessionPauseOutputArgs } from "./executeHarnessSessionPause";
+export const executeHarnessSessionPause: typeof import("./executeHarnessSessionPause").executeHarnessSessionPause = null as any;
+export const executeHarnessSessionPauseOutput: typeof import("./executeHarnessSessionPause").executeHarnessSessionPauseOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionPause","executeHarnessSessionPauseOutput"], () => require("./executeHarnessSessionPause"));
+
+export { ExecuteHarnessSessionResumeArgs, ExecuteHarnessSessionResumeResult, ExecuteHarnessSessionResumeOutputArgs } from "./executeHarnessSessionResume";
+export const executeHarnessSessionResume: typeof import("./executeHarnessSessionResume").executeHarnessSessionResume = null as any;
+export const executeHarnessSessionResumeOutput: typeof import("./executeHarnessSessionResume").executeHarnessSessionResumeOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionResume","executeHarnessSessionResumeOutput"], () => require("./executeHarnessSessionResume"));
+
+export { ExecuteHarnessSessionSandboxExecArgs, ExecuteHarnessSessionSandboxExecResult, ExecuteHarnessSessionSandboxExecOutputArgs } from "./executeHarnessSessionSandboxExec";
+export const executeHarnessSessionSandboxExec: typeof import("./executeHarnessSessionSandboxExec").executeHarnessSessionSandboxExec = null as any;
+export const executeHarnessSessionSandboxExecOutput: typeof import("./executeHarnessSessionSandboxExec").executeHarnessSessionSandboxExecOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionSandboxExec","executeHarnessSessionSandboxExecOutput"], () => require("./executeHarnessSessionSandboxExec"));
+
+export { ExecuteHarnessSessionSandboxExecStdinArgs, ExecuteHarnessSessionSandboxExecStdinResult, ExecuteHarnessSessionSandboxExecStdinOutputArgs } from "./executeHarnessSessionSandboxExecStdin";
+export const executeHarnessSessionSandboxExecStdin: typeof import("./executeHarnessSessionSandboxExecStdin").executeHarnessSessionSandboxExecStdin = null as any;
+export const executeHarnessSessionSandboxExecStdinOutput: typeof import("./executeHarnessSessionSandboxExecStdin").executeHarnessSessionSandboxExecStdinOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionSandboxExecStdin","executeHarnessSessionSandboxExecStdinOutput"], () => require("./executeHarnessSessionSandboxExecStdin"));
+
+export { ExecuteHarnessSessionWorkspacePartUploadUrlArgs, ExecuteHarnessSessionWorkspacePartUploadUrlResult, ExecuteHarnessSessionWorkspacePartUploadUrlOutputArgs } from "./executeHarnessSessionWorkspacePartUploadUrl";
+export const executeHarnessSessionWorkspacePartUploadUrl: typeof import("./executeHarnessSessionWorkspacePartUploadUrl").executeHarnessSessionWorkspacePartUploadUrl = null as any;
+export const executeHarnessSessionWorkspacePartUploadUrlOutput: typeof import("./executeHarnessSessionWorkspacePartUploadUrl").executeHarnessSessionWorkspacePartUploadUrlOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessSessionWorkspacePartUploadUrl","executeHarnessSessionWorkspacePartUploadUrlOutput"], () => require("./executeHarnessSessionWorkspacePartUploadUrl"));
+
+export { ExecuteHarnessTriggerRotateSecretArgs, ExecuteHarnessTriggerRotateSecretResult, ExecuteHarnessTriggerRotateSecretOutputArgs } from "./executeHarnessTriggerRotateSecret";
+export const executeHarnessTriggerRotateSecret: typeof import("./executeHarnessTriggerRotateSecret").executeHarnessTriggerRotateSecret = null as any;
+export const executeHarnessTriggerRotateSecretOutput: typeof import("./executeHarnessTriggerRotateSecret").executeHarnessTriggerRotateSecretOutput = null as any;
+utilities.lazyLoad(exports, ["executeHarnessTriggerRotateSecret","executeHarnessTriggerRotateSecretOutput"], () => require("./executeHarnessTriggerRotateSecret"));
+
 export { GetHarnessCheckpointImageMessageArgs, GetHarnessCheckpointImageMessageResult, GetHarnessCheckpointImageMessageOutputArgs } from "./getHarnessCheckpointImageMessage";
 export const getHarnessCheckpointImageMessage: typeof import("./getHarnessCheckpointImageMessage").getHarnessCheckpointImageMessage = null as any;
 export const getHarnessCheckpointImageMessageOutput: typeof import("./getHarnessCheckpointImageMessage").getHarnessCheckpointImageMessageOutput = null as any;
@@ -97,35 +177,10 @@ export const getHarnessWorkspace: typeof import("./getHarnessWorkspace").getHarn
 export const getHarnessWorkspaceOutput: typeof import("./getHarnessWorkspace").getHarnessWorkspaceOutput = null as any;
 utilities.lazyLoad(exports, ["getHarnessWorkspace","getHarnessWorkspaceOutput"], () => require("./getHarnessWorkspace"));
 
-export { HarnessCancelSessionTurnArgs } from "./harnessCancelSessionTurn";
-export type HarnessCancelSessionTurn = import("./harnessCancelSessionTurn").HarnessCancelSessionTurn;
-export const HarnessCancelSessionTurn: typeof import("./harnessCancelSessionTurn").HarnessCancelSessionTurn = null as any;
-utilities.lazyLoad(exports, ["HarnessCancelSessionTurn"], () => require("./harnessCancelSessionTurn"));
-
-export { HarnessCancelSessionWorkspaceTransferArgs } from "./harnessCancelSessionWorkspaceTransfer";
-export type HarnessCancelSessionWorkspaceTransfer = import("./harnessCancelSessionWorkspaceTransfer").HarnessCancelSessionWorkspaceTransfer;
-export const HarnessCancelSessionWorkspaceTransfer: typeof import("./harnessCancelSessionWorkspaceTransfer").HarnessCancelSessionWorkspaceTransfer = null as any;
-utilities.lazyLoad(exports, ["HarnessCancelSessionWorkspaceTransfer"], () => require("./harnessCancelSessionWorkspaceTransfer"));
-
-export { HarnessCancelTriggerExecutionArgs } from "./harnessCancelTriggerExecution";
-export type HarnessCancelTriggerExecution = import("./harnessCancelTriggerExecution").HarnessCancelTriggerExecution;
-export const HarnessCancelTriggerExecution: typeof import("./harnessCancelTriggerExecution").HarnessCancelTriggerExecution = null as any;
-utilities.lazyLoad(exports, ["HarnessCancelTriggerExecution"], () => require("./harnessCancelTriggerExecution"));
-
-export { HarnessCommitSessionWorkspaceTransferArgs } from "./harnessCommitSessionWorkspaceTransfer";
-export type HarnessCommitSessionWorkspaceTransfer = import("./harnessCommitSessionWorkspaceTransfer").HarnessCommitSessionWorkspaceTransfer;
-export const HarnessCommitSessionWorkspaceTransfer: typeof import("./harnessCommitSessionWorkspaceTransfer").HarnessCommitSessionWorkspaceTransfer = null as any;
-utilities.lazyLoad(exports, ["HarnessCommitSessionWorkspaceTransfer"], () => require("./harnessCommitSessionWorkspaceTransfer"));
-
 export { HarnessConfigArgs } from "./harnessConfig";
 export type HarnessConfig = import("./harnessConfig").HarnessConfig;
 export const HarnessConfig: typeof import("./harnessConfig").HarnessConfig = null as any;
 utilities.lazyLoad(exports, ["HarnessConfig"], () => require("./harnessConfig"));
-
-export { HarnessConfigCloneArgs } from "./harnessConfigClone";
-export type HarnessConfigClone = import("./harnessConfigClone").HarnessConfigClone;
-export const HarnessConfigClone: typeof import("./harnessConfigClone").HarnessConfigClone = null as any;
-utilities.lazyLoad(exports, ["HarnessConfigClone"], () => require("./harnessConfigClone"));
 
 export { HarnessProviderConnectArgs } from "./harnessProviderConnect";
 export type HarnessProviderConnect = import("./harnessProviderConnect").HarnessProviderConnect;
@@ -137,16 +192,6 @@ export type HarnessProviderConnection = import("./harnessProviderConnection").Ha
 export const HarnessProviderConnection: typeof import("./harnessProviderConnection").HarnessProviderConnection = null as any;
 utilities.lazyLoad(exports, ["HarnessProviderConnection"], () => require("./harnessProviderConnection"));
 
-export { HarnessProviderConnectionReconnectArgs } from "./harnessProviderConnectionReconnect";
-export type HarnessProviderConnectionReconnect = import("./harnessProviderConnectionReconnect").HarnessProviderConnectionReconnect;
-export const HarnessProviderConnectionReconnect: typeof import("./harnessProviderConnectionReconnect").HarnessProviderConnectionReconnect = null as any;
-utilities.lazyLoad(exports, ["HarnessProviderConnectionReconnect"], () => require("./harnessProviderConnectionReconnect"));
-
-export { HarnessRevertSessionCheckpointArgs } from "./harnessRevertSessionCheckpoint";
-export type HarnessRevertSessionCheckpoint = import("./harnessRevertSessionCheckpoint").HarnessRevertSessionCheckpoint;
-export const HarnessRevertSessionCheckpoint: typeof import("./harnessRevertSessionCheckpoint").HarnessRevertSessionCheckpoint = null as any;
-utilities.lazyLoad(exports, ["HarnessRevertSessionCheckpoint"], () => require("./harnessRevertSessionCheckpoint"));
-
 export { HarnessSessionArgs } from "./harnessSession";
 export type HarnessSession = import("./harnessSession").HarnessSession;
 export const HarnessSession: typeof import("./harnessSession").HarnessSession = null as any;
@@ -157,50 +202,10 @@ export type HarnessSessionCheckpoint = import("./harnessSessionCheckpoint").Harn
 export const HarnessSessionCheckpoint: typeof import("./harnessSessionCheckpoint").HarnessSessionCheckpoint = null as any;
 utilities.lazyLoad(exports, ["HarnessSessionCheckpoint"], () => require("./harnessSessionCheckpoint"));
 
-export { HarnessSessionForkArgs } from "./harnessSessionFork";
-export type HarnessSessionFork = import("./harnessSessionFork").HarnessSessionFork;
-export const HarnessSessionFork: typeof import("./harnessSessionFork").HarnessSessionFork = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionFork"], () => require("./harnessSessionFork"));
-
-export { HarnessSessionHitlArgs } from "./harnessSessionHitl";
-export type HarnessSessionHitl = import("./harnessSessionHitl").HarnessSessionHitl;
-export const HarnessSessionHitl: typeof import("./harnessSessionHitl").HarnessSessionHitl = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionHitl"], () => require("./harnessSessionHitl"));
-
-export { HarnessSessionInArgs } from "./harnessSessionIn";
-export type HarnessSessionIn = import("./harnessSessionIn").HarnessSessionIn;
-export const HarnessSessionIn: typeof import("./harnessSessionIn").HarnessSessionIn = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionIn"], () => require("./harnessSessionIn"));
-
-export { HarnessSessionPauseArgs } from "./harnessSessionPause";
-export type HarnessSessionPause = import("./harnessSessionPause").HarnessSessionPause;
-export const HarnessSessionPause: typeof import("./harnessSessionPause").HarnessSessionPause = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionPause"], () => require("./harnessSessionPause"));
-
-export { HarnessSessionResumeArgs } from "./harnessSessionResume";
-export type HarnessSessionResume = import("./harnessSessionResume").HarnessSessionResume;
-export const HarnessSessionResume: typeof import("./harnessSessionResume").HarnessSessionResume = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionResume"], () => require("./harnessSessionResume"));
-
-export { HarnessSessionSandboxExecArgs } from "./harnessSessionSandboxExec";
-export type HarnessSessionSandboxExec = import("./harnessSessionSandboxExec").HarnessSessionSandboxExec;
-export const HarnessSessionSandboxExec: typeof import("./harnessSessionSandboxExec").HarnessSessionSandboxExec = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionSandboxExec"], () => require("./harnessSessionSandboxExec"));
-
-export { HarnessSessionSandboxExecStdinArgs } from "./harnessSessionSandboxExecStdin";
-export type HarnessSessionSandboxExecStdin = import("./harnessSessionSandboxExecStdin").HarnessSessionSandboxExecStdin;
-export const HarnessSessionSandboxExecStdin: typeof import("./harnessSessionSandboxExecStdin").HarnessSessionSandboxExecStdin = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionSandboxExecStdin"], () => require("./harnessSessionSandboxExecStdin"));
-
 export { HarnessSessionUpgradeArgs } from "./harnessSessionUpgrade";
 export type HarnessSessionUpgrade = import("./harnessSessionUpgrade").HarnessSessionUpgrade;
 export const HarnessSessionUpgrade: typeof import("./harnessSessionUpgrade").HarnessSessionUpgrade = null as any;
 utilities.lazyLoad(exports, ["HarnessSessionUpgrade"], () => require("./harnessSessionUpgrade"));
-
-export { HarnessSessionWorkspacePartUploadUrlArgs } from "./harnessSessionWorkspacePartUploadUrl";
-export type HarnessSessionWorkspacePartUploadUrl = import("./harnessSessionWorkspacePartUploadUrl").HarnessSessionWorkspacePartUploadUrl;
-export const HarnessSessionWorkspacePartUploadUrl: typeof import("./harnessSessionWorkspacePartUploadUrl").HarnessSessionWorkspacePartUploadUrl = null as any;
-utilities.lazyLoad(exports, ["HarnessSessionWorkspacePartUploadUrl"], () => require("./harnessSessionWorkspacePartUploadUrl"));
 
 export { HarnessSessionWorkspaceTransferArgs } from "./harnessSessionWorkspaceTransfer";
 export type HarnessSessionWorkspaceTransfer = import("./harnessSessionWorkspaceTransfer").HarnessSessionWorkspaceTransfer;
@@ -216,11 +221,6 @@ export { HarnessTriggerArgs } from "./harnessTrigger";
 export type HarnessTrigger = import("./harnessTrigger").HarnessTrigger;
 export const HarnessTrigger: typeof import("./harnessTrigger").HarnessTrigger = null as any;
 utilities.lazyLoad(exports, ["HarnessTrigger"], () => require("./harnessTrigger"));
-
-export { HarnessTriggerRotateSecretArgs } from "./harnessTriggerRotateSecret";
-export type HarnessTriggerRotateSecret = import("./harnessTriggerRotateSecret").HarnessTriggerRotateSecret;
-export const HarnessTriggerRotateSecret: typeof import("./harnessTriggerRotateSecret").HarnessTriggerRotateSecret = null as any;
-utilities.lazyLoad(exports, ["HarnessTriggerRotateSecret"], () => require("./harnessTriggerRotateSecret"));
 
 export { HarnessWorkspaceArgs } from "./harnessWorkspace";
 export type HarnessWorkspace = import("./harnessWorkspace").HarnessWorkspace;
@@ -310,56 +310,24 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "digitalocean-native:harness-runtime/v2:HarnessCancelSessionTurn":
-                return new HarnessCancelSessionTurn(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessCancelSessionWorkspaceTransfer":
-                return new HarnessCancelSessionWorkspaceTransfer(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessCancelTriggerExecution":
-                return new HarnessCancelTriggerExecution(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessCommitSessionWorkspaceTransfer":
-                return new HarnessCommitSessionWorkspaceTransfer(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessConfig":
                 return new HarnessConfig(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessConfigClone":
-                return new HarnessConfigClone(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessProviderConnect":
                 return new HarnessProviderConnect(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessProviderConnection":
                 return new HarnessProviderConnection(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessProviderConnectionReconnect":
-                return new HarnessProviderConnectionReconnect(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessRevertSessionCheckpoint":
-                return new HarnessRevertSessionCheckpoint(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessSession":
                 return new HarnessSession(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessSessionCheckpoint":
                 return new HarnessSessionCheckpoint(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionFork":
-                return new HarnessSessionFork(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionHitl":
-                return new HarnessSessionHitl(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionIn":
-                return new HarnessSessionIn(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionPause":
-                return new HarnessSessionPause(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionResume":
-                return new HarnessSessionResume(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionSandboxExec":
-                return new HarnessSessionSandboxExec(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionSandboxExecStdin":
-                return new HarnessSessionSandboxExecStdin(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessSessionUpgrade":
                 return new HarnessSessionUpgrade(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessSessionWorkspacePartUploadUrl":
-                return new HarnessSessionWorkspacePartUploadUrl(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessSessionWorkspaceTransfer":
                 return new HarnessSessionWorkspaceTransfer(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessTemplate":
                 return new HarnessTemplate(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessTrigger":
                 return new HarnessTrigger(name, <any>undefined, { urn })
-            case "digitalocean-native:harness-runtime/v2:HarnessTriggerRotateSecret":
-                return new HarnessTriggerRotateSecret(name, <any>undefined, { urn })
             case "digitalocean-native:harness-runtime/v2:HarnessWorkspace":
                 return new HarnessWorkspace(name, <any>undefined, { urn })
             default:

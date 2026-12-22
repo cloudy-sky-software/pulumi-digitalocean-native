@@ -73,25 +73,6 @@ class EmbeddingsUsage(dict):
     """
     Token usage for the embeddings request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "promptTokens":
-            suggest = "prompt_tokens"
-        elif key == "totalTokens":
-            suggest = "total_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in EmbeddingsUsage. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        EmbeddingsUsage.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        EmbeddingsUsage.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  prompt_tokens: _builtins.int,
                  total_tokens: _builtins.int):
@@ -126,23 +107,6 @@ class InferenceEmbeddingCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InferenceEmbeddingCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        InferenceEmbeddingCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        InferenceEmbeddingCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """

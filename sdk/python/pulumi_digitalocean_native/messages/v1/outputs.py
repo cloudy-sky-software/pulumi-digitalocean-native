@@ -35,23 +35,6 @@ class InferenceMessageCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InferenceMessageCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        InferenceMessageCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        InferenceMessageCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -229,23 +212,6 @@ class MessagesToolDefinitionParam(dict):
     """
     Tool definition the model may call (`name`, JSON Schema for `input`).
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "inputSchema":
-            suggest = "input_schema"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MessagesToolDefinitionParam. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MessagesToolDefinitionParam.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MessagesToolDefinitionParam.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  input_schema: Mapping[str, Any],
                  name: _builtins.str,
@@ -292,29 +258,6 @@ class MessagesUsage(dict):
     """
     Token usage for a non-streaming `POST /v1/messages` response.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "inputTokens":
-            suggest = "input_tokens"
-        elif key == "outputTokens":
-            suggest = "output_tokens"
-        elif key == "cacheCreationInputTokens":
-            suggest = "cache_creation_input_tokens"
-        elif key == "cacheReadInputTokens":
-            suggest = "cache_read_input_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MessagesUsage. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MessagesUsage.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MessagesUsage.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  input_tokens: _builtins.int,
                  output_tokens: _builtins.int,
@@ -385,23 +328,6 @@ class MetadataProperties(dict):
     """
     Optional request metadata.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "userId":
-            suggest = "user_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MetadataProperties. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MetadataProperties.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MetadataProperties.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  user_id: Optional[_builtins.str] = None):
         """

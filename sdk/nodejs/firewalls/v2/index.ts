@@ -5,15 +5,19 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteFirewallsAssignDropletArgs, ExecuteFirewallsAssignDropletResult, ExecuteFirewallsAssignDropletOutputArgs } from "./executeFirewallsAssignDroplet";
+export const executeFirewallsAssignDroplet: typeof import("./executeFirewallsAssignDroplet").executeFirewallsAssignDroplet = null as any;
+export const executeFirewallsAssignDropletOutput: typeof import("./executeFirewallsAssignDroplet").executeFirewallsAssignDropletOutput = null as any;
+utilities.lazyLoad(exports, ["executeFirewallsAssignDroplet","executeFirewallsAssignDropletOutput"], () => require("./executeFirewallsAssignDroplet"));
+
+export { ExecuteFirewallsDropletArgs } from "./executeFirewallsDroplet";
+export const executeFirewallsDroplet: typeof import("./executeFirewallsDroplet").executeFirewallsDroplet = null as any;
+utilities.lazyLoad(exports, ["executeFirewallsDroplet"], () => require("./executeFirewallsDroplet"));
+
 export { FirewallArgs } from "./firewall";
 export type Firewall = import("./firewall").Firewall;
 export const Firewall: typeof import("./firewall").Firewall = null as any;
 utilities.lazyLoad(exports, ["Firewall"], () => require("./firewall"));
-
-export { FirewallsAssignDropletArgs } from "./firewallsAssignDroplet";
-export type FirewallsAssignDroplet = import("./firewallsAssignDroplet").FirewallsAssignDroplet;
-export const FirewallsAssignDroplet: typeof import("./firewallsAssignDroplet").FirewallsAssignDroplet = null as any;
-utilities.lazyLoad(exports, ["FirewallsAssignDroplet"], () => require("./firewallsAssignDroplet"));
 
 export { FirewallsRuleArgs } from "./firewallsRule";
 export type FirewallsRule = import("./firewallsRule").FirewallsRule;
@@ -45,8 +49,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:firewalls/v2:Firewall":
                 return new Firewall(name, <any>undefined, { urn })
-            case "digitalocean-native:firewalls/v2:FirewallsAssignDroplet":
-                return new FirewallsAssignDroplet(name, <any>undefined, { urn })
             case "digitalocean-native:firewalls/v2:FirewallsRule":
                 return new FirewallsRule(name, <any>undefined, { urn })
             case "digitalocean-native:firewalls/v2:FirewallsTag":

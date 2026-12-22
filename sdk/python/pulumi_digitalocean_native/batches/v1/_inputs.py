@@ -22,18 +22,18 @@ __all__ = [
     'GetInferenceBatchResultsQueryParamsDict',
     'InferenceBatchCreateQueryParamsArgs',
     'InferenceBatchCreateQueryParamsArgsDict',
-    'InferenceBatchFileCreateQueryParamsArgs',
-    'InferenceBatchFileCreateQueryParamsArgsDict',
-    'InferenceBatchFileQueryParamsArgs',
-    'InferenceBatchFileQueryParamsArgsDict',
+    'InferenceBatchFileCreateQueryParams',
+    'InferenceBatchFileCreateQueryParamsDict',
+    'InferenceBatchFileQueryParams',
+    'InferenceBatchFileQueryParamsDict',
     'InferenceBatchQueryParamsArgs',
     'InferenceBatchQueryParamsArgsDict',
     'InferenceBatchReadQueryParamsArgs',
     'InferenceBatchReadQueryParamsArgsDict',
-    'InferenceCancelBatchCreateQueryParamsArgs',
-    'InferenceCancelBatchCreateQueryParamsArgsDict',
-    'InferenceCancelBatchQueryParamsArgs',
-    'InferenceCancelBatchQueryParamsArgsDict',
+    'InferenceCancelBatchCreateQueryParams',
+    'InferenceCancelBatchCreateQueryParamsDict',
+    'InferenceCancelBatchQueryParams',
+    'InferenceCancelBatchQueryParamsDict',
     'ListInferenceBatchesQueryParams',
     'ListInferenceBatchesQueryParamsDict',
 ]
@@ -140,71 +140,71 @@ class InferenceBatchCreateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceBatchFileCreateQueryParamsArgsDict(TypedDict):
+class InferenceBatchFileCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class InferenceBatchFileCreateQueryParamsArgs:
+class InferenceBatchFileCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceBatchFileQueryParamsArgsDict(TypedDict):
+class InferenceBatchFileQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['InferenceBatchFileCreateQueryParamsArgsDict']]]
+    create: NotRequired['InferenceBatchFileCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class InferenceBatchFileQueryParamsArgs:
+class InferenceBatchFileQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['InferenceBatchFileCreateQueryParamsArgs']] = None):
+                 create: Optional['InferenceBatchFileCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['InferenceBatchFileCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'InferenceBatchFileCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['InferenceBatchFileCreateQueryParamsArgs']]:
+    def create(self) -> Optional['InferenceBatchFileCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['InferenceBatchFileCreateQueryParamsArgs']]):
+    def create(self, value: Optional['InferenceBatchFileCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -296,71 +296,71 @@ class InferenceBatchReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceCancelBatchCreateQueryParamsArgsDict(TypedDict):
+class InferenceCancelBatchCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class InferenceCancelBatchCreateQueryParamsArgs:
+class InferenceCancelBatchCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceCancelBatchQueryParamsArgsDict(TypedDict):
+class InferenceCancelBatchQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['InferenceCancelBatchCreateQueryParamsArgsDict']]]
+    create: NotRequired['InferenceCancelBatchCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class InferenceCancelBatchQueryParamsArgs:
+class InferenceCancelBatchQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['InferenceCancelBatchCreateQueryParamsArgs']] = None):
+                 create: Optional['InferenceCancelBatchCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['InferenceCancelBatchCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'InferenceCancelBatchCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['InferenceCancelBatchCreateQueryParamsArgs']]:
+    def create(self) -> Optional['InferenceCancelBatchCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['InferenceCancelBatchCreateQueryParamsArgs']]):
+    def create(self, value: Optional['InferenceCancelBatchCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

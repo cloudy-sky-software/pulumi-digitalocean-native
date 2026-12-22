@@ -7,8 +7,12 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .attach import *
-from .detach import *
+from .execute_attach import *
+from .execute_detach import *
+from .execute_reassign import *
+from .execute_resize import *
+from .execute_snapshot import *
+from .execute_switch_performance_tier import *
 from .get_nf import *
 from .get_nfs_access_point import *
 from .get_nfs_snapshot import *
@@ -17,9 +21,5 @@ from .list_nfs_access_points import *
 from .list_nfs_snapshot import *
 from .nf import *
 from .nfs_access_point import *
-from .reassign import *
-from .resize import *
-from .snapshot import *
-from .switch_performance_tier import *
 from ._inputs import *
 from . import outputs

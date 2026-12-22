@@ -7,8 +7,8 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .gateway_tools_list_search import *
-from .gateway_tools_run import *
+from .execute_gateway_tools_list_search import *
+from .execute_gateway_tools_run import *
 from .list_gateway_tools import *
 from ._inputs import *
 from . import outputs

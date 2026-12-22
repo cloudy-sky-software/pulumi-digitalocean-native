@@ -10,50 +10,50 @@ export type App = import("./app").App;
 export const App: typeof import("./app").App = null as any;
 utilities.lazyLoad(exports, ["App"], () => require("./app"));
 
-export { AppsAssignAlertDestinationArgs } from "./appsAssignAlertDestination";
-export type AppsAssignAlertDestination = import("./appsAssignAlertDestination").AppsAssignAlertDestination;
-export const AppsAssignAlertDestination: typeof import("./appsAssignAlertDestination").AppsAssignAlertDestination = null as any;
-utilities.lazyLoad(exports, ["AppsAssignAlertDestination"], () => require("./appsAssignAlertDestination"));
-
-export { AppsCancelEventArgs } from "./appsCancelEvent";
-export type AppsCancelEvent = import("./appsCancelEvent").AppsCancelEvent;
-export const AppsCancelEvent: typeof import("./appsCancelEvent").AppsCancelEvent = null as any;
-utilities.lazyLoad(exports, ["AppsCancelEvent"], () => require("./appsCancelEvent"));
-
-export { AppsCancelJobInvocationArgs } from "./appsCancelJobInvocation";
-export type AppsCancelJobInvocation = import("./appsCancelJobInvocation").AppsCancelJobInvocation;
-export const AppsCancelJobInvocation: typeof import("./appsCancelJobInvocation").AppsCancelJobInvocation = null as any;
-utilities.lazyLoad(exports, ["AppsCancelJobInvocation"], () => require("./appsCancelJobInvocation"));
-
 export { AppsDeploymentArgs } from "./appsDeployment";
 export type AppsDeployment = import("./appsDeployment").AppsDeployment;
 export const AppsDeployment: typeof import("./appsDeployment").AppsDeployment = null as any;
 utilities.lazyLoad(exports, ["AppsDeployment"], () => require("./appsDeployment"));
 
-export { AppsListMetricsBandwidthDailyArgs } from "./appsListMetricsBandwidthDaily";
-export type AppsListMetricsBandwidthDaily = import("./appsListMetricsBandwidthDaily").AppsListMetricsBandwidthDaily;
-export const AppsListMetricsBandwidthDaily: typeof import("./appsListMetricsBandwidthDaily").AppsListMetricsBandwidthDaily = null as any;
-utilities.lazyLoad(exports, ["AppsListMetricsBandwidthDaily"], () => require("./appsListMetricsBandwidthDaily"));
+export { ExecuteAppsAssignAlertDestinationArgs, ExecuteAppsAssignAlertDestinationResult, ExecuteAppsAssignAlertDestinationOutputArgs } from "./executeAppsAssignAlertDestination";
+export const executeAppsAssignAlertDestination: typeof import("./executeAppsAssignAlertDestination").executeAppsAssignAlertDestination = null as any;
+export const executeAppsAssignAlertDestinationOutput: typeof import("./executeAppsAssignAlertDestination").executeAppsAssignAlertDestinationOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsAssignAlertDestination","executeAppsAssignAlertDestinationOutput"], () => require("./executeAppsAssignAlertDestination"));
 
-export { AppsRestartArgs } from "./appsRestart";
-export type AppsRestart = import("./appsRestart").AppsRestart;
-export const AppsRestart: typeof import("./appsRestart").AppsRestart = null as any;
-utilities.lazyLoad(exports, ["AppsRestart"], () => require("./appsRestart"));
+export { ExecuteAppsCancelEventArgs, ExecuteAppsCancelEventResult, ExecuteAppsCancelEventOutputArgs } from "./executeAppsCancelEvent";
+export const executeAppsCancelEvent: typeof import("./executeAppsCancelEvent").executeAppsCancelEvent = null as any;
+export const executeAppsCancelEventOutput: typeof import("./executeAppsCancelEvent").executeAppsCancelEventOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsCancelEvent","executeAppsCancelEventOutput"], () => require("./executeAppsCancelEvent"));
 
-export { AppsRollbackArgs } from "./appsRollback";
-export type AppsRollback = import("./appsRollback").AppsRollback;
-export const AppsRollback: typeof import("./appsRollback").AppsRollback = null as any;
-utilities.lazyLoad(exports, ["AppsRollback"], () => require("./appsRollback"));
+export { ExecuteAppsCancelJobInvocationArgs, ExecuteAppsCancelJobInvocationResult, ExecuteAppsCancelJobInvocationOutputArgs } from "./executeAppsCancelJobInvocation";
+export const executeAppsCancelJobInvocation: typeof import("./executeAppsCancelJobInvocation").executeAppsCancelJobInvocation = null as any;
+export const executeAppsCancelJobInvocationOutput: typeof import("./executeAppsCancelJobInvocation").executeAppsCancelJobInvocationOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsCancelJobInvocation","executeAppsCancelJobInvocationOutput"], () => require("./executeAppsCancelJobInvocation"));
 
-export { AppsValidateAppSpecArgs } from "./appsValidateAppSpec";
-export type AppsValidateAppSpec = import("./appsValidateAppSpec").AppsValidateAppSpec;
-export const AppsValidateAppSpec: typeof import("./appsValidateAppSpec").AppsValidateAppSpec = null as any;
-utilities.lazyLoad(exports, ["AppsValidateAppSpec"], () => require("./appsValidateAppSpec"));
+export { ExecuteAppsListMetricsBandwidthDailyArgs, ExecuteAppsListMetricsBandwidthDailyResult, ExecuteAppsListMetricsBandwidthDailyOutputArgs } from "./executeAppsListMetricsBandwidthDaily";
+export const executeAppsListMetricsBandwidthDaily: typeof import("./executeAppsListMetricsBandwidthDaily").executeAppsListMetricsBandwidthDaily = null as any;
+export const executeAppsListMetricsBandwidthDailyOutput: typeof import("./executeAppsListMetricsBandwidthDaily").executeAppsListMetricsBandwidthDailyOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsListMetricsBandwidthDaily","executeAppsListMetricsBandwidthDailyOutput"], () => require("./executeAppsListMetricsBandwidthDaily"));
 
-export { AppsValidateRollbackArgs } from "./appsValidateRollback";
-export type AppsValidateRollback = import("./appsValidateRollback").AppsValidateRollback;
-export const AppsValidateRollback: typeof import("./appsValidateRollback").AppsValidateRollback = null as any;
-utilities.lazyLoad(exports, ["AppsValidateRollback"], () => require("./appsValidateRollback"));
+export { ExecuteAppsRestartArgs, ExecuteAppsRestartResult, ExecuteAppsRestartOutputArgs } from "./executeAppsRestart";
+export const executeAppsRestart: typeof import("./executeAppsRestart").executeAppsRestart = null as any;
+export const executeAppsRestartOutput: typeof import("./executeAppsRestart").executeAppsRestartOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsRestart","executeAppsRestartOutput"], () => require("./executeAppsRestart"));
+
+export { ExecuteAppsRollbackArgs, ExecuteAppsRollbackResult, ExecuteAppsRollbackOutputArgs } from "./executeAppsRollback";
+export const executeAppsRollback: typeof import("./executeAppsRollback").executeAppsRollback = null as any;
+export const executeAppsRollbackOutput: typeof import("./executeAppsRollback").executeAppsRollbackOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsRollback","executeAppsRollbackOutput"], () => require("./executeAppsRollback"));
+
+export { ExecuteAppsValidateAppSpecArgs, ExecuteAppsValidateAppSpecResult, ExecuteAppsValidateAppSpecOutputArgs } from "./executeAppsValidateAppSpec";
+export const executeAppsValidateAppSpec: typeof import("./executeAppsValidateAppSpec").executeAppsValidateAppSpec = null as any;
+export const executeAppsValidateAppSpecOutput: typeof import("./executeAppsValidateAppSpec").executeAppsValidateAppSpecOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsValidateAppSpec","executeAppsValidateAppSpecOutput"], () => require("./executeAppsValidateAppSpec"));
+
+export { ExecuteAppsValidateRollbackArgs, ExecuteAppsValidateRollbackResult, ExecuteAppsValidateRollbackOutputArgs } from "./executeAppsValidateRollback";
+export const executeAppsValidateRollback: typeof import("./executeAppsValidateRollback").executeAppsValidateRollback = null as any;
+export const executeAppsValidateRollbackOutput: typeof import("./executeAppsValidateRollback").executeAppsValidateRollbackOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppsValidateRollback","executeAppsValidateRollbackOutput"], () => require("./executeAppsValidateRollback"));
 
 export { GetAppArgs, GetAppResult, GetAppOutputArgs } from "./getApp";
 export const getApp: typeof import("./getApp").getApp = null as any;
@@ -180,24 +180,8 @@ const _module = {
         switch (type) {
             case "digitalocean-native:apps/v2:App":
                 return new App(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsAssignAlertDestination":
-                return new AppsAssignAlertDestination(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsCancelEvent":
-                return new AppsCancelEvent(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsCancelJobInvocation":
-                return new AppsCancelJobInvocation(name, <any>undefined, { urn })
             case "digitalocean-native:apps/v2:AppsDeployment":
                 return new AppsDeployment(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsListMetricsBandwidthDaily":
-                return new AppsListMetricsBandwidthDaily(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsRestart":
-                return new AppsRestart(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsRollback":
-                return new AppsRollback(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsValidateAppSpec":
-                return new AppsValidateAppSpec(name, <any>undefined, { urn })
-            case "digitalocean-native:apps/v2:AppsValidateRollback":
-                return new AppsValidateRollback(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

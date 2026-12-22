@@ -5,6 +5,106 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteSandboxesAgentApprovalArgs, ExecuteSandboxesAgentApprovalResult, ExecuteSandboxesAgentApprovalOutputArgs } from "./executeSandboxesAgentApproval";
+export const executeSandboxesAgentApproval: typeof import("./executeSandboxesAgentApproval").executeSandboxesAgentApproval = null as any;
+export const executeSandboxesAgentApprovalOutput: typeof import("./executeSandboxesAgentApproval").executeSandboxesAgentApprovalOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesAgentApproval","executeSandboxesAgentApprovalOutput"], () => require("./executeSandboxesAgentApproval"));
+
+export { ExecuteSandboxesAgentCancelArgs, ExecuteSandboxesAgentCancelResult, ExecuteSandboxesAgentCancelOutputArgs } from "./executeSandboxesAgentCancel";
+export const executeSandboxesAgentCancel: typeof import("./executeSandboxesAgentCancel").executeSandboxesAgentCancel = null as any;
+export const executeSandboxesAgentCancelOutput: typeof import("./executeSandboxesAgentCancel").executeSandboxesAgentCancelOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesAgentCancel","executeSandboxesAgentCancelOutput"], () => require("./executeSandboxesAgentCancel"));
+
+export { ExecuteSandboxesAgentRunArgs, ExecuteSandboxesAgentRunResult, ExecuteSandboxesAgentRunOutputArgs } from "./executeSandboxesAgentRun";
+export const executeSandboxesAgentRun: typeof import("./executeSandboxesAgentRun").executeSandboxesAgentRun = null as any;
+export const executeSandboxesAgentRunOutput: typeof import("./executeSandboxesAgentRun").executeSandboxesAgentRunOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesAgentRun","executeSandboxesAgentRunOutput"], () => require("./executeSandboxesAgentRun"));
+
+export { ExecuteSandboxesCommandArgs, ExecuteSandboxesCommandResult, ExecuteSandboxesCommandOutputArgs } from "./executeSandboxesCommand";
+export const executeSandboxesCommand: typeof import("./executeSandboxesCommand").executeSandboxesCommand = null as any;
+export const executeSandboxesCommandOutput: typeof import("./executeSandboxesCommand").executeSandboxesCommandOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesCommand","executeSandboxesCommandOutput"], () => require("./executeSandboxesCommand"));
+
+export { ExecuteSandboxesCommandsSignalArgs, ExecuteSandboxesCommandsSignalResult, ExecuteSandboxesCommandsSignalOutputArgs } from "./executeSandboxesCommandsSignal";
+export const executeSandboxesCommandsSignal: typeof import("./executeSandboxesCommandsSignal").executeSandboxesCommandsSignal = null as any;
+export const executeSandboxesCommandsSignalOutput: typeof import("./executeSandboxesCommandsSignal").executeSandboxesCommandsSignalOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesCommandsSignal","executeSandboxesCommandsSignalOutput"], () => require("./executeSandboxesCommandsSignal"));
+
+export { ExecuteSandboxesCommandsStdinArgs, ExecuteSandboxesCommandsStdinResult, ExecuteSandboxesCommandsStdinOutputArgs } from "./executeSandboxesCommandsStdin";
+export const executeSandboxesCommandsStdin: typeof import("./executeSandboxesCommandsStdin").executeSandboxesCommandsStdin = null as any;
+export const executeSandboxesCommandsStdinOutput: typeof import("./executeSandboxesCommandsStdin").executeSandboxesCommandsStdinOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesCommandsStdin","executeSandboxesCommandsStdinOutput"], () => require("./executeSandboxesCommandsStdin"));
+
+export { ExecuteSandboxesExecKillArgs, ExecuteSandboxesExecKillResult, ExecuteSandboxesExecKillOutputArgs } from "./executeSandboxesExecKill";
+export const executeSandboxesExecKill: typeof import("./executeSandboxesExecKill").executeSandboxesExecKill = null as any;
+export const executeSandboxesExecKillOutput: typeof import("./executeSandboxesExecKill").executeSandboxesExecKillOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesExecKill","executeSandboxesExecKillOutput"], () => require("./executeSandboxesExecKill"));
+
+export { ExecuteSandboxesExecResizeArgs, ExecuteSandboxesExecResizeResult, ExecuteSandboxesExecResizeOutputArgs } from "./executeSandboxesExecResize";
+export const executeSandboxesExecResize: typeof import("./executeSandboxesExecResize").executeSandboxesExecResize = null as any;
+export const executeSandboxesExecResizeOutput: typeof import("./executeSandboxesExecResize").executeSandboxesExecResizeOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesExecResize","executeSandboxesExecResizeOutput"], () => require("./executeSandboxesExecResize"));
+
+export { ExecuteSandboxesExecStdinArgs, ExecuteSandboxesExecStdinResult, ExecuteSandboxesExecStdinOutputArgs } from "./executeSandboxesExecStdin";
+export const executeSandboxesExecStdin: typeof import("./executeSandboxesExecStdin").executeSandboxesExecStdin = null as any;
+export const executeSandboxesExecStdinOutput: typeof import("./executeSandboxesExecStdin").executeSandboxesExecStdinOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesExecStdin","executeSandboxesExecStdinOutput"], () => require("./executeSandboxesExecStdin"));
+
+export { ExecuteSandboxesFilesDownloadCancelArgs, ExecuteSandboxesFilesDownloadCancelResult, ExecuteSandboxesFilesDownloadCancelOutputArgs } from "./executeSandboxesFilesDownloadCancel";
+export const executeSandboxesFilesDownloadCancel: typeof import("./executeSandboxesFilesDownloadCancel").executeSandboxesFilesDownloadCancel = null as any;
+export const executeSandboxesFilesDownloadCancelOutput: typeof import("./executeSandboxesFilesDownloadCancel").executeSandboxesFilesDownloadCancelOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesDownloadCancel","executeSandboxesFilesDownloadCancelOutput"], () => require("./executeSandboxesFilesDownloadCancel"));
+
+export { ExecuteSandboxesFilesMakeDirectoryArgs, ExecuteSandboxesFilesMakeDirectoryResult, ExecuteSandboxesFilesMakeDirectoryOutputArgs } from "./executeSandboxesFilesMakeDirectory";
+export const executeSandboxesFilesMakeDirectory: typeof import("./executeSandboxesFilesMakeDirectory").executeSandboxesFilesMakeDirectory = null as any;
+export const executeSandboxesFilesMakeDirectoryOutput: typeof import("./executeSandboxesFilesMakeDirectory").executeSandboxesFilesMakeDirectoryOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesMakeDirectory","executeSandboxesFilesMakeDirectoryOutput"], () => require("./executeSandboxesFilesMakeDirectory"));
+
+export { ExecuteSandboxesFilesMoveArgs, ExecuteSandboxesFilesMoveResult, ExecuteSandboxesFilesMoveOutputArgs } from "./executeSandboxesFilesMove";
+export const executeSandboxesFilesMove: typeof import("./executeSandboxesFilesMove").executeSandboxesFilesMove = null as any;
+export const executeSandboxesFilesMoveOutput: typeof import("./executeSandboxesFilesMove").executeSandboxesFilesMoveOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesMove","executeSandboxesFilesMoveOutput"], () => require("./executeSandboxesFilesMove"));
+
+export { ExecuteSandboxesFilesRemoveArgs, ExecuteSandboxesFilesRemoveResult, ExecuteSandboxesFilesRemoveOutputArgs } from "./executeSandboxesFilesRemove";
+export const executeSandboxesFilesRemove: typeof import("./executeSandboxesFilesRemove").executeSandboxesFilesRemove = null as any;
+export const executeSandboxesFilesRemoveOutput: typeof import("./executeSandboxesFilesRemove").executeSandboxesFilesRemoveOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesRemove","executeSandboxesFilesRemoveOutput"], () => require("./executeSandboxesFilesRemove"));
+
+export { ExecuteSandboxesFilesUploadCancelArgs, ExecuteSandboxesFilesUploadCancelResult, ExecuteSandboxesFilesUploadCancelOutputArgs } from "./executeSandboxesFilesUploadCancel";
+export const executeSandboxesFilesUploadCancel: typeof import("./executeSandboxesFilesUploadCancel").executeSandboxesFilesUploadCancel = null as any;
+export const executeSandboxesFilesUploadCancelOutput: typeof import("./executeSandboxesFilesUploadCancel").executeSandboxesFilesUploadCancelOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesUploadCancel","executeSandboxesFilesUploadCancelOutput"], () => require("./executeSandboxesFilesUploadCancel"));
+
+export { ExecuteSandboxesFilesUploadCommitArgs, ExecuteSandboxesFilesUploadCommitResult, ExecuteSandboxesFilesUploadCommitOutputArgs } from "./executeSandboxesFilesUploadCommit";
+export const executeSandboxesFilesUploadCommit: typeof import("./executeSandboxesFilesUploadCommit").executeSandboxesFilesUploadCommit = null as any;
+export const executeSandboxesFilesUploadCommitOutput: typeof import("./executeSandboxesFilesUploadCommit").executeSandboxesFilesUploadCommitOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesUploadCommit","executeSandboxesFilesUploadCommitOutput"], () => require("./executeSandboxesFilesUploadCommit"));
+
+export { ExecuteSandboxesFilesUploadPartUploadUrlArgs, ExecuteSandboxesFilesUploadPartUploadUrlResult, ExecuteSandboxesFilesUploadPartUploadUrlOutputArgs } from "./executeSandboxesFilesUploadPartUploadUrl";
+export const executeSandboxesFilesUploadPartUploadUrl: typeof import("./executeSandboxesFilesUploadPartUploadUrl").executeSandboxesFilesUploadPartUploadUrl = null as any;
+export const executeSandboxesFilesUploadPartUploadUrlOutput: typeof import("./executeSandboxesFilesUploadPartUploadUrl").executeSandboxesFilesUploadPartUploadUrlOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFilesUploadPartUploadUrl","executeSandboxesFilesUploadPartUploadUrlOutput"], () => require("./executeSandboxesFilesUploadPartUploadUrl"));
+
+export { ExecuteSandboxesForkArgs, ExecuteSandboxesForkResult, ExecuteSandboxesForkOutputArgs } from "./executeSandboxesFork";
+export const executeSandboxesFork: typeof import("./executeSandboxesFork").executeSandboxesFork = null as any;
+export const executeSandboxesForkOutput: typeof import("./executeSandboxesFork").executeSandboxesForkOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesFork","executeSandboxesForkOutput"], () => require("./executeSandboxesFork"));
+
+export { ExecuteSandboxesPauseArgs, ExecuteSandboxesPauseResult, ExecuteSandboxesPauseOutputArgs } from "./executeSandboxesPause";
+export const executeSandboxesPause: typeof import("./executeSandboxesPause").executeSandboxesPause = null as any;
+export const executeSandboxesPauseOutput: typeof import("./executeSandboxesPause").executeSandboxesPauseOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesPause","executeSandboxesPauseOutput"], () => require("./executeSandboxesPause"));
+
+export { ExecuteSandboxesResumeArgs, ExecuteSandboxesResumeResult, ExecuteSandboxesResumeOutputArgs } from "./executeSandboxesResume";
+export const executeSandboxesResume: typeof import("./executeSandboxesResume").executeSandboxesResume = null as any;
+export const executeSandboxesResumeOutput: typeof import("./executeSandboxesResume").executeSandboxesResumeOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesResume","executeSandboxesResumeOutput"], () => require("./executeSandboxesResume"));
+
+export { ExecuteSandboxesRollbackArgs, ExecuteSandboxesRollbackResult, ExecuteSandboxesRollbackOutputArgs } from "./executeSandboxesRollback";
+export const executeSandboxesRollback: typeof import("./executeSandboxesRollback").executeSandboxesRollback = null as any;
+export const executeSandboxesRollbackOutput: typeof import("./executeSandboxesRollback").executeSandboxesRollbackOutput = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesRollback","executeSandboxesRollbackOutput"], () => require("./executeSandboxesRollback"));
+
 export { GetSandboxeArgs, GetSandboxeResult, GetSandboxeOutputArgs } from "./getSandboxe";
 export const getSandboxe: typeof import("./getSandboxe").getSandboxe = null as any;
 export const getSandboxeOutput: typeof import("./getSandboxe").getSandboxeOutput = null as any;
@@ -124,120 +224,20 @@ export type Sandboxe = import("./sandboxe").Sandboxe;
 export const Sandboxe: typeof import("./sandboxe").Sandboxe = null as any;
 utilities.lazyLoad(exports, ["Sandboxe"], () => require("./sandboxe"));
 
-export { SandboxesAgentApprovalArgs } from "./sandboxesAgentApproval";
-export type SandboxesAgentApproval = import("./sandboxesAgentApproval").SandboxesAgentApproval;
-export const SandboxesAgentApproval: typeof import("./sandboxesAgentApproval").SandboxesAgentApproval = null as any;
-utilities.lazyLoad(exports, ["SandboxesAgentApproval"], () => require("./sandboxesAgentApproval"));
-
-export { SandboxesAgentCancelArgs } from "./sandboxesAgentCancel";
-export type SandboxesAgentCancel = import("./sandboxesAgentCancel").SandboxesAgentCancel;
-export const SandboxesAgentCancel: typeof import("./sandboxesAgentCancel").SandboxesAgentCancel = null as any;
-utilities.lazyLoad(exports, ["SandboxesAgentCancel"], () => require("./sandboxesAgentCancel"));
-
-export { SandboxesAgentRunArgs } from "./sandboxesAgentRun";
-export type SandboxesAgentRun = import("./sandboxesAgentRun").SandboxesAgentRun;
-export const SandboxesAgentRun: typeof import("./sandboxesAgentRun").SandboxesAgentRun = null as any;
-utilities.lazyLoad(exports, ["SandboxesAgentRun"], () => require("./sandboxesAgentRun"));
-
-export { SandboxesCommandArgs } from "./sandboxesCommand";
-export type SandboxesCommand = import("./sandboxesCommand").SandboxesCommand;
-export const SandboxesCommand: typeof import("./sandboxesCommand").SandboxesCommand = null as any;
-utilities.lazyLoad(exports, ["SandboxesCommand"], () => require("./sandboxesCommand"));
-
-export { SandboxesCommandsSignalArgs } from "./sandboxesCommandsSignal";
-export type SandboxesCommandsSignal = import("./sandboxesCommandsSignal").SandboxesCommandsSignal;
-export const SandboxesCommandsSignal: typeof import("./sandboxesCommandsSignal").SandboxesCommandsSignal = null as any;
-utilities.lazyLoad(exports, ["SandboxesCommandsSignal"], () => require("./sandboxesCommandsSignal"));
-
-export { SandboxesCommandsStdinArgs } from "./sandboxesCommandsStdin";
-export type SandboxesCommandsStdin = import("./sandboxesCommandsStdin").SandboxesCommandsStdin;
-export const SandboxesCommandsStdin: typeof import("./sandboxesCommandsStdin").SandboxesCommandsStdin = null as any;
-utilities.lazyLoad(exports, ["SandboxesCommandsStdin"], () => require("./sandboxesCommandsStdin"));
-
 export { SandboxesExecArgs } from "./sandboxesExec";
 export type SandboxesExec = import("./sandboxesExec").SandboxesExec;
 export const SandboxesExec: typeof import("./sandboxesExec").SandboxesExec = null as any;
 utilities.lazyLoad(exports, ["SandboxesExec"], () => require("./sandboxesExec"));
-
-export { SandboxesExecKillArgs } from "./sandboxesExecKill";
-export type SandboxesExecKill = import("./sandboxesExecKill").SandboxesExecKill;
-export const SandboxesExecKill: typeof import("./sandboxesExecKill").SandboxesExecKill = null as any;
-utilities.lazyLoad(exports, ["SandboxesExecKill"], () => require("./sandboxesExecKill"));
-
-export { SandboxesExecResizeArgs } from "./sandboxesExecResize";
-export type SandboxesExecResize = import("./sandboxesExecResize").SandboxesExecResize;
-export const SandboxesExecResize: typeof import("./sandboxesExecResize").SandboxesExecResize = null as any;
-utilities.lazyLoad(exports, ["SandboxesExecResize"], () => require("./sandboxesExecResize"));
-
-export { SandboxesExecStdinArgs } from "./sandboxesExecStdin";
-export type SandboxesExecStdin = import("./sandboxesExecStdin").SandboxesExecStdin;
-export const SandboxesExecStdin: typeof import("./sandboxesExecStdin").SandboxesExecStdin = null as any;
-utilities.lazyLoad(exports, ["SandboxesExecStdin"], () => require("./sandboxesExecStdin"));
 
 export { SandboxesFilesDownloadArgs } from "./sandboxesFilesDownload";
 export type SandboxesFilesDownload = import("./sandboxesFilesDownload").SandboxesFilesDownload;
 export const SandboxesFilesDownload: typeof import("./sandboxesFilesDownload").SandboxesFilesDownload = null as any;
 utilities.lazyLoad(exports, ["SandboxesFilesDownload"], () => require("./sandboxesFilesDownload"));
 
-export { SandboxesFilesDownloadCancelArgs } from "./sandboxesFilesDownloadCancel";
-export type SandboxesFilesDownloadCancel = import("./sandboxesFilesDownloadCancel").SandboxesFilesDownloadCancel;
-export const SandboxesFilesDownloadCancel: typeof import("./sandboxesFilesDownloadCancel").SandboxesFilesDownloadCancel = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesDownloadCancel"], () => require("./sandboxesFilesDownloadCancel"));
-
-export { SandboxesFilesMakeDirectoryArgs } from "./sandboxesFilesMakeDirectory";
-export type SandboxesFilesMakeDirectory = import("./sandboxesFilesMakeDirectory").SandboxesFilesMakeDirectory;
-export const SandboxesFilesMakeDirectory: typeof import("./sandboxesFilesMakeDirectory").SandboxesFilesMakeDirectory = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesMakeDirectory"], () => require("./sandboxesFilesMakeDirectory"));
-
-export { SandboxesFilesMoveArgs } from "./sandboxesFilesMove";
-export type SandboxesFilesMove = import("./sandboxesFilesMove").SandboxesFilesMove;
-export const SandboxesFilesMove: typeof import("./sandboxesFilesMove").SandboxesFilesMove = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesMove"], () => require("./sandboxesFilesMove"));
-
-export { SandboxesFilesRemoveArgs } from "./sandboxesFilesRemove";
-export type SandboxesFilesRemove = import("./sandboxesFilesRemove").SandboxesFilesRemove;
-export const SandboxesFilesRemove: typeof import("./sandboxesFilesRemove").SandboxesFilesRemove = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesRemove"], () => require("./sandboxesFilesRemove"));
-
 export { SandboxesFilesUploadArgs } from "./sandboxesFilesUpload";
 export type SandboxesFilesUpload = import("./sandboxesFilesUpload").SandboxesFilesUpload;
 export const SandboxesFilesUpload: typeof import("./sandboxesFilesUpload").SandboxesFilesUpload = null as any;
 utilities.lazyLoad(exports, ["SandboxesFilesUpload"], () => require("./sandboxesFilesUpload"));
-
-export { SandboxesFilesUploadCancelArgs } from "./sandboxesFilesUploadCancel";
-export type SandboxesFilesUploadCancel = import("./sandboxesFilesUploadCancel").SandboxesFilesUploadCancel;
-export const SandboxesFilesUploadCancel: typeof import("./sandboxesFilesUploadCancel").SandboxesFilesUploadCancel = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesUploadCancel"], () => require("./sandboxesFilesUploadCancel"));
-
-export { SandboxesFilesUploadCommitArgs } from "./sandboxesFilesUploadCommit";
-export type SandboxesFilesUploadCommit = import("./sandboxesFilesUploadCommit").SandboxesFilesUploadCommit;
-export const SandboxesFilesUploadCommit: typeof import("./sandboxesFilesUploadCommit").SandboxesFilesUploadCommit = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesUploadCommit"], () => require("./sandboxesFilesUploadCommit"));
-
-export { SandboxesFilesUploadPartUploadUrlArgs } from "./sandboxesFilesUploadPartUploadUrl";
-export type SandboxesFilesUploadPartUploadUrl = import("./sandboxesFilesUploadPartUploadUrl").SandboxesFilesUploadPartUploadUrl;
-export const SandboxesFilesUploadPartUploadUrl: typeof import("./sandboxesFilesUploadPartUploadUrl").SandboxesFilesUploadPartUploadUrl = null as any;
-utilities.lazyLoad(exports, ["SandboxesFilesUploadPartUploadUrl"], () => require("./sandboxesFilesUploadPartUploadUrl"));
-
-export { SandboxesForkArgs } from "./sandboxesFork";
-export type SandboxesFork = import("./sandboxesFork").SandboxesFork;
-export const SandboxesFork: typeof import("./sandboxesFork").SandboxesFork = null as any;
-utilities.lazyLoad(exports, ["SandboxesFork"], () => require("./sandboxesFork"));
-
-export { SandboxesPauseArgs } from "./sandboxesPause";
-export type SandboxesPause = import("./sandboxesPause").SandboxesPause;
-export const SandboxesPause: typeof import("./sandboxesPause").SandboxesPause = null as any;
-utilities.lazyLoad(exports, ["SandboxesPause"], () => require("./sandboxesPause"));
-
-export { SandboxesResumeArgs } from "./sandboxesResume";
-export type SandboxesResume = import("./sandboxesResume").SandboxesResume;
-export const SandboxesResume: typeof import("./sandboxesResume").SandboxesResume = null as any;
-utilities.lazyLoad(exports, ["SandboxesResume"], () => require("./sandboxesResume"));
-
-export { SandboxesRollbackArgs } from "./sandboxesRollback";
-export type SandboxesRollback = import("./sandboxesRollback").SandboxesRollback;
-export const SandboxesRollback: typeof import("./sandboxesRollback").SandboxesRollback = null as any;
-utilities.lazyLoad(exports, ["SandboxesRollback"], () => require("./sandboxesRollback"));
 
 export { SandboxesSnapshotArgs } from "./sandboxesSnapshot";
 export type SandboxesSnapshot = import("./sandboxesSnapshot").SandboxesSnapshot;
@@ -264,52 +264,12 @@ const _module = {
         switch (type) {
             case "digitalocean-native:sandboxes/v2:Sandboxe":
                 return new Sandboxe(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesAgentApproval":
-                return new SandboxesAgentApproval(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesAgentCancel":
-                return new SandboxesAgentCancel(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesAgentRun":
-                return new SandboxesAgentRun(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesCommand":
-                return new SandboxesCommand(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesCommandsSignal":
-                return new SandboxesCommandsSignal(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesCommandsStdin":
-                return new SandboxesCommandsStdin(name, <any>undefined, { urn })
             case "digitalocean-native:sandboxes/v2:SandboxesExec":
                 return new SandboxesExec(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesExecKill":
-                return new SandboxesExecKill(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesExecResize":
-                return new SandboxesExecResize(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesExecStdin":
-                return new SandboxesExecStdin(name, <any>undefined, { urn })
             case "digitalocean-native:sandboxes/v2:SandboxesFilesDownload":
                 return new SandboxesFilesDownload(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesDownloadCancel":
-                return new SandboxesFilesDownloadCancel(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesMakeDirectory":
-                return new SandboxesFilesMakeDirectory(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesMove":
-                return new SandboxesFilesMove(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesRemove":
-                return new SandboxesFilesRemove(name, <any>undefined, { urn })
             case "digitalocean-native:sandboxes/v2:SandboxesFilesUpload":
                 return new SandboxesFilesUpload(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesUploadCancel":
-                return new SandboxesFilesUploadCancel(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesUploadCommit":
-                return new SandboxesFilesUploadCommit(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFilesUploadPartUploadUrl":
-                return new SandboxesFilesUploadPartUploadUrl(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesFork":
-                return new SandboxesFork(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesPause":
-                return new SandboxesPause(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesResume":
-                return new SandboxesResume(name, <any>undefined, { urn })
-            case "digitalocean-native:sandboxes/v2:SandboxesRollback":
-                return new SandboxesRollback(name, <any>undefined, { urn })
             case "digitalocean-native:sandboxes/v2:SandboxesSnapshot":
                 return new SandboxesSnapshot(name, <any>undefined, { urn })
             case "digitalocean-native:sandboxes/v2:SandboxesTemplate":

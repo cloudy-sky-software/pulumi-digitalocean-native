@@ -23,52 +23,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:sandboxes/v2:Sandboxe":
 		r = &Sandboxe{}
-	case "digitalocean-native:sandboxes/v2:SandboxesAgentApproval":
-		r = &SandboxesAgentApproval{}
-	case "digitalocean-native:sandboxes/v2:SandboxesAgentCancel":
-		r = &SandboxesAgentCancel{}
-	case "digitalocean-native:sandboxes/v2:SandboxesAgentRun":
-		r = &SandboxesAgentRun{}
-	case "digitalocean-native:sandboxes/v2:SandboxesCommand":
-		r = &SandboxesCommand{}
-	case "digitalocean-native:sandboxes/v2:SandboxesCommandsSignal":
-		r = &SandboxesCommandsSignal{}
-	case "digitalocean-native:sandboxes/v2:SandboxesCommandsStdin":
-		r = &SandboxesCommandsStdin{}
 	case "digitalocean-native:sandboxes/v2:SandboxesExec":
 		r = &SandboxesExec{}
-	case "digitalocean-native:sandboxes/v2:SandboxesExecKill":
-		r = &SandboxesExecKill{}
-	case "digitalocean-native:sandboxes/v2:SandboxesExecResize":
-		r = &SandboxesExecResize{}
-	case "digitalocean-native:sandboxes/v2:SandboxesExecStdin":
-		r = &SandboxesExecStdin{}
 	case "digitalocean-native:sandboxes/v2:SandboxesFilesDownload":
 		r = &SandboxesFilesDownload{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesDownloadCancel":
-		r = &SandboxesFilesDownloadCancel{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesMakeDirectory":
-		r = &SandboxesFilesMakeDirectory{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesMove":
-		r = &SandboxesFilesMove{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesRemove":
-		r = &SandboxesFilesRemove{}
 	case "digitalocean-native:sandboxes/v2:SandboxesFilesUpload":
 		r = &SandboxesFilesUpload{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesUploadCancel":
-		r = &SandboxesFilesUploadCancel{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesUploadCommit":
-		r = &SandboxesFilesUploadCommit{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFilesUploadPartUploadUrl":
-		r = &SandboxesFilesUploadPartUploadUrl{}
-	case "digitalocean-native:sandboxes/v2:SandboxesFork":
-		r = &SandboxesFork{}
-	case "digitalocean-native:sandboxes/v2:SandboxesPause":
-		r = &SandboxesPause{}
-	case "digitalocean-native:sandboxes/v2:SandboxesResume":
-		r = &SandboxesResume{}
-	case "digitalocean-native:sandboxes/v2:SandboxesRollback":
-		r = &SandboxesRollback{}
 	case "digitalocean-native:sandboxes/v2:SandboxesSnapshot":
 		r = &SandboxesSnapshot{}
 	case "digitalocean-native:sandboxes/v2:SandboxesTemplate":

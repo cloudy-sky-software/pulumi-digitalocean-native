@@ -7,7 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_organizations_team import *
 from .list_organizations_teams import *
-from .organizations_team import *
 from ._inputs import *
 from . import outputs

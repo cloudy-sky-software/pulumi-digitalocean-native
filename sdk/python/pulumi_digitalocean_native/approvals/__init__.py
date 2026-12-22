@@ -7,7 +7,7 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .gateway_approvals_update import *
-from .gateway_session_approvals_update import *
+from .execute_gateway_approvals_update import *
+from .execute_gateway_session_approvals_update import *
 from ._inputs import *
 from . import outputs

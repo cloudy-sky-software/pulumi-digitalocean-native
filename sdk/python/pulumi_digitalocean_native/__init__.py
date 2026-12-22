@@ -220,26 +220,15 @@ _utilities.register(
   "mod": "action-gateway/v2",
   "fqn": "pulumi_digitalocean_native.action_gateway.v2",
   "classes": {
-   "digitalocean-native:action-gateway/v2:ActorLimitsDelete": "ActorLimitsDelete",
-   "digitalocean-native:action-gateway/v2:ActorLimitsUpdate": "ActorLimitsUpdate",
    "digitalocean-native:action-gateway/v2:Connection": "Connection",
-   "digitalocean-native:action-gateway/v2:ConnectionsRestart": "ConnectionsRestart",
-   "digitalocean-native:action-gateway/v2:ConnectionsRunAuthorizationComplete": "ConnectionsRunAuthorizationComplete",
-   "digitalocean-native:action-gateway/v2:ConnectionsRunAuthorizationStart": "ConnectionsRunAuthorizationStart",
    "digitalocean-native:action-gateway/v2:Endpoint": "Endpoint",
    "digitalocean-native:action-gateway/v2:EndpointVersion": "EndpointVersion",
-   "digitalocean-native:action-gateway/v2:EndpointVersionsPromotion": "EndpointVersionsPromotion",
    "digitalocean-native:action-gateway/v2:McpServer": "McpServer",
    "digitalocean-native:action-gateway/v2:McpServersOpenapi": "McpServersOpenapi",
-   "digitalocean-native:action-gateway/v2:McpServersRunResync": "McpServersRunResync",
    "digitalocean-native:action-gateway/v2:McpServersTool": "McpServersTool",
-   "digitalocean-native:action-gateway/v2:OutView": "OutView",
-   "digitalocean-native:action-gateway/v2:OutViewsValidate": "OutViewsValidate",
    "digitalocean-native:action-gateway/v2:ProviderCredential": "ProviderCredential",
    "digitalocean-native:action-gateway/v2:Session": "Session",
-   "digitalocean-native:action-gateway/v2:Toolbelt": "Toolbelt",
-   "digitalocean-native:action-gateway/v2:ToolbeltsDeleteTool": "ToolbeltsDeleteTool",
-   "digitalocean-native:action-gateway/v2:ToolbeltsTool": "ToolbeltsTool"
+   "digitalocean-native:action-gateway/v2:Toolbelt": "Toolbelt"
   }
  },
  {
@@ -252,52 +241,11 @@ _utilities.register(
  },
  {
   "pkg": "digitalocean-native",
-  "mod": "api",
-  "fqn": "pulumi_digitalocean_native.api",
-  "classes": {
-   "digitalocean-native:api:AgentInferenceChatCompletion": "AgentInferenceChatCompletion"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "approvals",
-  "fqn": "pulumi_digitalocean_native.approvals",
-  "classes": {
-   "digitalocean-native:approvals:GatewayApprovalsUpdate": "GatewayApprovalsUpdate",
-   "digitalocean-native:approvals:GatewaySessionApprovalsUpdate": "GatewaySessionApprovalsUpdate"
-  }
- },
- {
-  "pkg": "digitalocean-native",
   "mod": "apps/v2",
   "fqn": "pulumi_digitalocean_native.apps.v2",
   "classes": {
    "digitalocean-native:apps/v2:App": "App",
-   "digitalocean-native:apps/v2:AppsAssignAlertDestination": "AppsAssignAlertDestination",
-   "digitalocean-native:apps/v2:AppsCancelEvent": "AppsCancelEvent",
-   "digitalocean-native:apps/v2:AppsCancelJobInvocation": "AppsCancelJobInvocation",
-   "digitalocean-native:apps/v2:AppsDeployment": "AppsDeployment",
-   "digitalocean-native:apps/v2:AppsListMetricsBandwidthDaily": "AppsListMetricsBandwidthDaily",
-   "digitalocean-native:apps/v2:AppsRestart": "AppsRestart",
-   "digitalocean-native:apps/v2:AppsRollback": "AppsRollback",
-   "digitalocean-native:apps/v2:AppsValidateAppSpec": "AppsValidateAppSpec",
-   "digitalocean-native:apps/v2:AppsValidateRollback": "AppsValidateRollback"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "async-invoke/v1",
-  "fqn": "pulumi_digitalocean_native.async_invoke.v1",
-  "classes": {
-   "digitalocean-native:async-invoke/v1:InferenceAsyncInvoke": "InferenceAsyncInvoke"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "audio/v1",
-  "fqn": "pulumi_digitalocean_native.audio.v1",
-  "classes": {
-   "digitalocean-native:audio/v1:InferenceSpeech": "InferenceSpeech"
+   "digitalocean-native:apps/v2:AppsDeployment": "AppsDeployment"
   }
  },
  {
@@ -305,9 +253,7 @@ _utilities.register(
   "mod": "batches/v1",
   "fqn": "pulumi_digitalocean_native.batches.v1",
   "classes": {
-   "digitalocean-native:batches/v1:InferenceBatch": "InferenceBatch",
-   "digitalocean-native:batches/v1:InferenceBatchFile": "InferenceBatchFile",
-   "digitalocean-native:batches/v1:InferenceCancelBatch": "InferenceCancelBatch"
+   "digitalocean-native:batches/v1:InferenceBatch": "InferenceBatch"
   }
  },
  {
@@ -332,22 +278,6 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.certificates.v2",
   "classes": {
    "digitalocean-native:certificates/v2:Certificate": "Certificate"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "chat/v1",
-  "fqn": "pulumi_digitalocean_native.chat.v1",
-  "classes": {
-   "digitalocean-native:chat/v1:InferenceChatCompletion": "InferenceChatCompletion"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "code",
-  "fqn": "pulumi_digitalocean_native.code",
-  "classes": {
-   "digitalocean-native:code:GatewayCodeRun": "GatewayCodeRun"
   }
  },
  {
@@ -381,7 +311,6 @@ _utilities.register(
    "digitalocean-native:databases/v2:DatabasesMaintenanceWindow": "DatabasesMaintenanceWindow",
    "digitalocean-native:databases/v2:DatabasesMajorVersion": "DatabasesMajorVersion",
    "digitalocean-native:databases/v2:DatabasesOnlineMigration": "DatabasesOnlineMigration",
-   "digitalocean-native:databases/v2:DatabasesReAuth": "DatabasesReAuth",
    "digitalocean-native:databases/v2:DatabasesRegion": "DatabasesRegion",
    "digitalocean-native:databases/v2:DatabasesReplica": "DatabasesReplica",
    "digitalocean-native:databases/v2:DatabasesSqlMode": "DatabasesSqlMode",
@@ -412,31 +341,7 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.droplets.v2",
   "classes": {
    "digitalocean-native:droplets/v2:Autoscalepool": "Autoscalepool",
-   "digitalocean-native:droplets/v2:ChangeBackupPolicy": "ChangeBackupPolicy",
-   "digitalocean-native:droplets/v2:ChangeKernel": "ChangeKernel",
-   "digitalocean-native:droplets/v2:DisableBackups": "DisableBackups",
-   "digitalocean-native:droplets/v2:Droplet": "Droplet",
-   "digitalocean-native:droplets/v2:EnableBackups": "EnableBackups",
-   "digitalocean-native:droplets/v2:EnableIpv6": "EnableIpv6",
-   "digitalocean-native:droplets/v2:PasswordReset": "PasswordReset",
-   "digitalocean-native:droplets/v2:PowerCycle": "PowerCycle",
-   "digitalocean-native:droplets/v2:PowerOff": "PowerOff",
-   "digitalocean-native:droplets/v2:PowerOn": "PowerOn",
-   "digitalocean-native:droplets/v2:Reboot": "Reboot",
-   "digitalocean-native:droplets/v2:Rebuild": "Rebuild",
-   "digitalocean-native:droplets/v2:Rename": "Rename",
-   "digitalocean-native:droplets/v2:Resize": "Resize",
-   "digitalocean-native:droplets/v2:Restore": "Restore",
-   "digitalocean-native:droplets/v2:Shutdown": "Shutdown",
-   "digitalocean-native:droplets/v2:Snapshot": "Snapshot"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "embeddings/v1",
-  "fqn": "pulumi_digitalocean_native.embeddings.v1",
-  "classes": {
-   "digitalocean-native:embeddings/v1:InferenceEmbedding": "InferenceEmbedding"
+   "digitalocean-native:droplets/v2:Droplet": "Droplet"
   }
  },
  {
@@ -445,7 +350,6 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.firewalls.v2",
   "classes": {
    "digitalocean-native:firewalls/v2:Firewall": "Firewall",
-   "digitalocean-native:firewalls/v2:FirewallsAssignDroplet": "FirewallsAssignDroplet",
    "digitalocean-native:firewalls/v2:FirewallsRule": "FirewallsRule",
    "digitalocean-native:firewalls/v2:FirewallsTag": "FirewallsTag"
   }
@@ -455,9 +359,7 @@ _utilities.register(
   "mod": "floating_ips/v2",
   "fqn": "pulumi_digitalocean_native.floating_ips.v2",
   "classes": {
-   "digitalocean-native:floating_ips/v2:Assign": "Assign",
-   "digitalocean-native:floating_ips/v2:FloatingIP": "FloatingIP",
-   "digitalocean-native:floating_ips/v2:Unassign": "Unassign"
+   "digitalocean-native:floating_ips/v2:FloatingIP": "FloatingIP"
   }
  },
  {
@@ -480,34 +382,19 @@ _utilities.register(
    "digitalocean-native:gen-ai/v2:GenaiAgentDeploymentVisibility": "GenaiAgentDeploymentVisibility",
    "digitalocean-native:gen-ai/v2:GenaiAgentsWorkspace": "GenaiAgentsWorkspace",
    "digitalocean-native:gen-ai/v2:GenaiAnthropicApiKey": "GenaiAnthropicApiKey",
-   "digitalocean-native:gen-ai/v2:GenaiAttachAgent": "GenaiAttachAgent",
-   "digitalocean-native:gen-ai/v2:GenaiAttachAgentFunction": "GenaiAttachAgentFunction",
-   "digitalocean-native:gen-ai/v2:GenaiAttachAgentGuardrail": "GenaiAttachAgentGuardrail",
-   "digitalocean-native:gen-ai/v2:GenaiAttachKnowledgeBase": "GenaiAttachKnowledgeBase",
    "digitalocean-native:gen-ai/v2:GenaiCancelIndexingJob": "GenaiCancelIndexingJob",
    "digitalocean-native:gen-ai/v2:GenaiCancelModelEvaluationRun": "GenaiCancelModelEvaluationRun",
    "digitalocean-native:gen-ai/v2:GenaiCustomEvaluationMetric": "GenaiCustomEvaluationMetric",
-   "digitalocean-native:gen-ai/v2:GenaiDataSourceFileUploadPresignedUrl": "GenaiDataSourceFileUploadPresignedUrl",
-   "digitalocean-native:gen-ai/v2:GenaiDuplicateScenario": "GenaiDuplicateScenario",
-   "digitalocean-native:gen-ai/v2:GenaiEvaluationData": "GenaiEvaluationData",
-   "digitalocean-native:gen-ai/v2:GenaiEvaluationDataFileUploadPresignedUrl": "GenaiEvaluationDataFileUploadPresignedUrl",
    "digitalocean-native:gen-ai/v2:GenaiEvaluationTestCase": "GenaiEvaluationTestCase",
-   "digitalocean-native:gen-ai/v2:GenaiGeneratedScenario": "GenaiGeneratedScenario",
-   "digitalocean-native:gen-ai/v2:GenaiImportCustomModel": "GenaiImportCustomModel",
    "digitalocean-native:gen-ai/v2:GenaiIndexingJob": "GenaiIndexingJob",
    "digitalocean-native:gen-ai/v2:GenaiKnowledgeBase": "GenaiKnowledgeBase",
    "digitalocean-native:gen-ai/v2:GenaiKnowledgeBaseDataSource": "GenaiKnowledgeBaseDataSource",
    "digitalocean-native:gen-ai/v2:GenaiModelApiKey": "GenaiModelApiKey",
-   "digitalocean-native:gen-ai/v2:GenaiModelEvalDataUploadPresignedUrl": "GenaiModelEvalDataUploadPresignedUrl",
    "digitalocean-native:gen-ai/v2:GenaiModelEvaluationRun": "GenaiModelEvaluationRun",
    "digitalocean-native:gen-ai/v2:GenaiModelRouter": "GenaiModelRouter",
-   "digitalocean-native:gen-ai/v2:GenaiOauth2DropboxToken": "GenaiOauth2DropboxToken",
    "digitalocean-native:gen-ai/v2:GenaiOpenaiApiKey": "GenaiOpenaiApiKey",
    "digitalocean-native:gen-ai/v2:GenaiRollbackToAgentVersion": "GenaiRollbackToAgentVersion",
-   "digitalocean-native:gen-ai/v2:GenaiRunEvaluationTestCase": "GenaiRunEvaluationTestCase",
    "digitalocean-native:gen-ai/v2:GenaiScenario": "GenaiScenario",
-   "digitalocean-native:gen-ai/v2:GenaiScenarioFromLibrary": "GenaiScenarioFromLibrary",
-   "digitalocean-native:gen-ai/v2:GenaiScenarioUploadPresignedUrl": "GenaiScenarioUploadPresignedUrl",
    "digitalocean-native:gen-ai/v2:GenaiScheduledIndexing": "GenaiScheduledIndexing",
    "digitalocean-native:gen-ai/v2:GenaiSimulationRun": "GenaiSimulationRun",
    "digitalocean-native:gen-ai/v2:GenaiWorkspace": "GenaiWorkspace"
@@ -518,54 +405,16 @@ _utilities.register(
   "mod": "harness-runtime/v2",
   "fqn": "pulumi_digitalocean_native.harness_runtime.v2",
   "classes": {
-   "digitalocean-native:harness-runtime/v2:HarnessCancelSessionTurn": "HarnessCancelSessionTurn",
-   "digitalocean-native:harness-runtime/v2:HarnessCancelSessionWorkspaceTransfer": "HarnessCancelSessionWorkspaceTransfer",
-   "digitalocean-native:harness-runtime/v2:HarnessCancelTriggerExecution": "HarnessCancelTriggerExecution",
-   "digitalocean-native:harness-runtime/v2:HarnessCommitSessionWorkspaceTransfer": "HarnessCommitSessionWorkspaceTransfer",
    "digitalocean-native:harness-runtime/v2:HarnessConfig": "HarnessConfig",
-   "digitalocean-native:harness-runtime/v2:HarnessConfigClone": "HarnessConfigClone",
    "digitalocean-native:harness-runtime/v2:HarnessProviderConnect": "HarnessProviderConnect",
    "digitalocean-native:harness-runtime/v2:HarnessProviderConnection": "HarnessProviderConnection",
-   "digitalocean-native:harness-runtime/v2:HarnessProviderConnectionReconnect": "HarnessProviderConnectionReconnect",
-   "digitalocean-native:harness-runtime/v2:HarnessRevertSessionCheckpoint": "HarnessRevertSessionCheckpoint",
    "digitalocean-native:harness-runtime/v2:HarnessSession": "HarnessSession",
    "digitalocean-native:harness-runtime/v2:HarnessSessionCheckpoint": "HarnessSessionCheckpoint",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionFork": "HarnessSessionFork",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionHitl": "HarnessSessionHitl",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionIn": "HarnessSessionIn",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionPause": "HarnessSessionPause",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionResume": "HarnessSessionResume",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionSandboxExec": "HarnessSessionSandboxExec",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionSandboxExecStdin": "HarnessSessionSandboxExecStdin",
    "digitalocean-native:harness-runtime/v2:HarnessSessionUpgrade": "HarnessSessionUpgrade",
-   "digitalocean-native:harness-runtime/v2:HarnessSessionWorkspacePartUploadUrl": "HarnessSessionWorkspacePartUploadUrl",
    "digitalocean-native:harness-runtime/v2:HarnessSessionWorkspaceTransfer": "HarnessSessionWorkspaceTransfer",
    "digitalocean-native:harness-runtime/v2:HarnessTemplate": "HarnessTemplate",
    "digitalocean-native:harness-runtime/v2:HarnessTrigger": "HarnessTrigger",
-   "digitalocean-native:harness-runtime/v2:HarnessTriggerRotateSecret": "HarnessTriggerRotateSecret",
    "digitalocean-native:harness-runtime/v2:HarnessWorkspace": "HarnessWorkspace"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "images/v1",
-  "fqn": "pulumi_digitalocean_native.images.v1",
-  "classes": {
-   "digitalocean-native:images/v1:InferenceImage": "InferenceImage"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "images/v2",
-  "fqn": "pulumi_digitalocean_native.images.v2",
-  "classes": {
-   "digitalocean-native:images/v2:Convert": "Convert",
-   "digitalocean-native:images/v2:ImagesAccountTransfer": "ImagesAccountTransfer",
-   "digitalocean-native:images/v2:ImagesAccountTransferAccept": "ImagesAccountTransferAccept",
-   "digitalocean-native:images/v2:ImagesAccountTransferCancel": "ImagesAccountTransferCancel",
-   "digitalocean-native:images/v2:ImagesAccountTransferDecline": "ImagesAccountTransferDecline",
-   "digitalocean-native:images/v2:ImagesCustom": "ImagesCustom",
-   "digitalocean-native:images/v2:Transfer": "Transfer"
   }
  },
  {
@@ -575,11 +424,8 @@ _utilities.register(
   "classes": {
    "digitalocean-native:kubernetes/v2:KubernetesCluster": "KubernetesCluster",
    "digitalocean-native:kubernetes/v2:KubernetesNodePool": "KubernetesNodePool",
-   "digitalocean-native:kubernetes/v2:KubernetesRecycleNodePool": "KubernetesRecycleNodePool",
    "digitalocean-native:kubernetes/v2:KubernetesRegistrie": "KubernetesRegistrie",
-   "digitalocean-native:kubernetes/v2:KubernetesRegistry": "KubernetesRegistry",
-   "digitalocean-native:kubernetes/v2:KubernetesRunClusterLint": "KubernetesRunClusterLint",
-   "digitalocean-native:kubernetes/v2:KubernetesUpgradeCluster": "KubernetesUpgradeCluster"
+   "digitalocean-native:kubernetes/v2:KubernetesRegistry": "KubernetesRegistry"
   }
  },
  {
@@ -594,24 +440,13 @@ _utilities.register(
  },
  {
   "pkg": "digitalocean-native",
-  "mod": "messages/v1",
-  "fqn": "pulumi_digitalocean_native.messages.v1",
-  "classes": {
-   "digitalocean-native:messages/v1:InferenceMessage": "InferenceMessage"
-  }
- },
- {
-  "pkg": "digitalocean-native",
   "mod": "microvms/v2",
   "fqn": "pulumi_digitalocean_native.microvms.v2",
   "classes": {
    "digitalocean-native:microvms/v2:Microvm": "Microvm",
    "digitalocean-native:microvms/v2:MicrovmAccessToken": "MicrovmAccessToken",
    "digitalocean-native:microvms/v2:MicrovmCheckpoint": "MicrovmCheckpoint",
-   "digitalocean-native:microvms/v2:MicrovmURL": "MicrovmURL",
-   "digitalocean-native:microvms/v2:MicrovmsPause": "MicrovmsPause",
-   "digitalocean-native:microvms/v2:MicrovmsResume": "MicrovmsResume",
-   "digitalocean-native:microvms/v2:MicrovmsRunCommand": "MicrovmsRunCommand"
+   "digitalocean-native:microvms/v2:MicrovmURL": "MicrovmURL"
   }
  },
  {
@@ -621,8 +456,7 @@ _utilities.register(
   "classes": {
    "digitalocean-native:monitoring/v2:MonitoringAlertPolicy": "MonitoringAlertPolicy",
    "digitalocean-native:monitoring/v2:MonitoringDestination": "MonitoringDestination",
-   "digitalocean-native:monitoring/v2:MonitoringSink": "MonitoringSink",
-   "digitalocean-native:monitoring/v2:MonitoringUpdateDestination": "MonitoringUpdateDestination"
+   "digitalocean-native:monitoring/v2:MonitoringSink": "MonitoringSink"
   }
  },
  {
@@ -630,30 +464,8 @@ _utilities.register(
   "mod": "nfs/v2",
   "fqn": "pulumi_digitalocean_native.nfs.v2",
   "classes": {
-   "digitalocean-native:nfs/v2:Attach": "Attach",
-   "digitalocean-native:nfs/v2:Detach": "Detach",
    "digitalocean-native:nfs/v2:Nf": "Nf",
-   "digitalocean-native:nfs/v2:NfsAccessPoint": "NfsAccessPoint",
-   "digitalocean-native:nfs/v2:Reassign": "Reassign",
-   "digitalocean-native:nfs/v2:Resize": "Resize",
-   "digitalocean-native:nfs/v2:Snapshot": "Snapshot",
-   "digitalocean-native:nfs/v2:SwitchPerformanceTier": "SwitchPerformanceTier"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "one-clicks/v2",
-  "fqn": "pulumi_digitalocean_native.one_clicks.v2",
-  "classes": {
-   "digitalocean-native:one-clicks/v2:OneClicksInstallKubernetes": "OneClicksInstallKubernetes"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "organizations/v2",
-  "fqn": "pulumi_digitalocean_native.organizations.v2",
-  "classes": {
-   "digitalocean-native:organizations/v2:OrganizationsTeam": "OrganizationsTeam"
+   "digitalocean-native:nfs/v2:NfsAccessPoint": "NfsAccessPoint"
   }
  },
  {
@@ -671,8 +483,6 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.projects.v2",
   "classes": {
    "digitalocean-native:projects/v2:Project": "Project",
-   "digitalocean-native:projects/v2:ProjectsAssignResource": "ProjectsAssignResource",
-   "digitalocean-native:projects/v2:ProjectsAssignResourcesDefault": "ProjectsAssignResourcesDefault",
    "digitalocean-native:projects/v2:ProjectsDefault": "ProjectsDefault"
   }
  },
@@ -681,10 +491,7 @@ _utilities.register(
   "mod": "registries/v2",
   "fqn": "pulumi_digitalocean_native.registries.v2",
   "classes": {
-   "digitalocean-native:registries/v2:Registrie": "Registrie",
-   "digitalocean-native:registries/v2:RegistriesRunGarbageCollection": "RegistriesRunGarbageCollection",
-   "digitalocean-native:registries/v2:RegistriesUpdateSubscription": "RegistriesUpdateSubscription",
-   "digitalocean-native:registries/v2:RegistriesValidateName": "RegistriesValidateName"
+   "digitalocean-native:registries/v2:Registrie": "Registrie"
   }
  },
  {
@@ -692,9 +499,7 @@ _utilities.register(
   "mod": "registry/v2",
   "fqn": "pulumi_digitalocean_native.registry.v2",
   "classes": {
-   "digitalocean-native:registry/v2:Registry": "Registry",
-   "digitalocean-native:registry/v2:RegistryUpdateSubscription": "RegistryUpdateSubscription",
-   "digitalocean-native:registry/v2:RegistryValidateName": "RegistryValidateName"
+   "digitalocean-native:registry/v2:Registry": "Registry"
   }
  },
  {
@@ -702,9 +507,7 @@ _utilities.register(
   "mod": "reserved_ips/v2",
   "fqn": "pulumi_digitalocean_native.reserved_ips.v2",
   "classes": {
-   "digitalocean-native:reserved_ips/v2:Assign": "Assign",
-   "digitalocean-native:reserved_ips/v2:ReservedIP": "ReservedIP",
-   "digitalocean-native:reserved_ips/v2:Unassign": "Unassign"
+   "digitalocean-native:reserved_ips/v2:ReservedIP": "ReservedIP"
   }
  },
  {
@@ -712,17 +515,7 @@ _utilities.register(
   "mod": "reserved_ipv6/v2",
   "fqn": "pulumi_digitalocean_native.reserved_ipv6.v2",
   "classes": {
-   "digitalocean-native:reserved_ipv6/v2:Assign": "Assign",
-   "digitalocean-native:reserved_ipv6/v2:ReservedIPv6": "ReservedIPv6",
-   "digitalocean-native:reserved_ipv6/v2:Unassign": "Unassign"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "responses/v1",
-  "fqn": "pulumi_digitalocean_native.responses.v1",
-  "classes": {
-   "digitalocean-native:responses/v1:InferenceResponse": "InferenceResponse"
+   "digitalocean-native:reserved_ipv6/v2:ReservedIPv6": "ReservedIPv6"
   }
  },
  {
@@ -731,29 +524,9 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.sandboxes.v2",
   "classes": {
    "digitalocean-native:sandboxes/v2:Sandboxe": "Sandboxe",
-   "digitalocean-native:sandboxes/v2:SandboxesAgentApproval": "SandboxesAgentApproval",
-   "digitalocean-native:sandboxes/v2:SandboxesAgentCancel": "SandboxesAgentCancel",
-   "digitalocean-native:sandboxes/v2:SandboxesAgentRun": "SandboxesAgentRun",
-   "digitalocean-native:sandboxes/v2:SandboxesCommand": "SandboxesCommand",
-   "digitalocean-native:sandboxes/v2:SandboxesCommandsSignal": "SandboxesCommandsSignal",
-   "digitalocean-native:sandboxes/v2:SandboxesCommandsStdin": "SandboxesCommandsStdin",
    "digitalocean-native:sandboxes/v2:SandboxesExec": "SandboxesExec",
-   "digitalocean-native:sandboxes/v2:SandboxesExecKill": "SandboxesExecKill",
-   "digitalocean-native:sandboxes/v2:SandboxesExecResize": "SandboxesExecResize",
-   "digitalocean-native:sandboxes/v2:SandboxesExecStdin": "SandboxesExecStdin",
    "digitalocean-native:sandboxes/v2:SandboxesFilesDownload": "SandboxesFilesDownload",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesDownloadCancel": "SandboxesFilesDownloadCancel",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesMakeDirectory": "SandboxesFilesMakeDirectory",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesMove": "SandboxesFilesMove",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesRemove": "SandboxesFilesRemove",
    "digitalocean-native:sandboxes/v2:SandboxesFilesUpload": "SandboxesFilesUpload",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesUploadCancel": "SandboxesFilesUploadCancel",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesUploadCommit": "SandboxesFilesUploadCommit",
-   "digitalocean-native:sandboxes/v2:SandboxesFilesUploadPartUploadUrl": "SandboxesFilesUploadPartUploadUrl",
-   "digitalocean-native:sandboxes/v2:SandboxesFork": "SandboxesFork",
-   "digitalocean-native:sandboxes/v2:SandboxesPause": "SandboxesPause",
-   "digitalocean-native:sandboxes/v2:SandboxesResume": "SandboxesResume",
-   "digitalocean-native:sandboxes/v2:SandboxesRollback": "SandboxesRollback",
    "digitalocean-native:sandboxes/v2:SandboxesSnapshot": "SandboxesSnapshot",
    "digitalocean-native:sandboxes/v2:SandboxesTemplate": "SandboxesTemplate",
    "digitalocean-native:sandboxes/v2:SandboxesWorkspace": "SandboxesWorkspace"
@@ -764,9 +537,7 @@ _utilities.register(
   "mod": "security/v2",
   "fqn": "pulumi_digitalocean_native.security.v2",
   "classes": {
-   "digitalocean-native:security/v2:SecurityRestoreSecret": "SecurityRestoreSecret",
    "digitalocean-native:security/v2:SecurityScan": "SecurityScan",
-   "digitalocean-native:security/v2:SecurityScanRule": "SecurityScanRule",
    "digitalocean-native:security/v2:SecuritySecret": "SecuritySecret",
    "digitalocean-native:security/v2:SecuritySettingsPlan": "SecuritySettingsPlan",
    "digitalocean-native:security/v2:SecuritySuppression": "SecuritySuppression"
@@ -791,28 +562,10 @@ _utilities.register(
  },
  {
   "pkg": "digitalocean-native",
-  "mod": "systemone/v1",
-  "fqn": "pulumi_digitalocean_native.systemone.v1",
-  "classes": {
-   "digitalocean-native:systemone/v1:InferenceSystemone": "InferenceSystemone"
-  }
- },
- {
-  "pkg": "digitalocean-native",
   "mod": "tags/v2",
   "fqn": "pulumi_digitalocean_native.tags.v2",
   "classes": {
-   "digitalocean-native:tags/v2:Tag": "Tag",
-   "digitalocean-native:tags/v2:TagsAssignResource": "TagsAssignResource"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "tools",
-  "fqn": "pulumi_digitalocean_native.tools",
-  "classes": {
-   "digitalocean-native:tools:GatewayToolsListSearch": "GatewayToolsListSearch",
-   "digitalocean-native:tools:GatewayToolsRun": "GatewayToolsRun"
+   "digitalocean-native:tags/v2:Tag": "Tag"
   }
  },
  {
@@ -830,8 +583,6 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.vector_databases.v2",
   "classes": {
    "digitalocean-native:vector-databases/v2:VectorDatabase": "VectorDatabase",
-   "digitalocean-native:vector-databases/v2:VectorDatabasesResize": "VectorDatabasesResize",
-   "digitalocean-native:vector-databases/v2:VectorDatabasesRestoreBackup": "VectorDatabasesRestoreBackup",
    "digitalocean-native:vector-databases/v2:VectorDatabasesTag": "VectorDatabasesTag"
   }
  },
@@ -841,19 +592,6 @@ _utilities.register(
   "fqn": "pulumi_digitalocean_native.videos.v1",
   "classes": {
    "digitalocean-native:videos/v1:InferenceVideo": "InferenceVideo"
-  }
- },
- {
-  "pkg": "digitalocean-native",
-  "mod": "volumes/v2",
-  "fqn": "pulumi_digitalocean_native.volumes.v2",
-  "classes": {
-   "digitalocean-native:volumes/v2:Attach": "Attach",
-   "digitalocean-native:volumes/v2:Detach": "Detach",
-   "digitalocean-native:volumes/v2:Ext4": "Ext4",
-   "digitalocean-native:volumes/v2:Resize": "Resize",
-   "digitalocean-native:volumes/v2:VolumeSnapshot": "VolumeSnapshot",
-   "digitalocean-native:volumes/v2:Xfs": "Xfs"
   }
  },
  {

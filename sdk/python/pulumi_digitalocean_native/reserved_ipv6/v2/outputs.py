@@ -50,31 +50,6 @@ __all__ = [
 
 @pulumi.output_type
 class AssignAction(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "completedAt":
-            suggest = "completed_at"
-        elif key == "regionSlug":
-            suggest = "region_slug"
-        elif key == "resourceId":
-            suggest = "resource_id"
-        elif key == "resourceType":
-            suggest = "resource_type"
-        elif key == "startedAt":
-            suggest = "started_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AssignAction. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AssignAction.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AssignAction.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
@@ -191,23 +166,6 @@ class AssignCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AssignCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AssignCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AssignCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1701,31 +1659,6 @@ class Size(dict):
 
 @pulumi.output_type
 class UnassignAction(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "completedAt":
-            suggest = "completed_at"
-        elif key == "regionSlug":
-            suggest = "region_slug"
-        elif key == "resourceId":
-            suggest = "resource_id"
-        elif key == "resourceType":
-            suggest = "resource_type"
-        elif key == "startedAt":
-            suggest = "started_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in UnassignAction. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        UnassignAction.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        UnassignAction.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
@@ -1842,23 +1775,6 @@ class UnassignCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in UnassignCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        UnassignCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        UnassignCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """

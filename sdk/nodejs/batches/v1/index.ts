@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteInferenceBatchFileArgs, ExecuteInferenceBatchFileResult, ExecuteInferenceBatchFileOutputArgs } from "./executeInferenceBatchFile";
+export const executeInferenceBatchFile: typeof import("./executeInferenceBatchFile").executeInferenceBatchFile = null as any;
+export const executeInferenceBatchFileOutput: typeof import("./executeInferenceBatchFile").executeInferenceBatchFileOutput = null as any;
+utilities.lazyLoad(exports, ["executeInferenceBatchFile","executeInferenceBatchFileOutput"], () => require("./executeInferenceBatchFile"));
+
+export { ExecuteInferenceCancelBatchArgs, ExecuteInferenceCancelBatchResult, ExecuteInferenceCancelBatchOutputArgs } from "./executeInferenceCancelBatch";
+export const executeInferenceCancelBatch: typeof import("./executeInferenceCancelBatch").executeInferenceCancelBatch = null as any;
+export const executeInferenceCancelBatchOutput: typeof import("./executeInferenceCancelBatch").executeInferenceCancelBatchOutput = null as any;
+utilities.lazyLoad(exports, ["executeInferenceCancelBatch","executeInferenceCancelBatchOutput"], () => require("./executeInferenceCancelBatch"));
+
 export { GetInferenceBatchArgs, GetInferenceBatchResult, GetInferenceBatchOutputArgs } from "./getInferenceBatch";
 export const getInferenceBatch: typeof import("./getInferenceBatch").getInferenceBatch = null as any;
 export const getInferenceBatchOutput: typeof import("./getInferenceBatch").getInferenceBatchOutput = null as any;
@@ -19,16 +29,6 @@ export { InferenceBatchArgs } from "./inferenceBatch";
 export type InferenceBatch = import("./inferenceBatch").InferenceBatch;
 export const InferenceBatch: typeof import("./inferenceBatch").InferenceBatch = null as any;
 utilities.lazyLoad(exports, ["InferenceBatch"], () => require("./inferenceBatch"));
-
-export { InferenceBatchFileArgs } from "./inferenceBatchFile";
-export type InferenceBatchFile = import("./inferenceBatchFile").InferenceBatchFile;
-export const InferenceBatchFile: typeof import("./inferenceBatchFile").InferenceBatchFile = null as any;
-utilities.lazyLoad(exports, ["InferenceBatchFile"], () => require("./inferenceBatchFile"));
-
-export { InferenceCancelBatchArgs } from "./inferenceCancelBatch";
-export type InferenceCancelBatch = import("./inferenceCancelBatch").InferenceCancelBatch;
-export const InferenceCancelBatch: typeof import("./inferenceCancelBatch").InferenceCancelBatch = null as any;
-utilities.lazyLoad(exports, ["InferenceCancelBatch"], () => require("./inferenceCancelBatch"));
 
 export { ListInferenceBatchesArgs, ListInferenceBatchesResult, ListInferenceBatchesOutputArgs } from "./listInferenceBatches";
 export const listInferenceBatches: typeof import("./listInferenceBatches").listInferenceBatches = null as any;
@@ -45,10 +45,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:batches/v1:InferenceBatch":
                 return new InferenceBatch(name, <any>undefined, { urn })
-            case "digitalocean-native:batches/v1:InferenceBatchFile":
-                return new InferenceBatchFile(name, <any>undefined, { urn })
-            case "digitalocean-native:batches/v1:InferenceCancelBatch":
-                return new InferenceCancelBatch(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

@@ -7,9 +7,10 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_tags_assign_resource import *
+from .execute_tags_unassign_resource import *
 from .get_tag import *
 from .list_tags import *
 from .tag import *
-from .tags_assign_resource import *
 from ._inputs import *
 from . import outputs

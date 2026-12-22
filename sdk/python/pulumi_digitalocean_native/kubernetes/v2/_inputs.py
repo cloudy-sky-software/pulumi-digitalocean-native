@@ -68,10 +68,10 @@ __all__ = [
     'KubernetesNodePoolReadQueryParamsArgsDict',
     'KubernetesNodePoolTaintArgs',
     'KubernetesNodePoolTaintArgsDict',
-    'KubernetesRecycleNodePoolCreateQueryParamsArgs',
-    'KubernetesRecycleNodePoolCreateQueryParamsArgsDict',
-    'KubernetesRecycleNodePoolQueryParamsArgs',
-    'KubernetesRecycleNodePoolQueryParamsArgsDict',
+    'KubernetesRecycleNodePoolCreateQueryParams',
+    'KubernetesRecycleNodePoolCreateQueryParamsDict',
+    'KubernetesRecycleNodePoolQueryParams',
+    'KubernetesRecycleNodePoolQueryParamsDict',
     'KubernetesRegistrieCreateQueryParamsArgs',
     'KubernetesRegistrieCreateQueryParamsArgsDict',
     'KubernetesRegistrieDeleteQueryParamsArgs',
@@ -84,14 +84,14 @@ __all__ = [
     'KubernetesRegistryDeleteQueryParamsArgsDict',
     'KubernetesRegistryQueryParamsArgs',
     'KubernetesRegistryQueryParamsArgsDict',
-    'KubernetesRunClusterLintCreateQueryParamsArgs',
-    'KubernetesRunClusterLintCreateQueryParamsArgsDict',
-    'KubernetesRunClusterLintQueryParamsArgs',
-    'KubernetesRunClusterLintQueryParamsArgsDict',
-    'KubernetesUpgradeClusterCreateQueryParamsArgs',
-    'KubernetesUpgradeClusterCreateQueryParamsArgsDict',
-    'KubernetesUpgradeClusterQueryParamsArgs',
-    'KubernetesUpgradeClusterQueryParamsArgsDict',
+    'KubernetesRunClusterLintCreateQueryParams',
+    'KubernetesRunClusterLintCreateQueryParamsDict',
+    'KubernetesRunClusterLintQueryParams',
+    'KubernetesRunClusterLintQueryParamsDict',
+    'KubernetesUpgradeClusterCreateQueryParams',
+    'KubernetesUpgradeClusterCreateQueryParamsDict',
+    'KubernetesUpgradeClusterQueryParams',
+    'KubernetesUpgradeClusterQueryParamsDict',
     'ListKubernetesAssociatedResourcesQueryParams',
     'ListKubernetesAssociatedResourcesQueryParamsDict',
     'ListKubernetesClustersQueryParams',
@@ -1545,71 +1545,71 @@ class KubernetesNodePoolTaintArgs:
         pulumi.set(self, "value", value)
 
 
-class KubernetesRecycleNodePoolCreateQueryParamsArgsDict(TypedDict):
+class KubernetesRecycleNodePoolCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class KubernetesRecycleNodePoolCreateQueryParamsArgs:
+class KubernetesRecycleNodePoolCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class KubernetesRecycleNodePoolQueryParamsArgsDict(TypedDict):
+class KubernetesRecycleNodePoolQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['KubernetesRecycleNodePoolCreateQueryParamsArgsDict']]]
+    create: NotRequired['KubernetesRecycleNodePoolCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class KubernetesRecycleNodePoolQueryParamsArgs:
+class KubernetesRecycleNodePoolQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['KubernetesRecycleNodePoolCreateQueryParamsArgs']] = None):
+                 create: Optional['KubernetesRecycleNodePoolCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['KubernetesRecycleNodePoolCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'KubernetesRecycleNodePoolCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['KubernetesRecycleNodePoolCreateQueryParamsArgs']]:
+    def create(self) -> Optional['KubernetesRecycleNodePoolCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['KubernetesRecycleNodePoolCreateQueryParamsArgs']]):
+    def create(self, value: Optional['KubernetesRecycleNodePoolCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -1857,139 +1857,139 @@ class KubernetesRegistryQueryParamsArgs:
         pulumi.set(self, "delete", value)
 
 
-class KubernetesRunClusterLintCreateQueryParamsArgsDict(TypedDict):
+class KubernetesRunClusterLintCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class KubernetesRunClusterLintCreateQueryParamsArgs:
+class KubernetesRunClusterLintCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class KubernetesRunClusterLintQueryParamsArgsDict(TypedDict):
+class KubernetesRunClusterLintQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['KubernetesRunClusterLintCreateQueryParamsArgsDict']]]
+    create: NotRequired['KubernetesRunClusterLintCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class KubernetesRunClusterLintQueryParamsArgs:
+class KubernetesRunClusterLintQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['KubernetesRunClusterLintCreateQueryParamsArgs']] = None):
+                 create: Optional['KubernetesRunClusterLintCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['KubernetesRunClusterLintCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'KubernetesRunClusterLintCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['KubernetesRunClusterLintCreateQueryParamsArgs']]:
+    def create(self) -> Optional['KubernetesRunClusterLintCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['KubernetesRunClusterLintCreateQueryParamsArgs']]):
+    def create(self, value: Optional['KubernetesRunClusterLintCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class KubernetesUpgradeClusterCreateQueryParamsArgsDict(TypedDict):
+class KubernetesUpgradeClusterCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class KubernetesUpgradeClusterCreateQueryParamsArgs:
+class KubernetesUpgradeClusterCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class KubernetesUpgradeClusterQueryParamsArgsDict(TypedDict):
+class KubernetesUpgradeClusterQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['KubernetesUpgradeClusterCreateQueryParamsArgsDict']]]
+    create: NotRequired['KubernetesUpgradeClusterCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class KubernetesUpgradeClusterQueryParamsArgs:
+class KubernetesUpgradeClusterQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['KubernetesUpgradeClusterCreateQueryParamsArgs']] = None):
+                 create: Optional['KubernetesUpgradeClusterCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['KubernetesUpgradeClusterCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'KubernetesUpgradeClusterCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['KubernetesUpgradeClusterCreateQueryParamsArgs']]:
+    def create(self) -> Optional['KubernetesUpgradeClusterCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['KubernetesUpgradeClusterCreateQueryParamsArgs']]):
+    def create(self, value: Optional['KubernetesUpgradeClusterCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

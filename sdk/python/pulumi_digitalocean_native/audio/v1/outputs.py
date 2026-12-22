@@ -26,23 +26,6 @@ class InferenceSpeechCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InferenceSpeechCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        InferenceSpeechCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        InferenceSpeechCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -91,23 +74,6 @@ class SpeechAudioItem(dict):
     """
     A single audio payload in a JSON speech response envelope.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "b64Json":
-            suggest = "b64_json"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SpeechAudioItem. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SpeechAudioItem.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SpeechAudioItem.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  b64_json: _builtins.str):
         """

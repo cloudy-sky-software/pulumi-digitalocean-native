@@ -27,8 +27,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MonitoringDestination{}
 	case "digitalocean-native:monitoring/v2:MonitoringSink":
 		r = &MonitoringSink{}
-	case "digitalocean-native:monitoring/v2:MonitoringUpdateDestination":
-		r = &MonitoringUpdateDestination{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

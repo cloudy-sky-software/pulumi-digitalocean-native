@@ -7,6 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_monitoring_update_destination import *
 from .get_monitoring_alert_policy import *
 from .get_monitoring_app_cpu_percentage_metric import *
 from .get_monitoring_app_memory_percentage_metric import *
@@ -74,6 +75,5 @@ from .list_monitoring_sinks import *
 from .monitoring_alert_policy import *
 from .monitoring_destination import *
 from .monitoring_sink import *
-from .monitoring_update_destination import *
 from ._inputs import *
 from . import outputs

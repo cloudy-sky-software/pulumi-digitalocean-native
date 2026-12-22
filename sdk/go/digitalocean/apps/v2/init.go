@@ -23,24 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:apps/v2:App":
 		r = &App{}
-	case "digitalocean-native:apps/v2:AppsAssignAlertDestination":
-		r = &AppsAssignAlertDestination{}
-	case "digitalocean-native:apps/v2:AppsCancelEvent":
-		r = &AppsCancelEvent{}
-	case "digitalocean-native:apps/v2:AppsCancelJobInvocation":
-		r = &AppsCancelJobInvocation{}
 	case "digitalocean-native:apps/v2:AppsDeployment":
 		r = &AppsDeployment{}
-	case "digitalocean-native:apps/v2:AppsListMetricsBandwidthDaily":
-		r = &AppsListMetricsBandwidthDaily{}
-	case "digitalocean-native:apps/v2:AppsRestart":
-		r = &AppsRestart{}
-	case "digitalocean-native:apps/v2:AppsRollback":
-		r = &AppsRollback{}
-	case "digitalocean-native:apps/v2:AppsValidateAppSpec":
-		r = &AppsValidateAppSpec{}
-	case "digitalocean-native:apps/v2:AppsValidateRollback":
-		r = &AppsValidateRollback{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

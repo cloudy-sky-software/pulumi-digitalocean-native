@@ -188,10 +188,10 @@ __all__ = [
     'DatabasesOnlineMigrationPutQueryParamsArgsDict',
     'DatabasesOnlineMigrationQueryParamsArgs',
     'DatabasesOnlineMigrationQueryParamsArgsDict',
-    'DatabasesReAuthCreateQueryParamsArgs',
-    'DatabasesReAuthCreateQueryParamsArgsDict',
-    'DatabasesReAuthQueryParamsArgs',
-    'DatabasesReAuthQueryParamsArgsDict',
+    'DatabasesReAuthCreateQueryParams',
+    'DatabasesReAuthCreateQueryParamsDict',
+    'DatabasesReAuthQueryParams',
+    'DatabasesReAuthQueryParamsDict',
     'DatabasesRegionCreateQueryParamsArgs',
     'DatabasesRegionCreateQueryParamsArgsDict',
     'DatabasesRegionPutQueryParamsArgs',
@@ -298,6 +298,8 @@ __all__ = [
     'ListDatabasesReplicasQueryParamsDict',
     'ListDatabasesUsersQueryParams',
     'ListDatabasesUsersQueryParamsDict',
+    'MysqlSettings',
+    'MysqlSettingsDict',
     'MysqlSettingsArgs',
     'MysqlSettingsArgsDict',
     'OpensearchLogsinkArgs',
@@ -5171,71 +5173,71 @@ class DatabasesOnlineMigrationQueryParamsArgs:
         pulumi.set(self, "put", value)
 
 
-class DatabasesReAuthCreateQueryParamsArgsDict(TypedDict):
+class DatabasesReAuthCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class DatabasesReAuthCreateQueryParamsArgs:
+class DatabasesReAuthCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class DatabasesReAuthQueryParamsArgsDict(TypedDict):
+class DatabasesReAuthQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['DatabasesReAuthCreateQueryParamsArgsDict']]]
+    create: NotRequired['DatabasesReAuthCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class DatabasesReAuthQueryParamsArgs:
+class DatabasesReAuthQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['DatabasesReAuthCreateQueryParamsArgs']] = None):
+                 create: Optional['DatabasesReAuthCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['DatabasesReAuthCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'DatabasesReAuthCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['DatabasesReAuthCreateQueryParamsArgs']]:
+    def create(self) -> Optional['DatabasesReAuthCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['DatabasesReAuthCreateQueryParamsArgs']]):
+    def create(self, value: Optional['DatabasesReAuthCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -7839,6 +7841,46 @@ class ListDatabasesUsersQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+
+class MysqlSettingsDict(TypedDict):
+    auth_plugin: 'MysqlSettingsAuthPlugin'
+    """
+    A string specifying the authentication method to be used for connections
+    to the MySQL user account. The valid values are `mysql_native_password`
+    or `caching_sha2_password`. If excluded when creating a new user, the
+    default for the version of MySQL in use will be used. As of MySQL 8.0, the
+    default is `caching_sha2_password`.
+    """
+
+@pulumi.input_type
+class MysqlSettings:
+    def __init__(__self__, *,
+                 auth_plugin: 'MysqlSettingsAuthPlugin'):
+        """
+        :param 'MysqlSettingsAuthPlugin' auth_plugin: A string specifying the authentication method to be used for connections
+               to the MySQL user account. The valid values are `mysql_native_password`
+               or `caching_sha2_password`. If excluded when creating a new user, the
+               default for the version of MySQL in use will be used. As of MySQL 8.0, the
+               default is `caching_sha2_password`.
+        """
+        pulumi.set(__self__, "auth_plugin", auth_plugin)
+
+    @_builtins.property
+    @pulumi.getter(name="authPlugin")
+    def auth_plugin(self) -> 'MysqlSettingsAuthPlugin':
+        """
+        A string specifying the authentication method to be used for connections
+        to the MySQL user account. The valid values are `mysql_native_password`
+        or `caching_sha2_password`. If excluded when creating a new user, the
+        default for the version of MySQL in use will be used. As of MySQL 8.0, the
+        default is `caching_sha2_password`.
+        """
+        return pulumi.get(self, "auth_plugin")
+
+    @auth_plugin.setter
+    def auth_plugin(self, value: 'MysqlSettingsAuthPlugin'):
+        pulumi.set(self, "auth_plugin", value)
 
 
 class MysqlSettingsArgsDict(TypedDict):

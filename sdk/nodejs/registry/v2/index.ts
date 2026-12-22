@@ -5,6 +5,28 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteRegistryGarbageCollectionArgs } from "./executeRegistryGarbageCollection";
+export const executeRegistryGarbageCollection: typeof import("./executeRegistryGarbageCollection").executeRegistryGarbageCollection = null as any;
+utilities.lazyLoad(exports, ["executeRegistryGarbageCollection"], () => require("./executeRegistryGarbageCollection"));
+
+export { ExecuteRegistryRepositoryManifestArgs } from "./executeRegistryRepositoryManifest";
+export const executeRegistryRepositoryManifest: typeof import("./executeRegistryRepositoryManifest").executeRegistryRepositoryManifest = null as any;
+utilities.lazyLoad(exports, ["executeRegistryRepositoryManifest"], () => require("./executeRegistryRepositoryManifest"));
+
+export { ExecuteRegistryRepositoryTagArgs } from "./executeRegistryRepositoryTag";
+export const executeRegistryRepositoryTag: typeof import("./executeRegistryRepositoryTag").executeRegistryRepositoryTag = null as any;
+utilities.lazyLoad(exports, ["executeRegistryRepositoryTag"], () => require("./executeRegistryRepositoryTag"));
+
+export { ExecuteRegistryUpdateSubscriptionArgs, ExecuteRegistryUpdateSubscriptionResult, ExecuteRegistryUpdateSubscriptionOutputArgs } from "./executeRegistryUpdateSubscription";
+export const executeRegistryUpdateSubscription: typeof import("./executeRegistryUpdateSubscription").executeRegistryUpdateSubscription = null as any;
+export const executeRegistryUpdateSubscriptionOutput: typeof import("./executeRegistryUpdateSubscription").executeRegistryUpdateSubscriptionOutput = null as any;
+utilities.lazyLoad(exports, ["executeRegistryUpdateSubscription","executeRegistryUpdateSubscriptionOutput"], () => require("./executeRegistryUpdateSubscription"));
+
+export { ExecuteRegistryValidateNameArgs, ExecuteRegistryValidateNameResult, ExecuteRegistryValidateNameOutputArgs } from "./executeRegistryValidateName";
+export const executeRegistryValidateName: typeof import("./executeRegistryValidateName").executeRegistryValidateName = null as any;
+export const executeRegistryValidateNameOutput: typeof import("./executeRegistryValidateName").executeRegistryValidateNameOutput = null as any;
+utilities.lazyLoad(exports, ["executeRegistryValidateName","executeRegistryValidateNameOutput"], () => require("./executeRegistryValidateName"));
+
 export { GetRegistryArgs, GetRegistryResult, GetRegistryOutputArgs } from "./getRegistry";
 export const getRegistry: typeof import("./getRegistry").getRegistry = null as any;
 export const getRegistryOutput: typeof import("./getRegistry").getRegistryOutput = null as any;
@@ -55,16 +77,6 @@ export type Registry = import("./registry").Registry;
 export const Registry: typeof import("./registry").Registry = null as any;
 utilities.lazyLoad(exports, ["Registry"], () => require("./registry"));
 
-export { RegistryUpdateSubscriptionArgs } from "./registryUpdateSubscription";
-export type RegistryUpdateSubscription = import("./registryUpdateSubscription").RegistryUpdateSubscription;
-export const RegistryUpdateSubscription: typeof import("./registryUpdateSubscription").RegistryUpdateSubscription = null as any;
-utilities.lazyLoad(exports, ["RegistryUpdateSubscription"], () => require("./registryUpdateSubscription"));
-
-export { RegistryValidateNameArgs } from "./registryValidateName";
-export type RegistryValidateName = import("./registryValidateName").RegistryValidateName;
-export const RegistryValidateName: typeof import("./registryValidateName").RegistryValidateName = null as any;
-utilities.lazyLoad(exports, ["RegistryValidateName"], () => require("./registryValidateName"));
-
 
 // Export enums:
 export * from "../../types/enums/registry/v2";
@@ -75,10 +87,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:registry/v2:Registry":
                 return new Registry(name, <any>undefined, { urn })
-            case "digitalocean-native:registry/v2:RegistryUpdateSubscription":
-                return new RegistryUpdateSubscription(name, <any>undefined, { urn })
-            case "digitalocean-native:registry/v2:RegistryValidateName":
-                return new RegistryValidateName(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

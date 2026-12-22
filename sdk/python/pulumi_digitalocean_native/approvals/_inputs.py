@@ -16,149 +16,149 @@ from .. import _utilities
 from ._enums import *
 
 __all__ = [
-    'GatewayApprovalsUpdateCreateQueryParamsArgs',
-    'GatewayApprovalsUpdateCreateQueryParamsArgsDict',
-    'GatewayApprovalsUpdateQueryParamsArgs',
-    'GatewayApprovalsUpdateQueryParamsArgsDict',
-    'GatewaySessionApprovalsUpdateCreateQueryParamsArgs',
-    'GatewaySessionApprovalsUpdateCreateQueryParamsArgsDict',
-    'GatewaySessionApprovalsUpdateQueryParamsArgs',
-    'GatewaySessionApprovalsUpdateQueryParamsArgsDict',
+    'GatewayApprovalsUpdateCreateQueryParams',
+    'GatewayApprovalsUpdateCreateQueryParamsDict',
+    'GatewayApprovalsUpdateQueryParams',
+    'GatewayApprovalsUpdateQueryParamsDict',
+    'GatewaySessionApprovalsUpdateCreateQueryParams',
+    'GatewaySessionApprovalsUpdateCreateQueryParamsDict',
+    'GatewaySessionApprovalsUpdateQueryParams',
+    'GatewaySessionApprovalsUpdateQueryParamsDict',
 ]
 
-class GatewayApprovalsUpdateCreateQueryParamsArgsDict(TypedDict):
+class GatewayApprovalsUpdateCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class GatewayApprovalsUpdateCreateQueryParamsArgs:
+class GatewayApprovalsUpdateCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class GatewayApprovalsUpdateQueryParamsArgsDict(TypedDict):
+class GatewayApprovalsUpdateQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['GatewayApprovalsUpdateCreateQueryParamsArgsDict']]]
+    create: NotRequired['GatewayApprovalsUpdateCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class GatewayApprovalsUpdateQueryParamsArgs:
+class GatewayApprovalsUpdateQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['GatewayApprovalsUpdateCreateQueryParamsArgs']] = None):
+                 create: Optional['GatewayApprovalsUpdateCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['GatewayApprovalsUpdateCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'GatewayApprovalsUpdateCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['GatewayApprovalsUpdateCreateQueryParamsArgs']]:
+    def create(self) -> Optional['GatewayApprovalsUpdateCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['GatewayApprovalsUpdateCreateQueryParamsArgs']]):
+    def create(self, value: Optional['GatewayApprovalsUpdateCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class GatewaySessionApprovalsUpdateCreateQueryParamsArgsDict(TypedDict):
+class GatewaySessionApprovalsUpdateCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class GatewaySessionApprovalsUpdateCreateQueryParamsArgs:
+class GatewaySessionApprovalsUpdateCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class GatewaySessionApprovalsUpdateQueryParamsArgsDict(TypedDict):
+class GatewaySessionApprovalsUpdateQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['GatewaySessionApprovalsUpdateCreateQueryParamsArgsDict']]]
+    create: NotRequired['GatewaySessionApprovalsUpdateCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class GatewaySessionApprovalsUpdateQueryParamsArgs:
+class GatewaySessionApprovalsUpdateQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['GatewaySessionApprovalsUpdateCreateQueryParamsArgs']] = None):
+                 create: Optional['GatewaySessionApprovalsUpdateCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['GatewaySessionApprovalsUpdateCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'GatewaySessionApprovalsUpdateCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['GatewaySessionApprovalsUpdateCreateQueryParamsArgs']]:
+    def create(self) -> Optional['GatewaySessionApprovalsUpdateCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['GatewaySessionApprovalsUpdateCreateQueryParamsArgs']]):
+    def create(self, value: Optional['GatewaySessionApprovalsUpdateCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

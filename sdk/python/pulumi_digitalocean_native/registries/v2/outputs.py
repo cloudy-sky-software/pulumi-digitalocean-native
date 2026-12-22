@@ -80,31 +80,6 @@ class DockerCredentialsAuthsPropertiesRegistryDigitaloceanComProperties(dict):
 
 @pulumi.output_type
 class GarbageCollection(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "blobsDeleted":
-            suggest = "blobs_deleted"
-        elif key == "createdAt":
-            suggest = "created_at"
-        elif key == "freedBytes":
-            suggest = "freed_bytes"
-        elif key == "registryName":
-            suggest = "registry_name"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in GarbageCollection. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        GarbageCollection.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        GarbageCollection.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  blobs_deleted: Optional[_builtins.int] = None,
                  created_at: Optional[_builtins.str] = None,
@@ -675,23 +650,6 @@ class RegistriesRunGarbageCollectionCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in RegistriesRunGarbageCollectionCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        RegistriesRunGarbageCollectionCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        RegistriesRunGarbageCollectionCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -740,23 +698,6 @@ class RegistriesUpdateSubscriptionCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in RegistriesUpdateSubscriptionCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        RegistriesUpdateSubscriptionCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        RegistriesUpdateSubscriptionCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -805,23 +746,6 @@ class RegistriesValidateNameCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in RegistriesValidateNameCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        RegistriesValidateNameCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        RegistriesValidateNameCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -1185,25 +1109,6 @@ class RepositoryV2(dict):
 
 @pulumi.output_type
 class Subscription(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Subscription. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Subscription.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Subscription.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
                  tier: Optional['outputs.SubscriptionTierBase'] = None,
@@ -1243,33 +1148,6 @@ class Subscription(dict):
 
 @pulumi.output_type
 class SubscriptionTierBase(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "allowStorageOverage":
-            suggest = "allow_storage_overage"
-        elif key == "includedBandwidthBytes":
-            suggest = "included_bandwidth_bytes"
-        elif key == "includedRepositories":
-            suggest = "included_repositories"
-        elif key == "includedStorageBytes":
-            suggest = "included_storage_bytes"
-        elif key == "monthlyPriceInCents":
-            suggest = "monthly_price_in_cents"
-        elif key == "storageOveragePriceInCents":
-            suggest = "storage_overage_price_in_cents"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SubscriptionTierBase. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SubscriptionTierBase.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SubscriptionTierBase.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  allow_storage_overage: Optional[_builtins.bool] = None,
                  included_bandwidth_bytes: Optional[_builtins.int] = None,

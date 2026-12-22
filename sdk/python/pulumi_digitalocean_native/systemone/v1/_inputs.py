@@ -16,111 +16,111 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
-    'InferenceSystemoneCreateQueryParamsArgs',
-    'InferenceSystemoneCreateQueryParamsArgsDict',
-    'InferenceSystemoneQueryParamsArgs',
-    'InferenceSystemoneQueryParamsArgsDict',
-    'QuestionsPropertiesArgs',
-    'QuestionsPropertiesArgsDict',
+    'InferenceSystemoneCreateQueryParams',
+    'InferenceSystemoneCreateQueryParamsDict',
+    'InferenceSystemoneQueryParams',
+    'InferenceSystemoneQueryParamsDict',
+    'QuestionsProperties',
+    'QuestionsPropertiesDict',
 ]
 
-class InferenceSystemoneCreateQueryParamsArgsDict(TypedDict):
+class InferenceSystemoneCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class InferenceSystemoneCreateQueryParamsArgs:
+class InferenceSystemoneCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class InferenceSystemoneQueryParamsArgsDict(TypedDict):
+class InferenceSystemoneQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['InferenceSystemoneCreateQueryParamsArgsDict']]]
+    create: NotRequired['InferenceSystemoneCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class InferenceSystemoneQueryParamsArgs:
+class InferenceSystemoneQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['InferenceSystemoneCreateQueryParamsArgs']] = None):
+                 create: Optional['InferenceSystemoneCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['InferenceSystemoneCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'InferenceSystemoneCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['InferenceSystemoneCreateQueryParamsArgs']]:
+    def create(self) -> Optional['InferenceSystemoneCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['InferenceSystemoneCreateQueryParamsArgs']]):
+    def create(self, value: Optional['InferenceSystemoneCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class QuestionsPropertiesArgsDict(TypedDict):
+class QuestionsPropertiesDict(TypedDict):
     """
     A map of question name to question definition. Each key becomes the corresponding key in the response's `answers` object.
     """
-    instructions: pulumi.Input[_builtins.str]
+    instructions: _builtins.str
     """
     The prompt describing what the question is asking the model to evaluate.
     """
-    type: pulumi.Input['QuestionsType']
+    type: 'QuestionsType'
     """
     Question discriminator. Use `noul` for a boolean-like true/false check, `choice` to select one option from a fixed set, and `score` to rate against an ordered rubric.
     """
-    criteria: NotRequired[pulumi.Input[Optional[Union[Any, Sequence[pulumi.Input[_builtins.str]]]]]]
+    criteria: NotRequired[Union[Any, Sequence[_builtins.str]]]
     """
     Optional criteria payload. The expected shape depends on `type`: for `noul`, an optional object describing the true/false semantics; for `choice`, an object mapping each option name to a description of that option (minimum 2 options, maximum 255 options); for `score`, an ordered array of descriptive rubric levels (minimum 2, maximum 10 levels). Score levels must be descriptive labels, such as `["poor", "average", "excellent"]`, not numeric values.
     """
 
 @pulumi.input_type
-class QuestionsPropertiesArgs:
+class QuestionsProperties:
     def __init__(__self__, *,
-                 instructions: pulumi.Input[_builtins.str],
-                 type: pulumi.Input['QuestionsType'],
-                 criteria: pulumi.Input[Optional[Union[Any, Sequence[pulumi.Input[_builtins.str]]]]] = None):
+                 instructions: _builtins.str,
+                 type: 'QuestionsType',
+                 criteria: Optional[Union[Any, Sequence[_builtins.str]]] = None):
         """
         A map of question name to question definition. Each key becomes the corresponding key in the response's `answers` object.
 
-        :param pulumi.Input[_builtins.str] instructions: The prompt describing what the question is asking the model to evaluate.
-        :param pulumi.Input['QuestionsType'] type: Question discriminator. Use `noul` for a boolean-like true/false check, `choice` to select one option from a fixed set, and `score` to rate against an ordered rubric.
-        :param pulumi.Input[Union[Any, Sequence[pulumi.Input[_builtins.str]]]] criteria: Optional criteria payload. The expected shape depends on `type`: for `noul`, an optional object describing the true/false semantics; for `choice`, an object mapping each option name to a description of that option (minimum 2 options, maximum 255 options); for `score`, an ordered array of descriptive rubric levels (minimum 2, maximum 10 levels). Score levels must be descriptive labels, such as `["poor", "average", "excellent"]`, not numeric values.
+        :param _builtins.str instructions: The prompt describing what the question is asking the model to evaluate.
+        :param 'QuestionsType' type: Question discriminator. Use `noul` for a boolean-like true/false check, `choice` to select one option from a fixed set, and `score` to rate against an ordered rubric.
+        :param Union[Any, Sequence[_builtins.str]] criteria: Optional criteria payload. The expected shape depends on `type`: for `noul`, an optional object describing the true/false semantics; for `choice`, an object mapping each option name to a description of that option (minimum 2 options, maximum 255 options); for `score`, an ordered array of descriptive rubric levels (minimum 2, maximum 10 levels). Score levels must be descriptive labels, such as `["poor", "average", "excellent"]`, not numeric values.
         """
         pulumi.set(__self__, "instructions", instructions)
         pulumi.set(__self__, "type", type)
@@ -129,38 +129,38 @@ class QuestionsPropertiesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def instructions(self) -> pulumi.Input[_builtins.str]:
+    def instructions(self) -> _builtins.str:
         """
         The prompt describing what the question is asking the model to evaluate.
         """
         return pulumi.get(self, "instructions")
 
     @instructions.setter
-    def instructions(self, value: pulumi.Input[_builtins.str]):
+    def instructions(self, value: _builtins.str):
         pulumi.set(self, "instructions", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input['QuestionsType']:
+    def type(self) -> 'QuestionsType':
         """
         Question discriminator. Use `noul` for a boolean-like true/false check, `choice` to select one option from a fixed set, and `score` to rate against an ordered rubric.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input['QuestionsType']):
+    def type(self, value: 'QuestionsType'):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def criteria(self) -> pulumi.Input[Optional[Union[Any, Sequence[pulumi.Input[_builtins.str]]]]]:
+    def criteria(self) -> Optional[Union[Any, Sequence[_builtins.str]]]:
         """
         Optional criteria payload. The expected shape depends on `type`: for `noul`, an optional object describing the true/false semantics; for `choice`, an object mapping each option name to a description of that option (minimum 2 options, maximum 255 options); for `score`, an ordered array of descriptive rubric levels (minimum 2, maximum 10 levels). Score levels must be descriptive labels, such as `["poor", "average", "excellent"]`, not numeric values.
         """
         return pulumi.get(self, "criteria")
 
     @criteria.setter
-    def criteria(self, value: pulumi.Input[Optional[Union[Any, Sequence[pulumi.Input[_builtins.str]]]]]):
+    def criteria(self, value: Optional[Union[Any, Sequence[_builtins.str]]]):
         pulumi.set(self, "criteria", value)
 
 

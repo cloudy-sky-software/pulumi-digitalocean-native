@@ -29,12 +29,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MicrovmCheckpoint{}
 	case "digitalocean-native:microvms/v2:MicrovmURL":
 		r = &MicrovmURL{}
-	case "digitalocean-native:microvms/v2:MicrovmsPause":
-		r = &MicrovmsPause{}
-	case "digitalocean-native:microvms/v2:MicrovmsResume":
-		r = &MicrovmsResume{}
-	case "digitalocean-native:microvms/v2:MicrovmsRunCommand":
-		r = &MicrovmsRunCommand{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

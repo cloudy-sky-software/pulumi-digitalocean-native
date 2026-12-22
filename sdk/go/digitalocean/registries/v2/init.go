@@ -23,12 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:registries/v2:Registrie":
 		r = &Registrie{}
-	case "digitalocean-native:registries/v2:RegistriesRunGarbageCollection":
-		r = &RegistriesRunGarbageCollection{}
-	case "digitalocean-native:registries/v2:RegistriesUpdateSubscription":
-		r = &RegistriesUpdateSubscription{}
-	case "digitalocean-native:registries/v2:RegistriesValidateName":
-		r = &RegistriesValidateName{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

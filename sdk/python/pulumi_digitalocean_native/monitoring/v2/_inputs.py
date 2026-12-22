@@ -172,12 +172,16 @@ __all__ = [
     'MonitoringSinkQueryParamsArgsDict',
     'MonitoringSinkReadQueryParamsArgs',
     'MonitoringSinkReadQueryParamsArgsDict',
-    'MonitoringUpdateDestinationCreateQueryParamsArgs',
-    'MonitoringUpdateDestinationCreateQueryParamsArgsDict',
-    'MonitoringUpdateDestinationQueryParamsArgs',
-    'MonitoringUpdateDestinationQueryParamsArgsDict',
+    'MonitoringUpdateDestinationCreateQueryParams',
+    'MonitoringUpdateDestinationCreateQueryParamsDict',
+    'MonitoringUpdateDestinationQueryParams',
+    'MonitoringUpdateDestinationQueryParamsDict',
+    'OpensearchConfigRequest',
+    'OpensearchConfigRequestDict',
     'OpensearchConfigRequestArgs',
     'OpensearchConfigRequestArgsDict',
+    'OpensearchConfigRequestCredentialsProperties',
+    'OpensearchConfigRequestCredentialsPropertiesDict',
     'OpensearchConfigRequestCredentialsPropertiesArgs',
     'OpensearchConfigRequestCredentialsPropertiesArgsDict',
     'SinkResourceArgs',
@@ -6649,72 +6653,202 @@ class MonitoringSinkReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class MonitoringUpdateDestinationCreateQueryParamsArgsDict(TypedDict):
+class MonitoringUpdateDestinationCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class MonitoringUpdateDestinationCreateQueryParamsArgs:
+class MonitoringUpdateDestinationCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class MonitoringUpdateDestinationQueryParamsArgsDict(TypedDict):
+class MonitoringUpdateDestinationQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParamsArgsDict']]]
+    create: NotRequired['MonitoringUpdateDestinationCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class MonitoringUpdateDestinationQueryParamsArgs:
+class MonitoringUpdateDestinationQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParamsArgs']] = None):
+                 create: Optional['MonitoringUpdateDestinationCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['MonitoringUpdateDestinationCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'MonitoringUpdateDestinationCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParamsArgs']]:
+    def create(self) -> Optional['MonitoringUpdateDestinationCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParamsArgs']]):
+    def create(self, value: Optional['MonitoringUpdateDestinationCreateQueryParams']):
         pulumi.set(self, "create", value)
+
+
+class OpensearchConfigRequestDict(TypedDict):
+    endpoint: _builtins.str
+    """
+    host of the OpenSearch cluster
+    """
+    cluster_name: NotRequired[_builtins.str]
+    """
+    Name of a managed OpenSearch cluster.
+    """
+    cluster_uuid: NotRequired[_builtins.str]
+    """
+    A unique identifier for a managed OpenSearch cluster.
+    """
+    credentials: NotRequired['OpensearchConfigRequestCredentialsPropertiesDict']
+    """
+    Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+    """
+    index_name: NotRequired[_builtins.str]
+    """
+    OpenSearch index to send logs to.
+    """
+    retention_days: NotRequired[_builtins.int]
+    """
+    Number of days to retain logs in an OpenSearch cluster.
+    """
+
+@pulumi.input_type
+class OpensearchConfigRequest:
+    def __init__(__self__, *,
+                 endpoint: _builtins.str,
+                 cluster_name: Optional[_builtins.str] = None,
+                 cluster_uuid: Optional[_builtins.str] = None,
+                 credentials: Optional['OpensearchConfigRequestCredentialsProperties'] = None,
+                 index_name: Optional[_builtins.str] = None,
+                 retention_days: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str endpoint: host of the OpenSearch cluster
+        :param _builtins.str cluster_name: Name of a managed OpenSearch cluster.
+        :param _builtins.str cluster_uuid: A unique identifier for a managed OpenSearch cluster.
+        :param 'OpensearchConfigRequestCredentialsProperties' credentials: Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        :param _builtins.str index_name: OpenSearch index to send logs to.
+        :param _builtins.int retention_days: Number of days to retain logs in an OpenSearch cluster.
+        """
+        pulumi.set(__self__, "endpoint", endpoint)
+        if cluster_name is not None:
+            pulumi.set(__self__, "cluster_name", cluster_name)
+        if cluster_uuid is not None:
+            pulumi.set(__self__, "cluster_uuid", cluster_uuid)
+        if credentials is not None:
+            pulumi.set(__self__, "credentials", credentials)
+        if index_name is not None:
+            pulumi.set(__self__, "index_name", index_name)
+        if retention_days is None:
+            retention_days = 14
+        if retention_days is not None:
+            pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> _builtins.str:
+        """
+        host of the OpenSearch cluster
+        """
+        return pulumi.get(self, "endpoint")
+
+    @endpoint.setter
+    def endpoint(self, value: _builtins.str):
+        pulumi.set(self, "endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterName")
+    def cluster_name(self) -> Optional[_builtins.str]:
+        """
+        Name of a managed OpenSearch cluster.
+        """
+        return pulumi.get(self, "cluster_name")
+
+    @cluster_name.setter
+    def cluster_name(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "cluster_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterUuid")
+    def cluster_uuid(self) -> Optional[_builtins.str]:
+        """
+        A unique identifier for a managed OpenSearch cluster.
+        """
+        return pulumi.get(self, "cluster_uuid")
+
+    @cluster_uuid.setter
+    def cluster_uuid(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "cluster_uuid", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> Optional['OpensearchConfigRequestCredentialsProperties']:
+        """
+        Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        """
+        return pulumi.get(self, "credentials")
+
+    @credentials.setter
+    def credentials(self, value: Optional['OpensearchConfigRequestCredentialsProperties']):
+        pulumi.set(self, "credentials", value)
+
+    @_builtins.property
+    @pulumi.getter(name="indexName")
+    def index_name(self) -> Optional[_builtins.str]:
+        """
+        OpenSearch index to send logs to.
+        """
+        return pulumi.get(self, "index_name")
+
+    @index_name.setter
+    def index_name(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "index_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> Optional[_builtins.int]:
+        """
+        Number of days to retain logs in an OpenSearch cluster.
+        """
+        return pulumi.get(self, "retention_days")
+
+    @retention_days.setter
+    def retention_days(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "retention_days", value)
 
 
 class OpensearchConfigRequestArgsDict(TypedDict):
@@ -6845,6 +6979,45 @@ class OpensearchConfigRequestArgs:
     @retention_days.setter
     def retention_days(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "retention_days", value)
+
+
+class OpensearchConfigRequestCredentialsPropertiesDict(TypedDict):
+    """
+    Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+    """
+    password: NotRequired[_builtins.str]
+    username: NotRequired[_builtins.str]
+
+@pulumi.input_type
+class OpensearchConfigRequestCredentialsProperties:
+    def __init__(__self__, *,
+                 password: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        """
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "username", value)
 
 
 class OpensearchConfigRequestCredentialsPropertiesArgsDict(TypedDict):

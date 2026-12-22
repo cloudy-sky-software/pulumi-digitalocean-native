@@ -8,15 +8,15 @@ import typing
 # Export this package's modules as members:
 from ._enums import *
 from .app import *
-from .apps_assign_alert_destination import *
-from .apps_cancel_event import *
-from .apps_cancel_job_invocation import *
 from .apps_deployment import *
-from .apps_list_metrics_bandwidth_daily import *
-from .apps_restart import *
-from .apps_rollback import *
-from .apps_validate_app_spec import *
-from .apps_validate_rollback import *
+from .execute_apps_assign_alert_destination import *
+from .execute_apps_cancel_event import *
+from .execute_apps_cancel_job_invocation import *
+from .execute_apps_list_metrics_bandwidth_daily import *
+from .execute_apps_restart import *
+from .execute_apps_rollback import *
+from .execute_apps_validate_app_spec import *
+from .execute_apps_validate_rollback import *
 from .get_app import *
 from .get_apps_deployment import *
 from .get_apps_event import *

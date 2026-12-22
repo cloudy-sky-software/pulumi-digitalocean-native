@@ -32,20 +32,20 @@ __all__ = [
     'ListSecuritySecretsQueryParamsDict',
     'ListSecuritySettingsQueryParams',
     'ListSecuritySettingsQueryParamsDict',
-    'SecurityRestoreSecretCreateQueryParamsArgs',
-    'SecurityRestoreSecretCreateQueryParamsArgsDict',
-    'SecurityRestoreSecretQueryParamsArgs',
-    'SecurityRestoreSecretQueryParamsArgsDict',
+    'SecurityRestoreSecretCreateQueryParams',
+    'SecurityRestoreSecretCreateQueryParamsDict',
+    'SecurityRestoreSecretQueryParams',
+    'SecurityRestoreSecretQueryParamsDict',
     'SecurityScanCreateQueryParamsArgs',
     'SecurityScanCreateQueryParamsArgsDict',
     'SecurityScanQueryParamsArgs',
     'SecurityScanQueryParamsArgsDict',
     'SecurityScanReadQueryParamsArgs',
     'SecurityScanReadQueryParamsArgsDict',
-    'SecurityScanRuleCreateQueryParamsArgs',
-    'SecurityScanRuleCreateQueryParamsArgsDict',
-    'SecurityScanRuleQueryParamsArgs',
-    'SecurityScanRuleQueryParamsArgsDict',
+    'SecurityScanRuleCreateQueryParams',
+    'SecurityScanRuleCreateQueryParamsDict',
+    'SecurityScanRuleQueryParams',
+    'SecurityScanRuleQueryParamsDict',
     'SecuritySecretCreateQueryParamsArgs',
     'SecuritySecretCreateQueryParamsArgsDict',
     'SecuritySecretDeleteQueryParamsArgs',
@@ -768,29 +768,29 @@ class ListSecuritySettingsQueryParams:
         pulumi.set(self, "per_page", value)
 
 
-class SecurityRestoreSecretCreateQueryParamsArgsDict(TypedDict):
+class SecurityRestoreSecretCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    region: pulumi.Input[_builtins.str]
+    region: _builtins.str
     """
     The region where the secret is stored.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class SecurityRestoreSecretCreateQueryParamsArgs:
+class SecurityRestoreSecretCreateQueryParams:
     def __init__(__self__, *,
-                 region: pulumi.Input[_builtins.str],
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 region: _builtins.str,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[_builtins.str] region: The region where the secret is stored.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str region: The region where the secret is stored.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "region", region)
         if additional_params is not None:
@@ -798,59 +798,59 @@ class SecurityRestoreSecretCreateQueryParamsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> pulumi.Input[_builtins.str]:
+    def region(self) -> _builtins.str:
         """
         The region where the secret is stored.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: pulumi.Input[_builtins.str]):
+    def region(self, value: _builtins.str):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class SecurityRestoreSecretQueryParamsArgsDict(TypedDict):
+class SecurityRestoreSecretQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: pulumi.Input['SecurityRestoreSecretCreateQueryParamsArgsDict']
+    create: 'SecurityRestoreSecretCreateQueryParamsDict'
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecurityRestoreSecretQueryParamsArgs:
+class SecurityRestoreSecretQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input['SecurityRestoreSecretCreateQueryParamsArgs']):
+                 create: 'SecurityRestoreSecretCreateQueryParams'):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecurityRestoreSecretCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecurityRestoreSecretCreateQueryParams' create: Query params for the create operation.
         """
         pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input['SecurityRestoreSecretCreateQueryParamsArgs']:
+    def create(self) -> 'SecurityRestoreSecretCreateQueryParams':
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input['SecurityRestoreSecretCreateQueryParamsArgs']):
+    def create(self, value: 'SecurityRestoreSecretCreateQueryParams'):
         pulumi.set(self, "create", value)
 
 
@@ -1060,71 +1060,71 @@ class SecurityScanReadQueryParamsArgs:
         pulumi.set(self, "type", value)
 
 
-class SecurityScanRuleCreateQueryParamsArgsDict(TypedDict):
+class SecurityScanRuleCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class SecurityScanRuleCreateQueryParamsArgs:
+class SecurityScanRuleCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class SecurityScanRuleQueryParamsArgsDict(TypedDict):
+class SecurityScanRuleQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecurityScanRuleCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecurityScanRuleCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecurityScanRuleQueryParamsArgs:
+class SecurityScanRuleQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecurityScanRuleCreateQueryParamsArgs']] = None):
+                 create: Optional['SecurityScanRuleCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecurityScanRuleCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecurityScanRuleCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecurityScanRuleCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecurityScanRuleCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecurityScanRuleCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecurityScanRuleCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

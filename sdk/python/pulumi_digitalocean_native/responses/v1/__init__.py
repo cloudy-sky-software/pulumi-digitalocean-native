@@ -7,6 +7,6 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .inference_response import *
+from .execute_inference_response import *
 from ._inputs import *
 from . import outputs

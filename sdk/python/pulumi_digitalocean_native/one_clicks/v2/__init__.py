@@ -7,7 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_one_clicks_install_kubernetes import *
 from .list_one_clicks import *
-from .one_clicks_install_kubernetes import *
 from ._inputs import *
 from . import outputs

@@ -7,17 +7,18 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .attach import *
-from .detach import *
-from .ext4 import *
+from .execute_attach import *
+from .execute_detach import *
+from .execute_ext4 import *
+from .execute_resize import *
+from .execute_volume_snapshot import *
+from .execute_volumes_by_name import *
+from .execute_xfs import *
 from .get_volume import *
 from .get_volume_action import *
 from .get_volume_snapshots_by_id import *
 from .list_volume_actions import *
 from .list_volume_snapshots import *
 from .list_volumes import *
-from .resize import *
-from .volume_snapshot import *
-from .xfs import *
 from ._inputs import *
 from . import outputs

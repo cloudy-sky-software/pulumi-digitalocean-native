@@ -5,6 +5,33 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteRegistriesRepositoryArgs } from "./executeRegistriesRepository";
+export const executeRegistriesRepository: typeof import("./executeRegistriesRepository").executeRegistriesRepository = null as any;
+utilities.lazyLoad(exports, ["executeRegistriesRepository"], () => require("./executeRegistriesRepository"));
+
+export { ExecuteRegistriesRepositoryManifestArgs } from "./executeRegistriesRepositoryManifest";
+export const executeRegistriesRepositoryManifest: typeof import("./executeRegistriesRepositoryManifest").executeRegistriesRepositoryManifest = null as any;
+utilities.lazyLoad(exports, ["executeRegistriesRepositoryManifest"], () => require("./executeRegistriesRepositoryManifest"));
+
+export { ExecuteRegistriesRepositoryTagArgs } from "./executeRegistriesRepositoryTag";
+export const executeRegistriesRepositoryTag: typeof import("./executeRegistriesRepositoryTag").executeRegistriesRepositoryTag = null as any;
+utilities.lazyLoad(exports, ["executeRegistriesRepositoryTag"], () => require("./executeRegistriesRepositoryTag"));
+
+export { ExecuteRegistriesRunGarbageCollectionArgs, ExecuteRegistriesRunGarbageCollectionResult, ExecuteRegistriesRunGarbageCollectionOutputArgs } from "./executeRegistriesRunGarbageCollection";
+export const executeRegistriesRunGarbageCollection: typeof import("./executeRegistriesRunGarbageCollection").executeRegistriesRunGarbageCollection = null as any;
+export const executeRegistriesRunGarbageCollectionOutput: typeof import("./executeRegistriesRunGarbageCollection").executeRegistriesRunGarbageCollectionOutput = null as any;
+utilities.lazyLoad(exports, ["executeRegistriesRunGarbageCollection","executeRegistriesRunGarbageCollectionOutput"], () => require("./executeRegistriesRunGarbageCollection"));
+
+export { ExecuteRegistriesUpdateSubscriptionArgs, ExecuteRegistriesUpdateSubscriptionResult, ExecuteRegistriesUpdateSubscriptionOutputArgs } from "./executeRegistriesUpdateSubscription";
+export const executeRegistriesUpdateSubscription: typeof import("./executeRegistriesUpdateSubscription").executeRegistriesUpdateSubscription = null as any;
+export const executeRegistriesUpdateSubscriptionOutput: typeof import("./executeRegistriesUpdateSubscription").executeRegistriesUpdateSubscriptionOutput = null as any;
+utilities.lazyLoad(exports, ["executeRegistriesUpdateSubscription","executeRegistriesUpdateSubscriptionOutput"], () => require("./executeRegistriesUpdateSubscription"));
+
+export { ExecuteRegistriesValidateNameArgs, ExecuteRegistriesValidateNameResult, ExecuteRegistriesValidateNameOutputArgs } from "./executeRegistriesValidateName";
+export const executeRegistriesValidateName: typeof import("./executeRegistriesValidateName").executeRegistriesValidateName = null as any;
+export const executeRegistriesValidateNameOutput: typeof import("./executeRegistriesValidateName").executeRegistriesValidateNameOutput = null as any;
+utilities.lazyLoad(exports, ["executeRegistriesValidateName","executeRegistriesValidateNameOutput"], () => require("./executeRegistriesValidateName"));
+
 export { GetRegistrieArgs, GetRegistrieResult, GetRegistrieOutputArgs } from "./getRegistrie";
 export const getRegistrie: typeof import("./getRegistrie").getRegistrie = null as any;
 export const getRegistrieOutput: typeof import("./getRegistrie").getRegistrieOutput = null as any;
@@ -60,21 +87,6 @@ export type Registrie = import("./registrie").Registrie;
 export const Registrie: typeof import("./registrie").Registrie = null as any;
 utilities.lazyLoad(exports, ["Registrie"], () => require("./registrie"));
 
-export { RegistriesRunGarbageCollectionArgs } from "./registriesRunGarbageCollection";
-export type RegistriesRunGarbageCollection = import("./registriesRunGarbageCollection").RegistriesRunGarbageCollection;
-export const RegistriesRunGarbageCollection: typeof import("./registriesRunGarbageCollection").RegistriesRunGarbageCollection = null as any;
-utilities.lazyLoad(exports, ["RegistriesRunGarbageCollection"], () => require("./registriesRunGarbageCollection"));
-
-export { RegistriesUpdateSubscriptionArgs } from "./registriesUpdateSubscription";
-export type RegistriesUpdateSubscription = import("./registriesUpdateSubscription").RegistriesUpdateSubscription;
-export const RegistriesUpdateSubscription: typeof import("./registriesUpdateSubscription").RegistriesUpdateSubscription = null as any;
-utilities.lazyLoad(exports, ["RegistriesUpdateSubscription"], () => require("./registriesUpdateSubscription"));
-
-export { RegistriesValidateNameArgs } from "./registriesValidateName";
-export type RegistriesValidateName = import("./registriesValidateName").RegistriesValidateName;
-export const RegistriesValidateName: typeof import("./registriesValidateName").RegistriesValidateName = null as any;
-utilities.lazyLoad(exports, ["RegistriesValidateName"], () => require("./registriesValidateName"));
-
 
 // Export enums:
 export * from "../../types/enums/registries/v2";
@@ -85,12 +97,6 @@ const _module = {
         switch (type) {
             case "digitalocean-native:registries/v2:Registrie":
                 return new Registrie(name, <any>undefined, { urn })
-            case "digitalocean-native:registries/v2:RegistriesRunGarbageCollection":
-                return new RegistriesRunGarbageCollection(name, <any>undefined, { urn })
-            case "digitalocean-native:registries/v2:RegistriesUpdateSubscription":
-                return new RegistriesUpdateSubscription(name, <any>undefined, { urn })
-            case "digitalocean-native:registries/v2:RegistriesValidateName":
-                return new RegistriesValidateName(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

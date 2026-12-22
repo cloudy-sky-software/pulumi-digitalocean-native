@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteMonitoringUpdateDestinationArgs, ExecuteMonitoringUpdateDestinationResult, ExecuteMonitoringUpdateDestinationOutputArgs } from "./executeMonitoringUpdateDestination";
+export const executeMonitoringUpdateDestination: typeof import("./executeMonitoringUpdateDestination").executeMonitoringUpdateDestination = null as any;
+export const executeMonitoringUpdateDestinationOutput: typeof import("./executeMonitoringUpdateDestination").executeMonitoringUpdateDestinationOutput = null as any;
+utilities.lazyLoad(exports, ["executeMonitoringUpdateDestination","executeMonitoringUpdateDestinationOutput"], () => require("./executeMonitoringUpdateDestination"));
+
 export { GetMonitoringAlertPolicyArgs, GetMonitoringAlertPolicyResult, GetMonitoringAlertPolicyOutputArgs } from "./getMonitoringAlertPolicy";
 export const getMonitoringAlertPolicy: typeof import("./getMonitoringAlertPolicy").getMonitoringAlertPolicy = null as any;
 export const getMonitoringAlertPolicyOutput: typeof import("./getMonitoringAlertPolicy").getMonitoringAlertPolicyOutput = null as any;
@@ -340,11 +345,6 @@ export type MonitoringSink = import("./monitoringSink").MonitoringSink;
 export const MonitoringSink: typeof import("./monitoringSink").MonitoringSink = null as any;
 utilities.lazyLoad(exports, ["MonitoringSink"], () => require("./monitoringSink"));
 
-export { MonitoringUpdateDestinationArgs } from "./monitoringUpdateDestination";
-export type MonitoringUpdateDestination = import("./monitoringUpdateDestination").MonitoringUpdateDestination;
-export const MonitoringUpdateDestination: typeof import("./monitoringUpdateDestination").MonitoringUpdateDestination = null as any;
-utilities.lazyLoad(exports, ["MonitoringUpdateDestination"], () => require("./monitoringUpdateDestination"));
-
 
 // Export enums:
 export * from "../../types/enums/monitoring/v2";
@@ -359,8 +359,6 @@ const _module = {
                 return new MonitoringDestination(name, <any>undefined, { urn })
             case "digitalocean-native:monitoring/v2:MonitoringSink":
                 return new MonitoringSink(name, <any>undefined, { urn })
-            case "digitalocean-native:monitoring/v2:MonitoringUpdateDestination":
-                return new MonitoringUpdateDestination(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

@@ -23,8 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:firewalls/v2:Firewall":
 		r = &Firewall{}
-	case "digitalocean-native:firewalls/v2:FirewallsAssignDroplet":
-		r = &FirewallsAssignDroplet{}
 	case "digitalocean-native:firewalls/v2:FirewallsRule":
 		r = &FirewallsRule{}
 	case "digitalocean-native:firewalls/v2:FirewallsTag":

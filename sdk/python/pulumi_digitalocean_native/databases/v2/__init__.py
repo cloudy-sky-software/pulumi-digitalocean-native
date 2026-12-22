@@ -24,11 +24,12 @@ from .databases_logsink import *
 from .databases_maintenance_window import *
 from .databases_major_version import *
 from .databases_online_migration import *
-from .databases_re_auth import *
 from .databases_region import *
 from .databases_replica import *
 from .databases_sql_mode import *
 from .databases_user import *
+from .execute_databases_opensearch_index import *
+from .execute_databases_re_auth import *
 from .get_database import *
 from .get_databases_autoscale import *
 from .get_databases_ca import *

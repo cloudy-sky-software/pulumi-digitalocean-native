@@ -38,14 +38,14 @@ __all__ = [
     'ProjectReadQueryParamsArgsDict',
     'ProjectUpdateQueryParamsArgs',
     'ProjectUpdateQueryParamsArgsDict',
-    'ProjectsAssignResourceCreateQueryParamsArgs',
-    'ProjectsAssignResourceCreateQueryParamsArgsDict',
-    'ProjectsAssignResourceQueryParamsArgs',
-    'ProjectsAssignResourceQueryParamsArgsDict',
-    'ProjectsAssignResourcesDefaultCreateQueryParamsArgs',
-    'ProjectsAssignResourcesDefaultCreateQueryParamsArgsDict',
-    'ProjectsAssignResourcesDefaultQueryParamsArgs',
-    'ProjectsAssignResourcesDefaultQueryParamsArgsDict',
+    'ProjectsAssignResourceCreateQueryParams',
+    'ProjectsAssignResourceCreateQueryParamsDict',
+    'ProjectsAssignResourceQueryParams',
+    'ProjectsAssignResourceQueryParamsDict',
+    'ProjectsAssignResourcesDefaultCreateQueryParams',
+    'ProjectsAssignResourcesDefaultCreateQueryParamsDict',
+    'ProjectsAssignResourcesDefaultQueryParams',
+    'ProjectsAssignResourcesDefaultQueryParamsDict',
     'ProjectsDefaultCreateQueryParamsArgs',
     'ProjectsDefaultCreateQueryParamsArgsDict',
     'ProjectsDefaultPutQueryParamsArgs',
@@ -600,139 +600,139 @@ class ProjectUpdateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class ProjectsAssignResourceCreateQueryParamsArgsDict(TypedDict):
+class ProjectsAssignResourceCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class ProjectsAssignResourceCreateQueryParamsArgs:
+class ProjectsAssignResourceCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class ProjectsAssignResourceQueryParamsArgsDict(TypedDict):
+class ProjectsAssignResourceQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['ProjectsAssignResourceCreateQueryParamsArgsDict']]]
+    create: NotRequired['ProjectsAssignResourceCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class ProjectsAssignResourceQueryParamsArgs:
+class ProjectsAssignResourceQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['ProjectsAssignResourceCreateQueryParamsArgs']] = None):
+                 create: Optional['ProjectsAssignResourceCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['ProjectsAssignResourceCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'ProjectsAssignResourceCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['ProjectsAssignResourceCreateQueryParamsArgs']]:
+    def create(self) -> Optional['ProjectsAssignResourceCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['ProjectsAssignResourceCreateQueryParamsArgs']]):
+    def create(self, value: Optional['ProjectsAssignResourceCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class ProjectsAssignResourcesDefaultCreateQueryParamsArgsDict(TypedDict):
+class ProjectsAssignResourcesDefaultCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class ProjectsAssignResourcesDefaultCreateQueryParamsArgs:
+class ProjectsAssignResourcesDefaultCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class ProjectsAssignResourcesDefaultQueryParamsArgsDict(TypedDict):
+class ProjectsAssignResourcesDefaultQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['ProjectsAssignResourcesDefaultCreateQueryParamsArgsDict']]]
+    create: NotRequired['ProjectsAssignResourcesDefaultCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class ProjectsAssignResourcesDefaultQueryParamsArgs:
+class ProjectsAssignResourcesDefaultQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['ProjectsAssignResourcesDefaultCreateQueryParamsArgs']] = None):
+                 create: Optional['ProjectsAssignResourcesDefaultCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['ProjectsAssignResourcesDefaultCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'ProjectsAssignResourcesDefaultCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['ProjectsAssignResourcesDefaultCreateQueryParamsArgs']]:
+    def create(self) -> Optional['ProjectsAssignResourcesDefaultCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['ProjectsAssignResourcesDefaultCreateQueryParamsArgs']]):
+    def create(self, value: Optional['ProjectsAssignResourcesDefaultCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

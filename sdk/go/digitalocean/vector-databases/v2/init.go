@@ -23,10 +23,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:vector-databases/v2:VectorDatabase":
 		r = &VectorDatabase{}
-	case "digitalocean-native:vector-databases/v2:VectorDatabasesResize":
-		r = &VectorDatabasesResize{}
-	case "digitalocean-native:vector-databases/v2:VectorDatabasesRestoreBackup":
-		r = &VectorDatabasesRestoreBackup{}
 	case "digitalocean-native:vector-databases/v2:VectorDatabasesTag":
 		r = &VectorDatabasesTag{}
 	default:

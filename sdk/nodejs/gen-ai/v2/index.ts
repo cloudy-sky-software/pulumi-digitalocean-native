@@ -5,6 +5,117 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteGenaiAgentFunctionArgs } from "./executeGenaiAgentFunction";
+export const executeGenaiAgentFunction: typeof import("./executeGenaiAgentFunction").executeGenaiAgentFunction = null as any;
+utilities.lazyLoad(exports, ["executeGenaiAgentFunction"], () => require("./executeGenaiAgentFunction"));
+
+export { ExecuteGenaiAttachAgentArgs, ExecuteGenaiAttachAgentResult, ExecuteGenaiAttachAgentOutputArgs } from "./executeGenaiAttachAgent";
+export const executeGenaiAttachAgent: typeof import("./executeGenaiAttachAgent").executeGenaiAttachAgent = null as any;
+export const executeGenaiAttachAgentOutput: typeof import("./executeGenaiAttachAgent").executeGenaiAttachAgentOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiAttachAgent","executeGenaiAttachAgentOutput"], () => require("./executeGenaiAttachAgent"));
+
+export { ExecuteGenaiAttachAgentFunctionArgs, ExecuteGenaiAttachAgentFunctionResult, ExecuteGenaiAttachAgentFunctionOutputArgs } from "./executeGenaiAttachAgentFunction";
+export const executeGenaiAttachAgentFunction: typeof import("./executeGenaiAttachAgentFunction").executeGenaiAttachAgentFunction = null as any;
+export const executeGenaiAttachAgentFunctionOutput: typeof import("./executeGenaiAttachAgentFunction").executeGenaiAttachAgentFunctionOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiAttachAgentFunction","executeGenaiAttachAgentFunctionOutput"], () => require("./executeGenaiAttachAgentFunction"));
+
+export { ExecuteGenaiAttachAgentGuardrailArgs, ExecuteGenaiAttachAgentGuardrailResult, ExecuteGenaiAttachAgentGuardrailOutputArgs } from "./executeGenaiAttachAgentGuardrail";
+export const executeGenaiAttachAgentGuardrail: typeof import("./executeGenaiAttachAgentGuardrail").executeGenaiAttachAgentGuardrail = null as any;
+export const executeGenaiAttachAgentGuardrailOutput: typeof import("./executeGenaiAttachAgentGuardrail").executeGenaiAttachAgentGuardrailOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiAttachAgentGuardrail","executeGenaiAttachAgentGuardrailOutput"], () => require("./executeGenaiAttachAgentGuardrail"));
+
+export { ExecuteGenaiAttachKnowledgeBaseArgs, ExecuteGenaiAttachKnowledgeBaseResult, ExecuteGenaiAttachKnowledgeBaseOutputArgs } from "./executeGenaiAttachKnowledgeBase";
+export const executeGenaiAttachKnowledgeBase: typeof import("./executeGenaiAttachKnowledgeBase").executeGenaiAttachKnowledgeBase = null as any;
+export const executeGenaiAttachKnowledgeBaseOutput: typeof import("./executeGenaiAttachKnowledgeBase").executeGenaiAttachKnowledgeBaseOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiAttachKnowledgeBase","executeGenaiAttachKnowledgeBaseOutput"], () => require("./executeGenaiAttachKnowledgeBase"));
+
+export { ExecuteGenaiAttachedAgentArgs } from "./executeGenaiAttachedAgent";
+export const executeGenaiAttachedAgent: typeof import("./executeGenaiAttachedAgent").executeGenaiAttachedAgent = null as any;
+utilities.lazyLoad(exports, ["executeGenaiAttachedAgent"], () => require("./executeGenaiAttachedAgent"));
+
+export { ExecuteGenaiCancelSimulationRunArgs } from "./executeGenaiCancelSimulationRun";
+export const executeGenaiCancelSimulationRun: typeof import("./executeGenaiCancelSimulationRun").executeGenaiCancelSimulationRun = null as any;
+utilities.lazyLoad(exports, ["executeGenaiCancelSimulationRun"], () => require("./executeGenaiCancelSimulationRun"));
+
+export { ExecuteGenaiCustomModelMetadataArgs } from "./executeGenaiCustomModelMetadata";
+export const executeGenaiCustomModelMetadata: typeof import("./executeGenaiCustomModelMetadata").executeGenaiCustomModelMetadata = null as any;
+utilities.lazyLoad(exports, ["executeGenaiCustomModelMetadata"], () => require("./executeGenaiCustomModelMetadata"));
+
+export { ExecuteGenaiDataSourceFileUploadPresignedUrlArgs, ExecuteGenaiDataSourceFileUploadPresignedUrlResult, ExecuteGenaiDataSourceFileUploadPresignedUrlOutputArgs } from "./executeGenaiDataSourceFileUploadPresignedUrl";
+export const executeGenaiDataSourceFileUploadPresignedUrl: typeof import("./executeGenaiDataSourceFileUploadPresignedUrl").executeGenaiDataSourceFileUploadPresignedUrl = null as any;
+export const executeGenaiDataSourceFileUploadPresignedUrlOutput: typeof import("./executeGenaiDataSourceFileUploadPresignedUrl").executeGenaiDataSourceFileUploadPresignedUrlOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiDataSourceFileUploadPresignedUrl","executeGenaiDataSourceFileUploadPresignedUrlOutput"], () => require("./executeGenaiDataSourceFileUploadPresignedUrl"));
+
+export { ExecuteGenaiDetachAgentArgs } from "./executeGenaiDetachAgent";
+export const executeGenaiDetachAgent: typeof import("./executeGenaiDetachAgent").executeGenaiDetachAgent = null as any;
+utilities.lazyLoad(exports, ["executeGenaiDetachAgent"], () => require("./executeGenaiDetachAgent"));
+
+export { ExecuteGenaiDetachAgentFunctionArgs } from "./executeGenaiDetachAgentFunction";
+export const executeGenaiDetachAgentFunction: typeof import("./executeGenaiDetachAgentFunction").executeGenaiDetachAgentFunction = null as any;
+utilities.lazyLoad(exports, ["executeGenaiDetachAgentFunction"], () => require("./executeGenaiDetachAgentFunction"));
+
+export { ExecuteGenaiDetachAgentGuardrailArgs } from "./executeGenaiDetachAgentGuardrail";
+export const executeGenaiDetachAgentGuardrail: typeof import("./executeGenaiDetachAgentGuardrail").executeGenaiDetachAgentGuardrail = null as any;
+utilities.lazyLoad(exports, ["executeGenaiDetachAgentGuardrail"], () => require("./executeGenaiDetachAgentGuardrail"));
+
+export { ExecuteGenaiDetachKnowledgeBaseArgs } from "./executeGenaiDetachKnowledgeBase";
+export const executeGenaiDetachKnowledgeBase: typeof import("./executeGenaiDetachKnowledgeBase").executeGenaiDetachKnowledgeBase = null as any;
+utilities.lazyLoad(exports, ["executeGenaiDetachKnowledgeBase"], () => require("./executeGenaiDetachKnowledgeBase"));
+
+export { ExecuteGenaiDuplicateScenarioArgs, ExecuteGenaiDuplicateScenarioResult, ExecuteGenaiDuplicateScenarioOutputArgs } from "./executeGenaiDuplicateScenario";
+export const executeGenaiDuplicateScenario: typeof import("./executeGenaiDuplicateScenario").executeGenaiDuplicateScenario = null as any;
+export const executeGenaiDuplicateScenarioOutput: typeof import("./executeGenaiDuplicateScenario").executeGenaiDuplicateScenarioOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiDuplicateScenario","executeGenaiDuplicateScenarioOutput"], () => require("./executeGenaiDuplicateScenario"));
+
+export { ExecuteGenaiEvaluationDataArgs, ExecuteGenaiEvaluationDataResult, ExecuteGenaiEvaluationDataOutputArgs } from "./executeGenaiEvaluationData";
+export const executeGenaiEvaluationData: typeof import("./executeGenaiEvaluationData").executeGenaiEvaluationData = null as any;
+export const executeGenaiEvaluationDataOutput: typeof import("./executeGenaiEvaluationData").executeGenaiEvaluationDataOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiEvaluationData","executeGenaiEvaluationDataOutput"], () => require("./executeGenaiEvaluationData"));
+
+export { ExecuteGenaiEvaluationDataFileUploadPresignedUrlArgs, ExecuteGenaiEvaluationDataFileUploadPresignedUrlResult, ExecuteGenaiEvaluationDataFileUploadPresignedUrlOutputArgs } from "./executeGenaiEvaluationDataFileUploadPresignedUrl";
+export const executeGenaiEvaluationDataFileUploadPresignedUrl: typeof import("./executeGenaiEvaluationDataFileUploadPresignedUrl").executeGenaiEvaluationDataFileUploadPresignedUrl = null as any;
+export const executeGenaiEvaluationDataFileUploadPresignedUrlOutput: typeof import("./executeGenaiEvaluationDataFileUploadPresignedUrl").executeGenaiEvaluationDataFileUploadPresignedUrlOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiEvaluationDataFileUploadPresignedUrl","executeGenaiEvaluationDataFileUploadPresignedUrlOutput"], () => require("./executeGenaiEvaluationDataFileUploadPresignedUrl"));
+
+export { ExecuteGenaiEvaluationDatasetArgs } from "./executeGenaiEvaluationDataset";
+export const executeGenaiEvaluationDataset: typeof import("./executeGenaiEvaluationDataset").executeGenaiEvaluationDataset = null as any;
+utilities.lazyLoad(exports, ["executeGenaiEvaluationDataset"], () => require("./executeGenaiEvaluationDataset"));
+
+export { ExecuteGenaiGeneratedScenarioArgs, ExecuteGenaiGeneratedScenarioResult, ExecuteGenaiGeneratedScenarioOutputArgs } from "./executeGenaiGeneratedScenario";
+export const executeGenaiGeneratedScenario: typeof import("./executeGenaiGeneratedScenario").executeGenaiGeneratedScenario = null as any;
+export const executeGenaiGeneratedScenarioOutput: typeof import("./executeGenaiGeneratedScenario").executeGenaiGeneratedScenarioOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiGeneratedScenario","executeGenaiGeneratedScenarioOutput"], () => require("./executeGenaiGeneratedScenario"));
+
+export { ExecuteGenaiImportCustomModelArgs, ExecuteGenaiImportCustomModelResult, ExecuteGenaiImportCustomModelOutputArgs } from "./executeGenaiImportCustomModel";
+export const executeGenaiImportCustomModel: typeof import("./executeGenaiImportCustomModel").executeGenaiImportCustomModel = null as any;
+export const executeGenaiImportCustomModelOutput: typeof import("./executeGenaiImportCustomModel").executeGenaiImportCustomModelOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiImportCustomModel","executeGenaiImportCustomModelOutput"], () => require("./executeGenaiImportCustomModel"));
+
+export { ExecuteGenaiModelEvalDataUploadPresignedUrlArgs, ExecuteGenaiModelEvalDataUploadPresignedUrlResult, ExecuteGenaiModelEvalDataUploadPresignedUrlOutputArgs } from "./executeGenaiModelEvalDataUploadPresignedUrl";
+export const executeGenaiModelEvalDataUploadPresignedUrl: typeof import("./executeGenaiModelEvalDataUploadPresignedUrl").executeGenaiModelEvalDataUploadPresignedUrl = null as any;
+export const executeGenaiModelEvalDataUploadPresignedUrlOutput: typeof import("./executeGenaiModelEvalDataUploadPresignedUrl").executeGenaiModelEvalDataUploadPresignedUrlOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiModelEvalDataUploadPresignedUrl","executeGenaiModelEvalDataUploadPresignedUrlOutput"], () => require("./executeGenaiModelEvalDataUploadPresignedUrl"));
+
+export { ExecuteGenaiOauth2DropboxTokenArgs, ExecuteGenaiOauth2DropboxTokenResult, ExecuteGenaiOauth2DropboxTokenOutputArgs } from "./executeGenaiOauth2DropboxToken";
+export const executeGenaiOauth2DropboxToken: typeof import("./executeGenaiOauth2DropboxToken").executeGenaiOauth2DropboxToken = null as any;
+export const executeGenaiOauth2DropboxTokenOutput: typeof import("./executeGenaiOauth2DropboxToken").executeGenaiOauth2DropboxTokenOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiOauth2DropboxToken","executeGenaiOauth2DropboxTokenOutput"], () => require("./executeGenaiOauth2DropboxToken"));
+
+export { ExecuteGenaiRunEvaluationTestCaseArgs, ExecuteGenaiRunEvaluationTestCaseResult, ExecuteGenaiRunEvaluationTestCaseOutputArgs } from "./executeGenaiRunEvaluationTestCase";
+export const executeGenaiRunEvaluationTestCase: typeof import("./executeGenaiRunEvaluationTestCase").executeGenaiRunEvaluationTestCase = null as any;
+export const executeGenaiRunEvaluationTestCaseOutput: typeof import("./executeGenaiRunEvaluationTestCase").executeGenaiRunEvaluationTestCaseOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiRunEvaluationTestCase","executeGenaiRunEvaluationTestCaseOutput"], () => require("./executeGenaiRunEvaluationTestCase"));
+
+export { ExecuteGenaiScenarioFromLibraryArgs, ExecuteGenaiScenarioFromLibraryResult, ExecuteGenaiScenarioFromLibraryOutputArgs } from "./executeGenaiScenarioFromLibrary";
+export const executeGenaiScenarioFromLibrary: typeof import("./executeGenaiScenarioFromLibrary").executeGenaiScenarioFromLibrary = null as any;
+export const executeGenaiScenarioFromLibraryOutput: typeof import("./executeGenaiScenarioFromLibrary").executeGenaiScenarioFromLibraryOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiScenarioFromLibrary","executeGenaiScenarioFromLibraryOutput"], () => require("./executeGenaiScenarioFromLibrary"));
+
+export { ExecuteGenaiScenarioUploadPresignedUrlArgs, ExecuteGenaiScenarioUploadPresignedUrlResult, ExecuteGenaiScenarioUploadPresignedUrlOutputArgs } from "./executeGenaiScenarioUploadPresignedUrl";
+export const executeGenaiScenarioUploadPresignedUrl: typeof import("./executeGenaiScenarioUploadPresignedUrl").executeGenaiScenarioUploadPresignedUrl = null as any;
+export const executeGenaiScenarioUploadPresignedUrlOutput: typeof import("./executeGenaiScenarioUploadPresignedUrl").executeGenaiScenarioUploadPresignedUrlOutput = null as any;
+utilities.lazyLoad(exports, ["executeGenaiScenarioUploadPresignedUrl","executeGenaiScenarioUploadPresignedUrlOutput"], () => require("./executeGenaiScenarioUploadPresignedUrl"));
+
 export { GenaiAgentArgs } from "./genaiAgent";
 export type GenaiAgent = import("./genaiAgent").GenaiAgent;
 export const GenaiAgent: typeof import("./genaiAgent").GenaiAgent = null as any;
@@ -30,26 +141,6 @@ export type GenaiAnthropicApiKey = import("./genaiAnthropicApiKey").GenaiAnthrop
 export const GenaiAnthropicApiKey: typeof import("./genaiAnthropicApiKey").GenaiAnthropicApiKey = null as any;
 utilities.lazyLoad(exports, ["GenaiAnthropicApiKey"], () => require("./genaiAnthropicApiKey"));
 
-export { GenaiAttachAgentArgs } from "./genaiAttachAgent";
-export type GenaiAttachAgent = import("./genaiAttachAgent").GenaiAttachAgent;
-export const GenaiAttachAgent: typeof import("./genaiAttachAgent").GenaiAttachAgent = null as any;
-utilities.lazyLoad(exports, ["GenaiAttachAgent"], () => require("./genaiAttachAgent"));
-
-export { GenaiAttachAgentFunctionArgs } from "./genaiAttachAgentFunction";
-export type GenaiAttachAgentFunction = import("./genaiAttachAgentFunction").GenaiAttachAgentFunction;
-export const GenaiAttachAgentFunction: typeof import("./genaiAttachAgentFunction").GenaiAttachAgentFunction = null as any;
-utilities.lazyLoad(exports, ["GenaiAttachAgentFunction"], () => require("./genaiAttachAgentFunction"));
-
-export { GenaiAttachAgentGuardrailArgs } from "./genaiAttachAgentGuardrail";
-export type GenaiAttachAgentGuardrail = import("./genaiAttachAgentGuardrail").GenaiAttachAgentGuardrail;
-export const GenaiAttachAgentGuardrail: typeof import("./genaiAttachAgentGuardrail").GenaiAttachAgentGuardrail = null as any;
-utilities.lazyLoad(exports, ["GenaiAttachAgentGuardrail"], () => require("./genaiAttachAgentGuardrail"));
-
-export { GenaiAttachKnowledgeBaseArgs } from "./genaiAttachKnowledgeBase";
-export type GenaiAttachKnowledgeBase = import("./genaiAttachKnowledgeBase").GenaiAttachKnowledgeBase;
-export const GenaiAttachKnowledgeBase: typeof import("./genaiAttachKnowledgeBase").GenaiAttachKnowledgeBase = null as any;
-utilities.lazyLoad(exports, ["GenaiAttachKnowledgeBase"], () => require("./genaiAttachKnowledgeBase"));
-
 export { GenaiCancelIndexingJobArgs } from "./genaiCancelIndexingJob";
 export type GenaiCancelIndexingJob = import("./genaiCancelIndexingJob").GenaiCancelIndexingJob;
 export const GenaiCancelIndexingJob: typeof import("./genaiCancelIndexingJob").GenaiCancelIndexingJob = null as any;
@@ -65,40 +156,10 @@ export type GenaiCustomEvaluationMetric = import("./genaiCustomEvaluationMetric"
 export const GenaiCustomEvaluationMetric: typeof import("./genaiCustomEvaluationMetric").GenaiCustomEvaluationMetric = null as any;
 utilities.lazyLoad(exports, ["GenaiCustomEvaluationMetric"], () => require("./genaiCustomEvaluationMetric"));
 
-export { GenaiDataSourceFileUploadPresignedUrlArgs } from "./genaiDataSourceFileUploadPresignedUrl";
-export type GenaiDataSourceFileUploadPresignedUrl = import("./genaiDataSourceFileUploadPresignedUrl").GenaiDataSourceFileUploadPresignedUrl;
-export const GenaiDataSourceFileUploadPresignedUrl: typeof import("./genaiDataSourceFileUploadPresignedUrl").GenaiDataSourceFileUploadPresignedUrl = null as any;
-utilities.lazyLoad(exports, ["GenaiDataSourceFileUploadPresignedUrl"], () => require("./genaiDataSourceFileUploadPresignedUrl"));
-
-export { GenaiDuplicateScenarioArgs } from "./genaiDuplicateScenario";
-export type GenaiDuplicateScenario = import("./genaiDuplicateScenario").GenaiDuplicateScenario;
-export const GenaiDuplicateScenario: typeof import("./genaiDuplicateScenario").GenaiDuplicateScenario = null as any;
-utilities.lazyLoad(exports, ["GenaiDuplicateScenario"], () => require("./genaiDuplicateScenario"));
-
-export { GenaiEvaluationDataArgs } from "./genaiEvaluationData";
-export type GenaiEvaluationData = import("./genaiEvaluationData").GenaiEvaluationData;
-export const GenaiEvaluationData: typeof import("./genaiEvaluationData").GenaiEvaluationData = null as any;
-utilities.lazyLoad(exports, ["GenaiEvaluationData"], () => require("./genaiEvaluationData"));
-
-export { GenaiEvaluationDataFileUploadPresignedUrlArgs } from "./genaiEvaluationDataFileUploadPresignedUrl";
-export type GenaiEvaluationDataFileUploadPresignedUrl = import("./genaiEvaluationDataFileUploadPresignedUrl").GenaiEvaluationDataFileUploadPresignedUrl;
-export const GenaiEvaluationDataFileUploadPresignedUrl: typeof import("./genaiEvaluationDataFileUploadPresignedUrl").GenaiEvaluationDataFileUploadPresignedUrl = null as any;
-utilities.lazyLoad(exports, ["GenaiEvaluationDataFileUploadPresignedUrl"], () => require("./genaiEvaluationDataFileUploadPresignedUrl"));
-
 export { GenaiEvaluationTestCaseArgs } from "./genaiEvaluationTestCase";
 export type GenaiEvaluationTestCase = import("./genaiEvaluationTestCase").GenaiEvaluationTestCase;
 export const GenaiEvaluationTestCase: typeof import("./genaiEvaluationTestCase").GenaiEvaluationTestCase = null as any;
 utilities.lazyLoad(exports, ["GenaiEvaluationTestCase"], () => require("./genaiEvaluationTestCase"));
-
-export { GenaiGeneratedScenarioArgs } from "./genaiGeneratedScenario";
-export type GenaiGeneratedScenario = import("./genaiGeneratedScenario").GenaiGeneratedScenario;
-export const GenaiGeneratedScenario: typeof import("./genaiGeneratedScenario").GenaiGeneratedScenario = null as any;
-utilities.lazyLoad(exports, ["GenaiGeneratedScenario"], () => require("./genaiGeneratedScenario"));
-
-export { GenaiImportCustomModelArgs } from "./genaiImportCustomModel";
-export type GenaiImportCustomModel = import("./genaiImportCustomModel").GenaiImportCustomModel;
-export const GenaiImportCustomModel: typeof import("./genaiImportCustomModel").GenaiImportCustomModel = null as any;
-utilities.lazyLoad(exports, ["GenaiImportCustomModel"], () => require("./genaiImportCustomModel"));
 
 export { GenaiIndexingJobArgs } from "./genaiIndexingJob";
 export type GenaiIndexingJob = import("./genaiIndexingJob").GenaiIndexingJob;
@@ -120,11 +181,6 @@ export type GenaiModelApiKey = import("./genaiModelApiKey").GenaiModelApiKey;
 export const GenaiModelApiKey: typeof import("./genaiModelApiKey").GenaiModelApiKey = null as any;
 utilities.lazyLoad(exports, ["GenaiModelApiKey"], () => require("./genaiModelApiKey"));
 
-export { GenaiModelEvalDataUploadPresignedUrlArgs } from "./genaiModelEvalDataUploadPresignedUrl";
-export type GenaiModelEvalDataUploadPresignedUrl = import("./genaiModelEvalDataUploadPresignedUrl").GenaiModelEvalDataUploadPresignedUrl;
-export const GenaiModelEvalDataUploadPresignedUrl: typeof import("./genaiModelEvalDataUploadPresignedUrl").GenaiModelEvalDataUploadPresignedUrl = null as any;
-utilities.lazyLoad(exports, ["GenaiModelEvalDataUploadPresignedUrl"], () => require("./genaiModelEvalDataUploadPresignedUrl"));
-
 export { GenaiModelEvaluationRunArgs } from "./genaiModelEvaluationRun";
 export type GenaiModelEvaluationRun = import("./genaiModelEvaluationRun").GenaiModelEvaluationRun;
 export const GenaiModelEvaluationRun: typeof import("./genaiModelEvaluationRun").GenaiModelEvaluationRun = null as any;
@@ -134,11 +190,6 @@ export { GenaiModelRouterArgs } from "./genaiModelRouter";
 export type GenaiModelRouter = import("./genaiModelRouter").GenaiModelRouter;
 export const GenaiModelRouter: typeof import("./genaiModelRouter").GenaiModelRouter = null as any;
 utilities.lazyLoad(exports, ["GenaiModelRouter"], () => require("./genaiModelRouter"));
-
-export { GenaiOauth2DropboxTokenArgs } from "./genaiOauth2DropboxToken";
-export type GenaiOauth2DropboxToken = import("./genaiOauth2DropboxToken").GenaiOauth2DropboxToken;
-export const GenaiOauth2DropboxToken: typeof import("./genaiOauth2DropboxToken").GenaiOauth2DropboxToken = null as any;
-utilities.lazyLoad(exports, ["GenaiOauth2DropboxToken"], () => require("./genaiOauth2DropboxToken"));
 
 export { GenaiOpenaiApiKeyArgs } from "./genaiOpenaiApiKey";
 export type GenaiOpenaiApiKey = import("./genaiOpenaiApiKey").GenaiOpenaiApiKey;
@@ -150,25 +201,10 @@ export type GenaiRollbackToAgentVersion = import("./genaiRollbackToAgentVersion"
 export const GenaiRollbackToAgentVersion: typeof import("./genaiRollbackToAgentVersion").GenaiRollbackToAgentVersion = null as any;
 utilities.lazyLoad(exports, ["GenaiRollbackToAgentVersion"], () => require("./genaiRollbackToAgentVersion"));
 
-export { GenaiRunEvaluationTestCaseArgs } from "./genaiRunEvaluationTestCase";
-export type GenaiRunEvaluationTestCase = import("./genaiRunEvaluationTestCase").GenaiRunEvaluationTestCase;
-export const GenaiRunEvaluationTestCase: typeof import("./genaiRunEvaluationTestCase").GenaiRunEvaluationTestCase = null as any;
-utilities.lazyLoad(exports, ["GenaiRunEvaluationTestCase"], () => require("./genaiRunEvaluationTestCase"));
-
 export { GenaiScenarioArgs } from "./genaiScenario";
 export type GenaiScenario = import("./genaiScenario").GenaiScenario;
 export const GenaiScenario: typeof import("./genaiScenario").GenaiScenario = null as any;
 utilities.lazyLoad(exports, ["GenaiScenario"], () => require("./genaiScenario"));
-
-export { GenaiScenarioFromLibraryArgs } from "./genaiScenarioFromLibrary";
-export type GenaiScenarioFromLibrary = import("./genaiScenarioFromLibrary").GenaiScenarioFromLibrary;
-export const GenaiScenarioFromLibrary: typeof import("./genaiScenarioFromLibrary").GenaiScenarioFromLibrary = null as any;
-utilities.lazyLoad(exports, ["GenaiScenarioFromLibrary"], () => require("./genaiScenarioFromLibrary"));
-
-export { GenaiScenarioUploadPresignedUrlArgs } from "./genaiScenarioUploadPresignedUrl";
-export type GenaiScenarioUploadPresignedUrl = import("./genaiScenarioUploadPresignedUrl").GenaiScenarioUploadPresignedUrl;
-export const GenaiScenarioUploadPresignedUrl: typeof import("./genaiScenarioUploadPresignedUrl").GenaiScenarioUploadPresignedUrl = null as any;
-utilities.lazyLoad(exports, ["GenaiScenarioUploadPresignedUrl"], () => require("./genaiScenarioUploadPresignedUrl"));
 
 export { GenaiScheduledIndexingArgs } from "./genaiScheduledIndexing";
 export type GenaiScheduledIndexing = import("./genaiScheduledIndexing").GenaiScheduledIndexing;
@@ -533,34 +569,14 @@ const _module = {
                 return new GenaiAgentsWorkspace(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiAnthropicApiKey":
                 return new GenaiAnthropicApiKey(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiAttachAgent":
-                return new GenaiAttachAgent(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiAttachAgentFunction":
-                return new GenaiAttachAgentFunction(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiAttachAgentGuardrail":
-                return new GenaiAttachAgentGuardrail(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiAttachKnowledgeBase":
-                return new GenaiAttachKnowledgeBase(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiCancelIndexingJob":
                 return new GenaiCancelIndexingJob(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiCancelModelEvaluationRun":
                 return new GenaiCancelModelEvaluationRun(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiCustomEvaluationMetric":
                 return new GenaiCustomEvaluationMetric(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiDataSourceFileUploadPresignedUrl":
-                return new GenaiDataSourceFileUploadPresignedUrl(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiDuplicateScenario":
-                return new GenaiDuplicateScenario(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiEvaluationData":
-                return new GenaiEvaluationData(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiEvaluationDataFileUploadPresignedUrl":
-                return new GenaiEvaluationDataFileUploadPresignedUrl(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiEvaluationTestCase":
                 return new GenaiEvaluationTestCase(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiGeneratedScenario":
-                return new GenaiGeneratedScenario(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiImportCustomModel":
-                return new GenaiImportCustomModel(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiIndexingJob":
                 return new GenaiIndexingJob(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiKnowledgeBase":
@@ -569,26 +585,16 @@ const _module = {
                 return new GenaiKnowledgeBaseDataSource(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiModelApiKey":
                 return new GenaiModelApiKey(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiModelEvalDataUploadPresignedUrl":
-                return new GenaiModelEvalDataUploadPresignedUrl(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiModelEvaluationRun":
                 return new GenaiModelEvaluationRun(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiModelRouter":
                 return new GenaiModelRouter(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiOauth2DropboxToken":
-                return new GenaiOauth2DropboxToken(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiOpenaiApiKey":
                 return new GenaiOpenaiApiKey(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiRollbackToAgentVersion":
                 return new GenaiRollbackToAgentVersion(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiRunEvaluationTestCase":
-                return new GenaiRunEvaluationTestCase(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiScenario":
                 return new GenaiScenario(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiScenarioFromLibrary":
-                return new GenaiScenarioFromLibrary(name, <any>undefined, { urn })
-            case "digitalocean-native:gen-ai/v2:GenaiScenarioUploadPresignedUrl":
-                return new GenaiScenarioUploadPresignedUrl(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiScheduledIndexing":
                 return new GenaiScheduledIndexing(name, <any>undefined, { urn })
             case "digitalocean-native:gen-ai/v2:GenaiSimulationRun":

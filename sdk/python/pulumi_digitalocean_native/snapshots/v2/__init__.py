@@ -7,6 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_snapshots_region import *
 from .get_snapshot import *
 from .list_snapshots import *
 from ._inputs import *

@@ -21,12 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "digitalocean-native:reserved_ipv6/v2:Assign":
-		r = &Assign{}
 	case "digitalocean-native:reserved_ipv6/v2:ReservedIPv6":
 		r = &ReservedIPv6{}
-	case "digitalocean-native:reserved_ipv6/v2:Unassign":
-		r = &Unassign{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

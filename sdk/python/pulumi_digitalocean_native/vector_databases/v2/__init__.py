@@ -6,14 +6,14 @@ import builtins as _builtins
 from ... import _utilities
 import typing
 # Export this package's modules as members:
+from .execute_vector_databases_resize import *
+from .execute_vector_databases_restore_backup import *
 from .get_vector_database import *
 from .get_vector_databases_credential import *
 from .get_vector_databases_restore_statu import *
 from .list_vector_databases import *
 from .list_vector_databases_backups import *
 from .vector_database import *
-from .vector_databases_resize import *
-from .vector_databases_restore_backup import *
 from .vector_databases_tag import *
 from ._inputs import *
 from . import outputs

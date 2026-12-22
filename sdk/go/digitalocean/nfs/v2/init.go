@@ -21,22 +21,10 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "digitalocean-native:nfs/v2:Attach":
-		r = &Attach{}
-	case "digitalocean-native:nfs/v2:Detach":
-		r = &Detach{}
 	case "digitalocean-native:nfs/v2:Nf":
 		r = &Nf{}
 	case "digitalocean-native:nfs/v2:NfsAccessPoint":
 		r = &NfsAccessPoint{}
-	case "digitalocean-native:nfs/v2:Reassign":
-		r = &Reassign{}
-	case "digitalocean-native:nfs/v2:Resize":
-		r = &Resize{}
-	case "digitalocean-native:nfs/v2:Snapshot":
-		r = &Snapshot{}
-	case "digitalocean-native:nfs/v2:SwitchPerformanceTier":
-		r = &SwitchPerformanceTier{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

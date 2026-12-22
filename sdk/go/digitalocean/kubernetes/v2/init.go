@@ -25,16 +25,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KubernetesCluster{}
 	case "digitalocean-native:kubernetes/v2:KubernetesNodePool":
 		r = &KubernetesNodePool{}
-	case "digitalocean-native:kubernetes/v2:KubernetesRecycleNodePool":
-		r = &KubernetesRecycleNodePool{}
 	case "digitalocean-native:kubernetes/v2:KubernetesRegistrie":
 		r = &KubernetesRegistrie{}
 	case "digitalocean-native:kubernetes/v2:KubernetesRegistry":
 		r = &KubernetesRegistry{}
-	case "digitalocean-native:kubernetes/v2:KubernetesRunClusterLint":
-		r = &KubernetesRunClusterLint{}
-	case "digitalocean-native:kubernetes/v2:KubernetesUpgradeCluster":
-		r = &KubernetesUpgradeCluster{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

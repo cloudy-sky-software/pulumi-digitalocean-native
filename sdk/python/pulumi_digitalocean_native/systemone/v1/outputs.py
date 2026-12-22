@@ -124,23 +124,6 @@ class InferenceSystemoneCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in InferenceSystemoneCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        InferenceSystemoneCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        InferenceSystemoneCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -235,25 +218,6 @@ class SystemoneUsage(dict):
     """
     Token usage for the request. System One billing is input-token only.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "inputTokens":
-            suggest = "input_tokens"
-        elif key == "outputTokens":
-            suggest = "output_tokens"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SystemoneUsage. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SystemoneUsage.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SystemoneUsage.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  input_tokens: _builtins.int,
                  output_tokens: _builtins.int):

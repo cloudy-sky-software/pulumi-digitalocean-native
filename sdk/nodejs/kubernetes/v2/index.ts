@@ -5,6 +5,33 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteKubernetesAssociatedResourcesDangerouArgs } from "./executeKubernetesAssociatedResourcesDangerou";
+export const executeKubernetesAssociatedResourcesDangerou: typeof import("./executeKubernetesAssociatedResourcesDangerou").executeKubernetesAssociatedResourcesDangerou = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesAssociatedResourcesDangerou"], () => require("./executeKubernetesAssociatedResourcesDangerou"));
+
+export { ExecuteKubernetesAssociatedResourcesSelectiveArgs } from "./executeKubernetesAssociatedResourcesSelective";
+export const executeKubernetesAssociatedResourcesSelective: typeof import("./executeKubernetesAssociatedResourcesSelective").executeKubernetesAssociatedResourcesSelective = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesAssociatedResourcesSelective"], () => require("./executeKubernetesAssociatedResourcesSelective"));
+
+export { ExecuteKubernetesNodeArgs } from "./executeKubernetesNode";
+export const executeKubernetesNode: typeof import("./executeKubernetesNode").executeKubernetesNode = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesNode"], () => require("./executeKubernetesNode"));
+
+export { ExecuteKubernetesRecycleNodePoolArgs, ExecuteKubernetesRecycleNodePoolResult, ExecuteKubernetesRecycleNodePoolOutputArgs } from "./executeKubernetesRecycleNodePool";
+export const executeKubernetesRecycleNodePool: typeof import("./executeKubernetesRecycleNodePool").executeKubernetesRecycleNodePool = null as any;
+export const executeKubernetesRecycleNodePoolOutput: typeof import("./executeKubernetesRecycleNodePool").executeKubernetesRecycleNodePoolOutput = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesRecycleNodePool","executeKubernetesRecycleNodePoolOutput"], () => require("./executeKubernetesRecycleNodePool"));
+
+export { ExecuteKubernetesRunClusterLintArgs, ExecuteKubernetesRunClusterLintResult, ExecuteKubernetesRunClusterLintOutputArgs } from "./executeKubernetesRunClusterLint";
+export const executeKubernetesRunClusterLint: typeof import("./executeKubernetesRunClusterLint").executeKubernetesRunClusterLint = null as any;
+export const executeKubernetesRunClusterLintOutput: typeof import("./executeKubernetesRunClusterLint").executeKubernetesRunClusterLintOutput = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesRunClusterLint","executeKubernetesRunClusterLintOutput"], () => require("./executeKubernetesRunClusterLint"));
+
+export { ExecuteKubernetesUpgradeClusterArgs, ExecuteKubernetesUpgradeClusterResult, ExecuteKubernetesUpgradeClusterOutputArgs } from "./executeKubernetesUpgradeCluster";
+export const executeKubernetesUpgradeCluster: typeof import("./executeKubernetesUpgradeCluster").executeKubernetesUpgradeCluster = null as any;
+export const executeKubernetesUpgradeClusterOutput: typeof import("./executeKubernetesUpgradeCluster").executeKubernetesUpgradeClusterOutput = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesUpgradeCluster","executeKubernetesUpgradeClusterOutput"], () => require("./executeKubernetesUpgradeCluster"));
+
 export { GetKubernetesAvailableUpgradeArgs, GetKubernetesAvailableUpgradeResult, GetKubernetesAvailableUpgradeOutputArgs } from "./getKubernetesAvailableUpgrade";
 export const getKubernetesAvailableUpgrade: typeof import("./getKubernetesAvailableUpgrade").getKubernetesAvailableUpgrade = null as any;
 export const getKubernetesAvailableUpgradeOutput: typeof import("./getKubernetesAvailableUpgrade").getKubernetesAvailableUpgradeOutput = null as any;
@@ -50,11 +77,6 @@ export type KubernetesNodePool = import("./kubernetesNodePool").KubernetesNodePo
 export const KubernetesNodePool: typeof import("./kubernetesNodePool").KubernetesNodePool = null as any;
 utilities.lazyLoad(exports, ["KubernetesNodePool"], () => require("./kubernetesNodePool"));
 
-export { KubernetesRecycleNodePoolArgs } from "./kubernetesRecycleNodePool";
-export type KubernetesRecycleNodePool = import("./kubernetesRecycleNodePool").KubernetesRecycleNodePool;
-export const KubernetesRecycleNodePool: typeof import("./kubernetesRecycleNodePool").KubernetesRecycleNodePool = null as any;
-utilities.lazyLoad(exports, ["KubernetesRecycleNodePool"], () => require("./kubernetesRecycleNodePool"));
-
 export { KubernetesRegistrieArgs } from "./kubernetesRegistrie";
 export type KubernetesRegistrie = import("./kubernetesRegistrie").KubernetesRegistrie;
 export const KubernetesRegistrie: typeof import("./kubernetesRegistrie").KubernetesRegistrie = null as any;
@@ -64,16 +86,6 @@ export { KubernetesRegistryArgs } from "./kubernetesRegistry";
 export type KubernetesRegistry = import("./kubernetesRegistry").KubernetesRegistry;
 export const KubernetesRegistry: typeof import("./kubernetesRegistry").KubernetesRegistry = null as any;
 utilities.lazyLoad(exports, ["KubernetesRegistry"], () => require("./kubernetesRegistry"));
-
-export { KubernetesRunClusterLintArgs } from "./kubernetesRunClusterLint";
-export type KubernetesRunClusterLint = import("./kubernetesRunClusterLint").KubernetesRunClusterLint;
-export const KubernetesRunClusterLint: typeof import("./kubernetesRunClusterLint").KubernetesRunClusterLint = null as any;
-utilities.lazyLoad(exports, ["KubernetesRunClusterLint"], () => require("./kubernetesRunClusterLint"));
-
-export { KubernetesUpgradeClusterArgs } from "./kubernetesUpgradeCluster";
-export type KubernetesUpgradeCluster = import("./kubernetesUpgradeCluster").KubernetesUpgradeCluster;
-export const KubernetesUpgradeCluster: typeof import("./kubernetesUpgradeCluster").KubernetesUpgradeCluster = null as any;
-utilities.lazyLoad(exports, ["KubernetesUpgradeCluster"], () => require("./kubernetesUpgradeCluster"));
 
 export { ListKubernetesAssociatedResourcesArgs, ListKubernetesAssociatedResourcesResult, ListKubernetesAssociatedResourcesOutputArgs } from "./listKubernetesAssociatedResources";
 export const listKubernetesAssociatedResources: typeof import("./listKubernetesAssociatedResources").listKubernetesAssociatedResources = null as any;
@@ -107,16 +119,10 @@ const _module = {
                 return new KubernetesCluster(name, <any>undefined, { urn })
             case "digitalocean-native:kubernetes/v2:KubernetesNodePool":
                 return new KubernetesNodePool(name, <any>undefined, { urn })
-            case "digitalocean-native:kubernetes/v2:KubernetesRecycleNodePool":
-                return new KubernetesRecycleNodePool(name, <any>undefined, { urn })
             case "digitalocean-native:kubernetes/v2:KubernetesRegistrie":
                 return new KubernetesRegistrie(name, <any>undefined, { urn })
             case "digitalocean-native:kubernetes/v2:KubernetesRegistry":
                 return new KubernetesRegistry(name, <any>undefined, { urn })
-            case "digitalocean-native:kubernetes/v2:KubernetesRunClusterLint":
-                return new KubernetesRunClusterLint(name, <any>undefined, { urn })
-            case "digitalocean-native:kubernetes/v2:KubernetesUpgradeCluster":
-                return new KubernetesUpgradeCluster(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
