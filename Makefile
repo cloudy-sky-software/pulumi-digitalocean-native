@@ -24,9 +24,25 @@ ensure::
 	cd provider && GO111MODULE=on go mod tidy
 	cd sdk && GO111MODULE=on go mod tidy
 
+STAGED_SPEC := provider/spec/openapi.yml
+EMBEDDED_SPEC := ${PROVIDER_PATH}/cmd/$(CODEGEN)/openapi.yml
+
+.PHONY: fetch_api_spec sync_api_spec
 fetch_api_spec::
-	curl -fsSL https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml -o ${PROVIDER_PATH}/cmd/$(CODEGEN)/openapi.yml
-	npx --yes prettier ${PROVIDER_PATH}/cmd/$(CODEGEN)/openapi.yml --write
+	mkdir -p $(dir $(STAGED_SPEC))
+	curl -fsSL https://api-engineering.nyc3.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml -o $(STAGED_SPEC)
+	npx --yes prettier $(STAGED_SPEC) --write
+
+sync_api_spec::
+	cmp -s $(STAGED_SPEC) $(EMBEDDED_SPEC) || cp $(STAGED_SPEC) $(EMBEDDED_SPEC)
+
+# Both CI jobs build the generator. Only auto-regen-sdks.yml should promote
+# the staged spec; the clean-tree check must use the committed embedded YAML.
+ifeq ($(GITHUB_JOB),regen-sdks)
+ifneq ($(wildcard $(STAGED_SPEC)),)
+gen:: sync_api_spec
+endif
+endif
 
 gen::
 	(cd provider && go build -o $(WORKING_DIR)/bin/${CODEGEN} -ldflags "-X ${PROJECT}/${VERSION_PATH}=${VERSION}" ${PROJECT}/${PROVIDER_PATH}/cmd/$(CODEGEN))
