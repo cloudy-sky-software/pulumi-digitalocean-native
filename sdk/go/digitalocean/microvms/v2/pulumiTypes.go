@@ -5129,7 +5129,7 @@ func (o MicrovmImageCategoryArrayOutput) Index(i pulumi.IntInput) MicrovmImageCa
 // What a create from this image uses and must meet.
 type MicrovmImageCreateProperties struct {
 	// The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
-	Defaults MicrovmImageCreatePropertiesDefaultsProperties `pulumi:"defaults"`
+	Defaults_ MicrovmImageCreatePropertiesDefaultsProperties `pulumi:"defaults_"`
 	// The rules that a create must meet. A create that breaks one is rejected with a 400.
 	Requirements MicrovmImageCreatePropertiesRequirementsProperties `pulumi:"requirements"`
 }
@@ -5140,7 +5140,7 @@ func (val *MicrovmImageCreateProperties) Defaults() *MicrovmImageCreatePropertie
 		return nil
 	}
 	tmp := *val
-	tmp.Defaults = *tmp.Defaults.Defaults()
+	tmp.Defaults_ = *tmp.Defaults_.Defaults()
 
 	return &tmp
 }
@@ -5161,8 +5161,10 @@ func (o MicrovmImageCreatePropertiesOutput) ToMicrovmImageCreatePropertiesOutput
 }
 
 // The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
-func (o MicrovmImageCreatePropertiesOutput) Defaults() MicrovmImageCreatePropertiesDefaultsPropertiesOutput {
-	return o.ApplyT(func(v MicrovmImageCreateProperties) MicrovmImageCreatePropertiesDefaultsProperties { return v.Defaults }).(MicrovmImageCreatePropertiesDefaultsPropertiesOutput)
+func (o MicrovmImageCreatePropertiesOutput) Defaults_() MicrovmImageCreatePropertiesDefaultsPropertiesOutput {
+	return o.ApplyT(func(v MicrovmImageCreateProperties) MicrovmImageCreatePropertiesDefaultsProperties {
+		return v.Defaults_
+	}).(MicrovmImageCreatePropertiesDefaultsPropertiesOutput)
 }
 
 // The rules that a create must meet. A create that breaks one is rejected with a 400.

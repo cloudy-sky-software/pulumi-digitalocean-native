@@ -16,16 +16,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
     /// </summary>
     public sealed class SandboxeSandboxAgentInputsArgs : global::Pulumi.ResourceArgs
     {
-        [Input("defaults")]
-        private InputMap<object>? _defaults;
+        [Input("defaults_")]
+        private InputMap<object>? _defaults_;
 
         /// <summary>
         /// Inputs merged under every turn.
         /// </summary>
-        public InputMap<object> Defaults
+        public InputMap<object> Defaults_
         {
-            get => _defaults ?? (_defaults = new InputMap<object>());
-            set => _defaults = value;
+            get => _defaults_ ?? (_defaults_ = new InputMap<object>());
+            set => _defaults_ = value;
         }
 
         /// <summary>

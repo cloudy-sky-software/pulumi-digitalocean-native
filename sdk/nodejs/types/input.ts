@@ -28902,7 +28902,7 @@ export namespace sandboxes {
             /**
              * Inputs merged under every turn.
              */
-            defaults?: pulumi.Input<{[key: string]: any} | undefined>;
+            defaults_?: pulumi.Input<{[key: string]: any} | undefined>;
             /**
              * The input a turn's text fills. Required with `schema`.
              */

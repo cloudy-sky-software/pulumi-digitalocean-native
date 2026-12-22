@@ -1698,24 +1698,24 @@ class MicrovmImageCreateProperties(dict):
     What a create from this image uses and must meet.
     """
     def __init__(__self__, *,
-                 defaults: 'outputs.MicrovmImageCreatePropertiesDefaultsProperties',
+                 defaults_: 'outputs.MicrovmImageCreatePropertiesDefaultsProperties',
                  requirements: 'outputs.MicrovmImageCreatePropertiesRequirementsProperties'):
         """
         What a create from this image uses and must meet.
 
-        :param 'MicrovmImageCreatePropertiesDefaultsProperties' defaults: The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
+        :param 'MicrovmImageCreatePropertiesDefaultsProperties' defaults_: The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
         :param 'MicrovmImageCreatePropertiesRequirementsProperties' requirements: The rules that a create must meet. A create that breaks one is rejected with a 400.
         """
-        pulumi.set(__self__, "defaults", defaults)
+        pulumi.set(__self__, "defaults_", defaults_)
         pulumi.set(__self__, "requirements", requirements)
 
     @_builtins.property
     @pulumi.getter
-    def defaults(self) -> 'outputs.MicrovmImageCreatePropertiesDefaultsProperties':
+    def defaults_(self) -> 'outputs.MicrovmImageCreatePropertiesDefaultsProperties':
         """
         The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
         """
-        return pulumi.get(self, "defaults")
+        return pulumi.get(self, "defaults_")
 
     @_builtins.property
     @pulumi.getter

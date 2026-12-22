@@ -7579,7 +7579,7 @@ func (o SandboxeSandboxAgentFrameworkPtrOutput) Subdir() pulumi.StringPtrOutput 
 // For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 type SandboxeSandboxAgentInputs struct {
 	// Inputs merged under every turn.
-	Defaults map[string]interface{} `pulumi:"defaults"`
+	Defaults_ map[string]interface{} `pulumi:"defaults_"`
 	// The input a turn's text fills. Required with `schema`.
 	PromptKey *string `pulumi:"promptKey"`
 	// The inputs the Crew reads, by name. When set, a turn may carry only these.
@@ -7600,7 +7600,7 @@ type SandboxeSandboxAgentInputsInput interface {
 // For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 type SandboxeSandboxAgentInputsArgs struct {
 	// Inputs merged under every turn.
-	Defaults pulumi.MapInput `pulumi:"defaults"`
+	Defaults_ pulumi.MapInput `pulumi:"defaults_"`
 	// The input a turn's text fills. Required with `schema`.
 	PromptKey pulumi.StringPtrInput `pulumi:"promptKey"`
 	// The inputs the Crew reads, by name. When set, a turn may carry only these.
@@ -7686,8 +7686,8 @@ func (o SandboxeSandboxAgentInputsOutput) ToSandboxeSandboxAgentInputsPtrOutputW
 }
 
 // Inputs merged under every turn.
-func (o SandboxeSandboxAgentInputsOutput) Defaults() pulumi.MapOutput {
-	return o.ApplyT(func(v SandboxeSandboxAgentInputs) map[string]interface{} { return v.Defaults }).(pulumi.MapOutput)
+func (o SandboxeSandboxAgentInputsOutput) Defaults_() pulumi.MapOutput {
+	return o.ApplyT(func(v SandboxeSandboxAgentInputs) map[string]interface{} { return v.Defaults_ }).(pulumi.MapOutput)
 }
 
 // The input a turn's text fills. Required with `schema`.
@@ -7725,12 +7725,12 @@ func (o SandboxeSandboxAgentInputsPtrOutput) Elem() SandboxeSandboxAgentInputsOu
 }
 
 // Inputs merged under every turn.
-func (o SandboxeSandboxAgentInputsPtrOutput) Defaults() pulumi.MapOutput {
+func (o SandboxeSandboxAgentInputsPtrOutput) Defaults_() pulumi.MapOutput {
 	return o.ApplyT(func(v *SandboxeSandboxAgentInputs) map[string]interface{} {
 		if v == nil {
 			return nil
 		}
-		return v.Defaults
+		return v.Defaults_
 	}).(pulumi.MapOutput)
 }
 
@@ -15186,7 +15186,7 @@ func (o SandboxesSandboxAgentFrameworkPtrOutput) Subdir() pulumi.StringPtrOutput
 // For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 type SandboxesSandboxAgentInputs struct {
 	// Inputs merged under every turn.
-	Defaults map[string]interface{} `pulumi:"defaults"`
+	Defaults_ map[string]interface{} `pulumi:"defaults_"`
 	// The input a turn's text fills. Required with `schema`.
 	PromptKey *string `pulumi:"promptKey"`
 	// The inputs the Crew reads, by name. When set, a turn may carry only these.
@@ -15209,8 +15209,8 @@ func (o SandboxesSandboxAgentInputsOutput) ToSandboxesSandboxAgentInputsOutputWi
 }
 
 // Inputs merged under every turn.
-func (o SandboxesSandboxAgentInputsOutput) Defaults() pulumi.MapOutput {
-	return o.ApplyT(func(v SandboxesSandboxAgentInputs) map[string]interface{} { return v.Defaults }).(pulumi.MapOutput)
+func (o SandboxesSandboxAgentInputsOutput) Defaults_() pulumi.MapOutput {
+	return o.ApplyT(func(v SandboxesSandboxAgentInputs) map[string]interface{} { return v.Defaults_ }).(pulumi.MapOutput)
 }
 
 // The input a turn's text fills. Required with `schema`.
@@ -15248,12 +15248,12 @@ func (o SandboxesSandboxAgentInputsPtrOutput) Elem() SandboxesSandboxAgentInputs
 }
 
 // Inputs merged under every turn.
-func (o SandboxesSandboxAgentInputsPtrOutput) Defaults() pulumi.MapOutput {
+func (o SandboxesSandboxAgentInputsPtrOutput) Defaults_() pulumi.MapOutput {
 	return o.ApplyT(func(v *SandboxesSandboxAgentInputs) map[string]interface{} {
 		if v == nil {
 			return nil
 		}
-		return v.Defaults
+		return v.Defaults_
 	}).(pulumi.MapOutput)
 }
 

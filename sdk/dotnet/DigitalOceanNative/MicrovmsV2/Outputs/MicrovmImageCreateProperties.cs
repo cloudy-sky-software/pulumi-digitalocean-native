@@ -20,7 +20,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MicrovmsV2.Outputs
         /// <summary>
         /// The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
         /// </summary>
-        public readonly Outputs.MicrovmImageCreatePropertiesDefaultsProperties Defaults;
+        public readonly Outputs.MicrovmImageCreatePropertiesDefaultsProperties Defaults_;
         /// <summary>
         /// The rules that a create must meet. A create that breaks one is rejected with a 400.
         /// </summary>
@@ -28,11 +28,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MicrovmsV2.Outputs
 
         [OutputConstructor]
         private MicrovmImageCreateProperties(
-            Outputs.MicrovmImageCreatePropertiesDefaultsProperties defaults,
+            Outputs.MicrovmImageCreatePropertiesDefaultsProperties defaults_,
 
             Outputs.MicrovmImageCreatePropertiesRequirementsProperties requirements)
         {
-            Defaults = defaults;
+            Defaults_ = defaults_;
             Requirements = requirements;
         }
     }

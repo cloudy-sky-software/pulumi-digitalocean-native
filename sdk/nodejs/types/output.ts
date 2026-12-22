@@ -22969,7 +22969,7 @@ export namespace harness_runtime {
         }
 
         export interface AgentManifestSpecProperties {
-            defaults?: outputs.harness_runtime.v2.AgentManifestSpecPropertiesDefaultsProperties;
+            defaults_?: outputs.harness_runtime.v2.AgentManifestSpecPropertiesDefaultsProperties;
             /**
              * Non-secret guest env (debug-readable - never put secrets here; use spec.secrets). Reserved platform keys (TEAM_ID, SESSION_ID, SANDBOX_ID, CONTROL_PLANE_CALLBACK_URL, SANDBOX_TEMPLATE, SANDBOX_AGENT_WORKDIR, SIZE_SLUG, SANDBOX_IMAGE_ID, SANDBOX_OCI_REF, PLANO_PERMISSION_*) are rejected. Credential-looking values (dop_v1_..., sk-..., ghp_...) trigger a create-time warning.
              */
@@ -27663,7 +27663,7 @@ export namespace microvms {
             /**
              * The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format.
              */
-            defaults: outputs.microvms.v2.MicrovmImageCreatePropertiesDefaultsProperties;
+            defaults_: outputs.microvms.v2.MicrovmImageCreatePropertiesDefaultsProperties;
             /**
              * The rules that a create must meet. A create that breaks one is rejected with a 400.
              */
@@ -27675,7 +27675,7 @@ export namespace microvms {
         export function microvmImageCreatePropertiesProvideDefaults(val: MicrovmImageCreateProperties): MicrovmImageCreateProperties {
             return {
                 ...val,
-                defaults: outputs.microvms.v2.microvmImageCreatePropertiesDefaultsPropertiesProvideDefaults(val.defaults),
+                defaults_: outputs.microvms.v2.microvmImageCreatePropertiesDefaultsPropertiesProvideDefaults(val.defaults_),
             };
         }
 
@@ -32946,7 +32946,7 @@ export namespace sandboxes {
             /**
              * Inputs merged under every turn.
              */
-            defaults?: {[key: string]: any};
+            defaults_?: {[key: string]: any};
             /**
              * The input a turn's text fills. Required with `schema`.
              */
@@ -33552,7 +33552,7 @@ export namespace sandboxes {
             /**
              * Inputs merged under every turn.
              */
-            defaults?: {[key: string]: any};
+            defaults_?: {[key: string]: any};
             /**
              * The input a turn's text fills. Required with `schema`.
              */

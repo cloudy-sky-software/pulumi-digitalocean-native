@@ -659,7 +659,7 @@ func (o AgentManifestMetadataPropertiesPtrOutput) Name() pulumi.StringPtrOutput 
 }
 
 type AgentManifestSpecProperties struct {
-	Defaults *AgentManifestSpecPropertiesDefaultsProperties `pulumi:"defaults"`
+	Defaults_ *AgentManifestSpecPropertiesDefaultsProperties `pulumi:"defaults_"`
 	// Non-secret guest env (debug-readable - never put secrets here; use spec.secrets). Reserved platform keys (TEAM_ID, SESSION_ID, SANDBOX_ID, CONTROL_PLANE_CALLBACK_URL, SANDBOX_TEMPLATE, SANDBOX_AGENT_WORKDIR, SIZE_SLUG, SANDBOX_IMAGE_ID, SANDBOX_OCI_REF, PLANO_PERMISSION_*) are rejected. Credential-looking values (dop_v1_..., sk-..., ghp_...) trigger a create-time warning.
 	Env map[string]string `pulumi:"env"`
 	// Accepted, not yet enforced (returns a warning).
@@ -699,8 +699,8 @@ func (o AgentManifestSpecPropertiesOutput) ToAgentManifestSpecPropertiesOutputWi
 	return o
 }
 
-func (o AgentManifestSpecPropertiesOutput) Defaults() AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput {
-	return o.ApplyT(func(v AgentManifestSpecProperties) *AgentManifestSpecPropertiesDefaultsProperties { return v.Defaults }).(AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput)
+func (o AgentManifestSpecPropertiesOutput) Defaults_() AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput {
+	return o.ApplyT(func(v AgentManifestSpecProperties) *AgentManifestSpecPropertiesDefaultsProperties { return v.Defaults_ }).(AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput)
 }
 
 // Non-secret guest env (debug-readable - never put secrets here; use spec.secrets). Reserved platform keys (TEAM_ID, SESSION_ID, SANDBOX_ID, CONTROL_PLANE_CALLBACK_URL, SANDBOX_TEMPLATE, SANDBOX_AGENT_WORKDIR, SIZE_SLUG, SANDBOX_IMAGE_ID, SANDBOX_OCI_REF, PLANO_PERMISSION_*) are rejected. Credential-looking values (dop_v1_..., sk-..., ghp_...) trigger a create-time warning.
@@ -790,12 +790,12 @@ func (o AgentManifestSpecPropertiesPtrOutput) Elem() AgentManifestSpecProperties
 	}).(AgentManifestSpecPropertiesOutput)
 }
 
-func (o AgentManifestSpecPropertiesPtrOutput) Defaults() AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput {
+func (o AgentManifestSpecPropertiesPtrOutput) Defaults_() AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput {
 	return o.ApplyT(func(v *AgentManifestSpecProperties) *AgentManifestSpecPropertiesDefaultsProperties {
 		if v == nil {
 			return nil
 		}
-		return v.Defaults
+		return v.Defaults_
 	}).(AgentManifestSpecPropertiesDefaultsPropertiesPtrOutput)
 }
 

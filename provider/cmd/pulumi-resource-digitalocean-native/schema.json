@@ -43714,7 +43714,7 @@
         },
         "digitalocean-native:harness-runtime/v2:AgentManifestSpecProperties": {
             "properties": {
-                "defaults": {
+                "defaults_": {
                     "$ref": "#/types/digitalocean-native:harness-runtime/v2:AgentManifestSpecPropertiesDefaultsProperties"
                 },
                 "env": {
@@ -53703,7 +53703,7 @@
         "digitalocean-native:microvms/v2:MicrovmImageCreateProperties": {
             "description": "What a create from this image uses and must meet.",
             "properties": {
-                "defaults": {
+                "defaults_": {
                     "$ref": "#/types/digitalocean-native:microvms/v2:MicrovmImageCreatePropertiesDefaultsProperties",
                     "description": "The values a create uses when the request leaves the field out. Each key is a key of the create request and has the same format."
                 },
@@ -53714,7 +53714,7 @@
             },
             "type": "object",
             "required": [
-                "defaults",
+                "defaults_",
                 "requirements"
             ]
         },
@@ -66409,7 +66409,7 @@
         "digitalocean-native:sandboxes/v2:SandboxeSandboxAgentInputs": {
             "description": "For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.",
             "properties": {
-                "defaults": {
+                "defaults_": {
                     "type": "object",
                     "additionalProperties": {
                         "$ref": "pulumi.json#/Any"
@@ -67140,7 +67140,7 @@
         "digitalocean-native:sandboxes/v2:SandboxesSandboxAgentInputs": {
             "description": "For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.",
             "properties": {
-                "defaults": {
+                "defaults_": {
                     "type": "object",
                     "additionalProperties": {
                         "$ref": "pulumi.json#/Any"

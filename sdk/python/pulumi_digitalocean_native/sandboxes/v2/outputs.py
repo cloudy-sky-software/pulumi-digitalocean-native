@@ -2399,18 +2399,18 @@ class SandboxeSandboxAgentInputs(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 defaults: Optional[Mapping[str, Any]] = None,
+                 defaults_: Optional[Mapping[str, Any]] = None,
                  prompt_key: Optional[_builtins.str] = None,
                  schema: Optional[Mapping[str, 'outputs.SandboxAgentInputsSchemaProperties']] = None):
         """
         For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 
-        :param Mapping[str, Any] defaults: Inputs merged under every turn.
+        :param Mapping[str, Any] defaults_: Inputs merged under every turn.
         :param _builtins.str prompt_key: The input a turn's text fills. Required with `schema`.
         :param Mapping[str, 'SandboxAgentInputsSchemaProperties'] schema: The inputs the Crew reads, by name. When set, a turn may carry only these.
         """
-        if defaults is not None:
-            pulumi.set(__self__, "defaults", defaults)
+        if defaults_ is not None:
+            pulumi.set(__self__, "defaults_", defaults_)
         if prompt_key is not None:
             pulumi.set(__self__, "prompt_key", prompt_key)
         if schema is not None:
@@ -2418,11 +2418,11 @@ class SandboxeSandboxAgentInputs(dict):
 
     @_builtins.property
     @pulumi.getter
-    def defaults(self) -> Optional[Mapping[str, Any]]:
+    def defaults_(self) -> Optional[Mapping[str, Any]]:
         """
         Inputs merged under every turn.
         """
-        return pulumi.get(self, "defaults")
+        return pulumi.get(self, "defaults_")
 
     @_builtins.property
     @pulumi.getter(name="promptKey")
@@ -4393,18 +4393,18 @@ class SandboxesSandboxAgentInputs(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 defaults: Optional[Mapping[str, Any]] = None,
+                 defaults_: Optional[Mapping[str, Any]] = None,
                  prompt_key: Optional[_builtins.str] = None,
                  schema: Optional[Mapping[str, 'outputs.SandboxAgentInputsSchemaProperties']] = None):
         """
         For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 
-        :param Mapping[str, Any] defaults: Inputs merged under every turn.
+        :param Mapping[str, Any] defaults_: Inputs merged under every turn.
         :param _builtins.str prompt_key: The input a turn's text fills. Required with `schema`.
         :param Mapping[str, 'SandboxAgentInputsSchemaProperties'] schema: The inputs the Crew reads, by name. When set, a turn may carry only these.
         """
-        if defaults is not None:
-            pulumi.set(__self__, "defaults", defaults)
+        if defaults_ is not None:
+            pulumi.set(__self__, "defaults_", defaults_)
         if prompt_key is not None:
             pulumi.set(__self__, "prompt_key", prompt_key)
         if schema is not None:
@@ -4412,11 +4412,11 @@ class SandboxesSandboxAgentInputs(dict):
 
     @_builtins.property
     @pulumi.getter
-    def defaults(self) -> Optional[Mapping[str, Any]]:
+    def defaults_(self) -> Optional[Mapping[str, Any]]:
         """
         Inputs merged under every turn.
         """
-        return pulumi.get(self, "defaults")
+        return pulumi.get(self, "defaults_")
 
     @_builtins.property
     @pulumi.getter(name="promptKey")

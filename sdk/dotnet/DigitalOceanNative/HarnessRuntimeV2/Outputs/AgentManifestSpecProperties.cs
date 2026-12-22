@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.HarnessRuntimeV2.Outputs
     [OutputType]
     public sealed class AgentManifestSpecProperties
     {
-        public readonly Outputs.AgentManifestSpecPropertiesDefaultsProperties? Defaults;
+        public readonly Outputs.AgentManifestSpecPropertiesDefaultsProperties? Defaults_;
         /// <summary>
         /// Non-secret guest env (debug-readable - never put secrets here; use spec.secrets). Reserved platform keys (TEAM_ID, SESSION_ID, SANDBOX_ID, CONTROL_PLANE_CALLBACK_URL, SANDBOX_TEMPLATE, SANDBOX_AGENT_WORKDIR, SIZE_SLUG, SANDBOX_IMAGE_ID, SANDBOX_OCI_REF, PLANO_PERMISSION_*) are rejected. Credential-looking values (dop_v1_..., sk-..., ghp_...) trigger a create-time warning.
         /// </summary>
@@ -63,7 +63,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.HarnessRuntimeV2.Outputs
 
         [OutputConstructor]
         private AgentManifestSpecProperties(
-            Outputs.AgentManifestSpecPropertiesDefaultsProperties? defaults,
+            Outputs.AgentManifestSpecPropertiesDefaultsProperties? defaults_,
 
             ImmutableDictionary<string, string>? env,
 
@@ -89,7 +89,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.HarnessRuntimeV2.Outputs
 
             Outputs.AgentManifestSpecPropertiesWorkspaceProperties? workspace)
         {
-            Defaults = defaults;
+            Defaults_ = defaults_;
             Env = env;
             Memory = memory;
             Mode = mode;

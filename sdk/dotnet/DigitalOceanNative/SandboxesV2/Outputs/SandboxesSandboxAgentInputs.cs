@@ -20,7 +20,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// <summary>
         /// Inputs merged under every turn.
         /// </summary>
-        public readonly ImmutableDictionary<string, object>? Defaults;
+        public readonly ImmutableDictionary<string, object>? Defaults_;
         /// <summary>
         /// The input a turn's text fills. Required with `schema`.
         /// </summary>
@@ -32,13 +32,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 
         [OutputConstructor]
         private SandboxesSandboxAgentInputs(
-            ImmutableDictionary<string, object>? defaults,
+            ImmutableDictionary<string, object>? defaults_,
 
             string? promptKey,
 
             ImmutableDictionary<string, Outputs.SandboxAgentInputsSchemaProperties>? schema)
         {
-            Defaults = defaults;
+            Defaults_ = defaults_;
             PromptKey = promptKey;
             Schema = schema;
         }

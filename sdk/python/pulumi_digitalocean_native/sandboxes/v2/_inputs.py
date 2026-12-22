@@ -2781,7 +2781,7 @@ class SandboxeSandboxAgentInputsArgsDict(TypedDict):
     """
     For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
     """
-    defaults: NotRequired[pulumi.Input[Optional[Mapping[str, Any]]]]
+    defaults_: NotRequired[pulumi.Input[Optional[Mapping[str, Any]]]]
     """
     Inputs merged under every turn.
     """
@@ -2797,18 +2797,18 @@ class SandboxeSandboxAgentInputsArgsDict(TypedDict):
 @pulumi.input_type
 class SandboxeSandboxAgentInputsArgs:
     def __init__(__self__, *,
-                 defaults: pulumi.Input[Optional[Mapping[str, Any]]] = None,
+                 defaults_: pulumi.Input[Optional[Mapping[str, Any]]] = None,
                  prompt_key: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[Mapping[str, pulumi.Input['SandboxAgentInputsSchemaPropertiesArgs']]]] = None):
         """
         For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 
-        :param pulumi.Input[Mapping[str, Any]] defaults: Inputs merged under every turn.
+        :param pulumi.Input[Mapping[str, Any]] defaults_: Inputs merged under every turn.
         :param pulumi.Input[_builtins.str] prompt_key: The input a turn's text fills. Required with `schema`.
         :param pulumi.Input[Mapping[str, pulumi.Input['SandboxAgentInputsSchemaPropertiesArgs']]] schema: The inputs the Crew reads, by name. When set, a turn may carry only these.
         """
-        if defaults is not None:
-            pulumi.set(__self__, "defaults", defaults)
+        if defaults_ is not None:
+            pulumi.set(__self__, "defaults_", defaults_)
         if prompt_key is not None:
             pulumi.set(__self__, "prompt_key", prompt_key)
         if schema is not None:
@@ -2816,15 +2816,15 @@ class SandboxeSandboxAgentInputsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def defaults(self) -> pulumi.Input[Optional[Mapping[str, Any]]]:
+    def defaults_(self) -> pulumi.Input[Optional[Mapping[str, Any]]]:
         """
         Inputs merged under every turn.
         """
-        return pulumi.get(self, "defaults")
+        return pulumi.get(self, "defaults_")
 
-    @defaults.setter
-    def defaults(self, value: pulumi.Input[Optional[Mapping[str, Any]]]):
-        pulumi.set(self, "defaults", value)
+    @defaults_.setter
+    def defaults_(self, value: pulumi.Input[Optional[Mapping[str, Any]]]):
+        pulumi.set(self, "defaults_", value)
 
     @_builtins.property
     @pulumi.getter(name="promptKey")

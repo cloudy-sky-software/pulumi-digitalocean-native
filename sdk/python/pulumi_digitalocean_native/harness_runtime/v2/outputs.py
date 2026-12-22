@@ -569,7 +569,7 @@ class AgentManifestMetadataProperties(dict):
 class AgentManifestSpecProperties(dict):
     def __init__(__self__, *,
                  runtime: 'outputs.AgentManifestSpecPropertiesRuntimeProperties',
-                 defaults: Optional['outputs.AgentManifestSpecPropertiesDefaultsProperties'] = None,
+                 defaults_: Optional['outputs.AgentManifestSpecPropertiesDefaultsProperties'] = None,
                  env: Optional[Mapping[str, _builtins.str]] = None,
                  memory: Optional['outputs.AgentManifestSpecPropertiesMemoryProperties'] = None,
                  mode: Optional['AgentManifestSpecPropertiesMode'] = None,
@@ -595,8 +595,8 @@ class AgentManifestSpecProperties(dict):
         :param 'AgentManifestSpecPropertiesWorkspaceProperties' workspace: Repositories the session works against.
         """
         pulumi.set(__self__, "runtime", runtime)
-        if defaults is not None:
-            pulumi.set(__self__, "defaults", defaults)
+        if defaults_ is not None:
+            pulumi.set(__self__, "defaults_", defaults_)
         if env is not None:
             pulumi.set(__self__, "env", env)
         if memory is not None:
@@ -630,8 +630,8 @@ class AgentManifestSpecProperties(dict):
 
     @_builtins.property
     @pulumi.getter
-    def defaults(self) -> Optional['outputs.AgentManifestSpecPropertiesDefaultsProperties']:
-        return pulumi.get(self, "defaults")
+    def defaults_(self) -> Optional['outputs.AgentManifestSpecPropertiesDefaultsProperties']:
+        return pulumi.get(self, "defaults_")
 
     @_builtins.property
     @pulumi.getter
