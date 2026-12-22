@@ -10,6 +10,7 @@ import (
 	"github.com/getkin/kin-openapi/openapi3"
 
 	dotnetgen "github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3/codegen"
+	gocodegen "github.com/pulumi/pulumi/pkg/v3/codegen/go"
 	nodejsgen "github.com/pulumi/pulumi/pkg/v3/codegen/nodejs"
 	pschema "github.com/pulumi/pulumi/pkg/v3/codegen/schema"
 
@@ -180,8 +181,8 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 		RootNamespace: "CloudySkySoftware.Pulumi",
 	})
 
-	pkg.Language["go"] = rawMessage(map[string]interface{}{
-		"importBasePath": "github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean",
+	pkg.Language["go"] = rawMessage(gocodegen.GoPackageInfo{
+		ImportBasePath: "github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean",
 	})
 
 	pkg.Language["nodejs"] = rawMessage(nodejsgen.NodePackageInfo{
