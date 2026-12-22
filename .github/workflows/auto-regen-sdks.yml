@@ -1,8 +1,7 @@
 on:
   push:
     paths:
-      - spec.json
-      - "provider/**/openapi.yml"
+      - openapi_next.yml
     branches:
       - main
 
@@ -55,6 +54,9 @@ jobs:
         uses: pulumi/actions@598b17045ce608f3af1f68e06c04649a0ab4a829
         with:
           pulumi-version: latest
+
+      - name: Copy API spec changes to current
+        run: make sync_api_spec
 
       - name: Generate Pulumi schema
         run: make gen generate_schema
