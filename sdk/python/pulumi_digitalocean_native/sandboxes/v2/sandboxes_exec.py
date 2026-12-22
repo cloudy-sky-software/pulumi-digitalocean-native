@@ -22,6 +22,7 @@ __all__ = ['SandboxesExecArgs', 'SandboxesExec']
 class SandboxesExecArgs:
     def __init__(__self__, *,
                  argv: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 background: pulumi.Input[Optional[_builtins.bool]] = None,
                  env_vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  keep_alive: pulumi.Input[Optional[_builtins.bool]] = None,
                  keep_stdin_open: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -35,6 +36,7 @@ class SandboxesExecArgs:
         The set of arguments for constructing a SandboxesExec resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] argv: `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
+        :param pulumi.Input[_builtins.bool] background: When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
         :param pulumi.Input[_builtins.bool] keep_alive: When true (requires `pty`), closing the stream detaches instead of ending the PTY. Reattach with `GET .../exec/{exec_id}/stream`; end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the PTY's lifetime (at most 4 hours); zero means 4 hours. The PTY keeps its slot against the per-sandbox PTY limit until it ends.
         :param pulumi.Input[_builtins.bool] keep_stdin_open: When true, stdin stays open for later stdin writes after the start stream half-closes.
         :param pulumi.Input['PtyArgs'] pty: When set, allocate a PTY. Optional fields default to 24x80 and `xterm-256color`.
@@ -46,6 +48,8 @@ class SandboxesExecArgs:
         """
         if argv is not None:
             pulumi.set(__self__, "argv", argv)
+        if background is not None:
+            pulumi.set(__self__, "background", background)
         if env_vars is not None:
             pulumi.set(__self__, "env_vars", env_vars)
         if keep_alive is not None:
@@ -76,6 +80,18 @@ class SandboxesExecArgs:
     @argv.setter
     def argv(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "argv", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def background(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+        """
+        return pulumi.get(self, "background")
+
+    @background.setter
+    def background(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "background", value)
 
     @_builtins.property
     @pulumi.getter(name="envVars")
@@ -190,6 +206,7 @@ class SandboxesExec(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  argv: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 background: pulumi.Input[Optional[_builtins.bool]] = None,
                  env_vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  keep_alive: pulumi.Input[Optional[_builtins.bool]] = None,
                  keep_stdin_open: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -206,6 +223,7 @@ class SandboxesExec(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] argv: `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
+        :param pulumi.Input[_builtins.bool] background: When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
         :param pulumi.Input[_builtins.bool] keep_alive: When true (requires `pty`), closing the stream detaches instead of ending the PTY. Reattach with `GET .../exec/{exec_id}/stream`; end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the PTY's lifetime (at most 4 hours); zero means 4 hours. The PTY keeps its slot against the per-sandbox PTY limit until it ends.
         :param pulumi.Input[_builtins.bool] keep_stdin_open: When true, stdin stays open for later stdin writes after the start stream half-closes.
         :param pulumi.Input[Union['PtyArgs', 'PtyArgsDict', 'outputs.Pty']] pty: When set, allocate a PTY. Optional fields default to 24x80 and `xterm-256color`.
@@ -240,6 +258,7 @@ class SandboxesExec(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  argv: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 background: pulumi.Input[Optional[_builtins.bool]] = None,
                  env_vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  keep_alive: pulumi.Input[Optional[_builtins.bool]] = None,
                  keep_stdin_open: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -259,6 +278,7 @@ class SandboxesExec(pulumi.CustomResource):
             __props__ = SandboxesExecArgs.__new__(SandboxesExecArgs)
 
             __props__.__dict__["argv"] = argv
+            __props__.__dict__["background"] = background
             __props__.__dict__["env_vars"] = env_vars
             __props__.__dict__["keep_alive"] = keep_alive
             __props__.__dict__["keep_stdin_open"] = keep_stdin_open
@@ -293,6 +313,7 @@ class SandboxesExec(pulumi.CustomResource):
         __props__ = SandboxesExecArgs.__new__(SandboxesExecArgs)
 
         __props__.__dict__["argv"] = None
+        __props__.__dict__["background"] = None
         __props__.__dict__["env_vars"] = None
         __props__.__dict__["error"] = None
         __props__.__dict__["keep_alive"] = None
@@ -318,6 +339,14 @@ class SandboxesExec(pulumi.CustomResource):
         `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
         """
         return pulumi.get(self, "argv")
+
+    @_builtins.property
+    @pulumi.getter
+    def background(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+        """
+        return pulumi.get(self, "background")
 
     @_builtins.property
     @pulumi.getter(name="envVars")

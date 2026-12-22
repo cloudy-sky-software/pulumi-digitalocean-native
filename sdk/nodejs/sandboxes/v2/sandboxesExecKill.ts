@@ -76,7 +76,7 @@ export class SandboxesExecKill extends pulumi.CustomResource {
  */
 export interface SandboxesExecKillArgs {
     /**
-     * The ID of the exec session returned by the start stream.
+     * The ID of the exec returned by the `started` event of the start stream.
      */
     execId?: pulumi.Input<string | undefined>;
     /**

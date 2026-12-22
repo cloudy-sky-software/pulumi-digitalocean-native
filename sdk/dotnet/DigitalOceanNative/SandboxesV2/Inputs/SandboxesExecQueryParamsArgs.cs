@@ -22,6 +22,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
         [Input("create")]
         public Input<Inputs.SandboxesExecCreateQueryParamsArgs>? Create { get; set; }
 
+        /// <summary>
+        /// Query params for the read operation.
+        /// </summary>
+        [Input("read")]
+        public Input<Inputs.SandboxesExecReadQueryParamsArgs>? Read { get; set; }
+
         public SandboxesExecQueryParamsArgs()
         {
         }

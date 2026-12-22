@@ -31,7 +31,7 @@ class SandboxesExecResizeArgs:
 
         :param pulumi.Input[_builtins.int] cols: Terminal columns. Must be between 1 and 1000.
         :param pulumi.Input[_builtins.int] rows: Terminal rows. Must be between 1 and 1000.
-        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec session returned by the start stream.
+        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec returned by the `started` event of the start stream.
         :param pulumi.Input['SandboxesExecResizeQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] sandbox_id: The unique ID of the sandbox.
         """
@@ -72,7 +72,7 @@ class SandboxesExecResizeArgs:
     @pulumi.getter(name="execId")
     def exec_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the exec session returned by the start stream.
+        The ID of the exec returned by the `started` event of the start stream.
         """
         return pulumi.get(self, "exec_id")
 
@@ -123,7 +123,7 @@ class SandboxesExecResize(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] cols: Terminal columns. Must be between 1 and 1000.
-        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec session returned by the start stream.
+        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec returned by the `started` event of the start stream.
         :param pulumi.Input[Union['SandboxesExecResizeQueryParamsArgs', 'SandboxesExecResizeQueryParamsArgsDict', 'outputs.SandboxesExecResizeQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.int] rows: Terminal rows. Must be between 1 and 1000.
         :param pulumi.Input[_builtins.str] sandbox_id: The unique ID of the sandbox.

@@ -19,6 +19,11 @@ export const getSandboxesCommandsStream: typeof import("./getSandboxesCommandsSt
 export const getSandboxesCommandsStreamOutput: typeof import("./getSandboxesCommandsStream").getSandboxesCommandsStreamOutput = null as any;
 utilities.lazyLoad(exports, ["getSandboxesCommandsStream","getSandboxesCommandsStreamOutput"], () => require("./getSandboxesCommandsStream"));
 
+export { GetSandboxesExecArgs, GetSandboxesExecResult, GetSandboxesExecOutputArgs } from "./getSandboxesExec";
+export const getSandboxesExec: typeof import("./getSandboxesExec").getSandboxesExec = null as any;
+export const getSandboxesExecOutput: typeof import("./getSandboxesExec").getSandboxesExecOutput = null as any;
+utilities.lazyLoad(exports, ["getSandboxesExec","getSandboxesExecOutput"], () => require("./getSandboxesExec"));
+
 export { GetSandboxesExecStreamArgs, GetSandboxesExecStreamResult, GetSandboxesExecStreamOutputArgs } from "./getSandboxesExecStream";
 export const getSandboxesExecStream: typeof import("./getSandboxesExecStream").getSandboxesExecStream = null as any;
 export const getSandboxesExecStreamOutput: typeof import("./getSandboxesExecStream").getSandboxesExecStreamOutput = null as any;

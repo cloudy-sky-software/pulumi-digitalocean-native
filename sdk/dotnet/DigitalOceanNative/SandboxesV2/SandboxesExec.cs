@@ -22,6 +22,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2
         [Output("argv")]
         public Output<ImmutableArray<string>> Argv { get; private set; } = null!;
 
+        /// <summary>
+        /// When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+        /// </summary>
+        [Output("background")]
+        public Output<bool?> Background { get; private set; } = null!;
+
         [Output("envVars")]
         public Output<ImmutableDictionary<string, string>?> EnvVars { get; private set; } = null!;
 
@@ -136,6 +142,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2
             get => _argv ?? (_argv = new InputList<string>());
             set => _argv = value;
         }
+
+        /// <summary>
+        /// When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+        /// </summary>
+        [Input("background")]
+        public Input<bool>? Background { get; set; }
 
         [Input("envVars")]
         private InputMap<string>? _envVars;

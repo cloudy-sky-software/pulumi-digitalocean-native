@@ -12,7 +12,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 {
 
     /// <summary>
-    /// A running PTY exec started with `keep_alive`.
+    /// A background exec, or a running PTY exec started with `keep_alive`.
     /// </summary>
     [OutputType]
     public sealed class SandboxExecSession
@@ -22,13 +22,37 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Argv;
         /// <summary>
-        /// The ID of the keep-alive exec.
+        /// True for an exec started with `background`.
+        /// </summary>
+        public readonly bool? Background;
+        /// <summary>
+        /// When the exec exited. Absent while it is running.
+        /// </summary>
+        public readonly string? EndedAt;
+        /// <summary>
+        /// The ID of the exec.
         /// </summary>
         public readonly string ExecId;
+        /// <summary>
+        /// The exit code. Present only once the exec has exited, so `0` differs from still running.
+        /// </summary>
+        public readonly int? ExitCode;
+        /// <summary>
+        /// True when the exec runs on a PTY.
+        /// </summary>
+        public readonly bool? Pty;
         /// <summary>
         /// When the exec started.
         /// </summary>
         public readonly string? StartedAt;
+        /// <summary>
+        /// Whether the exec is still running.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.SandboxExecSessionState? State;
+        /// <summary>
+        /// True when a background exec was killed by its timeout.
+        /// </summary>
+        public readonly bool? TimedOut;
         /// <summary>
         /// Working directory of the exec.
         /// </summary>
@@ -38,15 +62,33 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         private SandboxExecSession(
             ImmutableArray<string> argv,
 
+            bool? background,
+
+            string? endedAt,
+
             string execId,
 
+            int? exitCode,
+
+            bool? pty,
+
             string? startedAt,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.SandboxExecSessionState? state,
+
+            bool? timedOut,
 
             string? workdir)
         {
             Argv = argv;
+            Background = background;
+            EndedAt = endedAt;
             ExecId = execId;
+            ExitCode = exitCode;
+            Pty = pty;
             StartedAt = startedAt;
+            State = state;
+            TimedOut = timedOut;
             Workdir = workdir;
         }
     }

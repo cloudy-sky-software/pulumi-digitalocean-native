@@ -10,6 +10,7 @@ from ._enums import *
 from .get_sandboxe import *
 from .get_sandboxes_agent_event import *
 from .get_sandboxes_commands_stream import *
+from .get_sandboxes_exec import *
 from .get_sandboxes_exec_stream import *
 from .get_sandboxes_file_info import *
 from .get_sandboxes_files_download import *

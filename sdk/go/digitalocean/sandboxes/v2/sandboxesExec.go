@@ -16,8 +16,10 @@ type SandboxesExec struct {
 	pulumi.CustomResourceState
 
 	// `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
-	Argv    pulumi.StringArrayOutput `pulumi:"argv"`
-	EnvVars pulumi.StringMapOutput   `pulumi:"envVars"`
+	Argv pulumi.StringArrayOutput `pulumi:"argv"`
+	// When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+	Background pulumi.BoolPtrOutput   `pulumi:"background"`
+	EnvVars    pulumi.StringMapOutput `pulumi:"envVars"`
 	// A streaming transport error from the gateway.
 	Error StreamErrorPtrOutput `pulumi:"error"`
 	// When true (requires `pty`), closing the stream detaches instead of ending the PTY. Reattach with `GET .../exec/{exec_id}/stream`; end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the PTY's lifetime (at most 4 hours); zero means 4 hours. The PTY keeps its slot against the per-sandbox PTY limit until it ends.
@@ -85,8 +87,10 @@ func SandboxesExecExists(ctx *pulumi.Context,
 
 type sandboxesExecArgs struct {
 	// `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
-	Argv    []string          `pulumi:"argv"`
-	EnvVars map[string]string `pulumi:"envVars"`
+	Argv []string `pulumi:"argv"`
+	// When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+	Background *bool             `pulumi:"background"`
+	EnvVars    map[string]string `pulumi:"envVars"`
 	// When true (requires `pty`), closing the stream detaches instead of ending the PTY. Reattach with `GET .../exec/{exec_id}/stream`; end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the PTY's lifetime (at most 4 hours); zero means 4 hours. The PTY keeps its slot against the per-sandbox PTY limit until it ends.
 	KeepAlive *bool `pulumi:"keepAlive"`
 	// When true, stdin stays open for later stdin writes after the start stream half-closes.
@@ -108,8 +112,10 @@ type sandboxesExecArgs struct {
 // The set of arguments for constructing a SandboxesExec resource.
 type SandboxesExecArgs struct {
 	// `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
-	Argv    pulumi.StringArrayInput
-	EnvVars pulumi.StringMapInput
+	Argv pulumi.StringArrayInput
+	// When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+	Background pulumi.BoolPtrInput
+	EnvVars    pulumi.StringMapInput
 	// When true (requires `pty`), closing the stream detaches instead of ending the PTY. Reattach with `GET .../exec/{exec_id}/stream`; end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the PTY's lifetime (at most 4 hours); zero means 4 hours. The PTY keeps its slot against the per-sandbox PTY limit until it ends.
 	KeepAlive pulumi.BoolPtrInput
 	// When true, stdin stays open for later stdin writes after the start stream half-closes.
@@ -168,6 +174,11 @@ func (o SandboxesExecOutput) ToSandboxesExecOutputWithContext(ctx context.Contex
 // `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
 func (o SandboxesExecOutput) Argv() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SandboxesExec) pulumi.StringArrayOutput { return v.Argv }).(pulumi.StringArrayOutput)
+}
+
+// When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+func (o SandboxesExecOutput) Background() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxesExec) pulumi.BoolPtrOutput { return v.Background }).(pulumi.BoolPtrOutput)
 }
 
 func (o SandboxesExecOutput) EnvVars() pulumi.StringMapOutput {

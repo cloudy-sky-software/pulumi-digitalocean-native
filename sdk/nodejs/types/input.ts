@@ -28060,6 +28060,26 @@ export namespace sandboxes {
         /**
          * Query params for the API request.
          */
+        export interface GetSandboxesExecQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GetSandboxesExecQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GetSandboxesExecStreamQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -29099,6 +29119,20 @@ export namespace sandboxes {
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.sandboxes.v2.SandboxesExecCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the read operation.
+             */
+            read?: pulumi.Input<inputs.sandboxes.v2.SandboxesExecReadQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface SandboxesExecReadQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
         /**

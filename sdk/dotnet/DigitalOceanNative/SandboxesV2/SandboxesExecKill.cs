@@ -66,7 +66,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2
     public sealed class SandboxesExecKillArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the exec session returned by the start stream.
+        /// The ID of the exec returned by the `started` event of the start stream.
         /// </summary>
         [Input("execId")]
         public Input<string>? ExecId { get; set; }

@@ -26,7 +26,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2
     public sealed class GetSandboxesExecStreamArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ID of the exec session returned by the start stream.
+        /// The ID of the exec returned by the `started` event of the start stream.
         /// </summary>
         [Input("execId", required: true)]
         public string ExecId { get; set; } = null!;
@@ -52,7 +52,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2
     public sealed class GetSandboxesExecStreamInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The ID of the exec session returned by the start stream.
+        /// The ID of the exec returned by the `started` event of the start stream.
         /// </summary>
         [Input("execId", required: true)]
         public Input<string> ExecId { get; set; } = null!;

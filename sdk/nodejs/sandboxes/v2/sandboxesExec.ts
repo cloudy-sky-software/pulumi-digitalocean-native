@@ -51,6 +51,10 @@ export class SandboxesExec extends pulumi.CustomResource {
      * `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
      */
     declare public readonly argv: pulumi.Output<string[] | undefined>;
+    /**
+     * When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+     */
+    declare public readonly background: pulumi.Output<boolean | undefined>;
     declare public readonly envVars: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * A streaming transport error from the gateway.
@@ -101,6 +105,7 @@ export class SandboxesExec extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["argv"] = args?.argv;
+            resourceInputs["background"] = args?.background;
             resourceInputs["envVars"] = args?.envVars;
             resourceInputs["keepAlive"] = args?.keepAlive;
             resourceInputs["keepStdinOpen"] = args?.keepStdinOpen;
@@ -114,6 +119,7 @@ export class SandboxesExec extends pulumi.CustomResource {
             resourceInputs["result"] = undefined /*out*/;
         } else {
             resourceInputs["argv"] = undefined /*out*/;
+            resourceInputs["background"] = undefined /*out*/;
             resourceInputs["envVars"] = undefined /*out*/;
             resourceInputs["error"] = undefined /*out*/;
             resourceInputs["keepAlive"] = undefined /*out*/;
@@ -138,6 +144,10 @@ export interface SandboxesExecArgs {
      * `argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).
      */
     argv?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+     */
+    background?: pulumi.Input<boolean | undefined>;
     envVars?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * When true (requires `pty`), closing the stream detaches instead of ending the PTY. Reattach with `GET .../exec/{exec_id}/stream`; end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the PTY's lifetime (at most 4 hours); zero means 4 hours. The PTY keeps its slot against the per-sandbox PTY limit until it ends.

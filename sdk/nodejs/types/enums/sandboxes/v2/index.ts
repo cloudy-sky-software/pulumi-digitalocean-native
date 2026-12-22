@@ -90,6 +90,16 @@ export const Outcome = {
  */
 export type Outcome = (typeof Outcome)[keyof typeof Outcome];
 
+export const SandboxExecSessionState = {
+    Running: "running",
+    Exited: "exited",
+} as const;
+
+/**
+ * Whether the exec is still running.
+ */
+export type SandboxExecSessionState = (typeof SandboxExecSessionState)[keyof typeof SandboxExecSessionState];
+
 export const SandboxIngressUrlState = {
     IngressUrlStateUnspecified: "INGRESS_URL_STATE_UNSPECIFIED",
     IngressUrlStatePending: "INGRESS_URL_STATE_PENDING",

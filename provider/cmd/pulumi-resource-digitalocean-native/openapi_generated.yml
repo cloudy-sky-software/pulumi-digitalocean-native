@@ -6956,7 +6956,7 @@ components:
             schema:
                 type: string
         exec_id:
-            description: The ID of the exec session returned by the start stream.
+            description: The ID of the exec returned by the `started` event of the start stream.
             example: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
             in: path
             name: exec_id
@@ -11356,7 +11356,20 @@ components:
                                         - bash
                                         - -l
                                       exec_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                      pty: true
                                       started_at: "2024-01-15T10:30:00Z"
+                                      state: running
+                                      workdir: /workspace
+                                    - argv:
+                                        - bash
+                                        - -lc
+                                        - make test
+                                      background: true
+                                      ended_at: "2024-01-15T10:31:12Z"
+                                      exec_id: 01a0ef1b-0c4e-7d2a-9b11-3f6a5c1d7e90
+                                      exit_code: 3
+                                      started_at: "2024-01-15T10:31:00Z"
+                                      state: exited
                                       workdir: /workspace
                     schema:
                         properties:
@@ -11365,7 +11378,7 @@ components:
                                     $ref: '#/components/schemas/sandbox_exec_session'
                                 type: array
                         type: object
-            description: The response is a JSON object with an `execs` array of keep-alive PTY execs that are still running.
+            description: The response is a JSON object with an `execs` array of background execs and running keep-alive PTY execs.
             headers:
                 ratelimit-limit:
                     $ref: '#/components/headers/ratelimit-limit'
@@ -21398,6 +21411,34 @@ components:
                     example: /v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a
                     schema:
                         type: string
+                ratelimit-limit:
+                    $ref: '#/components/headers/ratelimit-limit'
+                ratelimit-remaining:
+                    $ref: '#/components/headers/ratelimit-remaining'
+                ratelimit-reset:
+                    $ref: '#/components/headers/ratelimit-reset'
+        sandbox_exec_get:
+            content:
+                application/json:
+                    examples:
+                        Exited Background Exec:
+                            value:
+                                argv:
+                                    - bash
+                                    - -lc
+                                    - make test
+                                background: true
+                                ended_at: "2024-01-15T10:30:12Z"
+                                exec_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                exit_code: 3
+                                started_at: "2024-01-15T10:30:00Z"
+                                state: exited
+                                timed_out: false
+                                workdir: /workspace
+                    schema:
+                        $ref: '#/components/schemas/sandbox_exec_session'
+            description: The exec.
+            headers:
                 ratelimit-limit:
                     $ref: '#/components/headers/ratelimit-limit'
                 ratelimit-remaining:
@@ -56964,6 +57005,8 @@ components:
                     example: aGVsbG8K
                     format: byte
                     type: string
+                truncated:
+                    $ref: '#/components/schemas/sandbox_exec_truncated'
             type: object
         sandbox_exec_exit:
             properties:
@@ -56985,6 +57028,10 @@ components:
                     description: Exit status string from the guest.
                     example: exited
                     type: string
+                timed_out:
+                    description: True when a background exec was killed by its timeout.
+                    example: false
+                    type: boolean
             type: object
         sandbox_exec_keepalive:
             description: An empty keepalive event on the exec stream.
@@ -57025,7 +57072,7 @@ components:
                 - cols
             type: object
         sandbox_exec_session:
-            description: A running PTY exec started with `keep_alive`.
+            description: A background exec, or a running PTY exec started with `keep_alive`.
             properties:
                 argv:
                     description: The argv the exec was started with.
@@ -57036,17 +57083,52 @@ components:
                         type: string
                     readOnly: true
                     type: array
+                background:
+                    description: True for an exec started with `background`.
+                    example: true
+                    readOnly: true
+                    type: boolean
+                ended_at:
+                    description: When the exec exited. Absent while it is running.
+                    example: "2024-01-15T10:30:12Z"
+                    format: date-time
+                    readOnly: true
+                    type: string
                 exec_id:
-                    description: The ID of the keep-alive exec.
+                    description: The ID of the exec.
                     example: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
                     readOnly: true
                     type: string
+                exit_code:
+                    description: The exit code. Present only once the exec has exited, so `0` differs from still running.
+                    example: 0
+                    format: int32
+                    readOnly: true
+                    type: integer
+                pty:
+                    description: True when the exec runs on a PTY.
+                    example: false
+                    readOnly: true
+                    type: boolean
                 started_at:
                     description: When the exec started.
                     example: "2024-01-15T10:30:00Z"
                     format: date-time
                     readOnly: true
                     type: string
+                state:
+                    description: Whether the exec is still running.
+                    enum:
+                        - running
+                        - exited
+                    example: running
+                    readOnly: true
+                    type: string
+                timed_out:
+                    description: True when a background exec was killed by its timeout.
+                    example: false
+                    readOnly: true
+                    type: boolean
                 workdir:
                     description: Working directory of the exec.
                     example: /workspace
@@ -57067,6 +57149,10 @@ components:
                     items:
                         type: string
                     type: array
+                background:
+                    description: When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`.
+                    example: false
+                    type: boolean
                 env_vars:
                     additionalProperties:
                         type: string
@@ -57123,6 +57209,15 @@ components:
                 offset:
                     description: Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.
                     example: "0"
+                    format: int64
+                    type: string
+            type: object
+        sandbox_exec_truncated:
+            description: Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+            properties:
+                dropped_bytes:
+                    description: How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+                    example: "32768"
                     format: int64
                     type: string
             type: object
@@ -103614,7 +103709,10 @@ paths:
                 - Sandboxes
     /v2/sandboxes/{sandbox_id}/commands:
         get:
+            deprecated: true
             description: |
+                **Deprecated:** use `GET /v2/sandboxes/{sandbox_id}/exec` instead.
+
                 List running commands. Returns `pid`, `cmd`, and `cwd` only.
             operationId: sandboxes_list_commands
             parameters:
@@ -103641,7 +103739,10 @@ paths:
             tags:
                 - Sandboxes
         post:
+            deprecated: true
             description: |
+                **Deprecated:** use `POST /v2/sandboxes/{sandbox_id}/exec` with `background` set instead.
+
                 Start a command and return its `pid`. By default the process keeps running
                 after this call returns; use the attach stream to read output.
 
@@ -103782,7 +103883,10 @@ paths:
                 - Sandboxes
     /v2/sandboxes/{sandbox_id}/commands/{pid}/stream:
         get:
+            deprecated: true
             description: |
+                **Deprecated:** use `GET /v2/sandboxes/{sandbox_id}/exec/{exec_id}/stream` instead.
+
                 Stream output from a running command by `pid`. Unknown or exited pids return
                 `404`. Each streamed chunk is a JSON object with either `result` (a command
                 event) or `error` (a stream transport error).
@@ -103814,8 +103918,9 @@ paths:
     /v2/sandboxes/{sandbox_id}/exec:
         get:
             description: |
-                List the PTY execs started with `keep_alive` that are still running. Execs
-                started without `keep_alive` are not listed.
+                List the background execs (running, or exited within the last 5 minutes) and
+                the PTY execs started with `keep_alive` that are still running. Execs started
+                with neither are not listed.
             operationId: sandboxes_list_execs
             parameters:
                 - $ref: '#/components/parameters/sandbox_id'
@@ -103853,6 +103958,12 @@ paths:
                 detaches instead of ending the PTY; reattach with
                 `GET .../exec/{exec_id}/stream` and end it with
                 `POST .../exec/{exec_id}/kill`.
+
+                Set `background` to leave the command running when the stream closes. The
+                stream then begins with event `started` containing `exec_id` and carries the
+                output from the start. List background execs with `GET .../exec`, read one
+                with `GET .../exec/{exec_id}`, reattach with `GET .../exec/{exec_id}/stream`
+                and end it with `POST .../exec/{exec_id}/kill`.
             operationId: sandboxes_create_exec
             parameters:
                 - $ref: '#/components/parameters/sandbox_id'
@@ -103895,11 +104006,46 @@ paths:
             summary: Start a Sandbox Exec
             tags:
                 - Sandboxes
+    /v2/sandboxes/{sandbox_id}/exec/{exec_id}:
+        get:
+            description: |
+                Get a background exec or a PTY exec started with `keep_alive` by `exec_id`:
+                its state, and its exit code once it has exited. An exited background exec
+                stays readable for 5 minutes.
+            operationId: sandboxes_get_exec
+            parameters:
+                - $ref: '#/components/parameters/sandbox_id'
+                - $ref: '#/components/parameters/exec_id'
+            responses:
+                "200":
+                    $ref: '#/components/responses/sandbox_exec_get'
+                "400":
+                    $ref: '#/components/responses/errors_bad_request-2'
+                "401":
+                    $ref: '#/components/responses/unauthorized'
+                "403":
+                    $ref: '#/components/responses/errors_forbidden-2'
+                "404":
+                    $ref: '#/components/responses/errors_not_found-2'
+                "409":
+                    $ref: '#/components/responses/errors_conflict-2'
+                "429":
+                    $ref: '#/components/responses/too_many_requests'
+                "500":
+                    $ref: '#/components/responses/server_error'
+                default:
+                    $ref: '#/components/responses/unexpected_error'
+            security:
+                - bearer_auth:
+                    - sandbox:read
+            summary: Get a Sandbox Exec
+            tags:
+                - Sandboxes
     /v2/sandboxes/{sandbox_id}/exec/{exec_id}/kill:
         post:
             description: |
-                Send `SIGKILL` to a PTY exec started with `keep_alive` and free its PTY
-                slot. An attached stream ends with `exit`.
+                Send `SIGKILL` to a background exec, or to a PTY exec started with
+                `keep_alive` and free its PTY slot. An attached stream ends with `exit`.
             operationId: sandboxes_post_exec_kill
             parameters:
                 - $ref: '#/components/parameters/sandbox_id'
@@ -104024,11 +104170,17 @@ paths:
     /v2/sandboxes/{sandbox_id}/exec/{exec_id}/stream:
         get:
             description: |
-                Stream output of a PTY exec started with `keep_alive` as Server-Sent
-                Events, from now on (output written while detached is not replayed). The
-                stream begins with event `started` containing `exec_id` and ends with
-                `exit` when the process ends. A newer attach on the same `exec_id` ends
-                this stream without an exit event.
+                Stream the output of an exec as Server-Sent Events.
+
+                For a background exec the stream replays the retained output from the start
+                (the last 1 MiB; a `truncated` event says how much was dropped), then follows
+                it live and ends with `exit`. Any number of clients can attach, also after
+                the exec has exited while it is retained (5 minutes).
+
+                For a PTY started with `keep_alive` the stream carries output from now on
+                (output written while detached is not replayed), begins with event `started`
+                containing `exec_id` and ends with `exit` when the process ends. A newer
+                attach on the same `exec_id` ends this stream without an exit event.
             operationId: sandboxes_get_exec_stream
             parameters:
                 - $ref: '#/components/parameters/sandbox_id'
@@ -109919,9 +110071,11 @@ tags:
         agent (`agent` on create) and drive it through `/agent/runs`,
         `/agent/approvals/{request_id}`, `/agent/cancel`, and `/agent/events`;
         start,
-        list, signal, write stdin to, and attach to commands inside a sandbox;
-        start exec sessions with streaming output, list and reattach keep-alive
-        PTYs, resize, stdin, and kill; upload, download, list, watch, and manage
+        list, signal, write stdin to, and attach to commands inside a sandbox
+        (start, list and attach are deprecated in favor of exec);
+        start exec sessions with streaming output, run them in the background,
+        list, get and reattach background execs and keep-alive PTYs, resize,
+        stdin, and kill; upload, download, list, watch, and manage
         files; create, list, update, and delete team custom templates and poll
         their builds; create, list, retrieve, and delete sandbox snapshots;
         create, list, retrieve, and delete persistent workspaces that outlive

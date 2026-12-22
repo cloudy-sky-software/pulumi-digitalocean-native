@@ -741,6 +741,7 @@
         "sandboxes/v2/getSandboxe.ts",
         "sandboxes/v2/getSandboxesAgentEvent.ts",
         "sandboxes/v2/getSandboxesCommandsStream.ts",
+        "sandboxes/v2/getSandboxesExec.ts",
         "sandboxes/v2/getSandboxesExecStream.ts",
         "sandboxes/v2/getSandboxesFileInfo.ts",
         "sandboxes/v2/getSandboxesFilesDownload.ts",

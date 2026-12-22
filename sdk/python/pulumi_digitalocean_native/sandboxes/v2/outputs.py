@@ -43,6 +43,7 @@ __all__ = [
     'SandboxExecKeepalive',
     'SandboxExecSession',
     'SandboxExecStarted',
+    'SandboxExecTruncated',
     'SandboxForkError',
     'SandboxForkResult',
     'SandboxIngressUrl',
@@ -72,6 +73,7 @@ __all__ = [
     'SandboxesExecKillCreateQueryParams',
     'SandboxesExecKillQueryParams',
     'SandboxesExecQueryParams',
+    'SandboxesExecReadQueryParams',
     'SandboxesExecResizeCreateQueryParams',
     'SandboxesExecResizeQueryParams',
     'SandboxesExecStdinCreateQueryParams',
@@ -1519,13 +1521,15 @@ class SandboxExecEvent(dict):
                  keepalive: Optional['outputs.SandboxExecKeepalive'] = None,
                  started: Optional['outputs.SandboxExecStarted'] = None,
                  stderr: Optional[_builtins.str] = None,
-                 stdout: Optional[_builtins.str] = None):
+                 stdout: Optional[_builtins.str] = None,
+                 truncated: Optional['outputs.SandboxExecTruncated'] = None):
         """
         One event on the exec start stream. Exactly one of the fields is set per event.
 
         :param 'SandboxExecKeepalive' keepalive: An empty keepalive event on the exec stream.
         :param _builtins.str stderr: Base64-encoded stderr chunk.
         :param _builtins.str stdout: Base64-encoded stdout chunk.
+        :param 'SandboxExecTruncated' truncated: Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
         """
         if exit is not None:
             pulumi.set(__self__, "exit", exit)
@@ -1537,6 +1541,8 @@ class SandboxExecEvent(dict):
             pulumi.set(__self__, "stderr", stderr)
         if stdout is not None:
             pulumi.set(__self__, "stdout", stdout)
+        if truncated is not None:
+            pulumi.set(__self__, "truncated", truncated)
 
     @_builtins.property
     @pulumi.getter
@@ -1572,6 +1578,14 @@ class SandboxExecEvent(dict):
         """
         return pulumi.get(self, "stdout")
 
+    @_builtins.property
+    @pulumi.getter
+    def truncated(self) -> Optional['outputs.SandboxExecTruncated']:
+        """
+        Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+        """
+        return pulumi.get(self, "truncated")
+
 
 @pulumi.output_type
 class SandboxExecExit(dict):
@@ -1582,6 +1596,8 @@ class SandboxExecExit(dict):
             suggest = "duration_ms"
         elif key == "exitCode":
             suggest = "exit_code"
+        elif key == "timedOut":
+            suggest = "timed_out"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in SandboxExecExit. Access the value via the '{suggest}' property getter instead.")
@@ -1598,12 +1614,14 @@ class SandboxExecExit(dict):
                  duration_ms: Optional[_builtins.str] = None,
                  error: Optional[_builtins.str] = None,
                  exit_code: Optional[_builtins.int] = None,
-                 status: Optional[_builtins.str] = None):
+                 status: Optional[_builtins.str] = None,
+                 timed_out: Optional[_builtins.bool] = None):
         """
         :param _builtins.str duration_ms: How long the process ran, in milliseconds. Encoded as a string per protobuf JSON.
         :param _builtins.str error: Error message when the process did not exit cleanly.
         :param _builtins.int exit_code: Process exit code.
         :param _builtins.str status: Exit status string from the guest.
+        :param _builtins.bool timed_out: True when a background exec was killed by its timeout.
         """
         if duration_ms is not None:
             pulumi.set(__self__, "duration_ms", duration_ms)
@@ -1613,6 +1631,8 @@ class SandboxExecExit(dict):
             pulumi.set(__self__, "exit_code", exit_code)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if timed_out is not None:
+            pulumi.set(__self__, "timed_out", timed_out)
 
     @_builtins.property
     @pulumi.getter(name="durationMs")
@@ -1646,6 +1666,14 @@ class SandboxExecExit(dict):
         """
         return pulumi.get(self, "status")
 
+    @_builtins.property
+    @pulumi.getter(name="timedOut")
+    def timed_out(self) -> Optional[_builtins.bool]:
+        """
+        True when a background exec was killed by its timeout.
+        """
+        return pulumi.get(self, "timed_out")
+
 
 @pulumi.output_type
 class SandboxExecKeepalive(dict):
@@ -1662,26 +1690,50 @@ class SandboxExecKeepalive(dict):
 @pulumi.output_type
 class SandboxExecSession(dict):
     """
-    A running PTY exec started with `keep_alive`.
+    A background exec, or a running PTY exec started with `keep_alive`.
     """
     def __init__(__self__, *,
                  exec_id: _builtins.str,
                  argv: Optional[Sequence[_builtins.str]] = None,
+                 background: Optional[_builtins.bool] = None,
+                 ended_at: Optional[_builtins.str] = None,
+                 exit_code: Optional[_builtins.int] = None,
+                 pty: Optional[_builtins.bool] = None,
                  started_at: Optional[_builtins.str] = None,
+                 state: Optional['SandboxExecSessionState'] = None,
+                 timed_out: Optional[_builtins.bool] = None,
                  workdir: Optional[_builtins.str] = None):
         """
-        A running PTY exec started with `keep_alive`.
+        A background exec, or a running PTY exec started with `keep_alive`.
 
-        :param _builtins.str exec_id: The ID of the keep-alive exec.
+        :param _builtins.str exec_id: The ID of the exec.
         :param Sequence[_builtins.str] argv: The argv the exec was started with.
+        :param _builtins.bool background: True for an exec started with `background`.
+        :param _builtins.str ended_at: When the exec exited. Absent while it is running.
+        :param _builtins.int exit_code: The exit code. Present only once the exec has exited, so `0` differs from still running.
+        :param _builtins.bool pty: True when the exec runs on a PTY.
         :param _builtins.str started_at: When the exec started.
+        :param 'SandboxExecSessionState' state: Whether the exec is still running.
+        :param _builtins.bool timed_out: True when a background exec was killed by its timeout.
         :param _builtins.str workdir: Working directory of the exec.
         """
         pulumi.set(__self__, "exec_id", exec_id)
         if argv is not None:
             pulumi.set(__self__, "argv", argv)
+        if background is not None:
+            pulumi.set(__self__, "background", background)
+        if ended_at is not None:
+            pulumi.set(__self__, "ended_at", ended_at)
+        if exit_code is not None:
+            pulumi.set(__self__, "exit_code", exit_code)
+        if pty is not None:
+            pulumi.set(__self__, "pty", pty)
         if started_at is not None:
             pulumi.set(__self__, "started_at", started_at)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+        if timed_out is not None:
+            pulumi.set(__self__, "timed_out", timed_out)
         if workdir is not None:
             pulumi.set(__self__, "workdir", workdir)
 
@@ -1689,7 +1741,7 @@ class SandboxExecSession(dict):
     @pulumi.getter(name="execId")
     def exec_id(self) -> _builtins.str:
         """
-        The ID of the keep-alive exec.
+        The ID of the exec.
         """
         return pulumi.get(self, "exec_id")
 
@@ -1702,12 +1754,60 @@ class SandboxExecSession(dict):
         return pulumi.get(self, "argv")
 
     @_builtins.property
+    @pulumi.getter
+    def background(self) -> Optional[_builtins.bool]:
+        """
+        True for an exec started with `background`.
+        """
+        return pulumi.get(self, "background")
+
+    @_builtins.property
+    @pulumi.getter(name="endedAt")
+    def ended_at(self) -> Optional[_builtins.str]:
+        """
+        When the exec exited. Absent while it is running.
+        """
+        return pulumi.get(self, "ended_at")
+
+    @_builtins.property
+    @pulumi.getter(name="exitCode")
+    def exit_code(self) -> Optional[_builtins.int]:
+        """
+        The exit code. Present only once the exec has exited, so `0` differs from still running.
+        """
+        return pulumi.get(self, "exit_code")
+
+    @_builtins.property
+    @pulumi.getter
+    def pty(self) -> Optional[_builtins.bool]:
+        """
+        True when the exec runs on a PTY.
+        """
+        return pulumi.get(self, "pty")
+
+    @_builtins.property
     @pulumi.getter(name="startedAt")
     def started_at(self) -> Optional[_builtins.str]:
         """
         When the exec started.
         """
         return pulumi.get(self, "started_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional['SandboxExecSessionState']:
+        """
+        Whether the exec is still running.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter(name="timedOut")
+    def timed_out(self) -> Optional[_builtins.bool]:
+        """
+        True when a background exec was killed by its timeout.
+        """
+        return pulumi.get(self, "timed_out")
 
     @_builtins.property
     @pulumi.getter
@@ -1752,6 +1852,47 @@ class SandboxExecStarted(dict):
         The ID of the started exec session.
         """
         return pulumi.get(self, "exec_id")
+
+
+@pulumi.output_type
+class SandboxExecTruncated(dict):
+    """
+    Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "droppedBytes":
+            suggest = "dropped_bytes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxExecTruncated. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxExecTruncated.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxExecTruncated.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dropped_bytes: Optional[_builtins.str] = None):
+        """
+        Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+
+        :param _builtins.str dropped_bytes: How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+        """
+        if dropped_bytes is not None:
+            pulumi.set(__self__, "dropped_bytes", dropped_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="droppedBytes")
+    def dropped_bytes(self) -> Optional[_builtins.str]:
+        """
+        How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+        """
+        return pulumi.get(self, "dropped_bytes")
 
 
 @pulumi.output_type
@@ -3032,14 +3173,18 @@ class SandboxesExecQueryParams(dict):
     Query params for each of the operations of the resource.
     """
     def __init__(__self__, *,
-                 create: Optional['outputs.SandboxesExecCreateQueryParams'] = None):
+                 create: Optional['outputs.SandboxesExecCreateQueryParams'] = None,
+                 read: Optional['outputs.SandboxesExecReadQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
         :param 'SandboxesExecCreateQueryParams' create: Query params for the create operation.
+        :param 'SandboxesExecReadQueryParams' read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
@@ -3048,6 +3193,55 @@ class SandboxesExecQueryParams(dict):
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.SandboxesExecReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class SandboxesExecReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxesExecReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxesExecReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxesExecReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
 
 
 @pulumi.output_type
