@@ -31,6 +31,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// Base64-encoded stdout chunk.
         /// </summary>
         public readonly string? Stdout;
+        /// <summary>
+        /// Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+        /// </summary>
+        public readonly Outputs.SandboxExecTruncated? Truncated;
 
         [OutputConstructor]
         private SandboxExecEvent(
@@ -42,13 +46,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 
             string? stderr,
 
-            string? stdout)
+            string? stdout,
+
+            Outputs.SandboxExecTruncated? truncated)
         {
             Exit = exit;
             Keepalive = keepalive;
             Started = started;
             Stderr = stderr;
             Stdout = stdout;
+            Truncated = truncated;
         }
     }
 }

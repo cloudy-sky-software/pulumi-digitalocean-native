@@ -32,7 +32,7 @@ class SandboxesExecStdinArgs:
 
         :param pulumi.Input[_builtins.str] data: Base64-encoded stdin bytes.
         :param pulumi.Input[_builtins.bool] eof: When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).
-        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec session returned by the start stream.
+        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec returned by the `started` event of the start stream.
         :param pulumi.Input[_builtins.str] offset: Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.
         :param pulumi.Input['SandboxesExecStdinQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] sandbox_id: The unique ID of the sandbox.
@@ -78,7 +78,7 @@ class SandboxesExecStdinArgs:
     @pulumi.getter(name="execId")
     def exec_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the exec session returned by the start stream.
+        The ID of the exec returned by the `started` event of the start stream.
         """
         return pulumi.get(self, "exec_id")
 
@@ -143,7 +143,7 @@ class SandboxesExecStdin(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] data: Base64-encoded stdin bytes.
         :param pulumi.Input[_builtins.bool] eof: When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).
-        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec session returned by the start stream.
+        :param pulumi.Input[_builtins.str] exec_id: The ID of the exec returned by the `started` event of the start stream.
         :param pulumi.Input[_builtins.str] offset: Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.
         :param pulumi.Input[Union['SandboxesExecStdinQueryParamsArgs', 'SandboxesExecStdinQueryParamsArgsDict', 'outputs.SandboxesExecStdinQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] sandbox_id: The unique ID of the sandbox.

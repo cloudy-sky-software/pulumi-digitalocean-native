@@ -222,6 +222,37 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2
     }
 
     /// <summary>
+    /// Whether the exec is still running.
+    /// </summary>
+    [EnumType]
+    public readonly struct SandboxExecSessionState : IEquatable<SandboxExecSessionState>
+    {
+        private readonly string _value;
+
+        private SandboxExecSessionState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static SandboxExecSessionState Running { get; } = new SandboxExecSessionState("running");
+        public static SandboxExecSessionState Exited { get; } = new SandboxExecSessionState("exited");
+
+        public static bool operator ==(SandboxExecSessionState left, SandboxExecSessionState right) => left.Equals(right);
+        public static bool operator !=(SandboxExecSessionState left, SandboxExecSessionState right) => !left.Equals(right);
+
+        public static explicit operator string(SandboxExecSessionState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is SandboxExecSessionState other && Equals(other);
+        public bool Equals(SandboxExecSessionState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The publish state of a preview URL. There is no failed state: the platform retries until the URL is ready.
     /// - `INGRESS_URL_STATE_PENDING`: The URL is being published and does not serve
     ///   requests yet.

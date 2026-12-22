@@ -101,7 +101,7 @@ export interface SandboxesExecResizeArgs {
      */
     cols: pulumi.Input<number>;
     /**
-     * The ID of the exec session returned by the start stream.
+     * The ID of the exec returned by the `started` event of the start stream.
      */
     execId?: pulumi.Input<string | undefined>;
     /**

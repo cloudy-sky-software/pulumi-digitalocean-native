@@ -742,6 +742,97 @@ func (o OutcomePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulu
 	}).(pulumi.StringPtrOutput)
 }
 
+// Whether the exec is still running.
+type SandboxExecSessionState string
+
+const (
+	SandboxExecSessionStateRunning = SandboxExecSessionState("running")
+	SandboxExecSessionStateExited  = SandboxExecSessionState("exited")
+)
+
+type SandboxExecSessionStateOutput struct{ *pulumi.OutputState }
+
+func (SandboxExecSessionStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxExecSessionState)(nil)).Elem()
+}
+
+func (o SandboxExecSessionStateOutput) ToSandboxExecSessionStateOutput() SandboxExecSessionStateOutput {
+	return o
+}
+
+func (o SandboxExecSessionStateOutput) ToSandboxExecSessionStateOutputWithContext(ctx context.Context) SandboxExecSessionStateOutput {
+	return o
+}
+
+func (o SandboxExecSessionStateOutput) ToSandboxExecSessionStatePtrOutput() SandboxExecSessionStatePtrOutput {
+	return o.ToSandboxExecSessionStatePtrOutputWithContext(context.Background())
+}
+
+func (o SandboxExecSessionStateOutput) ToSandboxExecSessionStatePtrOutputWithContext(ctx context.Context) SandboxExecSessionStatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxExecSessionState) *SandboxExecSessionState {
+		return &v
+	}).(SandboxExecSessionStatePtrOutput)
+}
+
+func (o SandboxExecSessionStateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o SandboxExecSessionStateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SandboxExecSessionState) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o SandboxExecSessionStateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxExecSessionStateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SandboxExecSessionState) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SandboxExecSessionStatePtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxExecSessionStatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxExecSessionState)(nil)).Elem()
+}
+
+func (o SandboxExecSessionStatePtrOutput) ToSandboxExecSessionStatePtrOutput() SandboxExecSessionStatePtrOutput {
+	return o
+}
+
+func (o SandboxExecSessionStatePtrOutput) ToSandboxExecSessionStatePtrOutputWithContext(ctx context.Context) SandboxExecSessionStatePtrOutput {
+	return o
+}
+
+func (o SandboxExecSessionStatePtrOutput) Elem() SandboxExecSessionStateOutput {
+	return o.ApplyT(func(v *SandboxExecSessionState) SandboxExecSessionState {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxExecSessionState
+		return ret
+	}).(SandboxExecSessionStateOutput)
+}
+
+func (o SandboxExecSessionStatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxExecSessionStatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *SandboxExecSessionState) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // The publish state of a preview URL. There is no failed state: the platform retries until the URL is ready.
 //   - `INGRESS_URL_STATE_PENDING`: The URL is being published and does not serve
 //     requests yet.
@@ -1851,6 +1942,8 @@ func init() {
 	pulumi.RegisterOutputType(ListSandboxesWorkspacesQueryParamsStatePtrOutput{})
 	pulumi.RegisterOutputType(OutcomeOutput{})
 	pulumi.RegisterOutputType(OutcomePtrOutput{})
+	pulumi.RegisterOutputType(SandboxExecSessionStateOutput{})
+	pulumi.RegisterOutputType(SandboxExecSessionStatePtrOutput{})
 	pulumi.RegisterOutputType(SandboxIngressUrlStateOutput{})
 	pulumi.RegisterOutputType(SandboxIngressUrlStatePtrOutput{})
 	pulumi.RegisterOutputType(SandboxStateOutput{})

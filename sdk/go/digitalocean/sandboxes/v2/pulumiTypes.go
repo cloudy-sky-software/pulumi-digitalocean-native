@@ -1365,6 +1365,146 @@ func (o GetSandboxesCommandsStreamQueryParamsPtrOutput) AdditionalParams() pulum
 	}).(pulumi.StringMapOutput)
 }
 
+// Query params for the API request.
+type GetSandboxesExecQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetSandboxesExecQueryParamsInput is an input type that accepts GetSandboxesExecQueryParamsArgs and GetSandboxesExecQueryParamsOutput values.
+// You can construct a concrete instance of `GetSandboxesExecQueryParamsInput` via:
+//
+//	GetSandboxesExecQueryParamsArgs{...}
+type GetSandboxesExecQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetSandboxesExecQueryParamsOutput() GetSandboxesExecQueryParamsOutput
+	ToGetSandboxesExecQueryParamsOutputWithContext(context.Context) GetSandboxesExecQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetSandboxesExecQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetSandboxesExecQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxesExecQueryParams)(nil)).Elem()
+}
+
+func (i GetSandboxesExecQueryParamsArgs) ToGetSandboxesExecQueryParamsOutput() GetSandboxesExecQueryParamsOutput {
+	return i.ToGetSandboxesExecQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetSandboxesExecQueryParamsArgs) ToGetSandboxesExecQueryParamsOutputWithContext(ctx context.Context) GetSandboxesExecQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxesExecQueryParamsOutput)
+}
+
+func (i GetSandboxesExecQueryParamsArgs) ToGetSandboxesExecQueryParamsPtrOutput() GetSandboxesExecQueryParamsPtrOutput {
+	return i.ToGetSandboxesExecQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetSandboxesExecQueryParamsArgs) ToGetSandboxesExecQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesExecQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxesExecQueryParamsOutput).ToGetSandboxesExecQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetSandboxesExecQueryParamsPtrInput is an input type that accepts GetSandboxesExecQueryParamsArgs, GetSandboxesExecQueryParamsPtr and GetSandboxesExecQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetSandboxesExecQueryParamsPtrInput` via:
+//
+//	        GetSandboxesExecQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetSandboxesExecQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetSandboxesExecQueryParamsPtrOutput() GetSandboxesExecQueryParamsPtrOutput
+	ToGetSandboxesExecQueryParamsPtrOutputWithContext(context.Context) GetSandboxesExecQueryParamsPtrOutput
+}
+
+type getSandboxesExecQueryParamsPtrType GetSandboxesExecQueryParamsArgs
+
+func GetSandboxesExecQueryParamsPtr(v *GetSandboxesExecQueryParamsArgs) GetSandboxesExecQueryParamsPtrInput {
+	return (*getSandboxesExecQueryParamsPtrType)(v)
+}
+
+func (*getSandboxesExecQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSandboxesExecQueryParams)(nil)).Elem()
+}
+
+func (i *getSandboxesExecQueryParamsPtrType) ToGetSandboxesExecQueryParamsPtrOutput() GetSandboxesExecQueryParamsPtrOutput {
+	return i.ToGetSandboxesExecQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getSandboxesExecQueryParamsPtrType) ToGetSandboxesExecQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesExecQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxesExecQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetSandboxesExecQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxesExecQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxesExecQueryParams)(nil)).Elem()
+}
+
+func (o GetSandboxesExecQueryParamsOutput) ToGetSandboxesExecQueryParamsOutput() GetSandboxesExecQueryParamsOutput {
+	return o
+}
+
+func (o GetSandboxesExecQueryParamsOutput) ToGetSandboxesExecQueryParamsOutputWithContext(ctx context.Context) GetSandboxesExecQueryParamsOutput {
+	return o
+}
+
+func (o GetSandboxesExecQueryParamsOutput) ToGetSandboxesExecQueryParamsPtrOutput() GetSandboxesExecQueryParamsPtrOutput {
+	return o.ToGetSandboxesExecQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetSandboxesExecQueryParamsOutput) ToGetSandboxesExecQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesExecQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSandboxesExecQueryParams) *GetSandboxesExecQueryParams {
+		return &v
+	}).(GetSandboxesExecQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetSandboxesExecQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSandboxesExecQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetSandboxesExecQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxesExecQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSandboxesExecQueryParams)(nil)).Elem()
+}
+
+func (o GetSandboxesExecQueryParamsPtrOutput) ToGetSandboxesExecQueryParamsPtrOutput() GetSandboxesExecQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetSandboxesExecQueryParamsPtrOutput) ToGetSandboxesExecQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesExecQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetSandboxesExecQueryParamsPtrOutput) Elem() GetSandboxesExecQueryParamsOutput {
+	return o.ApplyT(func(v *GetSandboxesExecQueryParams) GetSandboxesExecQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetSandboxesExecQueryParams
+		return ret
+	}).(GetSandboxesExecQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetSandboxesExecQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetSandboxesExecQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 type GetSandboxesExecStreamProperties struct {
 	// A streaming transport error from the gateway.
 	Error *StreamError `pulumi:"error"`
@@ -5714,6 +5854,8 @@ type SandboxExecEvent struct {
 	Stderr *string `pulumi:"stderr"`
 	// Base64-encoded stdout chunk.
 	Stdout *string `pulumi:"stdout"`
+	// Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+	Truncated *SandboxExecTruncated `pulumi:"truncated"`
 }
 
 // One event on the exec start stream. Exactly one of the fields is set per event.
@@ -5752,6 +5894,11 @@ func (o SandboxExecEventOutput) Stderr() pulumi.StringPtrOutput {
 // Base64-encoded stdout chunk.
 func (o SandboxExecEventOutput) Stdout() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SandboxExecEvent) *string { return v.Stdout }).(pulumi.StringPtrOutput)
+}
+
+// Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+func (o SandboxExecEventOutput) Truncated() SandboxExecTruncatedPtrOutput {
+	return o.ApplyT(func(v SandboxExecEvent) *SandboxExecTruncated { return v.Truncated }).(SandboxExecTruncatedPtrOutput)
 }
 
 type SandboxExecEventPtrOutput struct{ *pulumi.OutputState }
@@ -5826,6 +5973,16 @@ func (o SandboxExecEventPtrOutput) Stdout() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+func (o SandboxExecEventPtrOutput) Truncated() SandboxExecTruncatedPtrOutput {
+	return o.ApplyT(func(v *SandboxExecEvent) *SandboxExecTruncated {
+		if v == nil {
+			return nil
+		}
+		return v.Truncated
+	}).(SandboxExecTruncatedPtrOutput)
+}
+
 type SandboxExecExit struct {
 	// How long the process ran, in milliseconds. Encoded as a string per protobuf JSON.
 	DurationMs *string `pulumi:"durationMs"`
@@ -5835,6 +5992,8 @@ type SandboxExecExit struct {
 	ExitCode *int `pulumi:"exitCode"`
 	// Exit status string from the guest.
 	Status *string `pulumi:"status"`
+	// True when a background exec was killed by its timeout.
+	TimedOut *bool `pulumi:"timedOut"`
 }
 
 type SandboxExecExitOutput struct{ *pulumi.OutputState }
@@ -5869,6 +6028,11 @@ func (o SandboxExecExitOutput) ExitCode() pulumi.IntPtrOutput {
 // Exit status string from the guest.
 func (o SandboxExecExitOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SandboxExecExit) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// True when a background exec was killed by its timeout.
+func (o SandboxExecExitOutput) TimedOut() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxExecExit) *bool { return v.TimedOut }).(pulumi.BoolPtrOutput)
 }
 
 type SandboxExecExitPtrOutput struct{ *pulumi.OutputState }
@@ -5935,6 +6099,16 @@ func (o SandboxExecExitPtrOutput) Status() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// True when a background exec was killed by its timeout.
+func (o SandboxExecExitPtrOutput) TimedOut() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxExecExit) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.TimedOut
+	}).(pulumi.BoolPtrOutput)
+}
+
 // An empty keepalive event on the exec stream.
 type SandboxExecKeepalive struct {
 }
@@ -5978,19 +6152,31 @@ func (o SandboxExecKeepalivePtrOutput) Elem() SandboxExecKeepaliveOutput {
 	}).(SandboxExecKeepaliveOutput)
 }
 
-// A running PTY exec started with `keep_alive`.
+// A background exec, or a running PTY exec started with `keep_alive`.
 type SandboxExecSession struct {
 	// The argv the exec was started with.
 	Argv []string `pulumi:"argv"`
-	// The ID of the keep-alive exec.
+	// True for an exec started with `background`.
+	Background *bool `pulumi:"background"`
+	// When the exec exited. Absent while it is running.
+	EndedAt *string `pulumi:"endedAt"`
+	// The ID of the exec.
 	ExecId string `pulumi:"execId"`
+	// The exit code. Present only once the exec has exited, so `0` differs from still running.
+	ExitCode *int `pulumi:"exitCode"`
+	// True when the exec runs on a PTY.
+	Pty *bool `pulumi:"pty"`
 	// When the exec started.
 	StartedAt *string `pulumi:"startedAt"`
+	// Whether the exec is still running.
+	State *SandboxExecSessionState `pulumi:"state"`
+	// True when a background exec was killed by its timeout.
+	TimedOut *bool `pulumi:"timedOut"`
 	// Working directory of the exec.
 	Workdir *string `pulumi:"workdir"`
 }
 
-// A running PTY exec started with `keep_alive`.
+// A background exec, or a running PTY exec started with `keep_alive`.
 type SandboxExecSessionOutput struct{ *pulumi.OutputState }
 
 func (SandboxExecSessionOutput) ElementType() reflect.Type {
@@ -6010,14 +6196,44 @@ func (o SandboxExecSessionOutput) Argv() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SandboxExecSession) []string { return v.Argv }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the keep-alive exec.
+// True for an exec started with `background`.
+func (o SandboxExecSessionOutput) Background() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxExecSession) *bool { return v.Background }).(pulumi.BoolPtrOutput)
+}
+
+// When the exec exited. Absent while it is running.
+func (o SandboxExecSessionOutput) EndedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxExecSession) *string { return v.EndedAt }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the exec.
 func (o SandboxExecSessionOutput) ExecId() pulumi.StringOutput {
 	return o.ApplyT(func(v SandboxExecSession) string { return v.ExecId }).(pulumi.StringOutput)
+}
+
+// The exit code. Present only once the exec has exited, so `0` differs from still running.
+func (o SandboxExecSessionOutput) ExitCode() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxExecSession) *int { return v.ExitCode }).(pulumi.IntPtrOutput)
+}
+
+// True when the exec runs on a PTY.
+func (o SandboxExecSessionOutput) Pty() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxExecSession) *bool { return v.Pty }).(pulumi.BoolPtrOutput)
 }
 
 // When the exec started.
 func (o SandboxExecSessionOutput) StartedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SandboxExecSession) *string { return v.StartedAt }).(pulumi.StringPtrOutput)
+}
+
+// Whether the exec is still running.
+func (o SandboxExecSessionOutput) State() SandboxExecSessionStatePtrOutput {
+	return o.ApplyT(func(v SandboxExecSession) *SandboxExecSessionState { return v.State }).(SandboxExecSessionStatePtrOutput)
+}
+
+// True when a background exec was killed by its timeout.
+func (o SandboxExecSessionOutput) TimedOut() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxExecSession) *bool { return v.TimedOut }).(pulumi.BoolPtrOutput)
 }
 
 // Working directory of the exec.
@@ -6100,6 +6316,66 @@ func (o SandboxExecStartedPtrOutput) ExecId() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.ExecId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+type SandboxExecTruncated struct {
+	// How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+	DroppedBytes *string `pulumi:"droppedBytes"`
+}
+
+// Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+type SandboxExecTruncatedOutput struct{ *pulumi.OutputState }
+
+func (SandboxExecTruncatedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxExecTruncated)(nil)).Elem()
+}
+
+func (o SandboxExecTruncatedOutput) ToSandboxExecTruncatedOutput() SandboxExecTruncatedOutput {
+	return o
+}
+
+func (o SandboxExecTruncatedOutput) ToSandboxExecTruncatedOutputWithContext(ctx context.Context) SandboxExecTruncatedOutput {
+	return o
+}
+
+// How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+func (o SandboxExecTruncatedOutput) DroppedBytes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxExecTruncated) *string { return v.DroppedBytes }).(pulumi.StringPtrOutput)
+}
+
+type SandboxExecTruncatedPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxExecTruncatedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxExecTruncated)(nil)).Elem()
+}
+
+func (o SandboxExecTruncatedPtrOutput) ToSandboxExecTruncatedPtrOutput() SandboxExecTruncatedPtrOutput {
+	return o
+}
+
+func (o SandboxExecTruncatedPtrOutput) ToSandboxExecTruncatedPtrOutputWithContext(ctx context.Context) SandboxExecTruncatedPtrOutput {
+	return o
+}
+
+func (o SandboxExecTruncatedPtrOutput) Elem() SandboxExecTruncatedOutput {
+	return o.ApplyT(func(v *SandboxExecTruncated) SandboxExecTruncated {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxExecTruncated
+		return ret
+	}).(SandboxExecTruncatedOutput)
+}
+
+// How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+func (o SandboxExecTruncatedPtrOutput) DroppedBytes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxExecTruncated) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DroppedBytes
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -10176,6 +10452,8 @@ func (o SandboxesExecKillQueryParamsPtrOutput) Create() SandboxesExecKillCreateQ
 type SandboxesExecQueryParams struct {
 	// Query params for the create operation.
 	Create *SandboxesExecCreateQueryParams `pulumi:"create"`
+	// Query params for the read operation.
+	Read *SandboxesExecReadQueryParams `pulumi:"read"`
 }
 
 // SandboxesExecQueryParamsInput is an input type that accepts SandboxesExecQueryParamsArgs and SandboxesExecQueryParamsOutput values.
@@ -10193,6 +10471,8 @@ type SandboxesExecQueryParamsInput interface {
 type SandboxesExecQueryParamsArgs struct {
 	// Query params for the create operation.
 	Create SandboxesExecCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the read operation.
+	Read SandboxesExecReadQueryParamsPtrInput `pulumi:"read"`
 }
 
 func (SandboxesExecQueryParamsArgs) ElementType() reflect.Type {
@@ -10278,6 +10558,11 @@ func (o SandboxesExecQueryParamsOutput) Create() SandboxesExecCreateQueryParamsP
 	return o.ApplyT(func(v SandboxesExecQueryParams) *SandboxesExecCreateQueryParams { return v.Create }).(SandboxesExecCreateQueryParamsPtrOutput)
 }
 
+// Query params for the read operation.
+func (o SandboxesExecQueryParamsOutput) Read() SandboxesExecReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v SandboxesExecQueryParams) *SandboxesExecReadQueryParams { return v.Read }).(SandboxesExecReadQueryParamsPtrOutput)
+}
+
 type SandboxesExecQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
 func (SandboxesExecQueryParamsPtrOutput) ElementType() reflect.Type {
@@ -10310,6 +10595,156 @@ func (o SandboxesExecQueryParamsPtrOutput) Create() SandboxesExecCreateQueryPara
 		}
 		return v.Create
 	}).(SandboxesExecCreateQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o SandboxesExecQueryParamsPtrOutput) Read() SandboxesExecReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v *SandboxesExecQueryParams) *SandboxesExecReadQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(SandboxesExecReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type SandboxesExecReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// SandboxesExecReadQueryParamsInput is an input type that accepts SandboxesExecReadQueryParamsArgs and SandboxesExecReadQueryParamsOutput values.
+// You can construct a concrete instance of `SandboxesExecReadQueryParamsInput` via:
+//
+//	SandboxesExecReadQueryParamsArgs{...}
+type SandboxesExecReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToSandboxesExecReadQueryParamsOutput() SandboxesExecReadQueryParamsOutput
+	ToSandboxesExecReadQueryParamsOutputWithContext(context.Context) SandboxesExecReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type SandboxesExecReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (SandboxesExecReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxesExecReadQueryParams)(nil)).Elem()
+}
+
+func (i SandboxesExecReadQueryParamsArgs) ToSandboxesExecReadQueryParamsOutput() SandboxesExecReadQueryParamsOutput {
+	return i.ToSandboxesExecReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i SandboxesExecReadQueryParamsArgs) ToSandboxesExecReadQueryParamsOutputWithContext(ctx context.Context) SandboxesExecReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxesExecReadQueryParamsOutput)
+}
+
+func (i SandboxesExecReadQueryParamsArgs) ToSandboxesExecReadQueryParamsPtrOutput() SandboxesExecReadQueryParamsPtrOutput {
+	return i.ToSandboxesExecReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxesExecReadQueryParamsArgs) ToSandboxesExecReadQueryParamsPtrOutputWithContext(ctx context.Context) SandboxesExecReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxesExecReadQueryParamsOutput).ToSandboxesExecReadQueryParamsPtrOutputWithContext(ctx)
+}
+
+// SandboxesExecReadQueryParamsPtrInput is an input type that accepts SandboxesExecReadQueryParamsArgs, SandboxesExecReadQueryParamsPtr and SandboxesExecReadQueryParamsPtrOutput values.
+// You can construct a concrete instance of `SandboxesExecReadQueryParamsPtrInput` via:
+//
+//	        SandboxesExecReadQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxesExecReadQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToSandboxesExecReadQueryParamsPtrOutput() SandboxesExecReadQueryParamsPtrOutput
+	ToSandboxesExecReadQueryParamsPtrOutputWithContext(context.Context) SandboxesExecReadQueryParamsPtrOutput
+}
+
+type sandboxesExecReadQueryParamsPtrType SandboxesExecReadQueryParamsArgs
+
+func SandboxesExecReadQueryParamsPtr(v *SandboxesExecReadQueryParamsArgs) SandboxesExecReadQueryParamsPtrInput {
+	return (*sandboxesExecReadQueryParamsPtrType)(v)
+}
+
+func (*sandboxesExecReadQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxesExecReadQueryParams)(nil)).Elem()
+}
+
+func (i *sandboxesExecReadQueryParamsPtrType) ToSandboxesExecReadQueryParamsPtrOutput() SandboxesExecReadQueryParamsPtrOutput {
+	return i.ToSandboxesExecReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxesExecReadQueryParamsPtrType) ToSandboxesExecReadQueryParamsPtrOutputWithContext(ctx context.Context) SandboxesExecReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxesExecReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type SandboxesExecReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (SandboxesExecReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxesExecReadQueryParams)(nil)).Elem()
+}
+
+func (o SandboxesExecReadQueryParamsOutput) ToSandboxesExecReadQueryParamsOutput() SandboxesExecReadQueryParamsOutput {
+	return o
+}
+
+func (o SandboxesExecReadQueryParamsOutput) ToSandboxesExecReadQueryParamsOutputWithContext(ctx context.Context) SandboxesExecReadQueryParamsOutput {
+	return o
+}
+
+func (o SandboxesExecReadQueryParamsOutput) ToSandboxesExecReadQueryParamsPtrOutput() SandboxesExecReadQueryParamsPtrOutput {
+	return o.ToSandboxesExecReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxesExecReadQueryParamsOutput) ToSandboxesExecReadQueryParamsPtrOutputWithContext(ctx context.Context) SandboxesExecReadQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxesExecReadQueryParams) *SandboxesExecReadQueryParams {
+		return &v
+	}).(SandboxesExecReadQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o SandboxesExecReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v SandboxesExecReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type SandboxesExecReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxesExecReadQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxesExecReadQueryParams)(nil)).Elem()
+}
+
+func (o SandboxesExecReadQueryParamsPtrOutput) ToSandboxesExecReadQueryParamsPtrOutput() SandboxesExecReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o SandboxesExecReadQueryParamsPtrOutput) ToSandboxesExecReadQueryParamsPtrOutputWithContext(ctx context.Context) SandboxesExecReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o SandboxesExecReadQueryParamsPtrOutput) Elem() SandboxesExecReadQueryParamsOutput {
+	return o.ApplyT(func(v *SandboxesExecReadQueryParams) SandboxesExecReadQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxesExecReadQueryParams
+		return ret
+	}).(SandboxesExecReadQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o SandboxesExecReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *SandboxesExecReadQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 // Query params for the API request.
@@ -18759,6 +19194,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxeQueryParamsPtrInput)(nil)).Elem(), GetSandboxeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesCommandsStreamQueryParamsInput)(nil)).Elem(), GetSandboxesCommandsStreamQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesCommandsStreamQueryParamsPtrInput)(nil)).Elem(), GetSandboxesCommandsStreamQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesExecQueryParamsInput)(nil)).Elem(), GetSandboxesExecQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesExecQueryParamsPtrInput)(nil)).Elem(), GetSandboxesExecQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesExecStreamQueryParamsInput)(nil)).Elem(), GetSandboxesExecStreamQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesExecStreamQueryParamsPtrInput)(nil)).Elem(), GetSandboxesExecStreamQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesFileInfoQueryParamsInput)(nil)).Elem(), GetSandboxesFileInfoQueryParamsArgs{})
@@ -18856,6 +19293,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecKillQueryParamsPtrInput)(nil)).Elem(), SandboxesExecKillQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecQueryParamsInput)(nil)).Elem(), SandboxesExecQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecQueryParamsPtrInput)(nil)).Elem(), SandboxesExecQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecReadQueryParamsInput)(nil)).Elem(), SandboxesExecReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecReadQueryParamsPtrInput)(nil)).Elem(), SandboxesExecReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecResizeCreateQueryParamsInput)(nil)).Elem(), SandboxesExecResizeCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecResizeCreateQueryParamsPtrInput)(nil)).Elem(), SandboxesExecResizeCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxesExecResizeQueryParamsInput)(nil)).Elem(), SandboxesExecResizeQueryParamsArgs{})
@@ -18971,6 +19410,8 @@ func init() {
 	pulumi.RegisterOutputType(GetSandboxeQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSandboxesCommandsStreamQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetSandboxesCommandsStreamQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetSandboxesExecQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetSandboxesExecQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSandboxesExecStreamQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetSandboxesExecStreamQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSandboxesFileInfoQueryParamsOutput{})
@@ -19041,6 +19482,8 @@ func init() {
 	pulumi.RegisterOutputType(SandboxExecSessionArrayOutput{})
 	pulumi.RegisterOutputType(SandboxExecStartedOutput{})
 	pulumi.RegisterOutputType(SandboxExecStartedPtrOutput{})
+	pulumi.RegisterOutputType(SandboxExecTruncatedOutput{})
+	pulumi.RegisterOutputType(SandboxExecTruncatedPtrOutput{})
 	pulumi.RegisterOutputType(SandboxForkErrorOutput{})
 	pulumi.RegisterOutputType(SandboxForkErrorPtrOutput{})
 	pulumi.RegisterOutputType(SandboxForkResultOutput{})
@@ -19099,6 +19542,8 @@ func init() {
 	pulumi.RegisterOutputType(SandboxesExecKillQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SandboxesExecQueryParamsOutput{})
 	pulumi.RegisterOutputType(SandboxesExecQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(SandboxesExecReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(SandboxesExecReadQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SandboxesExecResizeCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(SandboxesExecResizeCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SandboxesExecResizeQueryParamsOutput{})

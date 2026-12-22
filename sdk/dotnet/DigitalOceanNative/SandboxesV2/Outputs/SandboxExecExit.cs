@@ -30,6 +30,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// Exit status string from the guest.
         /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// True when a background exec was killed by its timeout.
+        /// </summary>
+        public readonly bool? TimedOut;
 
         [OutputConstructor]
         private SandboxExecExit(
@@ -39,12 +43,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 
             int? exitCode,
 
-            string? status)
+            string? status,
+
+            bool? timedOut)
         {
             DurationMs = durationMs;
             Error = error;
             ExitCode = exitCode;
             Status = status;
+            TimedOut = timedOut;
         }
     }
 }

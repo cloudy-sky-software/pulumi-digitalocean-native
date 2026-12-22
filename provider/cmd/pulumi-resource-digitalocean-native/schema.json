@@ -65078,6 +65078,19 @@
             },
             "type": "object"
         },
+        "digitalocean-native:sandboxes/v2:GetSandboxesExecQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:sandboxes/v2:GetSandboxesExecStreamProperties": {
             "properties": {
                 "error": {
@@ -66092,6 +66105,10 @@
                 "stdout": {
                     "type": "string",
                     "description": "Base64-encoded stdout chunk."
+                },
+                "truncated": {
+                    "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxExecTruncated",
+                    "description": "Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes."
                 }
             },
             "type": "object"
@@ -66113,6 +66130,10 @@
                 "status": {
                     "type": "string",
                     "description": "Exit status string from the guest."
+                },
+                "timedOut": {
+                    "type": "boolean",
+                    "description": "True when a background exec was killed by its timeout."
                 }
             },
             "type": "object"
@@ -66122,7 +66143,7 @@
             "type": "object"
         },
         "digitalocean-native:sandboxes/v2:SandboxExecSession": {
-            "description": "A running PTY exec started with `keep_alive`.",
+            "description": "A background exec, or a running PTY exec started with `keep_alive`.",
             "properties": {
                 "argv": {
                     "type": "array",
@@ -66131,13 +66152,37 @@
                     },
                     "description": "The argv the exec was started with."
                 },
+                "background": {
+                    "type": "boolean",
+                    "description": "True for an exec started with `background`."
+                },
+                "endedAt": {
+                    "type": "string",
+                    "description": "When the exec exited. Absent while it is running."
+                },
                 "execId": {
                     "type": "string",
-                    "description": "The ID of the keep-alive exec."
+                    "description": "The ID of the exec."
+                },
+                "exitCode": {
+                    "type": "integer",
+                    "description": "The exit code. Present only once the exec has exited, so `0` differs from still running."
+                },
+                "pty": {
+                    "type": "boolean",
+                    "description": "True when the exec runs on a PTY."
                 },
                 "startedAt": {
                     "type": "string",
                     "description": "When the exec started."
+                },
+                "state": {
+                    "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxExecSessionState",
+                    "description": "Whether the exec is still running."
+                },
+                "timedOut": {
+                    "type": "boolean",
+                    "description": "True when a background exec was killed by its timeout."
                 },
                 "workdir": {
                     "type": "string",
@@ -66149,11 +66194,35 @@
                 "execId"
             ]
         },
+        "digitalocean-native:sandboxes/v2:SandboxExecSessionState": {
+            "description": "Whether the exec is still running.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "Running",
+                    "value": "running"
+                },
+                {
+                    "name": "Exited",
+                    "value": "exited"
+                }
+            ]
+        },
         "digitalocean-native:sandboxes/v2:SandboxExecStarted": {
             "properties": {
                 "execId": {
                     "type": "string",
                     "description": "The ID of the started exec session."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:sandboxes/v2:SandboxExecTruncated": {
+            "description": "Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.",
+            "properties": {
+                "droppedBytes": {
+                    "type": "string",
+                    "description": "How many bytes of output were dropped. Encoded as a string per protobuf JSON."
                 }
             },
             "type": "object"
@@ -66666,6 +66735,23 @@
                 "create": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesExecCreateQueryParams",
                     "description": "Query params for the create operation."
+                },
+                "read": {
+                    "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesExecReadQueryParams",
+                    "description": "Query params for the read operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:sandboxes/v2:SandboxesExecReadQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
                 }
             },
             "type": "object"
@@ -90054,6 +90140,10 @@
                     },
                     "description": "`argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`)."
                 },
+                "background": {
+                    "type": "boolean",
+                    "description": "When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`."
+                },
                 "envVars": {
                     "type": "object",
                     "additionalProperties": {
@@ -90106,6 +90196,10 @@
                     },
                     "description": "`argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`)."
                 },
+                "background": {
+                    "type": "boolean",
+                    "description": "When true, the command keeps running after the stream closes. The stream begins with event `started` containing `exec_id` and then carries the output. Reattach with `GET .../exec/{exec_id}/stream`, read its state with `GET .../exec/{exec_id}` and end it with `POST .../exec/{exec_id}/kill`. `timeout_seconds`, when set, is the command's lifetime (at most 4 hours); zero means 4 hours. Cannot be combined with `pty`, `keep_alive`, `keep_stdin_open` or `stdin`."
+                },
                 "envVars": {
                     "type": "object",
                     "additionalProperties": {
@@ -90157,7 +90251,7 @@
             "inputProperties": {
                 "execId": {
                     "type": "string",
-                    "description": "The ID of the exec session returned by the start stream."
+                    "description": "The ID of the exec returned by the `started` event of the start stream."
                 },
                 "queryParams": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesExecKillQueryParams",
@@ -90197,7 +90291,7 @@
                 },
                 "execId": {
                     "type": "string",
-                    "description": "The ID of the exec session returned by the start stream."
+                    "description": "The ID of the exec returned by the `started` event of the start stream."
                 },
                 "queryParams": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesExecResizeQueryParams",
@@ -90249,7 +90343,7 @@
                 },
                 "execId": {
                     "type": "string",
-                    "description": "The ID of the exec session returned by the start stream."
+                    "description": "The ID of the exec returned by the `started` event of the start stream."
                 },
                 "offset": {
                     "type": "string",
@@ -100105,12 +100199,37 @@
                 "$ref": "#/types/digitalocean-native:sandboxes/v2:GetSandboxesCommandsStreamProperties"
             }
         },
+        "digitalocean-native:sandboxes/v2:getSandboxesExec": {
+            "inputs": {
+                "properties": {
+                    "execId": {
+                        "type": "string",
+                        "description": "The ID of the exec returned by the `started` event of the start stream."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:sandboxes/v2:GetSandboxesExecQueryParams",
+                        "description": "Query params to send with the API request."
+                    },
+                    "sandboxId": {
+                        "type": "string",
+                        "description": "The unique ID of the sandbox."
+                    }
+                },
+                "required": [
+                    "execId",
+                    "sandboxId"
+                ]
+            },
+            "outputs": {
+                "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxExecSession"
+            }
+        },
         "digitalocean-native:sandboxes/v2:getSandboxesExecStream": {
             "inputs": {
                 "properties": {
                     "execId": {
                         "type": "string",
-                        "description": "The ID of the exec session returned by the start stream."
+                        "description": "The ID of the exec returned by the `started` event of the start stream."
                     },
                     "queryParams": {
                         "$ref": "#/types/digitalocean-native:sandboxes/v2:GetSandboxesExecStreamQueryParams",

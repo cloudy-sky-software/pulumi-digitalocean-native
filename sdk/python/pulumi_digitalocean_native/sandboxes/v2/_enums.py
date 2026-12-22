@@ -13,6 +13,7 @@ __all__ = [
     'ListSandboxesQueryParamsState',
     'ListSandboxesWorkspacesQueryParamsState',
     'Outcome',
+    'SandboxExecSessionState',
     'SandboxIngressUrlState',
     'SandboxState',
     'SandboxesAgentApprovalOutcome',
@@ -105,6 +106,15 @@ class Outcome(_builtins.str, Enum):
     ACKED = "acked"
     NO_TURN = "no_turn"
     UNSUPPORTED = "unsupported"
+
+
+@pulumi.type_token("digitalocean-native:sandboxes/v2:SandboxExecSessionState")
+class SandboxExecSessionState(_builtins.str, Enum):
+    """
+    Whether the exec is still running.
+    """
+    RUNNING = "running"
+    EXITED = "exited"
 
 
 @pulumi.type_token("digitalocean-native:sandboxes/v2:SandboxIngressUrlState")

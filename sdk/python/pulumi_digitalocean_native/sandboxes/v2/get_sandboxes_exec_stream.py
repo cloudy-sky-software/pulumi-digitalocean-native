@@ -67,7 +67,7 @@ def get_sandboxes_exec_stream(exec_id: Optional[_builtins.str] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.str exec_id: The ID of the exec session returned by the start stream.
+    :param _builtins.str exec_id: The ID of the exec returned by the `started` event of the start stream.
     :param Union['GetSandboxesExecStreamQueryParams', 'GetSandboxesExecStreamQueryParamsDict'] query_params: Query params to send with the API request.
     :param _builtins.str sandbox_id: The unique ID of the sandbox.
     """
@@ -88,7 +88,7 @@ def get_sandboxes_exec_stream_output(exec_id: pulumi.Input[Optional[_builtins.st
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.str exec_id: The ID of the exec session returned by the start stream.
+    :param _builtins.str exec_id: The ID of the exec returned by the `started` event of the start stream.
     :param Union['GetSandboxesExecStreamQueryParams', 'GetSandboxesExecStreamQueryParamsDict'] query_params: Query params to send with the API request.
     :param _builtins.str sandbox_id: The unique ID of the sandbox.
     """

@@ -18,7 +18,7 @@ export function getSandboxesExecStream(args: GetSandboxesExecStreamArgs, opts?: 
 
 export interface GetSandboxesExecStreamArgs {
     /**
-     * The ID of the exec session returned by the start stream.
+     * The ID of the exec returned by the `started` event of the start stream.
      */
     execId: string;
     /**
@@ -52,7 +52,7 @@ export function getSandboxesExecStreamOutput(args: GetSandboxesExecStreamOutputA
 
 export interface GetSandboxesExecStreamOutputArgs {
     /**
-     * The ID of the exec session returned by the start stream.
+     * The ID of the exec returned by the `started` event of the start stream.
      */
     execId: pulumi.Input<string>;
     /**

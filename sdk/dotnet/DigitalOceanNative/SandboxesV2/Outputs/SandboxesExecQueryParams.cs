@@ -21,11 +21,19 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// Query params for the create operation.
         /// </summary>
         public readonly Outputs.SandboxesExecCreateQueryParams? Create;
+        /// <summary>
+        /// Query params for the read operation.
+        /// </summary>
+        public readonly Outputs.SandboxesExecReadQueryParams? Read;
 
         [OutputConstructor]
-        private SandboxesExecQueryParams(Outputs.SandboxesExecCreateQueryParams? create)
+        private SandboxesExecQueryParams(
+            Outputs.SandboxesExecCreateQueryParams? create,
+
+            Outputs.SandboxesExecReadQueryParams? read)
         {
             Create = create;
+            Read = read;
         }
     }
 }

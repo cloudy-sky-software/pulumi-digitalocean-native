@@ -22,7 +22,7 @@ func GetSandboxesExecStream(ctx *pulumi.Context, args *GetSandboxesExecStreamArg
 }
 
 type GetSandboxesExecStreamArgs struct {
-	// The ID of the exec session returned by the start stream.
+	// The ID of the exec returned by the `started` event of the start stream.
 	ExecId string `pulumi:"execId"`
 	// Query params to send with the API request.
 	QueryParams *GetSandboxesExecStreamQueryParams `pulumi:"queryParams"`
@@ -43,7 +43,7 @@ func GetSandboxesExecStreamOutput(ctx *pulumi.Context, args GetSandboxesExecStre
 }
 
 type GetSandboxesExecStreamOutputArgs struct {
-	// The ID of the exec session returned by the start stream.
+	// The ID of the exec returned by the `started` event of the start stream.
 	ExecId pulumi.StringInput `pulumi:"execId"`
 	// Query params to send with the API request.
 	QueryParams GetSandboxesExecStreamQueryParamsPtrInput `pulumi:"queryParams"`

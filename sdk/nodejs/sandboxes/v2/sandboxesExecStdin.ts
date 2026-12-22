@@ -105,7 +105,7 @@ export interface SandboxesExecStdinArgs {
      */
     eof?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the exec session returned by the start stream.
+     * The ID of the exec returned by the `started` event of the start stream.
      */
     execId?: pulumi.Input<string | undefined>;
     /**

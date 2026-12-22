@@ -24,6 +24,8 @@ __all__ = [
     'GetSandboxesAgentEventQueryParamsDict',
     'GetSandboxesCommandsStreamQueryParams',
     'GetSandboxesCommandsStreamQueryParamsDict',
+    'GetSandboxesExecQueryParams',
+    'GetSandboxesExecQueryParamsDict',
     'GetSandboxesExecStreamQueryParams',
     'GetSandboxesExecStreamQueryParamsDict',
     'GetSandboxesFileInfoQueryParams',
@@ -126,6 +128,8 @@ __all__ = [
     'SandboxesExecKillQueryParamsArgsDict',
     'SandboxesExecQueryParamsArgs',
     'SandboxesExecQueryParamsArgsDict',
+    'SandboxesExecReadQueryParamsArgs',
+    'SandboxesExecReadQueryParamsArgsDict',
     'SandboxesExecResizeCreateQueryParamsArgs',
     'SandboxesExecResizeCreateQueryParamsArgsDict',
     'SandboxesExecResizeQueryParamsArgs',
@@ -616,6 +620,40 @@ class GetSandboxesCommandsStreamQueryParamsDict(TypedDict):
 
 @pulumi.input_type
 class GetSandboxesCommandsStreamQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class GetSandboxesExecQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GetSandboxesExecQueryParams:
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -3477,18 +3515,26 @@ class SandboxesExecQueryParamsArgsDict(TypedDict):
     """
     Query params for the create operation.
     """
+    read: NotRequired[pulumi.Input[Optional['SandboxesExecReadQueryParamsArgsDict']]]
+    """
+    Query params for the read operation.
+    """
 
 @pulumi.input_type
 class SandboxesExecQueryParamsArgs:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SandboxesExecCreateQueryParamsArgs']] = None):
+                 create: pulumi.Input[Optional['SandboxesExecCreateQueryParamsArgs']] = None,
+                 read: pulumi.Input[Optional['SandboxesExecReadQueryParamsArgs']] = None):
         """
         Query params for each of the operations of the resource.
 
         :param pulumi.Input['SandboxesExecCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['SandboxesExecReadQueryParamsArgs'] read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
@@ -3501,6 +3547,52 @@ class SandboxesExecQueryParamsArgs:
     @create.setter
     def create(self, value: pulumi.Input[Optional['SandboxesExecCreateQueryParamsArgs']]):
         pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional['SandboxesExecReadQueryParamsArgs']]:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional['SandboxesExecReadQueryParamsArgs']]):
+        pulumi.set(self, "read", value)
+
+
+class SandboxesExecReadQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class SandboxesExecReadQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
 
 
 class SandboxesExecResizeCreateQueryParamsArgsDict(TypedDict):

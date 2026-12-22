@@ -32674,6 +32674,10 @@ export namespace sandboxes {
              * Base64-encoded stdout chunk.
              */
             stdout?: string;
+            /**
+             * Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+             */
+            truncated?: outputs.sandboxes.v2.SandboxExecTruncated;
         }
 
         export interface SandboxExecExit {
@@ -32693,6 +32697,10 @@ export namespace sandboxes {
              * Exit status string from the guest.
              */
             status?: string;
+            /**
+             * True when a background exec was killed by its timeout.
+             */
+            timedOut?: boolean;
         }
 
         /**
@@ -32702,7 +32710,7 @@ export namespace sandboxes {
         }
 
         /**
-         * A running PTY exec started with `keep_alive`.
+         * A background exec, or a running PTY exec started with `keep_alive`.
          */
         export interface SandboxExecSession {
             /**
@@ -32710,13 +32718,37 @@ export namespace sandboxes {
              */
             argv?: string[];
             /**
-             * The ID of the keep-alive exec.
+             * True for an exec started with `background`.
+             */
+            background?: boolean;
+            /**
+             * When the exec exited. Absent while it is running.
+             */
+            endedAt?: string;
+            /**
+             * The ID of the exec.
              */
             execId: string;
+            /**
+             * The exit code. Present only once the exec has exited, so `0` differs from still running.
+             */
+            exitCode?: number;
+            /**
+             * True when the exec runs on a PTY.
+             */
+            pty?: boolean;
             /**
              * When the exec started.
              */
             startedAt?: string;
+            /**
+             * Whether the exec is still running.
+             */
+            state?: enums.sandboxes.v2.SandboxExecSessionState;
+            /**
+             * True when a background exec was killed by its timeout.
+             */
+            timedOut?: boolean;
             /**
              * Working directory of the exec.
              */
@@ -32728,6 +32760,16 @@ export namespace sandboxes {
              * The ID of the started exec session.
              */
             execId?: string;
+        }
+
+        /**
+         * Sent first on a background attach when the exec wrote more than the retained output (the last 1 MiB). The output that follows starts after the dropped bytes.
+         */
+        export interface SandboxExecTruncated {
+            /**
+             * How many bytes of output were dropped. Encoded as a string per protobuf JSON.
+             */
+            droppedBytes?: string;
         }
 
         /**
@@ -33143,6 +33185,20 @@ export namespace sandboxes {
              * Query params for the create operation.
              */
             create?: outputs.sandboxes.v2.SandboxesExecCreateQueryParams;
+            /**
+             * Query params for the read operation.
+             */
+            read?: outputs.sandboxes.v2.SandboxesExecReadQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface SandboxesExecReadQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**

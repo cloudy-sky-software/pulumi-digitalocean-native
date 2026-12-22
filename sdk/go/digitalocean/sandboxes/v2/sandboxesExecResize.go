@@ -78,7 +78,7 @@ func SandboxesExecResizeExists(ctx *pulumi.Context,
 type sandboxesExecResizeArgs struct {
 	// Terminal columns. Must be between 1 and 1000.
 	Cols int `pulumi:"cols"`
-	// The ID of the exec session returned by the start stream.
+	// The ID of the exec returned by the `started` event of the start stream.
 	ExecId *string `pulumi:"execId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *SandboxesExecResizeQueryParams `pulumi:"queryParams"`
@@ -92,7 +92,7 @@ type sandboxesExecResizeArgs struct {
 type SandboxesExecResizeArgs struct {
 	// Terminal columns. Must be between 1 and 1000.
 	Cols pulumi.IntInput
-	// The ID of the exec session returned by the start stream.
+	// The ID of the exec returned by the `started` event of the start stream.
 	ExecId pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams SandboxesExecResizeQueryParamsPtrInput

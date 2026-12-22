@@ -75,7 +75,7 @@ type sandboxesExecStdinArgs struct {
 	Data *string `pulumi:"data"`
 	// When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).
 	Eof *bool `pulumi:"eof"`
-	// The ID of the exec session returned by the start stream.
+	// The ID of the exec returned by the `started` event of the start stream.
 	ExecId *string `pulumi:"execId"`
 	// Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.
 	Offset *string `pulumi:"offset"`
@@ -91,7 +91,7 @@ type SandboxesExecStdinArgs struct {
 	Data pulumi.StringPtrInput
 	// When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).
 	Eof pulumi.BoolPtrInput
-	// The ID of the exec session returned by the start stream.
+	// The ID of the exec returned by the `started` event of the start stream.
 	ExecId pulumi.StringPtrInput
 	// Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.
 	Offset pulumi.StringPtrInput
