@@ -158,6 +158,8 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 		ModuleNameOverrides: map[string]string{
 			"1-clicks/v2": "one-clicks/v2",
 		},
+
+		ProcessMutationOnlyResourcesAsInvokes: new(true),
 	}
 
 	providerMetadata, updatedOpenAPIDoc, err := openAPICtx.GatherResourcesFromAPI(csharpNamespaces)
