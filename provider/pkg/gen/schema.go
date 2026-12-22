@@ -104,31 +104,19 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 			"/v2/customers/my/invoices/{invoice_uuid}/csv",
 			"/v2/customers/my/invoices/{invoice_uuid}/pdf",
 			"/v2/customers/my/invoices/{invoice_uuid}/summary",
-			// pulschema does not support POST/PUT requests without a request body yet.
-			"/v2/apps/{app_id}/rollback/commit",
-			"/v2/apps/{app_id}/deployments/{deployment_id}/cancel",
-			"/v2/apps/{app_id}/rollback/revert",
-			"/v2/registry/{registry_name}/garbage-collection",
-			"/v2/databases/{database_cluster_uuid}/replicas/{replica_name}/promote",
-			"/v2/droplets/{droplet_id}/destroy_with_associated_resources/retry",
-			//
+
 			// pulschema does not support application/yaml response type yet.
 			"/v2/kubernetes/clusters/{cluster_id}/kubeconfig",
-			//
+
 			// Similar to /v2/volumes/{volume_id}/actions which is more appropriate
 			// since it is by volume ID.
 			"/v2/volumes/actions",
+
 			// Path takes a policy file (YAML) to validate.
 			// application/yaml is not supported by
 			// pulschema.
 			"/v2/harness-runtime/sessions/policy/validate",
 			"/<upload_url>",
-
-			// TODO: Excluded until cloudy-sky-software/pulumi-provider-framework#646
-			// is implemented.
-			"/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate",
-			"/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate",
-			"/v2/databases/{database_cluster_uuid}/install_update",
 
 			// Uses a non-json mime-type.
 			"/v2/harness-runtime/triggers/{trigger_id}/webhook",
