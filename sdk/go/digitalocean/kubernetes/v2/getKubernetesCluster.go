@@ -29,7 +29,7 @@ type LookupKubernetesClusterArgs struct {
 }
 
 type LookupKubernetesClusterResult struct {
-	KubernetesCluster *Cluster `pulumi:"kubernetesCluster"`
+	KubernetesCluster *ClusterRead `pulumi:"kubernetesCluster"`
 }
 
 // Defaults sets the appropriate defaults for LookupKubernetesClusterResult
@@ -72,8 +72,8 @@ func (o LookupKubernetesClusterResultOutput) ToLookupKubernetesClusterResultOutp
 	return o
 }
 
-func (o LookupKubernetesClusterResultOutput) KubernetesCluster() ClusterPtrOutput {
-	return o.ApplyT(func(v LookupKubernetesClusterResult) *Cluster { return v.KubernetesCluster }).(ClusterPtrOutput)
+func (o LookupKubernetesClusterResultOutput) KubernetesCluster() ClusterReadPtrOutput {
+	return o.ApplyT(func(v LookupKubernetesClusterResult) *ClusterRead { return v.KubernetesCluster }).(ClusterReadPtrOutput)
 }
 
 func init() {

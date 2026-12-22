@@ -13,6 +13,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
 
     public sealed class AppServiceSpecArgs : global::Pulumi.ResourceArgs
     {
+        [Input("autoscaling")]
+        public Input<Inputs.AppAutoscalingSpecServiceArgs>? Autoscaling { get; set; }
+
+        [Input("bitbucket")]
+        public Input<Inputs.AppsBitbucketSourceSpecArgs>? Bitbucket { get; set; }
+
         /// <summary>
         /// An optional build command to run while building this component from source.
         /// </summary>
@@ -20,7 +26,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? BuildCommand { get; set; }
 
         [Input("cors")]
-        public Input<Inputs.AppsCorsPolicyArgs>? Cors { get; set; }
+        public Input<Inputs.AppServiceSpecPropertiesCorsArgs>? Cors { get; set; }
 
         /// <summary>
         /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -29,7 +35,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? DockerfilePath { get; set; }
 
         /// <summary>
-        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         /// </summary>
         [Input("environmentSlug")]
         public Input<string>? EnvironmentSlug { get; set; }
@@ -69,16 +75,22 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<Inputs.AppsImageSourceSpecArgs>? Image { get; set; }
 
         /// <summary>
-        /// The amount of instances that this component should be scaled to. Default: 1
+        /// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        /// </summary>
+        [Input("insights")]
+        public Input<Inputs.AppInsightsSpecArgs>? Insights { get; set; }
+
+        /// <summary>
+        /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         /// </summary>
         [Input("instanceCount")]
         public Input<int>? InstanceCount { get; set; }
 
         /// <summary>
-        /// The instance size to use for this component. Default: `basic-xxs`
+        /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         /// </summary>
         [Input("instanceSizeSlug")]
-        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug>? InstanceSizeSlug { get; set; }
+        public InputUnion<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug, CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug>? InstanceSizeSlug { get; set; }
 
         [Input("internalPorts")]
         private InputList<int>? _internalPorts;
@@ -92,8 +104,20 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
             set => _internalPorts = value;
         }
 
+        [Input("livenessHealthCheck")]
+        public Input<Inputs.AppHealthCheckSpecArgs>? LivenessHealthCheck { get; set; }
+
         [Input("logDestinations")]
-        public Input<Inputs.AppLogDestinationDefinitionArgs>? LogDestinations { get; set; }
+        private InputList<Inputs.AppLogDestinationDefinitionArgs>? _logDestinations;
+
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public InputList<Inputs.AppLogDestinationDefinitionArgs> LogDestinations
+        {
+            get => _logDestinations ?? (_logDestinations = new InputList<Inputs.AppLogDestinationDefinitionArgs>());
+            set => _logDestinations = value;
+        }
 
         /// <summary>
         /// The name. Must be unique across all components within the same app.
@@ -101,11 +125,20 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// The protocol which the service uses to serve traffic on the http_port.
+        /// 
+        /// - `HTTP`: The app is serving the HTTP protocol. Default.
+        /// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+        /// </summary>
+        [Input("protocol")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppServiceSpecPropertiesProtocol>? Protocol { get; set; }
+
         [Input("routes")]
         private InputList<Inputs.AppRouteSpecArgs>? _routes;
 
         /// <summary>
-        /// A list of HTTP routes that should be routed to this component.
+        /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         /// </summary>
         public InputList<Inputs.AppRouteSpecArgs> Routes
         {
@@ -125,10 +158,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         [Input("sourceDir")]
         public Input<string>? SourceDir { get; set; }
 
+        [Input("termination")]
+        public Input<Inputs.AppServiceSpecTerminationArgs>? Termination { get; set; }
+
         public AppServiceSpecArgs()
         {
             InstanceCount = 1;
-            InstanceSizeSlug = CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug.BasicXxs;
         }
         public static new AppServiceSpecArgs Empty => new AppServiceSpecArgs();
     }

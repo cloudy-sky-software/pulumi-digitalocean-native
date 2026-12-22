@@ -23,7 +23,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// </summary>
         public readonly string? Host;
         /// <summary>
-        /// The randomly generated password for the default user.
+        /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         public readonly string? Password;
         /// <summary>
@@ -39,7 +39,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// </summary>
         public readonly string? Uri;
         /// <summary>
-        /// The default user for the database.
+        /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         public readonly string? User;
 

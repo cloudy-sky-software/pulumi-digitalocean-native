@@ -13,6 +13,57 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DropletPendingReclaim struct {
+	// The unique identifier of the spot Droplet that is pending reclaim.
+	DropletId int `pulumi:"dropletId"`
+	// A time value given in ISO8601 combined date and time format that represents the estimated time when the Droplet will be reclaimed. It may be reclaimed later than estimated.
+	EstimatedReclaimAt string `pulumi:"estimatedReclaimAt"`
+}
+
+type DropletPendingReclaimOutput struct{ *pulumi.OutputState }
+
+func (DropletPendingReclaimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletPendingReclaim)(nil)).Elem()
+}
+
+func (o DropletPendingReclaimOutput) ToDropletPendingReclaimOutput() DropletPendingReclaimOutput {
+	return o
+}
+
+func (o DropletPendingReclaimOutput) ToDropletPendingReclaimOutputWithContext(ctx context.Context) DropletPendingReclaimOutput {
+	return o
+}
+
+// The unique identifier of the spot Droplet that is pending reclaim.
+func (o DropletPendingReclaimOutput) DropletId() pulumi.IntOutput {
+	return o.ApplyT(func(v DropletPendingReclaim) int { return v.DropletId }).(pulumi.IntOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents the estimated time when the Droplet will be reclaimed. It may be reclaimed later than estimated.
+func (o DropletPendingReclaimOutput) EstimatedReclaimAt() pulumi.StringOutput {
+	return o.ApplyT(func(v DropletPendingReclaim) string { return v.EstimatedReclaimAt }).(pulumi.StringOutput)
+}
+
+type DropletPendingReclaimArrayOutput struct{ *pulumi.OutputState }
+
+func (DropletPendingReclaimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DropletPendingReclaim)(nil)).Elem()
+}
+
+func (o DropletPendingReclaimArrayOutput) ToDropletPendingReclaimArrayOutput() DropletPendingReclaimArrayOutput {
+	return o
+}
+
+func (o DropletPendingReclaimArrayOutput) ToDropletPendingReclaimArrayOutputWithContext(ctx context.Context) DropletPendingReclaimArrayOutput {
+	return o
+}
+
+func (o DropletPendingReclaimArrayOutput) Index(i pulumi.IntInput) DropletPendingReclaimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DropletPendingReclaim {
+		return vs[0].([]DropletPendingReclaim)[vs[1].(int)]
+	}).(DropletPendingReclaimOutput)
+}
+
 // Query params for the API request.
 type ListDropletsNeighborsIdsQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -153,14 +204,417 @@ func (o ListDropletsNeighborsIdsQueryParamsPtrOutput) AdditionalParams() pulumi.
 	}).(pulumi.StringMapOutput)
 }
 
+type ListDropletsPendingReclaimItems struct {
+	Links *PageLinks `pulumi:"links"`
+	Meta  MetaMeta   `pulumi:"meta"`
+	// An array of objects, each identifying a spot Droplet that is pending reclaim and the estimated time of the reclaim.
+	PendingReclaim []DropletPendingReclaim `pulumi:"pendingReclaim"`
+}
+
+// Query params for the API request.
+type ListDropletsPendingReclaimQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListDropletsPendingReclaimQueryParams
+func (val *ListDropletsPendingReclaimQueryParams) Defaults() *ListDropletsPendingReclaimQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListDropletsPendingReclaimQueryParamsInput is an input type that accepts ListDropletsPendingReclaimQueryParamsArgs and ListDropletsPendingReclaimQueryParamsOutput values.
+// You can construct a concrete instance of `ListDropletsPendingReclaimQueryParamsInput` via:
+//
+//	ListDropletsPendingReclaimQueryParamsArgs{...}
+type ListDropletsPendingReclaimQueryParamsInput interface {
+	pulumi.Input
+
+	ToListDropletsPendingReclaimQueryParamsOutput() ListDropletsPendingReclaimQueryParamsOutput
+	ToListDropletsPendingReclaimQueryParamsOutputWithContext(context.Context) ListDropletsPendingReclaimQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListDropletsPendingReclaimQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListDropletsPendingReclaimQueryParamsArgs
+func (val *ListDropletsPendingReclaimQueryParamsArgs) Defaults() *ListDropletsPendingReclaimQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListDropletsPendingReclaimQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsPendingReclaimQueryParams)(nil)).Elem()
+}
+
+func (i ListDropletsPendingReclaimQueryParamsArgs) ToListDropletsPendingReclaimQueryParamsOutput() ListDropletsPendingReclaimQueryParamsOutput {
+	return i.ToListDropletsPendingReclaimQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListDropletsPendingReclaimQueryParamsArgs) ToListDropletsPendingReclaimQueryParamsOutputWithContext(ctx context.Context) ListDropletsPendingReclaimQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsPendingReclaimQueryParamsOutput)
+}
+
+func (i ListDropletsPendingReclaimQueryParamsArgs) ToListDropletsPendingReclaimQueryParamsPtrOutput() ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return i.ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListDropletsPendingReclaimQueryParamsArgs) ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsPendingReclaimQueryParamsOutput).ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListDropletsPendingReclaimQueryParamsPtrInput is an input type that accepts ListDropletsPendingReclaimQueryParamsArgs, ListDropletsPendingReclaimQueryParamsPtr and ListDropletsPendingReclaimQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListDropletsPendingReclaimQueryParamsPtrInput` via:
+//
+//	        ListDropletsPendingReclaimQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListDropletsPendingReclaimQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListDropletsPendingReclaimQueryParamsPtrOutput() ListDropletsPendingReclaimQueryParamsPtrOutput
+	ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(context.Context) ListDropletsPendingReclaimQueryParamsPtrOutput
+}
+
+type listDropletsPendingReclaimQueryParamsPtrType ListDropletsPendingReclaimQueryParamsArgs
+
+func ListDropletsPendingReclaimQueryParamsPtr(v *ListDropletsPendingReclaimQueryParamsArgs) ListDropletsPendingReclaimQueryParamsPtrInput {
+	return (*listDropletsPendingReclaimQueryParamsPtrType)(v)
+}
+
+func (*listDropletsPendingReclaimQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsPendingReclaimQueryParams)(nil)).Elem()
+}
+
+func (i *listDropletsPendingReclaimQueryParamsPtrType) ToListDropletsPendingReclaimQueryParamsPtrOutput() ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return i.ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listDropletsPendingReclaimQueryParamsPtrType) ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListDropletsPendingReclaimQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListDropletsPendingReclaimQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsPendingReclaimQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListDropletsPendingReclaimQueryParams)(nil)).Elem()
+}
+
+func (o ListDropletsPendingReclaimQueryParamsOutput) ToListDropletsPendingReclaimQueryParamsOutput() ListDropletsPendingReclaimQueryParamsOutput {
+	return o
+}
+
+func (o ListDropletsPendingReclaimQueryParamsOutput) ToListDropletsPendingReclaimQueryParamsOutputWithContext(ctx context.Context) ListDropletsPendingReclaimQueryParamsOutput {
+	return o
+}
+
+func (o ListDropletsPendingReclaimQueryParamsOutput) ToListDropletsPendingReclaimQueryParamsPtrOutput() ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return o.ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListDropletsPendingReclaimQueryParamsOutput) ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListDropletsPendingReclaimQueryParams) *ListDropletsPendingReclaimQueryParams {
+		return &v
+	}).(ListDropletsPendingReclaimQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListDropletsPendingReclaimQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListDropletsPendingReclaimQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListDropletsPendingReclaimQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListDropletsPendingReclaimQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListDropletsPendingReclaimQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListDropletsPendingReclaimQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListDropletsPendingReclaimQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListDropletsPendingReclaimQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListDropletsPendingReclaimQueryParams)(nil)).Elem()
+}
+
+func (o ListDropletsPendingReclaimQueryParamsPtrOutput) ToListDropletsPendingReclaimQueryParamsPtrOutput() ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListDropletsPendingReclaimQueryParamsPtrOutput) ToListDropletsPendingReclaimQueryParamsPtrOutputWithContext(ctx context.Context) ListDropletsPendingReclaimQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListDropletsPendingReclaimQueryParamsPtrOutput) Elem() ListDropletsPendingReclaimQueryParamsOutput {
+	return o.ApplyT(func(v *ListDropletsPendingReclaimQueryParams) ListDropletsPendingReclaimQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListDropletsPendingReclaimQueryParams
+		return ret
+	}).(ListDropletsPendingReclaimQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListDropletsPendingReclaimQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListDropletsPendingReclaimQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListDropletsPendingReclaimQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListDropletsPendingReclaimQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListDropletsPendingReclaimQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListDropletsPendingReclaimQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+type MetaMeta struct {
+	// Number of objects returned by the request.
+	Total *int `pulumi:"total"`
+}
+
+type MetaMetaOutput struct{ *pulumi.OutputState }
+
+func (MetaMetaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MetaMeta)(nil)).Elem()
+}
+
+func (o MetaMetaOutput) ToMetaMetaOutput() MetaMetaOutput {
+	return o
+}
+
+func (o MetaMetaOutput) ToMetaMetaOutputWithContext(ctx context.Context) MetaMetaOutput {
+	return o
+}
+
+// Number of objects returned by the request.
+func (o MetaMetaOutput) Total() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v MetaMeta) *int { return v.Total }).(pulumi.IntPtrOutput)
+}
+
 type NeighborIds struct {
 	// An array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a physical server.
 	NeighborIds [][]int `pulumi:"neighborIds"`
 }
 
+type PageLinks struct {
+	Pages *PageLinksPagesProperties `pulumi:"pages"`
+}
+
+type PageLinksOutput struct{ *pulumi.OutputState }
+
+func (PageLinksOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PageLinks)(nil)).Elem()
+}
+
+func (o PageLinksOutput) ToPageLinksOutput() PageLinksOutput {
+	return o
+}
+
+func (o PageLinksOutput) ToPageLinksOutputWithContext(ctx context.Context) PageLinksOutput {
+	return o
+}
+
+func (o PageLinksOutput) Pages() PageLinksPagesPropertiesPtrOutput {
+	return o.ApplyT(func(v PageLinks) *PageLinksPagesProperties { return v.Pages }).(PageLinksPagesPropertiesPtrOutput)
+}
+
+type PageLinksPtrOutput struct{ *pulumi.OutputState }
+
+func (PageLinksPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PageLinks)(nil)).Elem()
+}
+
+func (o PageLinksPtrOutput) ToPageLinksPtrOutput() PageLinksPtrOutput {
+	return o
+}
+
+func (o PageLinksPtrOutput) ToPageLinksPtrOutputWithContext(ctx context.Context) PageLinksPtrOutput {
+	return o
+}
+
+func (o PageLinksPtrOutput) Elem() PageLinksOutput {
+	return o.ApplyT(func(v *PageLinks) PageLinks {
+		if v != nil {
+			return *v
+		}
+		var ret PageLinks
+		return ret
+	}).(PageLinksOutput)
+}
+
+func (o PageLinksPtrOutput) Pages() PageLinksPagesPropertiesPtrOutput {
+	return o.ApplyT(func(v *PageLinks) *PageLinksPagesProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Pages
+	}).(PageLinksPagesPropertiesPtrOutput)
+}
+
+type PageLinksPagesProperties struct {
+	First *string `pulumi:"first"`
+	Last  *string `pulumi:"last"`
+	Next  *string `pulumi:"next"`
+	Prev  *string `pulumi:"prev"`
+}
+
+type PageLinksPagesPropertiesOutput struct{ *pulumi.OutputState }
+
+func (PageLinksPagesPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PageLinksPagesProperties)(nil)).Elem()
+}
+
+func (o PageLinksPagesPropertiesOutput) ToPageLinksPagesPropertiesOutput() PageLinksPagesPropertiesOutput {
+	return o
+}
+
+func (o PageLinksPagesPropertiesOutput) ToPageLinksPagesPropertiesOutputWithContext(ctx context.Context) PageLinksPagesPropertiesOutput {
+	return o
+}
+
+func (o PageLinksPagesPropertiesOutput) First() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PageLinksPagesProperties) *string { return v.First }).(pulumi.StringPtrOutput)
+}
+
+func (o PageLinksPagesPropertiesOutput) Last() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PageLinksPagesProperties) *string { return v.Last }).(pulumi.StringPtrOutput)
+}
+
+func (o PageLinksPagesPropertiesOutput) Next() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PageLinksPagesProperties) *string { return v.Next }).(pulumi.StringPtrOutput)
+}
+
+func (o PageLinksPagesPropertiesOutput) Prev() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PageLinksPagesProperties) *string { return v.Prev }).(pulumi.StringPtrOutput)
+}
+
+type PageLinksPagesPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (PageLinksPagesPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PageLinksPagesProperties)(nil)).Elem()
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) ToPageLinksPagesPropertiesPtrOutput() PageLinksPagesPropertiesPtrOutput {
+	return o
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) ToPageLinksPagesPropertiesPtrOutputWithContext(ctx context.Context) PageLinksPagesPropertiesPtrOutput {
+	return o
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) Elem() PageLinksPagesPropertiesOutput {
+	return o.ApplyT(func(v *PageLinksPagesProperties) PageLinksPagesProperties {
+		if v != nil {
+			return *v
+		}
+		var ret PageLinksPagesProperties
+		return ret
+	}).(PageLinksPagesPropertiesOutput)
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) First() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PageLinksPagesProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.First
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) Last() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PageLinksPagesProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Last
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) Next() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PageLinksPagesProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Next
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PageLinksPagesProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prev
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsNeighborsIdsQueryParamsInput)(nil)).Elem(), ListDropletsNeighborsIdsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsNeighborsIdsQueryParamsPtrInput)(nil)).Elem(), ListDropletsNeighborsIdsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsPendingReclaimQueryParamsInput)(nil)).Elem(), ListDropletsPendingReclaimQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListDropletsPendingReclaimQueryParamsPtrInput)(nil)).Elem(), ListDropletsPendingReclaimQueryParamsArgs{})
+	pulumi.RegisterOutputType(DropletPendingReclaimOutput{})
+	pulumi.RegisterOutputType(DropletPendingReclaimArrayOutput{})
 	pulumi.RegisterOutputType(ListDropletsNeighborsIdsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListDropletsNeighborsIdsQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListDropletsPendingReclaimQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListDropletsPendingReclaimQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MetaMetaOutput{})
+	pulumi.RegisterOutputType(PageLinksOutput{})
+	pulumi.RegisterOutputType(PageLinksPtrOutput{})
+	pulumi.RegisterOutputType(PageLinksPagesPropertiesOutput{})
+	pulumi.RegisterOutputType(PageLinksPagesPropertiesPtrOutput{})
 }

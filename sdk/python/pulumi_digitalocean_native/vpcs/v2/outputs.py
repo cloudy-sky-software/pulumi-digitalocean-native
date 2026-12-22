@@ -14,18 +14,37 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from ... import _utilities
 from . import outputs
+from ._enums import *
 
 __all__ = [
     'MetaMeta',
     'PageLinks',
     'PageLinksPagesProperties',
+    'Route',
     'Vpc',
     'VpcCreateQueryParams',
     'VpcDeleteQueryParams',
     'VpcMember',
+    'VpcPeering',
+    'VpcPutQueryParams',
     'VpcQueryParams',
     'VpcReadQueryParams',
+    'VpcSubnet',
+    'VpcSubnetCreateQueryParams',
+    'VpcSubnetDeleteQueryParams',
+    'VpcSubnetMeta',
+    'VpcSubnetQueryParams',
+    'VpcSubnetReadQueryParams',
+    'VpcSubnetRouteCreateQueryParams',
+    'VpcSubnetRouteDeleteQueryParams',
+    'VpcSubnetRouteQueryParams',
+    'VpcSubnetRouteUpdateQueryParams',
+    'VpcSubnetStatistics',
+    'VpcSubnetUpdateQueryParams',
     'VpcUpdateQueryParams',
+    'VpcsPeeringCreateQueryParams',
+    'VpcsPeeringQueryParams',
+    'VpcsPeeringUpdateQueryParams',
 ]
 
 @pulumi.output_type
@@ -95,6 +114,108 @@ class PageLinksPagesProperties(dict):
     @pulumi.getter
     def prev(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "prev")
+
+
+@pulumi.output_type
+class Route(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "destinationCidr":
+            suggest = "destination_cidr"
+        elif key == "targetUrns":
+            suggest = "target_urns"
+        elif key == "createdAt":
+            suggest = "created_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in Route. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        Route.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        Route.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 destination_cidr: _builtins.str,
+                 id: _builtins.str,
+                 target_urns: Sequence[_builtins.str],
+                 type: 'RouteType',
+                 created_at: Optional[_builtins.str] = None,
+                 modifiable: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str destination_cidr: The destination IPv4 network for the route in CIDR notation.
+        :param _builtins.str id: The unique identifier of the route.
+        :param Sequence[_builtins.str] target_urns: The URNs of resources that act as next hops for the route. Supported
+               next hops are Droplets, using a numeric ID in the format
+               `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the format
+               `do:nat_gateway:<uuid>`.
+        :param 'RouteType' type: The route type inferred from how the route is sourced.
+        :param _builtins.str created_at: The time when the route was created.
+        :param _builtins.bool modifiable: Whether the caller can update or delete the route.
+        """
+        pulumi.set(__self__, "destination_cidr", destination_cidr)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "target_urns", target_urns)
+        pulumi.set(__self__, "type", type)
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if modifiable is not None:
+            pulumi.set(__self__, "modifiable", modifiable)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationCidr")
+    def destination_cidr(self) -> _builtins.str:
+        """
+        The destination IPv4 network for the route in CIDR notation.
+        """
+        return pulumi.get(self, "destination_cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The unique identifier of the route.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetUrns")
+    def target_urns(self) -> Sequence[_builtins.str]:
+        """
+        The URNs of resources that act as next hops for the route. Supported
+        next hops are Droplets, using a numeric ID in the format
+        `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the format
+        `do:nat_gateway:<uuid>`.
+        """
+        return pulumi.get(self, "target_urns")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> 'RouteType':
+        """
+        The route type inferred from how the route is sourced.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> Optional[_builtins.str]:
+        """
+        The time when the route was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def modifiable(self) -> Optional[_builtins.bool]:
+        """
+        Whether the caller can update or delete the route.
+        """
+        return pulumi.get(self, "modifiable")
 
 
 @pulumi.output_type
@@ -345,6 +466,133 @@ class VpcMember(dict):
 
 
 @pulumi.output_type
+class VpcPeering(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "createdAt":
+            suggest = "created_at"
+        elif key == "vpcIds":
+            suggest = "vpc_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcPeering. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcPeering.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcPeering.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 created_at: Optional[_builtins.str] = None,
+                 id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional['VpcPeeringBaseStatus'] = None,
+                 vpc_ids: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str created_at: A time value given in ISO8601 combined date and time format.
+        :param _builtins.str id: A unique ID that can be used to identify and reference the VPC peering.
+        :param _builtins.str name: The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.
+        :param 'VpcPeeringBaseStatus' status: The current status of the VPC peering.
+        :param Sequence[_builtins.str] vpc_ids: An array of the two peered VPCs IDs.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if vpc_ids is not None:
+            pulumi.set(__self__, "vpc_ids", vpc_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> Optional[_builtins.str]:
+        """
+        A time value given in ISO8601 combined date and time format.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        A unique ID that can be used to identify and reference the VPC peering.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['VpcPeeringBaseStatus']:
+        """
+        The current status of the VPC peering.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcIds")
+    def vpc_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        An array of the two peered VPCs IDs.
+        """
+        return pulumi.get(self, "vpc_ids")
+
+
+@pulumi.output_type
+class VpcPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
 class VpcQueryParams(dict):
     """
     Query params for each of the operations of the resource.
@@ -352,6 +600,7 @@ class VpcQueryParams(dict):
     def __init__(__self__, *,
                  create: Optional['outputs.VpcCreateQueryParams'] = None,
                  delete: Optional['outputs.VpcDeleteQueryParams'] = None,
+                 put: Optional['outputs.VpcPutQueryParams'] = None,
                  read: Optional['outputs.VpcReadQueryParams'] = None,
                  update: Optional['outputs.VpcUpdateQueryParams'] = None):
         """
@@ -359,6 +608,7 @@ class VpcQueryParams(dict):
 
         :param 'VpcCreateQueryParams' create: Query params for the create operation.
         :param 'VpcDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'VpcPutQueryParams' put: Query params for the put operation.
         :param 'VpcReadQueryParams' read: Query params for the read operation.
         :param 'VpcUpdateQueryParams' update: Query params for the update operation.
         """
@@ -366,6 +616,8 @@ class VpcQueryParams(dict):
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
         if update is not None:
@@ -386,6 +638,14 @@ class VpcQueryParams(dict):
         Query params for the delete operation.
         """
         return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.VpcPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
 
     @_builtins.property
     @pulumi.getter
@@ -446,6 +706,588 @@ class VpcReadQueryParams(dict):
 
 
 @pulumi.output_type
+class VpcSubnet(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "createdAt":
+            suggest = "created_at"
+        elif key == "ipRange":
+            suggest = "ip_range"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnet. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnet.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnet.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 id: _builtins.str,
+                 ip_range: _builtins.str,
+                 name: _builtins.str,
+                 region: _builtins.str,
+                 type: 'VpcSubnetType',
+                 urn: _builtins.str,
+                 default: Optional[_builtins.bool] = None,
+                 meta: Optional['outputs.VpcSubnetMeta'] = None):
+        """
+        :param _builtins.str created_at: The time when the VPC subnet was created.
+        :param _builtins.str id: The unique identifier of the VPC subnet.
+        :param _builtins.str ip_range: The IPv4 range assigned to the subnet in CIDR notation.
+        :param _builtins.str name: The human-readable name of the VPC subnet.
+        :param _builtins.str region: The slug of the region containing the VPC subnet.
+        :param 'VpcSubnetType' type: The type of the VPC subnet.
+        :param _builtins.str urn: The uniform resource name of the VPC subnet.
+        :param _builtins.bool default: Whether this is the default subnet for the VPC.
+        :param 'VpcSubnetMeta' meta: Additional information about the VPC subnet.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "ip_range", ip_range)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "urn", urn)
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if meta is not None:
+            pulumi.set(__self__, "meta", meta)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        The time when the VPC subnet was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The unique identifier of the VPC subnet.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipRange")
+    def ip_range(self) -> _builtins.str:
+        """
+        The IPv4 range assigned to the subnet in CIDR notation.
+        """
+        return pulumi.get(self, "ip_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The human-readable name of the VPC subnet.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        The slug of the region containing the VPC subnet.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> 'VpcSubnetType':
+        """
+        The type of the VPC subnet.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def urn(self) -> _builtins.str:
+        """
+        The uniform resource name of the VPC subnet.
+        """
+        return pulumi.get(self, "urn")
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> Optional[_builtins.bool]:
+        """
+        Whether this is the default subnet for the VPC.
+        """
+        return pulumi.get(self, "default")
+
+    @_builtins.property
+    @pulumi.getter
+    def meta(self) -> Optional['outputs.VpcSubnetMeta']:
+        """
+        Additional information about the VPC subnet.
+        """
+        return pulumi.get(self, "meta")
+
+
+@pulumi.output_type
+class VpcSubnetCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcSubnetDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcSubnetMeta(dict):
+    """
+    Additional information about the VPC subnet.
+    """
+    def __init__(__self__, *,
+                 stats: Optional['outputs.VpcSubnetStatistics'] = None):
+        """
+        Additional information about the VPC subnet.
+
+        :param 'VpcSubnetStatistics' stats: Member statistics, excluding resources the caller is not permitted to read.
+        """
+        if stats is not None:
+            pulumi.set(__self__, "stats", stats)
+
+    @_builtins.property
+    @pulumi.getter
+    def stats(self) -> Optional['outputs.VpcSubnetStatistics']:
+        """
+        Member statistics, excluding resources the caller is not permitted to read.
+        """
+        return pulumi.get(self, "stats")
+
+
+@pulumi.output_type
+class VpcSubnetQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.VpcSubnetCreateQueryParams'] = None,
+                 delete: Optional['outputs.VpcSubnetDeleteQueryParams'] = None,
+                 read: Optional['outputs.VpcSubnetReadQueryParams'] = None,
+                 update: Optional['outputs.VpcSubnetUpdateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'VpcSubnetCreateQueryParams' create: Query params for the create operation.
+        :param 'VpcSubnetDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'VpcSubnetReadQueryParams' read: Query params for the read operation.
+        :param 'VpcSubnetUpdateQueryParams' update: Query params for the update operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.VpcSubnetCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.VpcSubnetDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.VpcSubnetReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional['outputs.VpcSubnetUpdateQueryParams']:
+        """
+        Query params for the update operation.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class VpcSubnetReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcSubnetRouteCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetRouteCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetRouteCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetRouteCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcSubnetRouteDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetRouteDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetRouteDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetRouteDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcSubnetRouteQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.VpcSubnetRouteCreateQueryParams'] = None,
+                 delete: Optional['outputs.VpcSubnetRouteDeleteQueryParams'] = None,
+                 update: Optional['outputs.VpcSubnetRouteUpdateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'VpcSubnetRouteCreateQueryParams' create: Query params for the create operation.
+        :param 'VpcSubnetRouteDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'VpcSubnetRouteUpdateQueryParams' update: Query params for the update operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.VpcSubnetRouteCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.VpcSubnetRouteDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional['outputs.VpcSubnetRouteUpdateQueryParams']:
+        """
+        Query params for the update operation.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class VpcSubnetRouteUpdateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetRouteUpdateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetRouteUpdateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetRouteUpdateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcSubnetStatistics(dict):
+    """
+    Member statistics, excluding resources the caller is not permitted to read.
+    """
+    def __init__(__self__, *,
+                 members: Optional[_builtins.int] = None,
+                 resources: Optional[Mapping[str, _builtins.int]] = None):
+        """
+        Member statistics, excluding resources the caller is not permitted to read.
+
+        :param _builtins.int members: The number of members in the VPC subnet.
+        :param Mapping[str, _builtins.int] resources: The number of members grouped by resource type.
+        """
+        if members is not None:
+            pulumi.set(__self__, "members", members)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+
+    @_builtins.property
+    @pulumi.getter
+    def members(self) -> Optional[_builtins.int]:
+        """
+        The number of members in the VPC subnet.
+        """
+        return pulumi.get(self, "members")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional[Mapping[str, _builtins.int]]:
+        """
+        The number of members grouped by resource type.
+        """
+        return pulumi.get(self, "resources")
+
+
+@pulumi.output_type
+class VpcSubnetUpdateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcSubnetUpdateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcSubnetUpdateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcSubnetUpdateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
 class VpcUpdateQueryParams(dict):
     """
     Query params for the API request.
@@ -465,6 +1307,124 @@ class VpcUpdateQueryParams(dict):
 
     def get(self, key: str, default = None) -> Any:
         VpcUpdateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcsPeeringCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcsPeeringCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcsPeeringCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcsPeeringCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class VpcsPeeringQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.VpcsPeeringCreateQueryParams'] = None,
+                 update: Optional['outputs.VpcsPeeringUpdateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'VpcsPeeringCreateQueryParams' create: Query params for the create operation.
+        :param 'VpcsPeeringUpdateQueryParams' update: Query params for the update operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.VpcsPeeringCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional['outputs.VpcsPeeringUpdateQueryParams']:
+        """
+        Query params for the update operation.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class VpcsPeeringUpdateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VpcsPeeringUpdateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VpcsPeeringUpdateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VpcsPeeringUpdateQueryParams.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,

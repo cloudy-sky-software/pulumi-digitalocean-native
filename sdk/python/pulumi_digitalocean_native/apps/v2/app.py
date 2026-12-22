@@ -30,6 +30,7 @@ class AppArgs:
 
         :param pulumi.Input['AppSpecArgs'] spec: The desired configuration of an application.
         :param pulumi.Input[_builtins.str] project_id: The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+               <br><br>Requires `project:assign_resource` and `project:update` scopes.
         :param pulumi.Input['AppQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         """
         pulumi.set(__self__, "spec", spec)
@@ -55,6 +56,7 @@ class AppArgs:
     def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+        <br><br>Requires `project:assign_resource` and `project:update` scopes.
         """
         return pulumi.get(self, "project_id")
 
@@ -91,6 +93,7 @@ class App(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] project_id: The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+               <br><br>Requires `project:assign_resource` and `project:update` scopes.
         :param pulumi.Input[Union['AppQueryParamsArgs', 'AppQueryParamsArgsDict', 'outputs.AppQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[Union['AppSpecArgs', 'AppSpecArgsDict', 'outputs.AppSpec']] spec: The desired configuration of an application.
         """
@@ -183,6 +186,7 @@ class App(pulumi.CustomResource):
     def project_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+        <br><br>Requires `project:assign_resource` and `project:update` scopes.
         """
         return pulumi.get(self, "project_id")
 

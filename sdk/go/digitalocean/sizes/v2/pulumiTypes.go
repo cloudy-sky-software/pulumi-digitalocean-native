@@ -13,6 +13,320 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type DiskInfo struct {
+	// Indicates an ephemeral (non-persistent) disk.
+	Ephemeral *bool                   `pulumi:"ephemeral"`
+	Size      *DiskInfoSizeProperties `pulumi:"size"`
+	// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+	Type *DiskInfoType `pulumi:"type"`
+}
+
+type DiskInfoOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfo)(nil)).Elem()
+}
+
+func (o DiskInfoOutput) ToDiskInfoOutput() DiskInfoOutput {
+	return o
+}
+
+func (o DiskInfoOutput) ToDiskInfoOutputWithContext(ctx context.Context) DiskInfoOutput {
+	return o
+}
+
+// Indicates an ephemeral (non-persistent) disk.
+func (o DiskInfoOutput) Ephemeral() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DiskInfo) *bool { return v.Ephemeral }).(pulumi.BoolPtrOutput)
+}
+
+func (o DiskInfoOutput) Size() DiskInfoSizePropertiesPtrOutput {
+	return o.ApplyT(func(v DiskInfo) *DiskInfoSizeProperties { return v.Size }).(DiskInfoSizePropertiesPtrOutput)
+}
+
+// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+func (o DiskInfoOutput) Type() DiskInfoTypePtrOutput {
+	return o.ApplyT(func(v DiskInfo) *DiskInfoType { return v.Type }).(DiskInfoTypePtrOutput)
+}
+
+type DiskInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DiskInfo)(nil)).Elem()
+}
+
+func (o DiskInfoArrayOutput) ToDiskInfoArrayOutput() DiskInfoArrayOutput {
+	return o
+}
+
+func (o DiskInfoArrayOutput) ToDiskInfoArrayOutputWithContext(ctx context.Context) DiskInfoArrayOutput {
+	return o
+}
+
+func (o DiskInfoArrayOutput) Index(i pulumi.IntInput) DiskInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DiskInfo {
+		return vs[0].([]DiskInfo)[vs[1].(int)]
+	}).(DiskInfoOutput)
+}
+
+type DiskInfoSizeProperties struct {
+	// The amount of space allocated to the disk.
+	Amount *int `pulumi:"amount"`
+	// The unit of measure for the disk size.
+	Unit *string `pulumi:"unit"`
+}
+
+type DiskInfoSizePropertiesOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoSizePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfoSizeProperties)(nil)).Elem()
+}
+
+func (o DiskInfoSizePropertiesOutput) ToDiskInfoSizePropertiesOutput() DiskInfoSizePropertiesOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesOutput) ToDiskInfoSizePropertiesOutputWithContext(ctx context.Context) DiskInfoSizePropertiesOutput {
+	return o
+}
+
+// The amount of space allocated to the disk.
+func (o DiskInfoSizePropertiesOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DiskInfoSizeProperties) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the disk size.
+func (o DiskInfoSizePropertiesOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiskInfoSizeProperties) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type DiskInfoSizePropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoSizePropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskInfoSizeProperties)(nil)).Elem()
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) ToDiskInfoSizePropertiesPtrOutput() DiskInfoSizePropertiesPtrOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) ToDiskInfoSizePropertiesPtrOutputWithContext(ctx context.Context) DiskInfoSizePropertiesPtrOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) Elem() DiskInfoSizePropertiesOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) DiskInfoSizeProperties {
+		if v != nil {
+			return *v
+		}
+		var ret DiskInfoSizeProperties
+		return ret
+	}).(DiskInfoSizePropertiesOutput)
+}
+
+// The amount of space allocated to the disk.
+func (o DiskInfoSizePropertiesPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the disk size.
+func (o DiskInfoSizePropertiesPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+type GpuInfo struct {
+	// The number of GPUs allocated to the Droplet.
+	Count *int `pulumi:"count"`
+	// If GPU fabric networking is enabled.
+	Fabric *bool `pulumi:"fabric"`
+	// The model of the GPU.
+	Model *string                `pulumi:"model"`
+	Vram  *GpuInfoVramProperties `pulumi:"vram"`
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+type GpuInfoOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GpuInfo)(nil)).Elem()
+}
+
+func (o GpuInfoOutput) ToGpuInfoOutput() GpuInfoOutput {
+	return o
+}
+
+func (o GpuInfoOutput) ToGpuInfoOutputWithContext(ctx context.Context) GpuInfoOutput {
+	return o
+}
+
+// The number of GPUs allocated to the Droplet.
+func (o GpuInfoOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *int { return v.Count }).(pulumi.IntPtrOutput)
+}
+
+// If GPU fabric networking is enabled.
+func (o GpuInfoOutput) Fabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *bool { return v.Fabric }).(pulumi.BoolPtrOutput)
+}
+
+// The model of the GPU.
+func (o GpuInfoOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *string { return v.Model }).(pulumi.StringPtrOutput)
+}
+
+func (o GpuInfoOutput) Vram() GpuInfoVramPropertiesPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *GpuInfoVramProperties { return v.Vram }).(GpuInfoVramPropertiesPtrOutput)
+}
+
+type GpuInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GpuInfo)(nil)).Elem()
+}
+
+func (o GpuInfoPtrOutput) ToGpuInfoPtrOutput() GpuInfoPtrOutput {
+	return o
+}
+
+func (o GpuInfoPtrOutput) ToGpuInfoPtrOutputWithContext(ctx context.Context) GpuInfoPtrOutput {
+	return o
+}
+
+func (o GpuInfoPtrOutput) Elem() GpuInfoOutput {
+	return o.ApplyT(func(v *GpuInfo) GpuInfo {
+		if v != nil {
+			return *v
+		}
+		var ret GpuInfo
+		return ret
+	}).(GpuInfoOutput)
+}
+
+// The number of GPUs allocated to the Droplet.
+func (o GpuInfoPtrOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Count
+	}).(pulumi.IntPtrOutput)
+}
+
+// If GPU fabric networking is enabled.
+func (o GpuInfoPtrOutput) Fabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Fabric
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The model of the GPU.
+func (o GpuInfoPtrOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Model
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o GpuInfoPtrOutput) Vram() GpuInfoVramPropertiesPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *GpuInfoVramProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Vram
+	}).(GpuInfoVramPropertiesPtrOutput)
+}
+
+type GpuInfoVramProperties struct {
+	// The amount of VRAM allocated to the GPU.
+	Amount *int `pulumi:"amount"`
+	// The unit of measure for the VRAM.
+	Unit *string `pulumi:"unit"`
+}
+
+type GpuInfoVramPropertiesOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoVramPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GpuInfoVramProperties)(nil)).Elem()
+}
+
+func (o GpuInfoVramPropertiesOutput) ToGpuInfoVramPropertiesOutput() GpuInfoVramPropertiesOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesOutput) ToGpuInfoVramPropertiesOutputWithContext(ctx context.Context) GpuInfoVramPropertiesOutput {
+	return o
+}
+
+// The amount of VRAM allocated to the GPU.
+func (o GpuInfoVramPropertiesOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GpuInfoVramProperties) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the VRAM.
+func (o GpuInfoVramPropertiesOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GpuInfoVramProperties) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type GpuInfoVramPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoVramPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GpuInfoVramProperties)(nil)).Elem()
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) ToGpuInfoVramPropertiesPtrOutput() GpuInfoVramPropertiesPtrOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) ToGpuInfoVramPropertiesPtrOutputWithContext(ctx context.Context) GpuInfoVramPropertiesPtrOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) Elem() GpuInfoVramPropertiesOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) GpuInfoVramProperties {
+		if v != nil {
+			return *v
+		}
+		var ret GpuInfoVramProperties
+		return ret
+	}).(GpuInfoVramPropertiesOutput)
+}
+
+// The amount of VRAM allocated to the GPU.
+func (o GpuInfoVramPropertiesPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the VRAM.
+func (o GpuInfoVramPropertiesPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
 type ListSizesItems struct {
 	Links *PageLinks `pulumi:"links"`
 	Meta  MetaMeta   `pulumi:"meta"`
@@ -23,10 +337,32 @@ type ListSizesItems struct {
 type ListSizesQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Filter sizes with an inclusive maximum CPU count
+	CpuMaximum *int `pulumi:"cpuMaximum"`
+	// Filter sizes with an inclusive minimum CPU count
+	CpuMinimum *int `pulumi:"cpuMinimum"`
+	// Filter sizes to those with a given GPU fabric setting
+	GpuFabric *bool `pulumi:"gpuFabric"`
+	// Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+	GpuMaximum *int `pulumi:"gpuMaximum"`
+	// Filter sizes with an inclusive minimum GPU count
+	GpuMinimum *int `pulumi:"gpuMinimum"`
+	// Filter sizes with an inclusive maximum memory amount (in megabytes)
+	MemoryMaximum *int `pulumi:"memoryMaximum"`
+	// Filter sizes with an inclusive minimum memory amount (in megabytes)
+	MemoryMinimum *int `pulumi:"memoryMinimum"`
 	// Which 'page' of paginated results to return.
 	Page *int `pulumi:"page"`
 	// Number of items returned per page
 	PerPage *int `pulumi:"perPage"`
+	// Filter sizes with an inclusive maximum hourly price (in USD)
+	PriceHourlyMaximum *string `pulumi:"priceHourlyMaximum"`
+	// Filter sizes with an inclusive minimum hourly price (in USD)
+	PriceHourlyMinimum *string `pulumi:"priceHourlyMinimum"`
+	// Filter sizes with an inclusive maximum monthly price (in USD)
+	PriceMonthlyMaximum *string `pulumi:"priceMonthlyMaximum"`
+	// Filter sizes with an inclusive minimum monthly price (in USD)
+	PriceMonthlyMinimum *string `pulumi:"priceMonthlyMinimum"`
 }
 
 // Defaults sets the appropriate defaults for ListSizesQueryParams
@@ -61,10 +397,32 @@ type ListSizesQueryParamsInput interface {
 type ListSizesQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Filter sizes with an inclusive maximum CPU count
+	CpuMaximum pulumi.IntPtrInput `pulumi:"cpuMaximum"`
+	// Filter sizes with an inclusive minimum CPU count
+	CpuMinimum pulumi.IntPtrInput `pulumi:"cpuMinimum"`
+	// Filter sizes to those with a given GPU fabric setting
+	GpuFabric pulumi.BoolPtrInput `pulumi:"gpuFabric"`
+	// Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+	GpuMaximum pulumi.IntPtrInput `pulumi:"gpuMaximum"`
+	// Filter sizes with an inclusive minimum GPU count
+	GpuMinimum pulumi.IntPtrInput `pulumi:"gpuMinimum"`
+	// Filter sizes with an inclusive maximum memory amount (in megabytes)
+	MemoryMaximum pulumi.IntPtrInput `pulumi:"memoryMaximum"`
+	// Filter sizes with an inclusive minimum memory amount (in megabytes)
+	MemoryMinimum pulumi.IntPtrInput `pulumi:"memoryMinimum"`
 	// Which 'page' of paginated results to return.
 	Page pulumi.IntPtrInput `pulumi:"page"`
 	// Number of items returned per page
 	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+	// Filter sizes with an inclusive maximum hourly price (in USD)
+	PriceHourlyMaximum pulumi.StringPtrInput `pulumi:"priceHourlyMaximum"`
+	// Filter sizes with an inclusive minimum hourly price (in USD)
+	PriceHourlyMinimum pulumi.StringPtrInput `pulumi:"priceHourlyMinimum"`
+	// Filter sizes with an inclusive maximum monthly price (in USD)
+	PriceMonthlyMaximum pulumi.StringPtrInput `pulumi:"priceMonthlyMaximum"`
+	// Filter sizes with an inclusive minimum monthly price (in USD)
+	PriceMonthlyMinimum pulumi.StringPtrInput `pulumi:"priceMonthlyMinimum"`
 }
 
 // Defaults sets the appropriate defaults for ListSizesQueryParamsArgs
@@ -164,6 +522,41 @@ func (o ListSizesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ListSizesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
+// Filter sizes with an inclusive maximum CPU count
+func (o ListSizesQueryParamsOutput) CpuMaximum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.CpuMaximum }).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum CPU count
+func (o ListSizesQueryParamsOutput) CpuMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.CpuMinimum }).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes to those with a given GPU fabric setting
+func (o ListSizesQueryParamsOutput) GpuFabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *bool { return v.GpuFabric }).(pulumi.BoolPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+func (o ListSizesQueryParamsOutput) GpuMaximum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.GpuMaximum }).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum GPU count
+func (o ListSizesQueryParamsOutput) GpuMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.GpuMinimum }).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum memory amount (in megabytes)
+func (o ListSizesQueryParamsOutput) MemoryMaximum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.MemoryMaximum }).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum memory amount (in megabytes)
+func (o ListSizesQueryParamsOutput) MemoryMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.MemoryMinimum }).(pulumi.IntPtrOutput)
+}
+
 // Which 'page' of paginated results to return.
 func (o ListSizesQueryParamsOutput) Page() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
@@ -172,6 +565,26 @@ func (o ListSizesQueryParamsOutput) Page() pulumi.IntPtrOutput {
 // Number of items returned per page
 func (o ListSizesQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ListSizesQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum hourly price (in USD)
+func (o ListSizesQueryParamsOutput) PriceHourlyMaximum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *string { return v.PriceHourlyMaximum }).(pulumi.StringPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum hourly price (in USD)
+func (o ListSizesQueryParamsOutput) PriceHourlyMinimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *string { return v.PriceHourlyMinimum }).(pulumi.StringPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum monthly price (in USD)
+func (o ListSizesQueryParamsOutput) PriceMonthlyMaximum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *string { return v.PriceMonthlyMaximum }).(pulumi.StringPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum monthly price (in USD)
+func (o ListSizesQueryParamsOutput) PriceMonthlyMinimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListSizesQueryParams) *string { return v.PriceMonthlyMinimum }).(pulumi.StringPtrOutput)
 }
 
 type ListSizesQueryParamsPtrOutput struct{ *pulumi.OutputState }
@@ -208,6 +621,76 @@ func (o ListSizesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput
 	}).(pulumi.StringMapOutput)
 }
 
+// Filter sizes with an inclusive maximum CPU count
+func (o ListSizesQueryParamsPtrOutput) CpuMaximum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CpuMaximum
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum CPU count
+func (o ListSizesQueryParamsPtrOutput) CpuMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CpuMinimum
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes to those with a given GPU fabric setting
+func (o ListSizesQueryParamsPtrOutput) GpuFabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.GpuFabric
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+func (o ListSizesQueryParamsPtrOutput) GpuMaximum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GpuMaximum
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum GPU count
+func (o ListSizesQueryParamsPtrOutput) GpuMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GpuMinimum
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum memory amount (in megabytes)
+func (o ListSizesQueryParamsPtrOutput) MemoryMaximum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MemoryMaximum
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum memory amount (in megabytes)
+func (o ListSizesQueryParamsPtrOutput) MemoryMinimum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MemoryMinimum
+	}).(pulumi.IntPtrOutput)
+}
+
 // Which 'page' of paginated results to return.
 func (o ListSizesQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ListSizesQueryParams) *int {
@@ -226,6 +709,46 @@ func (o ListSizesQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 		}
 		return v.PerPage
 	}).(pulumi.IntPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum hourly price (in USD)
+func (o ListSizesQueryParamsPtrOutput) PriceHourlyMaximum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PriceHourlyMaximum
+	}).(pulumi.StringPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum hourly price (in USD)
+func (o ListSizesQueryParamsPtrOutput) PriceHourlyMinimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PriceHourlyMinimum
+	}).(pulumi.StringPtrOutput)
+}
+
+// Filter sizes with an inclusive maximum monthly price (in USD)
+func (o ListSizesQueryParamsPtrOutput) PriceMonthlyMaximum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PriceMonthlyMaximum
+	}).(pulumi.StringPtrOutput)
+}
+
+// Filter sizes with an inclusive minimum monthly price (in USD)
+func (o ListSizesQueryParamsPtrOutput) PriceMonthlyMinimum() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListSizesQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PriceMonthlyMinimum
+	}).(pulumi.StringPtrOutput)
 }
 
 type MetaMeta struct {
@@ -411,6 +934,10 @@ type Size struct {
 	Description string `pulumi:"description"`
 	// The amount of disk space set aside for Droplets of this size. The value is represented in gigabytes.
 	Disk int `pulumi:"disk"`
+	// An array of objects containing information about the disks available to Droplets created with this size.
+	DiskInfo []DiskInfo `pulumi:"diskInfo"`
+	// An object containing information about the GPU capabilities of Droplets created with this size.
+	GpuInfo *GpuInfo `pulumi:"gpuInfo"`
 	// The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
 	Memory int `pulumi:"memory"`
 	// This describes the price of the Droplet size as measured hourly. The value is measured in US dollars.
@@ -423,7 +950,7 @@ type Size struct {
 	Slug string `pulumi:"slug"`
 	// The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes.
 	Transfer float64 `pulumi:"transfer"`
-	// The integer of number CPUs allocated to Droplets of this size.
+	// The number of CPUs allocated to Droplets of this size.
 	Vcpus int `pulumi:"vcpus"`
 }
 
@@ -468,6 +995,16 @@ func (o SizeOutput) Disk() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Disk }).(pulumi.IntOutput)
 }
 
+// An array of objects containing information about the disks available to Droplets created with this size.
+func (o SizeOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v Size) []DiskInfo { return v.DiskInfo }).(DiskInfoArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o SizeOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v Size) *GpuInfo { return v.GpuInfo }).(GpuInfoPtrOutput)
+}
+
 // The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
 func (o SizeOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Memory }).(pulumi.IntOutput)
@@ -498,7 +1035,7 @@ func (o SizeOutput) Transfer() pulumi.Float64Output {
 	return o.ApplyT(func(v Size) float64 { return v.Transfer }).(pulumi.Float64Output)
 }
 
-// The integer of number CPUs allocated to Droplets of this size.
+// The number of CPUs allocated to Droplets of this size.
 func (o SizeOutput) Vcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Vcpus }).(pulumi.IntOutput)
 }
@@ -526,6 +1063,14 @@ func (o SizeArrayOutput) Index(i pulumi.IntInput) SizeOutput {
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListSizesQueryParamsInput)(nil)).Elem(), ListSizesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListSizesQueryParamsPtrInput)(nil)).Elem(), ListSizesQueryParamsArgs{})
+	pulumi.RegisterOutputType(DiskInfoOutput{})
+	pulumi.RegisterOutputType(DiskInfoArrayOutput{})
+	pulumi.RegisterOutputType(DiskInfoSizePropertiesOutput{})
+	pulumi.RegisterOutputType(DiskInfoSizePropertiesPtrOutput{})
+	pulumi.RegisterOutputType(GpuInfoOutput{})
+	pulumi.RegisterOutputType(GpuInfoPtrOutput{})
+	pulumi.RegisterOutputType(GpuInfoVramPropertiesOutput{})
+	pulumi.RegisterOutputType(GpuInfoVramPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ListSizesQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListSizesQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})

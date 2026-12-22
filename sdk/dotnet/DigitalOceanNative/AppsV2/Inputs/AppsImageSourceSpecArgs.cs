@@ -13,6 +13,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
 
     public sealed class AppsImageSourceSpecArgs : global::Pulumi.ResourceArgs
     {
+        [Input("deployOnPush")]
+        public Input<Inputs.AppsImageSourceSpecDeployOnPushPropertiesArgs>? DeployOnPush { get; set; }
+
+        /// <summary>
+        /// The image digest. Cannot be specified if tag is provided.
+        /// </summary>
+        [Input("digest")]
+        public Input<string>? Digest { get; set; }
+
         /// <summary>
         /// The registry name. Must be left empty for the `DOCR` registry type.
         /// </summary>
@@ -20,8 +29,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? Registry { get; set; }
 
         /// <summary>
+        /// The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+        /// - "$username:$access_token" for registries of type `DOCKER_HUB`.
+        /// - "$username:$access_token" for registries of type `GHCR`.
+        /// </summary>
+        [Input("registryCredentials")]
+        public Input<string>? RegistryCredentials { get; set; }
+
+        /// <summary>
         /// - DOCKER_HUB: The DockerHub container registry type.
         /// - DOCR: The DigitalOcean container registry type.
+        /// - GHCR: The Github container registry type.
         /// </summary>
         [Input("registryType")]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsImageSourceSpecRegistryType>? RegistryType { get; set; }
@@ -33,7 +51,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? Repository { get; set; }
 
         /// <summary>
-        /// The repository tag. Defaults to `latest` if not provided.
+        /// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
         /// </summary>
         [Input("tag")]
         public Input<string>? Tag { get; set; }

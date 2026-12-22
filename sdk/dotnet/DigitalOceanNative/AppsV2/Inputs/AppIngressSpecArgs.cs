@@ -16,6 +16,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
     /// </summary>
     public sealed class AppIngressSpecArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+        /// page is shown in a full-viewport iframe. The target must allow framing: avoid
+        /// `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+        /// that blocks the platform. If omitted, the default platform error page is used.
+        /// </summary>
+        [Input("customErrorPageUrl")]
+        public Input<string>? CustomErrorPageUrl { get; set; }
+
         [Input("rules")]
         private InputList<Inputs.AppIngressSpecRuleArgs>? _rules;
 

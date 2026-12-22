@@ -2,6 +2,51 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const ClusterAutoscalerConfigurationExpandersItem = {
+    Random: "random",
+    Priority: "priority",
+    LeastWaste: "least_waste",
+} as const;
+
+export type ClusterAutoscalerConfigurationExpandersItem = (typeof ClusterAutoscalerConfigurationExpandersItem)[keyof typeof ClusterAutoscalerConfigurationExpandersItem];
+
+export const ClusterMaxPodsPerNode = {
+    ClusterMaxPodsPerNode_110: 110,
+    ClusterMaxPodsPerNode_220: 220,
+    ClusterMaxPodsPerNode_450: 450,
+} as const;
+
+/**
+ * The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+ */
+export type ClusterMaxPodsPerNode = (typeof ClusterMaxPodsPerNode)[keyof typeof ClusterMaxPodsPerNode];
+
+export const ClusterReadMaxPodsPerNode = {
+    ClusterReadMaxPodsPerNode_110: 110,
+    ClusterReadMaxPodsPerNode_220: 220,
+    ClusterReadMaxPodsPerNode_450: 450,
+} as const;
+
+/**
+ * The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+ */
+export type ClusterReadMaxPodsPerNode = (typeof ClusterReadMaxPodsPerNode)[keyof typeof ClusterReadMaxPodsPerNode];
+
+export const ClusterReadStatusPropertiesState = {
+    Running: "running",
+    Provisioning: "provisioning",
+    Degraded: "degraded",
+    Error: "error",
+    Deleted: "deleted",
+    Upgrading: "upgrading",
+    Deleting: "deleting",
+} as const;
+
+/**
+ * A string indicating the current status of the cluster.
+ */
+export type ClusterReadStatusPropertiesState = (typeof ClusterReadStatusPropertiesState)[keyof typeof ClusterReadStatusPropertiesState];
+
 export const ClusterStatusPropertiesState = {
     Running: "running",
     Provisioning: "provisioning",
@@ -16,6 +61,16 @@ export const ClusterStatusPropertiesState = {
  * A string indicating the current status of the cluster.
  */
 export type ClusterStatusPropertiesState = (typeof ClusterStatusPropertiesState)[keyof typeof ClusterStatusPropertiesState];
+
+export const KubernetesNodePoolGpuPartitionGpuPartitionMode = {
+    AmdPartitionModeSpxNps1: "AMD_PARTITION_MODE_SPX_NPS1",
+    AmdPartitionModeDpxNps2: "AMD_PARTITION_MODE_DPX_NPS2",
+} as const;
+
+/**
+ * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+ */
+export type KubernetesNodePoolGpuPartitionGpuPartitionMode = (typeof KubernetesNodePoolGpuPartitionGpuPartitionMode)[keyof typeof KubernetesNodePoolGpuPartitionGpuPartitionMode];
 
 export const KubernetesNodePoolTaintEffect = {
     NoSchedule: "NoSchedule",
@@ -43,6 +98,17 @@ export const MaintenancePolicyDay = {
  * The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an arbitrary week day.
  */
 export type MaintenancePolicyDay = (typeof MaintenancePolicyDay)[keyof typeof MaintenancePolicyDay];
+
+export const MaxPodsPerNode = {
+    MaxPodsPerNode_110: 110,
+    MaxPodsPerNode_220: 220,
+    MaxPodsPerNode_450: 450,
+} as const;
+
+/**
+ * The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+ */
+export type MaxPodsPerNode = (typeof MaxPodsPerNode)[keyof typeof MaxPodsPerNode];
 
 export const NodeStatusPropertiesState = {
     Provisioning: "provisioning",

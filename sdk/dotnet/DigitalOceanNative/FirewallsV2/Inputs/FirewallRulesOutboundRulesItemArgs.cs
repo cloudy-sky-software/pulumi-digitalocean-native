@@ -14,6 +14,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.Inputs
     public sealed class FirewallRulesOutboundRulesItemArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+        /// </summary>
+        [Input("action")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.FirewallRuleBaseAction>? Action { get; set; }
+
+        /// <summary>
         /// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
         /// </summary>
         [Input("ports", required: true)]
@@ -27,6 +33,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.Inputs
 
         public FirewallRulesOutboundRulesItemArgs()
         {
+            Action = CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.FirewallRuleBaseAction.Allow;
         }
         public static new FirewallRulesOutboundRulesItemArgs Empty => new FirewallRulesOutboundRulesItemArgs();
     }

@@ -25,15 +25,35 @@ __all__ = [
 
 @pulumi.output_type
 class ListDatabasesBackupsResult:
-    def __init__(__self__, backups=None):
+    def __init__(__self__, backup_progress=None, backups=None, scheduled_backup_time=None):
+        if backup_progress and not isinstance(backup_progress, str):
+            raise TypeError("Expected argument 'backup_progress' to be a str")
+        pulumi.set(__self__, "backup_progress", backup_progress)
         if backups and not isinstance(backups, list):
             raise TypeError("Expected argument 'backups' to be a list")
         pulumi.set(__self__, "backups", backups)
+        if scheduled_backup_time and not isinstance(scheduled_backup_time, dict):
+            raise TypeError("Expected argument 'scheduled_backup_time' to be a dict")
+        pulumi.set(__self__, "scheduled_backup_time", scheduled_backup_time)
+
+    @_builtins.property
+    @pulumi.getter(name="backupProgress")
+    def backup_progress(self) -> Optional[_builtins.str]:
+        """
+        If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden.
+        **Note**: This attribute is not available for PostgreSQL and MySQL Advanced Edition clusters.
+        """
+        return pulumi.get(self, "backup_progress")
 
     @_builtins.property
     @pulumi.getter
     def backups(self) -> Sequence['outputs.Backup']:
         return pulumi.get(self, "backups")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduledBackupTime")
+    def scheduled_backup_time(self) -> Optional['outputs.ListDatabasesBackupsPropertiesScheduledBackupTimeProperties']:
+        return pulumi.get(self, "scheduled_backup_time")
 
 
 class AwaitableListDatabasesBackupsResult(ListDatabasesBackupsResult):
@@ -42,7 +62,9 @@ class AwaitableListDatabasesBackupsResult(ListDatabasesBackupsResult):
         if False:
             yield self
         return ListDatabasesBackupsResult(
-            backups=self.backups)
+            backup_progress=self.backup_progress,
+            backups=self.backups,
+            scheduled_backup_time=self.scheduled_backup_time)
 
 
 def list_databases_backups(database_cluster_uuid: Optional[_builtins.str] = None,
@@ -61,7 +83,9 @@ def list_databases_backups(database_cluster_uuid: Optional[_builtins.str] = None
     __ret__ = pulumi.runtime.invoke('digitalocean-native:databases/v2:listDatabasesBackups', __args__, opts=opts, typ=ListDatabasesBackupsResult).value
 
     return AwaitableListDatabasesBackupsResult(
-        backups=pulumi.get(__ret__, 'backups'))
+        backup_progress=pulumi.get(__ret__, 'backup_progress'),
+        backups=pulumi.get(__ret__, 'backups'),
+        scheduled_backup_time=pulumi.get(__ret__, 'scheduled_backup_time'))
 def list_databases_backups_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                   query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesBackupsQueryParams', 'ListDatabasesBackupsQueryParamsDict']]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesBackupsResult]:
@@ -77,4 +101,6 @@ def list_databases_backups_output(database_cluster_uuid: pulumi.Input[Optional[_
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('digitalocean-native:databases/v2:listDatabasesBackups', __args__, opts=opts, typ=ListDatabasesBackupsResult)
     return __ret__.apply(lambda __response__: ListDatabasesBackupsResult(
-        backups=pulumi.get(__response__, 'backups')))
+        backup_progress=pulumi.get(__response__, 'backup_progress'),
+        backups=pulumi.get(__response__, 'backups'),
+        scheduled_backup_time=pulumi.get(__response__, 'scheduled_backup_time')))

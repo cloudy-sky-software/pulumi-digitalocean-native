@@ -29,6 +29,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ProjectsV2.Inputs
         public Input<Inputs.ProjectDeleteQueryParamsArgs>? Delete { get; set; }
 
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        [Input("put")]
+        public Input<Inputs.ProjectPutQueryParamsArgs>? Put { get; set; }
+
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         [Input("read")]

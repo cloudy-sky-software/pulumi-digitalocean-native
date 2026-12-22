@@ -23,6 +23,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "digitalocean-native:vpcs/v2:Vpc":
 		r = &Vpc{}
+	case "digitalocean-native:vpcs/v2:VpcSubnet":
+		r = &VpcSubnet{}
+	case "digitalocean-native:vpcs/v2:VpcSubnetRoute":
+		r = &VpcSubnetRoute{}
+	case "digitalocean-native:vpcs/v2:VpcsPeering":
+		r = &VpcsPeering{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

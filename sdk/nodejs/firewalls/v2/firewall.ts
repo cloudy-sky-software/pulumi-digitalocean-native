@@ -49,7 +49,7 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly createdAt: pulumi.Output<string | undefined>;
     /**
-     * An array containing the IDs of the Droplets assigned to the firewall.
+     * An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
      */
     declare public readonly dropletIds: pulumi.Output<number[] | undefined>;
     declare public /*out*/ readonly firewall: pulumi.Output<outputs.firewalls.v2.Firewall | undefined>;
@@ -120,7 +120,7 @@ export interface FirewallArgs {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * An array containing the IDs of the Droplets assigned to the firewall.
+     * An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
      */
     dropletIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     inboundRules?: pulumi.Input<pulumi.Input<inputs.firewalls.v2.FirewallRulesInboundRulesItemArgs>[] | undefined>;

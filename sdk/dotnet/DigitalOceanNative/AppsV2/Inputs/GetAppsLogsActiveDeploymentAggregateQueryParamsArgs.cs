@@ -45,6 +45,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         /// - BUILD: Build-time logs
         /// - DEPLOY: Deploy-time logs
         /// - RUN: Live run-time logs
+        /// - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
+        /// - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
         /// </summary>
         [Input("type", required: true)]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.GetAppsLogsActiveDeploymentAggregateQueryParamsType> Type { get; set; } = null!;

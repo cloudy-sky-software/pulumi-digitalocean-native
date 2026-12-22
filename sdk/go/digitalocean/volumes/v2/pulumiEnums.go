@@ -120,6 +120,7 @@ const (
 	Ext4PropertiesRegionSfo3 = Ext4PropertiesRegion("sfo3")
 	Ext4PropertiesRegionSgp1 = Ext4PropertiesRegion("sgp1")
 	Ext4PropertiesRegionTor1 = Ext4PropertiesRegion("tor1")
+	Ext4PropertiesRegionSyd1 = Ext4PropertiesRegion("syd1")
 )
 
 func (Ext4PropertiesRegion) ElementType() reflect.Type {
@@ -258,6 +259,7 @@ func (o Ext4PropertiesRegionPtrOutput) ToStringPtrOutputWithContext(ctx context.
 //	Ext4PropertiesRegionSfo3
 //	Ext4PropertiesRegionSgp1
 //	Ext4PropertiesRegionTor1
+//	Ext4PropertiesRegionSyd1
 type Ext4PropertiesRegionInput interface {
 	pulumi.Input
 
@@ -310,6 +312,7 @@ const (
 	ListVolumesQueryParamsRegionSfo3 = ListVolumesQueryParamsRegion("sfo3")
 	ListVolumesQueryParamsRegionSgp1 = ListVolumesQueryParamsRegion("sgp1")
 	ListVolumesQueryParamsRegionTor1 = ListVolumesQueryParamsRegion("tor1")
+	ListVolumesQueryParamsRegionSyd1 = ListVolumesQueryParamsRegion("syd1")
 )
 
 func (ListVolumesQueryParamsRegion) ElementType() reflect.Type {
@@ -448,6 +451,7 @@ func (o ListVolumesQueryParamsRegionPtrOutput) ToStringPtrOutputWithContext(ctx 
 //	ListVolumesQueryParamsRegionSfo3
 //	ListVolumesQueryParamsRegionSgp1
 //	ListVolumesQueryParamsRegionTor1
+//	ListVolumesQueryParamsRegionSyd1
 type ListVolumesQueryParamsRegionInput interface {
 	pulumi.Input
 
@@ -591,6 +595,7 @@ const (
 	VolumeActionCreateBaseRegionSfo3 = VolumeActionCreateBaseRegion("sfo3")
 	VolumeActionCreateBaseRegionSgp1 = VolumeActionCreateBaseRegion("sgp1")
 	VolumeActionCreateBaseRegionTor1 = VolumeActionCreateBaseRegion("tor1")
+	VolumeActionCreateBaseRegionSyd1 = VolumeActionCreateBaseRegion("syd1")
 )
 
 func (VolumeActionCreateBaseRegion) ElementType() reflect.Type {
@@ -729,6 +734,7 @@ func (o VolumeActionCreateBaseRegionPtrOutput) ToStringPtrOutputWithContext(ctx 
 //	VolumeActionCreateBaseRegionSfo3
 //	VolumeActionCreateBaseRegionSgp1
 //	VolumeActionCreateBaseRegionTor1
+//	VolumeActionCreateBaseRegionSyd1
 type VolumeActionCreateBaseRegionInput interface {
 	pulumi.Input
 
@@ -949,6 +955,7 @@ const (
 	XfsPropertiesRegionSfo3 = XfsPropertiesRegion("sfo3")
 	XfsPropertiesRegionSgp1 = XfsPropertiesRegion("sgp1")
 	XfsPropertiesRegionTor1 = XfsPropertiesRegion("tor1")
+	XfsPropertiesRegionSyd1 = XfsPropertiesRegion("syd1")
 )
 
 func (XfsPropertiesRegion) ElementType() reflect.Type {
@@ -1087,6 +1094,7 @@ func (o XfsPropertiesRegionPtrOutput) ToStringPtrOutputWithContext(ctx context.C
 //	XfsPropertiesRegionSfo3
 //	XfsPropertiesRegionSgp1
 //	XfsPropertiesRegionTor1
+//	XfsPropertiesRegionSyd1
 type XfsPropertiesRegionInput interface {
 	pulumi.Input
 

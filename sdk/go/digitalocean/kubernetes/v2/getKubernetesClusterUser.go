@@ -29,7 +29,7 @@ type GetKubernetesClusterUserArgs struct {
 }
 
 type GetKubernetesClusterUserResult struct {
-	KubernetesClusterUser *UserKubernetesClusterUserProperties `pulumi:"kubernetesClusterUser"`
+	KubernetesClusterUser *User2KubernetesClusterUserProperties `pulumi:"kubernetesClusterUser"`
 }
 
 func GetKubernetesClusterUserOutput(ctx *pulumi.Context, args GetKubernetesClusterUserOutputArgs, opts ...pulumi.InvokeOption) GetKubernetesClusterUserResultOutput {
@@ -62,10 +62,10 @@ func (o GetKubernetesClusterUserResultOutput) ToGetKubernetesClusterUserResultOu
 	return o
 }
 
-func (o GetKubernetesClusterUserResultOutput) KubernetesClusterUser() UserKubernetesClusterUserPropertiesPtrOutput {
-	return o.ApplyT(func(v GetKubernetesClusterUserResult) *UserKubernetesClusterUserProperties {
+func (o GetKubernetesClusterUserResultOutput) KubernetesClusterUser() User2KubernetesClusterUserPropertiesPtrOutput {
+	return o.ApplyT(func(v GetKubernetesClusterUserResult) *User2KubernetesClusterUserProperties {
 		return v.KubernetesClusterUser
-	}).(UserKubernetesClusterUserPropertiesPtrOutput)
+	}).(User2KubernetesClusterUserPropertiesPtrOutput)
 }
 
 func init() {

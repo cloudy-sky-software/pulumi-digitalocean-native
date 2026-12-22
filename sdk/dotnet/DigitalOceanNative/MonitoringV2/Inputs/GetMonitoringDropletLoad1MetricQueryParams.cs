@@ -29,7 +29,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Inputs
         }
 
         /// <summary>
-        /// Timestamp to end metric window.
+        /// UNIX timestamp to end metric window.
         /// </summary>
         [Input("end", required: true)]
         public string End { get; set; } = null!;
@@ -41,7 +41,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Inputs
         public string HostId { get; set; } = null!;
 
         /// <summary>
-        /// Timestamp to start metric window.
+        /// UNIX timestamp to start metric window.
         /// </summary>
         [Input("start", required: true)]
         public string Start { get; set; } = null!;

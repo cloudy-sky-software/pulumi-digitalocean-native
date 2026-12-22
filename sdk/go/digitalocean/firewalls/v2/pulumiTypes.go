@@ -16,7 +16,7 @@ var _ = internal.GetEnvOrDefault
 type FirewallType struct {
 	// A time value given in ISO8601 combined date and time format that represents when the firewall was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// An array containing the IDs of the Droplets assigned to the firewall.
+	// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 	DropletIds []int `pulumi:"dropletIds"`
 	// A unique ID that can be used to identify and reference a firewall.
 	Id           *string                         `pulumi:"id"`
@@ -50,7 +50,7 @@ func (o FirewallTypeOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FirewallType) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// An array containing the IDs of the Droplets assigned to the firewall.
+// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 func (o FirewallTypeOutput) DropletIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v FirewallType) []int { return v.DropletIds }).(pulumi.IntArrayOutput)
 }
@@ -121,7 +121,7 @@ func (o FirewallTypePtrOutput) CreatedAt() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An array containing the IDs of the Droplets assigned to the firewall.
+// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 func (o FirewallTypePtrOutput) DropletIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *FirewallType) []int {
 		if v == nil {
@@ -722,12 +722,154 @@ func (o FirewallPropertiesTagsPtrOutput) Elem() FirewallPropertiesTagsOutput {
 	}).(FirewallPropertiesTagsOutput)
 }
 
+// Query params for the API request.
+type FirewallPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// FirewallPutQueryParamsInput is an input type that accepts FirewallPutQueryParamsArgs and FirewallPutQueryParamsOutput values.
+// You can construct a concrete instance of `FirewallPutQueryParamsInput` via:
+//
+//	FirewallPutQueryParamsArgs{...}
+type FirewallPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToFirewallPutQueryParamsOutput() FirewallPutQueryParamsOutput
+	ToFirewallPutQueryParamsOutputWithContext(context.Context) FirewallPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type FirewallPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (FirewallPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallPutQueryParams)(nil)).Elem()
+}
+
+func (i FirewallPutQueryParamsArgs) ToFirewallPutQueryParamsOutput() FirewallPutQueryParamsOutput {
+	return i.ToFirewallPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i FirewallPutQueryParamsArgs) ToFirewallPutQueryParamsOutputWithContext(ctx context.Context) FirewallPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallPutQueryParamsOutput)
+}
+
+func (i FirewallPutQueryParamsArgs) ToFirewallPutQueryParamsPtrOutput() FirewallPutQueryParamsPtrOutput {
+	return i.ToFirewallPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i FirewallPutQueryParamsArgs) ToFirewallPutQueryParamsPtrOutputWithContext(ctx context.Context) FirewallPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallPutQueryParamsOutput).ToFirewallPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// FirewallPutQueryParamsPtrInput is an input type that accepts FirewallPutQueryParamsArgs, FirewallPutQueryParamsPtr and FirewallPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `FirewallPutQueryParamsPtrInput` via:
+//
+//	        FirewallPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FirewallPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToFirewallPutQueryParamsPtrOutput() FirewallPutQueryParamsPtrOutput
+	ToFirewallPutQueryParamsPtrOutputWithContext(context.Context) FirewallPutQueryParamsPtrOutput
+}
+
+type firewallPutQueryParamsPtrType FirewallPutQueryParamsArgs
+
+func FirewallPutQueryParamsPtr(v *FirewallPutQueryParamsArgs) FirewallPutQueryParamsPtrInput {
+	return (*firewallPutQueryParamsPtrType)(v)
+}
+
+func (*firewallPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallPutQueryParams)(nil)).Elem()
+}
+
+func (i *firewallPutQueryParamsPtrType) ToFirewallPutQueryParamsPtrOutput() FirewallPutQueryParamsPtrOutput {
+	return i.ToFirewallPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *firewallPutQueryParamsPtrType) ToFirewallPutQueryParamsPtrOutputWithContext(ctx context.Context) FirewallPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type FirewallPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (FirewallPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallPutQueryParams)(nil)).Elem()
+}
+
+func (o FirewallPutQueryParamsOutput) ToFirewallPutQueryParamsOutput() FirewallPutQueryParamsOutput {
+	return o
+}
+
+func (o FirewallPutQueryParamsOutput) ToFirewallPutQueryParamsOutputWithContext(ctx context.Context) FirewallPutQueryParamsOutput {
+	return o
+}
+
+func (o FirewallPutQueryParamsOutput) ToFirewallPutQueryParamsPtrOutput() FirewallPutQueryParamsPtrOutput {
+	return o.ToFirewallPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallPutQueryParamsOutput) ToFirewallPutQueryParamsPtrOutputWithContext(ctx context.Context) FirewallPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallPutQueryParams) *FirewallPutQueryParams {
+		return &v
+	}).(FirewallPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FirewallPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v FirewallPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type FirewallPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallPutQueryParams)(nil)).Elem()
+}
+
+func (o FirewallPutQueryParamsPtrOutput) ToFirewallPutQueryParamsPtrOutput() FirewallPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o FirewallPutQueryParamsPtrOutput) ToFirewallPutQueryParamsPtrOutputWithContext(ctx context.Context) FirewallPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o FirewallPutQueryParamsPtrOutput) Elem() FirewallPutQueryParamsOutput {
+	return o.ApplyT(func(v *FirewallPutQueryParams) FirewallPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallPutQueryParams
+		return ret
+	}).(FirewallPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FirewallPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *FirewallPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for each of the operations of the resource.
 type FirewallQueryParams struct {
 	// Query params for the create operation.
 	Create *FirewallCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *FirewallDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *FirewallPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *FirewallReadQueryParams `pulumi:"read"`
 }
@@ -749,6 +891,8 @@ type FirewallQueryParamsArgs struct {
 	Create FirewallCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete FirewallDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put FirewallPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read FirewallReadQueryParamsPtrInput `pulumi:"read"`
 }
@@ -841,6 +985,11 @@ func (o FirewallQueryParamsOutput) Delete() FirewallDeleteQueryParamsPtrOutput {
 	return o.ApplyT(func(v FirewallQueryParams) *FirewallDeleteQueryParams { return v.Delete }).(FirewallDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o FirewallQueryParamsOutput) Put() FirewallPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v FirewallQueryParams) *FirewallPutQueryParams { return v.Put }).(FirewallPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o FirewallQueryParamsOutput) Read() FirewallReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v FirewallQueryParams) *FirewallReadQueryParams { return v.Read }).(FirewallReadQueryParamsPtrOutput)
@@ -888,6 +1037,16 @@ func (o FirewallQueryParamsPtrOutput) Delete() FirewallDeleteQueryParamsPtrOutpu
 		}
 		return v.Delete
 	}).(FirewallDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o FirewallQueryParamsPtrOutput) Put() FirewallPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *FirewallQueryParams) *FirewallPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(FirewallPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -1041,10 +1200,25 @@ func (o FirewallReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOut
 }
 
 type FirewallRulesInboundRulesItem struct {
+	// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+	Action *FirewallRuleBaseAction `pulumi:"action"`
 	// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 	Ports string `pulumi:"ports"`
 	// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 	Protocol FirewallRuleBaseProtocol `pulumi:"protocol"`
+}
+
+// Defaults sets the appropriate defaults for FirewallRulesInboundRulesItem
+func (val *FirewallRulesInboundRulesItem) Defaults() *FirewallRulesInboundRulesItem {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Action == nil {
+		action_ := FirewallRuleBaseAction("allow")
+		tmp.Action = &action_
+	}
+	return &tmp
 }
 
 // FirewallRulesInboundRulesItemInput is an input type that accepts FirewallRulesInboundRulesItemArgs and FirewallRulesInboundRulesItemOutput values.
@@ -1059,12 +1233,25 @@ type FirewallRulesInboundRulesItemInput interface {
 }
 
 type FirewallRulesInboundRulesItemArgs struct {
+	// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+	Action FirewallRuleBaseActionPtrInput `pulumi:"action"`
 	// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 	Ports pulumi.StringInput `pulumi:"ports"`
 	// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 	Protocol FirewallRuleBaseProtocolInput `pulumi:"protocol"`
 }
 
+// Defaults sets the appropriate defaults for FirewallRulesInboundRulesItemArgs
+func (val *FirewallRulesInboundRulesItemArgs) Defaults() *FirewallRulesInboundRulesItemArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Action == nil {
+		tmp.Action = FirewallRuleBaseAction("allow")
+	}
+	return &tmp
+}
 func (FirewallRulesInboundRulesItemArgs) ElementType() reflect.Type {
 	return reflect.TypeOf((*FirewallRulesInboundRulesItem)(nil)).Elem()
 }
@@ -1116,6 +1303,11 @@ func (o FirewallRulesInboundRulesItemOutput) ToFirewallRulesInboundRulesItemOutp
 	return o
 }
 
+// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+func (o FirewallRulesInboundRulesItemOutput) Action() FirewallRuleBaseActionPtrOutput {
+	return o.ApplyT(func(v FirewallRulesInboundRulesItem) *FirewallRuleBaseAction { return v.Action }).(FirewallRuleBaseActionPtrOutput)
+}
+
 // The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 func (o FirewallRulesInboundRulesItemOutput) Ports() pulumi.StringOutput {
 	return o.ApplyT(func(v FirewallRulesInboundRulesItem) string { return v.Ports }).(pulumi.StringOutput)
@@ -1147,10 +1339,25 @@ func (o FirewallRulesInboundRulesItemArrayOutput) Index(i pulumi.IntInput) Firew
 }
 
 type FirewallRulesOutboundRulesItem struct {
+	// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+	Action *FirewallRuleBaseAction `pulumi:"action"`
 	// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 	Ports string `pulumi:"ports"`
 	// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 	Protocol FirewallRuleBaseProtocol `pulumi:"protocol"`
+}
+
+// Defaults sets the appropriate defaults for FirewallRulesOutboundRulesItem
+func (val *FirewallRulesOutboundRulesItem) Defaults() *FirewallRulesOutboundRulesItem {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Action == nil {
+		action_ := FirewallRuleBaseAction("allow")
+		tmp.Action = &action_
+	}
+	return &tmp
 }
 
 // FirewallRulesOutboundRulesItemInput is an input type that accepts FirewallRulesOutboundRulesItemArgs and FirewallRulesOutboundRulesItemOutput values.
@@ -1165,12 +1372,25 @@ type FirewallRulesOutboundRulesItemInput interface {
 }
 
 type FirewallRulesOutboundRulesItemArgs struct {
+	// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+	Action FirewallRuleBaseActionPtrInput `pulumi:"action"`
 	// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
 	Ports pulumi.StringInput `pulumi:"ports"`
 	// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 	Protocol FirewallRuleBaseProtocolInput `pulumi:"protocol"`
 }
 
+// Defaults sets the appropriate defaults for FirewallRulesOutboundRulesItemArgs
+func (val *FirewallRulesOutboundRulesItemArgs) Defaults() *FirewallRulesOutboundRulesItemArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Action == nil {
+		tmp.Action = FirewallRuleBaseAction("allow")
+	}
+	return &tmp
+}
 func (FirewallRulesOutboundRulesItemArgs) ElementType() reflect.Type {
 	return reflect.TypeOf((*FirewallRulesOutboundRulesItem)(nil)).Elem()
 }
@@ -1220,6 +1440,11 @@ func (o FirewallRulesOutboundRulesItemOutput) ToFirewallRulesOutboundRulesItemOu
 
 func (o FirewallRulesOutboundRulesItemOutput) ToFirewallRulesOutboundRulesItemOutputWithContext(ctx context.Context) FirewallRulesOutboundRulesItemOutput {
 	return o
+}
+
+// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+func (o FirewallRulesOutboundRulesItemOutput) Action() FirewallRuleBaseActionPtrOutput {
+	return o.ApplyT(func(v FirewallRulesOutboundRulesItem) *FirewallRuleBaseAction { return v.Action }).(FirewallRuleBaseActionPtrOutput)
 }
 
 // The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g. "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
@@ -2997,6 +3222,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPropertiesPendingChangesItemPropertiesArrayInput)(nil)).Elem(), FirewallPropertiesPendingChangesItemPropertiesArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPropertiesTagsInput)(nil)).Elem(), FirewallPropertiesTagsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPropertiesTagsPtrInput)(nil)).Elem(), FirewallPropertiesTagsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPutQueryParamsInput)(nil)).Elem(), FirewallPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPutQueryParamsPtrInput)(nil)).Elem(), FirewallPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallQueryParamsInput)(nil)).Elem(), FirewallQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallQueryParamsPtrInput)(nil)).Elem(), FirewallQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallReadQueryParamsInput)(nil)).Elem(), FirewallReadQueryParamsArgs{})
@@ -3037,6 +3264,8 @@ func init() {
 	pulumi.RegisterOutputType(FirewallPropertiesPendingChangesItemPropertiesArrayOutput{})
 	pulumi.RegisterOutputType(FirewallPropertiesTagsOutput{})
 	pulumi.RegisterOutputType(FirewallPropertiesTagsPtrOutput{})
+	pulumi.RegisterOutputType(FirewallPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(FirewallPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(FirewallQueryParamsOutput{})
 	pulumi.RegisterOutputType(FirewallQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(FirewallReadQueryParamsOutput{})

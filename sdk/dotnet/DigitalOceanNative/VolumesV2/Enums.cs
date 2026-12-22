@@ -66,6 +66,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public static Ext4PropertiesRegion Sfo3 { get; } = new Ext4PropertiesRegion("sfo3");
         public static Ext4PropertiesRegion Sgp1 { get; } = new Ext4PropertiesRegion("sgp1");
         public static Ext4PropertiesRegion Tor1 { get; } = new Ext4PropertiesRegion("tor1");
+        public static Ext4PropertiesRegion Syd1 { get; } = new Ext4PropertiesRegion("syd1");
 
         public static bool operator ==(Ext4PropertiesRegion left, Ext4PropertiesRegion right) => left.Equals(right);
         public static bool operator !=(Ext4PropertiesRegion left, Ext4PropertiesRegion right) => !left.Equals(right);
@@ -109,6 +110,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public static ListVolumesQueryParamsRegion Sfo3 { get; } = new ListVolumesQueryParamsRegion("sfo3");
         public static ListVolumesQueryParamsRegion Sgp1 { get; } = new ListVolumesQueryParamsRegion("sgp1");
         public static ListVolumesQueryParamsRegion Tor1 { get; } = new ListVolumesQueryParamsRegion("tor1");
+        public static ListVolumesQueryParamsRegion Syd1 { get; } = new ListVolumesQueryParamsRegion("syd1");
 
         public static bool operator ==(ListVolumesQueryParamsRegion left, ListVolumesQueryParamsRegion right) => left.Equals(right);
         public static bool operator !=(ListVolumesQueryParamsRegion left, ListVolumesQueryParamsRegion right) => !left.Equals(right);
@@ -183,6 +185,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public static VolumeActionCreateBaseRegion Sfo3 { get; } = new VolumeActionCreateBaseRegion("sfo3");
         public static VolumeActionCreateBaseRegion Sgp1 { get; } = new VolumeActionCreateBaseRegion("sgp1");
         public static VolumeActionCreateBaseRegion Tor1 { get; } = new VolumeActionCreateBaseRegion("tor1");
+        public static VolumeActionCreateBaseRegion Syd1 { get; } = new VolumeActionCreateBaseRegion("syd1");
 
         public static bool operator ==(VolumeActionCreateBaseRegion left, VolumeActionCreateBaseRegion right) => left.Equals(right);
         public static bool operator !=(VolumeActionCreateBaseRegion left, VolumeActionCreateBaseRegion right) => !left.Equals(right);
@@ -258,6 +261,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public static XfsPropertiesRegion Sfo3 { get; } = new XfsPropertiesRegion("sfo3");
         public static XfsPropertiesRegion Sgp1 { get; } = new XfsPropertiesRegion("sgp1");
         public static XfsPropertiesRegion Tor1 { get; } = new XfsPropertiesRegion("tor1");
+        public static XfsPropertiesRegion Syd1 { get; } = new XfsPropertiesRegion("syd1");
 
         public static bool operator ==(XfsPropertiesRegion left, XfsPropertiesRegion right) => left.Equals(right);
         public static bool operator !=(XfsPropertiesRegion left, XfsPropertiesRegion right) => !left.Equals(right);

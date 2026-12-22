@@ -23,7 +23,7 @@ export interface ListKubernetesClustersArgs {
 }
 
 export interface ListKubernetesClustersResult {
-    readonly kubernetesClusters?: outputs.kubernetes.v2.Cluster[];
+    readonly kubernetesClusters?: outputs.kubernetes.v2.ClusterRead[];
     readonly links?: outputs.kubernetes.v2.PageLinks;
     readonly meta: outputs.kubernetes.v2.MetaMeta;
 }

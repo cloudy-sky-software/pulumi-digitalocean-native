@@ -20,7 +20,8 @@ type Convert struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams ConvertQueryParamsPtrOutput `pulumi:"queryParams"`
 	Region      RegionPtrOutput             `pulumi:"region"`
-	RegionSlug  ConvertRegionSlugPtrOutput  `pulumi:"regionSlug"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug pulumi.StringPtrOutput `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId pulumi.IntPtrOutput `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -151,8 +152,9 @@ func (o ConvertOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v *Convert) RegionPtrOutput { return v.Region }).(RegionPtrOutput)
 }
 
-func (o ConvertOutput) RegionSlug() ConvertRegionSlugPtrOutput {
-	return o.ApplyT(func(v *Convert) ConvertRegionSlugPtrOutput { return v.RegionSlug }).(ConvertRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o ConvertOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Convert) pulumi.StringPtrOutput { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.

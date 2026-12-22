@@ -26,6 +26,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Inputs
         public Input<int>? Count { get; set; }
 
         /// <summary>
+        /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        /// </summary>
+        [Input("gpuPartitionMode")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.KubernetesNodePoolGpuPartitionGpuPartitionMode>? GpuPartitionMode { get; set; }
+
+        /// <summary>
         /// A unique ID that can be used to identify and reference a specific node pool.
         /// </summary>
         [Input("id")]
@@ -73,11 +79,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.Inputs
         [Input("size")]
         public Input<string>? Size { get; set; }
 
+        /// <summary>
+        /// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        /// </summary>
+        [Input("spotReclaimedAt")]
+        public Input<string>? SpotReclaimedAt { get; set; }
+
         [Input("tags")]
         private InputList<string>? _tags;
 
         /// <summary>
-        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         public InputList<string> Tags
         {

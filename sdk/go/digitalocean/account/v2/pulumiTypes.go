@@ -15,12 +15,14 @@ var _ = internal.GetEnvOrDefault
 
 type Account struct {
 	// The total number of Droplets current user or team may have active at one time.
+	// <br><br>Requires `droplet:read` scope.
 	DropletLimit int `pulumi:"dropletLimit"`
 	// The email address used by the current user to register for DigitalOcean.
 	Email string `pulumi:"email"`
 	// If true, the user has verified their account via email. False otherwise.
 	EmailVerified bool `pulumi:"emailVerified"`
 	// The total number of Floating IPs the current user or team may have.
+	// <br><br>Requires `reserved_ip:read` scope.
 	FloatingIpLimit int `pulumi:"floatingIpLimit"`
 	// The display name for the current user.
 	Name *string `pulumi:"name"`
@@ -64,6 +66,7 @@ func (o AccountOutput) ToAccountOutputWithContext(ctx context.Context) AccountOu
 }
 
 // The total number of Droplets current user or team may have active at one time.
+// <br><br>Requires `droplet:read` scope.
 func (o AccountOutput) DropletLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v Account) int { return v.DropletLimit }).(pulumi.IntOutput)
 }
@@ -79,6 +82,7 @@ func (o AccountOutput) EmailVerified() pulumi.BoolOutput {
 }
 
 // The total number of Floating IPs the current user or team may have.
+// <br><br>Requires `reserved_ip:read` scope.
 func (o AccountOutput) FloatingIpLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v Account) int { return v.FloatingIpLimit }).(pulumi.IntOutput)
 }
@@ -133,6 +137,7 @@ func (o AccountPtrOutput) Elem() AccountOutput {
 }
 
 // The total number of Droplets current user or team may have active at one time.
+// <br><br>Requires `droplet:read` scope.
 func (o AccountPtrOutput) DropletLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Account) *int {
 		if v == nil {
@@ -163,6 +168,7 @@ func (o AccountPtrOutput) EmailVerified() pulumi.BoolPtrOutput {
 }
 
 // The total number of Floating IPs the current user or team may have.
+// <br><br>Requires `reserved_ip:read` scope.
 func (o AccountPtrOutput) FloatingIpLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Account) *int {
 		if v == nil {
@@ -598,6 +604,241 @@ func (o GetSshKeyQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput
 	}).(pulumi.StringMapOutput)
 }
 
+type ListAccountResourceLimitsItems struct {
+	Links *PageLinks `pulumi:"links"`
+	Meta  MetaMeta   `pulumi:"meta"`
+	// The effective limits for the authenticated team, one entry per exposed limit, sorted by `product` and `resource`.
+	ResourceLimits []ResourceLimit `pulumi:"resourceLimits"`
+}
+
+// Query params for the API request.
+type ListAccountResourceLimitsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+	// Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+	Resources []string `pulumi:"resources"`
+}
+
+// Defaults sets the appropriate defaults for ListAccountResourceLimitsQueryParams
+func (val *ListAccountResourceLimitsQueryParams) Defaults() *ListAccountResourceLimitsQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListAccountResourceLimitsQueryParamsInput is an input type that accepts ListAccountResourceLimitsQueryParamsArgs and ListAccountResourceLimitsQueryParamsOutput values.
+// You can construct a concrete instance of `ListAccountResourceLimitsQueryParamsInput` via:
+//
+//	ListAccountResourceLimitsQueryParamsArgs{...}
+type ListAccountResourceLimitsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListAccountResourceLimitsQueryParamsOutput() ListAccountResourceLimitsQueryParamsOutput
+	ToListAccountResourceLimitsQueryParamsOutputWithContext(context.Context) ListAccountResourceLimitsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListAccountResourceLimitsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+	// Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+	Resources pulumi.StringArrayInput `pulumi:"resources"`
+}
+
+// Defaults sets the appropriate defaults for ListAccountResourceLimitsQueryParamsArgs
+func (val *ListAccountResourceLimitsQueryParamsArgs) Defaults() *ListAccountResourceLimitsQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListAccountResourceLimitsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAccountResourceLimitsQueryParams)(nil)).Elem()
+}
+
+func (i ListAccountResourceLimitsQueryParamsArgs) ToListAccountResourceLimitsQueryParamsOutput() ListAccountResourceLimitsQueryParamsOutput {
+	return i.ToListAccountResourceLimitsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListAccountResourceLimitsQueryParamsArgs) ToListAccountResourceLimitsQueryParamsOutputWithContext(ctx context.Context) ListAccountResourceLimitsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAccountResourceLimitsQueryParamsOutput)
+}
+
+func (i ListAccountResourceLimitsQueryParamsArgs) ToListAccountResourceLimitsQueryParamsPtrOutput() ListAccountResourceLimitsQueryParamsPtrOutput {
+	return i.ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListAccountResourceLimitsQueryParamsArgs) ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(ctx context.Context) ListAccountResourceLimitsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAccountResourceLimitsQueryParamsOutput).ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListAccountResourceLimitsQueryParamsPtrInput is an input type that accepts ListAccountResourceLimitsQueryParamsArgs, ListAccountResourceLimitsQueryParamsPtr and ListAccountResourceLimitsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListAccountResourceLimitsQueryParamsPtrInput` via:
+//
+//	        ListAccountResourceLimitsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListAccountResourceLimitsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListAccountResourceLimitsQueryParamsPtrOutput() ListAccountResourceLimitsQueryParamsPtrOutput
+	ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(context.Context) ListAccountResourceLimitsQueryParamsPtrOutput
+}
+
+type listAccountResourceLimitsQueryParamsPtrType ListAccountResourceLimitsQueryParamsArgs
+
+func ListAccountResourceLimitsQueryParamsPtr(v *ListAccountResourceLimitsQueryParamsArgs) ListAccountResourceLimitsQueryParamsPtrInput {
+	return (*listAccountResourceLimitsQueryParamsPtrType)(v)
+}
+
+func (*listAccountResourceLimitsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAccountResourceLimitsQueryParams)(nil)).Elem()
+}
+
+func (i *listAccountResourceLimitsQueryParamsPtrType) ToListAccountResourceLimitsQueryParamsPtrOutput() ListAccountResourceLimitsQueryParamsPtrOutput {
+	return i.ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listAccountResourceLimitsQueryParamsPtrType) ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(ctx context.Context) ListAccountResourceLimitsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListAccountResourceLimitsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListAccountResourceLimitsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListAccountResourceLimitsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListAccountResourceLimitsQueryParams)(nil)).Elem()
+}
+
+func (o ListAccountResourceLimitsQueryParamsOutput) ToListAccountResourceLimitsQueryParamsOutput() ListAccountResourceLimitsQueryParamsOutput {
+	return o
+}
+
+func (o ListAccountResourceLimitsQueryParamsOutput) ToListAccountResourceLimitsQueryParamsOutputWithContext(ctx context.Context) ListAccountResourceLimitsQueryParamsOutput {
+	return o
+}
+
+func (o ListAccountResourceLimitsQueryParamsOutput) ToListAccountResourceLimitsQueryParamsPtrOutput() ListAccountResourceLimitsQueryParamsPtrOutput {
+	return o.ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListAccountResourceLimitsQueryParamsOutput) ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(ctx context.Context) ListAccountResourceLimitsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListAccountResourceLimitsQueryParams) *ListAccountResourceLimitsQueryParams {
+		return &v
+	}).(ListAccountResourceLimitsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAccountResourceLimitsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListAccountResourceLimitsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAccountResourceLimitsQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAccountResourceLimitsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAccountResourceLimitsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListAccountResourceLimitsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+// Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+func (o ListAccountResourceLimitsQueryParamsOutput) Resources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ListAccountResourceLimitsQueryParams) []string { return v.Resources }).(pulumi.StringArrayOutput)
+}
+
+type ListAccountResourceLimitsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListAccountResourceLimitsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListAccountResourceLimitsQueryParams)(nil)).Elem()
+}
+
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) ToListAccountResourceLimitsQueryParamsPtrOutput() ListAccountResourceLimitsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) ToListAccountResourceLimitsQueryParamsPtrOutputWithContext(ctx context.Context) ListAccountResourceLimitsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) Elem() ListAccountResourceLimitsQueryParamsOutput {
+	return o.ApplyT(func(v *ListAccountResourceLimitsQueryParams) ListAccountResourceLimitsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListAccountResourceLimitsQueryParams
+		return ret
+	}).(ListAccountResourceLimitsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListAccountResourceLimitsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAccountResourceLimitsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListAccountResourceLimitsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+// Restricts the response to the limits whose `resource` matches one of the given values. Repeat the parameter to request limits for multiple resources, for example `?resources=droplet_count&resources=droplet_gpu_count`. If omitted, all exposed limits are returned. An unknown resource value returns a `422` `unprocessable_entity` error. The exposed resources are listed in the operation description.
+func (o ListAccountResourceLimitsQueryParamsPtrOutput) Resources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ListAccountResourceLimitsQueryParams) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Resources
+	}).(pulumi.StringArrayOutput)
+}
+
 type ListSshKeysItems struct {
 	Links   *PageLinks `pulumi:"links"`
 	Meta    MetaMeta   `pulumi:"meta"`
@@ -989,6 +1230,71 @@ func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ResourceLimit struct {
+	// The team's limit for the resource.
+	Limit int `pulumi:"limit"`
+	// The product the limit belongs to, for example `droplet` or `volume`.
+	Product string `pulumi:"product"`
+	// The limit's identifier, for example `droplet_count` or `volume_global_capacity_bytes`.
+	Resource string `pulumi:"resource"`
+	// The unit of `limit`. Either `count` or `bytes`.
+	Unit string `pulumi:"unit"`
+}
+
+type ResourceLimitOutput struct{ *pulumi.OutputState }
+
+func (ResourceLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceLimit)(nil)).Elem()
+}
+
+func (o ResourceLimitOutput) ToResourceLimitOutput() ResourceLimitOutput {
+	return o
+}
+
+func (o ResourceLimitOutput) ToResourceLimitOutputWithContext(ctx context.Context) ResourceLimitOutput {
+	return o
+}
+
+// The team's limit for the resource.
+func (o ResourceLimitOutput) Limit() pulumi.IntOutput {
+	return o.ApplyT(func(v ResourceLimit) int { return v.Limit }).(pulumi.IntOutput)
+}
+
+// The product the limit belongs to, for example `droplet` or `volume`.
+func (o ResourceLimitOutput) Product() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceLimit) string { return v.Product }).(pulumi.StringOutput)
+}
+
+// The limit's identifier, for example `droplet_count` or `volume_global_capacity_bytes`.
+func (o ResourceLimitOutput) Resource() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceLimit) string { return v.Resource }).(pulumi.StringOutput)
+}
+
+// The unit of `limit`. Either `count` or `bytes`.
+func (o ResourceLimitOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceLimit) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+type ResourceLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (ResourceLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceLimit)(nil)).Elem()
+}
+
+func (o ResourceLimitArrayOutput) ToResourceLimitArrayOutput() ResourceLimitArrayOutput {
+	return o
+}
+
+func (o ResourceLimitArrayOutput) ToResourceLimitArrayOutputWithContext(ctx context.Context) ResourceLimitArrayOutput {
+	return o
+}
+
+func (o ResourceLimitArrayOutput) Index(i pulumi.IntInput) ResourceLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResourceLimit {
+		return vs[0].([]ResourceLimit)[vs[1].(int)]
+	}).(ResourceLimitOutput)
+}
+
 // Query params for the API request.
 type SshKeyCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -1269,12 +1575,154 @@ func (o SshKeyDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOut
 	}).(pulumi.StringMapOutput)
 }
 
+// Query params for the API request.
+type SshKeyPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// SshKeyPutQueryParamsInput is an input type that accepts SshKeyPutQueryParamsArgs and SshKeyPutQueryParamsOutput values.
+// You can construct a concrete instance of `SshKeyPutQueryParamsInput` via:
+//
+//	SshKeyPutQueryParamsArgs{...}
+type SshKeyPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToSshKeyPutQueryParamsOutput() SshKeyPutQueryParamsOutput
+	ToSshKeyPutQueryParamsOutputWithContext(context.Context) SshKeyPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type SshKeyPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (SshKeyPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SshKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i SshKeyPutQueryParamsArgs) ToSshKeyPutQueryParamsOutput() SshKeyPutQueryParamsOutput {
+	return i.ToSshKeyPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i SshKeyPutQueryParamsArgs) ToSshKeyPutQueryParamsOutputWithContext(ctx context.Context) SshKeyPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SshKeyPutQueryParamsOutput)
+}
+
+func (i SshKeyPutQueryParamsArgs) ToSshKeyPutQueryParamsPtrOutput() SshKeyPutQueryParamsPtrOutput {
+	return i.ToSshKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i SshKeyPutQueryParamsArgs) ToSshKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) SshKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SshKeyPutQueryParamsOutput).ToSshKeyPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// SshKeyPutQueryParamsPtrInput is an input type that accepts SshKeyPutQueryParamsArgs, SshKeyPutQueryParamsPtr and SshKeyPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `SshKeyPutQueryParamsPtrInput` via:
+//
+//	        SshKeyPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SshKeyPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToSshKeyPutQueryParamsPtrOutput() SshKeyPutQueryParamsPtrOutput
+	ToSshKeyPutQueryParamsPtrOutputWithContext(context.Context) SshKeyPutQueryParamsPtrOutput
+}
+
+type sshKeyPutQueryParamsPtrType SshKeyPutQueryParamsArgs
+
+func SshKeyPutQueryParamsPtr(v *SshKeyPutQueryParamsArgs) SshKeyPutQueryParamsPtrInput {
+	return (*sshKeyPutQueryParamsPtrType)(v)
+}
+
+func (*sshKeyPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SshKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i *sshKeyPutQueryParamsPtrType) ToSshKeyPutQueryParamsPtrOutput() SshKeyPutQueryParamsPtrOutput {
+	return i.ToSshKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *sshKeyPutQueryParamsPtrType) ToSshKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) SshKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SshKeyPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type SshKeyPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (SshKeyPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SshKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o SshKeyPutQueryParamsOutput) ToSshKeyPutQueryParamsOutput() SshKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o SshKeyPutQueryParamsOutput) ToSshKeyPutQueryParamsOutputWithContext(ctx context.Context) SshKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o SshKeyPutQueryParamsOutput) ToSshKeyPutQueryParamsPtrOutput() SshKeyPutQueryParamsPtrOutput {
+	return o.ToSshKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o SshKeyPutQueryParamsOutput) ToSshKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) SshKeyPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SshKeyPutQueryParams) *SshKeyPutQueryParams {
+		return &v
+	}).(SshKeyPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o SshKeyPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v SshKeyPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type SshKeyPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (SshKeyPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SshKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o SshKeyPutQueryParamsPtrOutput) ToSshKeyPutQueryParamsPtrOutput() SshKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o SshKeyPutQueryParamsPtrOutput) ToSshKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) SshKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o SshKeyPutQueryParamsPtrOutput) Elem() SshKeyPutQueryParamsOutput {
+	return o.ApplyT(func(v *SshKeyPutQueryParams) SshKeyPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret SshKeyPutQueryParams
+		return ret
+	}).(SshKeyPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o SshKeyPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *SshKeyPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for each of the operations of the resource.
 type SshKeyQueryParams struct {
 	// Query params for the create operation.
 	Create *SshKeyCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *SshKeyDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *SshKeyPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *SshKeyReadQueryParams `pulumi:"read"`
 }
@@ -1296,6 +1744,8 @@ type SshKeyQueryParamsArgs struct {
 	Create SshKeyCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete SshKeyDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put SshKeyPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read SshKeyReadQueryParamsPtrInput `pulumi:"read"`
 }
@@ -1388,6 +1838,11 @@ func (o SshKeyQueryParamsOutput) Delete() SshKeyDeleteQueryParamsPtrOutput {
 	return o.ApplyT(func(v SshKeyQueryParams) *SshKeyDeleteQueryParams { return v.Delete }).(SshKeyDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o SshKeyQueryParamsOutput) Put() SshKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v SshKeyQueryParams) *SshKeyPutQueryParams { return v.Put }).(SshKeyPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o SshKeyQueryParamsOutput) Read() SshKeyReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v SshKeyQueryParams) *SshKeyReadQueryParams { return v.Read }).(SshKeyReadQueryParamsPtrOutput)
@@ -1435,6 +1890,16 @@ func (o SshKeyQueryParamsPtrOutput) Delete() SshKeyDeleteQueryParamsPtrOutput {
 		}
 		return v.Delete
 	}).(SshKeyDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o SshKeyQueryParamsPtrOutput) Put() SshKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *SshKeyQueryParams) *SshKeyPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(SshKeyPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -1721,12 +2186,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountQueryParamsPtrInput)(nil)).Elem(), GetAccountQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSshKeyQueryParamsInput)(nil)).Elem(), GetSshKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSshKeyQueryParamsPtrInput)(nil)).Elem(), GetSshKeyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAccountResourceLimitsQueryParamsInput)(nil)).Elem(), ListAccountResourceLimitsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListAccountResourceLimitsQueryParamsPtrInput)(nil)).Elem(), ListAccountResourceLimitsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListSshKeysQueryParamsInput)(nil)).Elem(), ListSshKeysQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListSshKeysQueryParamsPtrInput)(nil)).Elem(), ListSshKeysQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyCreateQueryParamsInput)(nil)).Elem(), SshKeyCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyCreateQueryParamsPtrInput)(nil)).Elem(), SshKeyCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyDeleteQueryParamsInput)(nil)).Elem(), SshKeyDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyDeleteQueryParamsPtrInput)(nil)).Elem(), SshKeyDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyPutQueryParamsInput)(nil)).Elem(), SshKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyPutQueryParamsPtrInput)(nil)).Elem(), SshKeyPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyQueryParamsInput)(nil)).Elem(), SshKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyQueryParamsPtrInput)(nil)).Elem(), SshKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SshKeyReadQueryParamsInput)(nil)).Elem(), SshKeyReadQueryParamsArgs{})
@@ -1739,6 +2208,8 @@ func init() {
 	pulumi.RegisterOutputType(GetAccountQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSshKeyQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetSshKeyQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListAccountResourceLimitsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListAccountResourceLimitsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListSshKeysQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListSshKeysQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})
@@ -1746,10 +2217,14 @@ func init() {
 	pulumi.RegisterOutputType(PageLinksPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ResourceLimitOutput{})
+	pulumi.RegisterOutputType(ResourceLimitArrayOutput{})
 	pulumi.RegisterOutputType(SshKeyCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(SshKeyCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SshKeyDeleteQueryParamsOutput{})
 	pulumi.RegisterOutputType(SshKeyDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(SshKeyPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(SshKeyPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SshKeyQueryParamsOutput{})
 	pulumi.RegisterOutputType(SshKeyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SshKeyReadQueryParamsOutput{})

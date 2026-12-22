@@ -28,7 +28,7 @@ class ProjectsAssignResourcesDefaultArgs:
         The set of arguments for constructing a ProjectsAssignResourcesDefault resource.
 
         :param pulumi.Input['ProjectsAssignResourcesDefaultQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: A list of uniform resource names (URNs) to be added to a project.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
         """
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
@@ -51,7 +51,7 @@ class ProjectsAssignResourcesDefaultArgs:
     @pulumi.getter
     def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of uniform resource names (URNs) to be added to a project.
+        A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
         """
         return pulumi.get(self, "resources")
 
@@ -75,7 +75,7 @@ class ProjectsAssignResourcesDefault(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ProjectsAssignResourcesDefaultQueryParamsArgs', 'ProjectsAssignResourcesDefaultQueryParamsArgsDict', 'outputs.ProjectsAssignResourcesDefaultQueryParams']] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: A list of uniform resource names (URNs) to be added to a project.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
         """
         ...
     @overload
@@ -157,5 +157,8 @@ class ProjectsAssignResourcesDefault(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter
     def resources(self) -> pulumi.Output[Optional[Sequence['outputs.Resource']]]:
+        """
+        All resources, including the ones added in the request, that are assigned to the project. Only resources that you are authorized to see will be returned.
+        """
         return pulumi.get(self, "resources")
 

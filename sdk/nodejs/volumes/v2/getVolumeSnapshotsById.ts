@@ -21,7 +21,7 @@ export interface GetVolumeSnapshotsByIdArgs {
      */
     queryParams?: inputs.volumes.v2.GetVolumeSnapshotsByIdQueryParams;
     /**
-     * Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+     * The unique identifier for the snapshot.
      */
     snapshotId: string;
 }
@@ -43,7 +43,7 @@ export interface GetVolumeSnapshotsByIdOutputArgs {
      */
     queryParams?: pulumi.Input<inputs.volumes.v2.GetVolumeSnapshotsByIdQueryParamsArgs | undefined>;
     /**
-     * Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+     * The unique identifier for the snapshot.
      */
     snapshotId: pulumi.Input<string>;
 }

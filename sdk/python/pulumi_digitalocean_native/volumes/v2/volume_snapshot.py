@@ -31,7 +31,7 @@ class VolumeSnapshotArgs:
 
         :param pulumi.Input[_builtins.str] name: A human-readable name for the volume snapshot.
         :param pulumi.Input['VolumeSnapshotQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] volume_id: The ID of the block storage volume.
         """
         if name is not None:
@@ -71,7 +71,7 @@ class VolumeSnapshotArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -110,7 +110,7 @@ class VolumeSnapshot(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: A human-readable name for the volume snapshot.
         :param pulumi.Input[Union['VolumeSnapshotQueryParamsArgs', 'VolumeSnapshotQueryParamsArgsDict', 'outputs.VolumeSnapshotQueryParams']] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] volume_id: The ID of the block storage volume.
         """
         ...
@@ -214,7 +214,7 @@ class VolumeSnapshot(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 

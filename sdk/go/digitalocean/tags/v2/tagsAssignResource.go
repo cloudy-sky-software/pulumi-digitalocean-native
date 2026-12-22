@@ -17,7 +17,11 @@ type TagsAssignResource struct {
 
 	// Query params to send with the API requests for this resource.
 	QueryParams TagsAssignResourceQueryParamsPtrOutput `pulumi:"queryParams"`
-	// An array of objects containing resource_id and resource_type  attributes.
+	// An array of objects containing resource_id and resource_type
+	// attributes.
+	//
+	// This response will only include resources that you are authorized to see.
+	// For example, to see Droplets, include the `droplet:read` scope.
 	Resources ResourcesItemPropertiesArrayOutput `pulumi:"resources"`
 }
 
@@ -72,7 +76,11 @@ func TagsAssignResourceExists(ctx *pulumi.Context,
 type tagsAssignResourceArgs struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams *TagsAssignResourceQueryParams `pulumi:"queryParams"`
-	// An array of objects containing resource_id and resource_type  attributes.
+	// An array of objects containing resource_id and resource_type
+	// attributes.
+	//
+	// This response will only include resources that you are authorized to see.
+	// For example, to see Droplets, include the `droplet:read` scope.
 	Resources []ResourcesItemProperties `pulumi:"resources"`
 	// The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag.
 	TagId *string `pulumi:"tagId"`
@@ -82,7 +90,11 @@ type tagsAssignResourceArgs struct {
 type TagsAssignResourceArgs struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams TagsAssignResourceQueryParamsPtrInput
-	// An array of objects containing resource_id and resource_type  attributes.
+	// An array of objects containing resource_id and resource_type
+	// attributes.
+	//
+	// This response will only include resources that you are authorized to see.
+	// For example, to see Droplets, include the `droplet:read` scope.
 	Resources ResourcesItemPropertiesArrayInput
 	// The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag.
 	TagId pulumi.StringPtrInput
@@ -130,7 +142,11 @@ func (o TagsAssignResourceOutput) QueryParams() TagsAssignResourceQueryParamsPtr
 	return o.ApplyT(func(v *TagsAssignResource) TagsAssignResourceQueryParamsPtrOutput { return v.QueryParams }).(TagsAssignResourceQueryParamsPtrOutput)
 }
 
-// An array of objects containing resource_id and resource_type  attributes.
+// An array of objects containing resource_id and resource_type
+// attributes.
+//
+// This response will only include resources that you are authorized to see.
+// For example, to see Droplets, include the `droplet:read` scope.
 func (o TagsAssignResourceOutput) Resources() ResourcesItemPropertiesArrayOutput {
 	return o.ApplyT(func(v *TagsAssignResource) ResourcesItemPropertiesArrayOutput { return v.Resources }).(ResourcesItemPropertiesArrayOutput)
 }

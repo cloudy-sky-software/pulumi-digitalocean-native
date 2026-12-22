@@ -20,7 +20,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.TagsV2
         public Output<Outputs.TagsAssignResourceQueryParams?> QueryParams { get; private set; } = null!;
 
         /// <summary>
-        /// An array of objects containing resource_id and resource_type  attributes.
+        /// An array of objects containing resource_id and resource_type
+        /// attributes.
+        /// 
+        /// This response will only include resources that you are authorized to see.
+        /// For example, to see Droplets, include the `droplet:read` scope.
         /// </summary>
         [Output("resources")]
         public Output<ImmutableArray<Outputs.ResourcesItemProperties>> Resources { get; private set; } = null!;
@@ -81,7 +85,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.TagsV2
         private InputList<Inputs.ResourcesItemPropertiesArgs>? _resources;
 
         /// <summary>
-        /// An array of objects containing resource_id and resource_type  attributes.
+        /// An array of objects containing resource_id and resource_type
+        /// attributes.
+        /// 
+        /// This response will only include resources that you are authorized to see.
+        /// For example, to see Droplets, include the `droplet:read` scope.
         /// </summary>
         public InputList<Inputs.ResourcesItemPropertiesArgs> Resources
         {

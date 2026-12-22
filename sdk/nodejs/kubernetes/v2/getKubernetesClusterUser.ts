@@ -27,7 +27,7 @@ export interface GetKubernetesClusterUserArgs {
 }
 
 export interface GetKubernetesClusterUserResult {
-    readonly kubernetesClusterUser?: outputs.kubernetes.v2.UserKubernetesClusterUserProperties;
+    readonly kubernetesClusterUser?: outputs.kubernetes.v2.User2KubernetesClusterUserProperties;
 }
 export function getKubernetesClusterUserOutput(args: GetKubernetesClusterUserOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetKubernetesClusterUserResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

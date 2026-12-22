@@ -50,6 +50,7 @@ export class App extends pulumi.CustomResource {
     declare public /*out*/ readonly app: pulumi.Output<outputs.apps.v2.App | undefined>;
     /**
      * The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+     * <br><br>Requires `project:assign_resource` and `project:update` scopes.
      */
     declare public readonly projectId: pulumi.Output<string | undefined>;
     /**
@@ -77,7 +78,7 @@ export class App extends pulumi.CustomResource {
             }
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["queryParams"] = args?.queryParams;
-            resourceInputs["spec"] = args?.spec;
+            resourceInputs["spec"] = args ? pulumi.output(args.spec).apply(inputs.apps.v2.appSpecArgsProvideDefaults) : undefined;
             resourceInputs["app"] = undefined /*out*/;
         } else {
             resourceInputs["app"] = undefined /*out*/;
@@ -96,6 +97,7 @@ export class App extends pulumi.CustomResource {
 export interface AppArgs {
     /**
      * The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+     * <br><br>Requires `project:assign_resource` and `project:update` scopes.
      */
     projectId?: pulumi.Input<string | undefined>;
     /**

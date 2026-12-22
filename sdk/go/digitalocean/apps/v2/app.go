@@ -18,6 +18,7 @@ type App struct {
 	// An application's configuration and status.
 	App AppTypePtrOutput `pulumi:"app"`
 	// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+	// <br><br>Requires `project:assign_resource` and `project:update` scopes.
 	ProjectId pulumi.StringPtrOutput `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams AppQueryParamsPtrOutput `pulumi:"queryParams"`
@@ -35,6 +36,7 @@ func NewApp(ctx *pulumi.Context,
 	if args.Spec == nil {
 		return nil, errors.New("invalid value for required argument 'Spec'")
 	}
+	args.Spec = args.Spec.ToAppSpecOutput().ApplyT(func(v AppSpec) AppSpec { return *v.Defaults() }).(AppSpecOutput)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource App
 	err := ctx.RegisterResource("digitalocean-native:apps/v2:App", name, args, &resource, opts...)
@@ -75,6 +77,7 @@ func AppExists(ctx *pulumi.Context,
 
 type appArgs struct {
 	// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+	// <br><br>Requires `project:assign_resource` and `project:update` scopes.
 	ProjectId *string `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *AppQueryParams `pulumi:"queryParams"`
@@ -85,6 +88,7 @@ type appArgs struct {
 // The set of arguments for constructing a App resource.
 type AppArgs struct {
 	// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+	// <br><br>Requires `project:assign_resource` and `project:update` scopes.
 	ProjectId pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams AppQueryParamsPtrInput
@@ -135,6 +139,7 @@ func (o AppOutput) App() AppTypePtrOutput {
 }
 
 // The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
+// <br><br>Requires `project:assign_resource` and `project:update` scopes.
 func (o AppOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *App) pulumi.StringPtrOutput { return v.ProjectId }).(pulumi.StringPtrOutput)
 }

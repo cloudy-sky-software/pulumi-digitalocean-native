@@ -7,12 +7,59 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'ClusterAutoscalerConfigurationExpandersItem',
+    'ClusterMaxPodsPerNode',
+    'ClusterReadMaxPodsPerNode',
+    'ClusterReadStatusPropertiesState',
     'ClusterStatusPropertiesState',
+    'KubernetesNodePoolGpuPartitionGpuPartitionMode',
     'KubernetesNodePoolTaintEffect',
     'MaintenancePolicyDay',
+    'MaxPodsPerNode',
     'NodeStatusPropertiesState',
     'StatusPropertiesState',
 ]
+
+
+@pulumi.type_token("digitalocean-native:kubernetes/v2:ClusterAutoscalerConfigurationExpandersItem")
+class ClusterAutoscalerConfigurationExpandersItem(_builtins.str, Enum):
+    RANDOM = "random"
+    PRIORITY = "priority"
+    LEAST_WASTE = "least_waste"
+
+
+@pulumi.type_token("digitalocean-native:kubernetes/v2:ClusterMaxPodsPerNode")
+class ClusterMaxPodsPerNode(_builtins.int, Enum):
+    """
+    The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+    """
+    CLUSTER_MAX_PODS_PER_NODE_110 = 110
+    CLUSTER_MAX_PODS_PER_NODE_220 = 220
+    CLUSTER_MAX_PODS_PER_NODE_450 = 450
+
+
+@pulumi.type_token("digitalocean-native:kubernetes/v2:ClusterReadMaxPodsPerNode")
+class ClusterReadMaxPodsPerNode(_builtins.int, Enum):
+    """
+    The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+    """
+    CLUSTER_READ_MAX_PODS_PER_NODE_110 = 110
+    CLUSTER_READ_MAX_PODS_PER_NODE_220 = 220
+    CLUSTER_READ_MAX_PODS_PER_NODE_450 = 450
+
+
+@pulumi.type_token("digitalocean-native:kubernetes/v2:ClusterReadStatusPropertiesState")
+class ClusterReadStatusPropertiesState(_builtins.str, Enum):
+    """
+    A string indicating the current status of the cluster.
+    """
+    RUNNING = "running"
+    PROVISIONING = "provisioning"
+    DEGRADED = "degraded"
+    ERROR = "error"
+    DELETED = "deleted"
+    UPGRADING = "upgrading"
+    DELETING = "deleting"
 
 
 @pulumi.type_token("digitalocean-native:kubernetes/v2:ClusterStatusPropertiesState")
@@ -27,6 +74,15 @@ class ClusterStatusPropertiesState(_builtins.str, Enum):
     DELETED = "deleted"
     UPGRADING = "upgrading"
     DELETING = "deleting"
+
+
+@pulumi.type_token("digitalocean-native:kubernetes/v2:KubernetesNodePoolGpuPartitionGpuPartitionMode")
+class KubernetesNodePoolGpuPartitionGpuPartitionMode(_builtins.str, Enum):
+    """
+    The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+    """
+    AMD_PARTITION_MODE_SPX_NPS1 = "AMD_PARTITION_MODE_SPX_NPS1"
+    AMD_PARTITION_MODE_DPX_NPS2 = "AMD_PARTITION_MODE_DPX_NPS2"
 
 
 @pulumi.type_token("digitalocean-native:kubernetes/v2:KubernetesNodePoolTaintEffect")
@@ -52,6 +108,16 @@ class MaintenancePolicyDay(_builtins.str, Enum):
     FRIDAY = "friday"
     SATURDAY = "saturday"
     SUNDAY = "sunday"
+
+
+@pulumi.type_token("digitalocean-native:kubernetes/v2:MaxPodsPerNode")
+class MaxPodsPerNode(_builtins.int, Enum):
+    """
+    The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+    """
+    MAX_PODS_PER_NODE_110 = 110
+    MAX_PODS_PER_NODE_220 = 220
+    MAX_PODS_PER_NODE_450 = 450
 
 
 @pulumi.type_token("digitalocean-native:kubernetes/v2:NodeStatusPropertiesState")

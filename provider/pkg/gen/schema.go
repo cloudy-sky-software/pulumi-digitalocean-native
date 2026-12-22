@@ -5,16 +5,19 @@ package gen
 import (
 	"bytes"
 	"encoding/json"
+	"net/http"
 
 	"github.com/getkin/kin-openapi/openapi3"
 
 	dotnetgen "github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3/codegen"
+	gocodegen "github.com/pulumi/pulumi/pkg/v3/codegen/go"
 	nodejsgen "github.com/pulumi/pulumi/pkg/v3/codegen/nodejs"
 	pschema "github.com/pulumi/pulumi/pkg/v3/codegen/schema"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
 
 	openapigen "github.com/cloudy-sky-software/pulschema/pkg"
+	"github.com/cloudy-sky-software/pulschema/pkg/exclusions"
 
 	"github.com/cloudy-sky-software/pulumi-digitalocean-native/provider/pkg/gen/examples"
 )
@@ -115,8 +118,42 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 			// Similar to /v2/volumes/{volume_id}/actions which is more appropriate
 			// since it is by volume ID.
 			"/v2/volumes/actions",
+			// Path takes a policy file (YAML) to validate.
+			// application/yaml is not supported by
+			// pulschema.
+			"/v2/harness-runtime/sessions/policy/validate",
+			"/<upload_url>",
+
+			// TODO: Excluded until cloudy-sky-software/pulumi-provider-framework#646
+			// is implemented.
+			"/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate",
+			"/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate",
+			"/v2/databases/{database_cluster_uuid}/install_update",
+
+			// Uses a non-json mime-type.
+			"/v2/harness-runtime/triggers/{trigger_id}/webhook",
+			"/v2/harness-runtime/sessions/{session_id}/workspace/upload",
 		},
-		AllowedPluralResources: []string{"DatabasesFirewallRules"},
+		Exclusions: []exclusions.Exclusion{
+			{
+				Method: http.MethodPut,
+				// Path used to upload files to a MicroVM.
+				// It's request type is application/octet-stream.
+				PathPattern: "/v2/microvms/{microvm_id}/files",
+				PatternType: exclusions.PatternTypeExact,
+			},
+			{
+				// Many endpoints under /prom/ use application/x-www-form-urlencoded
+				// content-type.
+				PathPattern: "/v2/insights/.*",
+				PatternType: exclusions.PatternTypeRegex,
+			},
+			{
+				PathPattern: "/v2/billing/.*",
+				PatternType: exclusions.PatternTypeRegex,
+			},
+		},
+		AllowedPluralResources: []string{"DatabasesFirewallRules", "GenaiEvaluationRunResults", "InferenceBatchResults", "PartnerAttachments"},
 
 		ModuleNameOverrides: map[string]string{
 			"1-clicks/v2": "one-clicks/v2",
@@ -144,8 +181,8 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 		RootNamespace: "CloudySkySoftware.Pulumi",
 	})
 
-	pkg.Language["go"] = rawMessage(map[string]interface{}{
-		"importBasePath": "github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean",
+	pkg.Language["go"] = rawMessage(gocodegen.GoPackageInfo{
+		ImportBasePath: "github.com/cloudy-sky-software/pulumi-digitalocean-native/sdk/go/digitalocean",
 	})
 
 	pkg.Language["nodejs"] = rawMessage(nodejsgen.NodePackageInfo{

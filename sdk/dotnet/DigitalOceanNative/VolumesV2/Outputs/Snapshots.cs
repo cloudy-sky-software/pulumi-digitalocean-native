@@ -43,7 +43,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2.Outputs
         /// </summary>
         public readonly double SizeGigabytes;
         /// <summary>
-        /// An array of Tags the snapshot has been tagged with.
+        /// An array of Tags the snapshot has been tagged with.&lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
 

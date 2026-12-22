@@ -32,6 +32,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
         /// </summary>
         public readonly int Size;
+        public readonly Outputs.ConnectionPoolStandbyConnection? StandbyConnection;
+        public readonly Outputs.ConnectionPoolStandbyPrivateConnection? StandbyPrivateConnection;
         /// <summary>
         /// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
         /// </summary>
@@ -51,6 +53,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
 
             int size,
 
+            Outputs.ConnectionPoolStandbyConnection? standbyConnection,
+
+            Outputs.ConnectionPoolStandbyPrivateConnection? standbyPrivateConnection,
+
             string? user)
         {
             Connection = connection;
@@ -59,6 +65,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
             Name = name;
             PrivateConnection = privateConnection;
             Size = size;
+            StandbyConnection = standbyConnection;
+            StandbyPrivateConnection = standbyPrivateConnection;
             User = user;
         }
     }

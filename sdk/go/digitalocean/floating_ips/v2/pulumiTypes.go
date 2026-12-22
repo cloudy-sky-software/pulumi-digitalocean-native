@@ -17,9 +17,10 @@ type Action struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
-	Id         *int              `pulumi:"id"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	Id     *int    `pulumi:"id"`
+	Region *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -73,8 +74,9 @@ func (o ActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v Action) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o ActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v Action) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o ActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Action) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -182,56 +184,16 @@ func (o ActionLinkArrayOutput) Index(i pulumi.IntInput) ActionLinkOutput {
 	}).(ActionLinkOutput)
 }
 
-type ActionRegionSlug struct {
-}
-
-type ActionRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutput() ActionRegionSlugOutput {
-	return o
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutputWithContext(ctx context.Context) ActionRegionSlugOutput {
-	return o
-}
-
-type ActionRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutput() ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutputWithContext(ctx context.Context) ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) Elem() ActionRegionSlugOutput {
-	return o.ApplyT(func(v *ActionRegionSlug) ActionRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret ActionRegionSlug
-		return ret
-	}).(ActionRegionSlugOutput)
-}
-
 type AssignAction struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
 	Id *int `pulumi:"id"`
 	// The UUID of the project to which the reserved IP currently belongs.
-	ProjectId  *string           `pulumi:"projectId"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	ProjectId *string `pulumi:"projectId"`
+	Region    *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -290,8 +252,9 @@ func (o AssignActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v AssignAction) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o AssignActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v AssignAction) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o AssignActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssignAction) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -382,13 +345,14 @@ func (o AssignActionPtrOutput) Region() RegionPtrOutput {
 	}).(RegionPtrOutput)
 }
 
-func (o AssignActionPtrOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v *AssignAction) *ActionRegionSlug {
+// A human-readable string that is used as a unique identifier for each region.
+func (o AssignActionPtrOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AssignAction) *string {
 		if v == nil {
 			return nil
 		}
 		return v.RegionSlug
-	}).(ActionRegionSlugPtrOutput)
+	}).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -721,22 +685,157 @@ func (o AssignQueryParamsPtrOutput) Create() AssignCreateQueryParamsPtrOutput {
 	}).(AssignCreateQueryParamsPtrOutput)
 }
 
+type DiskInfo struct {
+	// Indicates an ephemeral (non-persistent) disk.
+	Ephemeral *bool                   `pulumi:"ephemeral"`
+	Size      *DiskInfoSizeProperties `pulumi:"size"`
+	// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+	Type *DiskInfoType `pulumi:"type"`
+}
+
+type DiskInfoOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfo)(nil)).Elem()
+}
+
+func (o DiskInfoOutput) ToDiskInfoOutput() DiskInfoOutput {
+	return o
+}
+
+func (o DiskInfoOutput) ToDiskInfoOutputWithContext(ctx context.Context) DiskInfoOutput {
+	return o
+}
+
+// Indicates an ephemeral (non-persistent) disk.
+func (o DiskInfoOutput) Ephemeral() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DiskInfo) *bool { return v.Ephemeral }).(pulumi.BoolPtrOutput)
+}
+
+func (o DiskInfoOutput) Size() DiskInfoSizePropertiesPtrOutput {
+	return o.ApplyT(func(v DiskInfo) *DiskInfoSizeProperties { return v.Size }).(DiskInfoSizePropertiesPtrOutput)
+}
+
+// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+func (o DiskInfoOutput) Type() DiskInfoTypePtrOutput {
+	return o.ApplyT(func(v DiskInfo) *DiskInfoType { return v.Type }).(DiskInfoTypePtrOutput)
+}
+
+type DiskInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DiskInfo)(nil)).Elem()
+}
+
+func (o DiskInfoArrayOutput) ToDiskInfoArrayOutput() DiskInfoArrayOutput {
+	return o
+}
+
+func (o DiskInfoArrayOutput) ToDiskInfoArrayOutputWithContext(ctx context.Context) DiskInfoArrayOutput {
+	return o
+}
+
+func (o DiskInfoArrayOutput) Index(i pulumi.IntInput) DiskInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DiskInfo {
+		return vs[0].([]DiskInfo)[vs[1].(int)]
+	}).(DiskInfoOutput)
+}
+
+type DiskInfoSizeProperties struct {
+	// The amount of space allocated to the disk.
+	Amount *int `pulumi:"amount"`
+	// The unit of measure for the disk size.
+	Unit *string `pulumi:"unit"`
+}
+
+type DiskInfoSizePropertiesOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoSizePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfoSizeProperties)(nil)).Elem()
+}
+
+func (o DiskInfoSizePropertiesOutput) ToDiskInfoSizePropertiesOutput() DiskInfoSizePropertiesOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesOutput) ToDiskInfoSizePropertiesOutputWithContext(ctx context.Context) DiskInfoSizePropertiesOutput {
+	return o
+}
+
+// The amount of space allocated to the disk.
+func (o DiskInfoSizePropertiesOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DiskInfoSizeProperties) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the disk size.
+func (o DiskInfoSizePropertiesOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DiskInfoSizeProperties) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type DiskInfoSizePropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoSizePropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskInfoSizeProperties)(nil)).Elem()
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) ToDiskInfoSizePropertiesPtrOutput() DiskInfoSizePropertiesPtrOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) ToDiskInfoSizePropertiesPtrOutputWithContext(ctx context.Context) DiskInfoSizePropertiesPtrOutput {
+	return o
+}
+
+func (o DiskInfoSizePropertiesPtrOutput) Elem() DiskInfoSizePropertiesOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) DiskInfoSizeProperties {
+		if v != nil {
+			return *v
+		}
+		var ret DiskInfoSizeProperties
+		return ret
+	}).(DiskInfoSizePropertiesOutput)
+}
+
+// The amount of space allocated to the disk.
+func (o DiskInfoSizePropertiesPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the disk size.
+func (o DiskInfoSizePropertiesPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DiskInfoSizeProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
 type Droplet struct {
-	// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+	// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
 	BackupIds []int `pulumi:"backupIds"`
 	// A time value given in ISO8601 combined date and time format that represents when the Droplet was created.
 	CreatedAt string `pulumi:"createdAt"`
 	// The size of the Droplet's disk in gigabytes.
 	Disk int `pulumi:"disk"`
+	// An array of objects containing information about the disks available to the Droplet.
+	DiskInfo []DiskInfo `pulumi:"diskInfo"`
 	// An array of features enabled on this Droplet.
 	Features []string `pulumi:"features"`
+	// An object containing information about the GPU capabilities of Droplets created with this size.
+	GpuInfo *GpuInfo `pulumi:"gpuInfo"`
 	// A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
-	Id    int   `pulumi:"id"`
-	Image Image `pulumi:"image"`
+	Id    int          `pulumi:"id"`
+	Image DropletImage `pulumi:"image"`
 	// **Note**: All Droplets created after March 2017 use internal kernels by default.
 	// These Droplets will have this attribute set to `null`.
 	//
-	// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+	// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 	// for Droplets with externally managed kernels. This will initially be set to
 	// the kernel of the base image when the Droplet is created.
 	Kernel *Kernel `pulumi:"kernel"`
@@ -747,24 +846,25 @@ type Droplet struct {
 	// The human-readable name set for the Droplet instance.
 	Name string `pulumi:"name"`
 	// The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
-	Networks DropletNetworksProperties `pulumi:"networks"`
-	// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-	NextBackupWindow DropletNextBackupWindowProperties `pulumi:"nextBackupWindow"`
-	Region           Region                            `pulumi:"region"`
-	Size             Size                              `pulumi:"size"`
+	Networks         DropletNetworksProperties          `pulumi:"networks"`
+	NextBackupWindow FloatingIPsDropletNextBackupWindow `pulumi:"nextBackupWindow"`
+	Region           Region                             `pulumi:"region"`
+	Size             Size                               `pulumi:"size"`
 	// The unique slug identifier for the size of this Droplet.
 	SizeSlug string `pulumi:"sizeSlug"`
-	// An array of snapshot IDs of any snapshots created from the Droplet instance.
+	// An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
 	SnapshotIds []int `pulumi:"snapshotIds"`
 	// A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
 	Status DropletStatus `pulumi:"status"`
-	// An array of Tags the Droplet has been tagged with.
+	// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+	SubnetUuid *string `pulumi:"subnetUuid"`
+	// An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 	// The number of virtual CPUs.
 	Vcpus int `pulumi:"vcpus"`
-	// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+	// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
 	VolumeIds []string `pulumi:"volumeIds"`
-	// A string specifying the UUID of the VPC to which the Droplet is assigned.
+	// A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
 	VpcUuid *string `pulumi:"vpcUuid"`
 }
 
@@ -793,7 +893,7 @@ func (o DropletOutput) ToDropletOutputWithContext(ctx context.Context) DropletOu
 	return o
 }
 
-// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
 func (o DropletOutput) BackupIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v Droplet) []int { return v.BackupIds }).(pulumi.IntArrayOutput)
 }
@@ -808,9 +908,19 @@ func (o DropletOutput) Disk() pulumi.IntOutput {
 	return o.ApplyT(func(v Droplet) int { return v.Disk }).(pulumi.IntOutput)
 }
 
+// An array of objects containing information about the disks available to the Droplet.
+func (o DropletOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v Droplet) []DiskInfo { return v.DiskInfo }).(DiskInfoArrayOutput)
+}
+
 // An array of features enabled on this Droplet.
 func (o DropletOutput) Features() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Droplet) []string { return v.Features }).(pulumi.StringArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o DropletOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v Droplet) *GpuInfo { return v.GpuInfo }).(GpuInfoPtrOutput)
 }
 
 // A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
@@ -818,14 +928,14 @@ func (o DropletOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v Droplet) int { return v.Id }).(pulumi.IntOutput)
 }
 
-func (o DropletOutput) Image() ImageOutput {
-	return o.ApplyT(func(v Droplet) Image { return v.Image }).(ImageOutput)
+func (o DropletOutput) Image() DropletImageOutput {
+	return o.ApplyT(func(v Droplet) DropletImage { return v.Image }).(DropletImageOutput)
 }
 
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 func (o DropletOutput) Kernel() KernelPtrOutput {
@@ -852,9 +962,8 @@ func (o DropletOutput) Networks() DropletNetworksPropertiesOutput {
 	return o.ApplyT(func(v Droplet) DropletNetworksProperties { return v.Networks }).(DropletNetworksPropertiesOutput)
 }
 
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-func (o DropletOutput) NextBackupWindow() DropletNextBackupWindowPropertiesOutput {
-	return o.ApplyT(func(v Droplet) DropletNextBackupWindowProperties { return v.NextBackupWindow }).(DropletNextBackupWindowPropertiesOutput)
+func (o DropletOutput) NextBackupWindow() FloatingIPsDropletNextBackupWindowOutput {
+	return o.ApplyT(func(v Droplet) FloatingIPsDropletNextBackupWindow { return v.NextBackupWindow }).(FloatingIPsDropletNextBackupWindowOutput)
 }
 
 func (o DropletOutput) Region() RegionOutput {
@@ -870,7 +979,7 @@ func (o DropletOutput) SizeSlug() pulumi.StringOutput {
 	return o.ApplyT(func(v Droplet) string { return v.SizeSlug }).(pulumi.StringOutput)
 }
 
-// An array of snapshot IDs of any snapshots created from the Droplet instance.
+// An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
 func (o DropletOutput) SnapshotIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v Droplet) []int { return v.SnapshotIds }).(pulumi.IntArrayOutput)
 }
@@ -880,7 +989,12 @@ func (o DropletOutput) Status() DropletStatusOutput {
 	return o.ApplyT(func(v Droplet) DropletStatus { return v.Status }).(DropletStatusOutput)
 }
 
-// An array of Tags the Droplet has been tagged with.
+// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+func (o DropletOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Droplet) *string { return v.SubnetUuid }).(pulumi.StringPtrOutput)
+}
+
+// An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
 func (o DropletOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Droplet) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -890,12 +1004,12 @@ func (o DropletOutput) Vcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v Droplet) int { return v.Vcpus }).(pulumi.IntOutput)
 }
 
-// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
 func (o DropletOutput) VolumeIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Droplet) []string { return v.VolumeIds }).(pulumi.StringArrayOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Droplet is assigned.
+// A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
 func (o DropletOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Droplet) *string { return v.VpcUuid }).(pulumi.StringPtrOutput)
 }
@@ -924,7 +1038,7 @@ func (o DropletPtrOutput) Elem() DropletOutput {
 	}).(DropletOutput)
 }
 
-// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.
+// An array of backup IDs of any backups that have been taken of the Droplet instance.  Droplet backups are enabled at the time of the instance creation.<br>Requires `image:read` scope.
 func (o DropletPtrOutput) BackupIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Droplet) []int {
 		if v == nil {
@@ -954,6 +1068,16 @@ func (o DropletPtrOutput) Disk() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// An array of objects containing information about the disks available to the Droplet.
+func (o DropletPtrOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v *Droplet) []DiskInfo {
+		if v == nil {
+			return nil
+		}
+		return v.DiskInfo
+	}).(DiskInfoArrayOutput)
+}
+
 // An array of features enabled on this Droplet.
 func (o DropletPtrOutput) Features() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Droplet) []string {
@@ -962,6 +1086,16 @@ func (o DropletPtrOutput) Features() pulumi.StringArrayOutput {
 		}
 		return v.Features
 	}).(pulumi.StringArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o DropletPtrOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v *Droplet) *GpuInfo {
+		if v == nil {
+			return nil
+		}
+		return v.GpuInfo
+	}).(GpuInfoPtrOutput)
 }
 
 // A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
@@ -974,19 +1108,19 @@ func (o DropletPtrOutput) Id() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-func (o DropletPtrOutput) Image() ImagePtrOutput {
-	return o.ApplyT(func(v *Droplet) *Image {
+func (o DropletPtrOutput) Image() DropletImagePtrOutput {
+	return o.ApplyT(func(v *Droplet) *DropletImage {
 		if v == nil {
 			return nil
 		}
 		return &v.Image
-	}).(ImagePtrOutput)
+	}).(DropletImagePtrOutput)
 }
 
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 func (o DropletPtrOutput) Kernel() KernelPtrOutput {
@@ -1038,14 +1172,13 @@ func (o DropletPtrOutput) Networks() DropletNetworksPropertiesPtrOutput {
 	}).(DropletNetworksPropertiesPtrOutput)
 }
 
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-func (o DropletPtrOutput) NextBackupWindow() DropletNextBackupWindowPropertiesPtrOutput {
-	return o.ApplyT(func(v *Droplet) *DropletNextBackupWindowProperties {
+func (o DropletPtrOutput) NextBackupWindow() FloatingIPsDropletNextBackupWindowPtrOutput {
+	return o.ApplyT(func(v *Droplet) *FloatingIPsDropletNextBackupWindow {
 		if v == nil {
 			return nil
 		}
 		return &v.NextBackupWindow
-	}).(DropletNextBackupWindowPropertiesPtrOutput)
+	}).(FloatingIPsDropletNextBackupWindowPtrOutput)
 }
 
 func (o DropletPtrOutput) Region() RegionPtrOutput {
@@ -1076,7 +1209,7 @@ func (o DropletPtrOutput) SizeSlug() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An array of snapshot IDs of any snapshots created from the Droplet instance.
+// An array of snapshot IDs of any snapshots created from the Droplet instance.<br>Requires `image:read` scope.
 func (o DropletPtrOutput) SnapshotIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Droplet) []int {
 		if v == nil {
@@ -1096,7 +1229,17 @@ func (o DropletPtrOutput) Status() DropletStatusPtrOutput {
 	}).(DropletStatusPtrOutput)
 }
 
-// An array of Tags the Droplet has been tagged with.
+// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.<br>Requires `vpc:read` scope.
+func (o DropletPtrOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Droplet) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// An array of Tags the Droplet has been tagged with.<br>Requires `tag:read` scope.
 func (o DropletPtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Droplet) []string {
 		if v == nil {
@@ -1116,7 +1259,7 @@ func (o DropletPtrOutput) Vcpus() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.
+// A flat array including the unique identifier for each Block Storage volume attached to the Droplet.<br>Requires `block_storage:read` scope.
 func (o DropletPtrOutput) VolumeIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Droplet) []string {
 		if v == nil {
@@ -1126,7 +1269,7 @@ func (o DropletPtrOutput) VolumeIds() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Droplet is assigned.
+// A string specifying the UUID of the VPC to which the Droplet is assigned.<br>Requires `vpc:read` scope.
 func (o DropletPtrOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Droplet) *string {
 		if v == nil {
@@ -1134,6 +1277,295 @@ func (o DropletPtrOutput) VpcUuid() pulumi.StringPtrOutput {
 		}
 		return v.VpcUuid
 	}).(pulumi.StringPtrOutput)
+}
+
+type DropletImage struct {
+	// A time value given in ISO8601 combined date and time format that represents when the image was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// An optional free-form text field to describe an image.
+	Description *string `pulumi:"description"`
+	// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+	Distribution *ImageDistribution `pulumi:"distribution"`
+	// A string containing information about errors that may occur when importing
+	//  a custom image.
+	ErrorMessage *string `pulumi:"errorMessage"`
+	// A unique number that can be used to identify and reference a specific image.
+	Id *int `pulumi:"id"`
+	// The minimum disk size in GB required for a Droplet to use this image.
+	MinDiskSize *int `pulumi:"minDiskSize"`
+	// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+	Name *string `pulumi:"name"`
+	// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+	Public *bool `pulumi:"public"`
+	// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+	Regions []ImageRegionsItem `pulumi:"regions"`
+	// The size of the image in gigabytes.
+	SizeGigabytes *float64 `pulumi:"sizeGigabytes"`
+	// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+	Slug *string `pulumi:"slug"`
+	// A status string indicating the state of a custom image. This may be `NEW`,
+	//  `available`, `pending`, `deleted`, or `retired`.
+	Status *ImageStatus `pulumi:"status"`
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+	Tags []string `pulumi:"tags"`
+	// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+	Type *ImageType `pulumi:"type"`
+}
+
+type DropletImageOutput struct{ *pulumi.OutputState }
+
+func (DropletImageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DropletImage)(nil)).Elem()
+}
+
+func (o DropletImageOutput) ToDropletImageOutput() DropletImageOutput {
+	return o
+}
+
+func (o DropletImageOutput) ToDropletImageOutputWithContext(ctx context.Context) DropletImageOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the image was created.
+func (o DropletImageOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// An optional free-form text field to describe an image.
+func (o DropletImageOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+func (o DropletImageOutput) Distribution() ImageDistributionPtrOutput {
+	return o.ApplyT(func(v DropletImage) *ImageDistribution { return v.Distribution }).(ImageDistributionPtrOutput)
+}
+
+// A string containing information about errors that may occur when importing
+//
+//	a custom image.
+func (o DropletImageOutput) ErrorMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.ErrorMessage }).(pulumi.StringPtrOutput)
+}
+
+// A unique number that can be used to identify and reference a specific image.
+func (o DropletImageOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletImage) *int { return v.Id }).(pulumi.IntPtrOutput)
+}
+
+// The minimum disk size in GB required for a Droplet to use this image.
+func (o DropletImageOutput) MinDiskSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DropletImage) *int { return v.MinDiskSize }).(pulumi.IntPtrOutput)
+}
+
+// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+func (o DropletImageOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+func (o DropletImageOutput) Public() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DropletImage) *bool { return v.Public }).(pulumi.BoolPtrOutput)
+}
+
+// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+func (o DropletImageOutput) Regions() ImageRegionsItemArrayOutput {
+	return o.ApplyT(func(v DropletImage) []ImageRegionsItem { return v.Regions }).(ImageRegionsItemArrayOutput)
+}
+
+// The size of the image in gigabytes.
+func (o DropletImageOutput) SizeGigabytes() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v DropletImage) *float64 { return v.SizeGigabytes }).(pulumi.Float64PtrOutput)
+}
+
+// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+func (o DropletImageOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DropletImage) *string { return v.Slug }).(pulumi.StringPtrOutput)
+}
+
+// A status string indicating the state of a custom image. This may be `NEW`,
+//
+//	`available`, `pending`, `deleted`, or `retired`.
+func (o DropletImageOutput) Status() ImageStatusPtrOutput {
+	return o.ApplyT(func(v DropletImage) *ImageStatus { return v.Status }).(ImageStatusPtrOutput)
+}
+
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+func (o DropletImageOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DropletImage) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+func (o DropletImageOutput) Type() ImageTypePtrOutput {
+	return o.ApplyT(func(v DropletImage) *ImageType { return v.Type }).(ImageTypePtrOutput)
+}
+
+type DropletImagePtrOutput struct{ *pulumi.OutputState }
+
+func (DropletImagePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DropletImage)(nil)).Elem()
+}
+
+func (o DropletImagePtrOutput) ToDropletImagePtrOutput() DropletImagePtrOutput {
+	return o
+}
+
+func (o DropletImagePtrOutput) ToDropletImagePtrOutputWithContext(ctx context.Context) DropletImagePtrOutput {
+	return o
+}
+
+func (o DropletImagePtrOutput) Elem() DropletImageOutput {
+	return o.ApplyT(func(v *DropletImage) DropletImage {
+		if v != nil {
+			return *v
+		}
+		var ret DropletImage
+		return ret
+	}).(DropletImageOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the image was created.
+func (o DropletImagePtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// An optional free-form text field to describe an image.
+func (o DropletImagePtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
+func (o DropletImagePtrOutput) Distribution() ImageDistributionPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *ImageDistribution {
+		if v == nil {
+			return nil
+		}
+		return v.Distribution
+	}).(ImageDistributionPtrOutput)
+}
+
+// A string containing information about errors that may occur when importing
+//
+//	a custom image.
+func (o DropletImagePtrOutput) ErrorMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ErrorMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// A unique number that can be used to identify and reference a specific image.
+func (o DropletImagePtrOutput) Id() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimum disk size in GB required for a Droplet to use this image.
+func (o DropletImagePtrOutput) MinDiskSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinDiskSize
+	}).(pulumi.IntPtrOutput)
+}
+
+// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
+func (o DropletImagePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
+func (o DropletImagePtrOutput) Public() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Public
+	}).(pulumi.BoolPtrOutput)
+}
+
+// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
+func (o DropletImagePtrOutput) Regions() ImageRegionsItemArrayOutput {
+	return o.ApplyT(func(v *DropletImage) []ImageRegionsItem {
+		if v == nil {
+			return nil
+		}
+		return v.Regions
+	}).(ImageRegionsItemArrayOutput)
+}
+
+// The size of the image in gigabytes.
+func (o DropletImagePtrOutput) SizeGigabytes() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *DropletImage) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.SizeGigabytes
+	}).(pulumi.Float64PtrOutput)
+}
+
+// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
+func (o DropletImagePtrOutput) Slug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Slug
+	}).(pulumi.StringPtrOutput)
+}
+
+// A status string indicating the state of a custom image. This may be `NEW`,
+//
+//	`available`, `pending`, `deleted`, or `retired`.
+func (o DropletImagePtrOutput) Status() ImageStatusPtrOutput {
+	return o.ApplyT(func(v *DropletImage) *ImageStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ImageStatusPtrOutput)
+}
+
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
+func (o DropletImagePtrOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DropletImage) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
+}
+
+// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
+func (o DropletImagePtrOutput) Type() ImageTypePtrOutput {
+	return o.ApplyT(func(v *DropletImage) *ImageType {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(ImageTypePtrOutput)
 }
 
 // The details of the network that are configured for the Droplet instance.  This is an object that contains keys for IPv4 and IPv6.  The value of each of these is an array that contains objects describing an individual IP resource allocated to the Droplet.  These will define attributes like the IP address, netmask, and gateway of the specific network depending on the type of network it is.
@@ -1205,83 +1637,6 @@ func (o DropletNetworksPropertiesPtrOutput) V6() NetworkV6ArrayOutput {
 		}
 		return v.V6
 	}).(NetworkV6ArrayOutput)
-}
-
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-type DropletNextBackupWindowProperties struct {
-	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-	End *string `pulumi:"end"`
-	// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-	Start *string `pulumi:"start"`
-}
-
-// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys for the start and end times of the window during which the backup will start.
-type DropletNextBackupWindowPropertiesOutput struct{ *pulumi.OutputState }
-
-func (DropletNextBackupWindowPropertiesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*DropletNextBackupWindowProperties)(nil)).Elem()
-}
-
-func (o DropletNextBackupWindowPropertiesOutput) ToDropletNextBackupWindowPropertiesOutput() DropletNextBackupWindowPropertiesOutput {
-	return o
-}
-
-func (o DropletNextBackupWindowPropertiesOutput) ToDropletNextBackupWindowPropertiesOutputWithContext(ctx context.Context) DropletNextBackupWindowPropertiesOutput {
-	return o
-}
-
-// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DropletNextBackupWindowProperties) *string { return v.End }).(pulumi.StringPtrOutput)
-}
-
-// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v DropletNextBackupWindowProperties) *string { return v.Start }).(pulumi.StringPtrOutput)
-}
-
-type DropletNextBackupWindowPropertiesPtrOutput struct{ *pulumi.OutputState }
-
-func (DropletNextBackupWindowPropertiesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**DropletNextBackupWindowProperties)(nil)).Elem()
-}
-
-func (o DropletNextBackupWindowPropertiesPtrOutput) ToDropletNextBackupWindowPropertiesPtrOutput() DropletNextBackupWindowPropertiesPtrOutput {
-	return o
-}
-
-func (o DropletNextBackupWindowPropertiesPtrOutput) ToDropletNextBackupWindowPropertiesPtrOutputWithContext(ctx context.Context) DropletNextBackupWindowPropertiesPtrOutput {
-	return o
-}
-
-func (o DropletNextBackupWindowPropertiesPtrOutput) Elem() DropletNextBackupWindowPropertiesOutput {
-	return o.ApplyT(func(v *DropletNextBackupWindowProperties) DropletNextBackupWindowProperties {
-		if v != nil {
-			return *v
-		}
-		var ret DropletNextBackupWindowProperties
-		return ret
-	}).(DropletNextBackupWindowPropertiesOutput)
-}
-
-// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesPtrOutput) End() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DropletNextBackupWindowProperties) *string {
-		if v == nil {
-			return nil
-		}
-		return v.End
-	}).(pulumi.StringPtrOutput)
-}
-
-// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
-func (o DropletNextBackupWindowPropertiesPtrOutput) Start() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *DropletNextBackupWindowProperties) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Start
-	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for the API request.
@@ -1882,13 +2237,88 @@ func (o FloatingIPReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapO
 	}).(pulumi.StringMapOutput)
 }
 
+type FloatingIPsDropletNextBackupWindow struct {
+	// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+	End *string `pulumi:"end"`
+	// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+	Start *string `pulumi:"start"`
+}
+
+type FloatingIPsDropletNextBackupWindowOutput struct{ *pulumi.OutputState }
+
+func (FloatingIPsDropletNextBackupWindowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FloatingIPsDropletNextBackupWindow)(nil)).Elem()
+}
+
+func (o FloatingIPsDropletNextBackupWindowOutput) ToFloatingIPsDropletNextBackupWindowOutput() FloatingIPsDropletNextBackupWindowOutput {
+	return o
+}
+
+func (o FloatingIPsDropletNextBackupWindowOutput) ToFloatingIPsDropletNextBackupWindowOutputWithContext(ctx context.Context) FloatingIPsDropletNextBackupWindowOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o FloatingIPsDropletNextBackupWindowOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FloatingIPsDropletNextBackupWindow) *string { return v.End }).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o FloatingIPsDropletNextBackupWindowOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FloatingIPsDropletNextBackupWindow) *string { return v.Start }).(pulumi.StringPtrOutput)
+}
+
+type FloatingIPsDropletNextBackupWindowPtrOutput struct{ *pulumi.OutputState }
+
+func (FloatingIPsDropletNextBackupWindowPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FloatingIPsDropletNextBackupWindow)(nil)).Elem()
+}
+
+func (o FloatingIPsDropletNextBackupWindowPtrOutput) ToFloatingIPsDropletNextBackupWindowPtrOutput() FloatingIPsDropletNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o FloatingIPsDropletNextBackupWindowPtrOutput) ToFloatingIPsDropletNextBackupWindowPtrOutputWithContext(ctx context.Context) FloatingIPsDropletNextBackupWindowPtrOutput {
+	return o
+}
+
+func (o FloatingIPsDropletNextBackupWindowPtrOutput) Elem() FloatingIPsDropletNextBackupWindowOutput {
+	return o.ApplyT(func(v *FloatingIPsDropletNextBackupWindow) FloatingIPsDropletNextBackupWindow {
+		if v != nil {
+			return *v
+		}
+		var ret FloatingIPsDropletNextBackupWindow
+		return ret
+	}).(FloatingIPsDropletNextBackupWindowOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
+func (o FloatingIPsDropletNextBackupWindowPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FloatingIPsDropletNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
+func (o FloatingIPsDropletNextBackupWindowPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FloatingIPsDropletNextBackupWindow) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
 type FloatingIpType struct {
 	Droplet *Droplet `pulumi:"droplet"`
 	// The public IP address of the floating IP. It also serves as its identifier.
 	Ip *string `pulumi:"ip"`
 	// A boolean value indicating whether or not the floating IP has pending actions preventing new ones from being submitted.
 	Locked *bool `pulumi:"locked"`
-	// The UUID of the project to which the reserved IP currently belongs.
+	// The UUID of the project to which the reserved IP currently belongs.<br><br>Requires `project:read` scope.
 	ProjectId *string           `pulumi:"projectId"`
 	Region    *FloatingIpRegion `pulumi:"region"`
 }
@@ -1932,7 +2362,7 @@ func (o FloatingIpTypeOutput) Locked() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v FloatingIpType) *bool { return v.Locked }).(pulumi.BoolPtrOutput)
 }
 
-// The UUID of the project to which the reserved IP currently belongs.
+// The UUID of the project to which the reserved IP currently belongs.<br><br>Requires `project:read` scope.
 func (o FloatingIpTypeOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FloatingIpType) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
 }
@@ -1994,7 +2424,7 @@ func (o FloatingIpTypePtrOutput) Locked() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The UUID of the project to which the reserved IP currently belongs.
+// The UUID of the project to which the reserved IP currently belongs.<br><br>Requires `project:read` scope.
 func (o FloatingIpTypePtrOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FloatingIpType) *string {
 		if v == nil {
@@ -2040,7 +2470,7 @@ type FloatingIpRegion struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -2075,7 +2505,7 @@ func (o FloatingIpRegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v FloatingIpRegion) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o FloatingIpRegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v FloatingIpRegion) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -2139,7 +2569,7 @@ func (o FloatingIpRegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o FloatingIpRegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FloatingIpRegion) []string {
 		if v == nil {
@@ -2335,9 +2765,10 @@ type GetFloatingIPsActionPropertiesAction struct {
 	// A unique numeric ID that can be used to identify and reference an action.
 	Id *int `pulumi:"id"`
 	// The UUID of the project to which the reserved IP currently belongs.
-	ProjectId  *string           `pulumi:"projectId"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	ProjectId *string `pulumi:"projectId"`
+	Region    *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -2396,8 +2827,9 @@ func (o GetFloatingIPsActionPropertiesActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v GetFloatingIPsActionPropertiesAction) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o GetFloatingIPsActionPropertiesActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v GetFloatingIPsActionPropertiesAction) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o GetFloatingIPsActionPropertiesActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetFloatingIPsActionPropertiesAction) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -2488,13 +2920,14 @@ func (o GetFloatingIPsActionPropertiesActionPtrOutput) Region() RegionPtrOutput 
 	}).(RegionPtrOutput)
 }
 
-func (o GetFloatingIPsActionPropertiesActionPtrOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v *GetFloatingIPsActionPropertiesAction) *ActionRegionSlug {
+// A human-readable string that is used as a unique identifier for each region.
+func (o GetFloatingIPsActionPropertiesActionPtrOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetFloatingIPsActionPropertiesAction) *string {
 		if v == nil {
 			return nil
 		}
 		return v.RegionSlug
-	}).(ActionRegionSlugPtrOutput)
+	}).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -2687,299 +3120,193 @@ func (o GetFloatingIPsActionQueryParamsPtrOutput) AdditionalParams() pulumi.Stri
 	}).(pulumi.StringMapOutput)
 }
 
-type Image struct {
-	// A time value given in ISO8601 combined date and time format that represents when the image was created.
-	CreatedAt *string `pulumi:"createdAt"`
-	// An optional free-form text field to describe an image.
-	Description *string `pulumi:"description"`
-	// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-	Distribution *ImageDistribution `pulumi:"distribution"`
-	// A string containing information about errors that may occur when importing
-	//  a custom image.
-	ErrorMessage *string `pulumi:"errorMessage"`
-	// A unique number that can be used to identify and reference a specific image.
-	Id *int `pulumi:"id"`
-	// The minimum disk size in GB required for a Droplet to use this image.
-	MinDiskSize *int `pulumi:"minDiskSize"`
-	// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-	Name *string `pulumi:"name"`
-	// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-	Public *bool `pulumi:"public"`
-	// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-	Regions []ImageRegionsItem `pulumi:"regions"`
-	// The size of the image in gigabytes.
-	SizeGigabytes *float64 `pulumi:"sizeGigabytes"`
-	// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-	Slug *string `pulumi:"slug"`
-	// A status string indicating the state of a custom image. This may be `NEW`,
-	//  `available`, `pending`, `deleted`, or `retired`.
-	Status *ImageStatus `pulumi:"status"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-	Tags []string `pulumi:"tags"`
-	// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-	Type *ImageType `pulumi:"type"`
+// An object containing information about the GPU capabilities of Droplets created with this size.
+type GpuInfo struct {
+	// The number of GPUs allocated to the Droplet.
+	Count *int `pulumi:"count"`
+	// If GPU fabric networking is enabled.
+	Fabric *bool `pulumi:"fabric"`
+	// The model of the GPU.
+	Model *string                `pulumi:"model"`
+	Vram  *GpuInfoVramProperties `pulumi:"vram"`
 }
 
-type ImageOutput struct{ *pulumi.OutputState }
+// An object containing information about the GPU capabilities of Droplets created with this size.
+type GpuInfoOutput struct{ *pulumi.OutputState }
 
-func (ImageOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*Image)(nil)).Elem()
+func (GpuInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GpuInfo)(nil)).Elem()
 }
 
-func (o ImageOutput) ToImageOutput() ImageOutput {
+func (o GpuInfoOutput) ToGpuInfoOutput() GpuInfoOutput {
 	return o
 }
 
-func (o ImageOutput) ToImageOutputWithContext(ctx context.Context) ImageOutput {
+func (o GpuInfoOutput) ToGpuInfoOutputWithContext(ctx context.Context) GpuInfoOutput {
 	return o
 }
 
-// A time value given in ISO8601 combined date and time format that represents when the image was created.
-func (o ImageOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+// The number of GPUs allocated to the Droplet.
+func (o GpuInfoOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// An optional free-form text field to describe an image.
-func (o ImageOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.Description }).(pulumi.StringPtrOutput)
+// If GPU fabric networking is enabled.
+func (o GpuInfoOutput) Fabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *bool { return v.Fabric }).(pulumi.BoolPtrOutput)
 }
 
-// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-func (o ImageOutput) Distribution() ImageDistributionPtrOutput {
-	return o.ApplyT(func(v Image) *ImageDistribution { return v.Distribution }).(ImageDistributionPtrOutput)
+// The model of the GPU.
+func (o GpuInfoOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *string { return v.Model }).(pulumi.StringPtrOutput)
 }
 
-// A string containing information about errors that may occur when importing
-//
-//	a custom image.
-func (o ImageOutput) ErrorMessage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.ErrorMessage }).(pulumi.StringPtrOutput)
+func (o GpuInfoOutput) Vram() GpuInfoVramPropertiesPtrOutput {
+	return o.ApplyT(func(v GpuInfo) *GpuInfoVramProperties { return v.Vram }).(GpuInfoVramPropertiesPtrOutput)
 }
 
-// A unique number that can be used to identify and reference a specific image.
-func (o ImageOutput) Id() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v Image) *int { return v.Id }).(pulumi.IntPtrOutput)
+type GpuInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GpuInfo)(nil)).Elem()
 }
 
-// The minimum disk size in GB required for a Droplet to use this image.
-func (o ImageOutput) MinDiskSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v Image) *int { return v.MinDiskSize }).(pulumi.IntPtrOutput)
-}
-
-// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-func (o ImageOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-func (o ImageOutput) Public() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v Image) *bool { return v.Public }).(pulumi.BoolPtrOutput)
-}
-
-// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-func (o ImageOutput) Regions() ImageRegionsItemArrayOutput {
-	return o.ApplyT(func(v Image) []ImageRegionsItem { return v.Regions }).(ImageRegionsItemArrayOutput)
-}
-
-// The size of the image in gigabytes.
-func (o ImageOutput) SizeGigabytes() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v Image) *float64 { return v.SizeGigabytes }).(pulumi.Float64PtrOutput)
-}
-
-// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-func (o ImageOutput) Slug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v Image) *string { return v.Slug }).(pulumi.StringPtrOutput)
-}
-
-// A status string indicating the state of a custom image. This may be `NEW`,
-//
-//	`available`, `pending`, `deleted`, or `retired`.
-func (o ImageOutput) Status() ImageStatusPtrOutput {
-	return o.ApplyT(func(v Image) *ImageStatus { return v.Status }).(ImageStatusPtrOutput)
-}
-
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-func (o ImageOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v Image) []string { return v.Tags }).(pulumi.StringArrayOutput)
-}
-
-// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-func (o ImageOutput) Type() ImageTypePtrOutput {
-	return o.ApplyT(func(v Image) *ImageType { return v.Type }).(ImageTypePtrOutput)
-}
-
-type ImagePtrOutput struct{ *pulumi.OutputState }
-
-func (ImagePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**Image)(nil)).Elem()
-}
-
-func (o ImagePtrOutput) ToImagePtrOutput() ImagePtrOutput {
+func (o GpuInfoPtrOutput) ToGpuInfoPtrOutput() GpuInfoPtrOutput {
 	return o
 }
 
-func (o ImagePtrOutput) ToImagePtrOutputWithContext(ctx context.Context) ImagePtrOutput {
+func (o GpuInfoPtrOutput) ToGpuInfoPtrOutputWithContext(ctx context.Context) GpuInfoPtrOutput {
 	return o
 }
 
-func (o ImagePtrOutput) Elem() ImageOutput {
-	return o.ApplyT(func(v *Image) Image {
+func (o GpuInfoPtrOutput) Elem() GpuInfoOutput {
+	return o.ApplyT(func(v *GpuInfo) GpuInfo {
 		if v != nil {
 			return *v
 		}
-		var ret Image
+		var ret GpuInfo
 		return ret
-	}).(ImageOutput)
+	}).(GpuInfoOutput)
 }
 
-// A time value given in ISO8601 combined date and time format that represents when the image was created.
-func (o ImagePtrOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
+// The number of GPUs allocated to the Droplet.
+func (o GpuInfoPtrOutput) Count() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *int {
 		if v == nil {
 			return nil
 		}
-		return v.CreatedAt
-	}).(pulumi.StringPtrOutput)
-}
-
-// An optional free-form text field to describe an image.
-func (o ImagePtrOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-// The name of a custom image's distribution. Currently, the valid values are  `Arch Linux`, `CentOS`, `CoreOS`, `Debian`, `Fedora`, `Fedora Atomic`,  `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and `Unknown`.  Any other value will be accepted but ignored, and `Unknown` will be used in its place.
-func (o ImagePtrOutput) Distribution() ImageDistributionPtrOutput {
-	return o.ApplyT(func(v *Image) *ImageDistribution {
-		if v == nil {
-			return nil
-		}
-		return v.Distribution
-	}).(ImageDistributionPtrOutput)
-}
-
-// A string containing information about errors that may occur when importing
-//
-//	a custom image.
-func (o ImagePtrOutput) ErrorMessage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ErrorMessage
-	}).(pulumi.StringPtrOutput)
-}
-
-// A unique number that can be used to identify and reference a specific image.
-func (o ImagePtrOutput) Id() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Image) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Id
+		return v.Count
 	}).(pulumi.IntPtrOutput)
 }
 
-// The minimum disk size in GB required for a Droplet to use this image.
-func (o ImagePtrOutput) MinDiskSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Image) *int {
+// If GPU fabric networking is enabled.
+func (o GpuInfoPtrOutput) Fabric() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.MinDiskSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// The display name that has been given to an image.  This is what is shown in the control panel and is generally a descriptive title for the image in question.
-func (o ImagePtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// This is a boolean value that indicates whether the image in question is public or not. An image that is public is available to all accounts. A non-public image is only accessible from your account.
-func (o ImagePtrOutput) Public() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *Image) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.Public
+		return v.Fabric
 	}).(pulumi.BoolPtrOutput)
 }
 
-// This attribute is an array of the regions that the image is available in. The regions are represented by their identifying slug values.
-func (o ImagePtrOutput) Regions() ImageRegionsItemArrayOutput {
-	return o.ApplyT(func(v *Image) []ImageRegionsItem {
+// The model of the GPU.
+func (o GpuInfoPtrOutput) Model() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *string {
 		if v == nil {
 			return nil
 		}
-		return v.Regions
-	}).(ImageRegionsItemArrayOutput)
-}
-
-// The size of the image in gigabytes.
-func (o ImagePtrOutput) SizeGigabytes() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *Image) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.SizeGigabytes
-	}).(pulumi.Float64PtrOutput)
-}
-
-// A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
-func (o ImagePtrOutput) Slug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Image) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Slug
+		return v.Model
 	}).(pulumi.StringPtrOutput)
 }
 
-// A status string indicating the state of a custom image. This may be `NEW`,
-//
-//	`available`, `pending`, `deleted`, or `retired`.
-func (o ImagePtrOutput) Status() ImageStatusPtrOutput {
-	return o.ApplyT(func(v *Image) *ImageStatus {
+func (o GpuInfoPtrOutput) Vram() GpuInfoVramPropertiesPtrOutput {
+	return o.ApplyT(func(v *GpuInfo) *GpuInfoVramProperties {
 		if v == nil {
 			return nil
 		}
-		return v.Status
-	}).(ImageStatusPtrOutput)
+		return v.Vram
+	}).(GpuInfoVramPropertiesPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
-func (o ImagePtrOutput) Tags() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *Image) []string {
-		if v == nil {
-			return nil
-		}
-		return v.Tags
-	}).(pulumi.StringArrayOutput)
+type GpuInfoVramProperties struct {
+	// The amount of VRAM allocated to the GPU.
+	Amount *int `pulumi:"amount"`
+	// The unit of measure for the VRAM.
+	Unit *string `pulumi:"unit"`
 }
 
-// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
-func (o ImagePtrOutput) Type() ImageTypePtrOutput {
-	return o.ApplyT(func(v *Image) *ImageType {
+type GpuInfoVramPropertiesOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoVramPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GpuInfoVramProperties)(nil)).Elem()
+}
+
+func (o GpuInfoVramPropertiesOutput) ToGpuInfoVramPropertiesOutput() GpuInfoVramPropertiesOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesOutput) ToGpuInfoVramPropertiesOutputWithContext(ctx context.Context) GpuInfoVramPropertiesOutput {
+	return o
+}
+
+// The amount of VRAM allocated to the GPU.
+func (o GpuInfoVramPropertiesOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GpuInfoVramProperties) *int { return v.Amount }).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the VRAM.
+func (o GpuInfoVramPropertiesOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GpuInfoVramProperties) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type GpuInfoVramPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (GpuInfoVramPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GpuInfoVramProperties)(nil)).Elem()
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) ToGpuInfoVramPropertiesPtrOutput() GpuInfoVramPropertiesPtrOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) ToGpuInfoVramPropertiesPtrOutputWithContext(ctx context.Context) GpuInfoVramPropertiesPtrOutput {
+	return o
+}
+
+func (o GpuInfoVramPropertiesPtrOutput) Elem() GpuInfoVramPropertiesOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) GpuInfoVramProperties {
+		if v != nil {
+			return *v
+		}
+		var ret GpuInfoVramProperties
+		return ret
+	}).(GpuInfoVramPropertiesOutput)
+}
+
+// The amount of VRAM allocated to the GPU.
+func (o GpuInfoVramPropertiesPtrOutput) Amount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) *int {
 		if v == nil {
 			return nil
 		}
-		return v.Type
-	}).(ImageTypePtrOutput)
+		return v.Amount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of measure for the VRAM.
+func (o GpuInfoVramPropertiesPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GpuInfoVramProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
 }
 
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 type Kernel struct {
@@ -2994,7 +3321,7 @@ type Kernel struct {
 // **Note**: All Droplets created after March 2017 use internal kernels by default.
 // These Droplets will have this attribute set to `null`.
 //
-// The current [kernel](https://www.digitalocean.com/docs/droplets/how-to/kernel/)
+// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
 // for Droplets with externally managed kernels. This will initially be set to
 // the kernel of the base image when the Droplet is created.
 type KernelOutput struct{ *pulumi.OutputState }
@@ -3309,6 +3636,17 @@ type ListFloatingIPsQueryParams struct {
 	Page *int `pulumi:"page"`
 	// Number of items returned per page
 	PerPage *int `pulumi:"perPage"`
+	// Field to sort results by. Possible values are `created_at`, `updated_at`,
+	// `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+	// as `id`.
+	//
+	// Sorting by `droplet_id` orders floating IPs by the Droplet they are
+	// assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+	// lowest value, so they are returned first when `sort_direction` is `asc`
+	// and last when it is `desc`.
+	Sort *ListFloatingIPsQueryParamsSort `pulumi:"sort"`
+	// Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+	SortDirection *ListFloatingIPsQueryParamsSortDirection `pulumi:"sortDirection"`
 }
 
 // Defaults sets the appropriate defaults for ListFloatingIPsQueryParams
@@ -3347,6 +3685,17 @@ type ListFloatingIPsQueryParamsArgs struct {
 	Page pulumi.IntPtrInput `pulumi:"page"`
 	// Number of items returned per page
 	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+	// Field to sort results by. Possible values are `created_at`, `updated_at`,
+	// `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+	// as `id`.
+	//
+	// Sorting by `droplet_id` orders floating IPs by the Droplet they are
+	// assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+	// lowest value, so they are returned first when `sort_direction` is `asc`
+	// and last when it is `desc`.
+	Sort ListFloatingIPsQueryParamsSortPtrInput `pulumi:"sort"`
+	// Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+	SortDirection ListFloatingIPsQueryParamsSortDirectionPtrInput `pulumi:"sortDirection"`
 }
 
 // Defaults sets the appropriate defaults for ListFloatingIPsQueryParamsArgs
@@ -3456,6 +3805,23 @@ func (o ListFloatingIPsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ListFloatingIPsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
 }
 
+// Field to sort results by. Possible values are `created_at`, `updated_at`,
+// `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+// as `id`.
+//
+// Sorting by `droplet_id` orders floating IPs by the Droplet they are
+// assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+// lowest value, so they are returned first when `sort_direction` is `asc`
+// and last when it is `desc`.
+func (o ListFloatingIPsQueryParamsOutput) Sort() ListFloatingIPsQueryParamsSortPtrOutput {
+	return o.ApplyT(func(v ListFloatingIPsQueryParams) *ListFloatingIPsQueryParamsSort { return v.Sort }).(ListFloatingIPsQueryParamsSortPtrOutput)
+}
+
+// Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+func (o ListFloatingIPsQueryParamsOutput) SortDirection() ListFloatingIPsQueryParamsSortDirectionPtrOutput {
+	return o.ApplyT(func(v ListFloatingIPsQueryParams) *ListFloatingIPsQueryParamsSortDirection { return v.SortDirection }).(ListFloatingIPsQueryParamsSortDirectionPtrOutput)
+}
+
 type ListFloatingIPsQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
 func (ListFloatingIPsQueryParamsPtrOutput) ElementType() reflect.Type {
@@ -3508,6 +3874,33 @@ func (o ListFloatingIPsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 		}
 		return v.PerPage
 	}).(pulumi.IntPtrOutput)
+}
+
+// Field to sort results by. Possible values are `created_at`, `updated_at`,
+// `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
+// as `id`.
+//
+// Sorting by `droplet_id` orders floating IPs by the Droplet they are
+// assigned to. Unassigned floating IPs (`droplet` is null) sort as the
+// lowest value, so they are returned first when `sort_direction` is `asc`
+// and last when it is `desc`.
+func (o ListFloatingIPsQueryParamsPtrOutput) Sort() ListFloatingIPsQueryParamsSortPtrOutput {
+	return o.ApplyT(func(v *ListFloatingIPsQueryParams) *ListFloatingIPsQueryParamsSort {
+		if v == nil {
+			return nil
+		}
+		return v.Sort
+	}).(ListFloatingIPsQueryParamsSortPtrOutput)
+}
+
+// Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+func (o ListFloatingIPsQueryParamsPtrOutput) SortDirection() ListFloatingIPsQueryParamsSortDirectionPtrOutput {
+	return o.ApplyT(func(v *ListFloatingIPsQueryParams) *ListFloatingIPsQueryParamsSortDirection {
+		if v == nil {
+			return nil
+		}
+		return v.SortDirection
+	}).(ListFloatingIPsQueryParamsSortDirectionPtrOutput)
 }
 
 type MetaMeta struct {
@@ -3833,7 +4226,7 @@ type Region struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -3868,7 +4261,7 @@ func (o RegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Region) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Region) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -3932,7 +4325,7 @@ func (o RegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Region) []string {
 		if v == nil {
@@ -3959,6 +4352,10 @@ type Size struct {
 	Description string `pulumi:"description"`
 	// The amount of disk space set aside for Droplets of this size. The value is represented in gigabytes.
 	Disk int `pulumi:"disk"`
+	// An array of objects containing information about the disks available to Droplets created with this size.
+	DiskInfo []DiskInfo `pulumi:"diskInfo"`
+	// An object containing information about the GPU capabilities of Droplets created with this size.
+	GpuInfo *GpuInfo `pulumi:"gpuInfo"`
 	// The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
 	Memory int `pulumi:"memory"`
 	// This describes the price of the Droplet size as measured hourly. The value is measured in US dollars.
@@ -3971,7 +4368,7 @@ type Size struct {
 	Slug string `pulumi:"slug"`
 	// The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on the public interface. The value is given in terabytes.
 	Transfer float64 `pulumi:"transfer"`
-	// The integer of number CPUs allocated to Droplets of this size.
+	// The number of CPUs allocated to Droplets of this size.
 	Vcpus int `pulumi:"vcpus"`
 }
 
@@ -4016,6 +4413,16 @@ func (o SizeOutput) Disk() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Disk }).(pulumi.IntOutput)
 }
 
+// An array of objects containing information about the disks available to Droplets created with this size.
+func (o SizeOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v Size) []DiskInfo { return v.DiskInfo }).(DiskInfoArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o SizeOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v Size) *GpuInfo { return v.GpuInfo }).(GpuInfoPtrOutput)
+}
+
 // The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
 func (o SizeOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Memory }).(pulumi.IntOutput)
@@ -4046,7 +4453,7 @@ func (o SizeOutput) Transfer() pulumi.Float64Output {
 	return o.ApplyT(func(v Size) float64 { return v.Transfer }).(pulumi.Float64Output)
 }
 
-// The integer of number CPUs allocated to Droplets of this size.
+// The number of CPUs allocated to Droplets of this size.
 func (o SizeOutput) Vcpus() pulumi.IntOutput {
 	return o.ApplyT(func(v Size) int { return v.Vcpus }).(pulumi.IntOutput)
 }
@@ -4103,6 +4510,26 @@ func (o SizePtrOutput) Disk() pulumi.IntPtrOutput {
 		}
 		return &v.Disk
 	}).(pulumi.IntPtrOutput)
+}
+
+// An array of objects containing information about the disks available to Droplets created with this size.
+func (o SizePtrOutput) DiskInfo() DiskInfoArrayOutput {
+	return o.ApplyT(func(v *Size) []DiskInfo {
+		if v == nil {
+			return nil
+		}
+		return v.DiskInfo
+	}).(DiskInfoArrayOutput)
+}
+
+// An object containing information about the GPU capabilities of Droplets created with this size.
+func (o SizePtrOutput) GpuInfo() GpuInfoPtrOutput {
+	return o.ApplyT(func(v *Size) *GpuInfo {
+		if v == nil {
+			return nil
+		}
+		return v.GpuInfo
+	}).(GpuInfoPtrOutput)
 }
 
 // The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
@@ -4165,7 +4592,7 @@ func (o SizePtrOutput) Transfer() pulumi.Float64PtrOutput {
 	}).(pulumi.Float64PtrOutput)
 }
 
-// The integer of number CPUs allocated to Droplets of this size.
+// The number of CPUs allocated to Droplets of this size.
 func (o SizePtrOutput) Vcpus() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Size) *int {
 		if v == nil {
@@ -4181,9 +4608,10 @@ type UnassignAction struct {
 	// A unique numeric ID that can be used to identify and reference an action.
 	Id *int `pulumi:"id"`
 	// The UUID of the project to which the reserved IP currently belongs.
-	ProjectId  *string           `pulumi:"projectId"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	ProjectId *string `pulumi:"projectId"`
+	Region    *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -4242,8 +4670,9 @@ func (o UnassignActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v UnassignAction) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o UnassignActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v UnassignAction) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o UnassignActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UnassignAction) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -4334,13 +4763,14 @@ func (o UnassignActionPtrOutput) Region() RegionPtrOutput {
 	}).(RegionPtrOutput)
 }
 
-func (o UnassignActionPtrOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v *UnassignAction) *ActionRegionSlug {
+// A human-readable string that is used as a unique identifier for each region.
+func (o UnassignActionPtrOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UnassignAction) *string {
 		if v == nil {
 			return nil
 		}
 		return v.RegionSlug
-	}).(ActionRegionSlugPtrOutput)
+	}).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -4702,20 +5132,22 @@ func init() {
 	pulumi.RegisterOutputType(ActionArrayOutput{})
 	pulumi.RegisterOutputType(ActionLinkOutput{})
 	pulumi.RegisterOutputType(ActionLinkArrayOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugPtrOutput{})
 	pulumi.RegisterOutputType(AssignActionOutput{})
 	pulumi.RegisterOutputType(AssignActionPtrOutput{})
 	pulumi.RegisterOutputType(AssignCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AssignCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AssignQueryParamsOutput{})
 	pulumi.RegisterOutputType(AssignQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(DiskInfoOutput{})
+	pulumi.RegisterOutputType(DiskInfoArrayOutput{})
+	pulumi.RegisterOutputType(DiskInfoSizePropertiesOutput{})
+	pulumi.RegisterOutputType(DiskInfoSizePropertiesPtrOutput{})
 	pulumi.RegisterOutputType(DropletOutput{})
 	pulumi.RegisterOutputType(DropletPtrOutput{})
+	pulumi.RegisterOutputType(DropletImageOutput{})
+	pulumi.RegisterOutputType(DropletImagePtrOutput{})
 	pulumi.RegisterOutputType(DropletNetworksPropertiesOutput{})
 	pulumi.RegisterOutputType(DropletNetworksPropertiesPtrOutput{})
-	pulumi.RegisterOutputType(DropletNextBackupWindowPropertiesOutput{})
-	pulumi.RegisterOutputType(DropletNextBackupWindowPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(FloatingIPCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(FloatingIPCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(FloatingIPDeleteQueryParamsOutput{})
@@ -4724,6 +5156,8 @@ func init() {
 	pulumi.RegisterOutputType(FloatingIPQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(FloatingIPReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(FloatingIPReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(FloatingIPsDropletNextBackupWindowOutput{})
+	pulumi.RegisterOutputType(FloatingIPsDropletNextBackupWindowPtrOutput{})
 	pulumi.RegisterOutputType(FloatingIpTypeOutput{})
 	pulumi.RegisterOutputType(FloatingIpTypePtrOutput{})
 	pulumi.RegisterOutputType(FloatingIpTypeArrayOutput{})
@@ -4735,8 +5169,10 @@ func init() {
 	pulumi.RegisterOutputType(GetFloatingIPsActionPropertiesActionPtrOutput{})
 	pulumi.RegisterOutputType(GetFloatingIPsActionQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetFloatingIPsActionQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(ImageOutput{})
-	pulumi.RegisterOutputType(ImagePtrOutput{})
+	pulumi.RegisterOutputType(GpuInfoOutput{})
+	pulumi.RegisterOutputType(GpuInfoPtrOutput{})
+	pulumi.RegisterOutputType(GpuInfoVramPropertiesOutput{})
+	pulumi.RegisterOutputType(GpuInfoVramPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(KernelOutput{})
 	pulumi.RegisterOutputType(KernelPtrOutput{})
 	pulumi.RegisterOutputType(LinksPropertiesOutput{})

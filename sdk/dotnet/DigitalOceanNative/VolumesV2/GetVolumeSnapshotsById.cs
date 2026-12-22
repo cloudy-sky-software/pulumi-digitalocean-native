@@ -32,7 +32,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public Inputs.GetVolumeSnapshotsByIdQueryParams? QueryParams { get; set; }
 
         /// <summary>
-        /// Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+        /// The unique identifier for the snapshot.
         /// </summary>
         [Input("snapshotId", required: true)]
         public string SnapshotId { get; set; } = null!;
@@ -52,7 +52,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VolumesV2
         public Input<Inputs.GetVolumeSnapshotsByIdQueryParamsArgs>? QueryParams { get; set; }
 
         /// <summary>
-        /// Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+        /// The unique identifier for the snapshot.
         /// </summary>
         [Input("snapshotId", required: true)]
         public Input<string> SnapshotId { get; set; } = null!;

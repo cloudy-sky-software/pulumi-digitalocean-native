@@ -242,7 +242,7 @@ class Notification(dict):
         """
         The notification settings for a trigger alert.
 
-        :param Sequence[_builtins.str] email: An email to notify on an alert trigger.
+        :param Sequence[_builtins.str] email: An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
         :param Sequence['NotificationSlackItemProperties'] slack: Slack integration details.
         """
         pulumi.set(__self__, "email", email)
@@ -252,7 +252,7 @@ class Notification(dict):
     @pulumi.getter
     def email(self) -> Sequence[_builtins.str]:
         """
-        An email to notify on an alert trigger.
+        An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
         """
         return pulumi.get(self, "email")
 

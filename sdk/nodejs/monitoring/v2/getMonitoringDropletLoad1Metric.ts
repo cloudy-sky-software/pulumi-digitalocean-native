@@ -23,7 +23,7 @@ export interface GetMonitoringDropletLoad1MetricArgs {
 
 export interface GetMonitoringDropletLoad1MetricResult {
     readonly data: outputs.monitoring.v2.MetricsData;
-    readonly status: enums.monitoring.v2.MetricsStatus;
+    readonly status: enums.monitoring.v2.Metrics2Status;
 }
 export function getMonitoringDropletLoad1MetricOutput(args: GetMonitoringDropletLoad1MetricOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetMonitoringDropletLoad1MetricResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

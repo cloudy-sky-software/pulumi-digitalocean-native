@@ -27,19 +27,28 @@ class DatabasesClusterArgs:
                  num_nodes: pulumi.Input[_builtins.int],
                  region: pulumi.Input[_builtins.str],
                  size: pulumi.Input[_builtins.str],
+                 autoscale: pulumi.Input[Optional['DatabaseClusterAutoscaleArgs']] = None,
                  backup_restore: pulumi.Input[Optional['DatabaseBackupArgs']] = None,
                  connection: pulumi.Input[Optional['DatabaseClusterConnectionArgs']] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  db_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 do_settings: pulumi.Input[Optional['DatabaseClusterDoSettingsArgs']] = None,
                  maintenance_window: pulumi.Input[Optional['DatabaseClusterMaintenanceWindowArgs']] = None,
+                 metrics_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseServiceEndpointArgs']]]] = None,
                  private_connection: pulumi.Input[Optional['DatabaseClusterPrivateConnectionArgs']] = None,
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional['DatabasesClusterQueryParamsArgs']] = None,
                  rules: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallRuleArgs']]]] = None,
+                 schema_registry_connection: pulumi.Input[Optional['DatabaseClusterSchemaRegistryConnectionArgs']] = None,
                  semantic_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 standby_connection: pulumi.Input[Optional['DatabaseClusterStandbyConnectionArgs']] = None,
+                 standby_private_connection: pulumi.Input[Optional['DatabaseClusterStandbyPrivateConnectionArgs']] = None,
                  status: pulumi.Input[Optional['DatabaseClusterStatus']] = None,
+                 storage_autoscale: pulumi.Input[Optional['DatabaseClusterStorageAutoscaleArgs']] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ui_connection: pulumi.Input[Optional['DatabaseClusterUiConnectionArgs']] = None,
                  users: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseUserArgs']]]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  version_end_of_availability: pulumi.Input[Optional[_builtins.str]] = None,
@@ -47,19 +56,25 @@ class DatabasesClusterArgs:
         """
         The set of arguments for constructing a DatabasesCluster resource.
 
-        :param pulumi.Input['DatabaseClusterEngine'] engine: A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+        :param pulumi.Input['DatabaseClusterEngine'] engine: A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
         :param pulumi.Input[_builtins.str] name: A unique, human-readable name referring to a database cluster.
         :param pulumi.Input[_builtins.int] num_nodes: The number of nodes in the database cluster.
         :param pulumi.Input[_builtins.str] region: The slug identifier for the region where the database cluster is located.
         :param pulumi.Input[_builtins.str] size: The slug identifier representing the size of the nodes in the database cluster.
+        :param pulumi.Input['DatabaseClusterAutoscaleArgs'] autoscale: Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
         :param pulumi.Input[_builtins.str] created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_names: An array of strings containing the names of databases created in the database cluster.
-        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
-        :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        :param pulumi.Input[Sequence[pulumi.Input['DatabaseServiceEndpointArgs']]] metrics_endpoints: Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
+        :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
         :param pulumi.Input['DatabasesClusterQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
+        :param pulumi.Input['DatabaseClusterSchemaRegistryConnectionArgs'] schema_registry_connection: The connection details for Schema Registry.
         :param pulumi.Input[_builtins.str] semantic_version: A string representing the semantic version of the database engine in use for the cluster.
         :param pulumi.Input['DatabaseClusterStatus'] status: A string representing the current status of the database cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags that have been applied to the database cluster.
+        :param pulumi.Input['DatabaseClusterStorageAutoscaleArgs'] storage_autoscale: Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+        :param pulumi.Input[_builtins.int] storage_size_mib: Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
+        :param pulumi.Input['DatabaseClusterUiConnectionArgs'] ui_connection: The connection details for OpenSearch dashboard.
         :param pulumi.Input[_builtins.str] version: A string representing the version of the database engine in use for the cluster.
         :param pulumi.Input[_builtins.str] version_end_of_availability: A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
         :param pulumi.Input[_builtins.str] version_end_of_life: A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
@@ -69,6 +84,8 @@ class DatabasesClusterArgs:
         pulumi.set(__self__, "num_nodes", num_nodes)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "size", size)
+        if autoscale is not None:
+            pulumi.set(__self__, "autoscale", autoscale)
         if backup_restore is not None:
             pulumi.set(__self__, "backup_restore", backup_restore)
         if connection is not None:
@@ -77,8 +94,12 @@ class DatabasesClusterArgs:
             pulumi.set(__self__, "created_at", created_at)
         if db_names is not None:
             pulumi.set(__self__, "db_names", db_names)
+        if do_settings is not None:
+            pulumi.set(__self__, "do_settings", do_settings)
         if maintenance_window is not None:
             pulumi.set(__self__, "maintenance_window", maintenance_window)
+        if metrics_endpoints is not None:
+            pulumi.set(__self__, "metrics_endpoints", metrics_endpoints)
         if private_connection is not None:
             pulumi.set(__self__, "private_connection", private_connection)
         if private_network_uuid is not None:
@@ -89,12 +110,24 @@ class DatabasesClusterArgs:
             pulumi.set(__self__, "query_params", query_params)
         if rules is not None:
             pulumi.set(__self__, "rules", rules)
+        if schema_registry_connection is not None:
+            pulumi.set(__self__, "schema_registry_connection", schema_registry_connection)
         if semantic_version is not None:
             pulumi.set(__self__, "semantic_version", semantic_version)
+        if standby_connection is not None:
+            pulumi.set(__self__, "standby_connection", standby_connection)
+        if standby_private_connection is not None:
+            pulumi.set(__self__, "standby_private_connection", standby_private_connection)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if storage_autoscale is not None:
+            pulumi.set(__self__, "storage_autoscale", storage_autoscale)
+        if storage_size_mib is not None:
+            pulumi.set(__self__, "storage_size_mib", storage_size_mib)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if ui_connection is not None:
+            pulumi.set(__self__, "ui_connection", ui_connection)
         if users is not None:
             pulumi.set(__self__, "users", users)
         if version is not None:
@@ -108,7 +141,7 @@ class DatabasesClusterArgs:
     @pulumi.getter
     def engine(self) -> pulumi.Input['DatabaseClusterEngine']:
         """
-        A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+        A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
         """
         return pulumi.get(self, "engine")
 
@@ -165,6 +198,18 @@ class DatabasesClusterArgs:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter
+    def autoscale(self) -> pulumi.Input[Optional['DatabaseClusterAutoscaleArgs']]:
+        """
+        Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+        """
+        return pulumi.get(self, "autoscale")
+
+    @autoscale.setter
+    def autoscale(self, value: pulumi.Input[Optional['DatabaseClusterAutoscaleArgs']]):
+        pulumi.set(self, "autoscale", value)
+
+    @_builtins.property
     @pulumi.getter(name="backupRestore")
     def backup_restore(self) -> pulumi.Input[Optional['DatabaseBackupArgs']]:
         return pulumi.get(self, "backup_restore")
@@ -207,6 +252,15 @@ class DatabasesClusterArgs:
         pulumi.set(self, "db_names", value)
 
     @_builtins.property
+    @pulumi.getter(name="doSettings")
+    def do_settings(self) -> pulumi.Input[Optional['DatabaseClusterDoSettingsArgs']]:
+        return pulumi.get(self, "do_settings")
+
+    @do_settings.setter
+    def do_settings(self, value: pulumi.Input[Optional['DatabaseClusterDoSettingsArgs']]):
+        pulumi.set(self, "do_settings", value)
+
+    @_builtins.property
     @pulumi.getter(name="maintenanceWindow")
     def maintenance_window(self) -> pulumi.Input[Optional['DatabaseClusterMaintenanceWindowArgs']]:
         return pulumi.get(self, "maintenance_window")
@@ -214,6 +268,18 @@ class DatabasesClusterArgs:
     @maintenance_window.setter
     def maintenance_window(self, value: pulumi.Input[Optional['DatabaseClusterMaintenanceWindowArgs']]):
         pulumi.set(self, "maintenance_window", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricsEndpoints")
+    def metrics_endpoints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseServiceEndpointArgs']]]]:
+        """
+        Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        """
+        return pulumi.get(self, "metrics_endpoints")
+
+    @metrics_endpoints.setter
+    def metrics_endpoints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseServiceEndpointArgs']]]]):
+        pulumi.set(self, "metrics_endpoints", value)
 
     @_builtins.property
     @pulumi.getter(name="privateConnection")
@@ -228,7 +294,7 @@ class DatabasesClusterArgs:
     @pulumi.getter(name="privateNetworkUuid")
     def private_network_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "private_network_uuid")
 
@@ -240,7 +306,7 @@ class DatabasesClusterArgs:
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
         """
         return pulumi.get(self, "project_id")
 
@@ -270,6 +336,18 @@ class DatabasesClusterArgs:
         pulumi.set(self, "rules", value)
 
     @_builtins.property
+    @pulumi.getter(name="schemaRegistryConnection")
+    def schema_registry_connection(self) -> pulumi.Input[Optional['DatabaseClusterSchemaRegistryConnectionArgs']]:
+        """
+        The connection details for Schema Registry.
+        """
+        return pulumi.get(self, "schema_registry_connection")
+
+    @schema_registry_connection.setter
+    def schema_registry_connection(self, value: pulumi.Input[Optional['DatabaseClusterSchemaRegistryConnectionArgs']]):
+        pulumi.set(self, "schema_registry_connection", value)
+
+    @_builtins.property
     @pulumi.getter(name="semanticVersion")
     def semantic_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -280,6 +358,24 @@ class DatabasesClusterArgs:
     @semantic_version.setter
     def semantic_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "semantic_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="standbyConnection")
+    def standby_connection(self) -> pulumi.Input[Optional['DatabaseClusterStandbyConnectionArgs']]:
+        return pulumi.get(self, "standby_connection")
+
+    @standby_connection.setter
+    def standby_connection(self, value: pulumi.Input[Optional['DatabaseClusterStandbyConnectionArgs']]):
+        pulumi.set(self, "standby_connection", value)
+
+    @_builtins.property
+    @pulumi.getter(name="standbyPrivateConnection")
+    def standby_private_connection(self) -> pulumi.Input[Optional['DatabaseClusterStandbyPrivateConnectionArgs']]:
+        return pulumi.get(self, "standby_private_connection")
+
+    @standby_private_connection.setter
+    def standby_private_connection(self, value: pulumi.Input[Optional['DatabaseClusterStandbyPrivateConnectionArgs']]):
+        pulumi.set(self, "standby_private_connection", value)
 
     @_builtins.property
     @pulumi.getter
@@ -294,16 +390,52 @@ class DatabasesClusterArgs:
         pulumi.set(self, "status", value)
 
     @_builtins.property
+    @pulumi.getter(name="storageAutoscale")
+    def storage_autoscale(self) -> pulumi.Input[Optional['DatabaseClusterStorageAutoscaleArgs']]:
+        """
+        Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+        """
+        return pulumi.get(self, "storage_autoscale")
+
+    @storage_autoscale.setter
+    def storage_autoscale(self, value: pulumi.Input[Optional['DatabaseClusterStorageAutoscaleArgs']]):
+        pulumi.set(self, "storage_autoscale", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @storage_size_mib.setter
+    def storage_size_mib(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_size_mib", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        An array of tags that have been applied to the database cluster.
+        An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
     def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="uiConnection")
+    def ui_connection(self) -> pulumi.Input[Optional['DatabaseClusterUiConnectionArgs']]:
+        """
+        The connection details for OpenSearch dashboard.
+        """
+        return pulumi.get(self, "ui_connection")
+
+    @ui_connection.setter
+    def ui_connection(self, value: pulumi.Input[Optional['DatabaseClusterUiConnectionArgs']]):
+        pulumi.set(self, "ui_connection", value)
 
     @_builtins.property
     @pulumi.getter
@@ -357,12 +489,15 @@ class DatabasesCluster(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 autoscale: pulumi.Input[Optional[Union['DatabaseClusterAutoscaleArgs', 'DatabaseClusterAutoscaleArgsDict', 'outputs.DatabaseClusterAutoscale']]] = None,
                  backup_restore: pulumi.Input[Optional[Union['DatabaseBackupArgs', 'DatabaseBackupArgsDict', 'outputs.DatabaseBackup']]] = None,
                  connection: pulumi.Input[Optional[Union['DatabaseClusterConnectionArgs', 'DatabaseClusterConnectionArgsDict', 'outputs.DatabaseClusterConnection']]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  db_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 do_settings: pulumi.Input[Optional[Union['DatabaseClusterDoSettingsArgs', 'DatabaseClusterDoSettingsArgsDict', 'outputs.DatabaseClusterDoSettings']]] = None,
                  engine: pulumi.Input[Optional['DatabaseClusterEngine']] = None,
                  maintenance_window: pulumi.Input[Optional[Union['DatabaseClusterMaintenanceWindowArgs', 'DatabaseClusterMaintenanceWindowArgsDict', 'outputs.DatabaseClusterMaintenanceWindow']]] = None,
+                 metrics_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseServiceEndpointArgs', 'DatabaseServiceEndpointArgsDict', 'outputs.DatabaseServiceEndpoint']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  num_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  private_connection: pulumi.Input[Optional[Union['DatabaseClusterPrivateConnectionArgs', 'DatabaseClusterPrivateConnectionArgsDict', 'outputs.DatabaseClusterPrivateConnection']]] = None,
@@ -371,10 +506,16 @@ class DatabasesCluster(pulumi.CustomResource):
                  query_params: pulumi.Input[Optional[Union['DatabasesClusterQueryParamsArgs', 'DatabasesClusterQueryParamsArgsDict', 'outputs.DatabasesClusterQueryParams']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallRuleArgs', 'FirewallRuleArgsDict', 'outputs.FirewallRule']]]]] = None,
+                 schema_registry_connection: pulumi.Input[Optional[Union['DatabaseClusterSchemaRegistryConnectionArgs', 'DatabaseClusterSchemaRegistryConnectionArgsDict', 'outputs.DatabaseClusterSchemaRegistryConnection']]] = None,
                  semantic_version: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 standby_connection: pulumi.Input[Optional[Union['DatabaseClusterStandbyConnectionArgs', 'DatabaseClusterStandbyConnectionArgsDict', 'outputs.DatabaseClusterStandbyConnection']]] = None,
+                 standby_private_connection: pulumi.Input[Optional[Union['DatabaseClusterStandbyPrivateConnectionArgs', 'DatabaseClusterStandbyPrivateConnectionArgsDict', 'outputs.DatabaseClusterStandbyPrivateConnection']]] = None,
                  status: pulumi.Input[Optional['DatabaseClusterStatus']] = None,
+                 storage_autoscale: pulumi.Input[Optional[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']]] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ui_connection: pulumi.Input[Optional[Union['DatabaseClusterUiConnectionArgs', 'DatabaseClusterUiConnectionArgsDict', 'outputs.DatabaseClusterUiConnection']]] = None,
                  users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserArgs', 'DatabaseUserArgsDict', 'outputs.DatabaseUser']]]]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  version_end_of_availability: pulumi.Input[Optional[_builtins.str]] = None,
@@ -385,19 +526,25 @@ class DatabasesCluster(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['DatabaseClusterAutoscaleArgs', 'DatabaseClusterAutoscaleArgsDict', 'outputs.DatabaseClusterAutoscale']] autoscale: Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
         :param pulumi.Input[_builtins.str] created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] db_names: An array of strings containing the names of databases created in the database cluster.
-        :param pulumi.Input['DatabaseClusterEngine'] engine: A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+        :param pulumi.Input['DatabaseClusterEngine'] engine: A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DatabaseServiceEndpointArgs', 'DatabaseServiceEndpointArgsDict', 'outputs.DatabaseServiceEndpoint']]]] metrics_endpoints: Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
         :param pulumi.Input[_builtins.str] name: A unique, human-readable name referring to a database cluster.
         :param pulumi.Input[_builtins.int] num_nodes: The number of nodes in the database cluster.
-        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
-        :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
+        :param pulumi.Input[_builtins.str] project_id: The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
         :param pulumi.Input[Union['DatabasesClusterQueryParamsArgs', 'DatabasesClusterQueryParamsArgsDict', 'outputs.DatabasesClusterQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: The slug identifier for the region where the database cluster is located.
+        :param pulumi.Input[Union['DatabaseClusterSchemaRegistryConnectionArgs', 'DatabaseClusterSchemaRegistryConnectionArgsDict', 'outputs.DatabaseClusterSchemaRegistryConnection']] schema_registry_connection: The connection details for Schema Registry.
         :param pulumi.Input[_builtins.str] semantic_version: A string representing the semantic version of the database engine in use for the cluster.
         :param pulumi.Input[_builtins.str] size: The slug identifier representing the size of the nodes in the database cluster.
         :param pulumi.Input['DatabaseClusterStatus'] status: A string representing the current status of the database cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags that have been applied to the database cluster.
+        :param pulumi.Input[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']] storage_autoscale: Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+        :param pulumi.Input[_builtins.int] storage_size_mib: Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
+        :param pulumi.Input[Union['DatabaseClusterUiConnectionArgs', 'DatabaseClusterUiConnectionArgsDict', 'outputs.DatabaseClusterUiConnection']] ui_connection: The connection details for OpenSearch dashboard.
         :param pulumi.Input[_builtins.str] version: A string representing the version of the database engine in use for the cluster.
         :param pulumi.Input[_builtins.str] version_end_of_availability: A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
         :param pulumi.Input[_builtins.str] version_end_of_life: A timestamp referring to the date when the particular version will no longer be supported. If null, the version does not have an end of life timeline.
@@ -426,12 +573,15 @@ class DatabasesCluster(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 autoscale: pulumi.Input[Optional[Union['DatabaseClusterAutoscaleArgs', 'DatabaseClusterAutoscaleArgsDict', 'outputs.DatabaseClusterAutoscale']]] = None,
                  backup_restore: pulumi.Input[Optional[Union['DatabaseBackupArgs', 'DatabaseBackupArgsDict', 'outputs.DatabaseBackup']]] = None,
                  connection: pulumi.Input[Optional[Union['DatabaseClusterConnectionArgs', 'DatabaseClusterConnectionArgsDict', 'outputs.DatabaseClusterConnection']]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  db_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 do_settings: pulumi.Input[Optional[Union['DatabaseClusterDoSettingsArgs', 'DatabaseClusterDoSettingsArgsDict', 'outputs.DatabaseClusterDoSettings']]] = None,
                  engine: pulumi.Input[Optional['DatabaseClusterEngine']] = None,
                  maintenance_window: pulumi.Input[Optional[Union['DatabaseClusterMaintenanceWindowArgs', 'DatabaseClusterMaintenanceWindowArgsDict', 'outputs.DatabaseClusterMaintenanceWindow']]] = None,
+                 metrics_endpoints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseServiceEndpointArgs', 'DatabaseServiceEndpointArgsDict', 'outputs.DatabaseServiceEndpoint']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  num_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  private_connection: pulumi.Input[Optional[Union['DatabaseClusterPrivateConnectionArgs', 'DatabaseClusterPrivateConnectionArgsDict', 'outputs.DatabaseClusterPrivateConnection']]] = None,
@@ -440,10 +590,16 @@ class DatabasesCluster(pulumi.CustomResource):
                  query_params: pulumi.Input[Optional[Union['DatabasesClusterQueryParamsArgs', 'DatabasesClusterQueryParamsArgsDict', 'outputs.DatabasesClusterQueryParams']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallRuleArgs', 'FirewallRuleArgsDict', 'outputs.FirewallRule']]]]] = None,
+                 schema_registry_connection: pulumi.Input[Optional[Union['DatabaseClusterSchemaRegistryConnectionArgs', 'DatabaseClusterSchemaRegistryConnectionArgsDict', 'outputs.DatabaseClusterSchemaRegistryConnection']]] = None,
                  semantic_version: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 standby_connection: pulumi.Input[Optional[Union['DatabaseClusterStandbyConnectionArgs', 'DatabaseClusterStandbyConnectionArgsDict', 'outputs.DatabaseClusterStandbyConnection']]] = None,
+                 standby_private_connection: pulumi.Input[Optional[Union['DatabaseClusterStandbyPrivateConnectionArgs', 'DatabaseClusterStandbyPrivateConnectionArgsDict', 'outputs.DatabaseClusterStandbyPrivateConnection']]] = None,
                  status: pulumi.Input[Optional['DatabaseClusterStatus']] = None,
+                 storage_autoscale: pulumi.Input[Optional[Union['DatabaseClusterStorageAutoscaleArgs', 'DatabaseClusterStorageAutoscaleArgsDict', 'outputs.DatabaseClusterStorageAutoscale']]] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ui_connection: pulumi.Input[Optional[Union['DatabaseClusterUiConnectionArgs', 'DatabaseClusterUiConnectionArgsDict', 'outputs.DatabaseClusterUiConnection']]] = None,
                  users: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseUserArgs', 'DatabaseUserArgsDict', 'outputs.DatabaseUser']]]]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  version_end_of_availability: pulumi.Input[Optional[_builtins.str]] = None,
@@ -457,14 +613,17 @@ class DatabasesCluster(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = DatabasesClusterArgs.__new__(DatabasesClusterArgs)
 
+            __props__.__dict__["autoscale"] = autoscale
             __props__.__dict__["backup_restore"] = backup_restore
             __props__.__dict__["connection"] = connection
             __props__.__dict__["created_at"] = created_at
             __props__.__dict__["db_names"] = db_names
+            __props__.__dict__["do_settings"] = do_settings
             if engine is None and not opts.urn:
                 raise TypeError("Missing required property 'engine'")
             __props__.__dict__["engine"] = engine
             __props__.__dict__["maintenance_window"] = maintenance_window
+            __props__.__dict__["metrics_endpoints"] = metrics_endpoints
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
@@ -479,12 +638,18 @@ class DatabasesCluster(pulumi.CustomResource):
                 raise TypeError("Missing required property 'region'")
             __props__.__dict__["region"] = region
             __props__.__dict__["rules"] = rules
+            __props__.__dict__["schema_registry_connection"] = schema_registry_connection
             __props__.__dict__["semantic_version"] = semantic_version
             if size is None and not opts.urn:
                 raise TypeError("Missing required property 'size'")
             __props__.__dict__["size"] = size
+            __props__.__dict__["standby_connection"] = standby_connection
+            __props__.__dict__["standby_private_connection"] = standby_private_connection
             __props__.__dict__["status"] = status
+            __props__.__dict__["storage_autoscale"] = storage_autoscale
+            __props__.__dict__["storage_size_mib"] = storage_size_mib
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["ui_connection"] = ui_connection
             __props__.__dict__["users"] = users
             __props__.__dict__["version"] = version
             __props__.__dict__["version_end_of_availability"] = version_end_of_availability
@@ -512,13 +677,16 @@ class DatabasesCluster(pulumi.CustomResource):
 
         __props__ = DatabasesClusterArgs.__new__(DatabasesClusterArgs)
 
+        __props__.__dict__["autoscale"] = None
         __props__.__dict__["backup_restore"] = None
         __props__.__dict__["connection"] = None
         __props__.__dict__["created_at"] = None
         __props__.__dict__["database"] = None
         __props__.__dict__["db_names"] = None
+        __props__.__dict__["do_settings"] = None
         __props__.__dict__["engine"] = None
         __props__.__dict__["maintenance_window"] = None
+        __props__.__dict__["metrics_endpoints"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["num_nodes"] = None
         __props__.__dict__["private_connection"] = None
@@ -527,10 +695,16 @@ class DatabasesCluster(pulumi.CustomResource):
         __props__.__dict__["query_params"] = None
         __props__.__dict__["region"] = None
         __props__.__dict__["rules"] = None
+        __props__.__dict__["schema_registry_connection"] = None
         __props__.__dict__["semantic_version"] = None
         __props__.__dict__["size"] = None
+        __props__.__dict__["standby_connection"] = None
+        __props__.__dict__["standby_private_connection"] = None
         __props__.__dict__["status"] = None
+        __props__.__dict__["storage_autoscale"] = None
+        __props__.__dict__["storage_size_mib"] = None
         __props__.__dict__["tags"] = None
+        __props__.__dict__["ui_connection"] = None
         __props__.__dict__["users"] = None
         __props__.__dict__["version"] = None
         __props__.__dict__["version_end_of_availability"] = None
@@ -542,6 +716,14 @@ class DatabasesCluster(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'digitalocean-native:databases/v2:DatabasesCluster', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def autoscale(self) -> pulumi.Output[Optional['outputs.DatabaseClusterAutoscale']]:
+        """
+        Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+        """
+        return pulumi.get(self, "autoscale")
 
     @_builtins.property
     @pulumi.getter(name="backupRestore")
@@ -563,7 +745,7 @@ class DatabasesCluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> pulumi.Output['outputs.DatabaseCluster']:
+    def database(self) -> pulumi.Output['outputs.DatabaseClusterRead']:
         return pulumi.get(self, "database")
 
     @_builtins.property
@@ -575,10 +757,15 @@ class DatabasesCluster(pulumi.CustomResource):
         return pulumi.get(self, "db_names")
 
     @_builtins.property
+    @pulumi.getter(name="doSettings")
+    def do_settings(self) -> pulumi.Output[Optional['outputs.DatabaseClusterDoSettings']]:
+        return pulumi.get(self, "do_settings")
+
+    @_builtins.property
     @pulumi.getter
     def engine(self) -> pulumi.Output[Optional['DatabaseClusterEngine']]:
         """
-        A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+        A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
         """
         return pulumi.get(self, "engine")
 
@@ -586,6 +773,14 @@ class DatabasesCluster(pulumi.CustomResource):
     @pulumi.getter(name="maintenanceWindow")
     def maintenance_window(self) -> pulumi.Output[Optional['outputs.DatabaseClusterMaintenanceWindow']]:
         return pulumi.get(self, "maintenance_window")
+
+    @_builtins.property
+    @pulumi.getter(name="metricsEndpoints")
+    def metrics_endpoints(self) -> pulumi.Output[Optional[Sequence['outputs.DatabaseServiceEndpoint']]]:
+        """
+        Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        """
+        return pulumi.get(self, "metrics_endpoints")
 
     @_builtins.property
     @pulumi.getter
@@ -612,7 +807,7 @@ class DatabasesCluster(pulumi.CustomResource):
     @pulumi.getter(name="privateNetworkUuid")
     def private_network_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "private_network_uuid")
 
@@ -620,7 +815,7 @@ class DatabasesCluster(pulumi.CustomResource):
     @pulumi.getter(name="projectId")
     def project_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
         """
         return pulumi.get(self, "project_id")
 
@@ -646,6 +841,14 @@ class DatabasesCluster(pulumi.CustomResource):
         return pulumi.get(self, "rules")
 
     @_builtins.property
+    @pulumi.getter(name="schemaRegistryConnection")
+    def schema_registry_connection(self) -> pulumi.Output[Optional['outputs.DatabaseClusterSchemaRegistryConnection']]:
+        """
+        The connection details for Schema Registry.
+        """
+        return pulumi.get(self, "schema_registry_connection")
+
+    @_builtins.property
     @pulumi.getter(name="semanticVersion")
     def semantic_version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -662,6 +865,16 @@ class DatabasesCluster(pulumi.CustomResource):
         return pulumi.get(self, "size")
 
     @_builtins.property
+    @pulumi.getter(name="standbyConnection")
+    def standby_connection(self) -> pulumi.Output[Optional['outputs.DatabaseClusterStandbyConnection']]:
+        return pulumi.get(self, "standby_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyPrivateConnection")
+    def standby_private_connection(self) -> pulumi.Output[Optional['outputs.DatabaseClusterStandbyPrivateConnection']]:
+        return pulumi.get(self, "standby_private_connection")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional['DatabaseClusterStatus']]:
         """
@@ -670,12 +883,36 @@ class DatabasesCluster(pulumi.CustomResource):
         return pulumi.get(self, "status")
 
     @_builtins.property
+    @pulumi.getter(name="storageAutoscale")
+    def storage_autoscale(self) -> pulumi.Output[Optional['outputs.DatabaseClusterStorageAutoscale']]:
+        """
+        Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+        """
+        return pulumi.get(self, "storage_autoscale")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        An array of tags that have been applied to the database cluster.
+        An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="uiConnection")
+    def ui_connection(self) -> pulumi.Output[Optional['outputs.DatabaseClusterUiConnection']]:
+        """
+        The connection details for OpenSearch dashboard.
+        """
+        return pulumi.get(self, "ui_connection")
 
     @_builtins.property
     @pulumi.getter

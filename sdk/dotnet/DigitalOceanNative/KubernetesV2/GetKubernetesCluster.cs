@@ -67,10 +67,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
     [OutputType]
     public sealed class GetKubernetesClusterResult
     {
-        public readonly Outputs.Cluster? KubernetesCluster;
+        public readonly Outputs.ClusterRead? KubernetesCluster;
 
         [OutputConstructor]
-        private GetKubernetesClusterResult(Outputs.Cluster? kubernetesCluster)
+        private GetKubernetesClusterResult(Outputs.ClusterRead? kubernetesCluster)
         {
             KubernetesCluster = kubernetesCluster;
         }

@@ -53,6 +53,10 @@ export class KubernetesNodePool extends pulumi.CustomResource {
      */
     declare public readonly count: pulumi.Output<number>;
     /**
+     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+     */
+    declare public readonly gpuPartitionMode: pulumi.Output<enums.kubernetes.v2.KubernetesNodePoolGpuPartitionGpuPartitionMode | undefined>;
+    /**
      * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
     declare public readonly labels: pulumi.Output<any | undefined>;
@@ -82,7 +86,11 @@ export class KubernetesNodePool extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<string>;
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+     * A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+     */
+    declare public readonly spotReclaimedAt: pulumi.Output<string | undefined>;
+    /**
+     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
     /**
@@ -104,6 +112,7 @@ export class KubernetesNodePool extends pulumi.CustomResource {
             resourceInputs["autoScale"] = args?.autoScale;
             resourceInputs["clusterId"] = args?.clusterId;
             resourceInputs["count"] = args?.count;
+            resourceInputs["gpuPartitionMode"] = args?.gpuPartitionMode;
             resourceInputs["labels"] = args?.labels;
             resourceInputs["maxNodes"] = args?.maxNodes;
             resourceInputs["minNodes"] = args?.minNodes;
@@ -111,12 +120,14 @@ export class KubernetesNodePool extends pulumi.CustomResource {
             resourceInputs["nodes"] = args?.nodes;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["size"] = args?.size;
+            resourceInputs["spotReclaimedAt"] = args?.spotReclaimedAt;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["taints"] = args?.taints;
             resourceInputs["nodePool"] = undefined /*out*/;
         } else {
             resourceInputs["autoScale"] = undefined /*out*/;
             resourceInputs["count"] = undefined /*out*/;
+            resourceInputs["gpuPartitionMode"] = undefined /*out*/;
             resourceInputs["labels"] = undefined /*out*/;
             resourceInputs["maxNodes"] = undefined /*out*/;
             resourceInputs["minNodes"] = undefined /*out*/;
@@ -125,6 +136,7 @@ export class KubernetesNodePool extends pulumi.CustomResource {
             resourceInputs["nodes"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
+            resourceInputs["spotReclaimedAt"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["taints"] = undefined /*out*/;
         }
@@ -149,6 +161,10 @@ export interface KubernetesNodePoolArgs {
      * The number of Droplet instances in the node pool.
      */
     count?: pulumi.Input<number | undefined>;
+    /**
+     * The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+     */
+    gpuPartitionMode?: pulumi.Input<enums.kubernetes.v2.KubernetesNodePoolGpuPartitionGpuPartitionMode | undefined>;
     /**
      * An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
      */
@@ -178,7 +194,11 @@ export interface KubernetesNodePoolArgs {
      */
     size?: pulumi.Input<string | undefined>;
     /**
-     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+     * A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+     */
+    spotReclaimedAt?: pulumi.Input<string | undefined>;
+    /**
+     * An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

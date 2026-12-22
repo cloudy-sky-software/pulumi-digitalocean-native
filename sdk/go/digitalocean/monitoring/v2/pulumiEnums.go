@@ -131,6 +131,14 @@ const (
 	AlertPolicyTypeV1dbaasalertsmemoryUtilizationAlerts                     = AlertPolicyType("v1/dbaas/alerts/memory_utilization_alerts")
 	AlertPolicyTypeV1dbaasalertsdiskUtilizationAlerts                       = AlertPolicyType("v1/dbaas/alerts/disk_utilization_alerts")
 	AlertPolicyTypeV1dbaasalertscpuAlerts                                   = AlertPolicyType("v1/dbaas/alerts/cpu_alerts")
+	AlertPolicyTypeV1dropletautoscaleAlertscurrentInstances                 = AlertPolicyType("v1/droplet/autoscale_alerts/current_instances")
+	AlertPolicyTypeV1dropletautoscaleAlertstargetInstances                  = AlertPolicyType("v1/droplet/autoscale_alerts/target_instances")
+	AlertPolicyTypeV1dropletautoscaleAlertscurrentCpuUtilization            = AlertPolicyType("v1/droplet/autoscale_alerts/current_cpu_utilization")
+	AlertPolicyTypeV1dropletautoscaleAlertstargetCpuUtilization             = AlertPolicyType("v1/droplet/autoscale_alerts/target_cpu_utilization")
+	AlertPolicyTypeV1dropletautoscaleAlertscurrentMemoryUtilization         = AlertPolicyType("v1/droplet/autoscale_alerts/current_memory_utilization")
+	AlertPolicyTypeV1dropletautoscaleAlertstargetMemoryUtilization          = AlertPolicyType("v1/droplet/autoscale_alerts/target_memory_utilization")
+	AlertPolicyTypeV1dropletautoscaleAlertsscaleUp                          = AlertPolicyType("v1/droplet/autoscale_alerts/scale_up")
+	AlertPolicyTypeV1dropletautoscaleAlertsscaleDown                        = AlertPolicyType("v1/droplet/autoscale_alerts/scale_down")
 )
 
 type AlertPolicyTypeOutput struct{ *pulumi.OutputState }
@@ -473,6 +481,1438 @@ func (in *comparePtr) ToComparePtrOutputWithContext(ctx context.Context) Compare
 	return pulumi.ToOutputWithContext(ctx, in).(ComparePtrOutput)
 }
 
+// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+// cluster or `opensearch_ext` for an externally managed one.
+type DestinationOmitCredentialsType string
+
+const (
+	DestinationOmitCredentialsTypeOpensearchDbaas = DestinationOmitCredentialsType("opensearch_dbaas")
+	DestinationOmitCredentialsTypeOpensearchExt   = DestinationOmitCredentialsType("opensearch_ext")
+)
+
+type DestinationOmitCredentialsTypeOutput struct{ *pulumi.OutputState }
+
+func (DestinationOmitCredentialsTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DestinationOmitCredentialsType)(nil)).Elem()
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToDestinationOmitCredentialsTypeOutput() DestinationOmitCredentialsTypeOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToDestinationOmitCredentialsTypeOutputWithContext(ctx context.Context) DestinationOmitCredentialsTypeOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToDestinationOmitCredentialsTypePtrOutput() DestinationOmitCredentialsTypePtrOutput {
+	return o.ToDestinationOmitCredentialsTypePtrOutputWithContext(context.Background())
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToDestinationOmitCredentialsTypePtrOutputWithContext(ctx context.Context) DestinationOmitCredentialsTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DestinationOmitCredentialsType) *DestinationOmitCredentialsType {
+		return &v
+	}).(DestinationOmitCredentialsTypePtrOutput)
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DestinationOmitCredentialsType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DestinationOmitCredentialsTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DestinationOmitCredentialsType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DestinationOmitCredentialsTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DestinationOmitCredentialsTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DestinationOmitCredentialsType)(nil)).Elem()
+}
+
+func (o DestinationOmitCredentialsTypePtrOutput) ToDestinationOmitCredentialsTypePtrOutput() DestinationOmitCredentialsTypePtrOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsTypePtrOutput) ToDestinationOmitCredentialsTypePtrOutputWithContext(ctx context.Context) DestinationOmitCredentialsTypePtrOutput {
+	return o
+}
+
+func (o DestinationOmitCredentialsTypePtrOutput) Elem() DestinationOmitCredentialsTypeOutput {
+	return o.ApplyT(func(v *DestinationOmitCredentialsType) DestinationOmitCredentialsType {
+		if v != nil {
+			return *v
+		}
+		var ret DestinationOmitCredentialsType
+		return ret
+	}).(DestinationOmitCredentialsTypeOutput)
+}
+
+func (o DestinationOmitCredentialsTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DestinationOmitCredentialsTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DestinationOmitCredentialsType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate string
+
+const (
+	GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateAvg = GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("avg")
+	GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateMax = GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("max")
+	GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateMin = GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("min")
+)
+
+func (GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate(e).ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) *GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate {
+		return &v
+	}).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput) Elem() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate
+		return ret
+	}).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateInput is an input type that accepts values of the GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate enum
+// A concrete instance of `GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateAvg
+//	GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateMax
+//	GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateMin
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput
+	ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutputWithContext(context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput
+}
+
+var getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput
+	ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput
+}
+
+type getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtr string
+
+func GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtr(v string) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrInput {
+	return (*getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrType
+}
+
+func (in *getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate string
+
+const (
+	GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateAvg = GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("avg")
+	GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateMax = GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("max")
+	GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateMin = GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("min")
+)
+
+func (GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate(e).ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) *GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate {
+		return &v
+	}).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput) Elem() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate
+		return ret
+	}).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateInput is an input type that accepts values of the GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate enum
+// A concrete instance of `GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateAvg
+//	GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateMax
+//	GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateMin
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput
+	ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutputWithContext(context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput
+}
+
+var getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput
+	ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput
+}
+
+type getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtr string
+
+func GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtr(v string) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrInput {
+	return (*getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrType
+}
+
+func (in *getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsAggregate string
+
+const (
+	GetMonitoringDatabaseMysqlLoadQueryParamsAggregateAvg = GetMonitoringDatabaseMysqlLoadQueryParamsAggregate("avg")
+	GetMonitoringDatabaseMysqlLoadQueryParamsAggregateMax = GetMonitoringDatabaseMysqlLoadQueryParamsAggregate("max")
+)
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsAggregate)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return GetMonitoringDatabaseMysqlLoadQueryParamsAggregate(e).ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) *GetMonitoringDatabaseMysqlLoadQueryParamsAggregate {
+		return &v
+	}).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlLoadQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput) Elem() GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) GetMonitoringDatabaseMysqlLoadQueryParamsAggregate {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlLoadQueryParamsAggregate
+		return ret
+	}).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlLoadQueryParamsAggregate) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlLoadQueryParamsAggregateInput is an input type that accepts values of the GetMonitoringDatabaseMysqlLoadQueryParamsAggregate enum
+// A concrete instance of `GetMonitoringDatabaseMysqlLoadQueryParamsAggregateInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlLoadQueryParamsAggregateAvg
+//	GetMonitoringDatabaseMysqlLoadQueryParamsAggregateMax
+type GetMonitoringDatabaseMysqlLoadQueryParamsAggregateInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutputWithContext(context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput
+}
+
+var getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlLoadQueryParamsAggregate)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput
+}
+
+type getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtr string
+
+func GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtr(v string) GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrInput {
+	return (*getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrType
+}
+
+func (in *getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlLoadQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsMetric string
+
+const (
+	GetMonitoringDatabaseMysqlLoadQueryParamsMetricLoad1  = GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load1")
+	GetMonitoringDatabaseMysqlLoadQueryParamsMetricLoad5  = GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load5")
+	GetMonitoringDatabaseMysqlLoadQueryParamsMetricLoad15 = GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load15")
+)
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsMetric)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return GetMonitoringDatabaseMysqlLoadQueryParamsMetric(e).ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlLoadQueryParamsMetric) *GetMonitoringDatabaseMysqlLoadQueryParamsMetric {
+		return &v
+	}).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlLoadQueryParamsMetric) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlLoadQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput) Elem() GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlLoadQueryParamsMetric) GetMonitoringDatabaseMysqlLoadQueryParamsMetric {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlLoadQueryParamsMetric
+		return ret
+	}).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlLoadQueryParamsMetric) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlLoadQueryParamsMetricInput is an input type that accepts values of the GetMonitoringDatabaseMysqlLoadQueryParamsMetric enum
+// A concrete instance of `GetMonitoringDatabaseMysqlLoadQueryParamsMetricInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlLoadQueryParamsMetricLoad1
+//	GetMonitoringDatabaseMysqlLoadQueryParamsMetricLoad5
+//	GetMonitoringDatabaseMysqlLoadQueryParamsMetricLoad15
+type GetMonitoringDatabaseMysqlLoadQueryParamsMetricInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricOutputWithContext(context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput
+}
+
+var getMonitoringDatabaseMysqlLoadQueryParamsMetricPtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlLoadQueryParamsMetric)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput
+	ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput
+}
+
+type getMonitoringDatabaseMysqlLoadQueryParamsMetricPtr string
+
+func GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtr(v string) GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrInput {
+	return (*getMonitoringDatabaseMysqlLoadQueryParamsMetricPtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlLoadQueryParamsMetricPtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlLoadQueryParamsMetricPtrType
+}
+
+func (in *getMonitoringDatabaseMysqlLoadQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlLoadQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate string
+
+const (
+	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateAvg = GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("avg")
+	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateMax = GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("max")
+	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateMin = GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("min")
+)
+
+func (GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate(e).ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) *GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate {
+		return &v
+	}).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput) Elem() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate
+		return ret
+	}).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateInput is an input type that accepts values of the GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate enum
+// A concrete instance of `GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateAvg
+//	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateMax
+//	GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateMin
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput
+	ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutputWithContext(context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput
+}
+
+var getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput
+	ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput
+}
+
+type getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtr string
+
+func GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtr(v string) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrInput {
+	return (*getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrType
+}
+
+func (in *getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput() GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtr) ToGetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlOpRateQueryParamsMetric string
+
+const (
+	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricSelect = GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("select")
+	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInsert = GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("insert")
+	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricUpdate = GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("update")
+	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricDelete = GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("delete")
+)
+
+func (GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParamsMetric)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return GetMonitoringDatabaseMysqlOpRateQueryParamsMetric(e).ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) *GetMonitoringDatabaseMysqlOpRateQueryParamsMetric {
+		return &v
+	}).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlOpRateQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput) Elem() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) GetMonitoringDatabaseMysqlOpRateQueryParamsMetric {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlOpRateQueryParamsMetric
+		return ret
+	}).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlOpRateQueryParamsMetric) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInput is an input type that accepts values of the GetMonitoringDatabaseMysqlOpRateQueryParamsMetric enum
+// A concrete instance of `GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricSelect
+//	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInsert
+//	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricUpdate
+//	GetMonitoringDatabaseMysqlOpRateQueryParamsMetricDelete
+type GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput
+	ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutputWithContext(context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput
+}
+
+var getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlOpRateQueryParamsMetric)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput
+	ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput
+}
+
+type getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtr string
+
+func GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtr(v string) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrInput {
+	return (*getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrType
+}
+
+func (in *getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlOpRateQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric string
+
+const (
+	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInsert = GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("insert")
+	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricFetch  = GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("fetch")
+	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricUpdate = GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("update")
+	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricDelete = GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("delete")
+)
+
+func (GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric(e).ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) *GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric {
+		return &v
+	}).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput) Elem() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric
+		return ret
+	}).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInput is an input type that accepts values of the GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric enum
+// A concrete instance of `GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInsert
+//	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricFetch
+//	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricUpdate
+//	GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricDelete
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput
+	ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutputWithContext(context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput
+}
+
+var getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput
+	ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput
+}
+
+type getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtr string
+
+func GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtr(v string) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrInput {
+	return (*getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrType
+}
+
+func (in *getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric string
+
+const (
+	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInsert = GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("insert")
+	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricFetch  = GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("fetch")
+	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricUpdate = GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("update")
+	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricDelete = GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("delete")
+)
+
+func (GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric)(nil)).Elem()
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput {
+	return pulumi.ToOutput(e).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return e.ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric(e).ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutputWithContext(ctx).ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(ctx)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return o.ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) *GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric {
+		return &v
+	}).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric)(nil)).Elem()
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return o
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput) Elem() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput {
+	return o.ApplyT(func(v *GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric {
+		if v != nil {
+			return *v
+		}
+		var ret GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric
+		return ret
+	}).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput)
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInput is an input type that accepts values of the GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric enum
+// A concrete instance of `GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInput` can be one of the following:
+//
+//	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInsert
+//	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricFetch
+//	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricUpdate
+//	GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricDelete
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput
+	ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutputWithContext(context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput
+}
+
+var getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrType = reflect.TypeOf((**GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric)(nil)).Elem()
+
+type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrInput interface {
+	pulumi.Input
+
+	ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput
+	ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput
+}
+
+type getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtr string
+
+func GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtr(v string) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrInput {
+	return (*getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtr)(&v)
+}
+
+func (*getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtr) ElementType() reflect.Type {
+	return getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrType
+}
+
+func (in *getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput() GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return pulumi.ToOutput(in).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput)
+}
+
+func (in *getMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtr) ToGetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutputWithContext(ctx context.Context) GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput)
+}
+
 type GetMonitoringDropletBandwidthMetricQueryParamsDirection string
 
 const (
@@ -803,6 +2243,96 @@ func (in *getMonitoringDropletBandwidthMetricQueryParamsInterfacePtr) ToGetMonit
 	return pulumi.ToOutputWithContext(ctx, in).(GetMonitoringDropletBandwidthMetricQueryParamsInterfacePtrOutput)
 }
 
+type Metrics2Status string
+
+const (
+	Metrics2StatusSuccess = Metrics2Status("success")
+	Metrics2StatusError   = Metrics2Status("error")
+)
+
+type Metrics2StatusOutput struct{ *pulumi.OutputState }
+
+func (Metrics2StatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Metrics2Status)(nil)).Elem()
+}
+
+func (o Metrics2StatusOutput) ToMetrics2StatusOutput() Metrics2StatusOutput {
+	return o
+}
+
+func (o Metrics2StatusOutput) ToMetrics2StatusOutputWithContext(ctx context.Context) Metrics2StatusOutput {
+	return o
+}
+
+func (o Metrics2StatusOutput) ToMetrics2StatusPtrOutput() Metrics2StatusPtrOutput {
+	return o.ToMetrics2StatusPtrOutputWithContext(context.Background())
+}
+
+func (o Metrics2StatusOutput) ToMetrics2StatusPtrOutputWithContext(ctx context.Context) Metrics2StatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v Metrics2Status) *Metrics2Status {
+		return &v
+	}).(Metrics2StatusPtrOutput)
+}
+
+func (o Metrics2StatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o Metrics2StatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e Metrics2Status) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o Metrics2StatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o Metrics2StatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e Metrics2Status) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type Metrics2StatusPtrOutput struct{ *pulumi.OutputState }
+
+func (Metrics2StatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**Metrics2Status)(nil)).Elem()
+}
+
+func (o Metrics2StatusPtrOutput) ToMetrics2StatusPtrOutput() Metrics2StatusPtrOutput {
+	return o
+}
+
+func (o Metrics2StatusPtrOutput) ToMetrics2StatusPtrOutputWithContext(ctx context.Context) Metrics2StatusPtrOutput {
+	return o
+}
+
+func (o Metrics2StatusPtrOutput) Elem() Metrics2StatusOutput {
+	return o.ApplyT(func(v *Metrics2Status) Metrics2Status {
+		if v != nil {
+			return *v
+		}
+		var ret Metrics2Status
+		return ret
+	}).(Metrics2StatusOutput)
+}
+
+func (o Metrics2StatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o Metrics2StatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *Metrics2Status) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 type MetricsDataResultType string
 
 const (
@@ -892,88 +2422,158 @@ func (o MetricsDataResultTypePtrOutput) ToStringPtrOutputWithContext(ctx context
 	}).(pulumi.StringPtrOutput)
 }
 
-type MetricsStatus string
+type MonitoringAlertPolicyType string
 
 const (
-	MetricsStatusSuccess = MetricsStatus("success")
-	MetricsStatusError   = MetricsStatus("error")
+	MonitoringAlertPolicyTypeV1insightsdropletload1                                   = MonitoringAlertPolicyType("v1/insights/droplet/load_1")
+	MonitoringAlertPolicyTypeV1insightsdropletload5                                   = MonitoringAlertPolicyType("v1/insights/droplet/load_5")
+	MonitoringAlertPolicyTypeV1insightsdropletload15                                  = MonitoringAlertPolicyType("v1/insights/droplet/load_15")
+	MonitoringAlertPolicyTypeV1insightsdropletmemoryUtilizationPercent                = MonitoringAlertPolicyType("v1/insights/droplet/memory_utilization_percent")
+	MonitoringAlertPolicyTypeV1insightsdropletdiskUtilizationPercent                  = MonitoringAlertPolicyType("v1/insights/droplet/disk_utilization_percent")
+	MonitoringAlertPolicyTypeV1insightsdropletcpu                                     = MonitoringAlertPolicyType("v1/insights/droplet/cpu")
+	MonitoringAlertPolicyTypeV1insightsdropletdiskRead                                = MonitoringAlertPolicyType("v1/insights/droplet/disk_read")
+	MonitoringAlertPolicyTypeV1insightsdropletdiskWrite                               = MonitoringAlertPolicyType("v1/insights/droplet/disk_write")
+	MonitoringAlertPolicyTypeV1insightsdropletpublicOutboundBandwidth                 = MonitoringAlertPolicyType("v1/insights/droplet/public_outbound_bandwidth")
+	MonitoringAlertPolicyTypeV1insightsdropletpublicInboundBandwidth                  = MonitoringAlertPolicyType("v1/insights/droplet/public_inbound_bandwidth")
+	MonitoringAlertPolicyTypeV1insightsdropletprivateOutboundBandwidth                = MonitoringAlertPolicyType("v1/insights/droplet/private_outbound_bandwidth")
+	MonitoringAlertPolicyTypeV1insightsdropletprivateInboundBandwidth                 = MonitoringAlertPolicyType("v1/insights/droplet/private_inbound_bandwidth")
+	MonitoringAlertPolicyTypeV1insightslbaasavgCpuUtilizationPercent                  = MonitoringAlertPolicyType("v1/insights/lbaas/avg_cpu_utilization_percent")
+	MonitoringAlertPolicyTypeV1insightslbaasconnectionUtilizationPercent              = MonitoringAlertPolicyType("v1/insights/lbaas/connection_utilization_percent")
+	MonitoringAlertPolicyTypeV1insightslbaasdropletHealth                             = MonitoringAlertPolicyType("v1/insights/lbaas/droplet_health")
+	MonitoringAlertPolicyTypeV1insightslbaastlsConnectionsPerSecondUtilizationPercent = MonitoringAlertPolicyType("v1/insights/lbaas/tls_connections_per_second_utilization_percent")
+	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRatePercentage5xx      = MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx")
+	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRatePercentage4xx      = MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx")
+	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRateCount5xx           = MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_count_5xx")
+	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRateCount4xx           = MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_count_4xx")
+	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime               = MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time")
+	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime50p            = MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time_50p")
+	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime95p            = MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time_95p")
+	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime99p            = MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time_99p")
+	MonitoringAlertPolicyTypeV1dbaasalertsload15Alerts                                = MonitoringAlertPolicyType("v1/dbaas/alerts/load_15_alerts")
+	MonitoringAlertPolicyTypeV1dbaasalertsmemoryUtilizationAlerts                     = MonitoringAlertPolicyType("v1/dbaas/alerts/memory_utilization_alerts")
+	MonitoringAlertPolicyTypeV1dbaasalertsdiskUtilizationAlerts                       = MonitoringAlertPolicyType("v1/dbaas/alerts/disk_utilization_alerts")
+	MonitoringAlertPolicyTypeV1dbaasalertscpuAlerts                                   = MonitoringAlertPolicyType("v1/dbaas/alerts/cpu_alerts")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertscurrentInstances                 = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/current_instances")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertstargetInstances                  = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/target_instances")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertscurrentCpuUtilization            = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/current_cpu_utilization")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertstargetCpuUtilization             = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/target_cpu_utilization")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertscurrentMemoryUtilization         = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/current_memory_utilization")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertstargetMemoryUtilization          = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/target_memory_utilization")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertsscaleUp                          = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/scale_up")
+	MonitoringAlertPolicyTypeV1dropletautoscaleAlertsscaleDown                        = MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/scale_down")
 )
 
-type MetricsStatusOutput struct{ *pulumi.OutputState }
-
-func (MetricsStatusOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MetricsStatus)(nil)).Elem()
+func (MonitoringAlertPolicyType) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringAlertPolicyType)(nil)).Elem()
 }
 
-func (o MetricsStatusOutput) ToMetricsStatusOutput() MetricsStatusOutput {
+func (e MonitoringAlertPolicyType) ToMonitoringAlertPolicyTypeOutput() MonitoringAlertPolicyTypeOutput {
+	return pulumi.ToOutput(e).(MonitoringAlertPolicyTypeOutput)
+}
+
+func (e MonitoringAlertPolicyType) ToMonitoringAlertPolicyTypeOutputWithContext(ctx context.Context) MonitoringAlertPolicyTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(MonitoringAlertPolicyTypeOutput)
+}
+
+func (e MonitoringAlertPolicyType) ToMonitoringAlertPolicyTypePtrOutput() MonitoringAlertPolicyTypePtrOutput {
+	return e.ToMonitoringAlertPolicyTypePtrOutputWithContext(context.Background())
+}
+
+func (e MonitoringAlertPolicyType) ToMonitoringAlertPolicyTypePtrOutputWithContext(ctx context.Context) MonitoringAlertPolicyTypePtrOutput {
+	return MonitoringAlertPolicyType(e).ToMonitoringAlertPolicyTypeOutputWithContext(ctx).ToMonitoringAlertPolicyTypePtrOutputWithContext(ctx)
+}
+
+func (e MonitoringAlertPolicyType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e MonitoringAlertPolicyType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e MonitoringAlertPolicyType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e MonitoringAlertPolicyType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type MonitoringAlertPolicyTypeOutput struct{ *pulumi.OutputState }
+
+func (MonitoringAlertPolicyTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MonitoringAlertPolicyType)(nil)).Elem()
+}
+
+func (o MonitoringAlertPolicyTypeOutput) ToMonitoringAlertPolicyTypeOutput() MonitoringAlertPolicyTypeOutput {
 	return o
 }
 
-func (o MetricsStatusOutput) ToMetricsStatusOutputWithContext(ctx context.Context) MetricsStatusOutput {
+func (o MonitoringAlertPolicyTypeOutput) ToMonitoringAlertPolicyTypeOutputWithContext(ctx context.Context) MonitoringAlertPolicyTypeOutput {
 	return o
 }
 
-func (o MetricsStatusOutput) ToMetricsStatusPtrOutput() MetricsStatusPtrOutput {
-	return o.ToMetricsStatusPtrOutputWithContext(context.Background())
+func (o MonitoringAlertPolicyTypeOutput) ToMonitoringAlertPolicyTypePtrOutput() MonitoringAlertPolicyTypePtrOutput {
+	return o.ToMonitoringAlertPolicyTypePtrOutputWithContext(context.Background())
 }
 
-func (o MetricsStatusOutput) ToMetricsStatusPtrOutputWithContext(ctx context.Context) MetricsStatusPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MetricsStatus) *MetricsStatus {
+func (o MonitoringAlertPolicyTypeOutput) ToMonitoringAlertPolicyTypePtrOutputWithContext(ctx context.Context) MonitoringAlertPolicyTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MonitoringAlertPolicyType) *MonitoringAlertPolicyType {
 		return &v
-	}).(MetricsStatusPtrOutput)
+	}).(MonitoringAlertPolicyTypePtrOutput)
 }
 
-func (o MetricsStatusOutput) ToStringOutput() pulumi.StringOutput {
+func (o MonitoringAlertPolicyTypeOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o MetricsStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e MetricsStatus) string {
+func (o MonitoringAlertPolicyTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MonitoringAlertPolicyType) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o MetricsStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o MonitoringAlertPolicyTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o MetricsStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e MetricsStatus) *string {
+func (o MonitoringAlertPolicyTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MonitoringAlertPolicyType) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type MetricsStatusPtrOutput struct{ *pulumi.OutputState }
+type MonitoringAlertPolicyTypePtrOutput struct{ *pulumi.OutputState }
 
-func (MetricsStatusPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MetricsStatus)(nil)).Elem()
+func (MonitoringAlertPolicyTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MonitoringAlertPolicyType)(nil)).Elem()
 }
 
-func (o MetricsStatusPtrOutput) ToMetricsStatusPtrOutput() MetricsStatusPtrOutput {
+func (o MonitoringAlertPolicyTypePtrOutput) ToMonitoringAlertPolicyTypePtrOutput() MonitoringAlertPolicyTypePtrOutput {
 	return o
 }
 
-func (o MetricsStatusPtrOutput) ToMetricsStatusPtrOutputWithContext(ctx context.Context) MetricsStatusPtrOutput {
+func (o MonitoringAlertPolicyTypePtrOutput) ToMonitoringAlertPolicyTypePtrOutputWithContext(ctx context.Context) MonitoringAlertPolicyTypePtrOutput {
 	return o
 }
 
-func (o MetricsStatusPtrOutput) Elem() MetricsStatusOutput {
-	return o.ApplyT(func(v *MetricsStatus) MetricsStatus {
+func (o MonitoringAlertPolicyTypePtrOutput) Elem() MonitoringAlertPolicyTypeOutput {
+	return o.ApplyT(func(v *MonitoringAlertPolicyType) MonitoringAlertPolicyType {
 		if v != nil {
 			return *v
 		}
-		var ret MetricsStatus
+		var ret MonitoringAlertPolicyType
 		return ret
-	}).(MetricsStatusOutput)
+	}).(MonitoringAlertPolicyTypeOutput)
 }
 
-func (o MetricsStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o MonitoringAlertPolicyTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o MetricsStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MetricsStatus) *string {
+func (o MonitoringAlertPolicyTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MonitoringAlertPolicyType) *string {
 		if e == nil {
 			return nil
 		}
@@ -982,37 +2582,86 @@ func (o MetricsStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context
 	}).(pulumi.StringPtrOutput)
 }
 
+// MonitoringAlertPolicyTypeInput is an input type that accepts values of the MonitoringAlertPolicyType enum
+// A concrete instance of `MonitoringAlertPolicyTypeInput` can be one of the following:
+//
+//	MonitoringAlertPolicyTypeV1insightsdropletload1
+//	MonitoringAlertPolicyTypeV1insightsdropletload5
+//	MonitoringAlertPolicyTypeV1insightsdropletload15
+//	MonitoringAlertPolicyTypeV1insightsdropletmemoryUtilizationPercent
+//	MonitoringAlertPolicyTypeV1insightsdropletdiskUtilizationPercent
+//	MonitoringAlertPolicyTypeV1insightsdropletcpu
+//	MonitoringAlertPolicyTypeV1insightsdropletdiskRead
+//	MonitoringAlertPolicyTypeV1insightsdropletdiskWrite
+//	MonitoringAlertPolicyTypeV1insightsdropletpublicOutboundBandwidth
+//	MonitoringAlertPolicyTypeV1insightsdropletpublicInboundBandwidth
+//	MonitoringAlertPolicyTypeV1insightsdropletprivateOutboundBandwidth
+//	MonitoringAlertPolicyTypeV1insightsdropletprivateInboundBandwidth
+//	MonitoringAlertPolicyTypeV1insightslbaasavgCpuUtilizationPercent
+//	MonitoringAlertPolicyTypeV1insightslbaasconnectionUtilizationPercent
+//	MonitoringAlertPolicyTypeV1insightslbaasdropletHealth
+//	MonitoringAlertPolicyTypeV1insightslbaastlsConnectionsPerSecondUtilizationPercent
+//	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRatePercentage5xx
+//	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRatePercentage4xx
+//	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRateCount5xx
+//	MonitoringAlertPolicyTypeV1insightslbaasincreaseInHttpErrorRateCount4xx
+//	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime
+//	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime50p
+//	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime95p
+//	MonitoringAlertPolicyTypeV1insightslbaashighHttpRequestResponseTime99p
+//	MonitoringAlertPolicyTypeV1dbaasalertsload15Alerts
+//	MonitoringAlertPolicyTypeV1dbaasalertsmemoryUtilizationAlerts
+//	MonitoringAlertPolicyTypeV1dbaasalertsdiskUtilizationAlerts
+//	MonitoringAlertPolicyTypeV1dbaasalertscpuAlerts
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertscurrentInstances
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertstargetInstances
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertscurrentCpuUtilization
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertstargetCpuUtilization
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertscurrentMemoryUtilization
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertstargetMemoryUtilization
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertsscaleUp
+//	MonitoringAlertPolicyTypeV1dropletautoscaleAlertsscaleDown
+type MonitoringAlertPolicyTypeInput interface {
+	pulumi.Input
+
+	ToMonitoringAlertPolicyTypeOutput() MonitoringAlertPolicyTypeOutput
+	ToMonitoringAlertPolicyTypeOutputWithContext(context.Context) MonitoringAlertPolicyTypeOutput
+}
+
+var monitoringAlertPolicyTypePtrType = reflect.TypeOf((**MonitoringAlertPolicyType)(nil)).Elem()
+
+type MonitoringAlertPolicyTypePtrInput interface {
+	pulumi.Input
+
+	ToMonitoringAlertPolicyTypePtrOutput() MonitoringAlertPolicyTypePtrOutput
+	ToMonitoringAlertPolicyTypePtrOutputWithContext(context.Context) MonitoringAlertPolicyTypePtrOutput
+}
+
+type monitoringAlertPolicyTypePtr string
+
+func MonitoringAlertPolicyTypePtr(v string) MonitoringAlertPolicyTypePtrInput {
+	return (*monitoringAlertPolicyTypePtr)(&v)
+}
+
+func (*monitoringAlertPolicyTypePtr) ElementType() reflect.Type {
+	return monitoringAlertPolicyTypePtrType
+}
+
+func (in *monitoringAlertPolicyTypePtr) ToMonitoringAlertPolicyTypePtrOutput() MonitoringAlertPolicyTypePtrOutput {
+	return pulumi.ToOutput(in).(MonitoringAlertPolicyTypePtrOutput)
+}
+
+func (in *monitoringAlertPolicyTypePtr) ToMonitoringAlertPolicyTypePtrOutputWithContext(ctx context.Context) MonitoringAlertPolicyTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(MonitoringAlertPolicyTypePtrOutput)
+}
+
+// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+// cluster or `opensearch_ext` for an externally managed one.
 type Type string
 
 const (
-	TypeV1insightsdropletload1                                   = Type("v1/insights/droplet/load_1")
-	TypeV1insightsdropletload5                                   = Type("v1/insights/droplet/load_5")
-	TypeV1insightsdropletload15                                  = Type("v1/insights/droplet/load_15")
-	TypeV1insightsdropletmemoryUtilizationPercent                = Type("v1/insights/droplet/memory_utilization_percent")
-	TypeV1insightsdropletdiskUtilizationPercent                  = Type("v1/insights/droplet/disk_utilization_percent")
-	TypeV1insightsdropletcpu                                     = Type("v1/insights/droplet/cpu")
-	TypeV1insightsdropletdiskRead                                = Type("v1/insights/droplet/disk_read")
-	TypeV1insightsdropletdiskWrite                               = Type("v1/insights/droplet/disk_write")
-	TypeV1insightsdropletpublicOutboundBandwidth                 = Type("v1/insights/droplet/public_outbound_bandwidth")
-	TypeV1insightsdropletpublicInboundBandwidth                  = Type("v1/insights/droplet/public_inbound_bandwidth")
-	TypeV1insightsdropletprivateOutboundBandwidth                = Type("v1/insights/droplet/private_outbound_bandwidth")
-	TypeV1insightsdropletprivateInboundBandwidth                 = Type("v1/insights/droplet/private_inbound_bandwidth")
-	TypeV1insightslbaasavgCpuUtilizationPercent                  = Type("v1/insights/lbaas/avg_cpu_utilization_percent")
-	TypeV1insightslbaasconnectionUtilizationPercent              = Type("v1/insights/lbaas/connection_utilization_percent")
-	TypeV1insightslbaasdropletHealth                             = Type("v1/insights/lbaas/droplet_health")
-	TypeV1insightslbaastlsConnectionsPerSecondUtilizationPercent = Type("v1/insights/lbaas/tls_connections_per_second_utilization_percent")
-	TypeV1insightslbaasincreaseInHttpErrorRatePercentage5xx      = Type("v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx")
-	TypeV1insightslbaasincreaseInHttpErrorRatePercentage4xx      = Type("v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx")
-	TypeV1insightslbaasincreaseInHttpErrorRateCount5xx           = Type("v1/insights/lbaas/increase_in_http_error_rate_count_5xx")
-	TypeV1insightslbaasincreaseInHttpErrorRateCount4xx           = Type("v1/insights/lbaas/increase_in_http_error_rate_count_4xx")
-	TypeV1insightslbaashighHttpRequestResponseTime               = Type("v1/insights/lbaas/high_http_request_response_time")
-	TypeV1insightslbaashighHttpRequestResponseTime50p            = Type("v1/insights/lbaas/high_http_request_response_time_50p")
-	TypeV1insightslbaashighHttpRequestResponseTime95p            = Type("v1/insights/lbaas/high_http_request_response_time_95p")
-	TypeV1insightslbaashighHttpRequestResponseTime99p            = Type("v1/insights/lbaas/high_http_request_response_time_99p")
-	TypeV1dbaasalertsload15Alerts                                = Type("v1/dbaas/alerts/load_15_alerts")
-	TypeV1dbaasalertsmemoryUtilizationAlerts                     = Type("v1/dbaas/alerts/memory_utilization_alerts")
-	TypeV1dbaasalertsdiskUtilizationAlerts                       = Type("v1/dbaas/alerts/disk_utilization_alerts")
-	TypeV1dbaasalertscpuAlerts                                   = Type("v1/dbaas/alerts/cpu_alerts")
+	TypeOpensearchDbaas = Type("opensearch_dbaas")
+	TypeOpensearchExt   = Type("opensearch_ext")
 )
 
 func (Type) ElementType() reflect.Type {
@@ -1137,34 +2786,8 @@ func (o TypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.
 // TypeInput is an input type that accepts values of the Type enum
 // A concrete instance of `TypeInput` can be one of the following:
 //
-//	TypeV1insightsdropletload1
-//	TypeV1insightsdropletload5
-//	TypeV1insightsdropletload15
-//	TypeV1insightsdropletmemoryUtilizationPercent
-//	TypeV1insightsdropletdiskUtilizationPercent
-//	TypeV1insightsdropletcpu
-//	TypeV1insightsdropletdiskRead
-//	TypeV1insightsdropletdiskWrite
-//	TypeV1insightsdropletpublicOutboundBandwidth
-//	TypeV1insightsdropletpublicInboundBandwidth
-//	TypeV1insightsdropletprivateOutboundBandwidth
-//	TypeV1insightsdropletprivateInboundBandwidth
-//	TypeV1insightslbaasavgCpuUtilizationPercent
-//	TypeV1insightslbaasconnectionUtilizationPercent
-//	TypeV1insightslbaasdropletHealth
-//	TypeV1insightslbaastlsConnectionsPerSecondUtilizationPercent
-//	TypeV1insightslbaasincreaseInHttpErrorRatePercentage5xx
-//	TypeV1insightslbaasincreaseInHttpErrorRatePercentage4xx
-//	TypeV1insightslbaasincreaseInHttpErrorRateCount5xx
-//	TypeV1insightslbaasincreaseInHttpErrorRateCount4xx
-//	TypeV1insightslbaashighHttpRequestResponseTime
-//	TypeV1insightslbaashighHttpRequestResponseTime50p
-//	TypeV1insightslbaashighHttpRequestResponseTime95p
-//	TypeV1insightslbaashighHttpRequestResponseTime99p
-//	TypeV1dbaasalertsload15Alerts
-//	TypeV1dbaasalertsmemoryUtilizationAlerts
-//	TypeV1dbaasalertsdiskUtilizationAlerts
-//	TypeV1dbaasalertscpuAlerts
+//	TypeOpensearchDbaas
+//	TypeOpensearchExt
 type TypeInput interface {
 	pulumi.Input
 
@@ -1371,12 +2994,30 @@ func (in *windowPtr) ToWindowPtrOutputWithContext(ctx context.Context) WindowPtr
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CompareInput)(nil)).Elem(), Compare("GreaterThan"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ComparePtrInput)(nil)).Elem(), Compare("GreaterThan"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateInput)(nil)).Elem(), GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateInput)(nil)).Elem(), GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsAggregateInput)(nil)).Elem(), GetMonitoringDatabaseMysqlLoadQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlLoadQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsMetricInput)(nil)).Elem(), GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateInput)(nil)).Elem(), GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("avg"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParamsMetricInput)(nil)).Elem(), GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("select"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("select"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricInput)(nil)).Elem(), GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("insert"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("insert"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricInput)(nil)).Elem(), GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("insert"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrInput)(nil)).Elem(), GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("insert"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletBandwidthMetricQueryParamsDirectionInput)(nil)).Elem(), GetMonitoringDropletBandwidthMetricQueryParamsDirection("inbound"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletBandwidthMetricQueryParamsDirectionPtrInput)(nil)).Elem(), GetMonitoringDropletBandwidthMetricQueryParamsDirection("inbound"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletBandwidthMetricQueryParamsInterfaceInput)(nil)).Elem(), GetMonitoringDropletBandwidthMetricQueryParamsInterface("private"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMonitoringDropletBandwidthMetricQueryParamsInterfacePtrInput)(nil)).Elem(), GetMonitoringDropletBandwidthMetricQueryParamsInterface("private"))
-	pulumi.RegisterInputType(reflect.TypeOf((*TypeInput)(nil)).Elem(), Type("v1/insights/droplet/load_1"))
-	pulumi.RegisterInputType(reflect.TypeOf((*TypePtrInput)(nil)).Elem(), Type("v1/insights/droplet/load_1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyTypeInput)(nil)).Elem(), MonitoringAlertPolicyType("v1/insights/droplet/load_1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*MonitoringAlertPolicyTypePtrInput)(nil)).Elem(), MonitoringAlertPolicyType("v1/insights/droplet/load_1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TypeInput)(nil)).Elem(), Type("opensearch_dbaas"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TypePtrInput)(nil)).Elem(), Type("opensearch_dbaas"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WindowInput)(nil)).Elem(), Window("5m"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WindowPtrInput)(nil)).Elem(), Window("5m"))
 	pulumi.RegisterOutputType(AlertPolicyCompareOutput{})
@@ -1387,14 +3028,34 @@ func init() {
 	pulumi.RegisterOutputType(AlertPolicyWindowPtrOutput{})
 	pulumi.RegisterOutputType(CompareOutput{})
 	pulumi.RegisterOutputType(ComparePtrOutput{})
+	pulumi.RegisterOutputType(DestinationOmitCredentialsTypeOutput{})
+	pulumi.RegisterOutputType(DestinationOmitCredentialsTypePtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregateOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregatePtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregateOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregatePtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlLoadQueryParamsAggregateOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlLoadQueryParamsAggregatePtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlLoadQueryParamsMetricOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlLoadQueryParamsMetricPtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregateOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregatePtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlOpRateQueryParamsMetricPtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetricPtrOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricOutput{})
+	pulumi.RegisterOutputType(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetricPtrOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletBandwidthMetricQueryParamsDirectionOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletBandwidthMetricQueryParamsDirectionPtrOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletBandwidthMetricQueryParamsInterfaceOutput{})
 	pulumi.RegisterOutputType(GetMonitoringDropletBandwidthMetricQueryParamsInterfacePtrOutput{})
+	pulumi.RegisterOutputType(Metrics2StatusOutput{})
+	pulumi.RegisterOutputType(Metrics2StatusPtrOutput{})
 	pulumi.RegisterOutputType(MetricsDataResultTypeOutput{})
 	pulumi.RegisterOutputType(MetricsDataResultTypePtrOutput{})
-	pulumi.RegisterOutputType(MetricsStatusOutput{})
-	pulumi.RegisterOutputType(MetricsStatusPtrOutput{})
+	pulumi.RegisterOutputType(MonitoringAlertPolicyTypeOutput{})
+	pulumi.RegisterOutputType(MonitoringAlertPolicyTypePtrOutput{})
 	pulumi.RegisterOutputType(TypeOutput{})
 	pulumi.RegisterOutputType(TypePtrOutput{})
 	pulumi.RegisterOutputType(WindowOutput{})

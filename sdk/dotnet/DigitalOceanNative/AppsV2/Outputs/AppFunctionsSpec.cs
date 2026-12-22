@@ -15,7 +15,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     public sealed class AppFunctionsSpec
     {
         public readonly ImmutableArray<Outputs.AppAlertSpec> Alerts;
-        public readonly Outputs.AppsCorsPolicy? Cors;
+        public readonly Outputs.AppsBitbucketSourceSpec? Bitbucket;
+        public readonly Outputs.AppFunctionsSpecCors? Cors;
         /// <summary>
         /// A list of environment variables made available to the component.
         /// </summary>
@@ -23,13 +24,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         public readonly Outputs.AppsGitSourceSpec? Git;
         public readonly Outputs.AppsGithubSourceSpec? Github;
         public readonly Outputs.AppsGitlabSourceSpec? Gitlab;
-        public readonly Outputs.AppLogDestinationDefinition? LogDestinations;
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppLogDestinationDefinition> LogDestinations;
         /// <summary>
         /// The name. Must be unique across all components within the same app.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// A list of HTTP routes that should be routed to this component.
+        /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppRouteSpec> Routes;
         /// <summary>
@@ -41,7 +45,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         private AppFunctionsSpec(
             ImmutableArray<Outputs.AppAlertSpec> alerts,
 
-            Outputs.AppsCorsPolicy? cors,
+            Outputs.AppsBitbucketSourceSpec? bitbucket,
+
+            Outputs.AppFunctionsSpecCors? cors,
 
             ImmutableArray<Outputs.AppVariableDefinition> envs,
 
@@ -51,7 +57,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             Outputs.AppsGitlabSourceSpec? gitlab,
 
-            Outputs.AppLogDestinationDefinition? logDestinations,
+            ImmutableArray<Outputs.AppLogDestinationDefinition> logDestinations,
 
             string name,
 
@@ -60,6 +66,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
             string? sourceDir)
         {
             Alerts = alerts;
+            Bitbucket = bitbucket;
             Cors = cors;
             Envs = envs;
             Git = git;

@@ -55,13 +55,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
     [OutputType]
     public sealed class ListKubernetesClustersResult
     {
-        public readonly ImmutableArray<Outputs.Cluster> KubernetesClusters;
+        public readonly ImmutableArray<Outputs.ClusterRead> KubernetesClusters;
         public readonly Outputs.PageLinks? Links;
         public readonly Outputs.MetaMeta MetaValue;
 
         [OutputConstructor]
         private ListKubernetesClustersResult(
-            ImmutableArray<Outputs.Cluster> kubernetesClusters,
+            ImmutableArray<Outputs.ClusterRead> kubernetesClusters,
 
             Outputs.PageLinks? links,
 

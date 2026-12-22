@@ -35,7 +35,7 @@ class AttachArgs:
         :param pulumi.Input['VolumeActionCreateBaseType'] type: The volume action to initiate.
         :param pulumi.Input['AttachQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input['VolumeActionCreateBaseRegion'] region: The slug identifier for the region where the resource will initially be  available.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] volume_id: The ID of the block storage volume.
         """
         pulumi.set(__self__, "droplet_id", droplet_id)
@@ -101,7 +101,7 @@ class AttachArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -143,7 +143,7 @@ class Attach(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] droplet_id: The unique identifier for the Droplet the volume will be attached or detached from.
         :param pulumi.Input[Union['AttachQueryParamsArgs', 'AttachQueryParamsArgsDict', 'outputs.AttachQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input['VolumeActionCreateBaseRegion'] region: The slug identifier for the region where the resource will initially be  available.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param pulumi.Input['VolumeActionCreateBaseType'] type: The volume action to initiate.
         :param pulumi.Input[_builtins.str] volume_id: The ID of the block storage volume.
         """
@@ -266,7 +266,7 @@ class Attach(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 

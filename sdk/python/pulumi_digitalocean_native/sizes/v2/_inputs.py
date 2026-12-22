@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from ... import _utilities
+from ._enums import *
 
 __all__ = [
     'ListSizesQueryParams',
@@ -27,6 +28,34 @@ class ListSizesQueryParamsDict(TypedDict):
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
+    cpu_maximum: NotRequired[_builtins.int]
+    """
+    Filter sizes with an inclusive maximum CPU count
+    """
+    cpu_minimum: NotRequired[_builtins.int]
+    """
+    Filter sizes with an inclusive minimum CPU count
+    """
+    gpu_fabric: NotRequired[_builtins.bool]
+    """
+    Filter sizes to those with a given GPU fabric setting
+    """
+    gpu_maximum: NotRequired[_builtins.int]
+    """
+    Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+    """
+    gpu_minimum: NotRequired[_builtins.int]
+    """
+    Filter sizes with an inclusive minimum GPU count
+    """
+    memory_maximum: NotRequired[_builtins.int]
+    """
+    Filter sizes with an inclusive maximum memory amount (in megabytes)
+    """
+    memory_minimum: NotRequired[_builtins.int]
+    """
+    Filter sizes with an inclusive minimum memory amount (in megabytes)
+    """
     page: NotRequired[_builtins.int]
     """
     Which 'page' of paginated results to return.
@@ -35,22 +64,74 @@ class ListSizesQueryParamsDict(TypedDict):
     """
     Number of items returned per page
     """
+    price_hourly_maximum: NotRequired[_builtins.str]
+    """
+    Filter sizes with an inclusive maximum hourly price (in USD)
+    """
+    price_hourly_minimum: NotRequired[_builtins.str]
+    """
+    Filter sizes with an inclusive minimum hourly price (in USD)
+    """
+    price_monthly_maximum: NotRequired[_builtins.str]
+    """
+    Filter sizes with an inclusive maximum monthly price (in USD)
+    """
+    price_monthly_minimum: NotRequired[_builtins.str]
+    """
+    Filter sizes with an inclusive minimum monthly price (in USD)
+    """
 
 @pulumi.input_type
 class ListSizesQueryParams:
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 cpu_maximum: Optional[_builtins.int] = None,
+                 cpu_minimum: Optional[_builtins.int] = None,
+                 gpu_fabric: Optional[_builtins.bool] = None,
+                 gpu_maximum: Optional[_builtins.int] = None,
+                 gpu_minimum: Optional[_builtins.int] = None,
+                 memory_maximum: Optional[_builtins.int] = None,
+                 memory_minimum: Optional[_builtins.int] = None,
                  page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 per_page: Optional[_builtins.int] = None,
+                 price_hourly_maximum: Optional[_builtins.str] = None,
+                 price_hourly_minimum: Optional[_builtins.str] = None,
+                 price_monthly_maximum: Optional[_builtins.str] = None,
+                 price_monthly_minimum: Optional[_builtins.str] = None):
         """
         Query params for the API request.
 
         :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.int cpu_maximum: Filter sizes with an inclusive maximum CPU count
+        :param _builtins.int cpu_minimum: Filter sizes with an inclusive minimum CPU count
+        :param _builtins.bool gpu_fabric: Filter sizes to those with a given GPU fabric setting
+        :param _builtins.int gpu_maximum: Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+        :param _builtins.int gpu_minimum: Filter sizes with an inclusive minimum GPU count
+        :param _builtins.int memory_maximum: Filter sizes with an inclusive maximum memory amount (in megabytes)
+        :param _builtins.int memory_minimum: Filter sizes with an inclusive minimum memory amount (in megabytes)
         :param _builtins.int page: Which 'page' of paginated results to return.
         :param _builtins.int per_page: Number of items returned per page
+        :param _builtins.str price_hourly_maximum: Filter sizes with an inclusive maximum hourly price (in USD)
+        :param _builtins.str price_hourly_minimum: Filter sizes with an inclusive minimum hourly price (in USD)
+        :param _builtins.str price_monthly_maximum: Filter sizes with an inclusive maximum monthly price (in USD)
+        :param _builtins.str price_monthly_minimum: Filter sizes with an inclusive minimum monthly price (in USD)
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
+        if cpu_maximum is not None:
+            pulumi.set(__self__, "cpu_maximum", cpu_maximum)
+        if cpu_minimum is not None:
+            pulumi.set(__self__, "cpu_minimum", cpu_minimum)
+        if gpu_fabric is not None:
+            pulumi.set(__self__, "gpu_fabric", gpu_fabric)
+        if gpu_maximum is not None:
+            pulumi.set(__self__, "gpu_maximum", gpu_maximum)
+        if gpu_minimum is not None:
+            pulumi.set(__self__, "gpu_minimum", gpu_minimum)
+        if memory_maximum is not None:
+            pulumi.set(__self__, "memory_maximum", memory_maximum)
+        if memory_minimum is not None:
+            pulumi.set(__self__, "memory_minimum", memory_minimum)
         if page is None:
             page = 1
         if page is not None:
@@ -59,6 +140,14 @@ class ListSizesQueryParams:
             per_page = 20
         if per_page is not None:
             pulumi.set(__self__, "per_page", per_page)
+        if price_hourly_maximum is not None:
+            pulumi.set(__self__, "price_hourly_maximum", price_hourly_maximum)
+        if price_hourly_minimum is not None:
+            pulumi.set(__self__, "price_hourly_minimum", price_hourly_minimum)
+        if price_monthly_maximum is not None:
+            pulumi.set(__self__, "price_monthly_maximum", price_monthly_maximum)
+        if price_monthly_minimum is not None:
+            pulumi.set(__self__, "price_monthly_minimum", price_monthly_minimum)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
@@ -71,6 +160,90 @@ class ListSizesQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuMaximum")
+    def cpu_maximum(self) -> Optional[_builtins.int]:
+        """
+        Filter sizes with an inclusive maximum CPU count
+        """
+        return pulumi.get(self, "cpu_maximum")
+
+    @cpu_maximum.setter
+    def cpu_maximum(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "cpu_maximum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuMinimum")
+    def cpu_minimum(self) -> Optional[_builtins.int]:
+        """
+        Filter sizes with an inclusive minimum CPU count
+        """
+        return pulumi.get(self, "cpu_minimum")
+
+    @cpu_minimum.setter
+    def cpu_minimum(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "cpu_minimum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuFabric")
+    def gpu_fabric(self) -> Optional[_builtins.bool]:
+        """
+        Filter sizes to those with a given GPU fabric setting
+        """
+        return pulumi.get(self, "gpu_fabric")
+
+    @gpu_fabric.setter
+    def gpu_fabric(self, value: Optional[_builtins.bool]):
+        pulumi.set(self, "gpu_fabric", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuMaximum")
+    def gpu_maximum(self) -> Optional[_builtins.int]:
+        """
+        Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+        """
+        return pulumi.get(self, "gpu_maximum")
+
+    @gpu_maximum.setter
+    def gpu_maximum(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "gpu_maximum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuMinimum")
+    def gpu_minimum(self) -> Optional[_builtins.int]:
+        """
+        Filter sizes with an inclusive minimum GPU count
+        """
+        return pulumi.get(self, "gpu_minimum")
+
+    @gpu_minimum.setter
+    def gpu_minimum(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "gpu_minimum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryMaximum")
+    def memory_maximum(self) -> Optional[_builtins.int]:
+        """
+        Filter sizes with an inclusive maximum memory amount (in megabytes)
+        """
+        return pulumi.get(self, "memory_maximum")
+
+    @memory_maximum.setter
+    def memory_maximum(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "memory_maximum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryMinimum")
+    def memory_minimum(self) -> Optional[_builtins.int]:
+        """
+        Filter sizes with an inclusive minimum memory amount (in megabytes)
+        """
+        return pulumi.get(self, "memory_minimum")
+
+    @memory_minimum.setter
+    def memory_minimum(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "memory_minimum", value)
 
     @_builtins.property
     @pulumi.getter
@@ -95,5 +268,53 @@ class ListSizesQueryParams:
     @per_page.setter
     def per_page(self, value: Optional[_builtins.int]):
         pulumi.set(self, "per_page", value)
+
+    @_builtins.property
+    @pulumi.getter(name="priceHourlyMaximum")
+    def price_hourly_maximum(self) -> Optional[_builtins.str]:
+        """
+        Filter sizes with an inclusive maximum hourly price (in USD)
+        """
+        return pulumi.get(self, "price_hourly_maximum")
+
+    @price_hourly_maximum.setter
+    def price_hourly_maximum(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "price_hourly_maximum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="priceHourlyMinimum")
+    def price_hourly_minimum(self) -> Optional[_builtins.str]:
+        """
+        Filter sizes with an inclusive minimum hourly price (in USD)
+        """
+        return pulumi.get(self, "price_hourly_minimum")
+
+    @price_hourly_minimum.setter
+    def price_hourly_minimum(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "price_hourly_minimum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="priceMonthlyMaximum")
+    def price_monthly_maximum(self) -> Optional[_builtins.str]:
+        """
+        Filter sizes with an inclusive maximum monthly price (in USD)
+        """
+        return pulumi.get(self, "price_monthly_maximum")
+
+    @price_monthly_maximum.setter
+    def price_monthly_maximum(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "price_monthly_maximum", value)
+
+    @_builtins.property
+    @pulumi.getter(name="priceMonthlyMinimum")
+    def price_monthly_minimum(self) -> Optional[_builtins.str]:
+        """
+        Filter sizes with an inclusive minimum monthly price (in USD)
+        """
+        return pulumi.get(self, "price_monthly_minimum")
+
+    @price_monthly_minimum.setter
+    def price_monthly_minimum(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "price_monthly_minimum", value)
 
 

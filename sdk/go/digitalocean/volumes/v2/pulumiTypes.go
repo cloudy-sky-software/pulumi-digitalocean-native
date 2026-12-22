@@ -13,47 +13,6 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
-type ActionRegionSlug struct {
-}
-
-type ActionRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutput() ActionRegionSlugOutput {
-	return o
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutputWithContext(ctx context.Context) ActionRegionSlugOutput {
-	return o
-}
-
-type ActionRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutput() ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutputWithContext(ctx context.Context) ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) Elem() ActionRegionSlugOutput {
-	return o.ApplyT(func(v *ActionRegionSlug) ActionRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret ActionRegionSlug
-		return ret
-	}).(ActionRegionSlugOutput)
-}
-
 // Query params for the API request.
 type AttachCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -2451,7 +2410,7 @@ type Region struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -2486,7 +2445,7 @@ func (o RegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Region) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Region) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -2550,7 +2509,7 @@ func (o RegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Region) []string {
 		if v == nil {
@@ -2954,7 +2913,7 @@ type Snapshots struct {
 	ResourceType SnapshotsPropertiesResourceType `pulumi:"resourceType"`
 	// The billable size of the snapshot in gigabytes.
 	SizeGigabytes float64 `pulumi:"sizeGigabytes"`
-	// An array of Tags the snapshot has been tagged with.
+	// An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -3007,7 +2966,7 @@ func (o SnapshotsOutput) SizeGigabytes() pulumi.Float64Output {
 	return o.ApplyT(func(v Snapshots) float64 { return v.SizeGigabytes }).(pulumi.Float64Output)
 }
 
-// An array of Tags the snapshot has been tagged with.
+// An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
 func (o SnapshotsOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Snapshots) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -3106,7 +3065,7 @@ func (o SnapshotsPtrOutput) SizeGigabytes() pulumi.Float64PtrOutput {
 	}).(pulumi.Float64PtrOutput)
 }
 
-// An array of Tags the snapshot has been tagged with.
+// An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
 func (o SnapshotsPtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Snapshots) []string {
 		if v == nil {
@@ -3140,9 +3099,10 @@ type VolumeAction struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
-	Id         *int              `pulumi:"id"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	Id     *int    `pulumi:"id"`
+	Region *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -3196,8 +3156,9 @@ func (o VolumeActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v VolumeAction) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o VolumeActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v VolumeAction) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o VolumeActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeAction) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -3278,13 +3239,14 @@ func (o VolumeActionPtrOutput) Region() RegionPtrOutput {
 	}).(RegionPtrOutput)
 }
 
-func (o VolumeActionPtrOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v *VolumeAction) *ActionRegionSlug {
+// A human-readable string that is used as a unique identifier for each region.
+func (o VolumeActionPtrOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeAction) *string {
 		if v == nil {
 			return nil
 		}
 		return v.RegionSlug
-	}).(ActionRegionSlugPtrOutput)
+	}).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -3375,7 +3337,7 @@ type VolumeFull struct {
 	Region *VolumeFullPropertiesRegion `pulumi:"region"`
 	// The size of the block storage volume in GiB (1024^3). This field does not apply  when creating a volume from a snapshot.
 	SizeGigabytes *int `pulumi:"sizeGigabytes"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings applied to the resource. <br><br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -3437,7 +3399,7 @@ func (o VolumeFullOutput) SizeGigabytes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v VolumeFull) *int { return v.SizeGigabytes }).(pulumi.IntPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings applied to the resource. <br><br>Requires `tag:read` scope.
 func (o VolumeFullOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v VolumeFull) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -3555,7 +3517,7 @@ func (o VolumeFullPtrOutput) SizeGigabytes() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings applied to the resource. <br><br>Requires `tag:read` scope.
 func (o VolumeFullPtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *VolumeFull) []string {
 		if v == nil {
@@ -3592,7 +3554,7 @@ type VolumeFullPropertiesRegion struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -3627,7 +3589,7 @@ func (o VolumeFullPropertiesRegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v VolumeFullPropertiesRegion) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o VolumeFullPropertiesRegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v VolumeFullPropertiesRegion) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -3691,7 +3653,7 @@ func (o VolumeFullPropertiesRegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o VolumeFullPropertiesRegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *VolumeFullPropertiesRegion) []string {
 		if v == nil {
@@ -4308,8 +4270,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*XfsCreateQueryParamsPtrInput)(nil)).Elem(), XfsCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*XfsQueryParamsInput)(nil)).Elem(), XfsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*XfsQueryParamsPtrInput)(nil)).Elem(), XfsQueryParamsArgs{})
-	pulumi.RegisterOutputType(ActionRegionSlugOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugPtrOutput{})
 	pulumi.RegisterOutputType(AttachCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AttachCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AttachQueryParamsOutput{})

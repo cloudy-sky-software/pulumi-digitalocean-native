@@ -18,11 +18,17 @@ from ._enums import *
 
 __all__ = [
     'Action',
-    'ActionRegionSlug',
     'ConvertCreateQueryParams',
     'ConvertQueryParams',
-    'ConvertRegionSlug',
     'Image',
+    'ImagesAccountTransferAcceptCreateQueryParams',
+    'ImagesAccountTransferAcceptQueryParams',
+    'ImagesAccountTransferCancelCreateQueryParams',
+    'ImagesAccountTransferCancelQueryParams',
+    'ImagesAccountTransferCreateQueryParams',
+    'ImagesAccountTransferDeclineCreateQueryParams',
+    'ImagesAccountTransferDeclineQueryParams',
+    'ImagesAccountTransferQueryParams',
     'ImagesCustomCreateQueryParams',
     'ImagesCustomQueryParams',
     'MetaMeta',
@@ -31,7 +37,6 @@ __all__ = [
     'Region',
     'TransferCreateQueryParams',
     'TransferQueryParams',
-    'TransferRegionSlug',
 ]
 
 @pulumi.output_type
@@ -40,7 +45,7 @@ class Action(dict):
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
                  region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
+                 region_slug: Optional[_builtins.str] = None,
                  resource_id: Optional[_builtins.int] = None,
                  resource_type: Optional[_builtins.str] = None,
                  started_at: Optional[_builtins.str] = None,
@@ -49,6 +54,7 @@ class Action(dict):
         """
         :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
         :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
         :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
         :param _builtins.str resource_type: The type of resource that the action is associated with.
         :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
@@ -99,7 +105,10 @@ class Action(dict):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property
@@ -141,12 +150,6 @@ class Action(dict):
         This is the type of action that the object represents. For example, this could be "transfer" to represent the state of an image transfer action.
         """
         return pulumi.get(self, "type")
-
-
-@pulumi.output_type
-class ActionRegionSlug(dict):
-    def __init__(__self__):
-        pass
 
 
 @pulumi.output_type
@@ -215,12 +218,6 @@ class ConvertQueryParams(dict):
 
 
 @pulumi.output_type
-class ConvertRegionSlug(dict):
-    def __init__(__self__):
-        pass
-
-
-@pulumi.output_type
 class Image(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -275,7 +272,7 @@ class Image(dict):
         :param _builtins.str slug: A uniquely identifying string that is associated with each of the DigitalOcean-provided public images. These can be used to reference a public image as an alternative to the numeric id.
         :param 'ImageStatus' status: A status string indicating the state of a custom image. This may be `NEW`,
                 `available`, `pending`, `deleted`, or `retired`.
-        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         :param 'ImageType' type: Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
         """
         if created_at is not None:
@@ -409,7 +406,7 @@ class Image(dict):
     @pulumi.getter
     def tags(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -420,6 +417,266 @@ class Image(dict):
         Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class ImagesAccountTransferAcceptCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ImagesAccountTransferAcceptCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ImagesAccountTransferAcceptCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ImagesAccountTransferAcceptCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class ImagesAccountTransferAcceptQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.ImagesAccountTransferAcceptCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'ImagesAccountTransferAcceptCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.ImagesAccountTransferAcceptCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class ImagesAccountTransferCancelCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ImagesAccountTransferCancelCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ImagesAccountTransferCancelCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ImagesAccountTransferCancelCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class ImagesAccountTransferCancelQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.ImagesAccountTransferCancelCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'ImagesAccountTransferCancelCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.ImagesAccountTransferCancelCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class ImagesAccountTransferCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ImagesAccountTransferCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ImagesAccountTransferCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ImagesAccountTransferCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class ImagesAccountTransferDeclineCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ImagesAccountTransferDeclineCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ImagesAccountTransferDeclineCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ImagesAccountTransferDeclineCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class ImagesAccountTransferDeclineQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.ImagesAccountTransferDeclineCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'ImagesAccountTransferDeclineCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.ImagesAccountTransferDeclineCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class ImagesAccountTransferQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.ImagesAccountTransferCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'ImagesAccountTransferCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.ImagesAccountTransferCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
 
 
 @pulumi.output_type
@@ -568,7 +825,7 @@ class Region(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -605,7 +862,7 @@ class Region(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 
@@ -681,11 +938,5 @@ class TransferQueryParams(dict):
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
-
-
-@pulumi.output_type
-class TransferRegionSlug(dict):
-    def __init__(__self__):
-        pass
 
 

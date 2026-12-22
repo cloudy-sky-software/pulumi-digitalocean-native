@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VpcsV2.Outputs
         /// </summary>
         public readonly Outputs.VpcDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.VpcPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.VpcReadQueryParams? Read;
@@ -40,12 +44,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VpcsV2.Outputs
 
             Outputs.VpcDeleteQueryParams? delete,
 
+            Outputs.VpcPutQueryParams? put,
+
             Outputs.VpcReadQueryParams? read,
 
             Outputs.VpcUpdateQueryParams? update)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
             Update = update;
         }

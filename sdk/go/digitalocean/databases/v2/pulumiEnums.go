@@ -10,14 +10,195 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+// The compatibility level of the schema registry.
+type CompatibilityLevel string
+
+const (
+	CompatibilityLevelNone               = CompatibilityLevel("NONE")
+	CompatibilityLevelBackward           = CompatibilityLevel("BACKWARD")
+	CompatibilityLevelBackwardTransitive = CompatibilityLevel("BACKWARD_TRANSITIVE")
+	CompatibilityLevelForward            = CompatibilityLevel("FORWARD")
+	CompatibilityLevelForwardTransitive  = CompatibilityLevel("FORWARD_TRANSITIVE")
+	CompatibilityLevelFull               = CompatibilityLevel("FULL")
+	CompatibilityLevelFullTransitive     = CompatibilityLevel("FULL_TRANSITIVE")
+)
+
+func (CompatibilityLevel) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompatibilityLevel)(nil)).Elem()
+}
+
+func (e CompatibilityLevel) ToCompatibilityLevelOutput() CompatibilityLevelOutput {
+	return pulumi.ToOutput(e).(CompatibilityLevelOutput)
+}
+
+func (e CompatibilityLevel) ToCompatibilityLevelOutputWithContext(ctx context.Context) CompatibilityLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(CompatibilityLevelOutput)
+}
+
+func (e CompatibilityLevel) ToCompatibilityLevelPtrOutput() CompatibilityLevelPtrOutput {
+	return e.ToCompatibilityLevelPtrOutputWithContext(context.Background())
+}
+
+func (e CompatibilityLevel) ToCompatibilityLevelPtrOutputWithContext(ctx context.Context) CompatibilityLevelPtrOutput {
+	return CompatibilityLevel(e).ToCompatibilityLevelOutputWithContext(ctx).ToCompatibilityLevelPtrOutputWithContext(ctx)
+}
+
+func (e CompatibilityLevel) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e CompatibilityLevel) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e CompatibilityLevel) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e CompatibilityLevel) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type CompatibilityLevelOutput struct{ *pulumi.OutputState }
+
+func (CompatibilityLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompatibilityLevel)(nil)).Elem()
+}
+
+func (o CompatibilityLevelOutput) ToCompatibilityLevelOutput() CompatibilityLevelOutput {
+	return o
+}
+
+func (o CompatibilityLevelOutput) ToCompatibilityLevelOutputWithContext(ctx context.Context) CompatibilityLevelOutput {
+	return o
+}
+
+func (o CompatibilityLevelOutput) ToCompatibilityLevelPtrOutput() CompatibilityLevelPtrOutput {
+	return o.ToCompatibilityLevelPtrOutputWithContext(context.Background())
+}
+
+func (o CompatibilityLevelOutput) ToCompatibilityLevelPtrOutputWithContext(ctx context.Context) CompatibilityLevelPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompatibilityLevel) *CompatibilityLevel {
+		return &v
+	}).(CompatibilityLevelPtrOutput)
+}
+
+func (o CompatibilityLevelOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o CompatibilityLevelOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e CompatibilityLevel) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o CompatibilityLevelOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o CompatibilityLevelOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e CompatibilityLevel) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type CompatibilityLevelPtrOutput struct{ *pulumi.OutputState }
+
+func (CompatibilityLevelPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompatibilityLevel)(nil)).Elem()
+}
+
+func (o CompatibilityLevelPtrOutput) ToCompatibilityLevelPtrOutput() CompatibilityLevelPtrOutput {
+	return o
+}
+
+func (o CompatibilityLevelPtrOutput) ToCompatibilityLevelPtrOutputWithContext(ctx context.Context) CompatibilityLevelPtrOutput {
+	return o
+}
+
+func (o CompatibilityLevelPtrOutput) Elem() CompatibilityLevelOutput {
+	return o.ApplyT(func(v *CompatibilityLevel) CompatibilityLevel {
+		if v != nil {
+			return *v
+		}
+		var ret CompatibilityLevel
+		return ret
+	}).(CompatibilityLevelOutput)
+}
+
+func (o CompatibilityLevelPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o CompatibilityLevelPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *CompatibilityLevel) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// CompatibilityLevelInput is an input type that accepts values of the CompatibilityLevel enum
+// A concrete instance of `CompatibilityLevelInput` can be one of the following:
+//
+//	CompatibilityLevelNone
+//	CompatibilityLevelBackward
+//	CompatibilityLevelBackwardTransitive
+//	CompatibilityLevelForward
+//	CompatibilityLevelForwardTransitive
+//	CompatibilityLevelFull
+//	CompatibilityLevelFullTransitive
+type CompatibilityLevelInput interface {
+	pulumi.Input
+
+	ToCompatibilityLevelOutput() CompatibilityLevelOutput
+	ToCompatibilityLevelOutputWithContext(context.Context) CompatibilityLevelOutput
+}
+
+var compatibilityLevelPtrType = reflect.TypeOf((**CompatibilityLevel)(nil)).Elem()
+
+type CompatibilityLevelPtrInput interface {
+	pulumi.Input
+
+	ToCompatibilityLevelPtrOutput() CompatibilityLevelPtrOutput
+	ToCompatibilityLevelPtrOutputWithContext(context.Context) CompatibilityLevelPtrOutput
+}
+
+type compatibilityLevelPtr string
+
+func CompatibilityLevelPtr(v string) CompatibilityLevelPtrInput {
+	return (*compatibilityLevelPtr)(&v)
+}
+
+func (*compatibilityLevelPtr) ElementType() reflect.Type {
+	return compatibilityLevelPtrType
+}
+
+func (in *compatibilityLevelPtr) ToCompatibilityLevelPtrOutput() CompatibilityLevelPtrOutput {
+	return pulumi.ToOutput(in).(CompatibilityLevelPtrOutput)
+}
+
+func (in *compatibilityLevelPtr) ToCompatibilityLevelPtrOutputWithContext(ctx context.Context) CompatibilityLevelPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(CompatibilityLevelPtrOutput)
+}
+
+// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
 type DatabaseClusterEngine string
 
 const (
-	DatabaseClusterEnginePg      = DatabaseClusterEngine("pg")
-	DatabaseClusterEngineMysql   = DatabaseClusterEngine("mysql")
-	DatabaseClusterEngineRedis   = DatabaseClusterEngine("redis")
-	DatabaseClusterEngineMongodb = DatabaseClusterEngine("mongodb")
+	DatabaseClusterEnginePg            = DatabaseClusterEngine("pg")
+	DatabaseClusterEngineMysql         = DatabaseClusterEngine("mysql")
+	DatabaseClusterEngineRedis         = DatabaseClusterEngine("redis")
+	DatabaseClusterEngineValkey        = DatabaseClusterEngine("valkey")
+	DatabaseClusterEngineMongodb       = DatabaseClusterEngine("mongodb")
+	DatabaseClusterEngineKafka         = DatabaseClusterEngine("kafka")
+	DatabaseClusterEngineOpensearch    = DatabaseClusterEngine("opensearch")
+	DatabaseClusterEngineAdvancedPg    = DatabaseClusterEngine("advanced_pg")
+	DatabaseClusterEngineAdvancedMysql = DatabaseClusterEngine("advanced_mysql")
 )
 
 func (DatabaseClusterEngine) ElementType() reflect.Type {
@@ -145,7 +326,12 @@ func (o DatabaseClusterEnginePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	DatabaseClusterEnginePg
 //	DatabaseClusterEngineMysql
 //	DatabaseClusterEngineRedis
+//	DatabaseClusterEngineValkey
 //	DatabaseClusterEngineMongodb
+//	DatabaseClusterEngineKafka
+//	DatabaseClusterEngineOpensearch
+//	DatabaseClusterEngineAdvancedPg
+//	DatabaseClusterEngineAdvancedMysql
 type DatabaseClusterEngineInput interface {
 	pulumi.Input
 
@@ -178,6 +364,198 @@ func (in *databaseClusterEnginePtr) ToDatabaseClusterEnginePtrOutput() DatabaseC
 
 func (in *databaseClusterEnginePtr) ToDatabaseClusterEnginePtrOutputWithContext(ctx context.Context) DatabaseClusterEnginePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(DatabaseClusterEnginePtrOutput)
+}
+
+// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+type DatabaseClusterReadEngine string
+
+const (
+	DatabaseClusterReadEnginePg            = DatabaseClusterReadEngine("pg")
+	DatabaseClusterReadEngineMysql         = DatabaseClusterReadEngine("mysql")
+	DatabaseClusterReadEngineRedis         = DatabaseClusterReadEngine("redis")
+	DatabaseClusterReadEngineValkey        = DatabaseClusterReadEngine("valkey")
+	DatabaseClusterReadEngineMongodb       = DatabaseClusterReadEngine("mongodb")
+	DatabaseClusterReadEngineKafka         = DatabaseClusterReadEngine("kafka")
+	DatabaseClusterReadEngineOpensearch    = DatabaseClusterReadEngine("opensearch")
+	DatabaseClusterReadEngineAdvancedPg    = DatabaseClusterReadEngine("advanced_pg")
+	DatabaseClusterReadEngineAdvancedMysql = DatabaseClusterReadEngine("advanced_mysql")
+)
+
+type DatabaseClusterReadEngineOutput struct{ *pulumi.OutputState }
+
+func (DatabaseClusterReadEngineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseClusterReadEngine)(nil)).Elem()
+}
+
+func (o DatabaseClusterReadEngineOutput) ToDatabaseClusterReadEngineOutput() DatabaseClusterReadEngineOutput {
+	return o
+}
+
+func (o DatabaseClusterReadEngineOutput) ToDatabaseClusterReadEngineOutputWithContext(ctx context.Context) DatabaseClusterReadEngineOutput {
+	return o
+}
+
+func (o DatabaseClusterReadEngineOutput) ToDatabaseClusterReadEnginePtrOutput() DatabaseClusterReadEnginePtrOutput {
+	return o.ToDatabaseClusterReadEnginePtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadEngineOutput) ToDatabaseClusterReadEnginePtrOutputWithContext(ctx context.Context) DatabaseClusterReadEnginePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabaseClusterReadEngine) *DatabaseClusterReadEngine {
+		return &v
+	}).(DatabaseClusterReadEnginePtrOutput)
+}
+
+func (o DatabaseClusterReadEngineOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadEngineOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseClusterReadEngine) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DatabaseClusterReadEngineOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadEngineOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseClusterReadEngine) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DatabaseClusterReadEnginePtrOutput struct{ *pulumi.OutputState }
+
+func (DatabaseClusterReadEnginePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseClusterReadEngine)(nil)).Elem()
+}
+
+func (o DatabaseClusterReadEnginePtrOutput) ToDatabaseClusterReadEnginePtrOutput() DatabaseClusterReadEnginePtrOutput {
+	return o
+}
+
+func (o DatabaseClusterReadEnginePtrOutput) ToDatabaseClusterReadEnginePtrOutputWithContext(ctx context.Context) DatabaseClusterReadEnginePtrOutput {
+	return o
+}
+
+func (o DatabaseClusterReadEnginePtrOutput) Elem() DatabaseClusterReadEngineOutput {
+	return o.ApplyT(func(v *DatabaseClusterReadEngine) DatabaseClusterReadEngine {
+		if v != nil {
+			return *v
+		}
+		var ret DatabaseClusterReadEngine
+		return ret
+	}).(DatabaseClusterReadEngineOutput)
+}
+
+func (o DatabaseClusterReadEnginePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadEnginePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DatabaseClusterReadEngine) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string representing the current status of the database cluster.
+type DatabaseClusterReadStatus string
+
+const (
+	DatabaseClusterReadStatusCreating  = DatabaseClusterReadStatus("creating")
+	DatabaseClusterReadStatusOnline    = DatabaseClusterReadStatus("online")
+	DatabaseClusterReadStatusResizing  = DatabaseClusterReadStatus("resizing")
+	DatabaseClusterReadStatusMigrating = DatabaseClusterReadStatus("migrating")
+	DatabaseClusterReadStatusForking   = DatabaseClusterReadStatus("forking")
+)
+
+type DatabaseClusterReadStatusOutput struct{ *pulumi.OutputState }
+
+func (DatabaseClusterReadStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseClusterReadStatus)(nil)).Elem()
+}
+
+func (o DatabaseClusterReadStatusOutput) ToDatabaseClusterReadStatusOutput() DatabaseClusterReadStatusOutput {
+	return o
+}
+
+func (o DatabaseClusterReadStatusOutput) ToDatabaseClusterReadStatusOutputWithContext(ctx context.Context) DatabaseClusterReadStatusOutput {
+	return o
+}
+
+func (o DatabaseClusterReadStatusOutput) ToDatabaseClusterReadStatusPtrOutput() DatabaseClusterReadStatusPtrOutput {
+	return o.ToDatabaseClusterReadStatusPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadStatusOutput) ToDatabaseClusterReadStatusPtrOutputWithContext(ctx context.Context) DatabaseClusterReadStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabaseClusterReadStatus) *DatabaseClusterReadStatus {
+		return &v
+	}).(DatabaseClusterReadStatusPtrOutput)
+}
+
+func (o DatabaseClusterReadStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseClusterReadStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DatabaseClusterReadStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseClusterReadStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DatabaseClusterReadStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabaseClusterReadStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseClusterReadStatus)(nil)).Elem()
+}
+
+func (o DatabaseClusterReadStatusPtrOutput) ToDatabaseClusterReadStatusPtrOutput() DatabaseClusterReadStatusPtrOutput {
+	return o
+}
+
+func (o DatabaseClusterReadStatusPtrOutput) ToDatabaseClusterReadStatusPtrOutputWithContext(ctx context.Context) DatabaseClusterReadStatusPtrOutput {
+	return o
+}
+
+func (o DatabaseClusterReadStatusPtrOutput) Elem() DatabaseClusterReadStatusOutput {
+	return o.ApplyT(func(v *DatabaseClusterReadStatus) DatabaseClusterReadStatus {
+		if v != nil {
+			return *v
+		}
+		var ret DatabaseClusterReadStatus
+		return ret
+	}).(DatabaseClusterReadStatusOutput)
+}
+
+func (o DatabaseClusterReadStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseClusterReadStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DatabaseClusterReadStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
 }
 
 // A string representing the current status of the database cluster.
@@ -352,6 +730,268 @@ func (in *databaseClusterStatusPtr) ToDatabaseClusterStatusPtrOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, in).(DatabaseClusterStatusPtrOutput)
 }
 
+// The type of the schema.
+type DatabaseKafkaSchemaCreateSchemaType string
+
+const (
+	DatabaseKafkaSchemaCreateSchemaTypeAvro     = DatabaseKafkaSchemaCreateSchemaType("AVRO")
+	DatabaseKafkaSchemaCreateSchemaTypeJson     = DatabaseKafkaSchemaCreateSchemaType("JSON")
+	DatabaseKafkaSchemaCreateSchemaTypeProtobuf = DatabaseKafkaSchemaCreateSchemaType("PROTOBUF")
+)
+
+func (DatabaseKafkaSchemaCreateSchemaType) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseKafkaSchemaCreateSchemaType)(nil)).Elem()
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToDatabaseKafkaSchemaCreateSchemaTypeOutput() DatabaseKafkaSchemaCreateSchemaTypeOutput {
+	return pulumi.ToOutput(e).(DatabaseKafkaSchemaCreateSchemaTypeOutput)
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToDatabaseKafkaSchemaCreateSchemaTypeOutputWithContext(ctx context.Context) DatabaseKafkaSchemaCreateSchemaTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(DatabaseKafkaSchemaCreateSchemaTypeOutput)
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutput() DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return e.ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(context.Background())
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(ctx context.Context) DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return DatabaseKafkaSchemaCreateSchemaType(e).ToDatabaseKafkaSchemaCreateSchemaTypeOutputWithContext(ctx).ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(ctx)
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e DatabaseKafkaSchemaCreateSchemaType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type DatabaseKafkaSchemaCreateSchemaTypeOutput struct{ *pulumi.OutputState }
+
+func (DatabaseKafkaSchemaCreateSchemaTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseKafkaSchemaCreateSchemaType)(nil)).Elem()
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToDatabaseKafkaSchemaCreateSchemaTypeOutput() DatabaseKafkaSchemaCreateSchemaTypeOutput {
+	return o
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToDatabaseKafkaSchemaCreateSchemaTypeOutputWithContext(ctx context.Context) DatabaseKafkaSchemaCreateSchemaTypeOutput {
+	return o
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutput() DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return o.ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(ctx context.Context) DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabaseKafkaSchemaCreateSchemaType) *DatabaseKafkaSchemaCreateSchemaType {
+		return &v
+	}).(DatabaseKafkaSchemaCreateSchemaTypePtrOutput)
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseKafkaSchemaCreateSchemaType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseKafkaSchemaCreateSchemaType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DatabaseKafkaSchemaCreateSchemaTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DatabaseKafkaSchemaCreateSchemaTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseKafkaSchemaCreateSchemaType)(nil)).Elem()
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypePtrOutput) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutput() DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return o
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypePtrOutput) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(ctx context.Context) DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return o
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypePtrOutput) Elem() DatabaseKafkaSchemaCreateSchemaTypeOutput {
+	return o.ApplyT(func(v *DatabaseKafkaSchemaCreateSchemaType) DatabaseKafkaSchemaCreateSchemaType {
+		if v != nil {
+			return *v
+		}
+		var ret DatabaseKafkaSchemaCreateSchemaType
+		return ret
+	}).(DatabaseKafkaSchemaCreateSchemaTypeOutput)
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseKafkaSchemaCreateSchemaTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DatabaseKafkaSchemaCreateSchemaType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// DatabaseKafkaSchemaCreateSchemaTypeInput is an input type that accepts values of the DatabaseKafkaSchemaCreateSchemaType enum
+// A concrete instance of `DatabaseKafkaSchemaCreateSchemaTypeInput` can be one of the following:
+//
+//	DatabaseKafkaSchemaCreateSchemaTypeAvro
+//	DatabaseKafkaSchemaCreateSchemaTypeJson
+//	DatabaseKafkaSchemaCreateSchemaTypeProtobuf
+type DatabaseKafkaSchemaCreateSchemaTypeInput interface {
+	pulumi.Input
+
+	ToDatabaseKafkaSchemaCreateSchemaTypeOutput() DatabaseKafkaSchemaCreateSchemaTypeOutput
+	ToDatabaseKafkaSchemaCreateSchemaTypeOutputWithContext(context.Context) DatabaseKafkaSchemaCreateSchemaTypeOutput
+}
+
+var databaseKafkaSchemaCreateSchemaTypePtrType = reflect.TypeOf((**DatabaseKafkaSchemaCreateSchemaType)(nil)).Elem()
+
+type DatabaseKafkaSchemaCreateSchemaTypePtrInput interface {
+	pulumi.Input
+
+	ToDatabaseKafkaSchemaCreateSchemaTypePtrOutput() DatabaseKafkaSchemaCreateSchemaTypePtrOutput
+	ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(context.Context) DatabaseKafkaSchemaCreateSchemaTypePtrOutput
+}
+
+type databaseKafkaSchemaCreateSchemaTypePtr string
+
+func DatabaseKafkaSchemaCreateSchemaTypePtr(v string) DatabaseKafkaSchemaCreateSchemaTypePtrInput {
+	return (*databaseKafkaSchemaCreateSchemaTypePtr)(&v)
+}
+
+func (*databaseKafkaSchemaCreateSchemaTypePtr) ElementType() reflect.Type {
+	return databaseKafkaSchemaCreateSchemaTypePtrType
+}
+
+func (in *databaseKafkaSchemaCreateSchemaTypePtr) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutput() DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return pulumi.ToOutput(in).(DatabaseKafkaSchemaCreateSchemaTypePtrOutput)
+}
+
+func (in *databaseKafkaSchemaCreateSchemaTypePtr) ToDatabaseKafkaSchemaCreateSchemaTypePtrOutputWithContext(ctx context.Context) DatabaseKafkaSchemaCreateSchemaTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(DatabaseKafkaSchemaCreateSchemaTypePtrOutput)
+}
+
+// A string representing the current status of the database cluster.
+type DatabaseReplicaReadStatus string
+
+const (
+	DatabaseReplicaReadStatusCreating  = DatabaseReplicaReadStatus("creating")
+	DatabaseReplicaReadStatusOnline    = DatabaseReplicaReadStatus("online")
+	DatabaseReplicaReadStatusResizing  = DatabaseReplicaReadStatus("resizing")
+	DatabaseReplicaReadStatusMigrating = DatabaseReplicaReadStatus("migrating")
+	DatabaseReplicaReadStatusForking   = DatabaseReplicaReadStatus("forking")
+)
+
+type DatabaseReplicaReadStatusOutput struct{ *pulumi.OutputState }
+
+func (DatabaseReplicaReadStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseReplicaReadStatus)(nil)).Elem()
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToDatabaseReplicaReadStatusOutput() DatabaseReplicaReadStatusOutput {
+	return o
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToDatabaseReplicaReadStatusOutputWithContext(ctx context.Context) DatabaseReplicaReadStatusOutput {
+	return o
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToDatabaseReplicaReadStatusPtrOutput() DatabaseReplicaReadStatusPtrOutput {
+	return o.ToDatabaseReplicaReadStatusPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToDatabaseReplicaReadStatusPtrOutputWithContext(ctx context.Context) DatabaseReplicaReadStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabaseReplicaReadStatus) *DatabaseReplicaReadStatus {
+		return &v
+	}).(DatabaseReplicaReadStatusPtrOutput)
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseReplicaReadStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseReplicaReadStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DatabaseReplicaReadStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DatabaseReplicaReadStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabaseReplicaReadStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseReplicaReadStatus)(nil)).Elem()
+}
+
+func (o DatabaseReplicaReadStatusPtrOutput) ToDatabaseReplicaReadStatusPtrOutput() DatabaseReplicaReadStatusPtrOutput {
+	return o
+}
+
+func (o DatabaseReplicaReadStatusPtrOutput) ToDatabaseReplicaReadStatusPtrOutputWithContext(ctx context.Context) DatabaseReplicaReadStatusPtrOutput {
+	return o
+}
+
+func (o DatabaseReplicaReadStatusPtrOutput) Elem() DatabaseReplicaReadStatusOutput {
+	return o.ApplyT(func(v *DatabaseReplicaReadStatus) DatabaseReplicaReadStatus {
+		if v != nil {
+			return *v
+		}
+		var ret DatabaseReplicaReadStatus
+		return ret
+	}).(DatabaseReplicaReadStatusOutput)
+}
+
+func (o DatabaseReplicaReadStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseReplicaReadStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DatabaseReplicaReadStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // A string representing the current status of the database cluster.
 type DatabaseReplicaStatus string
 
@@ -524,13 +1164,16 @@ func (in *databaseReplicaStatusPtr) ToDatabaseReplicaStatusPtrOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, in).(DatabaseReplicaStatusPtrOutput)
 }
 
-// A string representing the database user's role. The value will be either
-// "primary" or "normal".
+// A string representing the database user's role. For Valkey clusters, the
+// value will be either "default" or "regular". For all other engines, the
+// value will be either "primary" or "normal".
 type DatabaseUserRole string
 
 const (
 	DatabaseUserRolePrimary = DatabaseUserRole("primary")
 	DatabaseUserRoleNormal  = DatabaseUserRole("normal")
+	DatabaseUserRoleDefault = DatabaseUserRole("default")
+	DatabaseUserRoleRegular = DatabaseUserRole("regular")
 )
 
 func (DatabaseUserRole) ElementType() reflect.Type {
@@ -657,6 +1300,8 @@ func (o DatabaseUserRolePtrOutput) ToStringPtrOutputWithContext(ctx context.Cont
 //
 //	DatabaseUserRolePrimary
 //	DatabaseUserRoleNormal
+//	DatabaseUserRoleDefault
+//	DatabaseUserRoleRegular
 type DatabaseUserRoleInput interface {
 	pulumi.Input
 
@@ -691,7 +1336,103 @@ func (in *databaseUserRolePtr) ToDatabaseUserRolePtrOutputWithContext(ctx contex
 	return pulumi.ToOutputWithContext(ctx, in).(DatabaseUserRolePtrOutput)
 }
 
-// A string specifying the desired eviction policy for the Redis cluster.
+// Type of the event.
+type EventsLogsEventType string
+
+const (
+	EventsLogsEventTypeClusterMaintenancePerform = EventsLogsEventType("cluster_maintenance_perform")
+	EventsLogsEventTypeClusterMasterPromotion    = EventsLogsEventType("cluster_master_promotion")
+	EventsLogsEventTypeClusterCreate             = EventsLogsEventType("cluster_create")
+	EventsLogsEventTypeClusterUpdate             = EventsLogsEventType("cluster_update")
+	EventsLogsEventTypeClusterDelete             = EventsLogsEventType("cluster_delete")
+	EventsLogsEventTypeClusterPoweron            = EventsLogsEventType("cluster_poweron")
+	EventsLogsEventTypeClusterPoweroff           = EventsLogsEventType("cluster_poweroff")
+)
+
+type EventsLogsEventTypeOutput struct{ *pulumi.OutputState }
+
+func (EventsLogsEventTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EventsLogsEventType)(nil)).Elem()
+}
+
+func (o EventsLogsEventTypeOutput) ToEventsLogsEventTypeOutput() EventsLogsEventTypeOutput {
+	return o
+}
+
+func (o EventsLogsEventTypeOutput) ToEventsLogsEventTypeOutputWithContext(ctx context.Context) EventsLogsEventTypeOutput {
+	return o
+}
+
+func (o EventsLogsEventTypeOutput) ToEventsLogsEventTypePtrOutput() EventsLogsEventTypePtrOutput {
+	return o.ToEventsLogsEventTypePtrOutputWithContext(context.Background())
+}
+
+func (o EventsLogsEventTypeOutput) ToEventsLogsEventTypePtrOutputWithContext(ctx context.Context) EventsLogsEventTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EventsLogsEventType) *EventsLogsEventType {
+		return &v
+	}).(EventsLogsEventTypePtrOutput)
+}
+
+func (o EventsLogsEventTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o EventsLogsEventTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EventsLogsEventType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o EventsLogsEventTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EventsLogsEventTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EventsLogsEventType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type EventsLogsEventTypePtrOutput struct{ *pulumi.OutputState }
+
+func (EventsLogsEventTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EventsLogsEventType)(nil)).Elem()
+}
+
+func (o EventsLogsEventTypePtrOutput) ToEventsLogsEventTypePtrOutput() EventsLogsEventTypePtrOutput {
+	return o
+}
+
+func (o EventsLogsEventTypePtrOutput) ToEventsLogsEventTypePtrOutputWithContext(ctx context.Context) EventsLogsEventTypePtrOutput {
+	return o
+}
+
+func (o EventsLogsEventTypePtrOutput) Elem() EventsLogsEventTypeOutput {
+	return o.ApplyT(func(v *EventsLogsEventType) EventsLogsEventType {
+		if v != nil {
+			return *v
+		}
+		var ret EventsLogsEventType
+		return ret
+	}).(EventsLogsEventTypeOutput)
+}
+
+func (o EventsLogsEventTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EventsLogsEventTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *EventsLogsEventType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 //
 // - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 // - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -1044,7 +1785,7 @@ func (in *firewallRuleTypePtr) ToFirewallRuleTypePtrOutputWithContext(ctx contex
 	return pulumi.ToOutputWithContext(ctx, in).(FirewallRuleTypePtrOutput)
 }
 
-// A string specifying the desired eviction policy for the Redis cluster.
+// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 //
 // - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 // - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -1146,89 +1887,2228 @@ func (o GetDatabasesEvictionPolicyPropertiesEvictionPolicyPtrOutput) ToStringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// The storage engine for in-memory internal temporary tables.
-type MysqlInternalTmpMemStorageEngine string
+// The compatibility level of the schema registry.
+type GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel string
 
 const (
-	MysqlInternalTmpMemStorageEngineTempTable = MysqlInternalTmpMemStorageEngine("TempTable")
-	MysqlInternalTmpMemStorageEngineMemory    = MysqlInternalTmpMemStorageEngine("MEMORY")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelNone               = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("NONE")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelBackward           = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("BACKWARD")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelBackwardTransitive = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("BACKWARD_TRANSITIVE")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelForward            = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FORWARD")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelForwardTransitive  = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FORWARD_TRANSITIVE")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelFull               = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FULL")
+	GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelFullTransitive     = GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel("FULL_TRANSITIVE")
 )
 
-type MysqlInternalTmpMemStorageEngineOutput struct{ *pulumi.OutputState }
+type GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput struct{ *pulumi.OutputState }
 
-func (MysqlInternalTmpMemStorageEngineOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MysqlInternalTmpMemStorageEngine)(nil)).Elem()
+func (GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel)(nil)).Elem()
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToMysqlInternalTmpMemStorageEngineOutput() MysqlInternalTmpMemStorageEngineOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput() GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput {
 	return o
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToMysqlInternalTmpMemStorageEngineOutputWithContext(ctx context.Context) MysqlInternalTmpMemStorageEngineOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutputWithContext(ctx context.Context) GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput {
 	return o
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToMysqlInternalTmpMemStorageEnginePtrOutput() MysqlInternalTmpMemStorageEnginePtrOutput {
-	return o.ToMysqlInternalTmpMemStorageEnginePtrOutputWithContext(context.Background())
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput() GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput {
+	return o.ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutputWithContext(context.Background())
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToMysqlInternalTmpMemStorageEnginePtrOutputWithContext(ctx context.Context) MysqlInternalTmpMemStorageEnginePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MysqlInternalTmpMemStorageEngine) *MysqlInternalTmpMemStorageEngine {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutputWithContext(ctx context.Context) GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel) *GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel {
 		return &v
-	}).(MysqlInternalTmpMemStorageEnginePtrOutput)
+	}).(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput)
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToStringOutput() pulumi.StringOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlInternalTmpMemStorageEngine) string {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o MysqlInternalTmpMemStorageEngineOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlInternalTmpMemStorageEngine) *string {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type MysqlInternalTmpMemStorageEnginePtrOutput struct{ *pulumi.OutputState }
+type GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput struct{ *pulumi.OutputState }
 
-func (MysqlInternalTmpMemStorageEnginePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MysqlInternalTmpMemStorageEngine)(nil)).Elem()
+func (GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel)(nil)).Elem()
 }
 
-func (o MysqlInternalTmpMemStorageEnginePtrOutput) ToMysqlInternalTmpMemStorageEnginePtrOutput() MysqlInternalTmpMemStorageEnginePtrOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput) ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput() GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput {
 	return o
 }
 
-func (o MysqlInternalTmpMemStorageEnginePtrOutput) ToMysqlInternalTmpMemStorageEnginePtrOutputWithContext(ctx context.Context) MysqlInternalTmpMemStorageEnginePtrOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput) ToGetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutputWithContext(ctx context.Context) GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput {
 	return o
 }
 
-func (o MysqlInternalTmpMemStorageEnginePtrOutput) Elem() MysqlInternalTmpMemStorageEngineOutput {
-	return o.ApplyT(func(v *MysqlInternalTmpMemStorageEngine) MysqlInternalTmpMemStorageEngine {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput) Elem() GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput {
+	return o.ApplyT(func(v *GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel) GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel {
 		if v != nil {
 			return *v
 		}
-		var ret MysqlInternalTmpMemStorageEngine
+		var ret GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel
 		return ret
-	}).(MysqlInternalTmpMemStorageEngineOutput)
+	}).(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput)
 }
 
-func (o MysqlInternalTmpMemStorageEnginePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o MysqlInternalTmpMemStorageEnginePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MysqlInternalTmpMemStorageEngine) *string {
+func (o GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The compatibility level of the schema registry.
+type GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel string
+
+const (
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelNone               = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("NONE")
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelBackward           = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("BACKWARD")
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelBackwardTransitive = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("BACKWARD_TRANSITIVE")
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelForward            = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FORWARD")
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelForwardTransitive  = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FORWARD_TRANSITIVE")
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelFull               = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FULL")
+	GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelFullTransitive     = GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel("FULL_TRANSITIVE")
+)
+
+type GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput struct{ *pulumi.OutputState }
+
+func (GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel)(nil)).Elem()
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput() GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput {
+	return o
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutputWithContext(ctx context.Context) GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput {
+	return o
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput() GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput {
+	return o.ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutputWithContext(context.Background())
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutputWithContext(ctx context.Context) GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel) *GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel {
+		return &v
+	}).(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput)
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel)(nil)).Elem()
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput) ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput() GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput {
+	return o
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput) ToGetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutputWithContext(ctx context.Context) GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput {
+	return o
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput) Elem() GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput {
+	return o.ApplyT(func(v *GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel) GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel {
+		if v != nil {
+			return *v
+		}
+		var ret GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel
+		return ret
+	}).(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput)
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer.
+type KafkaAdvancedConfigCompressionType string
+
+const (
+	KafkaAdvancedConfigCompressionTypeGzip         = KafkaAdvancedConfigCompressionType("gzip")
+	KafkaAdvancedConfigCompressionTypeSnappy       = KafkaAdvancedConfigCompressionType("snappy")
+	KafkaAdvancedConfigCompressionTypeLz4          = KafkaAdvancedConfigCompressionType("lz4")
+	KafkaAdvancedConfigCompressionTypeZstd         = KafkaAdvancedConfigCompressionType("zstd")
+	KafkaAdvancedConfigCompressionTypeUncompressed = KafkaAdvancedConfigCompressionType("uncompressed")
+	KafkaAdvancedConfigCompressionTypeProducer     = KafkaAdvancedConfigCompressionType("producer")
+)
+
+type KafkaAdvancedConfigCompressionTypeOutput struct{ *pulumi.OutputState }
+
+func (KafkaAdvancedConfigCompressionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaAdvancedConfigCompressionType)(nil)).Elem()
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToKafkaAdvancedConfigCompressionTypeOutput() KafkaAdvancedConfigCompressionTypeOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToKafkaAdvancedConfigCompressionTypeOutputWithContext(ctx context.Context) KafkaAdvancedConfigCompressionTypeOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToKafkaAdvancedConfigCompressionTypePtrOutput() KafkaAdvancedConfigCompressionTypePtrOutput {
+	return o.ToKafkaAdvancedConfigCompressionTypePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToKafkaAdvancedConfigCompressionTypePtrOutputWithContext(ctx context.Context) KafkaAdvancedConfigCompressionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaAdvancedConfigCompressionType) *KafkaAdvancedConfigCompressionType {
+		return &v
+	}).(KafkaAdvancedConfigCompressionTypePtrOutput)
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaAdvancedConfigCompressionType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigCompressionTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaAdvancedConfigCompressionType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaAdvancedConfigCompressionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaAdvancedConfigCompressionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaAdvancedConfigCompressionType)(nil)).Elem()
+}
+
+func (o KafkaAdvancedConfigCompressionTypePtrOutput) ToKafkaAdvancedConfigCompressionTypePtrOutput() KafkaAdvancedConfigCompressionTypePtrOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigCompressionTypePtrOutput) ToKafkaAdvancedConfigCompressionTypePtrOutputWithContext(ctx context.Context) KafkaAdvancedConfigCompressionTypePtrOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigCompressionTypePtrOutput) Elem() KafkaAdvancedConfigCompressionTypeOutput {
+	return o.ApplyT(func(v *KafkaAdvancedConfigCompressionType) KafkaAdvancedConfigCompressionType {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaAdvancedConfigCompressionType
+		return ret
+	}).(KafkaAdvancedConfigCompressionTypeOutput)
+}
+
+func (o KafkaAdvancedConfigCompressionTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigCompressionTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaAdvancedConfigCompressionType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The default cleanup policy for segments beyond the retention window
+type KafkaAdvancedConfigLogCleanupPolicy string
+
+const (
+	KafkaAdvancedConfigLogCleanupPolicyDelete        = KafkaAdvancedConfigLogCleanupPolicy("delete")
+	KafkaAdvancedConfigLogCleanupPolicyCompact       = KafkaAdvancedConfigLogCleanupPolicy("compact")
+	KafkaAdvancedConfigLogCleanupPolicyCompactdelete = KafkaAdvancedConfigLogCleanupPolicy("compact,delete")
+)
+
+type KafkaAdvancedConfigLogCleanupPolicyOutput struct{ *pulumi.OutputState }
+
+func (KafkaAdvancedConfigLogCleanupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaAdvancedConfigLogCleanupPolicy)(nil)).Elem()
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToKafkaAdvancedConfigLogCleanupPolicyOutput() KafkaAdvancedConfigLogCleanupPolicyOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToKafkaAdvancedConfigLogCleanupPolicyOutputWithContext(ctx context.Context) KafkaAdvancedConfigLogCleanupPolicyOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToKafkaAdvancedConfigLogCleanupPolicyPtrOutput() KafkaAdvancedConfigLogCleanupPolicyPtrOutput {
+	return o.ToKafkaAdvancedConfigLogCleanupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToKafkaAdvancedConfigLogCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaAdvancedConfigLogCleanupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaAdvancedConfigLogCleanupPolicy) *KafkaAdvancedConfigLogCleanupPolicy {
+		return &v
+	}).(KafkaAdvancedConfigLogCleanupPolicyPtrOutput)
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaAdvancedConfigLogCleanupPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaAdvancedConfigLogCleanupPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaAdvancedConfigLogCleanupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaAdvancedConfigLogCleanupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaAdvancedConfigLogCleanupPolicy)(nil)).Elem()
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyPtrOutput) ToKafkaAdvancedConfigLogCleanupPolicyPtrOutput() KafkaAdvancedConfigLogCleanupPolicyPtrOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyPtrOutput) ToKafkaAdvancedConfigLogCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaAdvancedConfigLogCleanupPolicyPtrOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyPtrOutput) Elem() KafkaAdvancedConfigLogCleanupPolicyOutput {
+	return o.ApplyT(func(v *KafkaAdvancedConfigLogCleanupPolicy) KafkaAdvancedConfigLogCleanupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaAdvancedConfigLogCleanupPolicy
+		return ret
+	}).(KafkaAdvancedConfigLogCleanupPolicyOutput)
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogCleanupPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaAdvancedConfigLogCleanupPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Define whether the timestamp in the message is message create time or log append time.
+type KafkaAdvancedConfigLogMessageTimestampType string
+
+const (
+	KafkaAdvancedConfigLogMessageTimestampTypeCreateTime    = KafkaAdvancedConfigLogMessageTimestampType("CreateTime")
+	KafkaAdvancedConfigLogMessageTimestampTypeLogAppendTime = KafkaAdvancedConfigLogMessageTimestampType("LogAppendTime")
+)
+
+type KafkaAdvancedConfigLogMessageTimestampTypeOutput struct{ *pulumi.OutputState }
+
+func (KafkaAdvancedConfigLogMessageTimestampTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaAdvancedConfigLogMessageTimestampType)(nil)).Elem()
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToKafkaAdvancedConfigLogMessageTimestampTypeOutput() KafkaAdvancedConfigLogMessageTimestampTypeOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToKafkaAdvancedConfigLogMessageTimestampTypeOutputWithContext(ctx context.Context) KafkaAdvancedConfigLogMessageTimestampTypeOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToKafkaAdvancedConfigLogMessageTimestampTypePtrOutput() KafkaAdvancedConfigLogMessageTimestampTypePtrOutput {
+	return o.ToKafkaAdvancedConfigLogMessageTimestampTypePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToKafkaAdvancedConfigLogMessageTimestampTypePtrOutputWithContext(ctx context.Context) KafkaAdvancedConfigLogMessageTimestampTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaAdvancedConfigLogMessageTimestampType) *KafkaAdvancedConfigLogMessageTimestampType {
+		return &v
+	}).(KafkaAdvancedConfigLogMessageTimestampTypePtrOutput)
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaAdvancedConfigLogMessageTimestampType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaAdvancedConfigLogMessageTimestampType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaAdvancedConfigLogMessageTimestampTypePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaAdvancedConfigLogMessageTimestampTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaAdvancedConfigLogMessageTimestampType)(nil)).Elem()
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypePtrOutput) ToKafkaAdvancedConfigLogMessageTimestampTypePtrOutput() KafkaAdvancedConfigLogMessageTimestampTypePtrOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypePtrOutput) ToKafkaAdvancedConfigLogMessageTimestampTypePtrOutputWithContext(ctx context.Context) KafkaAdvancedConfigLogMessageTimestampTypePtrOutput {
+	return o
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypePtrOutput) Elem() KafkaAdvancedConfigLogMessageTimestampTypeOutput {
+	return o.ApplyT(func(v *KafkaAdvancedConfigLogMessageTimestampType) KafkaAdvancedConfigLogMessageTimestampType {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaAdvancedConfigLogMessageTimestampType
+		return ret
+	}).(KafkaAdvancedConfigLogMessageTimestampTypeOutput)
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaAdvancedConfigLogMessageTimestampTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaAdvancedConfigLogMessageTimestampType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The type of the schema.
+type KafkaSchemaVerboseSchemaType string
+
+const (
+	KafkaSchemaVerboseSchemaTypeAvro     = KafkaSchemaVerboseSchemaType("AVRO")
+	KafkaSchemaVerboseSchemaTypeJson     = KafkaSchemaVerboseSchemaType("JSON")
+	KafkaSchemaVerboseSchemaTypeProtobuf = KafkaSchemaVerboseSchemaType("PROTOBUF")
+)
+
+type KafkaSchemaVerboseSchemaTypeOutput struct{ *pulumi.OutputState }
+
+func (KafkaSchemaVerboseSchemaTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaSchemaVerboseSchemaType)(nil)).Elem()
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToKafkaSchemaVerboseSchemaTypeOutput() KafkaSchemaVerboseSchemaTypeOutput {
+	return o
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToKafkaSchemaVerboseSchemaTypeOutputWithContext(ctx context.Context) KafkaSchemaVerboseSchemaTypeOutput {
+	return o
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToKafkaSchemaVerboseSchemaTypePtrOutput() KafkaSchemaVerboseSchemaTypePtrOutput {
+	return o.ToKafkaSchemaVerboseSchemaTypePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToKafkaSchemaVerboseSchemaTypePtrOutputWithContext(ctx context.Context) KafkaSchemaVerboseSchemaTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaSchemaVerboseSchemaType) *KafkaSchemaVerboseSchemaType {
+		return &v
+	}).(KafkaSchemaVerboseSchemaTypePtrOutput)
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaSchemaVerboseSchemaType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVerboseSchemaTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaSchemaVerboseSchemaType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaSchemaVerboseSchemaTypePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaSchemaVerboseSchemaTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaSchemaVerboseSchemaType)(nil)).Elem()
+}
+
+func (o KafkaSchemaVerboseSchemaTypePtrOutput) ToKafkaSchemaVerboseSchemaTypePtrOutput() KafkaSchemaVerboseSchemaTypePtrOutput {
+	return o
+}
+
+func (o KafkaSchemaVerboseSchemaTypePtrOutput) ToKafkaSchemaVerboseSchemaTypePtrOutputWithContext(ctx context.Context) KafkaSchemaVerboseSchemaTypePtrOutput {
+	return o
+}
+
+func (o KafkaSchemaVerboseSchemaTypePtrOutput) Elem() KafkaSchemaVerboseSchemaTypeOutput {
+	return o.ApplyT(func(v *KafkaSchemaVerboseSchemaType) KafkaSchemaVerboseSchemaType {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaSchemaVerboseSchemaType
+		return ret
+	}).(KafkaSchemaVerboseSchemaTypeOutput)
+}
+
+func (o KafkaSchemaVerboseSchemaTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVerboseSchemaTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaSchemaVerboseSchemaType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The type of the schema.
+type KafkaSchemaVersionVerboseSchemaType string
+
+const (
+	KafkaSchemaVersionVerboseSchemaTypeAvro     = KafkaSchemaVersionVerboseSchemaType("AVRO")
+	KafkaSchemaVersionVerboseSchemaTypeJson     = KafkaSchemaVersionVerboseSchemaType("JSON")
+	KafkaSchemaVersionVerboseSchemaTypeProtobuf = KafkaSchemaVersionVerboseSchemaType("PROTOBUF")
+)
+
+type KafkaSchemaVersionVerboseSchemaTypeOutput struct{ *pulumi.OutputState }
+
+func (KafkaSchemaVersionVerboseSchemaTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaSchemaVersionVerboseSchemaType)(nil)).Elem()
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToKafkaSchemaVersionVerboseSchemaTypeOutput() KafkaSchemaVersionVerboseSchemaTypeOutput {
+	return o
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToKafkaSchemaVersionVerboseSchemaTypeOutputWithContext(ctx context.Context) KafkaSchemaVersionVerboseSchemaTypeOutput {
+	return o
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToKafkaSchemaVersionVerboseSchemaTypePtrOutput() KafkaSchemaVersionVerboseSchemaTypePtrOutput {
+	return o.ToKafkaSchemaVersionVerboseSchemaTypePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToKafkaSchemaVersionVerboseSchemaTypePtrOutputWithContext(ctx context.Context) KafkaSchemaVersionVerboseSchemaTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaSchemaVersionVerboseSchemaType) *KafkaSchemaVersionVerboseSchemaType {
+		return &v
+	}).(KafkaSchemaVersionVerboseSchemaTypePtrOutput)
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaSchemaVersionVerboseSchemaType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaSchemaVersionVerboseSchemaType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaSchemaVersionVerboseSchemaTypePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaSchemaVersionVerboseSchemaTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaSchemaVersionVerboseSchemaType)(nil)).Elem()
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypePtrOutput) ToKafkaSchemaVersionVerboseSchemaTypePtrOutput() KafkaSchemaVersionVerboseSchemaTypePtrOutput {
+	return o
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypePtrOutput) ToKafkaSchemaVersionVerboseSchemaTypePtrOutputWithContext(ctx context.Context) KafkaSchemaVersionVerboseSchemaTypePtrOutput {
+	return o
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypePtrOutput) Elem() KafkaSchemaVersionVerboseSchemaTypeOutput {
+	return o.ApplyT(func(v *KafkaSchemaVersionVerboseSchemaType) KafkaSchemaVersionVerboseSchemaType {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaSchemaVersionVerboseSchemaType
+		return ret
+	}).(KafkaSchemaVersionVerboseSchemaTypeOutput)
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaSchemaVersionVerboseSchemaTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaSchemaVersionVerboseSchemaType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest value for each key.
+type KafkaTopicConfigCleanupPolicy string
+
+const (
+	KafkaTopicConfigCleanupPolicyDelete        = KafkaTopicConfigCleanupPolicy("delete")
+	KafkaTopicConfigCleanupPolicyCompact       = KafkaTopicConfigCleanupPolicy("compact")
+	KafkaTopicConfigCleanupPolicyCompactDelete = KafkaTopicConfigCleanupPolicy("compact_delete")
+)
+
+func (KafkaTopicConfigCleanupPolicy) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigCleanupPolicy)(nil)).Elem()
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToKafkaTopicConfigCleanupPolicyOutput() KafkaTopicConfigCleanupPolicyOutput {
+	return pulumi.ToOutput(e).(KafkaTopicConfigCleanupPolicyOutput)
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToKafkaTopicConfigCleanupPolicyOutputWithContext(ctx context.Context) KafkaTopicConfigCleanupPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KafkaTopicConfigCleanupPolicyOutput)
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToKafkaTopicConfigCleanupPolicyPtrOutput() KafkaTopicConfigCleanupPolicyPtrOutput {
+	return e.ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicConfigCleanupPolicyPtrOutput {
+	return KafkaTopicConfigCleanupPolicy(e).ToKafkaTopicConfigCleanupPolicyOutputWithContext(ctx).ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(ctx)
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigCleanupPolicy) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KafkaTopicConfigCleanupPolicyOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigCleanupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigCleanupPolicy)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToKafkaTopicConfigCleanupPolicyOutput() KafkaTopicConfigCleanupPolicyOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToKafkaTopicConfigCleanupPolicyOutputWithContext(ctx context.Context) KafkaTopicConfigCleanupPolicyOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToKafkaTopicConfigCleanupPolicyPtrOutput() KafkaTopicConfigCleanupPolicyPtrOutput {
+	return o.ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicConfigCleanupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicConfigCleanupPolicy) *KafkaTopicConfigCleanupPolicy {
+		return &v
+	}).(KafkaTopicConfigCleanupPolicyPtrOutput)
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigCleanupPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCleanupPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigCleanupPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicConfigCleanupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigCleanupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicConfigCleanupPolicy)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigCleanupPolicyPtrOutput) ToKafkaTopicConfigCleanupPolicyPtrOutput() KafkaTopicConfigCleanupPolicyPtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCleanupPolicyPtrOutput) ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicConfigCleanupPolicyPtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCleanupPolicyPtrOutput) Elem() KafkaTopicConfigCleanupPolicyOutput {
+	return o.ApplyT(func(v *KafkaTopicConfigCleanupPolicy) KafkaTopicConfigCleanupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicConfigCleanupPolicy
+		return ret
+	}).(KafkaTopicConfigCleanupPolicyOutput)
+}
+
+func (o KafkaTopicConfigCleanupPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCleanupPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicConfigCleanupPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KafkaTopicConfigCleanupPolicyInput is an input type that accepts values of the KafkaTopicConfigCleanupPolicy enum
+// A concrete instance of `KafkaTopicConfigCleanupPolicyInput` can be one of the following:
+//
+//	KafkaTopicConfigCleanupPolicyDelete
+//	KafkaTopicConfigCleanupPolicyCompact
+//	KafkaTopicConfigCleanupPolicyCompactDelete
+type KafkaTopicConfigCleanupPolicyInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigCleanupPolicyOutput() KafkaTopicConfigCleanupPolicyOutput
+	ToKafkaTopicConfigCleanupPolicyOutputWithContext(context.Context) KafkaTopicConfigCleanupPolicyOutput
+}
+
+var kafkaTopicConfigCleanupPolicyPtrType = reflect.TypeOf((**KafkaTopicConfigCleanupPolicy)(nil)).Elem()
+
+type KafkaTopicConfigCleanupPolicyPtrInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigCleanupPolicyPtrOutput() KafkaTopicConfigCleanupPolicyPtrOutput
+	ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(context.Context) KafkaTopicConfigCleanupPolicyPtrOutput
+}
+
+type kafkaTopicConfigCleanupPolicyPtr string
+
+func KafkaTopicConfigCleanupPolicyPtr(v string) KafkaTopicConfigCleanupPolicyPtrInput {
+	return (*kafkaTopicConfigCleanupPolicyPtr)(&v)
+}
+
+func (*kafkaTopicConfigCleanupPolicyPtr) ElementType() reflect.Type {
+	return kafkaTopicConfigCleanupPolicyPtrType
+}
+
+func (in *kafkaTopicConfigCleanupPolicyPtr) ToKafkaTopicConfigCleanupPolicyPtrOutput() KafkaTopicConfigCleanupPolicyPtrOutput {
+	return pulumi.ToOutput(in).(KafkaTopicConfigCleanupPolicyPtrOutput)
+}
+
+func (in *kafkaTopicConfigCleanupPolicyPtr) ToKafkaTopicConfigCleanupPolicyPtrOutputWithContext(ctx context.Context) KafkaTopicConfigCleanupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KafkaTopicConfigCleanupPolicyPtrOutput)
+}
+
+// The compression_type specifies the compression type of the topic.
+type KafkaTopicConfigCompressionType string
+
+const (
+	KafkaTopicConfigCompressionTypeProducer     = KafkaTopicConfigCompressionType("producer")
+	KafkaTopicConfigCompressionTypeGzip         = KafkaTopicConfigCompressionType("gzip")
+	KafkaTopicConfigCompressionTypeSnappy       = KafkaTopicConfigCompressionType("snappy")
+	KafkaTopicConfigCompressionTypeIz4          = KafkaTopicConfigCompressionType("Iz4")
+	KafkaTopicConfigCompressionTypeZstd         = KafkaTopicConfigCompressionType("zstd")
+	KafkaTopicConfigCompressionTypeUncompressed = KafkaTopicConfigCompressionType("uncompressed")
+)
+
+func (KafkaTopicConfigCompressionType) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigCompressionType)(nil)).Elem()
+}
+
+func (e KafkaTopicConfigCompressionType) ToKafkaTopicConfigCompressionTypeOutput() KafkaTopicConfigCompressionTypeOutput {
+	return pulumi.ToOutput(e).(KafkaTopicConfigCompressionTypeOutput)
+}
+
+func (e KafkaTopicConfigCompressionType) ToKafkaTopicConfigCompressionTypeOutputWithContext(ctx context.Context) KafkaTopicConfigCompressionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KafkaTopicConfigCompressionTypeOutput)
+}
+
+func (e KafkaTopicConfigCompressionType) ToKafkaTopicConfigCompressionTypePtrOutput() KafkaTopicConfigCompressionTypePtrOutput {
+	return e.ToKafkaTopicConfigCompressionTypePtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigCompressionType) ToKafkaTopicConfigCompressionTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigCompressionTypePtrOutput {
+	return KafkaTopicConfigCompressionType(e).ToKafkaTopicConfigCompressionTypeOutputWithContext(ctx).ToKafkaTopicConfigCompressionTypePtrOutputWithContext(ctx)
+}
+
+func (e KafkaTopicConfigCompressionType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigCompressionType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigCompressionType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigCompressionType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KafkaTopicConfigCompressionTypeOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigCompressionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigCompressionType)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToKafkaTopicConfigCompressionTypeOutput() KafkaTopicConfigCompressionTypeOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToKafkaTopicConfigCompressionTypeOutputWithContext(ctx context.Context) KafkaTopicConfigCompressionTypeOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToKafkaTopicConfigCompressionTypePtrOutput() KafkaTopicConfigCompressionTypePtrOutput {
+	return o.ToKafkaTopicConfigCompressionTypePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToKafkaTopicConfigCompressionTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigCompressionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicConfigCompressionType) *KafkaTopicConfigCompressionType {
+		return &v
+	}).(KafkaTopicConfigCompressionTypePtrOutput)
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigCompressionType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCompressionTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigCompressionType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicConfigCompressionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigCompressionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicConfigCompressionType)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigCompressionTypePtrOutput) ToKafkaTopicConfigCompressionTypePtrOutput() KafkaTopicConfigCompressionTypePtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCompressionTypePtrOutput) ToKafkaTopicConfigCompressionTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigCompressionTypePtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigCompressionTypePtrOutput) Elem() KafkaTopicConfigCompressionTypeOutput {
+	return o.ApplyT(func(v *KafkaTopicConfigCompressionType) KafkaTopicConfigCompressionType {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicConfigCompressionType
+		return ret
+	}).(KafkaTopicConfigCompressionTypeOutput)
+}
+
+func (o KafkaTopicConfigCompressionTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigCompressionTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicConfigCompressionType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KafkaTopicConfigCompressionTypeInput is an input type that accepts values of the KafkaTopicConfigCompressionType enum
+// A concrete instance of `KafkaTopicConfigCompressionTypeInput` can be one of the following:
+//
+//	KafkaTopicConfigCompressionTypeProducer
+//	KafkaTopicConfigCompressionTypeGzip
+//	KafkaTopicConfigCompressionTypeSnappy
+//	KafkaTopicConfigCompressionTypeIz4
+//	KafkaTopicConfigCompressionTypeZstd
+//	KafkaTopicConfigCompressionTypeUncompressed
+type KafkaTopicConfigCompressionTypeInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigCompressionTypeOutput() KafkaTopicConfigCompressionTypeOutput
+	ToKafkaTopicConfigCompressionTypeOutputWithContext(context.Context) KafkaTopicConfigCompressionTypeOutput
+}
+
+var kafkaTopicConfigCompressionTypePtrType = reflect.TypeOf((**KafkaTopicConfigCompressionType)(nil)).Elem()
+
+type KafkaTopicConfigCompressionTypePtrInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigCompressionTypePtrOutput() KafkaTopicConfigCompressionTypePtrOutput
+	ToKafkaTopicConfigCompressionTypePtrOutputWithContext(context.Context) KafkaTopicConfigCompressionTypePtrOutput
+}
+
+type kafkaTopicConfigCompressionTypePtr string
+
+func KafkaTopicConfigCompressionTypePtr(v string) KafkaTopicConfigCompressionTypePtrInput {
+	return (*kafkaTopicConfigCompressionTypePtr)(&v)
+}
+
+func (*kafkaTopicConfigCompressionTypePtr) ElementType() reflect.Type {
+	return kafkaTopicConfigCompressionTypePtrType
+}
+
+func (in *kafkaTopicConfigCompressionTypePtr) ToKafkaTopicConfigCompressionTypePtrOutput() KafkaTopicConfigCompressionTypePtrOutput {
+	return pulumi.ToOutput(in).(KafkaTopicConfigCompressionTypePtrOutput)
+}
+
+func (in *kafkaTopicConfigCompressionTypePtr) ToKafkaTopicConfigCompressionTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigCompressionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KafkaTopicConfigCompressionTypePtrOutput)
+}
+
+// The message_format_version specifies the message format version used by the broker to append messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a  particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+type KafkaTopicConfigMessageFormatVersion string
+
+const (
+	KafkaTopicConfigMessageFormatVersion_080     = KafkaTopicConfigMessageFormatVersion("0.8.0")
+	KafkaTopicConfigMessageFormatVersion_081     = KafkaTopicConfigMessageFormatVersion("0.8.1")
+	KafkaTopicConfigMessageFormatVersion_082     = KafkaTopicConfigMessageFormatVersion("0.8.2")
+	KafkaTopicConfigMessageFormatVersion_090     = KafkaTopicConfigMessageFormatVersion("0.9.0")
+	KafkaTopicConfigMessageFormatVersion_0100Iv0 = KafkaTopicConfigMessageFormatVersion("0.10.0-IV0")
+	KafkaTopicConfigMessageFormatVersion_0100Iv1 = KafkaTopicConfigMessageFormatVersion("0.10.0-IV1")
+	KafkaTopicConfigMessageFormatVersion_0101Iv0 = KafkaTopicConfigMessageFormatVersion("0.10.1-IV0")
+	KafkaTopicConfigMessageFormatVersion_0101Iv1 = KafkaTopicConfigMessageFormatVersion("0.10.1-IV1")
+	KafkaTopicConfigMessageFormatVersion_0101Iv2 = KafkaTopicConfigMessageFormatVersion("0.10.1-IV2")
+	KafkaTopicConfigMessageFormatVersion_0102Iv0 = KafkaTopicConfigMessageFormatVersion("0.10.2-IV0")
+	KafkaTopicConfigMessageFormatVersion_0110Iv0 = KafkaTopicConfigMessageFormatVersion("0.11.0-IV0")
+	KafkaTopicConfigMessageFormatVersion_0110Iv1 = KafkaTopicConfigMessageFormatVersion("0.11.0-IV1")
+	KafkaTopicConfigMessageFormatVersion_0110Iv2 = KafkaTopicConfigMessageFormatVersion("0.11.0-IV2")
+	KafkaTopicConfigMessageFormatVersion_10Iv0   = KafkaTopicConfigMessageFormatVersion("1.0-IV0")
+	KafkaTopicConfigMessageFormatVersion_11Iv0   = KafkaTopicConfigMessageFormatVersion("1.1-IV0")
+	KafkaTopicConfigMessageFormatVersion_20Iv0   = KafkaTopicConfigMessageFormatVersion("2.0-IV0")
+	KafkaTopicConfigMessageFormatVersion_20Iv1   = KafkaTopicConfigMessageFormatVersion("2.0-IV1")
+	KafkaTopicConfigMessageFormatVersion_21Iv0   = KafkaTopicConfigMessageFormatVersion("2.1-IV0")
+	KafkaTopicConfigMessageFormatVersion_21Iv1   = KafkaTopicConfigMessageFormatVersion("2.1-IV1")
+	KafkaTopicConfigMessageFormatVersion_21Iv2   = KafkaTopicConfigMessageFormatVersion("2.1-IV2")
+	KafkaTopicConfigMessageFormatVersion_22Iv0   = KafkaTopicConfigMessageFormatVersion("2.2-IV0")
+	KafkaTopicConfigMessageFormatVersion_22Iv1   = KafkaTopicConfigMessageFormatVersion("2.2-IV1")
+	KafkaTopicConfigMessageFormatVersion_23Iv0   = KafkaTopicConfigMessageFormatVersion("2.3-IV0")
+	KafkaTopicConfigMessageFormatVersion_23Iv1   = KafkaTopicConfigMessageFormatVersion("2.3-IV1")
+	KafkaTopicConfigMessageFormatVersion_24Iv0   = KafkaTopicConfigMessageFormatVersion("2.4-IV0")
+	KafkaTopicConfigMessageFormatVersion_24Iv1   = KafkaTopicConfigMessageFormatVersion("2.4-IV1")
+	KafkaTopicConfigMessageFormatVersion_25Iv0   = KafkaTopicConfigMessageFormatVersion("2.5-IV0")
+	KafkaTopicConfigMessageFormatVersion_26Iv0   = KafkaTopicConfigMessageFormatVersion("2.6-IV0")
+	KafkaTopicConfigMessageFormatVersion_27Iv0   = KafkaTopicConfigMessageFormatVersion("2.7-IV0")
+	KafkaTopicConfigMessageFormatVersion_27Iv1   = KafkaTopicConfigMessageFormatVersion("2.7-IV1")
+	KafkaTopicConfigMessageFormatVersion_27Iv2   = KafkaTopicConfigMessageFormatVersion("2.7-IV2")
+	KafkaTopicConfigMessageFormatVersion_28Iv0   = KafkaTopicConfigMessageFormatVersion("2.8-IV0")
+	KafkaTopicConfigMessageFormatVersion_28Iv1   = KafkaTopicConfigMessageFormatVersion("2.8-IV1")
+	KafkaTopicConfigMessageFormatVersion_30Iv0   = KafkaTopicConfigMessageFormatVersion("3.0-IV0")
+	KafkaTopicConfigMessageFormatVersion_30Iv1   = KafkaTopicConfigMessageFormatVersion("3.0-IV1")
+	KafkaTopicConfigMessageFormatVersion_31Iv0   = KafkaTopicConfigMessageFormatVersion("3.1-IV0")
+	KafkaTopicConfigMessageFormatVersion_32Iv0   = KafkaTopicConfigMessageFormatVersion("3.2-IV0")
+	KafkaTopicConfigMessageFormatVersion_33Iv0   = KafkaTopicConfigMessageFormatVersion("3.3-IV0")
+	KafkaTopicConfigMessageFormatVersion_33Iv1   = KafkaTopicConfigMessageFormatVersion("3.3-IV1")
+	KafkaTopicConfigMessageFormatVersion_33Iv2   = KafkaTopicConfigMessageFormatVersion("3.3-IV2")
+	KafkaTopicConfigMessageFormatVersion_33Iv3   = KafkaTopicConfigMessageFormatVersion("3.3-IV3")
+)
+
+func (KafkaTopicConfigMessageFormatVersion) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigMessageFormatVersion)(nil)).Elem()
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToKafkaTopicConfigMessageFormatVersionOutput() KafkaTopicConfigMessageFormatVersionOutput {
+	return pulumi.ToOutput(e).(KafkaTopicConfigMessageFormatVersionOutput)
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToKafkaTopicConfigMessageFormatVersionOutputWithContext(ctx context.Context) KafkaTopicConfigMessageFormatVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KafkaTopicConfigMessageFormatVersionOutput)
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToKafkaTopicConfigMessageFormatVersionPtrOutput() KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return e.ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return KafkaTopicConfigMessageFormatVersion(e).ToKafkaTopicConfigMessageFormatVersionOutputWithContext(ctx).ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(ctx)
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigMessageFormatVersion) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KafkaTopicConfigMessageFormatVersionOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigMessageFormatVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigMessageFormatVersion)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToKafkaTopicConfigMessageFormatVersionOutput() KafkaTopicConfigMessageFormatVersionOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToKafkaTopicConfigMessageFormatVersionOutputWithContext(ctx context.Context) KafkaTopicConfigMessageFormatVersionOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToKafkaTopicConfigMessageFormatVersionPtrOutput() KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return o.ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicConfigMessageFormatVersion) *KafkaTopicConfigMessageFormatVersion {
+		return &v
+	}).(KafkaTopicConfigMessageFormatVersionPtrOutput)
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigMessageFormatVersion) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageFormatVersionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigMessageFormatVersion) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicConfigMessageFormatVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigMessageFormatVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicConfigMessageFormatVersion)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigMessageFormatVersionPtrOutput) ToKafkaTopicConfigMessageFormatVersionPtrOutput() KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageFormatVersionPtrOutput) ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageFormatVersionPtrOutput) Elem() KafkaTopicConfigMessageFormatVersionOutput {
+	return o.ApplyT(func(v *KafkaTopicConfigMessageFormatVersion) KafkaTopicConfigMessageFormatVersion {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicConfigMessageFormatVersion
+		return ret
+	}).(KafkaTopicConfigMessageFormatVersionOutput)
+}
+
+func (o KafkaTopicConfigMessageFormatVersionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageFormatVersionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicConfigMessageFormatVersion) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KafkaTopicConfigMessageFormatVersionInput is an input type that accepts values of the KafkaTopicConfigMessageFormatVersion enum
+// A concrete instance of `KafkaTopicConfigMessageFormatVersionInput` can be one of the following:
+//
+//	KafkaTopicConfigMessageFormatVersion_080
+//	KafkaTopicConfigMessageFormatVersion_081
+//	KafkaTopicConfigMessageFormatVersion_082
+//	KafkaTopicConfigMessageFormatVersion_090
+//	KafkaTopicConfigMessageFormatVersion_0100Iv0
+//	KafkaTopicConfigMessageFormatVersion_0100Iv1
+//	KafkaTopicConfigMessageFormatVersion_0101Iv0
+//	KafkaTopicConfigMessageFormatVersion_0101Iv1
+//	KafkaTopicConfigMessageFormatVersion_0101Iv2
+//	KafkaTopicConfigMessageFormatVersion_0102Iv0
+//	KafkaTopicConfigMessageFormatVersion_0110Iv0
+//	KafkaTopicConfigMessageFormatVersion_0110Iv1
+//	KafkaTopicConfigMessageFormatVersion_0110Iv2
+//	KafkaTopicConfigMessageFormatVersion_10Iv0
+//	KafkaTopicConfigMessageFormatVersion_11Iv0
+//	KafkaTopicConfigMessageFormatVersion_20Iv0
+//	KafkaTopicConfigMessageFormatVersion_20Iv1
+//	KafkaTopicConfigMessageFormatVersion_21Iv0
+//	KafkaTopicConfigMessageFormatVersion_21Iv1
+//	KafkaTopicConfigMessageFormatVersion_21Iv2
+//	KafkaTopicConfigMessageFormatVersion_22Iv0
+//	KafkaTopicConfigMessageFormatVersion_22Iv1
+//	KafkaTopicConfigMessageFormatVersion_23Iv0
+//	KafkaTopicConfigMessageFormatVersion_23Iv1
+//	KafkaTopicConfigMessageFormatVersion_24Iv0
+//	KafkaTopicConfigMessageFormatVersion_24Iv1
+//	KafkaTopicConfigMessageFormatVersion_25Iv0
+//	KafkaTopicConfigMessageFormatVersion_26Iv0
+//	KafkaTopicConfigMessageFormatVersion_27Iv0
+//	KafkaTopicConfigMessageFormatVersion_27Iv1
+//	KafkaTopicConfigMessageFormatVersion_27Iv2
+//	KafkaTopicConfigMessageFormatVersion_28Iv0
+//	KafkaTopicConfigMessageFormatVersion_28Iv1
+//	KafkaTopicConfigMessageFormatVersion_30Iv0
+//	KafkaTopicConfigMessageFormatVersion_30Iv1
+//	KafkaTopicConfigMessageFormatVersion_31Iv0
+//	KafkaTopicConfigMessageFormatVersion_32Iv0
+//	KafkaTopicConfigMessageFormatVersion_33Iv0
+//	KafkaTopicConfigMessageFormatVersion_33Iv1
+//	KafkaTopicConfigMessageFormatVersion_33Iv2
+//	KafkaTopicConfigMessageFormatVersion_33Iv3
+type KafkaTopicConfigMessageFormatVersionInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigMessageFormatVersionOutput() KafkaTopicConfigMessageFormatVersionOutput
+	ToKafkaTopicConfigMessageFormatVersionOutputWithContext(context.Context) KafkaTopicConfigMessageFormatVersionOutput
+}
+
+var kafkaTopicConfigMessageFormatVersionPtrType = reflect.TypeOf((**KafkaTopicConfigMessageFormatVersion)(nil)).Elem()
+
+type KafkaTopicConfigMessageFormatVersionPtrInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigMessageFormatVersionPtrOutput() KafkaTopicConfigMessageFormatVersionPtrOutput
+	ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(context.Context) KafkaTopicConfigMessageFormatVersionPtrOutput
+}
+
+type kafkaTopicConfigMessageFormatVersionPtr string
+
+func KafkaTopicConfigMessageFormatVersionPtr(v string) KafkaTopicConfigMessageFormatVersionPtrInput {
+	return (*kafkaTopicConfigMessageFormatVersionPtr)(&v)
+}
+
+func (*kafkaTopicConfigMessageFormatVersionPtr) ElementType() reflect.Type {
+	return kafkaTopicConfigMessageFormatVersionPtrType
+}
+
+func (in *kafkaTopicConfigMessageFormatVersionPtr) ToKafkaTopicConfigMessageFormatVersionPtrOutput() KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return pulumi.ToOutput(in).(KafkaTopicConfigMessageFormatVersionPtrOutput)
+}
+
+func (in *kafkaTopicConfigMessageFormatVersionPtr) ToKafkaTopicConfigMessageFormatVersionPtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageFormatVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KafkaTopicConfigMessageFormatVersionPtrOutput)
+}
+
+// The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a message.
+type KafkaTopicConfigMessageTimestampType string
+
+const (
+	KafkaTopicConfigMessageTimestampTypeCreateTime    = KafkaTopicConfigMessageTimestampType("create_time")
+	KafkaTopicConfigMessageTimestampTypeLogAppendTime = KafkaTopicConfigMessageTimestampType("log_append_time")
+)
+
+func (KafkaTopicConfigMessageTimestampType) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigMessageTimestampType)(nil)).Elem()
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToKafkaTopicConfigMessageTimestampTypeOutput() KafkaTopicConfigMessageTimestampTypeOutput {
+	return pulumi.ToOutput(e).(KafkaTopicConfigMessageTimestampTypeOutput)
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToKafkaTopicConfigMessageTimestampTypeOutputWithContext(ctx context.Context) KafkaTopicConfigMessageTimestampTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KafkaTopicConfigMessageTimestampTypeOutput)
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToKafkaTopicConfigMessageTimestampTypePtrOutput() KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return e.ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return KafkaTopicConfigMessageTimestampType(e).ToKafkaTopicConfigMessageTimestampTypeOutputWithContext(ctx).ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(ctx)
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KafkaTopicConfigMessageTimestampType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KafkaTopicConfigMessageTimestampTypeOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigMessageTimestampTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicConfigMessageTimestampType)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToKafkaTopicConfigMessageTimestampTypeOutput() KafkaTopicConfigMessageTimestampTypeOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToKafkaTopicConfigMessageTimestampTypeOutputWithContext(ctx context.Context) KafkaTopicConfigMessageTimestampTypeOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToKafkaTopicConfigMessageTimestampTypePtrOutput() KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return o.ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicConfigMessageTimestampType) *KafkaTopicConfigMessageTimestampType {
+		return &v
+	}).(KafkaTopicConfigMessageTimestampTypePtrOutput)
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigMessageTimestampType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageTimestampTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicConfigMessageTimestampType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicConfigMessageTimestampTypePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicConfigMessageTimestampTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicConfigMessageTimestampType)(nil)).Elem()
+}
+
+func (o KafkaTopicConfigMessageTimestampTypePtrOutput) ToKafkaTopicConfigMessageTimestampTypePtrOutput() KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageTimestampTypePtrOutput) ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return o
+}
+
+func (o KafkaTopicConfigMessageTimestampTypePtrOutput) Elem() KafkaTopicConfigMessageTimestampTypeOutput {
+	return o.ApplyT(func(v *KafkaTopicConfigMessageTimestampType) KafkaTopicConfigMessageTimestampType {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicConfigMessageTimestampType
+		return ret
+	}).(KafkaTopicConfigMessageTimestampTypeOutput)
+}
+
+func (o KafkaTopicConfigMessageTimestampTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicConfigMessageTimestampTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicConfigMessageTimestampType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KafkaTopicConfigMessageTimestampTypeInput is an input type that accepts values of the KafkaTopicConfigMessageTimestampType enum
+// A concrete instance of `KafkaTopicConfigMessageTimestampTypeInput` can be one of the following:
+//
+//	KafkaTopicConfigMessageTimestampTypeCreateTime
+//	KafkaTopicConfigMessageTimestampTypeLogAppendTime
+type KafkaTopicConfigMessageTimestampTypeInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigMessageTimestampTypeOutput() KafkaTopicConfigMessageTimestampTypeOutput
+	ToKafkaTopicConfigMessageTimestampTypeOutputWithContext(context.Context) KafkaTopicConfigMessageTimestampTypeOutput
+}
+
+var kafkaTopicConfigMessageTimestampTypePtrType = reflect.TypeOf((**KafkaTopicConfigMessageTimestampType)(nil)).Elem()
+
+type KafkaTopicConfigMessageTimestampTypePtrInput interface {
+	pulumi.Input
+
+	ToKafkaTopicConfigMessageTimestampTypePtrOutput() KafkaTopicConfigMessageTimestampTypePtrOutput
+	ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(context.Context) KafkaTopicConfigMessageTimestampTypePtrOutput
+}
+
+type kafkaTopicConfigMessageTimestampTypePtr string
+
+func KafkaTopicConfigMessageTimestampTypePtr(v string) KafkaTopicConfigMessageTimestampTypePtrInput {
+	return (*kafkaTopicConfigMessageTimestampTypePtr)(&v)
+}
+
+func (*kafkaTopicConfigMessageTimestampTypePtr) ElementType() reflect.Type {
+	return kafkaTopicConfigMessageTimestampTypePtrType
+}
+
+func (in *kafkaTopicConfigMessageTimestampTypePtr) ToKafkaTopicConfigMessageTimestampTypePtrOutput() KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return pulumi.ToOutput(in).(KafkaTopicConfigMessageTimestampTypePtrOutput)
+}
+
+func (in *kafkaTopicConfigMessageTimestampTypePtr) ToKafkaTopicConfigMessageTimestampTypePtrOutputWithContext(ctx context.Context) KafkaTopicConfigMessageTimestampTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KafkaTopicConfigMessageTimestampTypePtrOutput)
+}
+
+// The state of the Kafka topic.
+type KafkaTopicPropertiesState string
+
+const (
+	KafkaTopicPropertiesStateActive      = KafkaTopicPropertiesState("active")
+	KafkaTopicPropertiesStateConfiguring = KafkaTopicPropertiesState("configuring")
+	KafkaTopicPropertiesStateDeleting    = KafkaTopicPropertiesState("deleting")
+	KafkaTopicPropertiesStateUnknown     = KafkaTopicPropertiesState("unknown")
+)
+
+type KafkaTopicPropertiesStateOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicPropertiesStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicPropertiesState)(nil)).Elem()
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToKafkaTopicPropertiesStateOutput() KafkaTopicPropertiesStateOutput {
+	return o
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToKafkaTopicPropertiesStateOutputWithContext(ctx context.Context) KafkaTopicPropertiesStateOutput {
+	return o
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToKafkaTopicPropertiesStatePtrOutput() KafkaTopicPropertiesStatePtrOutput {
+	return o.ToKafkaTopicPropertiesStatePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToKafkaTopicPropertiesStatePtrOutputWithContext(ctx context.Context) KafkaTopicPropertiesStatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicPropertiesState) *KafkaTopicPropertiesState {
+		return &v
+	}).(KafkaTopicPropertiesStatePtrOutput)
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicPropertiesState) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicPropertiesStateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicPropertiesState) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicPropertiesStatePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicPropertiesStatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicPropertiesState)(nil)).Elem()
+}
+
+func (o KafkaTopicPropertiesStatePtrOutput) ToKafkaTopicPropertiesStatePtrOutput() KafkaTopicPropertiesStatePtrOutput {
+	return o
+}
+
+func (o KafkaTopicPropertiesStatePtrOutput) ToKafkaTopicPropertiesStatePtrOutputWithContext(ctx context.Context) KafkaTopicPropertiesStatePtrOutput {
+	return o
+}
+
+func (o KafkaTopicPropertiesStatePtrOutput) Elem() KafkaTopicPropertiesStateOutput {
+	return o.ApplyT(func(v *KafkaTopicPropertiesState) KafkaTopicPropertiesState {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicPropertiesState
+		return ret
+	}).(KafkaTopicPropertiesStateOutput)
+}
+
+func (o KafkaTopicPropertiesStatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicPropertiesStatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicPropertiesState) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The state of the Kafka topic.
+type KafkaTopicVerboseState string
+
+const (
+	KafkaTopicVerboseStateActive      = KafkaTopicVerboseState("active")
+	KafkaTopicVerboseStateConfiguring = KafkaTopicVerboseState("configuring")
+	KafkaTopicVerboseStateDeleting    = KafkaTopicVerboseState("deleting")
+	KafkaTopicVerboseStateUnknown     = KafkaTopicVerboseState("unknown")
+)
+
+type KafkaTopicVerboseStateOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicVerboseStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KafkaTopicVerboseState)(nil)).Elem()
+}
+
+func (o KafkaTopicVerboseStateOutput) ToKafkaTopicVerboseStateOutput() KafkaTopicVerboseStateOutput {
+	return o
+}
+
+func (o KafkaTopicVerboseStateOutput) ToKafkaTopicVerboseStateOutputWithContext(ctx context.Context) KafkaTopicVerboseStateOutput {
+	return o
+}
+
+func (o KafkaTopicVerboseStateOutput) ToKafkaTopicVerboseStatePtrOutput() KafkaTopicVerboseStatePtrOutput {
+	return o.ToKafkaTopicVerboseStatePtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicVerboseStateOutput) ToKafkaTopicVerboseStatePtrOutputWithContext(ctx context.Context) KafkaTopicVerboseStatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KafkaTopicVerboseState) *KafkaTopicVerboseState {
+		return &v
+	}).(KafkaTopicVerboseStatePtrOutput)
+}
+
+func (o KafkaTopicVerboseStateOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicVerboseStateOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicVerboseState) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KafkaTopicVerboseStateOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicVerboseStateOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KafkaTopicVerboseState) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KafkaTopicVerboseStatePtrOutput struct{ *pulumi.OutputState }
+
+func (KafkaTopicVerboseStatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KafkaTopicVerboseState)(nil)).Elem()
+}
+
+func (o KafkaTopicVerboseStatePtrOutput) ToKafkaTopicVerboseStatePtrOutput() KafkaTopicVerboseStatePtrOutput {
+	return o
+}
+
+func (o KafkaTopicVerboseStatePtrOutput) ToKafkaTopicVerboseStatePtrOutputWithContext(ctx context.Context) KafkaTopicVerboseStatePtrOutput {
+	return o
+}
+
+func (o KafkaTopicVerboseStatePtrOutput) Elem() KafkaTopicVerboseStateOutput {
+	return o.ApplyT(func(v *KafkaTopicVerboseState) KafkaTopicVerboseState {
+		if v != nil {
+			return *v
+		}
+		var ret KafkaTopicVerboseState
+		return ret
+	}).(KafkaTopicVerboseStateOutput)
+}
+
+func (o KafkaTopicVerboseStatePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KafkaTopicVerboseStatePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KafkaTopicVerboseState) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Type of logsink integration.
+//
+// - Use `datadog` for Datadog integration **only with MongoDB clusters**.
+// - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding.
+// - Other supported types include `elasticsearch` and `opensearch`.
+//
+// More details about the configuration can be found in the `config` property.
+type LogsinkBaseSinkType string
+
+const (
+	LogsinkBaseSinkTypeRsyslog       = LogsinkBaseSinkType("rsyslog")
+	LogsinkBaseSinkTypeElasticsearch = LogsinkBaseSinkType("elasticsearch")
+	LogsinkBaseSinkTypeOpensearch    = LogsinkBaseSinkType("opensearch")
+	LogsinkBaseSinkTypeDatadog       = LogsinkBaseSinkType("datadog")
+)
+
+func (LogsinkBaseSinkType) ElementType() reflect.Type {
+	return reflect.TypeOf((*LogsinkBaseSinkType)(nil)).Elem()
+}
+
+func (e LogsinkBaseSinkType) ToLogsinkBaseSinkTypeOutput() LogsinkBaseSinkTypeOutput {
+	return pulumi.ToOutput(e).(LogsinkBaseSinkTypeOutput)
+}
+
+func (e LogsinkBaseSinkType) ToLogsinkBaseSinkTypeOutputWithContext(ctx context.Context) LogsinkBaseSinkTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LogsinkBaseSinkTypeOutput)
+}
+
+func (e LogsinkBaseSinkType) ToLogsinkBaseSinkTypePtrOutput() LogsinkBaseSinkTypePtrOutput {
+	return e.ToLogsinkBaseSinkTypePtrOutputWithContext(context.Background())
+}
+
+func (e LogsinkBaseSinkType) ToLogsinkBaseSinkTypePtrOutputWithContext(ctx context.Context) LogsinkBaseSinkTypePtrOutput {
+	return LogsinkBaseSinkType(e).ToLogsinkBaseSinkTypeOutputWithContext(ctx).ToLogsinkBaseSinkTypePtrOutputWithContext(ctx)
+}
+
+func (e LogsinkBaseSinkType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LogsinkBaseSinkType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LogsinkBaseSinkType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LogsinkBaseSinkType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LogsinkBaseSinkTypeOutput struct{ *pulumi.OutputState }
+
+func (LogsinkBaseSinkTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LogsinkBaseSinkType)(nil)).Elem()
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToLogsinkBaseSinkTypeOutput() LogsinkBaseSinkTypeOutput {
+	return o
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToLogsinkBaseSinkTypeOutputWithContext(ctx context.Context) LogsinkBaseSinkTypeOutput {
+	return o
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToLogsinkBaseSinkTypePtrOutput() LogsinkBaseSinkTypePtrOutput {
+	return o.ToLogsinkBaseSinkTypePtrOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToLogsinkBaseSinkTypePtrOutputWithContext(ctx context.Context) LogsinkBaseSinkTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LogsinkBaseSinkType) *LogsinkBaseSinkType {
+		return &v
+	}).(LogsinkBaseSinkTypePtrOutput)
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LogsinkBaseSinkType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseSinkTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LogsinkBaseSinkType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LogsinkBaseSinkTypePtrOutput struct{ *pulumi.OutputState }
+
+func (LogsinkBaseSinkTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LogsinkBaseSinkType)(nil)).Elem()
+}
+
+func (o LogsinkBaseSinkTypePtrOutput) ToLogsinkBaseSinkTypePtrOutput() LogsinkBaseSinkTypePtrOutput {
+	return o
+}
+
+func (o LogsinkBaseSinkTypePtrOutput) ToLogsinkBaseSinkTypePtrOutputWithContext(ctx context.Context) LogsinkBaseSinkTypePtrOutput {
+	return o
+}
+
+func (o LogsinkBaseSinkTypePtrOutput) Elem() LogsinkBaseSinkTypeOutput {
+	return o.ApplyT(func(v *LogsinkBaseSinkType) LogsinkBaseSinkType {
+		if v != nil {
+			return *v
+		}
+		var ret LogsinkBaseSinkType
+		return ret
+	}).(LogsinkBaseSinkTypeOutput)
+}
+
+func (o LogsinkBaseSinkTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseSinkTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LogsinkBaseSinkType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LogsinkBaseSinkTypeInput is an input type that accepts values of the LogsinkBaseSinkType enum
+// A concrete instance of `LogsinkBaseSinkTypeInput` can be one of the following:
+//
+//	LogsinkBaseSinkTypeRsyslog
+//	LogsinkBaseSinkTypeElasticsearch
+//	LogsinkBaseSinkTypeOpensearch
+//	LogsinkBaseSinkTypeDatadog
+type LogsinkBaseSinkTypeInput interface {
+	pulumi.Input
+
+	ToLogsinkBaseSinkTypeOutput() LogsinkBaseSinkTypeOutput
+	ToLogsinkBaseSinkTypeOutputWithContext(context.Context) LogsinkBaseSinkTypeOutput
+}
+
+var logsinkBaseSinkTypePtrType = reflect.TypeOf((**LogsinkBaseSinkType)(nil)).Elem()
+
+type LogsinkBaseSinkTypePtrInput interface {
+	pulumi.Input
+
+	ToLogsinkBaseSinkTypePtrOutput() LogsinkBaseSinkTypePtrOutput
+	ToLogsinkBaseSinkTypePtrOutputWithContext(context.Context) LogsinkBaseSinkTypePtrOutput
+}
+
+type logsinkBaseSinkTypePtr string
+
+func LogsinkBaseSinkTypePtr(v string) LogsinkBaseSinkTypePtrInput {
+	return (*logsinkBaseSinkTypePtr)(&v)
+}
+
+func (*logsinkBaseSinkTypePtr) ElementType() reflect.Type {
+	return logsinkBaseSinkTypePtrType
+}
+
+func (in *logsinkBaseSinkTypePtr) ToLogsinkBaseSinkTypePtrOutput() LogsinkBaseSinkTypePtrOutput {
+	return pulumi.ToOutput(in).(LogsinkBaseSinkTypePtrOutput)
+}
+
+func (in *logsinkBaseSinkTypePtr) ToLogsinkBaseSinkTypePtrOutputWithContext(ctx context.Context) LogsinkBaseSinkTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LogsinkBaseSinkTypePtrOutput)
+}
+
+type LogsinkBaseVerboseSinkType string
+
+const (
+	LogsinkBaseVerboseSinkTypeRsyslog       = LogsinkBaseVerboseSinkType("rsyslog")
+	LogsinkBaseVerboseSinkTypeElasticsearch = LogsinkBaseVerboseSinkType("elasticsearch")
+	LogsinkBaseVerboseSinkTypeOpensearch    = LogsinkBaseVerboseSinkType("opensearch")
+)
+
+type LogsinkBaseVerboseSinkTypeOutput struct{ *pulumi.OutputState }
+
+func (LogsinkBaseVerboseSinkTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LogsinkBaseVerboseSinkType)(nil)).Elem()
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToLogsinkBaseVerboseSinkTypeOutput() LogsinkBaseVerboseSinkTypeOutput {
+	return o
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToLogsinkBaseVerboseSinkTypeOutputWithContext(ctx context.Context) LogsinkBaseVerboseSinkTypeOutput {
+	return o
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToLogsinkBaseVerboseSinkTypePtrOutput() LogsinkBaseVerboseSinkTypePtrOutput {
+	return o.ToLogsinkBaseVerboseSinkTypePtrOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToLogsinkBaseVerboseSinkTypePtrOutputWithContext(ctx context.Context) LogsinkBaseVerboseSinkTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LogsinkBaseVerboseSinkType) *LogsinkBaseVerboseSinkType {
+		return &v
+	}).(LogsinkBaseVerboseSinkTypePtrOutput)
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LogsinkBaseVerboseSinkType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseVerboseSinkTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LogsinkBaseVerboseSinkType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LogsinkBaseVerboseSinkTypePtrOutput struct{ *pulumi.OutputState }
+
+func (LogsinkBaseVerboseSinkTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LogsinkBaseVerboseSinkType)(nil)).Elem()
+}
+
+func (o LogsinkBaseVerboseSinkTypePtrOutput) ToLogsinkBaseVerboseSinkTypePtrOutput() LogsinkBaseVerboseSinkTypePtrOutput {
+	return o
+}
+
+func (o LogsinkBaseVerboseSinkTypePtrOutput) ToLogsinkBaseVerboseSinkTypePtrOutputWithContext(ctx context.Context) LogsinkBaseVerboseSinkTypePtrOutput {
+	return o
+}
+
+func (o LogsinkBaseVerboseSinkTypePtrOutput) Elem() LogsinkBaseVerboseSinkTypeOutput {
+	return o.ApplyT(func(v *LogsinkBaseVerboseSinkType) LogsinkBaseVerboseSinkType {
+		if v != nil {
+			return *v
+		}
+		var ret LogsinkBaseVerboseSinkType
+		return ret
+	}).(LogsinkBaseVerboseSinkTypeOutput)
+}
+
+func (o LogsinkBaseVerboseSinkTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LogsinkBaseVerboseSinkTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LogsinkBaseVerboseSinkType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the default consistency behavior of reads from the database. Data that is returned from the query with may or may not have been acknowledged by all nodes in the replicaset depending on this value.  Learn more [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
+type MongoAdvancedConfigDefaultReadConcern string
+
+const (
+	MongoAdvancedConfigDefaultReadConcernLocal     = MongoAdvancedConfigDefaultReadConcern("local")
+	MongoAdvancedConfigDefaultReadConcernAvailable = MongoAdvancedConfigDefaultReadConcern("available")
+	MongoAdvancedConfigDefaultReadConcernMajority  = MongoAdvancedConfigDefaultReadConcern("majority")
+)
+
+type MongoAdvancedConfigDefaultReadConcernOutput struct{ *pulumi.OutputState }
+
+func (MongoAdvancedConfigDefaultReadConcernOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MongoAdvancedConfigDefaultReadConcern)(nil)).Elem()
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToMongoAdvancedConfigDefaultReadConcernOutput() MongoAdvancedConfigDefaultReadConcernOutput {
+	return o
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToMongoAdvancedConfigDefaultReadConcernOutputWithContext(ctx context.Context) MongoAdvancedConfigDefaultReadConcernOutput {
+	return o
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToMongoAdvancedConfigDefaultReadConcernPtrOutput() MongoAdvancedConfigDefaultReadConcernPtrOutput {
+	return o.ToMongoAdvancedConfigDefaultReadConcernPtrOutputWithContext(context.Background())
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToMongoAdvancedConfigDefaultReadConcernPtrOutputWithContext(ctx context.Context) MongoAdvancedConfigDefaultReadConcernPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MongoAdvancedConfigDefaultReadConcern) *MongoAdvancedConfigDefaultReadConcern {
+		return &v
+	}).(MongoAdvancedConfigDefaultReadConcernPtrOutput)
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MongoAdvancedConfigDefaultReadConcern) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MongoAdvancedConfigDefaultReadConcern) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MongoAdvancedConfigDefaultReadConcernPtrOutput struct{ *pulumi.OutputState }
+
+func (MongoAdvancedConfigDefaultReadConcernPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MongoAdvancedConfigDefaultReadConcern)(nil)).Elem()
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernPtrOutput) ToMongoAdvancedConfigDefaultReadConcernPtrOutput() MongoAdvancedConfigDefaultReadConcernPtrOutput {
+	return o
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernPtrOutput) ToMongoAdvancedConfigDefaultReadConcernPtrOutputWithContext(ctx context.Context) MongoAdvancedConfigDefaultReadConcernPtrOutput {
+	return o
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernPtrOutput) Elem() MongoAdvancedConfigDefaultReadConcernOutput {
+	return o.ApplyT(func(v *MongoAdvancedConfigDefaultReadConcern) MongoAdvancedConfigDefaultReadConcern {
+		if v != nil {
+			return *v
+		}
+		var ret MongoAdvancedConfigDefaultReadConcern
+		return ret
+	}).(MongoAdvancedConfigDefaultReadConcernOutput)
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MongoAdvancedConfigDefaultReadConcernPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MongoAdvancedConfigDefaultReadConcern) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+//   - 0 &mdash; disables this functionality, dirty pages in the same extent are not flushed.
+//   - 1 &mdash; flushes contiguous dirty pages in the same extent.
+//   - 2 &mdash; flushes dirty pages in the same extent.
+type MysqlAdvancedConfigInnodbFlushNeighbors int
+
+const (
+	MysqlAdvancedConfigInnodbFlushNeighborsZero = MysqlAdvancedConfigInnodbFlushNeighbors(0)
+	MysqlAdvancedConfigInnodbFlushNeighborsOne  = MysqlAdvancedConfigInnodbFlushNeighbors(1)
+	MysqlAdvancedConfigInnodbFlushNeighborsTwo  = MysqlAdvancedConfigInnodbFlushNeighbors(2)
+)
+
+type MysqlAdvancedConfigInnodbFlushNeighborsOutput struct{ *pulumi.OutputState }
+
+func (MysqlAdvancedConfigInnodbFlushNeighborsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MysqlAdvancedConfigInnodbFlushNeighbors)(nil)).Elem()
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToMysqlAdvancedConfigInnodbFlushNeighborsOutput() MysqlAdvancedConfigInnodbFlushNeighborsOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToMysqlAdvancedConfigInnodbFlushNeighborsOutputWithContext(ctx context.Context) MysqlAdvancedConfigInnodbFlushNeighborsOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToMysqlAdvancedConfigInnodbFlushNeighborsPtrOutput() MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput {
+	return o.ToMysqlAdvancedConfigInnodbFlushNeighborsPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToMysqlAdvancedConfigInnodbFlushNeighborsPtrOutputWithContext(ctx context.Context) MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MysqlAdvancedConfigInnodbFlushNeighbors) *MysqlAdvancedConfigInnodbFlushNeighbors {
+		return &v
+	}).(MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput)
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToIntOutput() pulumi.IntOutput {
+	return o.ToIntOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToIntOutputWithContext(ctx context.Context) pulumi.IntOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlAdvancedConfigInnodbFlushNeighbors) int {
+		return int(e)
+	}).(pulumi.IntOutput)
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlAdvancedConfigInnodbFlushNeighbors) *int {
+		v := int(e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+type MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput struct{ *pulumi.OutputState }
+
+func (MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MysqlAdvancedConfigInnodbFlushNeighbors)(nil)).Elem()
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput) ToMysqlAdvancedConfigInnodbFlushNeighborsPtrOutput() MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput) ToMysqlAdvancedConfigInnodbFlushNeighborsPtrOutputWithContext(ctx context.Context) MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput) Elem() MysqlAdvancedConfigInnodbFlushNeighborsOutput {
+	return o.ApplyT(func(v *MysqlAdvancedConfigInnodbFlushNeighbors) MysqlAdvancedConfigInnodbFlushNeighbors {
+		if v != nil {
+			return *v
+		}
+		var ret MysqlAdvancedConfigInnodbFlushNeighbors
+		return ret
+	}).(MysqlAdvancedConfigInnodbFlushNeighborsOutput)
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput) ToIntPtrOutput() pulumi.IntPtrOutput {
+	return o.ToIntPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput) ToIntPtrOutputWithContext(ctx context.Context) pulumi.IntPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MysqlAdvancedConfigInnodbFlushNeighbors) *int {
+		if e == nil {
+			return nil
+		}
+		v := int(*e)
+		return &v
+	}).(pulumi.IntPtrOutput)
+}
+
+// The storage engine for in-memory internal temporary tables.
+type MysqlAdvancedConfigInternalTmpMemStorageEngine string
+
+const (
+	MysqlAdvancedConfigInternalTmpMemStorageEngineTempTable = MysqlAdvancedConfigInternalTmpMemStorageEngine("TempTable")
+	MysqlAdvancedConfigInternalTmpMemStorageEngineMemory    = MysqlAdvancedConfigInternalTmpMemStorageEngine("MEMORY")
+)
+
+type MysqlAdvancedConfigInternalTmpMemStorageEngineOutput struct{ *pulumi.OutputState }
+
+func (MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MysqlAdvancedConfigInternalTmpMemStorageEngine)(nil)).Elem()
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToMysqlAdvancedConfigInternalTmpMemStorageEngineOutput() MysqlAdvancedConfigInternalTmpMemStorageEngineOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToMysqlAdvancedConfigInternalTmpMemStorageEngineOutputWithContext(ctx context.Context) MysqlAdvancedConfigInternalTmpMemStorageEngineOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToMysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput() MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput {
+	return o.ToMysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToMysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutputWithContext(ctx context.Context) MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MysqlAdvancedConfigInternalTmpMemStorageEngine) *MysqlAdvancedConfigInternalTmpMemStorageEngine {
+		return &v
+	}).(MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput)
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlAdvancedConfigInternalTmpMemStorageEngine) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEngineOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlAdvancedConfigInternalTmpMemStorageEngine) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput struct{ *pulumi.OutputState }
+
+func (MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MysqlAdvancedConfigInternalTmpMemStorageEngine)(nil)).Elem()
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput) ToMysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput() MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput) ToMysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutputWithContext(ctx context.Context) MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput) Elem() MysqlAdvancedConfigInternalTmpMemStorageEngineOutput {
+	return o.ApplyT(func(v *MysqlAdvancedConfigInternalTmpMemStorageEngine) MysqlAdvancedConfigInternalTmpMemStorageEngine {
+		if v != nil {
+			return *v
+		}
+		var ret MysqlAdvancedConfigInternalTmpMemStorageEngine
+		return ret
+	}).(MysqlAdvancedConfigInternalTmpMemStorageEngineOutput)
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MysqlAdvancedConfigInternalTmpMemStorageEngine) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Defines the destination for logs. Can be `INSIGHTS`, `TABLE`, or both (`INSIGHTS,TABLE`), or `NONE` to disable logs. To specify both destinations, use `INSIGHTS,TABLE` (order matters). Default is NONE.
+type MysqlAdvancedConfigLogOutput string
+
+const (
+	MysqlAdvancedConfigLogOutputInsights      = MysqlAdvancedConfigLogOutput("INSIGHTS")
+	MysqlAdvancedConfigLogOutputTable         = MysqlAdvancedConfigLogOutput("TABLE")
+	MysqlAdvancedConfigLogOutputInsightstable = MysqlAdvancedConfigLogOutput("INSIGHTS,TABLE")
+	MysqlAdvancedConfigLogOutputNone          = MysqlAdvancedConfigLogOutput("NONE")
+)
+
+type MysqlAdvancedConfigLogOutputOutput struct{ *pulumi.OutputState }
+
+func (MysqlAdvancedConfigLogOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MysqlAdvancedConfigLogOutput)(nil)).Elem()
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToMysqlAdvancedConfigLogOutputOutput() MysqlAdvancedConfigLogOutputOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToMysqlAdvancedConfigLogOutputOutputWithContext(ctx context.Context) MysqlAdvancedConfigLogOutputOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToMysqlAdvancedConfigLogOutputPtrOutput() MysqlAdvancedConfigLogOutputPtrOutput {
+	return o.ToMysqlAdvancedConfigLogOutputPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToMysqlAdvancedConfigLogOutputPtrOutputWithContext(ctx context.Context) MysqlAdvancedConfigLogOutputPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MysqlAdvancedConfigLogOutput) *MysqlAdvancedConfigLogOutput {
+		return &v
+	}).(MysqlAdvancedConfigLogOutputPtrOutput)
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlAdvancedConfigLogOutput) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigLogOutputOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e MysqlAdvancedConfigLogOutput) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type MysqlAdvancedConfigLogOutputPtrOutput struct{ *pulumi.OutputState }
+
+func (MysqlAdvancedConfigLogOutputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MysqlAdvancedConfigLogOutput)(nil)).Elem()
+}
+
+func (o MysqlAdvancedConfigLogOutputPtrOutput) ToMysqlAdvancedConfigLogOutputPtrOutput() MysqlAdvancedConfigLogOutputPtrOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigLogOutputPtrOutput) ToMysqlAdvancedConfigLogOutputPtrOutputWithContext(ctx context.Context) MysqlAdvancedConfigLogOutputPtrOutput {
+	return o
+}
+
+func (o MysqlAdvancedConfigLogOutputPtrOutput) Elem() MysqlAdvancedConfigLogOutputOutput {
+	return o.ApplyT(func(v *MysqlAdvancedConfigLogOutput) MysqlAdvancedConfigLogOutput {
+		if v != nil {
+			return *v
+		}
+		var ret MysqlAdvancedConfigLogOutput
+		return ret
+	}).(MysqlAdvancedConfigLogOutputOutput)
+}
+
+func (o MysqlAdvancedConfigLogOutputPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o MysqlAdvancedConfigLogOutputPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *MysqlAdvancedConfigLogOutput) *string {
 		if e == nil {
 			return nil
 		}
@@ -1412,6 +4292,7 @@ type OnlineMigrationStatus string
 
 const (
 	OnlineMigrationStatusRunning  = OnlineMigrationStatus("running")
+	OnlineMigrationStatusSyncing  = OnlineMigrationStatus("syncing")
 	OnlineMigrationStatusCanceled = OnlineMigrationStatus("canceled")
 	OnlineMigrationStatusError    = OnlineMigrationStatus("error")
 	OnlineMigrationStatusDone     = OnlineMigrationStatus("done")
@@ -1500,90 +4381,276 @@ func (o OnlineMigrationStatusPtrOutput) ToStringPtrOutputWithContext(ctx context
 	}).(pulumi.StringPtrOutput)
 }
 
-// PGBouncer pool mode
-type PgbouncerAutodbPoolMode string
+// The health of the OpenSearch index.
+type OpensearchIndexPropertiesHealth string
 
 const (
-	PgbouncerAutodbPoolModeSession     = PgbouncerAutodbPoolMode("session")
-	PgbouncerAutodbPoolModeTransaction = PgbouncerAutodbPoolMode("transaction")
-	PgbouncerAutodbPoolModeStatement   = PgbouncerAutodbPoolMode("statement")
+	OpensearchIndexPropertiesHealthUnknown = OpensearchIndexPropertiesHealth("unknown")
+	OpensearchIndexPropertiesHealthGreen   = OpensearchIndexPropertiesHealth("green")
+	OpensearchIndexPropertiesHealthYellow  = OpensearchIndexPropertiesHealth("yellow")
+	OpensearchIndexPropertiesHealthRed     = OpensearchIndexPropertiesHealth("red")
 )
 
-type PgbouncerAutodbPoolModeOutput struct{ *pulumi.OutputState }
+type OpensearchIndexPropertiesHealthOutput struct{ *pulumi.OutputState }
 
-func (PgbouncerAutodbPoolModeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PgbouncerAutodbPoolMode)(nil)).Elem()
+func (OpensearchIndexPropertiesHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchIndexPropertiesHealth)(nil)).Elem()
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToPgbouncerAutodbPoolModeOutput() PgbouncerAutodbPoolModeOutput {
+func (o OpensearchIndexPropertiesHealthOutput) ToOpensearchIndexPropertiesHealthOutput() OpensearchIndexPropertiesHealthOutput {
 	return o
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToPgbouncerAutodbPoolModeOutputWithContext(ctx context.Context) PgbouncerAutodbPoolModeOutput {
+func (o OpensearchIndexPropertiesHealthOutput) ToOpensearchIndexPropertiesHealthOutputWithContext(ctx context.Context) OpensearchIndexPropertiesHealthOutput {
 	return o
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToPgbouncerAutodbPoolModePtrOutput() PgbouncerAutodbPoolModePtrOutput {
-	return o.ToPgbouncerAutodbPoolModePtrOutputWithContext(context.Background())
+func (o OpensearchIndexPropertiesHealthOutput) ToOpensearchIndexPropertiesHealthPtrOutput() OpensearchIndexPropertiesHealthPtrOutput {
+	return o.ToOpensearchIndexPropertiesHealthPtrOutputWithContext(context.Background())
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToPgbouncerAutodbPoolModePtrOutputWithContext(ctx context.Context) PgbouncerAutodbPoolModePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PgbouncerAutodbPoolMode) *PgbouncerAutodbPoolMode {
+func (o OpensearchIndexPropertiesHealthOutput) ToOpensearchIndexPropertiesHealthPtrOutputWithContext(ctx context.Context) OpensearchIndexPropertiesHealthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OpensearchIndexPropertiesHealth) *OpensearchIndexPropertiesHealth {
 		return &v
-	}).(PgbouncerAutodbPoolModePtrOutput)
+	}).(OpensearchIndexPropertiesHealthPtrOutput)
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToStringOutput() pulumi.StringOutput {
+func (o OpensearchIndexPropertiesHealthOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerAutodbPoolMode) string {
+func (o OpensearchIndexPropertiesHealthOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OpensearchIndexPropertiesHealth) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o OpensearchIndexPropertiesHealthOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PgbouncerAutodbPoolModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerAutodbPoolMode) *string {
+func (o OpensearchIndexPropertiesHealthOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OpensearchIndexPropertiesHealth) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PgbouncerAutodbPoolModePtrOutput struct{ *pulumi.OutputState }
+type OpensearchIndexPropertiesHealthPtrOutput struct{ *pulumi.OutputState }
 
-func (PgbouncerAutodbPoolModePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PgbouncerAutodbPoolMode)(nil)).Elem()
+func (OpensearchIndexPropertiesHealthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchIndexPropertiesHealth)(nil)).Elem()
 }
 
-func (o PgbouncerAutodbPoolModePtrOutput) ToPgbouncerAutodbPoolModePtrOutput() PgbouncerAutodbPoolModePtrOutput {
+func (o OpensearchIndexPropertiesHealthPtrOutput) ToOpensearchIndexPropertiesHealthPtrOutput() OpensearchIndexPropertiesHealthPtrOutput {
 	return o
 }
 
-func (o PgbouncerAutodbPoolModePtrOutput) ToPgbouncerAutodbPoolModePtrOutputWithContext(ctx context.Context) PgbouncerAutodbPoolModePtrOutput {
+func (o OpensearchIndexPropertiesHealthPtrOutput) ToOpensearchIndexPropertiesHealthPtrOutputWithContext(ctx context.Context) OpensearchIndexPropertiesHealthPtrOutput {
 	return o
 }
 
-func (o PgbouncerAutodbPoolModePtrOutput) Elem() PgbouncerAutodbPoolModeOutput {
-	return o.ApplyT(func(v *PgbouncerAutodbPoolMode) PgbouncerAutodbPoolMode {
+func (o OpensearchIndexPropertiesHealthPtrOutput) Elem() OpensearchIndexPropertiesHealthOutput {
+	return o.ApplyT(func(v *OpensearchIndexPropertiesHealth) OpensearchIndexPropertiesHealth {
 		if v != nil {
 			return *v
 		}
-		var ret PgbouncerAutodbPoolMode
+		var ret OpensearchIndexPropertiesHealth
 		return ret
-	}).(PgbouncerAutodbPoolModeOutput)
+	}).(OpensearchIndexPropertiesHealthOutput)
 }
 
-func (o PgbouncerAutodbPoolModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o OpensearchIndexPropertiesHealthPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PgbouncerAutodbPoolModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PgbouncerAutodbPoolMode) *string {
+func (o OpensearchIndexPropertiesHealthPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *OpensearchIndexPropertiesHealth) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The status of the OpenSearch index.
+type OpensearchIndexPropertiesStatus string
+
+const (
+	OpensearchIndexPropertiesStatusUnknown = OpensearchIndexPropertiesStatus("unknown")
+	OpensearchIndexPropertiesStatusOpen    = OpensearchIndexPropertiesStatus("open")
+	OpensearchIndexPropertiesStatusClose   = OpensearchIndexPropertiesStatus("close")
+	OpensearchIndexPropertiesStatusNone    = OpensearchIndexPropertiesStatus("none")
+)
+
+type OpensearchIndexPropertiesStatusOutput struct{ *pulumi.OutputState }
+
+func (OpensearchIndexPropertiesStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchIndexPropertiesStatus)(nil)).Elem()
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToOpensearchIndexPropertiesStatusOutput() OpensearchIndexPropertiesStatusOutput {
+	return o
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToOpensearchIndexPropertiesStatusOutputWithContext(ctx context.Context) OpensearchIndexPropertiesStatusOutput {
+	return o
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToOpensearchIndexPropertiesStatusPtrOutput() OpensearchIndexPropertiesStatusPtrOutput {
+	return o.ToOpensearchIndexPropertiesStatusPtrOutputWithContext(context.Background())
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToOpensearchIndexPropertiesStatusPtrOutputWithContext(ctx context.Context) OpensearchIndexPropertiesStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OpensearchIndexPropertiesStatus) *OpensearchIndexPropertiesStatus {
+		return &v
+	}).(OpensearchIndexPropertiesStatusPtrOutput)
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OpensearchIndexPropertiesStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OpensearchIndexPropertiesStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OpensearchIndexPropertiesStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type OpensearchIndexPropertiesStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (OpensearchIndexPropertiesStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchIndexPropertiesStatus)(nil)).Elem()
+}
+
+func (o OpensearchIndexPropertiesStatusPtrOutput) ToOpensearchIndexPropertiesStatusPtrOutput() OpensearchIndexPropertiesStatusPtrOutput {
+	return o
+}
+
+func (o OpensearchIndexPropertiesStatusPtrOutput) ToOpensearchIndexPropertiesStatusPtrOutputWithContext(ctx context.Context) OpensearchIndexPropertiesStatusPtrOutput {
+	return o
+}
+
+func (o OpensearchIndexPropertiesStatusPtrOutput) Elem() OpensearchIndexPropertiesStatusOutput {
+	return o.ApplyT(func(v *OpensearchIndexPropertiesStatus) OpensearchIndexPropertiesStatus {
+		if v != nil {
+			return *v
+		}
+		var ret OpensearchIndexPropertiesStatus
+		return ret
+	}).(OpensearchIndexPropertiesStatusOutput)
+}
+
+func (o OpensearchIndexPropertiesStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OpensearchIndexPropertiesStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *OpensearchIndexPropertiesStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PGBouncer pool mode
+type PgbouncerAdvancedConfigAutodbPoolMode string
+
+const (
+	PgbouncerAdvancedConfigAutodbPoolModeSession     = PgbouncerAdvancedConfigAutodbPoolMode("session")
+	PgbouncerAdvancedConfigAutodbPoolModeTransaction = PgbouncerAdvancedConfigAutodbPoolMode("transaction")
+	PgbouncerAdvancedConfigAutodbPoolModeStatement   = PgbouncerAdvancedConfigAutodbPoolMode("statement")
+)
+
+type PgbouncerAdvancedConfigAutodbPoolModeOutput struct{ *pulumi.OutputState }
+
+func (PgbouncerAdvancedConfigAutodbPoolModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PgbouncerAdvancedConfigAutodbPoolMode)(nil)).Elem()
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToPgbouncerAdvancedConfigAutodbPoolModeOutput() PgbouncerAdvancedConfigAutodbPoolModeOutput {
+	return o
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToPgbouncerAdvancedConfigAutodbPoolModeOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigAutodbPoolModeOutput {
+	return o
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToPgbouncerAdvancedConfigAutodbPoolModePtrOutput() PgbouncerAdvancedConfigAutodbPoolModePtrOutput {
+	return o.ToPgbouncerAdvancedConfigAutodbPoolModePtrOutputWithContext(context.Background())
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToPgbouncerAdvancedConfigAutodbPoolModePtrOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigAutodbPoolModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PgbouncerAdvancedConfigAutodbPoolMode) *PgbouncerAdvancedConfigAutodbPoolMode {
+		return &v
+	}).(PgbouncerAdvancedConfigAutodbPoolModePtrOutput)
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerAdvancedConfigAutodbPoolMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerAdvancedConfigAutodbPoolMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PgbouncerAdvancedConfigAutodbPoolModePtrOutput struct{ *pulumi.OutputState }
+
+func (PgbouncerAdvancedConfigAutodbPoolModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PgbouncerAdvancedConfigAutodbPoolMode)(nil)).Elem()
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModePtrOutput) ToPgbouncerAdvancedConfigAutodbPoolModePtrOutput() PgbouncerAdvancedConfigAutodbPoolModePtrOutput {
+	return o
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModePtrOutput) ToPgbouncerAdvancedConfigAutodbPoolModePtrOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigAutodbPoolModePtrOutput {
+	return o
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModePtrOutput) Elem() PgbouncerAdvancedConfigAutodbPoolModeOutput {
+	return o.ApplyT(func(v *PgbouncerAdvancedConfigAutodbPoolMode) PgbouncerAdvancedConfigAutodbPoolMode {
+		if v != nil {
+			return *v
+		}
+		var ret PgbouncerAdvancedConfigAutodbPoolMode
+		return ret
+	}).(PgbouncerAdvancedConfigAutodbPoolModeOutput)
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PgbouncerAdvancedConfigAutodbPoolModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PgbouncerAdvancedConfigAutodbPoolMode) *string {
 		if e == nil {
 			return nil
 		}
@@ -1593,88 +4660,88 @@ func (o PgbouncerAutodbPoolModePtrOutput) ToStringPtrOutputWithContext(ctx conte
 }
 
 // Enum of parameters to ignore when given in startup packet.
-type PgbouncerIgnoreStartupParametersItem string
+type PgbouncerAdvancedConfigIgnoreStartupParametersItem string
 
 const (
-	PgbouncerIgnoreStartupParametersItemExtraFloatDigits = PgbouncerIgnoreStartupParametersItem("extra_float_digits")
-	PgbouncerIgnoreStartupParametersItemSearchPath       = PgbouncerIgnoreStartupParametersItem("search_path")
+	PgbouncerAdvancedConfigIgnoreStartupParametersItemExtraFloatDigits = PgbouncerAdvancedConfigIgnoreStartupParametersItem("extra_float_digits")
+	PgbouncerAdvancedConfigIgnoreStartupParametersItemSearchPath       = PgbouncerAdvancedConfigIgnoreStartupParametersItem("search_path")
 )
 
-type PgbouncerIgnoreStartupParametersItemOutput struct{ *pulumi.OutputState }
+type PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput struct{ *pulumi.OutputState }
 
-func (PgbouncerIgnoreStartupParametersItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PgbouncerIgnoreStartupParametersItem)(nil)).Elem()
+func (PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PgbouncerAdvancedConfigIgnoreStartupParametersItem)(nil)).Elem()
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToPgbouncerIgnoreStartupParametersItemOutput() PgbouncerIgnoreStartupParametersItemOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemOutput() PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput {
 	return o
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToPgbouncerIgnoreStartupParametersItemOutputWithContext(ctx context.Context) PgbouncerIgnoreStartupParametersItemOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput {
 	return o
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToPgbouncerIgnoreStartupParametersItemPtrOutput() PgbouncerIgnoreStartupParametersItemPtrOutput {
-	return o.ToPgbouncerIgnoreStartupParametersItemPtrOutputWithContext(context.Background())
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput() PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput {
+	return o.ToPgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutputWithContext(context.Background())
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToPgbouncerIgnoreStartupParametersItemPtrOutputWithContext(ctx context.Context) PgbouncerIgnoreStartupParametersItemPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PgbouncerIgnoreStartupParametersItem) *PgbouncerIgnoreStartupParametersItem {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PgbouncerAdvancedConfigIgnoreStartupParametersItem) *PgbouncerAdvancedConfigIgnoreStartupParametersItem {
 		return &v
-	}).(PgbouncerIgnoreStartupParametersItemPtrOutput)
+	}).(PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput)
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToStringOutput() pulumi.StringOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerIgnoreStartupParametersItem) string {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerAdvancedConfigIgnoreStartupParametersItem) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PgbouncerIgnoreStartupParametersItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerIgnoreStartupParametersItem) *string {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PgbouncerAdvancedConfigIgnoreStartupParametersItem) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PgbouncerIgnoreStartupParametersItemPtrOutput struct{ *pulumi.OutputState }
+type PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput struct{ *pulumi.OutputState }
 
-func (PgbouncerIgnoreStartupParametersItemPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PgbouncerIgnoreStartupParametersItem)(nil)).Elem()
+func (PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PgbouncerAdvancedConfigIgnoreStartupParametersItem)(nil)).Elem()
 }
 
-func (o PgbouncerIgnoreStartupParametersItemPtrOutput) ToPgbouncerIgnoreStartupParametersItemPtrOutput() PgbouncerIgnoreStartupParametersItemPtrOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput() PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput {
 	return o
 }
 
-func (o PgbouncerIgnoreStartupParametersItemPtrOutput) ToPgbouncerIgnoreStartupParametersItemPtrOutputWithContext(ctx context.Context) PgbouncerIgnoreStartupParametersItemPtrOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput {
 	return o
 }
 
-func (o PgbouncerIgnoreStartupParametersItemPtrOutput) Elem() PgbouncerIgnoreStartupParametersItemOutput {
-	return o.ApplyT(func(v *PgbouncerIgnoreStartupParametersItem) PgbouncerIgnoreStartupParametersItem {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput) Elem() PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput {
+	return o.ApplyT(func(v *PgbouncerAdvancedConfigIgnoreStartupParametersItem) PgbouncerAdvancedConfigIgnoreStartupParametersItem {
 		if v != nil {
 			return *v
 		}
-		var ret PgbouncerIgnoreStartupParametersItem
+		var ret PgbouncerAdvancedConfigIgnoreStartupParametersItem
 		return ret
-	}).(PgbouncerIgnoreStartupParametersItemOutput)
+	}).(PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput)
 }
 
-func (o PgbouncerIgnoreStartupParametersItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PgbouncerIgnoreStartupParametersItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PgbouncerIgnoreStartupParametersItem) *string {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PgbouncerAdvancedConfigIgnoreStartupParametersItem) *string {
 		if e == nil {
 			return nil
 		}
@@ -1683,109 +4750,109 @@ func (o PgbouncerIgnoreStartupParametersItemPtrOutput) ToStringPtrOutputWithCont
 	}).(pulumi.StringPtrOutput)
 }
 
-type PgbouncerIgnoreStartupParametersItemArrayOutput struct{ *pulumi.OutputState }
+type PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput struct{ *pulumi.OutputState }
 
-func (PgbouncerIgnoreStartupParametersItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PgbouncerIgnoreStartupParametersItem)(nil)).Elem()
+func (PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PgbouncerAdvancedConfigIgnoreStartupParametersItem)(nil)).Elem()
 }
 
-func (o PgbouncerIgnoreStartupParametersItemArrayOutput) ToPgbouncerIgnoreStartupParametersItemArrayOutput() PgbouncerIgnoreStartupParametersItemArrayOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput() PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput {
 	return o
 }
 
-func (o PgbouncerIgnoreStartupParametersItemArrayOutput) ToPgbouncerIgnoreStartupParametersItemArrayOutputWithContext(ctx context.Context) PgbouncerIgnoreStartupParametersItemArrayOutput {
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput) ToPgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutputWithContext(ctx context.Context) PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput {
 	return o
 }
 
-func (o PgbouncerIgnoreStartupParametersItemArrayOutput) Index(i pulumi.IntInput) PgbouncerIgnoreStartupParametersItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PgbouncerIgnoreStartupParametersItem {
-		return vs[0].([]PgbouncerIgnoreStartupParametersItem)[vs[1].(int)]
-	}).(PgbouncerIgnoreStartupParametersItemOutput)
+func (o PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput) Index(i pulumi.IntInput) PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PgbouncerAdvancedConfigIgnoreStartupParametersItem {
+		return vs[0].([]PgbouncerAdvancedConfigIgnoreStartupParametersItem)[vs[1].(int)]
+	}).(PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput)
 }
 
 // Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
-type PostgresDefaultToastCompression string
+type PostgresAdvancedConfigDefaultToastCompression string
 
 const (
-	PostgresDefaultToastCompressionLz4  = PostgresDefaultToastCompression("lz4")
-	PostgresDefaultToastCompressionPglz = PostgresDefaultToastCompression("pglz")
+	PostgresAdvancedConfigDefaultToastCompressionLz4  = PostgresAdvancedConfigDefaultToastCompression("lz4")
+	PostgresAdvancedConfigDefaultToastCompressionPglz = PostgresAdvancedConfigDefaultToastCompression("pglz")
 )
 
-type PostgresDefaultToastCompressionOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigDefaultToastCompressionOutput struct{ *pulumi.OutputState }
 
-func (PostgresDefaultToastCompressionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDefaultToastCompression)(nil)).Elem()
+func (PostgresAdvancedConfigDefaultToastCompressionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigDefaultToastCompression)(nil)).Elem()
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToPostgresDefaultToastCompressionOutput() PostgresDefaultToastCompressionOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToPostgresAdvancedConfigDefaultToastCompressionOutput() PostgresAdvancedConfigDefaultToastCompressionOutput {
 	return o
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToPostgresDefaultToastCompressionOutputWithContext(ctx context.Context) PostgresDefaultToastCompressionOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToPostgresAdvancedConfigDefaultToastCompressionOutputWithContext(ctx context.Context) PostgresAdvancedConfigDefaultToastCompressionOutput {
 	return o
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToPostgresDefaultToastCompressionPtrOutput() PostgresDefaultToastCompressionPtrOutput {
-	return o.ToPostgresDefaultToastCompressionPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToPostgresAdvancedConfigDefaultToastCompressionPtrOutput() PostgresAdvancedConfigDefaultToastCompressionPtrOutput {
+	return o.ToPostgresAdvancedConfigDefaultToastCompressionPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToPostgresDefaultToastCompressionPtrOutputWithContext(ctx context.Context) PostgresDefaultToastCompressionPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDefaultToastCompression) *PostgresDefaultToastCompression {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToPostgresAdvancedConfigDefaultToastCompressionPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigDefaultToastCompressionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigDefaultToastCompression) *PostgresAdvancedConfigDefaultToastCompression {
 		return &v
-	}).(PostgresDefaultToastCompressionPtrOutput)
+	}).(PostgresAdvancedConfigDefaultToastCompressionPtrOutput)
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresDefaultToastCompression) string {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigDefaultToastCompression) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresDefaultToastCompressionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresDefaultToastCompression) *string {
+func (o PostgresAdvancedConfigDefaultToastCompressionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigDefaultToastCompression) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresDefaultToastCompressionPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigDefaultToastCompressionPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresDefaultToastCompressionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDefaultToastCompression)(nil)).Elem()
+func (PostgresAdvancedConfigDefaultToastCompressionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigDefaultToastCompression)(nil)).Elem()
 }
 
-func (o PostgresDefaultToastCompressionPtrOutput) ToPostgresDefaultToastCompressionPtrOutput() PostgresDefaultToastCompressionPtrOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionPtrOutput) ToPostgresAdvancedConfigDefaultToastCompressionPtrOutput() PostgresAdvancedConfigDefaultToastCompressionPtrOutput {
 	return o
 }
 
-func (o PostgresDefaultToastCompressionPtrOutput) ToPostgresDefaultToastCompressionPtrOutputWithContext(ctx context.Context) PostgresDefaultToastCompressionPtrOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionPtrOutput) ToPostgresAdvancedConfigDefaultToastCompressionPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigDefaultToastCompressionPtrOutput {
 	return o
 }
 
-func (o PostgresDefaultToastCompressionPtrOutput) Elem() PostgresDefaultToastCompressionOutput {
-	return o.ApplyT(func(v *PostgresDefaultToastCompression) PostgresDefaultToastCompression {
+func (o PostgresAdvancedConfigDefaultToastCompressionPtrOutput) Elem() PostgresAdvancedConfigDefaultToastCompressionOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigDefaultToastCompression) PostgresAdvancedConfigDefaultToastCompression {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresDefaultToastCompression
+		var ret PostgresAdvancedConfigDefaultToastCompression
 		return ret
-	}).(PostgresDefaultToastCompressionOutput)
+	}).(PostgresAdvancedConfigDefaultToastCompressionOutput)
 }
 
-func (o PostgresDefaultToastCompressionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigDefaultToastCompressionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresDefaultToastCompressionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresDefaultToastCompression) *string {
+func (o PostgresAdvancedConfigDefaultToastCompressionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigDefaultToastCompression) *string {
 		if e == nil {
 			return nil
 		}
@@ -1795,89 +4862,89 @@ func (o PostgresDefaultToastCompressionPtrOutput) ToStringPtrOutputWithContext(c
 }
 
 // Controls the amount of detail written in the server log for each message that is logged.
-type PostgresLogErrorVerbosity string
+type PostgresAdvancedConfigLogErrorVerbosity string
 
 const (
-	PostgresLogErrorVerbosityTerse   = PostgresLogErrorVerbosity("TERSE")
-	PostgresLogErrorVerbosityDefault = PostgresLogErrorVerbosity("DEFAULT")
-	PostgresLogErrorVerbosityVerbose = PostgresLogErrorVerbosity("VERBOSE")
+	PostgresAdvancedConfigLogErrorVerbosityTerse   = PostgresAdvancedConfigLogErrorVerbosity("TERSE")
+	PostgresAdvancedConfigLogErrorVerbosityDefault = PostgresAdvancedConfigLogErrorVerbosity("DEFAULT")
+	PostgresAdvancedConfigLogErrorVerbosityVerbose = PostgresAdvancedConfigLogErrorVerbosity("VERBOSE")
 )
 
-type PostgresLogErrorVerbosityOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigLogErrorVerbosityOutput struct{ *pulumi.OutputState }
 
-func (PostgresLogErrorVerbosityOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresLogErrorVerbosity)(nil)).Elem()
+func (PostgresAdvancedConfigLogErrorVerbosityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigLogErrorVerbosity)(nil)).Elem()
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToPostgresLogErrorVerbosityOutput() PostgresLogErrorVerbosityOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToPostgresAdvancedConfigLogErrorVerbosityOutput() PostgresAdvancedConfigLogErrorVerbosityOutput {
 	return o
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToPostgresLogErrorVerbosityOutputWithContext(ctx context.Context) PostgresLogErrorVerbosityOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToPostgresAdvancedConfigLogErrorVerbosityOutputWithContext(ctx context.Context) PostgresAdvancedConfigLogErrorVerbosityOutput {
 	return o
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToPostgresLogErrorVerbosityPtrOutput() PostgresLogErrorVerbosityPtrOutput {
-	return o.ToPostgresLogErrorVerbosityPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToPostgresAdvancedConfigLogErrorVerbosityPtrOutput() PostgresAdvancedConfigLogErrorVerbosityPtrOutput {
+	return o.ToPostgresAdvancedConfigLogErrorVerbosityPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToPostgresLogErrorVerbosityPtrOutputWithContext(ctx context.Context) PostgresLogErrorVerbosityPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresLogErrorVerbosity) *PostgresLogErrorVerbosity {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToPostgresAdvancedConfigLogErrorVerbosityPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigLogErrorVerbosityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigLogErrorVerbosity) *PostgresAdvancedConfigLogErrorVerbosity {
 		return &v
-	}).(PostgresLogErrorVerbosityPtrOutput)
+	}).(PostgresAdvancedConfigLogErrorVerbosityPtrOutput)
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresLogErrorVerbosity) string {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigLogErrorVerbosity) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresLogErrorVerbosityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresLogErrorVerbosity) *string {
+func (o PostgresAdvancedConfigLogErrorVerbosityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigLogErrorVerbosity) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresLogErrorVerbosityPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigLogErrorVerbosityPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresLogErrorVerbosityPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresLogErrorVerbosity)(nil)).Elem()
+func (PostgresAdvancedConfigLogErrorVerbosityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigLogErrorVerbosity)(nil)).Elem()
 }
 
-func (o PostgresLogErrorVerbosityPtrOutput) ToPostgresLogErrorVerbosityPtrOutput() PostgresLogErrorVerbosityPtrOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityPtrOutput) ToPostgresAdvancedConfigLogErrorVerbosityPtrOutput() PostgresAdvancedConfigLogErrorVerbosityPtrOutput {
 	return o
 }
 
-func (o PostgresLogErrorVerbosityPtrOutput) ToPostgresLogErrorVerbosityPtrOutputWithContext(ctx context.Context) PostgresLogErrorVerbosityPtrOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityPtrOutput) ToPostgresAdvancedConfigLogErrorVerbosityPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigLogErrorVerbosityPtrOutput {
 	return o
 }
 
-func (o PostgresLogErrorVerbosityPtrOutput) Elem() PostgresLogErrorVerbosityOutput {
-	return o.ApplyT(func(v *PostgresLogErrorVerbosity) PostgresLogErrorVerbosity {
+func (o PostgresAdvancedConfigLogErrorVerbosityPtrOutput) Elem() PostgresAdvancedConfigLogErrorVerbosityOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigLogErrorVerbosity) PostgresAdvancedConfigLogErrorVerbosity {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresLogErrorVerbosity
+		var ret PostgresAdvancedConfigLogErrorVerbosity
 		return ret
-	}).(PostgresLogErrorVerbosityOutput)
+	}).(PostgresAdvancedConfigLogErrorVerbosityOutput)
 }
 
-func (o PostgresLogErrorVerbosityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigLogErrorVerbosityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresLogErrorVerbosityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresLogErrorVerbosity) *string {
+func (o PostgresAdvancedConfigLogErrorVerbosityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigLogErrorVerbosity) *string {
 		if e == nil {
 			return nil
 		}
@@ -1887,89 +4954,89 @@ func (o PostgresLogErrorVerbosityPtrOutput) ToStringPtrOutputWithContext(ctx con
 }
 
 // Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
-type PostgresLogLinePrefix string
+type PostgresAdvancedConfigLogLinePrefix string
 
 const (
-	PostgresLogLinePrefixPidpuserudbdappaclienth = PostgresLogLinePrefix("pid=%p,user=%u,db=%d,app=%a,client=%h")
-	PostgresLogLinePrefixMpquserudbdappa         = PostgresLogLinePrefix("%m [%p] %q[user=%u,db=%d,app=%a]")
-	PostgresLogLinePrefixTpl1Userudbdappaclienth = PostgresLogLinePrefix("%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h")
+	PostgresAdvancedConfigLogLinePrefixPidpuserudbdappaclienth = PostgresAdvancedConfigLogLinePrefix("pid=%p,user=%u,db=%d,app=%a,client=%h")
+	PostgresAdvancedConfigLogLinePrefixMpquserudbdappa         = PostgresAdvancedConfigLogLinePrefix("%m [%p] %q[user=%u,db=%d,app=%a]")
+	PostgresAdvancedConfigLogLinePrefixTpl1Userudbdappaclienth = PostgresAdvancedConfigLogLinePrefix("%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h")
 )
 
-type PostgresLogLinePrefixOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigLogLinePrefixOutput struct{ *pulumi.OutputState }
 
-func (PostgresLogLinePrefixOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresLogLinePrefix)(nil)).Elem()
+func (PostgresAdvancedConfigLogLinePrefixOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigLogLinePrefix)(nil)).Elem()
 }
 
-func (o PostgresLogLinePrefixOutput) ToPostgresLogLinePrefixOutput() PostgresLogLinePrefixOutput {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToPostgresAdvancedConfigLogLinePrefixOutput() PostgresAdvancedConfigLogLinePrefixOutput {
 	return o
 }
 
-func (o PostgresLogLinePrefixOutput) ToPostgresLogLinePrefixOutputWithContext(ctx context.Context) PostgresLogLinePrefixOutput {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToPostgresAdvancedConfigLogLinePrefixOutputWithContext(ctx context.Context) PostgresAdvancedConfigLogLinePrefixOutput {
 	return o
 }
 
-func (o PostgresLogLinePrefixOutput) ToPostgresLogLinePrefixPtrOutput() PostgresLogLinePrefixPtrOutput {
-	return o.ToPostgresLogLinePrefixPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToPostgresAdvancedConfigLogLinePrefixPtrOutput() PostgresAdvancedConfigLogLinePrefixPtrOutput {
+	return o.ToPostgresAdvancedConfigLogLinePrefixPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresLogLinePrefixOutput) ToPostgresLogLinePrefixPtrOutputWithContext(ctx context.Context) PostgresLogLinePrefixPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresLogLinePrefix) *PostgresLogLinePrefix {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToPostgresAdvancedConfigLogLinePrefixPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigLogLinePrefixPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigLogLinePrefix) *PostgresAdvancedConfigLogLinePrefix {
 		return &v
-	}).(PostgresLogLinePrefixPtrOutput)
+	}).(PostgresAdvancedConfigLogLinePrefixPtrOutput)
 }
 
-func (o PostgresLogLinePrefixOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresLogLinePrefixOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresLogLinePrefix) string {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigLogLinePrefix) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresLogLinePrefixOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresLogLinePrefixOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresLogLinePrefix) *string {
+func (o PostgresAdvancedConfigLogLinePrefixOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigLogLinePrefix) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresLogLinePrefixPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigLogLinePrefixPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresLogLinePrefixPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresLogLinePrefix)(nil)).Elem()
+func (PostgresAdvancedConfigLogLinePrefixPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigLogLinePrefix)(nil)).Elem()
 }
 
-func (o PostgresLogLinePrefixPtrOutput) ToPostgresLogLinePrefixPtrOutput() PostgresLogLinePrefixPtrOutput {
+func (o PostgresAdvancedConfigLogLinePrefixPtrOutput) ToPostgresAdvancedConfigLogLinePrefixPtrOutput() PostgresAdvancedConfigLogLinePrefixPtrOutput {
 	return o
 }
 
-func (o PostgresLogLinePrefixPtrOutput) ToPostgresLogLinePrefixPtrOutputWithContext(ctx context.Context) PostgresLogLinePrefixPtrOutput {
+func (o PostgresAdvancedConfigLogLinePrefixPtrOutput) ToPostgresAdvancedConfigLogLinePrefixPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigLogLinePrefixPtrOutput {
 	return o
 }
 
-func (o PostgresLogLinePrefixPtrOutput) Elem() PostgresLogLinePrefixOutput {
-	return o.ApplyT(func(v *PostgresLogLinePrefix) PostgresLogLinePrefix {
+func (o PostgresAdvancedConfigLogLinePrefixPtrOutput) Elem() PostgresAdvancedConfigLogLinePrefixOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigLogLinePrefix) PostgresAdvancedConfigLogLinePrefix {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresLogLinePrefix
+		var ret PostgresAdvancedConfigLogLinePrefix
 		return ret
-	}).(PostgresLogLinePrefixOutput)
+	}).(PostgresAdvancedConfigLogLinePrefixOutput)
 }
 
-func (o PostgresLogLinePrefixPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigLogLinePrefixPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresLogLinePrefixPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresLogLinePrefix) *string {
+func (o PostgresAdvancedConfigLogLinePrefixPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigLogLinePrefix) *string {
 		if e == nil {
 			return nil
 		}
@@ -1979,89 +5046,89 @@ func (o PostgresLogLinePrefixPtrOutput) ToStringPtrOutputWithContext(ctx context
 }
 
 // Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
-type PostgresPgStatStatementsTrack string
+type PostgresAdvancedConfigPgStatStatementsTrack string
 
 const (
-	PostgresPgStatStatementsTrackAll  = PostgresPgStatStatementsTrack("all")
-	PostgresPgStatStatementsTrackTop  = PostgresPgStatStatementsTrack("top")
-	PostgresPgStatStatementsTrackNone = PostgresPgStatStatementsTrack("none")
+	PostgresAdvancedConfigPgStatStatementsTrackAll  = PostgresAdvancedConfigPgStatStatementsTrack("all")
+	PostgresAdvancedConfigPgStatStatementsTrackTop  = PostgresAdvancedConfigPgStatStatementsTrack("top")
+	PostgresAdvancedConfigPgStatStatementsTrackNone = PostgresAdvancedConfigPgStatStatementsTrack("none")
 )
 
-type PostgresPgStatStatementsTrackOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigPgStatStatementsTrackOutput struct{ *pulumi.OutputState }
 
-func (PostgresPgStatStatementsTrackOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresPgStatStatementsTrack)(nil)).Elem()
+func (PostgresAdvancedConfigPgStatStatementsTrackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigPgStatStatementsTrack)(nil)).Elem()
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToPostgresPgStatStatementsTrackOutput() PostgresPgStatStatementsTrackOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToPostgresAdvancedConfigPgStatStatementsTrackOutput() PostgresAdvancedConfigPgStatStatementsTrackOutput {
 	return o
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToPostgresPgStatStatementsTrackOutputWithContext(ctx context.Context) PostgresPgStatStatementsTrackOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToPostgresAdvancedConfigPgStatStatementsTrackOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgStatStatementsTrackOutput {
 	return o
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToPostgresPgStatStatementsTrackPtrOutput() PostgresPgStatStatementsTrackPtrOutput {
-	return o.ToPostgresPgStatStatementsTrackPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToPostgresAdvancedConfigPgStatStatementsTrackPtrOutput() PostgresAdvancedConfigPgStatStatementsTrackPtrOutput {
+	return o.ToPostgresAdvancedConfigPgStatStatementsTrackPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToPostgresPgStatStatementsTrackPtrOutputWithContext(ctx context.Context) PostgresPgStatStatementsTrackPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresPgStatStatementsTrack) *PostgresPgStatStatementsTrack {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToPostgresAdvancedConfigPgStatStatementsTrackPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgStatStatementsTrackPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigPgStatStatementsTrack) *PostgresAdvancedConfigPgStatStatementsTrack {
 		return &v
-	}).(PostgresPgStatStatementsTrackPtrOutput)
+	}).(PostgresAdvancedConfigPgStatStatementsTrackPtrOutput)
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresPgStatStatementsTrack) string {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigPgStatStatementsTrack) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresPgStatStatementsTrackOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresPgStatStatementsTrack) *string {
+func (o PostgresAdvancedConfigPgStatStatementsTrackOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigPgStatStatementsTrack) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresPgStatStatementsTrackPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigPgStatStatementsTrackPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresPgStatStatementsTrackPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresPgStatStatementsTrack)(nil)).Elem()
+func (PostgresAdvancedConfigPgStatStatementsTrackPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigPgStatStatementsTrack)(nil)).Elem()
 }
 
-func (o PostgresPgStatStatementsTrackPtrOutput) ToPostgresPgStatStatementsTrackPtrOutput() PostgresPgStatStatementsTrackPtrOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackPtrOutput) ToPostgresAdvancedConfigPgStatStatementsTrackPtrOutput() PostgresAdvancedConfigPgStatStatementsTrackPtrOutput {
 	return o
 }
 
-func (o PostgresPgStatStatementsTrackPtrOutput) ToPostgresPgStatStatementsTrackPtrOutputWithContext(ctx context.Context) PostgresPgStatStatementsTrackPtrOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackPtrOutput) ToPostgresAdvancedConfigPgStatStatementsTrackPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgStatStatementsTrackPtrOutput {
 	return o
 }
 
-func (o PostgresPgStatStatementsTrackPtrOutput) Elem() PostgresPgStatStatementsTrackOutput {
-	return o.ApplyT(func(v *PostgresPgStatStatementsTrack) PostgresPgStatStatementsTrack {
+func (o PostgresAdvancedConfigPgStatStatementsTrackPtrOutput) Elem() PostgresAdvancedConfigPgStatStatementsTrackOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigPgStatStatementsTrack) PostgresAdvancedConfigPgStatStatementsTrack {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresPgStatStatementsTrack
+		var ret PostgresAdvancedConfigPgStatStatementsTrack
 		return ret
-	}).(PostgresPgStatStatementsTrackOutput)
+	}).(PostgresAdvancedConfigPgStatStatementsTrackOutput)
 }
 
-func (o PostgresPgStatStatementsTrackPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigPgStatStatementsTrackPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresPgStatStatementsTrackPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresPgStatStatementsTrack) *string {
+func (o PostgresAdvancedConfigPgStatStatementsTrackPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigPgStatStatementsTrack) *string {
 		if e == nil {
 			return nil
 		}
@@ -2070,89 +5137,205 @@ func (o PostgresPgStatStatementsTrackPtrOutput) ToStringPtrOutputWithContext(ctx
 	}).(pulumi.StringPtrOutput)
 }
 
-// Synchronous replication type. Note that the service plan also needs to support synchronous replication.
-type PostgresSynchronousReplication string
+type PostgresAdvancedConfigPgauditPropertiesLogItem string
 
 const (
-	PostgresSynchronousReplicationOff    = PostgresSynchronousReplication("off")
-	PostgresSynchronousReplicationQuorum = PostgresSynchronousReplication("quorum")
+	PostgresAdvancedConfigPgauditPropertiesLogItemRead     = PostgresAdvancedConfigPgauditPropertiesLogItem("read")
+	PostgresAdvancedConfigPgauditPropertiesLogItemWrite    = PostgresAdvancedConfigPgauditPropertiesLogItem("write")
+	PostgresAdvancedConfigPgauditPropertiesLogItemFunction = PostgresAdvancedConfigPgauditPropertiesLogItem("function")
+	PostgresAdvancedConfigPgauditPropertiesLogItemRole     = PostgresAdvancedConfigPgauditPropertiesLogItem("role")
+	PostgresAdvancedConfigPgauditPropertiesLogItemDdl      = PostgresAdvancedConfigPgauditPropertiesLogItem("ddl")
+	PostgresAdvancedConfigPgauditPropertiesLogItemMisc     = PostgresAdvancedConfigPgauditPropertiesLogItem("misc")
+	PostgresAdvancedConfigPgauditPropertiesLogItemMiscSet  = PostgresAdvancedConfigPgauditPropertiesLogItem("misc_set")
+	PostgresAdvancedConfigPgauditPropertiesLogItemAll      = PostgresAdvancedConfigPgauditPropertiesLogItem("all")
 )
 
-type PostgresSynchronousReplicationOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigPgauditPropertiesLogItemOutput struct{ *pulumi.OutputState }
 
-func (PostgresSynchronousReplicationOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresSynchronousReplication)(nil)).Elem()
+func (PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigPgauditPropertiesLogItem)(nil)).Elem()
 }
 
-func (o PostgresSynchronousReplicationOutput) ToPostgresSynchronousReplicationOutput() PostgresSynchronousReplicationOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemOutput() PostgresAdvancedConfigPgauditPropertiesLogItemOutput {
 	return o
 }
 
-func (o PostgresSynchronousReplicationOutput) ToPostgresSynchronousReplicationOutputWithContext(ctx context.Context) PostgresSynchronousReplicationOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgauditPropertiesLogItemOutput {
 	return o
 }
 
-func (o PostgresSynchronousReplicationOutput) ToPostgresSynchronousReplicationPtrOutput() PostgresSynchronousReplicationPtrOutput {
-	return o.ToPostgresSynchronousReplicationPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput() PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput {
+	return o.ToPostgresAdvancedConfigPgauditPropertiesLogItemPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresSynchronousReplicationOutput) ToPostgresSynchronousReplicationPtrOutputWithContext(ctx context.Context) PostgresSynchronousReplicationPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresSynchronousReplication) *PostgresSynchronousReplication {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigPgauditPropertiesLogItem) *PostgresAdvancedConfigPgauditPropertiesLogItem {
 		return &v
-	}).(PostgresSynchronousReplicationPtrOutput)
+	}).(PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput)
 }
 
-func (o PostgresSynchronousReplicationOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresSynchronousReplicationOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresSynchronousReplication) string {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigPgauditPropertiesLogItem) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresSynchronousReplicationOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresSynchronousReplicationOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresSynchronousReplication) *string {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigPgauditPropertiesLogItem) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresSynchronousReplicationPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresSynchronousReplicationPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresSynchronousReplication)(nil)).Elem()
+func (PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigPgauditPropertiesLogItem)(nil)).Elem()
 }
 
-func (o PostgresSynchronousReplicationPtrOutput) ToPostgresSynchronousReplicationPtrOutput() PostgresSynchronousReplicationPtrOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput() PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput {
 	return o
 }
 
-func (o PostgresSynchronousReplicationPtrOutput) ToPostgresSynchronousReplicationPtrOutputWithContext(ctx context.Context) PostgresSynchronousReplicationPtrOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput {
 	return o
 }
 
-func (o PostgresSynchronousReplicationPtrOutput) Elem() PostgresSynchronousReplicationOutput {
-	return o.ApplyT(func(v *PostgresSynchronousReplication) PostgresSynchronousReplication {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput) Elem() PostgresAdvancedConfigPgauditPropertiesLogItemOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigPgauditPropertiesLogItem) PostgresAdvancedConfigPgauditPropertiesLogItem {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresSynchronousReplication
+		var ret PostgresAdvancedConfigPgauditPropertiesLogItem
 		return ret
-	}).(PostgresSynchronousReplicationOutput)
+	}).(PostgresAdvancedConfigPgauditPropertiesLogItemOutput)
 }
 
-func (o PostgresSynchronousReplicationPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresSynchronousReplicationPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresSynchronousReplication) *string {
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigPgauditPropertiesLogItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput struct{ *pulumi.OutputState }
+
+func (PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresAdvancedConfigPgauditPropertiesLogItem)(nil)).Elem()
+}
+
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput() PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput {
+	return o
+}
+
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput) ToPostgresAdvancedConfigPgauditPropertiesLogItemArrayOutputWithContext(ctx context.Context) PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput {
+	return o
+}
+
+func (o PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput) Index(i pulumi.IntInput) PostgresAdvancedConfigPgauditPropertiesLogItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresAdvancedConfigPgauditPropertiesLogItem {
+		return vs[0].([]PostgresAdvancedConfigPgauditPropertiesLogItem)[vs[1].(int)]
+	}).(PostgresAdvancedConfigPgauditPropertiesLogItemOutput)
+}
+
+// Synchronous replication type. Note that the service plan also needs to support synchronous replication.
+type PostgresAdvancedConfigSynchronousReplication string
+
+const (
+	PostgresAdvancedConfigSynchronousReplicationOff    = PostgresAdvancedConfigSynchronousReplication("off")
+	PostgresAdvancedConfigSynchronousReplicationQuorum = PostgresAdvancedConfigSynchronousReplication("quorum")
+)
+
+type PostgresAdvancedConfigSynchronousReplicationOutput struct{ *pulumi.OutputState }
+
+func (PostgresAdvancedConfigSynchronousReplicationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigSynchronousReplication)(nil)).Elem()
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToPostgresAdvancedConfigSynchronousReplicationOutput() PostgresAdvancedConfigSynchronousReplicationOutput {
+	return o
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToPostgresAdvancedConfigSynchronousReplicationOutputWithContext(ctx context.Context) PostgresAdvancedConfigSynchronousReplicationOutput {
+	return o
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToPostgresAdvancedConfigSynchronousReplicationPtrOutput() PostgresAdvancedConfigSynchronousReplicationPtrOutput {
+	return o.ToPostgresAdvancedConfigSynchronousReplicationPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToPostgresAdvancedConfigSynchronousReplicationPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigSynchronousReplicationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigSynchronousReplication) *PostgresAdvancedConfigSynchronousReplication {
+		return &v
+	}).(PostgresAdvancedConfigSynchronousReplicationPtrOutput)
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigSynchronousReplication) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigSynchronousReplication) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PostgresAdvancedConfigSynchronousReplicationPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresAdvancedConfigSynchronousReplicationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigSynchronousReplication)(nil)).Elem()
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationPtrOutput) ToPostgresAdvancedConfigSynchronousReplicationPtrOutput() PostgresAdvancedConfigSynchronousReplicationPtrOutput {
+	return o
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationPtrOutput) ToPostgresAdvancedConfigSynchronousReplicationPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigSynchronousReplicationPtrOutput {
+	return o
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationPtrOutput) Elem() PostgresAdvancedConfigSynchronousReplicationOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigSynchronousReplication) PostgresAdvancedConfigSynchronousReplication {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresAdvancedConfigSynchronousReplication
+		return ret
+	}).(PostgresAdvancedConfigSynchronousReplicationOutput)
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresAdvancedConfigSynchronousReplicationPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigSynchronousReplication) *string {
 		if e == nil {
 			return nil
 		}
@@ -2162,88 +5345,88 @@ func (o PostgresSynchronousReplicationPtrOutput) ToStringPtrOutputWithContext(ct
 }
 
 // Record commit time of transactions.
-type PostgresTrackCommitTimestamp string
+type PostgresAdvancedConfigTrackCommitTimestamp string
 
 const (
-	PostgresTrackCommitTimestampOff = PostgresTrackCommitTimestamp("off")
-	PostgresTrackCommitTimestampOn  = PostgresTrackCommitTimestamp("on")
+	PostgresAdvancedConfigTrackCommitTimestampOff = PostgresAdvancedConfigTrackCommitTimestamp("off")
+	PostgresAdvancedConfigTrackCommitTimestampOn  = PostgresAdvancedConfigTrackCommitTimestamp("on")
 )
 
-type PostgresTrackCommitTimestampOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigTrackCommitTimestampOutput struct{ *pulumi.OutputState }
 
-func (PostgresTrackCommitTimestampOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresTrackCommitTimestamp)(nil)).Elem()
+func (PostgresAdvancedConfigTrackCommitTimestampOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigTrackCommitTimestamp)(nil)).Elem()
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToPostgresTrackCommitTimestampOutput() PostgresTrackCommitTimestampOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToPostgresAdvancedConfigTrackCommitTimestampOutput() PostgresAdvancedConfigTrackCommitTimestampOutput {
 	return o
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToPostgresTrackCommitTimestampOutputWithContext(ctx context.Context) PostgresTrackCommitTimestampOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToPostgresAdvancedConfigTrackCommitTimestampOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackCommitTimestampOutput {
 	return o
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToPostgresTrackCommitTimestampPtrOutput() PostgresTrackCommitTimestampPtrOutput {
-	return o.ToPostgresTrackCommitTimestampPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToPostgresAdvancedConfigTrackCommitTimestampPtrOutput() PostgresAdvancedConfigTrackCommitTimestampPtrOutput {
+	return o.ToPostgresAdvancedConfigTrackCommitTimestampPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToPostgresTrackCommitTimestampPtrOutputWithContext(ctx context.Context) PostgresTrackCommitTimestampPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresTrackCommitTimestamp) *PostgresTrackCommitTimestamp {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToPostgresAdvancedConfigTrackCommitTimestampPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackCommitTimestampPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigTrackCommitTimestamp) *PostgresAdvancedConfigTrackCommitTimestamp {
 		return &v
-	}).(PostgresTrackCommitTimestampPtrOutput)
+	}).(PostgresAdvancedConfigTrackCommitTimestampPtrOutput)
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTrackCommitTimestamp) string {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigTrackCommitTimestamp) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackCommitTimestampOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTrackCommitTimestamp) *string {
+func (o PostgresAdvancedConfigTrackCommitTimestampOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigTrackCommitTimestamp) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresTrackCommitTimestampPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigTrackCommitTimestampPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresTrackCommitTimestampPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresTrackCommitTimestamp)(nil)).Elem()
+func (PostgresAdvancedConfigTrackCommitTimestampPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigTrackCommitTimestamp)(nil)).Elem()
 }
 
-func (o PostgresTrackCommitTimestampPtrOutput) ToPostgresTrackCommitTimestampPtrOutput() PostgresTrackCommitTimestampPtrOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampPtrOutput) ToPostgresAdvancedConfigTrackCommitTimestampPtrOutput() PostgresAdvancedConfigTrackCommitTimestampPtrOutput {
 	return o
 }
 
-func (o PostgresTrackCommitTimestampPtrOutput) ToPostgresTrackCommitTimestampPtrOutputWithContext(ctx context.Context) PostgresTrackCommitTimestampPtrOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampPtrOutput) ToPostgresAdvancedConfigTrackCommitTimestampPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackCommitTimestampPtrOutput {
 	return o
 }
 
-func (o PostgresTrackCommitTimestampPtrOutput) Elem() PostgresTrackCommitTimestampOutput {
-	return o.ApplyT(func(v *PostgresTrackCommitTimestamp) PostgresTrackCommitTimestamp {
+func (o PostgresAdvancedConfigTrackCommitTimestampPtrOutput) Elem() PostgresAdvancedConfigTrackCommitTimestampOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigTrackCommitTimestamp) PostgresAdvancedConfigTrackCommitTimestamp {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresTrackCommitTimestamp
+		var ret PostgresAdvancedConfigTrackCommitTimestamp
 		return ret
-	}).(PostgresTrackCommitTimestampOutput)
+	}).(PostgresAdvancedConfigTrackCommitTimestampOutput)
 }
 
-func (o PostgresTrackCommitTimestampPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigTrackCommitTimestampPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackCommitTimestampPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresTrackCommitTimestamp) *string {
+func (o PostgresAdvancedConfigTrackCommitTimestampPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigTrackCommitTimestamp) *string {
 		if e == nil {
 			return nil
 		}
@@ -2253,89 +5436,89 @@ func (o PostgresTrackCommitTimestampPtrOutput) ToStringPtrOutputWithContext(ctx 
 }
 
 // Enables tracking of function call counts and time used.
-type PostgresTrackFunctions string
+type PostgresAdvancedConfigTrackFunctions string
 
 const (
-	PostgresTrackFunctionsAll  = PostgresTrackFunctions("all")
-	PostgresTrackFunctionsPl   = PostgresTrackFunctions("pl")
-	PostgresTrackFunctionsNone = PostgresTrackFunctions("none")
+	PostgresAdvancedConfigTrackFunctionsAll  = PostgresAdvancedConfigTrackFunctions("all")
+	PostgresAdvancedConfigTrackFunctionsPl   = PostgresAdvancedConfigTrackFunctions("pl")
+	PostgresAdvancedConfigTrackFunctionsNone = PostgresAdvancedConfigTrackFunctions("none")
 )
 
-type PostgresTrackFunctionsOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigTrackFunctionsOutput struct{ *pulumi.OutputState }
 
-func (PostgresTrackFunctionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresTrackFunctions)(nil)).Elem()
+func (PostgresAdvancedConfigTrackFunctionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigTrackFunctions)(nil)).Elem()
 }
 
-func (o PostgresTrackFunctionsOutput) ToPostgresTrackFunctionsOutput() PostgresTrackFunctionsOutput {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToPostgresAdvancedConfigTrackFunctionsOutput() PostgresAdvancedConfigTrackFunctionsOutput {
 	return o
 }
 
-func (o PostgresTrackFunctionsOutput) ToPostgresTrackFunctionsOutputWithContext(ctx context.Context) PostgresTrackFunctionsOutput {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToPostgresAdvancedConfigTrackFunctionsOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackFunctionsOutput {
 	return o
 }
 
-func (o PostgresTrackFunctionsOutput) ToPostgresTrackFunctionsPtrOutput() PostgresTrackFunctionsPtrOutput {
-	return o.ToPostgresTrackFunctionsPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToPostgresAdvancedConfigTrackFunctionsPtrOutput() PostgresAdvancedConfigTrackFunctionsPtrOutput {
+	return o.ToPostgresAdvancedConfigTrackFunctionsPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackFunctionsOutput) ToPostgresTrackFunctionsPtrOutputWithContext(ctx context.Context) PostgresTrackFunctionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresTrackFunctions) *PostgresTrackFunctions {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToPostgresAdvancedConfigTrackFunctionsPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackFunctionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigTrackFunctions) *PostgresAdvancedConfigTrackFunctions {
 		return &v
-	}).(PostgresTrackFunctionsPtrOutput)
+	}).(PostgresAdvancedConfigTrackFunctionsPtrOutput)
 }
 
-func (o PostgresTrackFunctionsOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackFunctionsOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTrackFunctions) string {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigTrackFunctions) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresTrackFunctionsOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackFunctionsOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTrackFunctions) *string {
+func (o PostgresAdvancedConfigTrackFunctionsOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigTrackFunctions) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresTrackFunctionsPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigTrackFunctionsPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresTrackFunctionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresTrackFunctions)(nil)).Elem()
+func (PostgresAdvancedConfigTrackFunctionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigTrackFunctions)(nil)).Elem()
 }
 
-func (o PostgresTrackFunctionsPtrOutput) ToPostgresTrackFunctionsPtrOutput() PostgresTrackFunctionsPtrOutput {
+func (o PostgresAdvancedConfigTrackFunctionsPtrOutput) ToPostgresAdvancedConfigTrackFunctionsPtrOutput() PostgresAdvancedConfigTrackFunctionsPtrOutput {
 	return o
 }
 
-func (o PostgresTrackFunctionsPtrOutput) ToPostgresTrackFunctionsPtrOutputWithContext(ctx context.Context) PostgresTrackFunctionsPtrOutput {
+func (o PostgresAdvancedConfigTrackFunctionsPtrOutput) ToPostgresAdvancedConfigTrackFunctionsPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackFunctionsPtrOutput {
 	return o
 }
 
-func (o PostgresTrackFunctionsPtrOutput) Elem() PostgresTrackFunctionsOutput {
-	return o.ApplyT(func(v *PostgresTrackFunctions) PostgresTrackFunctions {
+func (o PostgresAdvancedConfigTrackFunctionsPtrOutput) Elem() PostgresAdvancedConfigTrackFunctionsOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigTrackFunctions) PostgresAdvancedConfigTrackFunctions {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresTrackFunctions
+		var ret PostgresAdvancedConfigTrackFunctions
 		return ret
-	}).(PostgresTrackFunctionsOutput)
+	}).(PostgresAdvancedConfigTrackFunctionsOutput)
 }
 
-func (o PostgresTrackFunctionsPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigTrackFunctionsPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackFunctionsPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresTrackFunctions) *string {
+func (o PostgresAdvancedConfigTrackFunctionsPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigTrackFunctions) *string {
 		if e == nil {
 			return nil
 		}
@@ -2345,88 +5528,88 @@ func (o PostgresTrackFunctionsPtrOutput) ToStringPtrOutputWithContext(ctx contex
 }
 
 // Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
-type PostgresTrackIoTiming string
+type PostgresAdvancedConfigTrackIoTiming string
 
 const (
-	PostgresTrackIoTimingOff = PostgresTrackIoTiming("off")
-	PostgresTrackIoTimingOn  = PostgresTrackIoTiming("on")
+	PostgresAdvancedConfigTrackIoTimingOff = PostgresAdvancedConfigTrackIoTiming("off")
+	PostgresAdvancedConfigTrackIoTimingOn  = PostgresAdvancedConfigTrackIoTiming("on")
 )
 
-type PostgresTrackIoTimingOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigTrackIoTimingOutput struct{ *pulumi.OutputState }
 
-func (PostgresTrackIoTimingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresTrackIoTiming)(nil)).Elem()
+func (PostgresAdvancedConfigTrackIoTimingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresAdvancedConfigTrackIoTiming)(nil)).Elem()
 }
 
-func (o PostgresTrackIoTimingOutput) ToPostgresTrackIoTimingOutput() PostgresTrackIoTimingOutput {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToPostgresAdvancedConfigTrackIoTimingOutput() PostgresAdvancedConfigTrackIoTimingOutput {
 	return o
 }
 
-func (o PostgresTrackIoTimingOutput) ToPostgresTrackIoTimingOutputWithContext(ctx context.Context) PostgresTrackIoTimingOutput {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToPostgresAdvancedConfigTrackIoTimingOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackIoTimingOutput {
 	return o
 }
 
-func (o PostgresTrackIoTimingOutput) ToPostgresTrackIoTimingPtrOutput() PostgresTrackIoTimingPtrOutput {
-	return o.ToPostgresTrackIoTimingPtrOutputWithContext(context.Background())
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToPostgresAdvancedConfigTrackIoTimingPtrOutput() PostgresAdvancedConfigTrackIoTimingPtrOutput {
+	return o.ToPostgresAdvancedConfigTrackIoTimingPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackIoTimingOutput) ToPostgresTrackIoTimingPtrOutputWithContext(ctx context.Context) PostgresTrackIoTimingPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresTrackIoTiming) *PostgresTrackIoTiming {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToPostgresAdvancedConfigTrackIoTimingPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackIoTimingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresAdvancedConfigTrackIoTiming) *PostgresAdvancedConfigTrackIoTiming {
 		return &v
-	}).(PostgresTrackIoTimingPtrOutput)
+	}).(PostgresAdvancedConfigTrackIoTimingPtrOutput)
 }
 
-func (o PostgresTrackIoTimingOutput) ToStringOutput() pulumi.StringOutput {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackIoTimingOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTrackIoTiming) string {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigTrackIoTiming) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o PostgresTrackIoTimingOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackIoTimingOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresTrackIoTiming) *string {
+func (o PostgresAdvancedConfigTrackIoTimingOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PostgresAdvancedConfigTrackIoTiming) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresTrackIoTimingPtrOutput struct{ *pulumi.OutputState }
+type PostgresAdvancedConfigTrackIoTimingPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresTrackIoTimingPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresTrackIoTiming)(nil)).Elem()
+func (PostgresAdvancedConfigTrackIoTimingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresAdvancedConfigTrackIoTiming)(nil)).Elem()
 }
 
-func (o PostgresTrackIoTimingPtrOutput) ToPostgresTrackIoTimingPtrOutput() PostgresTrackIoTimingPtrOutput {
+func (o PostgresAdvancedConfigTrackIoTimingPtrOutput) ToPostgresAdvancedConfigTrackIoTimingPtrOutput() PostgresAdvancedConfigTrackIoTimingPtrOutput {
 	return o
 }
 
-func (o PostgresTrackIoTimingPtrOutput) ToPostgresTrackIoTimingPtrOutputWithContext(ctx context.Context) PostgresTrackIoTimingPtrOutput {
+func (o PostgresAdvancedConfigTrackIoTimingPtrOutput) ToPostgresAdvancedConfigTrackIoTimingPtrOutputWithContext(ctx context.Context) PostgresAdvancedConfigTrackIoTimingPtrOutput {
 	return o
 }
 
-func (o PostgresTrackIoTimingPtrOutput) Elem() PostgresTrackIoTimingOutput {
-	return o.ApplyT(func(v *PostgresTrackIoTiming) PostgresTrackIoTiming {
+func (o PostgresAdvancedConfigTrackIoTimingPtrOutput) Elem() PostgresAdvancedConfigTrackIoTimingOutput {
+	return o.ApplyT(func(v *PostgresAdvancedConfigTrackIoTiming) PostgresAdvancedConfigTrackIoTiming {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresTrackIoTiming
+		var ret PostgresAdvancedConfigTrackIoTiming
 		return ret
-	}).(PostgresTrackIoTimingOutput)
+	}).(PostgresAdvancedConfigTrackIoTimingOutput)
 }
 
-func (o PostgresTrackIoTimingPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o PostgresAdvancedConfigTrackIoTimingPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresTrackIoTimingPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresTrackIoTiming) *string {
+func (o PostgresAdvancedConfigTrackIoTimingPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PostgresAdvancedConfigTrackIoTiming) *string {
 		if e == nil {
 			return nil
 		}
@@ -2435,89 +5618,89 @@ func (o PostgresTrackIoTimingPtrOutput) ToStringPtrOutputWithContext(ctx context
 	}).(pulumi.StringPtrOutput)
 }
 
-// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Redis configuration acl-pubsub-default.
-type RedisRedisAclChannelsDefault string
+// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration acl-pubsub-default.
+type RedisAdvancedConfigRedisAclChannelsDefault string
 
 const (
-	RedisRedisAclChannelsDefaultAllchannels   = RedisRedisAclChannelsDefault("allchannels")
-	RedisRedisAclChannelsDefaultResetchannels = RedisRedisAclChannelsDefault("resetchannels")
+	RedisAdvancedConfigRedisAclChannelsDefaultAllchannels   = RedisAdvancedConfigRedisAclChannelsDefault("allchannels")
+	RedisAdvancedConfigRedisAclChannelsDefaultResetchannels = RedisAdvancedConfigRedisAclChannelsDefault("resetchannels")
 )
 
-type RedisRedisAclChannelsDefaultOutput struct{ *pulumi.OutputState }
+type RedisAdvancedConfigRedisAclChannelsDefaultOutput struct{ *pulumi.OutputState }
 
-func (RedisRedisAclChannelsDefaultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*RedisRedisAclChannelsDefault)(nil)).Elem()
+func (RedisAdvancedConfigRedisAclChannelsDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RedisAdvancedConfigRedisAclChannelsDefault)(nil)).Elem()
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToRedisRedisAclChannelsDefaultOutput() RedisRedisAclChannelsDefaultOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToRedisAdvancedConfigRedisAclChannelsDefaultOutput() RedisAdvancedConfigRedisAclChannelsDefaultOutput {
 	return o
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToRedisRedisAclChannelsDefaultOutputWithContext(ctx context.Context) RedisRedisAclChannelsDefaultOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToRedisAdvancedConfigRedisAclChannelsDefaultOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisAclChannelsDefaultOutput {
 	return o
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToRedisRedisAclChannelsDefaultPtrOutput() RedisRedisAclChannelsDefaultPtrOutput {
-	return o.ToRedisRedisAclChannelsDefaultPtrOutputWithContext(context.Background())
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToRedisAdvancedConfigRedisAclChannelsDefaultPtrOutput() RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput {
+	return o.ToRedisAdvancedConfigRedisAclChannelsDefaultPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToRedisRedisAclChannelsDefaultPtrOutputWithContext(ctx context.Context) RedisRedisAclChannelsDefaultPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v RedisRedisAclChannelsDefault) *RedisRedisAclChannelsDefault {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToRedisAdvancedConfigRedisAclChannelsDefaultPtrOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RedisAdvancedConfigRedisAclChannelsDefault) *RedisAdvancedConfigRedisAclChannelsDefault {
 		return &v
-	}).(RedisRedisAclChannelsDefaultPtrOutput)
+	}).(RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput)
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToStringOutput() pulumi.StringOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisRedisAclChannelsDefault) string {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisAdvancedConfigRedisAclChannelsDefault) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisAclChannelsDefaultOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisRedisAclChannelsDefault) *string {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisAdvancedConfigRedisAclChannelsDefault) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type RedisRedisAclChannelsDefaultPtrOutput struct{ *pulumi.OutputState }
+type RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput struct{ *pulumi.OutputState }
 
-func (RedisRedisAclChannelsDefaultPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**RedisRedisAclChannelsDefault)(nil)).Elem()
+func (RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RedisAdvancedConfigRedisAclChannelsDefault)(nil)).Elem()
 }
 
-func (o RedisRedisAclChannelsDefaultPtrOutput) ToRedisRedisAclChannelsDefaultPtrOutput() RedisRedisAclChannelsDefaultPtrOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput) ToRedisAdvancedConfigRedisAclChannelsDefaultPtrOutput() RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput {
 	return o
 }
 
-func (o RedisRedisAclChannelsDefaultPtrOutput) ToRedisRedisAclChannelsDefaultPtrOutputWithContext(ctx context.Context) RedisRedisAclChannelsDefaultPtrOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput) ToRedisAdvancedConfigRedisAclChannelsDefaultPtrOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput {
 	return o
 }
 
-func (o RedisRedisAclChannelsDefaultPtrOutput) Elem() RedisRedisAclChannelsDefaultOutput {
-	return o.ApplyT(func(v *RedisRedisAclChannelsDefault) RedisRedisAclChannelsDefault {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput) Elem() RedisAdvancedConfigRedisAclChannelsDefaultOutput {
+	return o.ApplyT(func(v *RedisAdvancedConfigRedisAclChannelsDefault) RedisAdvancedConfigRedisAclChannelsDefault {
 		if v != nil {
 			return *v
 		}
-		var ret RedisRedisAclChannelsDefault
+		var ret RedisAdvancedConfigRedisAclChannelsDefault
 		return ret
-	}).(RedisRedisAclChannelsDefaultOutput)
+	}).(RedisAdvancedConfigRedisAclChannelsDefaultOutput)
 }
 
-func (o RedisRedisAclChannelsDefaultPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisAclChannelsDefaultPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RedisRedisAclChannelsDefault) *string {
+func (o RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RedisAdvancedConfigRedisAclChannelsDefault) *string {
 		if e == nil {
 			return nil
 		}
@@ -2526,100 +5709,100 @@ func (o RedisRedisAclChannelsDefaultPtrOutput) ToStringPtrOutputWithContext(ctx 
 	}).(pulumi.StringPtrOutput)
 }
 
-// A string specifying the desired eviction policy for the Redis cluster.
+// A string specifying the desired eviction policy for the Caching cluster.
 //
 // - `noeviction`: Don't evict any data, returns error when memory limit is reached.
-// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
-// - `allkeys_random`: Evict keys in a random order.
-// - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
-// - `volatile_random`: Evict keys with expiration only in a random order.
-// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
-type RedisRedisMaxmemoryPolicy string
+// - `allkeys-lru:` Evict any key, least recently used (LRU) first.
+// - `allkeys-random`: Evict keys in a random order.
+// - `volatile-lru`: Evict keys with expiration only, least recently used (LRU) first.
+// - `volatile-random`: Evict keys with expiration only in a random order.
+// - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+type RedisAdvancedConfigRedisMaxmemoryPolicy string
 
 const (
-	RedisRedisMaxmemoryPolicyNoeviction     = RedisRedisMaxmemoryPolicy("noeviction")
-	RedisRedisMaxmemoryPolicyAllkeysLru     = RedisRedisMaxmemoryPolicy("allkeys_lru")
-	RedisRedisMaxmemoryPolicyAllkeysRandom  = RedisRedisMaxmemoryPolicy("allkeys_random")
-	RedisRedisMaxmemoryPolicyVolatileLru    = RedisRedisMaxmemoryPolicy("volatile_lru")
-	RedisRedisMaxmemoryPolicyVolatileRandom = RedisRedisMaxmemoryPolicy("volatile_random")
-	RedisRedisMaxmemoryPolicyVolatileTtl    = RedisRedisMaxmemoryPolicy("volatile_ttl")
+	RedisAdvancedConfigRedisMaxmemoryPolicyNoeviction     = RedisAdvancedConfigRedisMaxmemoryPolicy("noeviction")
+	RedisAdvancedConfigRedisMaxmemoryPolicyAllkeysLru     = RedisAdvancedConfigRedisMaxmemoryPolicy("allkeys-lru")
+	RedisAdvancedConfigRedisMaxmemoryPolicyAllkeysRandom  = RedisAdvancedConfigRedisMaxmemoryPolicy("allkeys-random")
+	RedisAdvancedConfigRedisMaxmemoryPolicyVolatileLru    = RedisAdvancedConfigRedisMaxmemoryPolicy("volatile-lru")
+	RedisAdvancedConfigRedisMaxmemoryPolicyVolatileRandom = RedisAdvancedConfigRedisMaxmemoryPolicy("volatile-random")
+	RedisAdvancedConfigRedisMaxmemoryPolicyVolatileTtl    = RedisAdvancedConfigRedisMaxmemoryPolicy("volatile-ttl")
 )
 
-type RedisRedisMaxmemoryPolicyOutput struct{ *pulumi.OutputState }
+type RedisAdvancedConfigRedisMaxmemoryPolicyOutput struct{ *pulumi.OutputState }
 
-func (RedisRedisMaxmemoryPolicyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*RedisRedisMaxmemoryPolicy)(nil)).Elem()
+func (RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RedisAdvancedConfigRedisMaxmemoryPolicy)(nil)).Elem()
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToRedisRedisMaxmemoryPolicyOutput() RedisRedisMaxmemoryPolicyOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToRedisAdvancedConfigRedisMaxmemoryPolicyOutput() RedisAdvancedConfigRedisMaxmemoryPolicyOutput {
 	return o
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToRedisRedisMaxmemoryPolicyOutputWithContext(ctx context.Context) RedisRedisMaxmemoryPolicyOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToRedisAdvancedConfigRedisMaxmemoryPolicyOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisMaxmemoryPolicyOutput {
 	return o
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToRedisRedisMaxmemoryPolicyPtrOutput() RedisRedisMaxmemoryPolicyPtrOutput {
-	return o.ToRedisRedisMaxmemoryPolicyPtrOutputWithContext(context.Background())
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToRedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput() RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput {
+	return o.ToRedisAdvancedConfigRedisMaxmemoryPolicyPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToRedisRedisMaxmemoryPolicyPtrOutputWithContext(ctx context.Context) RedisRedisMaxmemoryPolicyPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v RedisRedisMaxmemoryPolicy) *RedisRedisMaxmemoryPolicy {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToRedisAdvancedConfigRedisMaxmemoryPolicyPtrOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RedisAdvancedConfigRedisMaxmemoryPolicy) *RedisAdvancedConfigRedisMaxmemoryPolicy {
 		return &v
-	}).(RedisRedisMaxmemoryPolicyPtrOutput)
+	}).(RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput)
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToStringOutput() pulumi.StringOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisRedisMaxmemoryPolicy) string {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisAdvancedConfigRedisMaxmemoryPolicy) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisMaxmemoryPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisRedisMaxmemoryPolicy) *string {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisAdvancedConfigRedisMaxmemoryPolicy) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type RedisRedisMaxmemoryPolicyPtrOutput struct{ *pulumi.OutputState }
+type RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput struct{ *pulumi.OutputState }
 
-func (RedisRedisMaxmemoryPolicyPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**RedisRedisMaxmemoryPolicy)(nil)).Elem()
+func (RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RedisAdvancedConfigRedisMaxmemoryPolicy)(nil)).Elem()
 }
 
-func (o RedisRedisMaxmemoryPolicyPtrOutput) ToRedisRedisMaxmemoryPolicyPtrOutput() RedisRedisMaxmemoryPolicyPtrOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput) ToRedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput() RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput {
 	return o
 }
 
-func (o RedisRedisMaxmemoryPolicyPtrOutput) ToRedisRedisMaxmemoryPolicyPtrOutputWithContext(ctx context.Context) RedisRedisMaxmemoryPolicyPtrOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput) ToRedisAdvancedConfigRedisMaxmemoryPolicyPtrOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput {
 	return o
 }
 
-func (o RedisRedisMaxmemoryPolicyPtrOutput) Elem() RedisRedisMaxmemoryPolicyOutput {
-	return o.ApplyT(func(v *RedisRedisMaxmemoryPolicy) RedisRedisMaxmemoryPolicy {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput) Elem() RedisAdvancedConfigRedisMaxmemoryPolicyOutput {
+	return o.ApplyT(func(v *RedisAdvancedConfigRedisMaxmemoryPolicy) RedisAdvancedConfigRedisMaxmemoryPolicy {
 		if v != nil {
 			return *v
 		}
-		var ret RedisRedisMaxmemoryPolicy
+		var ret RedisAdvancedConfigRedisMaxmemoryPolicy
 		return ret
-	}).(RedisRedisMaxmemoryPolicyOutput)
+	}).(RedisAdvancedConfigRedisMaxmemoryPolicyOutput)
 }
 
-func (o RedisRedisMaxmemoryPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisMaxmemoryPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RedisRedisMaxmemoryPolicy) *string {
+func (o RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RedisAdvancedConfigRedisMaxmemoryPolicy) *string {
 		if e == nil {
 			return nil
 		}
@@ -2628,95 +5811,263 @@ func (o RedisRedisMaxmemoryPolicyPtrOutput) ToStringPtrOutputWithContext(ctx con
 	}).(pulumi.StringPtrOutput)
 }
 
-// When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
-type RedisRedisPersistence string
+// Creates an RDB dump of the database every 10 minutes that can be used  to recover data after a node crash. The database does not create the  dump if no keys have changed since the last dump. When set to `off`,  the database cannot fork services, and data can be lost if a service  is restarted or powered off. DigitalOcean Managed Caching databases  do not support the Append Only File (AOF) persistence method.
+type RedisAdvancedConfigRedisPersistence string
 
 const (
-	RedisRedisPersistenceOff = RedisRedisPersistence("off")
-	RedisRedisPersistenceRdb = RedisRedisPersistence("rdb")
+	RedisAdvancedConfigRedisPersistenceOff = RedisAdvancedConfigRedisPersistence("off")
+	RedisAdvancedConfigRedisPersistenceRdb = RedisAdvancedConfigRedisPersistence("rdb")
 )
 
-type RedisRedisPersistenceOutput struct{ *pulumi.OutputState }
+type RedisAdvancedConfigRedisPersistenceOutput struct{ *pulumi.OutputState }
 
-func (RedisRedisPersistenceOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*RedisRedisPersistence)(nil)).Elem()
+func (RedisAdvancedConfigRedisPersistenceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RedisAdvancedConfigRedisPersistence)(nil)).Elem()
 }
 
-func (o RedisRedisPersistenceOutput) ToRedisRedisPersistenceOutput() RedisRedisPersistenceOutput {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToRedisAdvancedConfigRedisPersistenceOutput() RedisAdvancedConfigRedisPersistenceOutput {
 	return o
 }
 
-func (o RedisRedisPersistenceOutput) ToRedisRedisPersistenceOutputWithContext(ctx context.Context) RedisRedisPersistenceOutput {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToRedisAdvancedConfigRedisPersistenceOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisPersistenceOutput {
 	return o
 }
 
-func (o RedisRedisPersistenceOutput) ToRedisRedisPersistencePtrOutput() RedisRedisPersistencePtrOutput {
-	return o.ToRedisRedisPersistencePtrOutputWithContext(context.Background())
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToRedisAdvancedConfigRedisPersistencePtrOutput() RedisAdvancedConfigRedisPersistencePtrOutput {
+	return o.ToRedisAdvancedConfigRedisPersistencePtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisPersistenceOutput) ToRedisRedisPersistencePtrOutputWithContext(ctx context.Context) RedisRedisPersistencePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v RedisRedisPersistence) *RedisRedisPersistence {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToRedisAdvancedConfigRedisPersistencePtrOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisPersistencePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RedisAdvancedConfigRedisPersistence) *RedisAdvancedConfigRedisPersistence {
 		return &v
-	}).(RedisRedisPersistencePtrOutput)
+	}).(RedisAdvancedConfigRedisPersistencePtrOutput)
 }
 
-func (o RedisRedisPersistenceOutput) ToStringOutput() pulumi.StringOutput {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o RedisRedisPersistenceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisRedisPersistence) string {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisAdvancedConfigRedisPersistence) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o RedisRedisPersistenceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisPersistenceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisRedisPersistence) *string {
+func (o RedisAdvancedConfigRedisPersistenceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RedisAdvancedConfigRedisPersistence) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type RedisRedisPersistencePtrOutput struct{ *pulumi.OutputState }
+type RedisAdvancedConfigRedisPersistencePtrOutput struct{ *pulumi.OutputState }
 
-func (RedisRedisPersistencePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**RedisRedisPersistence)(nil)).Elem()
+func (RedisAdvancedConfigRedisPersistencePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RedisAdvancedConfigRedisPersistence)(nil)).Elem()
 }
 
-func (o RedisRedisPersistencePtrOutput) ToRedisRedisPersistencePtrOutput() RedisRedisPersistencePtrOutput {
+func (o RedisAdvancedConfigRedisPersistencePtrOutput) ToRedisAdvancedConfigRedisPersistencePtrOutput() RedisAdvancedConfigRedisPersistencePtrOutput {
 	return o
 }
 
-func (o RedisRedisPersistencePtrOutput) ToRedisRedisPersistencePtrOutputWithContext(ctx context.Context) RedisRedisPersistencePtrOutput {
+func (o RedisAdvancedConfigRedisPersistencePtrOutput) ToRedisAdvancedConfigRedisPersistencePtrOutputWithContext(ctx context.Context) RedisAdvancedConfigRedisPersistencePtrOutput {
 	return o
 }
 
-func (o RedisRedisPersistencePtrOutput) Elem() RedisRedisPersistenceOutput {
-	return o.ApplyT(func(v *RedisRedisPersistence) RedisRedisPersistence {
+func (o RedisAdvancedConfigRedisPersistencePtrOutput) Elem() RedisAdvancedConfigRedisPersistenceOutput {
+	return o.ApplyT(func(v *RedisAdvancedConfigRedisPersistence) RedisAdvancedConfigRedisPersistence {
 		if v != nil {
 			return *v
 		}
-		var ret RedisRedisPersistence
+		var ret RedisAdvancedConfigRedisPersistence
 		return ret
-	}).(RedisRedisPersistenceOutput)
+	}).(RedisAdvancedConfigRedisPersistenceOutput)
 }
 
-func (o RedisRedisPersistencePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o RedisAdvancedConfigRedisPersistencePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o RedisRedisPersistencePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RedisRedisPersistence) *string {
+func (o RedisAdvancedConfigRedisPersistencePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RedisAdvancedConfigRedisPersistence) *string {
 		if e == nil {
 			return nil
 		}
 		v := string(*e)
 		return &v
 	}).(pulumi.StringPtrOutput)
+}
+
+// Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424` (current syslog message format) or custom
+type RsyslogLogsinkFormat string
+
+const (
+	RsyslogLogsinkFormatRfc5424 = RsyslogLogsinkFormat("rfc5424")
+	RsyslogLogsinkFormatRfc3164 = RsyslogLogsinkFormat("rfc3164")
+	RsyslogLogsinkFormatCustom  = RsyslogLogsinkFormat("custom")
+)
+
+func (RsyslogLogsinkFormat) ElementType() reflect.Type {
+	return reflect.TypeOf((*RsyslogLogsinkFormat)(nil)).Elem()
+}
+
+func (e RsyslogLogsinkFormat) ToRsyslogLogsinkFormatOutput() RsyslogLogsinkFormatOutput {
+	return pulumi.ToOutput(e).(RsyslogLogsinkFormatOutput)
+}
+
+func (e RsyslogLogsinkFormat) ToRsyslogLogsinkFormatOutputWithContext(ctx context.Context) RsyslogLogsinkFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RsyslogLogsinkFormatOutput)
+}
+
+func (e RsyslogLogsinkFormat) ToRsyslogLogsinkFormatPtrOutput() RsyslogLogsinkFormatPtrOutput {
+	return e.ToRsyslogLogsinkFormatPtrOutputWithContext(context.Background())
+}
+
+func (e RsyslogLogsinkFormat) ToRsyslogLogsinkFormatPtrOutputWithContext(ctx context.Context) RsyslogLogsinkFormatPtrOutput {
+	return RsyslogLogsinkFormat(e).ToRsyslogLogsinkFormatOutputWithContext(ctx).ToRsyslogLogsinkFormatPtrOutputWithContext(ctx)
+}
+
+func (e RsyslogLogsinkFormat) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RsyslogLogsinkFormat) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RsyslogLogsinkFormat) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RsyslogLogsinkFormat) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RsyslogLogsinkFormatOutput struct{ *pulumi.OutputState }
+
+func (RsyslogLogsinkFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RsyslogLogsinkFormat)(nil)).Elem()
+}
+
+func (o RsyslogLogsinkFormatOutput) ToRsyslogLogsinkFormatOutput() RsyslogLogsinkFormatOutput {
+	return o
+}
+
+func (o RsyslogLogsinkFormatOutput) ToRsyslogLogsinkFormatOutputWithContext(ctx context.Context) RsyslogLogsinkFormatOutput {
+	return o
+}
+
+func (o RsyslogLogsinkFormatOutput) ToRsyslogLogsinkFormatPtrOutput() RsyslogLogsinkFormatPtrOutput {
+	return o.ToRsyslogLogsinkFormatPtrOutputWithContext(context.Background())
+}
+
+func (o RsyslogLogsinkFormatOutput) ToRsyslogLogsinkFormatPtrOutputWithContext(ctx context.Context) RsyslogLogsinkFormatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RsyslogLogsinkFormat) *RsyslogLogsinkFormat {
+		return &v
+	}).(RsyslogLogsinkFormatPtrOutput)
+}
+
+func (o RsyslogLogsinkFormatOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RsyslogLogsinkFormatOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RsyslogLogsinkFormat) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RsyslogLogsinkFormatOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RsyslogLogsinkFormatOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RsyslogLogsinkFormat) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RsyslogLogsinkFormatPtrOutput struct{ *pulumi.OutputState }
+
+func (RsyslogLogsinkFormatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RsyslogLogsinkFormat)(nil)).Elem()
+}
+
+func (o RsyslogLogsinkFormatPtrOutput) ToRsyslogLogsinkFormatPtrOutput() RsyslogLogsinkFormatPtrOutput {
+	return o
+}
+
+func (o RsyslogLogsinkFormatPtrOutput) ToRsyslogLogsinkFormatPtrOutputWithContext(ctx context.Context) RsyslogLogsinkFormatPtrOutput {
+	return o
+}
+
+func (o RsyslogLogsinkFormatPtrOutput) Elem() RsyslogLogsinkFormatOutput {
+	return o.ApplyT(func(v *RsyslogLogsinkFormat) RsyslogLogsinkFormat {
+		if v != nil {
+			return *v
+		}
+		var ret RsyslogLogsinkFormat
+		return ret
+	}).(RsyslogLogsinkFormatOutput)
+}
+
+func (o RsyslogLogsinkFormatPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RsyslogLogsinkFormatPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RsyslogLogsinkFormat) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RsyslogLogsinkFormatInput is an input type that accepts values of the RsyslogLogsinkFormat enum
+// A concrete instance of `RsyslogLogsinkFormatInput` can be one of the following:
+//
+//	RsyslogLogsinkFormatRfc5424
+//	RsyslogLogsinkFormatRfc3164
+//	RsyslogLogsinkFormatCustom
+type RsyslogLogsinkFormatInput interface {
+	pulumi.Input
+
+	ToRsyslogLogsinkFormatOutput() RsyslogLogsinkFormatOutput
+	ToRsyslogLogsinkFormatOutputWithContext(context.Context) RsyslogLogsinkFormatOutput
+}
+
+var rsyslogLogsinkFormatPtrType = reflect.TypeOf((**RsyslogLogsinkFormat)(nil)).Elem()
+
+type RsyslogLogsinkFormatPtrInput interface {
+	pulumi.Input
+
+	ToRsyslogLogsinkFormatPtrOutput() RsyslogLogsinkFormatPtrOutput
+	ToRsyslogLogsinkFormatPtrOutputWithContext(context.Context) RsyslogLogsinkFormatPtrOutput
+}
+
+type rsyslogLogsinkFormatPtr string
+
+func RsyslogLogsinkFormatPtr(v string) RsyslogLogsinkFormatPtrInput {
+	return (*rsyslogLogsinkFormatPtr)(&v)
+}
+
+func (*rsyslogLogsinkFormatPtr) ElementType() reflect.Type {
+	return rsyslogLogsinkFormatPtrType
+}
+
+func (in *rsyslogLogsinkFormatPtr) ToRsyslogLogsinkFormatPtrOutput() RsyslogLogsinkFormatPtrOutput {
+	return pulumi.ToOutput(in).(RsyslogLogsinkFormatPtrOutput)
+}
+
+func (in *rsyslogLogsinkFormatPtr) ToRsyslogLogsinkFormatPtrOutputWithContext(ctx context.Context) RsyslogLogsinkFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RsyslogLogsinkFormatPtrOutput)
 }
 
 // The current status of the migration.
@@ -2724,6 +6075,7 @@ type Status string
 
 const (
 	StatusRunning  = Status("running")
+	StatusSyncing  = Status("syncing")
 	StatusCanceled = Status("canceled")
 	StatusError    = Status("error")
 	StatusDone     = Status("done")
@@ -2812,11 +6164,809 @@ func (o StatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulum
 	}).(pulumi.StringPtrOutput)
 }
 
+// Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
+type UserSettingsAclItemPropertiesPermission string
+
+const (
+	UserSettingsAclItemPropertiesPermissionAdmin          = UserSettingsAclItemPropertiesPermission("admin")
+	UserSettingsAclItemPropertiesPermissionConsume        = UserSettingsAclItemPropertiesPermission("consume")
+	UserSettingsAclItemPropertiesPermissionProduce        = UserSettingsAclItemPropertiesPermission("produce")
+	UserSettingsAclItemPropertiesPermissionProduceconsume = UserSettingsAclItemPropertiesPermission("produceconsume")
+)
+
+func (UserSettingsAclItemPropertiesPermission) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserSettingsAclItemPropertiesPermission)(nil)).Elem()
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToUserSettingsAclItemPropertiesPermissionOutput() UserSettingsAclItemPropertiesPermissionOutput {
+	return pulumi.ToOutput(e).(UserSettingsAclItemPropertiesPermissionOutput)
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToUserSettingsAclItemPropertiesPermissionOutputWithContext(ctx context.Context) UserSettingsAclItemPropertiesPermissionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(UserSettingsAclItemPropertiesPermissionOutput)
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToUserSettingsAclItemPropertiesPermissionPtrOutput() UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return e.ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(context.Background())
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return UserSettingsAclItemPropertiesPermission(e).ToUserSettingsAclItemPropertiesPermissionOutputWithContext(ctx).ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(ctx)
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e UserSettingsAclItemPropertiesPermission) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type UserSettingsAclItemPropertiesPermissionOutput struct{ *pulumi.OutputState }
+
+func (UserSettingsAclItemPropertiesPermissionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserSettingsAclItemPropertiesPermission)(nil)).Elem()
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToUserSettingsAclItemPropertiesPermissionOutput() UserSettingsAclItemPropertiesPermissionOutput {
+	return o
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToUserSettingsAclItemPropertiesPermissionOutputWithContext(ctx context.Context) UserSettingsAclItemPropertiesPermissionOutput {
+	return o
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToUserSettingsAclItemPropertiesPermissionPtrOutput() UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return o.ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserSettingsAclItemPropertiesPermission) *UserSettingsAclItemPropertiesPermission {
+		return &v
+	}).(UserSettingsAclItemPropertiesPermissionPtrOutput)
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserSettingsAclItemPropertiesPermission) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsAclItemPropertiesPermissionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserSettingsAclItemPropertiesPermission) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserSettingsAclItemPropertiesPermissionPtrOutput struct{ *pulumi.OutputState }
+
+func (UserSettingsAclItemPropertiesPermissionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserSettingsAclItemPropertiesPermission)(nil)).Elem()
+}
+
+func (o UserSettingsAclItemPropertiesPermissionPtrOutput) ToUserSettingsAclItemPropertiesPermissionPtrOutput() UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return o
+}
+
+func (o UserSettingsAclItemPropertiesPermissionPtrOutput) ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return o
+}
+
+func (o UserSettingsAclItemPropertiesPermissionPtrOutput) Elem() UserSettingsAclItemPropertiesPermissionOutput {
+	return o.ApplyT(func(v *UserSettingsAclItemPropertiesPermission) UserSettingsAclItemPropertiesPermission {
+		if v != nil {
+			return *v
+		}
+		var ret UserSettingsAclItemPropertiesPermission
+		return ret
+	}).(UserSettingsAclItemPropertiesPermissionOutput)
+}
+
+func (o UserSettingsAclItemPropertiesPermissionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsAclItemPropertiesPermissionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *UserSettingsAclItemPropertiesPermission) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// UserSettingsAclItemPropertiesPermissionInput is an input type that accepts values of the UserSettingsAclItemPropertiesPermission enum
+// A concrete instance of `UserSettingsAclItemPropertiesPermissionInput` can be one of the following:
+//
+//	UserSettingsAclItemPropertiesPermissionAdmin
+//	UserSettingsAclItemPropertiesPermissionConsume
+//	UserSettingsAclItemPropertiesPermissionProduce
+//	UserSettingsAclItemPropertiesPermissionProduceconsume
+type UserSettingsAclItemPropertiesPermissionInput interface {
+	pulumi.Input
+
+	ToUserSettingsAclItemPropertiesPermissionOutput() UserSettingsAclItemPropertiesPermissionOutput
+	ToUserSettingsAclItemPropertiesPermissionOutputWithContext(context.Context) UserSettingsAclItemPropertiesPermissionOutput
+}
+
+var userSettingsAclItemPropertiesPermissionPtrType = reflect.TypeOf((**UserSettingsAclItemPropertiesPermission)(nil)).Elem()
+
+type UserSettingsAclItemPropertiesPermissionPtrInput interface {
+	pulumi.Input
+
+	ToUserSettingsAclItemPropertiesPermissionPtrOutput() UserSettingsAclItemPropertiesPermissionPtrOutput
+	ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(context.Context) UserSettingsAclItemPropertiesPermissionPtrOutput
+}
+
+type userSettingsAclItemPropertiesPermissionPtr string
+
+func UserSettingsAclItemPropertiesPermissionPtr(v string) UserSettingsAclItemPropertiesPermissionPtrInput {
+	return (*userSettingsAclItemPropertiesPermissionPtr)(&v)
+}
+
+func (*userSettingsAclItemPropertiesPermissionPtr) ElementType() reflect.Type {
+	return userSettingsAclItemPropertiesPermissionPtrType
+}
+
+func (in *userSettingsAclItemPropertiesPermissionPtr) ToUserSettingsAclItemPropertiesPermissionPtrOutput() UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return pulumi.ToOutput(in).(UserSettingsAclItemPropertiesPermissionPtrOutput)
+}
+
+func (in *userSettingsAclItemPropertiesPermissionPtr) ToUserSettingsAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsAclItemPropertiesPermissionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(UserSettingsAclItemPropertiesPermissionPtrOutput)
+}
+
+// The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
+type UserSettingsMongoUserSettingsPropertiesRole string
+
+const (
+	UserSettingsMongoUserSettingsPropertiesRoleReadOnly  = UserSettingsMongoUserSettingsPropertiesRole("readOnly")
+	UserSettingsMongoUserSettingsPropertiesRoleReadWrite = UserSettingsMongoUserSettingsPropertiesRole("readWrite")
+	UserSettingsMongoUserSettingsPropertiesRoleDbAdmin   = UserSettingsMongoUserSettingsPropertiesRole("dbAdmin")
+)
+
+func (UserSettingsMongoUserSettingsPropertiesRole) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserSettingsMongoUserSettingsPropertiesRole)(nil)).Elem()
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToUserSettingsMongoUserSettingsPropertiesRoleOutput() UserSettingsMongoUserSettingsPropertiesRoleOutput {
+	return pulumi.ToOutput(e).(UserSettingsMongoUserSettingsPropertiesRoleOutput)
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToUserSettingsMongoUserSettingsPropertiesRoleOutputWithContext(ctx context.Context) UserSettingsMongoUserSettingsPropertiesRoleOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(UserSettingsMongoUserSettingsPropertiesRoleOutput)
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutput() UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return e.ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(context.Background())
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(ctx context.Context) UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return UserSettingsMongoUserSettingsPropertiesRole(e).ToUserSettingsMongoUserSettingsPropertiesRoleOutputWithContext(ctx).ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(ctx)
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e UserSettingsMongoUserSettingsPropertiesRole) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type UserSettingsMongoUserSettingsPropertiesRoleOutput struct{ *pulumi.OutputState }
+
+func (UserSettingsMongoUserSettingsPropertiesRoleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserSettingsMongoUserSettingsPropertiesRole)(nil)).Elem()
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToUserSettingsMongoUserSettingsPropertiesRoleOutput() UserSettingsMongoUserSettingsPropertiesRoleOutput {
+	return o
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToUserSettingsMongoUserSettingsPropertiesRoleOutputWithContext(ctx context.Context) UserSettingsMongoUserSettingsPropertiesRoleOutput {
+	return o
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutput() UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return o.ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(ctx context.Context) UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserSettingsMongoUserSettingsPropertiesRole) *UserSettingsMongoUserSettingsPropertiesRole {
+		return &v
+	}).(UserSettingsMongoUserSettingsPropertiesRolePtrOutput)
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserSettingsMongoUserSettingsPropertiesRole) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRoleOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserSettingsMongoUserSettingsPropertiesRole) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserSettingsMongoUserSettingsPropertiesRolePtrOutput struct{ *pulumi.OutputState }
+
+func (UserSettingsMongoUserSettingsPropertiesRolePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserSettingsMongoUserSettingsPropertiesRole)(nil)).Elem()
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRolePtrOutput) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutput() UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return o
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRolePtrOutput) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(ctx context.Context) UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return o
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRolePtrOutput) Elem() UserSettingsMongoUserSettingsPropertiesRoleOutput {
+	return o.ApplyT(func(v *UserSettingsMongoUserSettingsPropertiesRole) UserSettingsMongoUserSettingsPropertiesRole {
+		if v != nil {
+			return *v
+		}
+		var ret UserSettingsMongoUserSettingsPropertiesRole
+		return ret
+	}).(UserSettingsMongoUserSettingsPropertiesRoleOutput)
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRolePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsMongoUserSettingsPropertiesRolePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *UserSettingsMongoUserSettingsPropertiesRole) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// UserSettingsMongoUserSettingsPropertiesRoleInput is an input type that accepts values of the UserSettingsMongoUserSettingsPropertiesRole enum
+// A concrete instance of `UserSettingsMongoUserSettingsPropertiesRoleInput` can be one of the following:
+//
+//	UserSettingsMongoUserSettingsPropertiesRoleReadOnly
+//	UserSettingsMongoUserSettingsPropertiesRoleReadWrite
+//	UserSettingsMongoUserSettingsPropertiesRoleDbAdmin
+type UserSettingsMongoUserSettingsPropertiesRoleInput interface {
+	pulumi.Input
+
+	ToUserSettingsMongoUserSettingsPropertiesRoleOutput() UserSettingsMongoUserSettingsPropertiesRoleOutput
+	ToUserSettingsMongoUserSettingsPropertiesRoleOutputWithContext(context.Context) UserSettingsMongoUserSettingsPropertiesRoleOutput
+}
+
+var userSettingsMongoUserSettingsPropertiesRolePtrType = reflect.TypeOf((**UserSettingsMongoUserSettingsPropertiesRole)(nil)).Elem()
+
+type UserSettingsMongoUserSettingsPropertiesRolePtrInput interface {
+	pulumi.Input
+
+	ToUserSettingsMongoUserSettingsPropertiesRolePtrOutput() UserSettingsMongoUserSettingsPropertiesRolePtrOutput
+	ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(context.Context) UserSettingsMongoUserSettingsPropertiesRolePtrOutput
+}
+
+type userSettingsMongoUserSettingsPropertiesRolePtr string
+
+func UserSettingsMongoUserSettingsPropertiesRolePtr(v string) UserSettingsMongoUserSettingsPropertiesRolePtrInput {
+	return (*userSettingsMongoUserSettingsPropertiesRolePtr)(&v)
+}
+
+func (*userSettingsMongoUserSettingsPropertiesRolePtr) ElementType() reflect.Type {
+	return userSettingsMongoUserSettingsPropertiesRolePtrType
+}
+
+func (in *userSettingsMongoUserSettingsPropertiesRolePtr) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutput() UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return pulumi.ToOutput(in).(UserSettingsMongoUserSettingsPropertiesRolePtrOutput)
+}
+
+func (in *userSettingsMongoUserSettingsPropertiesRolePtr) ToUserSettingsMongoUserSettingsPropertiesRolePtrOutputWithContext(ctx context.Context) UserSettingsMongoUserSettingsPropertiesRolePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(UserSettingsMongoUserSettingsPropertiesRolePtrOutput)
+}
+
+// Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
+type UserSettingsOpensearchAclItemPropertiesPermission string
+
+const (
+	UserSettingsOpensearchAclItemPropertiesPermissionDeny      = UserSettingsOpensearchAclItemPropertiesPermission("deny")
+	UserSettingsOpensearchAclItemPropertiesPermissionAdmin     = UserSettingsOpensearchAclItemPropertiesPermission("admin")
+	UserSettingsOpensearchAclItemPropertiesPermissionRead      = UserSettingsOpensearchAclItemPropertiesPermission("read")
+	UserSettingsOpensearchAclItemPropertiesPermissionReadwrite = UserSettingsOpensearchAclItemPropertiesPermission("readwrite")
+	UserSettingsOpensearchAclItemPropertiesPermissionWrite     = UserSettingsOpensearchAclItemPropertiesPermission("write")
+)
+
+func (UserSettingsOpensearchAclItemPropertiesPermission) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserSettingsOpensearchAclItemPropertiesPermission)(nil)).Elem()
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToUserSettingsOpensearchAclItemPropertiesPermissionOutput() UserSettingsOpensearchAclItemPropertiesPermissionOutput {
+	return pulumi.ToOutput(e).(UserSettingsOpensearchAclItemPropertiesPermissionOutput)
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToUserSettingsOpensearchAclItemPropertiesPermissionOutputWithContext(ctx context.Context) UserSettingsOpensearchAclItemPropertiesPermissionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(UserSettingsOpensearchAclItemPropertiesPermissionOutput)
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutput() UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return e.ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(context.Background())
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return UserSettingsOpensearchAclItemPropertiesPermission(e).ToUserSettingsOpensearchAclItemPropertiesPermissionOutputWithContext(ctx).ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(ctx)
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e UserSettingsOpensearchAclItemPropertiesPermission) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type UserSettingsOpensearchAclItemPropertiesPermissionOutput struct{ *pulumi.OutputState }
+
+func (UserSettingsOpensearchAclItemPropertiesPermissionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserSettingsOpensearchAclItemPropertiesPermission)(nil)).Elem()
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToUserSettingsOpensearchAclItemPropertiesPermissionOutput() UserSettingsOpensearchAclItemPropertiesPermissionOutput {
+	return o
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToUserSettingsOpensearchAclItemPropertiesPermissionOutputWithContext(ctx context.Context) UserSettingsOpensearchAclItemPropertiesPermissionOutput {
+	return o
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutput() UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return o.ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserSettingsOpensearchAclItemPropertiesPermission) *UserSettingsOpensearchAclItemPropertiesPermission {
+		return &v
+	}).(UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput)
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserSettingsOpensearchAclItemPropertiesPermission) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserSettingsOpensearchAclItemPropertiesPermission) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput struct{ *pulumi.OutputState }
+
+func (UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserSettingsOpensearchAclItemPropertiesPermission)(nil)).Elem()
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutput() UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return o
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return o
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput) Elem() UserSettingsOpensearchAclItemPropertiesPermissionOutput {
+	return o.ApplyT(func(v *UserSettingsOpensearchAclItemPropertiesPermission) UserSettingsOpensearchAclItemPropertiesPermission {
+		if v != nil {
+			return *v
+		}
+		var ret UserSettingsOpensearchAclItemPropertiesPermission
+		return ret
+	}).(UserSettingsOpensearchAclItemPropertiesPermissionOutput)
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *UserSettingsOpensearchAclItemPropertiesPermission) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// UserSettingsOpensearchAclItemPropertiesPermissionInput is an input type that accepts values of the UserSettingsOpensearchAclItemPropertiesPermission enum
+// A concrete instance of `UserSettingsOpensearchAclItemPropertiesPermissionInput` can be one of the following:
+//
+//	UserSettingsOpensearchAclItemPropertiesPermissionDeny
+//	UserSettingsOpensearchAclItemPropertiesPermissionAdmin
+//	UserSettingsOpensearchAclItemPropertiesPermissionRead
+//	UserSettingsOpensearchAclItemPropertiesPermissionReadwrite
+//	UserSettingsOpensearchAclItemPropertiesPermissionWrite
+type UserSettingsOpensearchAclItemPropertiesPermissionInput interface {
+	pulumi.Input
+
+	ToUserSettingsOpensearchAclItemPropertiesPermissionOutput() UserSettingsOpensearchAclItemPropertiesPermissionOutput
+	ToUserSettingsOpensearchAclItemPropertiesPermissionOutputWithContext(context.Context) UserSettingsOpensearchAclItemPropertiesPermissionOutput
+}
+
+var userSettingsOpensearchAclItemPropertiesPermissionPtrType = reflect.TypeOf((**UserSettingsOpensearchAclItemPropertiesPermission)(nil)).Elem()
+
+type UserSettingsOpensearchAclItemPropertiesPermissionPtrInput interface {
+	pulumi.Input
+
+	ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutput() UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput
+	ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(context.Context) UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput
+}
+
+type userSettingsOpensearchAclItemPropertiesPermissionPtr string
+
+func UserSettingsOpensearchAclItemPropertiesPermissionPtr(v string) UserSettingsOpensearchAclItemPropertiesPermissionPtrInput {
+	return (*userSettingsOpensearchAclItemPropertiesPermissionPtr)(&v)
+}
+
+func (*userSettingsOpensearchAclItemPropertiesPermissionPtr) ElementType() reflect.Type {
+	return userSettingsOpensearchAclItemPropertiesPermissionPtrType
+}
+
+func (in *userSettingsOpensearchAclItemPropertiesPermissionPtr) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutput() UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return pulumi.ToOutput(in).(UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput)
+}
+
+func (in *userSettingsOpensearchAclItemPropertiesPermissionPtr) ToUserSettingsOpensearchAclItemPropertiesPermissionPtrOutputWithContext(ctx context.Context) UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput)
+}
+
+// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+type ValkeyAdvancedConfigValkeyAclChannelsDefault string
+
+const (
+	ValkeyAdvancedConfigValkeyAclChannelsDefaultAllchannels   = ValkeyAdvancedConfigValkeyAclChannelsDefault("allchannels")
+	ValkeyAdvancedConfigValkeyAclChannelsDefaultResetchannels = ValkeyAdvancedConfigValkeyAclChannelsDefault("resetchannels")
+)
+
+type ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput struct{ *pulumi.OutputState }
+
+func (ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyAdvancedConfigValkeyAclChannelsDefault)(nil)).Elem()
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToValkeyAdvancedConfigValkeyAclChannelsDefaultOutput() ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToValkeyAdvancedConfigValkeyAclChannelsDefaultOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput() ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput {
+	return o.ToValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyAdvancedConfigValkeyAclChannelsDefault) *ValkeyAdvancedConfigValkeyAclChannelsDefault {
+		return &v
+	}).(ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyAdvancedConfigValkeyAclChannelsDefault) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyAdvancedConfigValkeyAclChannelsDefault) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyAdvancedConfigValkeyAclChannelsDefault)(nil)).Elem()
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput) ToValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput() ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput) ToValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput) Elem() ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput {
+	return o.ApplyT(func(v *ValkeyAdvancedConfigValkeyAclChannelsDefault) ValkeyAdvancedConfigValkeyAclChannelsDefault {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyAdvancedConfigValkeyAclChannelsDefault
+		return ret
+	}).(ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyAdvancedConfigValkeyAclChannelsDefault) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string specifying the desired eviction policy for a Caching or Valkey cluster.
+//
+// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
+// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
+// - `allkeys_random`: Evict keys in a random order.
+// - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
+// - `volatile_random`: Evict keys with expiration only in a random order.
+// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+type ValkeyAdvancedConfigValkeyMaxmemoryPolicy string
+
+const (
+	ValkeyAdvancedConfigValkeyMaxmemoryPolicyNoeviction     = ValkeyAdvancedConfigValkeyMaxmemoryPolicy("noeviction")
+	ValkeyAdvancedConfigValkeyMaxmemoryPolicyAllkeysLru     = ValkeyAdvancedConfigValkeyMaxmemoryPolicy("allkeys_lru")
+	ValkeyAdvancedConfigValkeyMaxmemoryPolicyAllkeysRandom  = ValkeyAdvancedConfigValkeyMaxmemoryPolicy("allkeys_random")
+	ValkeyAdvancedConfigValkeyMaxmemoryPolicyVolatileLru    = ValkeyAdvancedConfigValkeyMaxmemoryPolicy("volatile_lru")
+	ValkeyAdvancedConfigValkeyMaxmemoryPolicyVolatileRandom = ValkeyAdvancedConfigValkeyMaxmemoryPolicy("volatile_random")
+	ValkeyAdvancedConfigValkeyMaxmemoryPolicyVolatileTtl    = ValkeyAdvancedConfigValkeyMaxmemoryPolicy("volatile_ttl")
+)
+
+type ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput struct{ *pulumi.OutputState }
+
+func (ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyAdvancedConfigValkeyMaxmemoryPolicy)(nil)).Elem()
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput() ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToValkeyAdvancedConfigValkeyMaxmemoryPolicyOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput() ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput {
+	return o.ToValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyAdvancedConfigValkeyMaxmemoryPolicy) *ValkeyAdvancedConfigValkeyMaxmemoryPolicy {
+		return &v
+	}).(ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyAdvancedConfigValkeyMaxmemoryPolicy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyAdvancedConfigValkeyMaxmemoryPolicy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyAdvancedConfigValkeyMaxmemoryPolicy)(nil)).Elem()
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput) ToValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput() ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput) ToValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput) Elem() ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput {
+	return o.ApplyT(func(v *ValkeyAdvancedConfigValkeyMaxmemoryPolicy) ValkeyAdvancedConfigValkeyMaxmemoryPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyAdvancedConfigValkeyMaxmemoryPolicy
+		return ret
+	}).(ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyAdvancedConfigValkeyMaxmemoryPolicy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+type ValkeyAdvancedConfigValkeyPersistence string
+
+const (
+	ValkeyAdvancedConfigValkeyPersistenceOff = ValkeyAdvancedConfigValkeyPersistence("off")
+	ValkeyAdvancedConfigValkeyPersistenceRdb = ValkeyAdvancedConfigValkeyPersistence("rdb")
+)
+
+type ValkeyAdvancedConfigValkeyPersistenceOutput struct{ *pulumi.OutputState }
+
+func (ValkeyAdvancedConfigValkeyPersistenceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ValkeyAdvancedConfigValkeyPersistence)(nil)).Elem()
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToValkeyAdvancedConfigValkeyPersistenceOutput() ValkeyAdvancedConfigValkeyPersistenceOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToValkeyAdvancedConfigValkeyPersistenceOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyPersistenceOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToValkeyAdvancedConfigValkeyPersistencePtrOutput() ValkeyAdvancedConfigValkeyPersistencePtrOutput {
+	return o.ToValkeyAdvancedConfigValkeyPersistencePtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToValkeyAdvancedConfigValkeyPersistencePtrOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyPersistencePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ValkeyAdvancedConfigValkeyPersistence) *ValkeyAdvancedConfigValkeyPersistence {
+		return &v
+	}).(ValkeyAdvancedConfigValkeyPersistencePtrOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyAdvancedConfigValkeyPersistence) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistenceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ValkeyAdvancedConfigValkeyPersistence) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ValkeyAdvancedConfigValkeyPersistencePtrOutput struct{ *pulumi.OutputState }
+
+func (ValkeyAdvancedConfigValkeyPersistencePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ValkeyAdvancedConfigValkeyPersistence)(nil)).Elem()
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistencePtrOutput) ToValkeyAdvancedConfigValkeyPersistencePtrOutput() ValkeyAdvancedConfigValkeyPersistencePtrOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistencePtrOutput) ToValkeyAdvancedConfigValkeyPersistencePtrOutputWithContext(ctx context.Context) ValkeyAdvancedConfigValkeyPersistencePtrOutput {
+	return o
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistencePtrOutput) Elem() ValkeyAdvancedConfigValkeyPersistenceOutput {
+	return o.ApplyT(func(v *ValkeyAdvancedConfigValkeyPersistence) ValkeyAdvancedConfigValkeyPersistence {
+		if v != nil {
+			return *v
+		}
+		var ret ValkeyAdvancedConfigValkeyPersistence
+		return ret
+	}).(ValkeyAdvancedConfigValkeyPersistenceOutput)
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistencePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ValkeyAdvancedConfigValkeyPersistencePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ValkeyAdvancedConfigValkeyPersistence) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CompatibilityLevelInput)(nil)).Elem(), CompatibilityLevel("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*CompatibilityLevelPtrInput)(nil)).Elem(), CompatibilityLevel("NONE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseClusterEngineInput)(nil)).Elem(), DatabaseClusterEngine("pg"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseClusterEnginePtrInput)(nil)).Elem(), DatabaseClusterEngine("pg"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseClusterStatusInput)(nil)).Elem(), DatabaseClusterStatus("creating"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseClusterStatusPtrInput)(nil)).Elem(), DatabaseClusterStatus("creating"))
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseKafkaSchemaCreateSchemaTypeInput)(nil)).Elem(), DatabaseKafkaSchemaCreateSchemaType("AVRO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseKafkaSchemaCreateSchemaTypePtrInput)(nil)).Elem(), DatabaseKafkaSchemaCreateSchemaType("AVRO"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseReplicaStatusInput)(nil)).Elem(), DatabaseReplicaStatus("creating"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseReplicaStatusPtrInput)(nil)).Elem(), DatabaseReplicaStatus("creating"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseUserRoleInput)(nil)).Elem(), DatabaseUserRole("primary"))
@@ -2825,55 +6975,142 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EvictionPolicyPtrInput)(nil)).Elem(), EvictionPolicy("noeviction"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleTypeInput)(nil)).Elem(), FirewallRuleType("droplet"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleTypePtrInput)(nil)).Elem(), FirewallRuleType("droplet"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigCleanupPolicyInput)(nil)).Elem(), KafkaTopicConfigCleanupPolicy("delete"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigCleanupPolicyPtrInput)(nil)).Elem(), KafkaTopicConfigCleanupPolicy("delete"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigCompressionTypeInput)(nil)).Elem(), KafkaTopicConfigCompressionType("producer"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigCompressionTypePtrInput)(nil)).Elem(), KafkaTopicConfigCompressionType("producer"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigMessageFormatVersionInput)(nil)).Elem(), KafkaTopicConfigMessageFormatVersion("0.8.0"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigMessageFormatVersionPtrInput)(nil)).Elem(), KafkaTopicConfigMessageFormatVersion("0.8.0"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigMessageTimestampTypeInput)(nil)).Elem(), KafkaTopicConfigMessageTimestampType("create_time"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KafkaTopicConfigMessageTimestampTypePtrInput)(nil)).Elem(), KafkaTopicConfigMessageTimestampType("create_time"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LogsinkBaseSinkTypeInput)(nil)).Elem(), LogsinkBaseSinkType("rsyslog"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LogsinkBaseSinkTypePtrInput)(nil)).Elem(), LogsinkBaseSinkType("rsyslog"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MysqlSettingsAuthPluginInput)(nil)).Elem(), MysqlSettingsAuthPlugin("mysql_native_password"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MysqlSettingsAuthPluginPtrInput)(nil)).Elem(), MysqlSettingsAuthPlugin("mysql_native_password"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RsyslogLogsinkFormatInput)(nil)).Elem(), RsyslogLogsinkFormat("rfc5424"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RsyslogLogsinkFormatPtrInput)(nil)).Elem(), RsyslogLogsinkFormat("rfc5424"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserSettingsAclItemPropertiesPermissionInput)(nil)).Elem(), UserSettingsAclItemPropertiesPermission("admin"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserSettingsAclItemPropertiesPermissionPtrInput)(nil)).Elem(), UserSettingsAclItemPropertiesPermission("admin"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserSettingsMongoUserSettingsPropertiesRoleInput)(nil)).Elem(), UserSettingsMongoUserSettingsPropertiesRole("readOnly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserSettingsMongoUserSettingsPropertiesRolePtrInput)(nil)).Elem(), UserSettingsMongoUserSettingsPropertiesRole("readOnly"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserSettingsOpensearchAclItemPropertiesPermissionInput)(nil)).Elem(), UserSettingsOpensearchAclItemPropertiesPermission("deny"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserSettingsOpensearchAclItemPropertiesPermissionPtrInput)(nil)).Elem(), UserSettingsOpensearchAclItemPropertiesPermission("deny"))
+	pulumi.RegisterOutputType(CompatibilityLevelOutput{})
+	pulumi.RegisterOutputType(CompatibilityLevelPtrOutput{})
 	pulumi.RegisterOutputType(DatabaseClusterEngineOutput{})
 	pulumi.RegisterOutputType(DatabaseClusterEnginePtrOutput{})
+	pulumi.RegisterOutputType(DatabaseClusterReadEngineOutput{})
+	pulumi.RegisterOutputType(DatabaseClusterReadEnginePtrOutput{})
+	pulumi.RegisterOutputType(DatabaseClusterReadStatusOutput{})
+	pulumi.RegisterOutputType(DatabaseClusterReadStatusPtrOutput{})
 	pulumi.RegisterOutputType(DatabaseClusterStatusOutput{})
 	pulumi.RegisterOutputType(DatabaseClusterStatusPtrOutput{})
+	pulumi.RegisterOutputType(DatabaseKafkaSchemaCreateSchemaTypeOutput{})
+	pulumi.RegisterOutputType(DatabaseKafkaSchemaCreateSchemaTypePtrOutput{})
+	pulumi.RegisterOutputType(DatabaseReplicaReadStatusOutput{})
+	pulumi.RegisterOutputType(DatabaseReplicaReadStatusPtrOutput{})
 	pulumi.RegisterOutputType(DatabaseReplicaStatusOutput{})
 	pulumi.RegisterOutputType(DatabaseReplicaStatusPtrOutput{})
 	pulumi.RegisterOutputType(DatabaseUserRoleOutput{})
 	pulumi.RegisterOutputType(DatabaseUserRolePtrOutput{})
+	pulumi.RegisterOutputType(EventsLogsEventTypeOutput{})
+	pulumi.RegisterOutputType(EventsLogsEventTypePtrOutput{})
 	pulumi.RegisterOutputType(EvictionPolicyOutput{})
 	pulumi.RegisterOutputType(EvictionPolicyPtrOutput{})
 	pulumi.RegisterOutputType(FirewallRuleTypeOutput{})
 	pulumi.RegisterOutputType(FirewallRuleTypePtrOutput{})
 	pulumi.RegisterOutputType(GetDatabasesEvictionPolicyPropertiesEvictionPolicyOutput{})
 	pulumi.RegisterOutputType(GetDatabasesEvictionPolicyPropertiesEvictionPolicyPtrOutput{})
-	pulumi.RegisterOutputType(MysqlInternalTmpMemStorageEngineOutput{})
-	pulumi.RegisterOutputType(MysqlInternalTmpMemStorageEnginePtrOutput{})
+	pulumi.RegisterOutputType(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelOutput{})
+	pulumi.RegisterOutputType(GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevelPtrOutput{})
+	pulumi.RegisterOutputType(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelOutput{})
+	pulumi.RegisterOutputType(GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevelPtrOutput{})
+	pulumi.RegisterOutputType(KafkaAdvancedConfigCompressionTypeOutput{})
+	pulumi.RegisterOutputType(KafkaAdvancedConfigCompressionTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaAdvancedConfigLogCleanupPolicyOutput{})
+	pulumi.RegisterOutputType(KafkaAdvancedConfigLogCleanupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(KafkaAdvancedConfigLogMessageTimestampTypeOutput{})
+	pulumi.RegisterOutputType(KafkaAdvancedConfigLogMessageTimestampTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaSchemaVerboseSchemaTypeOutput{})
+	pulumi.RegisterOutputType(KafkaSchemaVerboseSchemaTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaSchemaVersionVerboseSchemaTypeOutput{})
+	pulumi.RegisterOutputType(KafkaSchemaVersionVerboseSchemaTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigCleanupPolicyOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigCleanupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigCompressionTypeOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigCompressionTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigMessageFormatVersionOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigMessageFormatVersionPtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigMessageTimestampTypeOutput{})
+	pulumi.RegisterOutputType(KafkaTopicConfigMessageTimestampTypePtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicPropertiesStateOutput{})
+	pulumi.RegisterOutputType(KafkaTopicPropertiesStatePtrOutput{})
+	pulumi.RegisterOutputType(KafkaTopicVerboseStateOutput{})
+	pulumi.RegisterOutputType(KafkaTopicVerboseStatePtrOutput{})
+	pulumi.RegisterOutputType(LogsinkBaseSinkTypeOutput{})
+	pulumi.RegisterOutputType(LogsinkBaseSinkTypePtrOutput{})
+	pulumi.RegisterOutputType(LogsinkBaseVerboseSinkTypeOutput{})
+	pulumi.RegisterOutputType(LogsinkBaseVerboseSinkTypePtrOutput{})
+	pulumi.RegisterOutputType(MongoAdvancedConfigDefaultReadConcernOutput{})
+	pulumi.RegisterOutputType(MongoAdvancedConfigDefaultReadConcernPtrOutput{})
+	pulumi.RegisterOutputType(MysqlAdvancedConfigInnodbFlushNeighborsOutput{})
+	pulumi.RegisterOutputType(MysqlAdvancedConfigInnodbFlushNeighborsPtrOutput{})
+	pulumi.RegisterOutputType(MysqlAdvancedConfigInternalTmpMemStorageEngineOutput{})
+	pulumi.RegisterOutputType(MysqlAdvancedConfigInternalTmpMemStorageEnginePtrOutput{})
+	pulumi.RegisterOutputType(MysqlAdvancedConfigLogOutputOutput{})
+	pulumi.RegisterOutputType(MysqlAdvancedConfigLogOutputPtrOutput{})
 	pulumi.RegisterOutputType(MysqlSettingsAuthPluginOutput{})
 	pulumi.RegisterOutputType(MysqlSettingsAuthPluginPtrOutput{})
 	pulumi.RegisterOutputType(OnlineMigrationStatusOutput{})
 	pulumi.RegisterOutputType(OnlineMigrationStatusPtrOutput{})
-	pulumi.RegisterOutputType(PgbouncerAutodbPoolModeOutput{})
-	pulumi.RegisterOutputType(PgbouncerAutodbPoolModePtrOutput{})
-	pulumi.RegisterOutputType(PgbouncerIgnoreStartupParametersItemOutput{})
-	pulumi.RegisterOutputType(PgbouncerIgnoreStartupParametersItemPtrOutput{})
-	pulumi.RegisterOutputType(PgbouncerIgnoreStartupParametersItemArrayOutput{})
-	pulumi.RegisterOutputType(PostgresDefaultToastCompressionOutput{})
-	pulumi.RegisterOutputType(PostgresDefaultToastCompressionPtrOutput{})
-	pulumi.RegisterOutputType(PostgresLogErrorVerbosityOutput{})
-	pulumi.RegisterOutputType(PostgresLogErrorVerbosityPtrOutput{})
-	pulumi.RegisterOutputType(PostgresLogLinePrefixOutput{})
-	pulumi.RegisterOutputType(PostgresLogLinePrefixPtrOutput{})
-	pulumi.RegisterOutputType(PostgresPgStatStatementsTrackOutput{})
-	pulumi.RegisterOutputType(PostgresPgStatStatementsTrackPtrOutput{})
-	pulumi.RegisterOutputType(PostgresSynchronousReplicationOutput{})
-	pulumi.RegisterOutputType(PostgresSynchronousReplicationPtrOutput{})
-	pulumi.RegisterOutputType(PostgresTrackCommitTimestampOutput{})
-	pulumi.RegisterOutputType(PostgresTrackCommitTimestampPtrOutput{})
-	pulumi.RegisterOutputType(PostgresTrackFunctionsOutput{})
-	pulumi.RegisterOutputType(PostgresTrackFunctionsPtrOutput{})
-	pulumi.RegisterOutputType(PostgresTrackIoTimingOutput{})
-	pulumi.RegisterOutputType(PostgresTrackIoTimingPtrOutput{})
-	pulumi.RegisterOutputType(RedisRedisAclChannelsDefaultOutput{})
-	pulumi.RegisterOutputType(RedisRedisAclChannelsDefaultPtrOutput{})
-	pulumi.RegisterOutputType(RedisRedisMaxmemoryPolicyOutput{})
-	pulumi.RegisterOutputType(RedisRedisMaxmemoryPolicyPtrOutput{})
-	pulumi.RegisterOutputType(RedisRedisPersistenceOutput{})
-	pulumi.RegisterOutputType(RedisRedisPersistencePtrOutput{})
+	pulumi.RegisterOutputType(OpensearchIndexPropertiesHealthOutput{})
+	pulumi.RegisterOutputType(OpensearchIndexPropertiesHealthPtrOutput{})
+	pulumi.RegisterOutputType(OpensearchIndexPropertiesStatusOutput{})
+	pulumi.RegisterOutputType(OpensearchIndexPropertiesStatusPtrOutput{})
+	pulumi.RegisterOutputType(PgbouncerAdvancedConfigAutodbPoolModeOutput{})
+	pulumi.RegisterOutputType(PgbouncerAdvancedConfigAutodbPoolModePtrOutput{})
+	pulumi.RegisterOutputType(PgbouncerAdvancedConfigIgnoreStartupParametersItemOutput{})
+	pulumi.RegisterOutputType(PgbouncerAdvancedConfigIgnoreStartupParametersItemPtrOutput{})
+	pulumi.RegisterOutputType(PgbouncerAdvancedConfigIgnoreStartupParametersItemArrayOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigDefaultToastCompressionOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigDefaultToastCompressionPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigLogErrorVerbosityOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigLogErrorVerbosityPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigLogLinePrefixOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigLogLinePrefixPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigPgStatStatementsTrackOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigPgStatStatementsTrackPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigPgauditPropertiesLogItemOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigPgauditPropertiesLogItemPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigPgauditPropertiesLogItemArrayOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigSynchronousReplicationOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigSynchronousReplicationPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigTrackCommitTimestampOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigTrackCommitTimestampPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigTrackFunctionsOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigTrackFunctionsPtrOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigTrackIoTimingOutput{})
+	pulumi.RegisterOutputType(PostgresAdvancedConfigTrackIoTimingPtrOutput{})
+	pulumi.RegisterOutputType(RedisAdvancedConfigRedisAclChannelsDefaultOutput{})
+	pulumi.RegisterOutputType(RedisAdvancedConfigRedisAclChannelsDefaultPtrOutput{})
+	pulumi.RegisterOutputType(RedisAdvancedConfigRedisMaxmemoryPolicyOutput{})
+	pulumi.RegisterOutputType(RedisAdvancedConfigRedisMaxmemoryPolicyPtrOutput{})
+	pulumi.RegisterOutputType(RedisAdvancedConfigRedisPersistenceOutput{})
+	pulumi.RegisterOutputType(RedisAdvancedConfigRedisPersistencePtrOutput{})
+	pulumi.RegisterOutputType(RsyslogLogsinkFormatOutput{})
+	pulumi.RegisterOutputType(RsyslogLogsinkFormatPtrOutput{})
 	pulumi.RegisterOutputType(StatusOutput{})
 	pulumi.RegisterOutputType(StatusPtrOutput{})
+	pulumi.RegisterOutputType(UserSettingsAclItemPropertiesPermissionOutput{})
+	pulumi.RegisterOutputType(UserSettingsAclItemPropertiesPermissionPtrOutput{})
+	pulumi.RegisterOutputType(UserSettingsMongoUserSettingsPropertiesRoleOutput{})
+	pulumi.RegisterOutputType(UserSettingsMongoUserSettingsPropertiesRolePtrOutput{})
+	pulumi.RegisterOutputType(UserSettingsOpensearchAclItemPropertiesPermissionOutput{})
+	pulumi.RegisterOutputType(UserSettingsOpensearchAclItemPropertiesPermissionPtrOutput{})
+	pulumi.RegisterOutputType(ValkeyAdvancedConfigValkeyAclChannelsDefaultOutput{})
+	pulumi.RegisterOutputType(ValkeyAdvancedConfigValkeyAclChannelsDefaultPtrOutput{})
+	pulumi.RegisterOutputType(ValkeyAdvancedConfigValkeyMaxmemoryPolicyOutput{})
+	pulumi.RegisterOutputType(ValkeyAdvancedConfigValkeyMaxmemoryPolicyPtrOutput{})
+	pulumi.RegisterOutputType(ValkeyAdvancedConfigValkeyPersistenceOutput{})
+	pulumi.RegisterOutputType(ValkeyAdvancedConfigValkeyPersistencePtrOutput{})
 }

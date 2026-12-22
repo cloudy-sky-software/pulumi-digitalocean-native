@@ -17,9 +17,10 @@ type Action struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
-	Id         *int              `pulumi:"id"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	Id     *int    `pulumi:"id"`
+	Region *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -73,8 +74,9 @@ func (o ActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v Action) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o ActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v Action) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o ActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Action) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -155,13 +157,14 @@ func (o ActionPtrOutput) Region() RegionPtrOutput {
 	}).(RegionPtrOutput)
 }
 
-func (o ActionPtrOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v *Action) *ActionRegionSlug {
+// A human-readable string that is used as a unique identifier for each region.
+func (o ActionPtrOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Action) *string {
 		if v == nil {
 			return nil
 		}
 		return v.RegionSlug
-	}).(ActionRegionSlugPtrOutput)
+	}).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -232,47 +235,6 @@ func (o ActionArrayOutput) Index(i pulumi.IntInput) ActionOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Action {
 		return vs[0].([]Action)[vs[1].(int)]
 	}).(ActionOutput)
-}
-
-type ActionRegionSlug struct {
-}
-
-type ActionRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutput() ActionRegionSlugOutput {
-	return o
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutputWithContext(ctx context.Context) ActionRegionSlugOutput {
-	return o
-}
-
-type ActionRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutput() ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutputWithContext(ctx context.Context) ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) Elem() ActionRegionSlugOutput {
-	return o.ApplyT(func(v *ActionRegionSlug) ActionRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret ActionRegionSlug
-		return ret
-	}).(ActionRegionSlugOutput)
 }
 
 type GetActionProperties struct {
@@ -828,7 +790,7 @@ type Region struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -863,7 +825,7 @@ func (o RegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Region) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Region) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -927,7 +889,7 @@ func (o RegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Region) []string {
 		if v == nil {
@@ -955,8 +917,6 @@ func init() {
 	pulumi.RegisterOutputType(ActionOutput{})
 	pulumi.RegisterOutputType(ActionPtrOutput{})
 	pulumi.RegisterOutputType(ActionArrayOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugPtrOutput{})
 	pulumi.RegisterOutputType(GetActionQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetActionQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListActionsQueryParamsOutput{})

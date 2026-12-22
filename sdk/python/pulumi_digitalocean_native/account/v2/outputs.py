@@ -22,8 +22,10 @@ __all__ = [
     'MetaMeta',
     'PageLinks',
     'PageLinksPagesProperties',
+    'ResourceLimit',
     'SshKeyCreateQueryParams',
     'SshKeyDeleteQueryParams',
+    'SshKeyPutQueryParams',
     'SshKeyQueryParams',
     'SshKeyReadQueryParams',
     'SshKeys',
@@ -43,9 +45,11 @@ class Account(dict):
                  team: Optional['outputs.AccountTeamProperties'] = None):
         """
         :param _builtins.int droplet_limit: The total number of Droplets current user or team may have active at one time.
+               <br><br>Requires `droplet:read` scope.
         :param _builtins.str email: The email address used by the current user to register for DigitalOcean.
         :param _builtins.bool email_verified: If true, the user has verified their account via email. False otherwise.
         :param _builtins.int floating_ip_limit: The total number of Floating IPs the current user or team may have.
+               <br><br>Requires `reserved_ip:read` scope.
         :param 'AccountStatus' status: This value is one of "active", "warning" or "locked".
         :param _builtins.str status_message: A human-readable message giving more details about the status of the account.
         :param _builtins.str uuid: The unique universal identifier for the current user.
@@ -73,6 +77,7 @@ class Account(dict):
     def droplet_limit(self) -> _builtins.int:
         """
         The total number of Droplets current user or team may have active at one time.
+        <br><br>Requires `droplet:read` scope.
         """
         return pulumi.get(self, "droplet_limit")
 
@@ -97,6 +102,7 @@ class Account(dict):
     def floating_ip_limit(self) -> _builtins.int:
         """
         The total number of Floating IPs the current user or team may have.
+        <br><br>Requires `reserved_ip:read` scope.
         """
         return pulumi.get(self, "floating_ip_limit")
 
@@ -247,6 +253,57 @@ class PageLinksPagesProperties(dict):
 
 
 @pulumi.output_type
+class ResourceLimit(dict):
+    def __init__(__self__, *,
+                 limit: _builtins.int,
+                 product: _builtins.str,
+                 resource: _builtins.str,
+                 unit: _builtins.str):
+        """
+        :param _builtins.int limit: The team's limit for the resource.
+        :param _builtins.str product: The product the limit belongs to, for example `droplet` or `volume`.
+        :param _builtins.str resource: The limit's identifier, for example `droplet_count` or `volume_global_capacity_bytes`.
+        :param _builtins.str unit: The unit of `limit`. Either `count` or `bytes`.
+        """
+        pulumi.set(__self__, "limit", limit)
+        pulumi.set(__self__, "product", product)
+        pulumi.set(__self__, "resource", resource)
+        pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def limit(self) -> _builtins.int:
+        """
+        The team's limit for the resource.
+        """
+        return pulumi.get(self, "limit")
+
+    @_builtins.property
+    @pulumi.getter
+    def product(self) -> _builtins.str:
+        """
+        The product the limit belongs to, for example `droplet` or `volume`.
+        """
+        return pulumi.get(self, "product")
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> _builtins.str:
+        """
+        The limit's identifier, for example `droplet_count` or `volume_global_capacity_bytes`.
+        """
+        return pulumi.get(self, "resource")
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> _builtins.str:
+        """
+        The unit of `limit`. Either `count` or `bytes`.
+        """
+        return pulumi.get(self, "unit")
+
+
+@pulumi.output_type
 class SshKeyCreateQueryParams(dict):
     """
     Query params for the API request.
@@ -329,6 +386,47 @@ class SshKeyDeleteQueryParams(dict):
 
 
 @pulumi.output_type
+class SshKeyPutQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SshKeyPutQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SshKeyPutQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SshKeyPutQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
 class SshKeyQueryParams(dict):
     """
     Query params for each of the operations of the resource.
@@ -336,18 +434,22 @@ class SshKeyQueryParams(dict):
     def __init__(__self__, *,
                  create: Optional['outputs.SshKeyCreateQueryParams'] = None,
                  delete: Optional['outputs.SshKeyDeleteQueryParams'] = None,
+                 put: Optional['outputs.SshKeyPutQueryParams'] = None,
                  read: Optional['outputs.SshKeyReadQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
         :param 'SshKeyCreateQueryParams' create: Query params for the create operation.
         :param 'SshKeyDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'SshKeyPutQueryParams' put: Query params for the put operation.
         :param 'SshKeyReadQueryParams' read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -366,6 +468,14 @@ class SshKeyQueryParams(dict):
         Query params for the delete operation.
         """
         return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> Optional['outputs.SshKeyPutQueryParams']:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
 
     @_builtins.property
     @pulumi.getter

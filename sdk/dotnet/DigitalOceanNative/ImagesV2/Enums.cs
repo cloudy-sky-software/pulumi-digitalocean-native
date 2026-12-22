@@ -139,6 +139,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2
         public static ImageRegionsItem Sfo3 { get; } = new ImageRegionsItem("sfo3");
         public static ImageRegionsItem Sgp1 { get; } = new ImageRegionsItem("sgp1");
         public static ImageRegionsItem Tor1 { get; } = new ImageRegionsItem("tor1");
+        public static ImageRegionsItem Syd1 { get; } = new ImageRegionsItem("syd1");
 
         public static bool operator ==(ImageRegionsItem left, ImageRegionsItem right) => left.Equals(right);
         public static bool operator !=(ImageRegionsItem left, ImageRegionsItem right) => !left.Equals(right);
@@ -293,6 +294,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2
         public static ImagesCustomPropertiesRegion Sfo3 { get; } = new ImagesCustomPropertiesRegion("sfo3");
         public static ImagesCustomPropertiesRegion Sgp1 { get; } = new ImagesCustomPropertiesRegion("sgp1");
         public static ImagesCustomPropertiesRegion Tor1 { get; } = new ImagesCustomPropertiesRegion("tor1");
+        public static ImagesCustomPropertiesRegion Syd1 { get; } = new ImagesCustomPropertiesRegion("syd1");
 
         public static bool operator ==(ImagesCustomPropertiesRegion left, ImagesCustomPropertiesRegion right) => left.Equals(right);
         public static bool operator !=(ImagesCustomPropertiesRegion left, ImagesCustomPropertiesRegion right) => !left.Equals(right);
@@ -396,6 +398,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.ImagesV2
         public static TransferPropertiesRegion Sfo3 { get; } = new TransferPropertiesRegion("sfo3");
         public static TransferPropertiesRegion Sgp1 { get; } = new TransferPropertiesRegion("sgp1");
         public static TransferPropertiesRegion Tor1 { get; } = new TransferPropertiesRegion("tor1");
+        public static TransferPropertiesRegion Syd1 { get; } = new TransferPropertiesRegion("syd1");
 
         public static bool operator ==(TransferPropertiesRegion left, TransferPropertiesRegion right) => left.Equals(right);
         public static bool operator !=(TransferPropertiesRegion left, TransferPropertiesRegion right) => !left.Equals(right);

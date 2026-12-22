@@ -316,7 +316,7 @@ class NotificationArgsDict(TypedDict):
     """
     email: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    An email to notify on an alert trigger.
+    An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
     """
     slack: pulumi.Input[Sequence[pulumi.Input['NotificationSlackItemPropertiesArgsDict']]]
     """
@@ -331,7 +331,7 @@ class NotificationArgs:
         """
         The notification settings for a trigger alert.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] email: An email to notify on an alert trigger.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] email: An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
         :param pulumi.Input[Sequence[pulumi.Input['NotificationSlackItemPropertiesArgs']]] slack: Slack integration details.
         """
         pulumi.set(__self__, "email", email)
@@ -341,7 +341,7 @@ class NotificationArgs:
     @pulumi.getter
     def email(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        An email to notify on an alert trigger.
+        An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
         """
         return pulumi.get(self, "email")
 

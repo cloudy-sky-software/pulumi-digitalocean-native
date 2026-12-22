@@ -29,6 +29,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
+        /// OpenSearch configuration.
+        /// </summary>
+        [Input("openSearch")]
+        public Input<Inputs.AppLogDestinationOpenSearchSpecArgs>? OpenSearch { get; set; }
+
+        /// <summary>
         /// Papertrail configuration.
         /// </summary>
         [Input("papertrail")]

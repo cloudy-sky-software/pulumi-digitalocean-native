@@ -29,6 +29,48 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SizesV2.Inputs
         }
 
         /// <summary>
+        /// Filter sizes with an inclusive maximum CPU count
+        /// </summary>
+        [Input("cpuMaximum")]
+        public int? CpuMaximum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive minimum CPU count
+        /// </summary>
+        [Input("cpuMinimum")]
+        public int? CpuMinimum { get; set; }
+
+        /// <summary>
+        /// Filter sizes to those with a given GPU fabric setting
+        /// </summary>
+        [Input("gpuFabric")]
+        public bool? GpuFabric { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive maximum GPU count. Zero is allowed to filter to sizes without GPUs.
+        /// </summary>
+        [Input("gpuMaximum")]
+        public int? GpuMaximum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive minimum GPU count
+        /// </summary>
+        [Input("gpuMinimum")]
+        public int? GpuMinimum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive maximum memory amount (in megabytes)
+        /// </summary>
+        [Input("memoryMaximum")]
+        public int? MemoryMaximum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive minimum memory amount (in megabytes)
+        /// </summary>
+        [Input("memoryMinimum")]
+        public int? MemoryMinimum { get; set; }
+
+        /// <summary>
         /// Which 'page' of paginated results to return.
         /// </summary>
         [Input("page")]
@@ -39,6 +81,30 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SizesV2.Inputs
         /// </summary>
         [Input("perPage")]
         public int? PerPage { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive maximum hourly price (in USD)
+        /// </summary>
+        [Input("priceHourlyMaximum")]
+        public string? PriceHourlyMaximum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive minimum hourly price (in USD)
+        /// </summary>
+        [Input("priceHourlyMinimum")]
+        public string? PriceHourlyMinimum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive maximum monthly price (in USD)
+        /// </summary>
+        [Input("priceMonthlyMaximum")]
+        public string? PriceMonthlyMaximum { get; set; }
+
+        /// <summary>
+        /// Filter sizes with an inclusive minimum monthly price (in USD)
+        /// </summary>
+        [Input("priceMonthlyMinimum")]
+        public string? PriceMonthlyMinimum { get; set; }
 
         public ListSizesQueryParams()
         {

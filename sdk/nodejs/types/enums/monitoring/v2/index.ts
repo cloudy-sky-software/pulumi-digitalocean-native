@@ -38,6 +38,14 @@ export const AlertPolicyType = {
     V1dbaasalertsmemoryUtilizationAlerts: "v1/dbaas/alerts/memory_utilization_alerts",
     V1dbaasalertsdiskUtilizationAlerts: "v1/dbaas/alerts/disk_utilization_alerts",
     V1dbaasalertscpuAlerts: "v1/dbaas/alerts/cpu_alerts",
+    V1dropletautoscaleAlertscurrentInstances: "v1/droplet/autoscale_alerts/current_instances",
+    V1dropletautoscaleAlertstargetInstances: "v1/droplet/autoscale_alerts/target_instances",
+    V1dropletautoscaleAlertscurrentCpuUtilization: "v1/droplet/autoscale_alerts/current_cpu_utilization",
+    V1dropletautoscaleAlertstargetCpuUtilization: "v1/droplet/autoscale_alerts/target_cpu_utilization",
+    V1dropletautoscaleAlertscurrentMemoryUtilization: "v1/droplet/autoscale_alerts/current_memory_utilization",
+    V1dropletautoscaleAlertstargetMemoryUtilization: "v1/droplet/autoscale_alerts/target_memory_utilization",
+    V1dropletautoscaleAlertsscaleUp: "v1/droplet/autoscale_alerts/scale_up",
+    V1dropletautoscaleAlertsscaleDown: "v1/droplet/autoscale_alerts/scale_down",
 } as const;
 
 export type AlertPolicyType = (typeof AlertPolicyType)[keyof typeof AlertPolicyType];
@@ -58,6 +66,83 @@ export const Compare = {
 
 export type Compare = (typeof Compare)[keyof typeof Compare];
 
+export const DestinationOmitCredentialsType = {
+    OpensearchDbaas: "opensearch_dbaas",
+    OpensearchExt: "opensearch_ext",
+} as const;
+
+/**
+ * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+ * cluster or `opensearch_ext` for an externally managed one.
+ */
+export type DestinationOmitCredentialsType = (typeof DestinationOmitCredentialsType)[keyof typeof DestinationOmitCredentialsType];
+
+export const GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate = {
+    Avg: "avg",
+    Max: "max",
+    Min: "min",
+} as const;
+
+export type GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate = (typeof GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate)[keyof typeof GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate];
+
+export const GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate = {
+    Avg: "avg",
+    Max: "max",
+    Min: "min",
+} as const;
+
+export type GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate = (typeof GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate)[keyof typeof GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate];
+
+export const GetMonitoringDatabaseMysqlLoadQueryParamsAggregate = {
+    Avg: "avg",
+    Max: "max",
+} as const;
+
+export type GetMonitoringDatabaseMysqlLoadQueryParamsAggregate = (typeof GetMonitoringDatabaseMysqlLoadQueryParamsAggregate)[keyof typeof GetMonitoringDatabaseMysqlLoadQueryParamsAggregate];
+
+export const GetMonitoringDatabaseMysqlLoadQueryParamsMetric = {
+    Load1: "load1",
+    Load5: "load5",
+    Load15: "load15",
+} as const;
+
+export type GetMonitoringDatabaseMysqlLoadQueryParamsMetric = (typeof GetMonitoringDatabaseMysqlLoadQueryParamsMetric)[keyof typeof GetMonitoringDatabaseMysqlLoadQueryParamsMetric];
+
+export const GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate = {
+    Avg: "avg",
+    Max: "max",
+    Min: "min",
+} as const;
+
+export type GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate = (typeof GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate)[keyof typeof GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate];
+
+export const GetMonitoringDatabaseMysqlOpRateQueryParamsMetric = {
+    Select: "select",
+    Insert: "insert",
+    Update: "update",
+    Delete: "delete",
+} as const;
+
+export type GetMonitoringDatabaseMysqlOpRateQueryParamsMetric = (typeof GetMonitoringDatabaseMysqlOpRateQueryParamsMetric)[keyof typeof GetMonitoringDatabaseMysqlOpRateQueryParamsMetric];
+
+export const GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric = {
+    Insert: "insert",
+    Fetch: "fetch",
+    Update: "update",
+    Delete: "delete",
+} as const;
+
+export type GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric = (typeof GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric)[keyof typeof GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric];
+
+export const GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric = {
+    Insert: "insert",
+    Fetch: "fetch",
+    Update: "update",
+    Delete: "delete",
+} as const;
+
+export type GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric = (typeof GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric)[keyof typeof GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric];
+
 export const GetMonitoringDropletBandwidthMetricQueryParamsDirection = {
     Inbound: "inbound",
     Outbound: "outbound",
@@ -72,20 +157,20 @@ export const GetMonitoringDropletBandwidthMetricQueryParamsInterface = {
 
 export type GetMonitoringDropletBandwidthMetricQueryParamsInterface = (typeof GetMonitoringDropletBandwidthMetricQueryParamsInterface)[keyof typeof GetMonitoringDropletBandwidthMetricQueryParamsInterface];
 
+export const Metrics2Status = {
+    Success: "success",
+    Error: "error",
+} as const;
+
+export type Metrics2Status = (typeof Metrics2Status)[keyof typeof Metrics2Status];
+
 export const MetricsDataResultType = {
     Matrix: "matrix",
 } as const;
 
 export type MetricsDataResultType = (typeof MetricsDataResultType)[keyof typeof MetricsDataResultType];
 
-export const MetricsStatus = {
-    Success: "success",
-    Error: "error",
-} as const;
-
-export type MetricsStatus = (typeof MetricsStatus)[keyof typeof MetricsStatus];
-
-export const Type = {
+export const MonitoringAlertPolicyType = {
     V1insightsdropletload1: "v1/insights/droplet/load_1",
     V1insightsdropletload5: "v1/insights/droplet/load_5",
     V1insightsdropletload15: "v1/insights/droplet/load_15",
@@ -114,8 +199,27 @@ export const Type = {
     V1dbaasalertsmemoryUtilizationAlerts: "v1/dbaas/alerts/memory_utilization_alerts",
     V1dbaasalertsdiskUtilizationAlerts: "v1/dbaas/alerts/disk_utilization_alerts",
     V1dbaasalertscpuAlerts: "v1/dbaas/alerts/cpu_alerts",
+    V1dropletautoscaleAlertscurrentInstances: "v1/droplet/autoscale_alerts/current_instances",
+    V1dropletautoscaleAlertstargetInstances: "v1/droplet/autoscale_alerts/target_instances",
+    V1dropletautoscaleAlertscurrentCpuUtilization: "v1/droplet/autoscale_alerts/current_cpu_utilization",
+    V1dropletautoscaleAlertstargetCpuUtilization: "v1/droplet/autoscale_alerts/target_cpu_utilization",
+    V1dropletautoscaleAlertscurrentMemoryUtilization: "v1/droplet/autoscale_alerts/current_memory_utilization",
+    V1dropletautoscaleAlertstargetMemoryUtilization: "v1/droplet/autoscale_alerts/target_memory_utilization",
+    V1dropletautoscaleAlertsscaleUp: "v1/droplet/autoscale_alerts/scale_up",
+    V1dropletautoscaleAlertsscaleDown: "v1/droplet/autoscale_alerts/scale_down",
 } as const;
 
+export type MonitoringAlertPolicyType = (typeof MonitoringAlertPolicyType)[keyof typeof MonitoringAlertPolicyType];
+
+export const Type = {
+    OpensearchDbaas: "opensearch_dbaas",
+    OpensearchExt: "opensearch_ext",
+} as const;
+
+/**
+ * The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+ * cluster or `opensearch_ext` for an externally managed one.
+ */
 export type Type = (typeof Type)[keyof typeof Type];
 
 export const Window = {

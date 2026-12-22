@@ -1268,7 +1268,7 @@ func (o MetaMetaOutput) Total() pulumi.IntPtrOutput {
 
 // The notification settings for a trigger alert.
 type Notification struct {
-	// An email to notify on an alert trigger.
+	// An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
 	Email []string `pulumi:"email"`
 	// Slack integration details.
 	Slack []NotificationSlackItemProperties `pulumi:"slack"`
@@ -1287,7 +1287,7 @@ type NotificationInput interface {
 
 // The notification settings for a trigger alert.
 type NotificationArgs struct {
-	// An email to notify on an alert trigger.
+	// An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
 	Email pulumi.StringArrayInput `pulumi:"email"`
 	// Slack integration details.
 	Slack NotificationSlackItemPropertiesArrayInput `pulumi:"slack"`
@@ -1371,7 +1371,7 @@ func (o NotificationOutput) ToNotificationPtrOutputWithContext(ctx context.Conte
 	}).(NotificationPtrOutput)
 }
 
-// An email to notify on an alert trigger.
+// An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
 func (o NotificationOutput) Email() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Notification) []string { return v.Email }).(pulumi.StringArrayOutput)
 }
@@ -1405,7 +1405,7 @@ func (o NotificationPtrOutput) Elem() NotificationOutput {
 	}).(NotificationOutput)
 }
 
-// An email to notify on an alert trigger.
+// An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean account.
 func (o NotificationPtrOutput) Email() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Notification) []string {
 		if v == nil {

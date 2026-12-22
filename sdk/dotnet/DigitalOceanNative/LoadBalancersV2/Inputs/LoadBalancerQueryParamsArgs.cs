@@ -29,6 +29,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.LoadBalancersV2.Inputs
         public Input<Inputs.LoadBalancerDeleteQueryParamsArgs>? Delete { get; set; }
 
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        [Input("put")]
+        public Input<Inputs.LoadBalancerPutQueryParamsArgs>? Put { get; set; }
+
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         [Input("read")]

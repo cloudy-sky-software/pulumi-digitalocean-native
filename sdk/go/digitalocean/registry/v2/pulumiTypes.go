@@ -2329,8 +2329,8 @@ type RegistryType struct {
 	// The amount of storage used in the registry in bytes.
 	StorageUsageBytes *int `pulumi:"storageUsageBytes"`
 	// The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not immediately reflect pushes to the registry.
-	StorageUsageBytesUpdatedAt *string               `pulumi:"storageUsageBytesUpdatedAt"`
-	Subscription               *RegistrySubscription `pulumi:"subscription"`
+	StorageUsageBytesUpdatedAt *string                         `pulumi:"storageUsageBytesUpdatedAt"`
+	Subscription               *RegistryPropertiesSubscription `pulumi:"subscription"`
 }
 
 type RegistryTypeOutput struct{ *pulumi.OutputState }
@@ -2372,8 +2372,8 @@ func (o RegistryTypeOutput) StorageUsageBytesUpdatedAt() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v RegistryType) *string { return v.StorageUsageBytesUpdatedAt }).(pulumi.StringPtrOutput)
 }
 
-func (o RegistryTypeOutput) Subscription() RegistrySubscriptionPtrOutput {
-	return o.ApplyT(func(v RegistryType) *RegistrySubscription { return v.Subscription }).(RegistrySubscriptionPtrOutput)
+func (o RegistryTypeOutput) Subscription() RegistryPropertiesSubscriptionPtrOutput {
+	return o.ApplyT(func(v RegistryType) *RegistryPropertiesSubscription { return v.Subscription }).(RegistryPropertiesSubscriptionPtrOutput)
 }
 
 type RegistryTypePtrOutput struct{ *pulumi.OutputState }
@@ -2450,13 +2450,13 @@ func (o RegistryTypePtrOutput) StorageUsageBytesUpdatedAt() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-func (o RegistryTypePtrOutput) Subscription() RegistrySubscriptionPtrOutput {
-	return o.ApplyT(func(v *RegistryType) *RegistrySubscription {
+func (o RegistryTypePtrOutput) Subscription() RegistryPropertiesSubscriptionPtrOutput {
+	return o.ApplyT(func(v *RegistryType) *RegistryPropertiesSubscription {
 		if v == nil {
 			return nil
 		}
 		return v.Subscription
-	}).(RegistrySubscriptionPtrOutput)
+	}).(RegistryPropertiesSubscriptionPtrOutput)
 }
 
 // Query params for the API request.
@@ -2737,6 +2737,235 @@ func (o RegistryDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapO
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+type RegistryInsightsOptIn struct {
+	// A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+	Logs *bool `pulumi:"logs"`
+}
+
+// RegistryInsightsOptInInput is an input type that accepts RegistryInsightsOptInArgs and RegistryInsightsOptInOutput values.
+// You can construct a concrete instance of `RegistryInsightsOptInInput` via:
+//
+//	RegistryInsightsOptInArgs{...}
+type RegistryInsightsOptInInput interface {
+	pulumi.Input
+
+	ToRegistryInsightsOptInOutput() RegistryInsightsOptInOutput
+	ToRegistryInsightsOptInOutputWithContext(context.Context) RegistryInsightsOptInOutput
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+type RegistryInsightsOptInArgs struct {
+	// A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+	Logs pulumi.BoolPtrInput `pulumi:"logs"`
+}
+
+func (RegistryInsightsOptInArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryInsightsOptIn)(nil)).Elem()
+}
+
+func (i RegistryInsightsOptInArgs) ToRegistryInsightsOptInOutput() RegistryInsightsOptInOutput {
+	return i.ToRegistryInsightsOptInOutputWithContext(context.Background())
+}
+
+func (i RegistryInsightsOptInArgs) ToRegistryInsightsOptInOutputWithContext(ctx context.Context) RegistryInsightsOptInOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryInsightsOptInOutput)
+}
+
+func (i RegistryInsightsOptInArgs) ToRegistryInsightsOptInPtrOutput() RegistryInsightsOptInPtrOutput {
+	return i.ToRegistryInsightsOptInPtrOutputWithContext(context.Background())
+}
+
+func (i RegistryInsightsOptInArgs) ToRegistryInsightsOptInPtrOutputWithContext(ctx context.Context) RegistryInsightsOptInPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryInsightsOptInOutput).ToRegistryInsightsOptInPtrOutputWithContext(ctx)
+}
+
+// RegistryInsightsOptInPtrInput is an input type that accepts RegistryInsightsOptInArgs, RegistryInsightsOptInPtr and RegistryInsightsOptInPtrOutput values.
+// You can construct a concrete instance of `RegistryInsightsOptInPtrInput` via:
+//
+//	        RegistryInsightsOptInArgs{...}
+//
+//	or:
+//
+//	        nil
+type RegistryInsightsOptInPtrInput interface {
+	pulumi.Input
+
+	ToRegistryInsightsOptInPtrOutput() RegistryInsightsOptInPtrOutput
+	ToRegistryInsightsOptInPtrOutputWithContext(context.Context) RegistryInsightsOptInPtrOutput
+}
+
+type registryInsightsOptInPtrType RegistryInsightsOptInArgs
+
+func RegistryInsightsOptInPtr(v *RegistryInsightsOptInArgs) RegistryInsightsOptInPtrInput {
+	return (*registryInsightsOptInPtrType)(v)
+}
+
+func (*registryInsightsOptInPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryInsightsOptIn)(nil)).Elem()
+}
+
+func (i *registryInsightsOptInPtrType) ToRegistryInsightsOptInPtrOutput() RegistryInsightsOptInPtrOutput {
+	return i.ToRegistryInsightsOptInPtrOutputWithContext(context.Background())
+}
+
+func (i *registryInsightsOptInPtrType) ToRegistryInsightsOptInPtrOutputWithContext(ctx context.Context) RegistryInsightsOptInPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryInsightsOptInPtrOutput)
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+type RegistryInsightsOptInOutput struct{ *pulumi.OutputState }
+
+func (RegistryInsightsOptInOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryInsightsOptIn)(nil)).Elem()
+}
+
+func (o RegistryInsightsOptInOutput) ToRegistryInsightsOptInOutput() RegistryInsightsOptInOutput {
+	return o
+}
+
+func (o RegistryInsightsOptInOutput) ToRegistryInsightsOptInOutputWithContext(ctx context.Context) RegistryInsightsOptInOutput {
+	return o
+}
+
+func (o RegistryInsightsOptInOutput) ToRegistryInsightsOptInPtrOutput() RegistryInsightsOptInPtrOutput {
+	return o.ToRegistryInsightsOptInPtrOutputWithContext(context.Background())
+}
+
+func (o RegistryInsightsOptInOutput) ToRegistryInsightsOptInPtrOutputWithContext(ctx context.Context) RegistryInsightsOptInPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RegistryInsightsOptIn) *RegistryInsightsOptIn {
+		return &v
+	}).(RegistryInsightsOptInPtrOutput)
+}
+
+// A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+func (o RegistryInsightsOptInOutput) Logs() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RegistryInsightsOptIn) *bool { return v.Logs }).(pulumi.BoolPtrOutput)
+}
+
+type RegistryInsightsOptInPtrOutput struct{ *pulumi.OutputState }
+
+func (RegistryInsightsOptInPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryInsightsOptIn)(nil)).Elem()
+}
+
+func (o RegistryInsightsOptInPtrOutput) ToRegistryInsightsOptInPtrOutput() RegistryInsightsOptInPtrOutput {
+	return o
+}
+
+func (o RegistryInsightsOptInPtrOutput) ToRegistryInsightsOptInPtrOutputWithContext(ctx context.Context) RegistryInsightsOptInPtrOutput {
+	return o
+}
+
+func (o RegistryInsightsOptInPtrOutput) Elem() RegistryInsightsOptInOutput {
+	return o.ApplyT(func(v *RegistryInsightsOptIn) RegistryInsightsOptIn {
+		if v != nil {
+			return *v
+		}
+		var ret RegistryInsightsOptIn
+		return ret
+	}).(RegistryInsightsOptInOutput)
+}
+
+// A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+func (o RegistryInsightsOptInPtrOutput) Logs() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RegistryInsightsOptIn) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Logs
+	}).(pulumi.BoolPtrOutput)
+}
+
+type RegistryPropertiesSubscription struct {
+	// The time at which the subscription was created.
+	CreatedAt *string               `pulumi:"createdAt"`
+	Tier      *SubscriptionTierBase `pulumi:"tier"`
+	// The time at which the subscription was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+type RegistryPropertiesSubscriptionOutput struct{ *pulumi.OutputState }
+
+func (RegistryPropertiesSubscriptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryPropertiesSubscription)(nil)).Elem()
+}
+
+func (o RegistryPropertiesSubscriptionOutput) ToRegistryPropertiesSubscriptionOutput() RegistryPropertiesSubscriptionOutput {
+	return o
+}
+
+func (o RegistryPropertiesSubscriptionOutput) ToRegistryPropertiesSubscriptionOutputWithContext(ctx context.Context) RegistryPropertiesSubscriptionOutput {
+	return o
+}
+
+// The time at which the subscription was created.
+func (o RegistryPropertiesSubscriptionOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RegistryPropertiesSubscription) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+func (o RegistryPropertiesSubscriptionOutput) Tier() SubscriptionTierBasePtrOutput {
+	return o.ApplyT(func(v RegistryPropertiesSubscription) *SubscriptionTierBase { return v.Tier }).(SubscriptionTierBasePtrOutput)
+}
+
+// The time at which the subscription was last updated.
+func (o RegistryPropertiesSubscriptionOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RegistryPropertiesSubscription) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type RegistryPropertiesSubscriptionPtrOutput struct{ *pulumi.OutputState }
+
+func (RegistryPropertiesSubscriptionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryPropertiesSubscription)(nil)).Elem()
+}
+
+func (o RegistryPropertiesSubscriptionPtrOutput) ToRegistryPropertiesSubscriptionPtrOutput() RegistryPropertiesSubscriptionPtrOutput {
+	return o
+}
+
+func (o RegistryPropertiesSubscriptionPtrOutput) ToRegistryPropertiesSubscriptionPtrOutputWithContext(ctx context.Context) RegistryPropertiesSubscriptionPtrOutput {
+	return o
+}
+
+func (o RegistryPropertiesSubscriptionPtrOutput) Elem() RegistryPropertiesSubscriptionOutput {
+	return o.ApplyT(func(v *RegistryPropertiesSubscription) RegistryPropertiesSubscription {
+		if v != nil {
+			return *v
+		}
+		var ret RegistryPropertiesSubscription
+		return ret
+	}).(RegistryPropertiesSubscriptionOutput)
+}
+
+// The time at which the subscription was created.
+func (o RegistryPropertiesSubscriptionPtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RegistryPropertiesSubscription) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o RegistryPropertiesSubscriptionPtrOutput) Tier() SubscriptionTierBasePtrOutput {
+	return o.ApplyT(func(v *RegistryPropertiesSubscription) *SubscriptionTierBase {
+		if v == nil {
+			return nil
+		}
+		return v.Tier
+	}).(SubscriptionTierBasePtrOutput)
+}
+
+// The time at which the subscription was last updated.
+func (o RegistryPropertiesSubscriptionPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RegistryPropertiesSubscription) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for each of the operations of the resource.
@@ -3055,95 +3284,6 @@ func (o RegistryReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOut
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
-}
-
-type RegistrySubscription struct {
-	// The time at which the subscription was created.
-	CreatedAt *string               `pulumi:"createdAt"`
-	Tier      *SubscriptionTierBase `pulumi:"tier"`
-	// The time at which the subscription was last updated.
-	UpdatedAt *string `pulumi:"updatedAt"`
-}
-
-type RegistrySubscriptionOutput struct{ *pulumi.OutputState }
-
-func (RegistrySubscriptionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*RegistrySubscription)(nil)).Elem()
-}
-
-func (o RegistrySubscriptionOutput) ToRegistrySubscriptionOutput() RegistrySubscriptionOutput {
-	return o
-}
-
-func (o RegistrySubscriptionOutput) ToRegistrySubscriptionOutputWithContext(ctx context.Context) RegistrySubscriptionOutput {
-	return o
-}
-
-// The time at which the subscription was created.
-func (o RegistrySubscriptionOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v RegistrySubscription) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
-}
-
-func (o RegistrySubscriptionOutput) Tier() SubscriptionTierBasePtrOutput {
-	return o.ApplyT(func(v RegistrySubscription) *SubscriptionTierBase { return v.Tier }).(SubscriptionTierBasePtrOutput)
-}
-
-// The time at which the subscription was last updated.
-func (o RegistrySubscriptionOutput) UpdatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v RegistrySubscription) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
-}
-
-type RegistrySubscriptionPtrOutput struct{ *pulumi.OutputState }
-
-func (RegistrySubscriptionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**RegistrySubscription)(nil)).Elem()
-}
-
-func (o RegistrySubscriptionPtrOutput) ToRegistrySubscriptionPtrOutput() RegistrySubscriptionPtrOutput {
-	return o
-}
-
-func (o RegistrySubscriptionPtrOutput) ToRegistrySubscriptionPtrOutputWithContext(ctx context.Context) RegistrySubscriptionPtrOutput {
-	return o
-}
-
-func (o RegistrySubscriptionPtrOutput) Elem() RegistrySubscriptionOutput {
-	return o.ApplyT(func(v *RegistrySubscription) RegistrySubscription {
-		if v != nil {
-			return *v
-		}
-		var ret RegistrySubscription
-		return ret
-	}).(RegistrySubscriptionOutput)
-}
-
-// The time at which the subscription was created.
-func (o RegistrySubscriptionPtrOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *RegistrySubscription) *string {
-		if v == nil {
-			return nil
-		}
-		return v.CreatedAt
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o RegistrySubscriptionPtrOutput) Tier() SubscriptionTierBasePtrOutput {
-	return o.ApplyT(func(v *RegistrySubscription) *SubscriptionTierBase {
-		if v == nil {
-			return nil
-		}
-		return v.Tier
-	}).(SubscriptionTierBasePtrOutput)
-}
-
-// The time at which the subscription was last updated.
-func (o RegistrySubscriptionPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *RegistrySubscription) *string {
-		if v == nil {
-			return nil
-		}
-		return v.UpdatedAt
-	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for the API request.
@@ -4558,6 +4698,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryCreateQueryParamsPtrInput)(nil)).Elem(), RegistryCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryDeleteQueryParamsInput)(nil)).Elem(), RegistryDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryDeleteQueryParamsPtrInput)(nil)).Elem(), RegistryDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryInsightsOptInInput)(nil)).Elem(), RegistryInsightsOptInArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryInsightsOptInPtrInput)(nil)).Elem(), RegistryInsightsOptInArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryQueryParamsInput)(nil)).Elem(), RegistryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryQueryParamsPtrInput)(nil)).Elem(), RegistryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryReadQueryParamsInput)(nil)).Elem(), RegistryReadQueryParamsArgs{})
@@ -4609,12 +4751,14 @@ func init() {
 	pulumi.RegisterOutputType(RegistryCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(RegistryDeleteQueryParamsOutput{})
 	pulumi.RegisterOutputType(RegistryDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(RegistryInsightsOptInOutput{})
+	pulumi.RegisterOutputType(RegistryInsightsOptInPtrOutput{})
+	pulumi.RegisterOutputType(RegistryPropertiesSubscriptionOutput{})
+	pulumi.RegisterOutputType(RegistryPropertiesSubscriptionPtrOutput{})
 	pulumi.RegisterOutputType(RegistryQueryParamsOutput{})
 	pulumi.RegisterOutputType(RegistryQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(RegistryReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(RegistryReadQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(RegistrySubscriptionOutput{})
-	pulumi.RegisterOutputType(RegistrySubscriptionPtrOutput{})
 	pulumi.RegisterOutputType(RegistryUpdateSubscriptionCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(RegistryUpdateSubscriptionCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(RegistryUpdateSubscriptionQueryParamsOutput{})

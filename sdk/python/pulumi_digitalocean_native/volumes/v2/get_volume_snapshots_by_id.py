@@ -53,7 +53,7 @@ def get_volume_snapshots_by_id(query_params: Optional[Union['GetVolumeSnapshotsB
     Use this data source to access information about an existing resource.
 
     :param Union['GetVolumeSnapshotsByIdQueryParams', 'GetVolumeSnapshotsByIdQueryParamsDict'] query_params: Query params to send with the API request.
-    :param _builtins.str snapshot_id: Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+    :param _builtins.str snapshot_id: The unique identifier for the snapshot.
     """
     __args__ = dict()
     __args__['queryParams'] = query_params
@@ -70,7 +70,7 @@ def get_volume_snapshots_by_id_output(query_params: pulumi.Input[Optional[Option
     Use this data source to access information about an existing resource.
 
     :param Union['GetVolumeSnapshotsByIdQueryParams', 'GetVolumeSnapshotsByIdQueryParamsDict'] query_params: Query params to send with the API request.
-    :param _builtins.str snapshot_id: Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+    :param _builtins.str snapshot_id: The unique identifier for the snapshot.
     """
     __args__ = dict()
     __args__['queryParams'] = query_params

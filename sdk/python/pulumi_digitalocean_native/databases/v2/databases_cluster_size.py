@@ -24,7 +24,8 @@ class DatabasesClusterSizeArgs:
                  num_nodes: pulumi.Input[_builtins.int],
                  size: pulumi.Input[_builtins.str],
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                 query_params: pulumi.Input[Optional['DatabasesClusterSizeQueryParamsArgs']] = None):
+                 query_params: pulumi.Input[Optional['DatabasesClusterSizeQueryParamsArgs']] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a DatabasesClusterSize resource.
 
@@ -32,6 +33,7 @@ class DatabasesClusterSizeArgs:
         :param pulumi.Input[_builtins.str] size: A slug identifier representing desired the size of the nodes in the database cluster.
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
         :param pulumi.Input['DatabasesClusterSizeQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
+        :param pulumi.Input[_builtins.int] storage_size_mib: Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
         """
         pulumi.set(__self__, "num_nodes", num_nodes)
         pulumi.set(__self__, "size", size)
@@ -39,6 +41,8 @@ class DatabasesClusterSizeArgs:
             pulumi.set(__self__, "database_cluster_uuid", database_cluster_uuid)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
+        if storage_size_mib is not None:
+            pulumi.set(__self__, "storage_size_mib", storage_size_mib)
 
     @_builtins.property
     @pulumi.getter(name="numNodes")
@@ -88,6 +92,18 @@ class DatabasesClusterSizeArgs:
     def query_params(self, value: pulumi.Input[Optional['DatabasesClusterSizeQueryParamsArgs']]):
         pulumi.set(self, "query_params", value)
 
+    @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @storage_size_mib.setter
+    def storage_size_mib(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_size_mib", value)
+
 
 @pulumi.type_token("digitalocean-native:databases/v2:DatabasesClusterSize")
 class DatabasesClusterSize(pulumi.CustomResource):
@@ -99,6 +115,7 @@ class DatabasesClusterSize(pulumi.CustomResource):
                  num_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  query_params: pulumi.Input[Optional[Union['DatabasesClusterSizeQueryParamsArgs', 'DatabasesClusterSizeQueryParamsArgsDict', 'outputs.DatabasesClusterSizeQueryParams']]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Create a DatabasesClusterSize resource with the given unique name, props, and options.
@@ -109,6 +126,7 @@ class DatabasesClusterSize(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] num_nodes: The number of nodes in the database cluster. Valid values are are 1-3. In addition to the primary node, up to two standby nodes may be added for highly available configurations.
         :param pulumi.Input[Union['DatabasesClusterSizeQueryParamsArgs', 'DatabasesClusterSizeQueryParamsArgsDict', 'outputs.DatabasesClusterSizeQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] size: A slug identifier representing desired the size of the nodes in the database cluster.
+        :param pulumi.Input[_builtins.int] storage_size_mib: Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
         """
         ...
     @overload
@@ -138,6 +156,7 @@ class DatabasesClusterSize(pulumi.CustomResource):
                  num_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  query_params: pulumi.Input[Optional[Union['DatabasesClusterSizeQueryParamsArgs', 'DatabasesClusterSizeQueryParamsArgsDict', 'outputs.DatabasesClusterSizeQueryParams']]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -155,6 +174,7 @@ class DatabasesClusterSize(pulumi.CustomResource):
             if size is None and not opts.urn:
                 raise TypeError("Missing required property 'size'")
             __props__.__dict__["size"] = size
+            __props__.__dict__["storage_size_mib"] = storage_size_mib
         super(DatabasesClusterSize, __self__).__init__(
             'digitalocean-native:databases/v2:DatabasesClusterSize',
             resource_name,
@@ -180,6 +200,7 @@ class DatabasesClusterSize(pulumi.CustomResource):
         __props__.__dict__["num_nodes"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["size"] = None
+        __props__.__dict__["storage_size_mib"] = None
         return DatabasesClusterSize(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -211,4 +232,12 @@ class DatabasesClusterSize(pulumi.CustomResource):
         A slug identifier representing desired the size of the nodes in the database cluster.
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        """
+        return pulumi.get(self, "storage_size_mib")
 

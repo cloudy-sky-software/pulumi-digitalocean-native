@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// </summary>
         public readonly Outputs.AppDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.AppPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.AppReadQueryParams? Read;
@@ -36,10 +40,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             Outputs.AppDeleteQueryParams? delete,
 
+            Outputs.AppPutQueryParams? put,
+
             Outputs.AppReadQueryParams? read)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
         }
     }

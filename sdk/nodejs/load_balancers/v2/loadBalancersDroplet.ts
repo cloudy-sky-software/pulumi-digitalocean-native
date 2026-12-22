@@ -47,7 +47,7 @@ export class LoadBalancersDroplet extends pulumi.CustomResource {
     /**
      * An array containing the IDs of the Droplets assigned to the load balancer.
      */
-    declare public readonly dropletIds: pulumi.Output<number[]>;
+    declare public readonly dropletIds: pulumi.Output<number[] | undefined>;
     /**
      * Query params to send with the API requests for this resource.
      */
@@ -60,13 +60,10 @@ export class LoadBalancersDroplet extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args: LoadBalancersDropletArgs, opts?: pulumi.CustomResourceOptions) {
+    constructor(name: string, args?: LoadBalancersDropletArgs, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
-            if (args?.dropletIds === undefined && !opts.urn) {
-                throw new Error("Missing required property 'dropletIds'");
-            }
             resourceInputs["dropletIds"] = args?.dropletIds;
             resourceInputs["lbId"] = args?.lbId;
             resourceInputs["queryParams"] = args?.queryParams;
@@ -86,7 +83,7 @@ export interface LoadBalancersDropletArgs {
     /**
      * An array containing the IDs of the Droplets assigned to the load balancer.
      */
-    dropletIds: pulumi.Input<pulumi.Input<number>[]>;
+    dropletIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * A unique identifier for a load balancer.
      */

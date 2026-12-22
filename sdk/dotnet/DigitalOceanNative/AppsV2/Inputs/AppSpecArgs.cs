@@ -29,6 +29,21 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
             set => _databases = value;
         }
 
+        /// <summary>
+        /// If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\
+        /// **Note:** This feature is not available for static site components.\
+        /// For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
+        /// </summary>
+        [Input("disableEdgeCache")]
+        public Input<bool>? DisableEdgeCache { get; set; }
+
+        /// <summary>
+        /// If set to `true`, email addresses in the app will not be obfuscated. This is
+        /// useful for apps that require email addresses to be visible (in the HTML markup).
+        /// </summary>
+        [Input("disableEmailObfuscation")]
+        public Input<bool>? DisableEmailObfuscation { get; set; }
+
         [Input("domains")]
         private InputList<Inputs.AppDomainSpecArgs>? _domains;
 
@@ -40,6 +55,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
             get => _domains ?? (_domains = new InputList<Inputs.AppDomainSpecArgs>());
             set => _domains = value;
         }
+
+        /// <summary>
+        /// Specification for app egress configurations.
+        /// </summary>
+        [Input("egress")]
+        public Input<Inputs.AppEgressSpecArgs>? Egress { get; set; }
+
+        /// <summary>
+        /// If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+        /// </summary>
+        [Input("enhancedThreatControlEnabled")]
+        public Input<bool>? EnhancedThreatControlEnabled { get; set; }
 
         [Input("functions")]
         private InputList<Inputs.AppFunctionsSpecArgs>? _functions;
@@ -70,6 +97,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
             get => _jobs ?? (_jobs = new InputList<Inputs.AppJobSpecArgs>());
             set => _jobs = value;
         }
+
+        /// <summary>
+        /// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+        /// </summary>
+        [Input("maintenance")]
+        public Input<Inputs.AppMaintenanceSpecArgs>? Maintenance { get; set; }
 
         /// <summary>
         /// The name of the app. Must be unique across all apps in the same account.
@@ -107,6 +140,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
             set => _staticSites = value;
         }
 
+        [Input("vpc")]
+        public Input<Inputs.AppsVpcArgs>? Vpc { get; set; }
+
         [Input("workers")]
         private InputList<Inputs.AppWorkerSpecArgs>? _workers;
 
@@ -121,6 +157,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
 
         public AppSpecArgs()
         {
+            DisableEdgeCache = false;
+            DisableEmailObfuscation = false;
+            EnhancedThreatControlEnabled = false;
         }
         public static new AppSpecArgs Empty => new AppSpecArgs();
     }

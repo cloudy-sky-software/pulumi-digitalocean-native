@@ -15,7 +15,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     public sealed class AppsStringMatch
     {
         /// <summary>
-        /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+        /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
         /// </summary>
         public readonly string? Exact;
         /// <summary>

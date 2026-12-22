@@ -14,17 +14,19 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     [OutputType]
     public sealed class AppServiceSpec
     {
+        public readonly Outputs.AppAutoscalingSpecService? Autoscaling;
+        public readonly Outputs.AppsBitbucketSourceSpec? Bitbucket;
         /// <summary>
         /// An optional build command to run while building this component from source.
         /// </summary>
         public readonly string? BuildCommand;
-        public readonly Outputs.AppsCorsPolicy? Cors;
+        public readonly Outputs.AppServiceSpecPropertiesCors? Cors;
         /// <summary>
         /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
         /// </summary>
         public readonly string? DockerfilePath;
         /// <summary>
-        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         /// </summary>
         public readonly string? EnvironmentSlug;
         /// <summary>
@@ -42,24 +44,39 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         public readonly int? HttpPort;
         public readonly Outputs.AppsImageSourceSpec? Image;
         /// <summary>
-        /// The amount of instances that this component should be scaled to. Default: 1
+        /// Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        /// </summary>
+        public readonly Outputs.AppInsightsSpec? Insights;
+        /// <summary>
+        /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         /// </summary>
         public readonly int? InstanceCount;
         /// <summary>
-        /// The instance size to use for this component. Default: `basic-xxs`
+        /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         /// </summary>
-        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug? InstanceSizeSlug;
+        public readonly string? InstanceSizeSlug;
         /// <summary>
         /// The ports on which this service will listen for internal traffic.
         /// </summary>
         public readonly ImmutableArray<int> InternalPorts;
-        public readonly Outputs.AppLogDestinationDefinition? LogDestinations;
+        public readonly Outputs.AppHealthCheckSpec? LivenessHealthCheck;
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.AppLogDestinationDefinition> LogDestinations;
         /// <summary>
         /// The name. Must be unique across all components within the same app.
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// A list of HTTP routes that should be routed to this component.
+        /// The protocol which the service uses to serve traffic on the http_port.
+        /// 
+        /// - `HTTP`: The app is serving the HTTP protocol. Default.
+        /// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppServiceSpecPropertiesProtocol? Protocol;
+        /// <summary>
+        /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppRouteSpec> Routes;
         /// <summary>
@@ -70,12 +87,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         /// </summary>
         public readonly string? SourceDir;
+        public readonly Outputs.AppServiceSpecTermination? Termination;
 
         [OutputConstructor]
         private AppServiceSpec(
+            Outputs.AppAutoscalingSpecService? autoscaling,
+
+            Outputs.AppsBitbucketSourceSpec? bitbucket,
+
             string? buildCommand,
 
-            Outputs.AppsCorsPolicy? cors,
+            Outputs.AppServiceSpecPropertiesCors? cors,
 
             string? dockerfilePath,
 
@@ -95,22 +117,32 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             Outputs.AppsImageSourceSpec? image,
 
+            Outputs.AppInsightsSpec? insights,
+
             int? instanceCount,
 
-            CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug,
+            string? instanceSizeSlug,
 
             ImmutableArray<int> internalPorts,
 
-            Outputs.AppLogDestinationDefinition? logDestinations,
+            Outputs.AppHealthCheckSpec? livenessHealthCheck,
+
+            ImmutableArray<Outputs.AppLogDestinationDefinition> logDestinations,
 
             string? name,
+
+            CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppServiceSpecPropertiesProtocol? protocol,
 
             ImmutableArray<Outputs.AppRouteSpec> routes,
 
             string? runCommand,
 
-            string? sourceDir)
+            string? sourceDir,
+
+            Outputs.AppServiceSpecTermination? termination)
         {
+            Autoscaling = autoscaling;
+            Bitbucket = bitbucket;
             BuildCommand = buildCommand;
             Cors = cors;
             DockerfilePath = dockerfilePath;
@@ -122,14 +154,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
             HealthCheck = healthCheck;
             HttpPort = httpPort;
             Image = image;
+            Insights = insights;
             InstanceCount = instanceCount;
             InstanceSizeSlug = instanceSizeSlug;
             InternalPorts = internalPorts;
+            LivenessHealthCheck = livenessHealthCheck;
             LogDestinations = logDestinations;
             Name = name;
+            Protocol = protocol;
             Routes = routes;
             RunCommand = runCommand;
             SourceDir = sourceDir;
+            Termination = termination;
         }
     }
 }

@@ -26,13 +26,19 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<bool?> DisableSsl { get; private set; } = null!;
 
         /// <summary>
+        /// List of databases that should be ignored during migration.
+        /// </summary>
+        [Output("ignoreDbs")]
+        public Output<ImmutableArray<string>> IgnoreDbs { get; private set; } = null!;
+
+        /// <summary>
         /// Query params to send with the API requests for this resource.
         /// </summary>
         [Output("queryParams")]
         public Output<Outputs.DatabasesOnlineMigrationQueryParams?> QueryParams { get; private set; } = null!;
 
         [Output("source")]
-        public Output<Outputs.SourceProperties?> Source { get; private set; } = null!;
+        public Output<Outputs.SourceProperties> Source { get; private set; } = null!;
 
         /// <summary>
         /// The current status of the migration.
@@ -48,7 +54,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public DatabasesOnlineMigration(string name, DatabasesOnlineMigrationArgs? args = null, CustomResourceOptions? options = null)
+        public DatabasesOnlineMigration(string name, DatabasesOnlineMigrationArgs args, CustomResourceOptions? options = null)
             : base("digitalocean-native:databases/v2:DatabasesOnlineMigration", name, args ?? new DatabasesOnlineMigrationArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -98,14 +104,26 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Input("disableSsl")]
         public Input<bool>? DisableSsl { get; set; }
 
+        [Input("ignoreDbs")]
+        private InputList<string>? _ignoreDbs;
+
+        /// <summary>
+        /// List of databases that should be ignored during migration.
+        /// </summary>
+        public InputList<string> IgnoreDbs
+        {
+            get => _ignoreDbs ?? (_ignoreDbs = new InputList<string>());
+            set => _ignoreDbs = value;
+        }
+
         /// <summary>
         /// Query params to send with the API requests for this resource.
         /// </summary>
         [Input("queryParams")]
         public Input<Inputs.DatabasesOnlineMigrationQueryParamsArgs>? QueryParams { get; set; }
 
-        [Input("source")]
-        public Input<Inputs.SourcePropertiesArgs>? Source { get; set; }
+        [Input("source", required: true)]
+        public Input<Inputs.SourcePropertiesArgs> Source { get; set; } = null!;
 
         public DatabasesOnlineMigrationArgs()
         {

@@ -45,26 +45,41 @@ class ListDropletsAssociatedResourcesResult:
     @_builtins.property
     @pulumi.getter(name="floatingIps")
     def floating_ips(self) -> Optional[Sequence['outputs.AssociatedResource']]:
+        """
+        Floating IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+        """
         return pulumi.get(self, "floating_ips")
 
     @_builtins.property
     @pulumi.getter(name="reservedIps")
     def reserved_ips(self) -> Optional[Sequence['outputs.AssociatedResource']]:
+        """
+        Reserved IPs that are associated with this Droplet.<br>Requires `reserved_ip:read` scope.
+        """
         return pulumi.get(self, "reserved_ips")
 
     @_builtins.property
     @pulumi.getter
     def snapshots(self) -> Optional[Sequence['outputs.AssociatedResource']]:
+        """
+        Snapshots that are associated with this Droplet.<br>Requires `image:read` scope.
+        """
         return pulumi.get(self, "snapshots")
 
     @_builtins.property
     @pulumi.getter(name="volumeSnapshots")
     def volume_snapshots(self) -> Optional[Sequence['outputs.AssociatedResource']]:
+        """
+        Volume Snapshots that are associated with this Droplet.<br>Requires `block_storage_snapshot:read` scope.
+        """
         return pulumi.get(self, "volume_snapshots")
 
     @_builtins.property
     @pulumi.getter
     def volumes(self) -> Optional[Sequence['outputs.AssociatedResource']]:
+        """
+        Volumes that are associated with this Droplet.<br>Requires `block_storage:read` scope.
+        """
         return pulumi.get(self, "volumes")
 
 

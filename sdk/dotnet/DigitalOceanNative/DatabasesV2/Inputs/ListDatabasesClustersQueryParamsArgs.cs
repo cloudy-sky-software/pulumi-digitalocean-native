@@ -29,7 +29,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
         }
 
         /// <summary>
-        /// Limits the results to database clusters with a specific tag.
+        /// Limits the results to database clusters with a specific tag.&lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         [Input("tagName")]
         public Input<string>? TagName { get; set; }

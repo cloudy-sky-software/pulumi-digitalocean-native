@@ -7,6 +7,91 @@ using Pulumi;
 
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
 {
+    [EnumType]
+    public readonly struct ClusterAutoscalerConfigurationExpandersItem : IEquatable<ClusterAutoscalerConfigurationExpandersItem>
+    {
+        private readonly string _value;
+
+        private ClusterAutoscalerConfigurationExpandersItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterAutoscalerConfigurationExpandersItem Random { get; } = new ClusterAutoscalerConfigurationExpandersItem("random");
+        public static ClusterAutoscalerConfigurationExpandersItem Priority { get; } = new ClusterAutoscalerConfigurationExpandersItem("priority");
+        public static ClusterAutoscalerConfigurationExpandersItem LeastWaste { get; } = new ClusterAutoscalerConfigurationExpandersItem("least_waste");
+
+        public static bool operator ==(ClusterAutoscalerConfigurationExpandersItem left, ClusterAutoscalerConfigurationExpandersItem right) => left.Equals(right);
+        public static bool operator !=(ClusterAutoscalerConfigurationExpandersItem left, ClusterAutoscalerConfigurationExpandersItem right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterAutoscalerConfigurationExpandersItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterAutoscalerConfigurationExpandersItem other && Equals(other);
+        public bool Equals(ClusterAutoscalerConfigurationExpandersItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+    /// </summary>
+    public enum ClusterMaxPodsPerNode
+    {
+        ClusterMaxPodsPerNode_110 = 110,
+        ClusterMaxPodsPerNode_220 = 220,
+        ClusterMaxPodsPerNode_450 = 450,
+    }
+
+    /// <summary>
+    /// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+    /// </summary>
+    public enum ClusterReadMaxPodsPerNode
+    {
+        ClusterReadMaxPodsPerNode_110 = 110,
+        ClusterReadMaxPodsPerNode_220 = 220,
+        ClusterReadMaxPodsPerNode_450 = 450,
+    }
+
+    /// <summary>
+    /// A string indicating the current status of the cluster.
+    /// </summary>
+    [EnumType]
+    public readonly struct ClusterReadStatusPropertiesState : IEquatable<ClusterReadStatusPropertiesState>
+    {
+        private readonly string _value;
+
+        private ClusterReadStatusPropertiesState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterReadStatusPropertiesState Running { get; } = new ClusterReadStatusPropertiesState("running");
+        public static ClusterReadStatusPropertiesState Provisioning { get; } = new ClusterReadStatusPropertiesState("provisioning");
+        public static ClusterReadStatusPropertiesState Degraded { get; } = new ClusterReadStatusPropertiesState("degraded");
+        public static ClusterReadStatusPropertiesState Error { get; } = new ClusterReadStatusPropertiesState("error");
+        public static ClusterReadStatusPropertiesState Deleted { get; } = new ClusterReadStatusPropertiesState("deleted");
+        public static ClusterReadStatusPropertiesState Upgrading { get; } = new ClusterReadStatusPropertiesState("upgrading");
+        public static ClusterReadStatusPropertiesState Deleting { get; } = new ClusterReadStatusPropertiesState("deleting");
+
+        public static bool operator ==(ClusterReadStatusPropertiesState left, ClusterReadStatusPropertiesState right) => left.Equals(right);
+        public static bool operator !=(ClusterReadStatusPropertiesState left, ClusterReadStatusPropertiesState right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterReadStatusPropertiesState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterReadStatusPropertiesState other && Equals(other);
+        public bool Equals(ClusterReadStatusPropertiesState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     /// <summary>
     /// A string indicating the current status of the cluster.
     /// </summary>
@@ -36,6 +121,37 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ClusterStatusPropertiesState other && Equals(other);
         public bool Equals(ClusterStatusPropertiesState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+    /// </summary>
+    [EnumType]
+    public readonly struct KubernetesNodePoolGpuPartitionGpuPartitionMode : IEquatable<KubernetesNodePoolGpuPartitionGpuPartitionMode>
+    {
+        private readonly string _value;
+
+        private KubernetesNodePoolGpuPartitionGpuPartitionMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KubernetesNodePoolGpuPartitionGpuPartitionMode AmdPartitionModeSpxNps1 { get; } = new KubernetesNodePoolGpuPartitionGpuPartitionMode("AMD_PARTITION_MODE_SPX_NPS1");
+        public static KubernetesNodePoolGpuPartitionGpuPartitionMode AmdPartitionModeDpxNps2 { get; } = new KubernetesNodePoolGpuPartitionGpuPartitionMode("AMD_PARTITION_MODE_DPX_NPS2");
+
+        public static bool operator ==(KubernetesNodePoolGpuPartitionGpuPartitionMode left, KubernetesNodePoolGpuPartitionGpuPartitionMode right) => left.Equals(right);
+        public static bool operator !=(KubernetesNodePoolGpuPartitionGpuPartitionMode left, KubernetesNodePoolGpuPartitionGpuPartitionMode right) => !left.Equals(right);
+
+        public static explicit operator string(KubernetesNodePoolGpuPartitionGpuPartitionMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KubernetesNodePoolGpuPartitionGpuPartitionMode other && Equals(other);
+        public bool Equals(KubernetesNodePoolGpuPartitionGpuPartitionMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -110,6 +226,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
 
         public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+    /// </summary>
+    public enum MaxPodsPerNode
+    {
+        MaxPodsPerNode_110 = 110,
+        MaxPodsPerNode_220 = 220,
+        MaxPodsPerNode_450 = 450,
     }
 
     /// <summary>

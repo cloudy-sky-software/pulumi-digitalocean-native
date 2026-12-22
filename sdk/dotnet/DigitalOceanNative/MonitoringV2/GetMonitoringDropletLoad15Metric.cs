@@ -56,13 +56,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
     public sealed class GetMonitoringDropletLoad15MetricResult
     {
         public readonly Outputs.MetricsData Data;
-        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.MetricsStatus Status;
+        public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Metrics2Status Status;
 
         [OutputConstructor]
         private GetMonitoringDropletLoad15MetricResult(
             Outputs.MetricsData data,
 
-            CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.MetricsStatus status)
+            CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2.Metrics2Status status)
         {
             Data = data;
             Status = status;

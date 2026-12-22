@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from ... import _utilities
 from . import outputs
+from ._enums import *
 from ._inputs import *
 
 __all__ = ['DropletArgs', 'Droplet']
@@ -24,13 +25,16 @@ class DropletArgs:
                  image: pulumi.Input[Union[_builtins.str, _builtins.int]],
                  name: pulumi.Input[_builtins.str],
                  size: pulumi.Input[_builtins.str],
+                 backup_policy: pulumi.Input[Optional['DropletCreateBackupPolicyArgs']] = None,
                  backups: pulumi.Input[Optional[_builtins.bool]] = None,
                  ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
                  monitoring: pulumi.Input[Optional[_builtins.bool]] = None,
                  private_networking: pulumi.Input[Optional[_builtins.bool]] = None,
+                 public_networking: pulumi.Input[Optional[_builtins.bool]] = None,
                  query_params: pulumi.Input[Optional['DropletQueryParamsArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]]] = None,
+                 subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -39,25 +43,29 @@ class DropletArgs:
         """
         The set of arguments for constructing a Droplet resource.
 
-        :param pulumi.Input[Union[_builtins.str, _builtins.int]] image: The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+        :param pulumi.Input[Union[_builtins.str, _builtins.int]] image: The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
         :param pulumi.Input[_builtins.str] name: The human-readable string you wish to use when displaying the Droplet name. The name, if set to a domain name managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. The name set during creation will also determine the hostname for the Droplet in its internal configuration.
         :param pulumi.Input[_builtins.str] size: The slug identifier for the size that you wish to select for this Droplet.
         :param pulumi.Input[_builtins.bool] backups: A boolean indicating whether automated backups should be enabled for the Droplet.
         :param pulumi.Input[_builtins.bool] ipv6: A boolean indicating whether to enable IPv6 on the Droplet.
         :param pulumi.Input[_builtins.bool] monitoring: A boolean indicating whether to install the DigitalOcean agent for monitoring.
         :param pulumi.Input[_builtins.bool] private_networking: This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
+        :param pulumi.Input[_builtins.bool] public_networking: An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
         :param pulumi.Input['DropletQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: The slug identifier for the region that you wish to deploy the Droplet in. If the specific datacenter is not not important, a slug prefix (e.g. `nyc`) can be used to deploy the Droplet in any of the that region's locations (`nyc1`, `nyc2`, or `nyc3`). If the region is omitted from the create request completely, the Droplet may deploy in any region.
-        :param pulumi.Input[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]] ssh_keys: An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]] ssh_keys: An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
+        :param pulumi.Input[_builtins.str] subnet_uuid: An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] user_data: A string containing 'user data' which may be used to configure the Droplet on first boot, often a 'cloud-config' file or Bash script. It must be plain text and may not exceed 64 KiB in size.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] volumes: An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
-        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] volumes: An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
+        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
         :param pulumi.Input[_builtins.bool] with_droplet_agent: A boolean indicating whether to install the DigitalOcean agent used for providing access to the Droplet web console in the control panel. By default, the agent is installed on new Droplets but installation errors (i.e. OS not supported) are ignored. To prevent it from being installed, set to `false`. To make installation errors fatal, explicitly set it to `true`.
         """
         pulumi.set(__self__, "image", image)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "size", size)
+        if backup_policy is not None:
+            pulumi.set(__self__, "backup_policy", backup_policy)
         if backups is None:
             backups = False
         if backups is not None:
@@ -74,12 +82,18 @@ class DropletArgs:
             private_networking = False
         if private_networking is not None:
             pulumi.set(__self__, "private_networking", private_networking)
+        if public_networking is None:
+            public_networking = True
+        if public_networking is not None:
+            pulumi.set(__self__, "public_networking", public_networking)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if ssh_keys is not None:
             pulumi.set(__self__, "ssh_keys", ssh_keys)
+        if subnet_uuid is not None:
+            pulumi.set(__self__, "subnet_uuid", subnet_uuid)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if user_data is not None:
@@ -95,7 +109,7 @@ class DropletArgs:
     @pulumi.getter
     def image(self) -> pulumi.Input[Union[_builtins.str, _builtins.int]]:
         """
-        The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+        The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
         """
         return pulumi.get(self, "image")
 
@@ -126,6 +140,15 @@ class DropletArgs:
     @size.setter
     def size(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "size", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicy")
+    def backup_policy(self) -> pulumi.Input[Optional['DropletCreateBackupPolicyArgs']]:
+        return pulumi.get(self, "backup_policy")
+
+    @backup_policy.setter
+    def backup_policy(self, value: pulumi.Input[Optional['DropletCreateBackupPolicyArgs']]):
+        pulumi.set(self, "backup_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -176,6 +199,18 @@ class DropletArgs:
         pulumi.set(self, "private_networking", value)
 
     @_builtins.property
+    @pulumi.getter(name="publicNetworking")
+    def public_networking(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        """
+        return pulumi.get(self, "public_networking")
+
+    @public_networking.setter
+    def public_networking(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "public_networking", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Input[Optional['DropletQueryParamsArgs']]:
         """
@@ -203,7 +238,7 @@ class DropletArgs:
     @pulumi.getter(name="sshKeys")
     def ssh_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]]]:
         """
-        An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+        An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
         """
         return pulumi.get(self, "ssh_keys")
 
@@ -212,10 +247,22 @@ class DropletArgs:
         pulumi.set(self, "ssh_keys", value)
 
     @_builtins.property
+    @pulumi.getter(name="subnetUuid")
+    def subnet_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "subnet_uuid")
+
+    @subnet_uuid.setter
+    def subnet_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "subnet_uuid", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+        A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -239,7 +286,7 @@ class DropletArgs:
     @pulumi.getter
     def volumes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+        An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
         """
         return pulumi.get(self, "volumes")
 
@@ -251,7 +298,7 @@ class DropletArgs:
     @pulumi.getter(name="vpcUuid")
     def vpc_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "vpc_uuid")
 
@@ -278,16 +325,19 @@ class Droplet(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 backup_policy: pulumi.Input[Optional[Union['DropletCreateBackupPolicyArgs', 'DropletCreateBackupPolicyArgsDict', 'outputs.DropletCreateBackupPolicy']]] = None,
                  backups: pulumi.Input[Optional[_builtins.bool]] = None,
                  image: pulumi.Input[Optional[Union[_builtins.str, _builtins.int]]] = None,
                  ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
                  monitoring: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_networking: pulumi.Input[Optional[_builtins.bool]] = None,
+                 public_networking: pulumi.Input[Optional[_builtins.bool]] = None,
                  query_params: pulumi.Input[Optional[Union['DropletQueryParamsArgs', 'DropletQueryParamsArgsDict', 'outputs.DropletQueryParams']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]]] = None,
+                 subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -300,19 +350,21 @@ class Droplet(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] backups: A boolean indicating whether automated backups should be enabled for the Droplet.
-        :param pulumi.Input[Union[_builtins.str, _builtins.int]] image: The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+        :param pulumi.Input[Union[_builtins.str, _builtins.int]] image: The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
         :param pulumi.Input[_builtins.bool] ipv6: A boolean indicating whether to enable IPv6 on the Droplet.
         :param pulumi.Input[_builtins.bool] monitoring: A boolean indicating whether to install the DigitalOcean agent for monitoring.
         :param pulumi.Input[_builtins.str] name: The human-readable string you wish to use when displaying the Droplet name. The name, if set to a domain name managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. The name set during creation will also determine the hostname for the Droplet in its internal configuration.
         :param pulumi.Input[_builtins.bool] private_networking: This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
+        :param pulumi.Input[_builtins.bool] public_networking: An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
         :param pulumi.Input[Union['DropletQueryParamsArgs', 'DropletQueryParamsArgsDict', 'outputs.DropletQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: The slug identifier for the region that you wish to deploy the Droplet in. If the specific datacenter is not not important, a slug prefix (e.g. `nyc`) can be used to deploy the Droplet in any of the that region's locations (`nyc1`, `nyc2`, or `nyc3`). If the region is omitted from the create request completely, the Droplet may deploy in any region.
         :param pulumi.Input[_builtins.str] size: The slug identifier for the size that you wish to select for this Droplet.
-        :param pulumi.Input[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]] ssh_keys: An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+        :param pulumi.Input[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]] ssh_keys: An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
+        :param pulumi.Input[_builtins.str] subnet_uuid: An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
         :param pulumi.Input[_builtins.str] user_data: A string containing 'user data' which may be used to configure the Droplet on first boot, often a 'cloud-config' file or Bash script. It must be plain text and may not exceed 64 KiB in size.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] volumes: An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
-        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] volumes: An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
+        :param pulumi.Input[_builtins.str] vpc_uuid: A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
         :param pulumi.Input[_builtins.bool] with_droplet_agent: A boolean indicating whether to install the DigitalOcean agent used for providing access to the Droplet web console in the control panel. By default, the agent is installed on new Droplets but installation errors (i.e. OS not supported) are ignored. To prevent it from being installed, set to `false`. To make installation errors fatal, explicitly set it to `true`.
         """
         ...
@@ -339,16 +391,19 @@ class Droplet(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 backup_policy: pulumi.Input[Optional[Union['DropletCreateBackupPolicyArgs', 'DropletCreateBackupPolicyArgsDict', 'outputs.DropletCreateBackupPolicy']]] = None,
                  backups: pulumi.Input[Optional[_builtins.bool]] = None,
                  image: pulumi.Input[Optional[Union[_builtins.str, _builtins.int]]] = None,
                  ipv6: pulumi.Input[Optional[_builtins.bool]] = None,
                  monitoring: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_networking: pulumi.Input[Optional[_builtins.bool]] = None,
+                 public_networking: pulumi.Input[Optional[_builtins.bool]] = None,
                  query_params: pulumi.Input[Optional[Union['DropletQueryParamsArgs', 'DropletQueryParamsArgsDict', 'outputs.DropletQueryParams']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
                  ssh_keys: pulumi.Input[Optional[Sequence[pulumi.Input[Union[_builtins.str, _builtins.int]]]]] = None,
+                 subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  user_data: pulumi.Input[Optional[_builtins.str]] = None,
                  volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -363,6 +418,7 @@ class Droplet(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = DropletArgs.__new__(DropletArgs)
 
+            __props__.__dict__["backup_policy"] = backup_policy
             if backups is None:
                 backups = False
             __props__.__dict__["backups"] = backups
@@ -381,12 +437,16 @@ class Droplet(pulumi.CustomResource):
             if private_networking is None:
                 private_networking = False
             __props__.__dict__["private_networking"] = private_networking
+            if public_networking is None:
+                public_networking = True
+            __props__.__dict__["public_networking"] = public_networking
             __props__.__dict__["query_params"] = query_params
             __props__.__dict__["region"] = region
             if size is None and not opts.urn:
                 raise TypeError("Missing required property 'size'")
             __props__.__dict__["size"] = size
             __props__.__dict__["ssh_keys"] = ssh_keys
+            __props__.__dict__["subnet_uuid"] = subnet_uuid
             __props__.__dict__["tags"] = tags
             __props__.__dict__["user_data"] = user_data
             __props__.__dict__["volumes"] = volumes
@@ -414,16 +474,19 @@ class Droplet(pulumi.CustomResource):
 
         __props__ = DropletArgs.__new__(DropletArgs)
 
+        __props__.__dict__["backup_policy"] = None
         __props__.__dict__["backups"] = None
         __props__.__dict__["image"] = None
         __props__.__dict__["ipv6"] = None
         __props__.__dict__["monitoring"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["private_networking"] = None
+        __props__.__dict__["public_networking"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["region"] = None
         __props__.__dict__["size"] = None
         __props__.__dict__["ssh_keys"] = None
+        __props__.__dict__["subnet_uuid"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["user_data"] = None
         __props__.__dict__["volumes"] = None
@@ -438,6 +501,11 @@ class Droplet(pulumi.CustomResource):
         return pulumi.runtime.exists_resource(None, 'digitalocean-native:droplets/v2:Droplet', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="backupPolicy")
+    def backup_policy(self) -> pulumi.Output[Optional['outputs.DropletCreateBackupPolicy']]:
+        return pulumi.get(self, "backup_policy")
+
+    @_builtins.property
     @pulumi.getter
     def backups(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -449,7 +517,7 @@ class Droplet(pulumi.CustomResource):
     @pulumi.getter
     def image(self) -> pulumi.Output[Optional[Union[_builtins.str, _builtins.int]]]:
         """
-        The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+        The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
         """
         return pulumi.get(self, "image")
 
@@ -486,6 +554,14 @@ class Droplet(pulumi.CustomResource):
         return pulumi.get(self, "private_networking")
 
     @_builtins.property
+    @pulumi.getter(name="publicNetworking")
+    def public_networking(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        """
+        return pulumi.get(self, "public_networking")
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Output[Optional['outputs.DropletQueryParams']]:
         """
@@ -513,15 +589,23 @@ class Droplet(pulumi.CustomResource):
     @pulumi.getter(name="sshKeys")
     def ssh_keys(self) -> pulumi.Output[Optional[Sequence[Union[_builtins.str, _builtins.int]]]]:
         """
-        An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+        An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
         """
         return pulumi.get(self, "ssh_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetUuid")
+    def subnet_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+        """
+        return pulumi.get(self, "subnet_uuid")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+        A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -537,7 +621,7 @@ class Droplet(pulumi.CustomResource):
     @pulumi.getter
     def volumes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+        An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
         """
         return pulumi.get(self, "volumes")
 
@@ -545,7 +629,7 @@ class Droplet(pulumi.CustomResource):
     @pulumi.getter(name="vpcUuid")
     def vpc_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "vpc_uuid")
 

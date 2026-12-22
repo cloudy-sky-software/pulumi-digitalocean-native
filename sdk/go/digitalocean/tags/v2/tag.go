@@ -27,7 +27,10 @@ type Tag struct {
 	Name pulumi.StringPtrOutput `pulumi:"name"`
 	// Query params to send with the API requests for this resource.
 	QueryParams TagQueryParamsPtrOutput `pulumi:"queryParams"`
-	// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+	// An embedded object containing key value pairs of resource type and resource statistics.
+	// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+	//
+	// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 	Resources ResourcesPtrOutput `pulumi:"resources"`
 	// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and Database clusters) in order to better organize or facilitate the lookups and actions on it.
 	// Tags have two attributes: a user defined `name` attribute and an embedded `resources` attribute with information about resources that have been tagged.
@@ -162,7 +165,10 @@ func (o TagOutput) QueryParams() TagQueryParamsPtrOutput {
 	return o.ApplyT(func(v *Tag) TagQueryParamsPtrOutput { return v.QueryParams }).(TagQueryParamsPtrOutput)
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 func (o TagOutput) Resources() ResourcesPtrOutput {
 	return o.ApplyT(func(v *Tag) ResourcesPtrOutput { return v.Resources }).(ResourcesPtrOutput)
 }

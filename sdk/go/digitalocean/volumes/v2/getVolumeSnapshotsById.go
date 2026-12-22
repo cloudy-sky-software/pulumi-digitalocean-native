@@ -24,7 +24,7 @@ func GetVolumeSnapshotsById(ctx *pulumi.Context, args *GetVolumeSnapshotsByIdArg
 type GetVolumeSnapshotsByIdArgs struct {
 	// Query params to send with the API request.
 	QueryParams *GetVolumeSnapshotsByIdQueryParams `pulumi:"queryParams"`
-	// Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+	// The unique identifier for the snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
 }
 
@@ -40,7 +40,7 @@ func GetVolumeSnapshotsByIdOutput(ctx *pulumi.Context, args GetVolumeSnapshotsBy
 type GetVolumeSnapshotsByIdOutputArgs struct {
 	// Query params to send with the API request.
 	QueryParams GetVolumeSnapshotsByIdQueryParamsPtrInput `pulumi:"queryParams"`
-	// Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot.
+	// The unique identifier for the snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
 }
 

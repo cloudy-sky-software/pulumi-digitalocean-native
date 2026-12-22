@@ -26,6 +26,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
+        /// A human-readable description of the rule.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
+
+        /// <summary>
         /// The type of resource that the firewall rule allows to access the database cluster.
         /// </summary>
         [Input("type", required: true)]

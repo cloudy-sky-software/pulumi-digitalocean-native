@@ -67,10 +67,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
     [OutputType]
     public sealed class ListDropletsAssociatedResourcesResult
     {
+        /// <summary>
+        /// Floating IPs that are associated with this Droplet.&lt;br&gt;Requires `reserved_ip:read` scope.
+        /// </summary>
         public readonly ImmutableArray<Outputs.AssociatedResource> FloatingIps;
+        /// <summary>
+        /// Reserved IPs that are associated with this Droplet.&lt;br&gt;Requires `reserved_ip:read` scope.
+        /// </summary>
         public readonly ImmutableArray<Outputs.AssociatedResource> ReservedIps;
+        /// <summary>
+        /// Snapshots that are associated with this Droplet.&lt;br&gt;Requires `image:read` scope.
+        /// </summary>
         public readonly ImmutableArray<Outputs.AssociatedResource> Snapshots;
+        /// <summary>
+        /// Volume Snapshots that are associated with this Droplet.&lt;br&gt;Requires `block_storage_snapshot:read` scope.
+        /// </summary>
         public readonly ImmutableArray<Outputs.AssociatedResource> VolumeSnapshots;
+        /// <summary>
+        /// Volumes that are associated with this Droplet.&lt;br&gt;Requires `block_storage:read` scope.
+        /// </summary>
         public readonly ImmutableArray<Outputs.AssociatedResource> Volumes;
 
         [OutputConstructor]

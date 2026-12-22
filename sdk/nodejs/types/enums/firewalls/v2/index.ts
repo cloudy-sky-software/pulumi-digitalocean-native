@@ -13,6 +13,16 @@ export const FirewallPropertiesStatus = {
  */
 export type FirewallPropertiesStatus = (typeof FirewallPropertiesStatus)[keyof typeof FirewallPropertiesStatus];
 
+export const FirewallRuleBaseAction = {
+    Allow: "allow",
+    Deny: "deny",
+} as const;
+
+/**
+ * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+ */
+export type FirewallRuleBaseAction = (typeof FirewallRuleBaseAction)[keyof typeof FirewallRuleBaseAction];
+
 export const FirewallRuleBaseProtocol = {
     Tcp: "tcp",
     Udp: "udp",

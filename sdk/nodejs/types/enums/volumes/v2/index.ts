@@ -28,6 +28,7 @@ export const Ext4PropertiesRegion = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -50,6 +51,7 @@ export const ListVolumesQueryParamsRegion = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -82,6 +84,7 @@ export const VolumeActionCreateBaseRegion = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -115,6 +118,7 @@ export const XfsPropertiesRegion = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**

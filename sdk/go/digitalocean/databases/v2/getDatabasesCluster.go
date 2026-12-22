@@ -29,7 +29,7 @@ type LookupDatabasesClusterArgs struct {
 }
 
 type LookupDatabasesClusterResult struct {
-	Database DatabaseCluster `pulumi:"database"`
+	Database DatabaseClusterRead `pulumi:"database"`
 }
 
 func LookupDatabasesClusterOutput(ctx *pulumi.Context, args LookupDatabasesClusterOutputArgs, opts ...pulumi.InvokeOption) LookupDatabasesClusterResultOutput {
@@ -62,8 +62,8 @@ func (o LookupDatabasesClusterResultOutput) ToLookupDatabasesClusterResultOutput
 	return o
 }
 
-func (o LookupDatabasesClusterResultOutput) Database() DatabaseClusterOutput {
-	return o.ApplyT(func(v LookupDatabasesClusterResult) DatabaseCluster { return v.Database }).(DatabaseClusterOutput)
+func (o LookupDatabasesClusterResultOutput) Database() DatabaseClusterReadOutput {
+	return o.ApplyT(func(v LookupDatabasesClusterResult) DatabaseClusterRead { return v.Database }).(DatabaseClusterReadOutput)
 }
 
 func init() {

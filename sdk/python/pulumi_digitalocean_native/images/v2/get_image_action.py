@@ -36,8 +36,8 @@ class GetImageActionResult:
         if region and not isinstance(region, dict):
             raise TypeError("Expected argument 'region' to be a dict")
         pulumi.set(__self__, "region", region)
-        if region_slug and not isinstance(region_slug, dict):
-            raise TypeError("Expected argument 'region_slug' to be a dict")
+        if region_slug and not isinstance(region_slug, str):
+            raise TypeError("Expected argument 'region_slug' to be a str")
         pulumi.set(__self__, "region_slug", region_slug)
         if resource_id and not isinstance(resource_id, int):
             raise TypeError("Expected argument 'resource_id' to be a int")
@@ -78,7 +78,10 @@ class GetImageActionResult:
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property

@@ -39,12 +39,16 @@ export const AppAlertSpecRule = {
     DeploymentLive: "DEPLOYMENT_LIVE",
     DomainFailed: "DOMAIN_FAILED",
     DomainLive: "DOMAIN_LIVE",
+    AutoscaleFailed: "AUTOSCALE_FAILED",
+    AutoscaleSucceeded: "AUTOSCALE_SUCCEEDED",
     FunctionsActivationCount: "FUNCTIONS_ACTIVATION_COUNT",
     FunctionsAverageDurationMs: "FUNCTIONS_AVERAGE_DURATION_MS",
     FunctionsErrorRatePerMinute: "FUNCTIONS_ERROR_RATE_PER_MINUTE",
     FunctionsAverageWaitTimeMs: "FUNCTIONS_AVERAGE_WAIT_TIME_MS",
     FunctionsErrorCount: "FUNCTIONS_ERROR_COUNT",
     FunctionsGbRatePerSecond: "FUNCTIONS_GB_RATE_PER_SECOND",
+    RequestsPerSecond: "REQUESTS_PER_SECOND",
+    RequestDurationP95Ms: "REQUEST_DURATION_P95_MS",
 } as const;
 
 export type AppAlertSpecRule = (typeof AppAlertSpecRule)[keyof typeof AppAlertSpecRule];
@@ -59,22 +63,31 @@ export const AppAlertSpecWindow = {
 
 export type AppAlertSpecWindow = (typeof AppAlertSpecWindow)[keyof typeof AppAlertSpecWindow];
 
-export const AppComponentInstanceBaseInstanceSizeSlug = {
-    BasicXxs: "basic-xxs",
-    BasicXs: "basic-xs",
-    BasicS: "basic-s",
-    BasicM: "basic-m",
-    ProfessionalXs: "professional-xs",
-    ProfessionalS: "professional-s",
-    ProfessionalM: "professional-m",
-    Professional1l: "professional-1l",
-    ProfessionalL: "professional-l",
-    ProfessionalXl: "professional-xl",
+export const AppComponentHealthState = {
+    Unknown: "UNKNOWN",
+    Healthy: "HEALTHY",
+    Unhealthy: "UNHEALTHY",
 } as const;
 
-/**
- * The instance size to use for this component. Default: `basic-xxs`
- */
+export type AppComponentHealthState = (typeof AppComponentHealthState)[keyof typeof AppComponentHealthState];
+
+export const AppComponentInstanceBaseInstanceSizeSlug = {
+    AppsS1vcpu05gb: "apps-s-1vcpu-0.5gb",
+    AppsS1vcpu1gbFixed: "apps-s-1vcpu-1gb-fixed",
+    AppsS1vcpu1gb: "apps-s-1vcpu-1gb",
+    AppsS1vcpu2gb: "apps-s-1vcpu-2gb",
+    AppsS2vcpu4gb: "apps-s-2vcpu-4gb",
+    AppsD1vcpu05gb: "apps-d-1vcpu-0.5gb",
+    AppsD1vcpu1gb: "apps-d-1vcpu-1gb",
+    AppsD1vcpu2gb: "apps-d-1vcpu-2gb",
+    AppsD1vcpu4gb: "apps-d-1vcpu-4gb",
+    AppsD2vcpu4gb: "apps-d-2vcpu-4gb",
+    AppsD2vcpu8gb: "apps-d-2vcpu-8gb",
+    AppsD4vcpu8gb: "apps-d-4vcpu-8gb",
+    AppsD4vcpu16gb: "apps-d-4vcpu-16gb",
+    AppsD8vcpu32gb: "apps-d-8vcpu-32gb",
+} as const;
+
 export type AppComponentInstanceBaseInstanceSizeSlug = (typeof AppComponentInstanceBaseInstanceSizeSlug)[keyof typeof AppComponentInstanceBaseInstanceSizeSlug];
 
 export const AppDatabaseSpecEngine = {
@@ -82,12 +95,20 @@ export const AppDatabaseSpecEngine = {
     Mysql: "MYSQL",
     Pg: "PG",
     Redis: "REDIS",
+    Mongodb: "MONGODB",
+    Kafka: "KAFKA",
+    Opensearch: "OPENSEARCH",
+    Valkey: "VALKEY",
 } as const;
 
 /**
  * - MYSQL: MySQL
  * - PG: PostgreSQL
- * - REDIS: Redis
+ * - REDIS: Caching
+ * - MONGODB: MongoDB
+ * - KAFKA: Kafka
+ * - OPENSEARCH: OpenSearch
+ * - VALKEY: ValKey
  */
 export type AppDatabaseSpecEngine = (typeof AppDatabaseSpecEngine)[keyof typeof AppDatabaseSpecEngine];
 
@@ -114,6 +135,75 @@ export const AppDomainSpecType = {
  * - ALIAS: A non-primary domain
  */
 export type AppDomainSpecType = (typeof AppDomainSpecType)[keyof typeof AppDomainSpecType];
+
+export const AppEgressSpecType = {
+    Autoassign: "AUTOASSIGN",
+    DedicatedIp: "DEDICATED_IP",
+} as const;
+
+export type AppEgressSpecType = (typeof AppEgressSpecType)[keyof typeof AppEgressSpecType];
+
+export const AppEventAutoscalingPropertiesPhase = {
+    Unknown: "UNKNOWN",
+    Pending: "PENDING",
+    InProgress: "IN_PROGRESS",
+    Succeeded: "SUCCEEDED",
+    Failed: "FAILED",
+    Canceled: "CANCELED",
+} as const;
+
+/**
+ * The current phase of the autoscaling event
+ */
+export type AppEventAutoscalingPropertiesPhase = (typeof AppEventAutoscalingPropertiesPhase)[keyof typeof AppEventAutoscalingPropertiesPhase];
+
+export const AppEventType = {
+    Unknown: "UNKNOWN",
+    Deployment: "DEPLOYMENT",
+    Autoscaling: "AUTOSCALING",
+} as const;
+
+/**
+ * The type of event
+ */
+export type AppEventType = (typeof AppEventType)[keyof typeof AppEventType];
+
+export const AppInstanceComponentType = {
+    Service: "SERVICE",
+    Worker: "WORKER",
+    Job: "JOB",
+} as const;
+
+/**
+ * Supported compute component by DigitalOcean App Platform.
+ */
+export type AppInstanceComponentType = (typeof AppInstanceComponentType)[keyof typeof AppInstanceComponentType];
+
+export const AppJobInvocationPhase = {
+    Unknown: "UNKNOWN",
+    Pending: "PENDING",
+    Running: "RUNNING",
+    Succeeded: "SUCCEEDED",
+    Failed: "FAILED",
+    Canceled: "CANCELED",
+    Skipped: "SKIPPED",
+} as const;
+
+/**
+ * The phase of the job invocation
+ */
+export type AppJobInvocationPhase = (typeof AppJobInvocationPhase)[keyof typeof AppJobInvocationPhase];
+
+export const AppJobInvocationTriggerPropertiesType = {
+    Manual: "MANUAL",
+    Schedule: "SCHEDULE",
+    Unknown: "UNKNOWN",
+} as const;
+
+/**
+ * The type of trigger that initiated the job invocation.
+ */
+export type AppJobInvocationTriggerPropertiesType = (typeof AppJobInvocationTriggerPropertiesType)[keyof typeof AppJobInvocationTriggerPropertiesType];
 
 export const AppJobSpecPropertiesKind = {
     Unspecified: "UNSPECIFIED",
@@ -158,15 +248,29 @@ export const AppRollbackValidationConditionCode = {
  */
 export type AppRollbackValidationConditionCode = (typeof AppRollbackValidationConditionCode)[keyof typeof AppRollbackValidationConditionCode];
 
+export const AppServiceSpecPropertiesProtocol = {
+    Http: "HTTP",
+    Http2: "HTTP2",
+} as const;
+
+/**
+ * The protocol which the service uses to serve traffic on the http_port.
+ *
+ * - `HTTP`: The app is serving the HTTP protocol. Default.
+ * - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+ */
+export type AppServiceSpecPropertiesProtocol = (typeof AppServiceSpecPropertiesProtocol)[keyof typeof AppServiceSpecPropertiesProtocol];
+
 export const AppSpecRegion = {
-    Ams: "ams",
+    Atl: "atl",
     Nyc: "nyc",
-    Fra: "fra",
     Sfo: "sfo",
-    Sgp: "sgp",
-    Blr: "blr",
     Tor: "tor",
+    Ams: "ams",
+    Fra: "fra",
     Lon: "lon",
+    Blr: "blr",
+    Sgp: "sgp",
     Syd: "syd",
 } as const;
 
@@ -199,6 +303,15 @@ export const AppVariableDefinitionType = {
  * - SECRET: A secret encrypted environment variable
  */
 export type AppVariableDefinitionType = (typeof AppVariableDefinitionType)[keyof typeof AppVariableDefinitionType];
+
+export const AppsDedicatedEgressIpStatus = {
+    Unknown: "UNKNOWN",
+    Assigning: "ASSIGNING",
+    Assigned: "ASSIGNED",
+    Removed: "REMOVED",
+} as const;
+
+export type AppsDedicatedEgressIpStatus = (typeof AppsDedicatedEgressIpStatus)[keyof typeof AppsDedicatedEgressIpStatus];
 
 export const AppsDeploymentPhase = {
     Unknown: "UNKNOWN",
@@ -237,11 +350,13 @@ export type AppsDomainPhase = (typeof AppsDomainPhase)[keyof typeof AppsDomainPh
 export const AppsImageSourceSpecRegistryType = {
     DockerHub: "DOCKER_HUB",
     Docr: "DOCR",
+    Ghcr: "GHCR",
 } as const;
 
 /**
  * - DOCKER_HUB: The DockerHub container registry type.
  * - DOCR: The DigitalOcean container registry type.
+ * - GHCR: The Github container registry type.
  */
 export type AppsImageSourceSpecRegistryType = (typeof AppsImageSourceSpecRegistryType)[keyof typeof AppsImageSourceSpecRegistryType];
 
@@ -253,11 +368,49 @@ export const AppsInstanceSizeCpuType = {
 
 export type AppsInstanceSizeCpuType = (typeof AppsInstanceSizeCpuType)[keyof typeof AppsInstanceSizeCpuType];
 
+export const AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug = {
+    BasicXxs: "basic-xxs",
+    BasicXs: "basic-xs",
+    BasicS: "basic-s",
+    BasicM: "basic-m",
+    ProfessionalXs: "professional-xs",
+    ProfessionalS: "professional-s",
+    ProfessionalM: "professional-m",
+    Professional1l: "professional-1l",
+    ProfessionalL: "professional-l",
+    ProfessionalXl: "professional-xl",
+} as const;
+
+/**
+ * Deprecated size slugs for legacy plans. We strongly encourage customers
+ * to use the new plans when creating or upgrading apps.
+ */
+export type AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug = (typeof AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug)[keyof typeof AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug];
+
+export const GetAppsEventLogQueryParamsType = {
+    Unspecified: "UNSPECIFIED",
+    Build: "BUILD",
+    Deploy: "DEPLOY",
+    Run: "RUN",
+    RunRestarted: "RUN_RESTARTED",
+    AutoscaleEvent: "AUTOSCALE_EVENT",
+} as const;
+
+export type GetAppsEventLogQueryParamsType = (typeof GetAppsEventLogQueryParamsType)[keyof typeof GetAppsEventLogQueryParamsType];
+
+export const GetAppsJobInvocationLogQueryParamsType = {
+    JobInvocation: "JOB_INVOCATION",
+} as const;
+
+export type GetAppsJobInvocationLogQueryParamsType = (typeof GetAppsJobInvocationLogQueryParamsType)[keyof typeof GetAppsJobInvocationLogQueryParamsType];
+
 export const GetAppsLogQueryParamsType = {
     Unspecified: "UNSPECIFIED",
     Build: "BUILD",
     Deploy: "DEPLOY",
     Run: "RUN",
+    RunRestarted: "RUN_RESTARTED",
+    AutoscaleEvent: "AUTOSCALE_EVENT",
 } as const;
 
 export type GetAppsLogQueryParamsType = (typeof GetAppsLogQueryParamsType)[keyof typeof GetAppsLogQueryParamsType];
@@ -267,6 +420,8 @@ export const GetAppsLogsActiveDeploymentAggregateQueryParamsType = {
     Build: "BUILD",
     Deploy: "DEPLOY",
     Run: "RUN",
+    RunRestarted: "RUN_RESTARTED",
+    AutoscaleEvent: "AUTOSCALE_EVENT",
 } as const;
 
 export type GetAppsLogsActiveDeploymentAggregateQueryParamsType = (typeof GetAppsLogsActiveDeploymentAggregateQueryParamsType)[keyof typeof GetAppsLogsActiveDeploymentAggregateQueryParamsType];
@@ -276,6 +431,8 @@ export const GetAppsLogsActiveDeploymentQueryParamsType = {
     Build: "BUILD",
     Deploy: "DEPLOY",
     Run: "RUN",
+    RunRestarted: "RUN_RESTARTED",
+    AutoscaleEvent: "AUTOSCALE_EVENT",
 } as const;
 
 export type GetAppsLogsActiveDeploymentQueryParamsType = (typeof GetAppsLogsActiveDeploymentQueryParamsType)[keyof typeof GetAppsLogsActiveDeploymentQueryParamsType];
@@ -285,6 +442,54 @@ export const GetAppsLogsAggregateQueryParamsType = {
     Build: "BUILD",
     Deploy: "DEPLOY",
     Run: "RUN",
+    RunRestarted: "RUN_RESTARTED",
+    AutoscaleEvent: "AUTOSCALE_EVENT",
 } as const;
 
 export type GetAppsLogsAggregateQueryParamsType = (typeof GetAppsLogsAggregateQueryParamsType)[keyof typeof GetAppsLogsAggregateQueryParamsType];
+
+export const ListAppsDeploymentsQueryParamsDeploymentTypesItem = {
+    Manual: "MANUAL",
+    DeployOnPush: "DEPLOY_ON_PUSH",
+    Maintenance: "MAINTENANCE",
+    ManualRollback: "MANUAL_ROLLBACK",
+    AutoRollback: "AUTO_ROLLBACK",
+    UpdateDatabaseTrustedSources: "UPDATE_DATABASE_TRUSTED_SOURCES",
+    Autoscaled: "AUTOSCALED",
+} as const;
+
+export type ListAppsDeploymentsQueryParamsDeploymentTypesItem = (typeof ListAppsDeploymentsQueryParamsDeploymentTypesItem)[keyof typeof ListAppsDeploymentsQueryParamsDeploymentTypesItem];
+
+export const ListAppsEventsQueryParamsEventTypesItem = {
+    Unknown: "UNKNOWN",
+    Deployment: "DEPLOYMENT",
+    Autoscaling: "AUTOSCALING",
+} as const;
+
+export type ListAppsEventsQueryParamsEventTypesItem = (typeof ListAppsEventsQueryParamsEventTypesItem)[keyof typeof ListAppsEventsQueryParamsEventTypesItem];
+
+export const Phase = {
+    Unknown: "UNKNOWN",
+    Pending: "PENDING",
+    Running: "RUNNING",
+    Succeeded: "SUCCEEDED",
+    Failed: "FAILED",
+    Canceled: "CANCELED",
+    Skipped: "SKIPPED",
+} as const;
+
+/**
+ * The phase of the job invocation
+ */
+export type Phase = (typeof Phase)[keyof typeof Phase];
+
+export const TriggerPropertiesType = {
+    Manual: "MANUAL",
+    Schedule: "SCHEDULE",
+    Unknown: "UNKNOWN",
+} as const;
+
+/**
+ * The type of trigger that initiated the job invocation.
+ */
+export type TriggerPropertiesType = (typeof TriggerPropertiesType)[keyof typeof TriggerPropertiesType];

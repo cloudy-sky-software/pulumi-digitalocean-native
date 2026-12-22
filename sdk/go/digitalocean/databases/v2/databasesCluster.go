@@ -15,39 +15,54 @@ import (
 type DatabasesCluster struct {
 	pulumi.CustomResourceState
 
+	// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+	Autoscale     DatabaseClusterAutoscalePtrOutput  `pulumi:"autoscale"`
 	BackupRestore DatabaseBackupPtrOutput            `pulumi:"backupRestore"`
 	Connection    DatabaseClusterConnectionPtrOutput `pulumi:"connection"`
 	// A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
-	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
-	Database  DatabaseClusterOutput  `pulumi:"database"`
+	CreatedAt pulumi.StringPtrOutput    `pulumi:"createdAt"`
+	Database  DatabaseClusterReadOutput `pulumi:"database"`
 	// An array of strings containing the names of databases created in the database cluster.
-	DbNames pulumi.StringArrayOutput `pulumi:"dbNames"`
-	// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+	DbNames    pulumi.StringArrayOutput           `pulumi:"dbNames"`
+	DoSettings DatabaseClusterDoSettingsPtrOutput `pulumi:"doSettings"`
+	// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
 	Engine            DatabaseClusterEnginePtrOutput            `pulumi:"engine"`
 	MaintenanceWindow DatabaseClusterMaintenanceWindowPtrOutput `pulumi:"maintenanceWindow"`
+	// Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+	MetricsEndpoints DatabaseServiceEndpointArrayOutput `pulumi:"metricsEndpoints"`
 	// A unique, human-readable name referring to a database cluster.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
 	// The number of nodes in the database cluster.
 	NumNodes          pulumi.IntPtrOutput                       `pulumi:"numNodes"`
 	PrivateConnection DatabaseClusterPrivateConnectionPtrOutput `pulumi:"privateConnection"`
-	// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 	PrivateNetworkUuid pulumi.StringPtrOutput `pulumi:"privateNetworkUuid"`
-	// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+	// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
 	ProjectId pulumi.StringPtrOutput `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesClusterQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The slug identifier for the region where the database cluster is located.
 	Region pulumi.StringPtrOutput  `pulumi:"region"`
 	Rules  FirewallRuleArrayOutput `pulumi:"rules"`
+	// The connection details for Schema Registry.
+	SchemaRegistryConnection DatabaseClusterSchemaRegistryConnectionPtrOutput `pulumi:"schemaRegistryConnection"`
 	// A string representing the semantic version of the database engine in use for the cluster.
 	SemanticVersion pulumi.StringPtrOutput `pulumi:"semanticVersion"`
 	// The slug identifier representing the size of the nodes in the database cluster.
-	Size pulumi.StringPtrOutput `pulumi:"size"`
+	Size                     pulumi.StringPtrOutput                           `pulumi:"size"`
+	StandbyConnection        DatabaseClusterStandbyConnectionPtrOutput        `pulumi:"standbyConnection"`
+	StandbyPrivateConnection DatabaseClusterStandbyPrivateConnectionPtrOutput `pulumi:"standbyPrivateConnection"`
 	// A string representing the current status of the database cluster.
 	Status DatabaseClusterStatusPtrOutput `pulumi:"status"`
-	// An array of tags that have been applied to the database cluster.
-	Tags  pulumi.StringArrayOutput `pulumi:"tags"`
-	Users DatabaseUserArrayOutput  `pulumi:"users"`
+	// Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+	StorageAutoscale DatabaseClusterStorageAutoscalePtrOutput `pulumi:"storageAutoscale"`
+	// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+	StorageSizeMib pulumi.IntPtrOutput `pulumi:"storageSizeMib"`
+	// An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
+	Tags pulumi.StringArrayOutput `pulumi:"tags"`
+	// The connection details for OpenSearch dashboard.
+	UiConnection DatabaseClusterUiConnectionPtrOutput `pulumi:"uiConnection"`
+	Users        DatabaseUserArrayOutput              `pulumi:"users"`
 	// A string representing the version of the database engine in use for the cluster.
 	Version pulumi.StringPtrOutput `pulumi:"version"`
 	// A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
@@ -117,38 +132,53 @@ func DatabasesClusterExists(ctx *pulumi.Context,
 }
 
 type databasesClusterArgs struct {
+	// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+	Autoscale     *DatabaseClusterAutoscale  `pulumi:"autoscale"`
 	BackupRestore *DatabaseBackup            `pulumi:"backupRestore"`
 	Connection    *DatabaseClusterConnection `pulumi:"connection"`
 	// A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// An array of strings containing the names of databases created in the database cluster.
-	DbNames []string `pulumi:"dbNames"`
-	// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+	DbNames    []string                   `pulumi:"dbNames"`
+	DoSettings *DatabaseClusterDoSettings `pulumi:"doSettings"`
+	// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
 	Engine            DatabaseClusterEngine             `pulumi:"engine"`
 	MaintenanceWindow *DatabaseClusterMaintenanceWindow `pulumi:"maintenanceWindow"`
+	// Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+	MetricsEndpoints []DatabaseServiceEndpoint `pulumi:"metricsEndpoints"`
 	// A unique, human-readable name referring to a database cluster.
 	Name string `pulumi:"name"`
 	// The number of nodes in the database cluster.
 	NumNodes          int                               `pulumi:"numNodes"`
 	PrivateConnection *DatabaseClusterPrivateConnection `pulumi:"privateConnection"`
-	// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 	PrivateNetworkUuid *string `pulumi:"privateNetworkUuid"`
-	// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+	// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
 	ProjectId *string `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *DatabasesClusterQueryParams `pulumi:"queryParams"`
 	// The slug identifier for the region where the database cluster is located.
 	Region string         `pulumi:"region"`
 	Rules  []FirewallRule `pulumi:"rules"`
+	// The connection details for Schema Registry.
+	SchemaRegistryConnection *DatabaseClusterSchemaRegistryConnection `pulumi:"schemaRegistryConnection"`
 	// A string representing the semantic version of the database engine in use for the cluster.
 	SemanticVersion *string `pulumi:"semanticVersion"`
 	// The slug identifier representing the size of the nodes in the database cluster.
-	Size string `pulumi:"size"`
+	Size                     string                                   `pulumi:"size"`
+	StandbyConnection        *DatabaseClusterStandbyConnection        `pulumi:"standbyConnection"`
+	StandbyPrivateConnection *DatabaseClusterStandbyPrivateConnection `pulumi:"standbyPrivateConnection"`
 	// A string representing the current status of the database cluster.
 	Status *DatabaseClusterStatus `pulumi:"status"`
-	// An array of tags that have been applied to the database cluster.
-	Tags  []string       `pulumi:"tags"`
-	Users []DatabaseUser `pulumi:"users"`
+	// Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+	StorageAutoscale *DatabaseClusterStorageAutoscale `pulumi:"storageAutoscale"`
+	// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+	StorageSizeMib *int `pulumi:"storageSizeMib"`
+	// An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
+	Tags []string `pulumi:"tags"`
+	// The connection details for OpenSearch dashboard.
+	UiConnection *DatabaseClusterUiConnection `pulumi:"uiConnection"`
+	Users        []DatabaseUser               `pulumi:"users"`
 	// A string representing the version of the database engine in use for the cluster.
 	Version *string `pulumi:"version"`
 	// A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
@@ -159,38 +189,53 @@ type databasesClusterArgs struct {
 
 // The set of arguments for constructing a DatabasesCluster resource.
 type DatabasesClusterArgs struct {
+	// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+	Autoscale     DatabaseClusterAutoscalePtrInput
 	BackupRestore DatabaseBackupPtrInput
 	Connection    DatabaseClusterConnectionPtrInput
 	// A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
 	CreatedAt pulumi.StringPtrInput
 	// An array of strings containing the names of databases created in the database cluster.
-	DbNames pulumi.StringArrayInput
-	// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+	DbNames    pulumi.StringArrayInput
+	DoSettings DatabaseClusterDoSettingsPtrInput
+	// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
 	Engine            DatabaseClusterEngineInput
 	MaintenanceWindow DatabaseClusterMaintenanceWindowPtrInput
+	// Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+	MetricsEndpoints DatabaseServiceEndpointArrayInput
 	// A unique, human-readable name referring to a database cluster.
 	Name pulumi.StringInput
 	// The number of nodes in the database cluster.
 	NumNodes          pulumi.IntInput
 	PrivateConnection DatabaseClusterPrivateConnectionPtrInput
-	// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 	PrivateNetworkUuid pulumi.StringPtrInput
-	// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+	// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
 	ProjectId pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesClusterQueryParamsPtrInput
 	// The slug identifier for the region where the database cluster is located.
 	Region pulumi.StringInput
 	Rules  FirewallRuleArrayInput
+	// The connection details for Schema Registry.
+	SchemaRegistryConnection DatabaseClusterSchemaRegistryConnectionPtrInput
 	// A string representing the semantic version of the database engine in use for the cluster.
 	SemanticVersion pulumi.StringPtrInput
 	// The slug identifier representing the size of the nodes in the database cluster.
-	Size pulumi.StringInput
+	Size                     pulumi.StringInput
+	StandbyConnection        DatabaseClusterStandbyConnectionPtrInput
+	StandbyPrivateConnection DatabaseClusterStandbyPrivateConnectionPtrInput
 	// A string representing the current status of the database cluster.
 	Status DatabaseClusterStatusPtrInput
-	// An array of tags that have been applied to the database cluster.
-	Tags  pulumi.StringArrayInput
-	Users DatabaseUserArrayInput
+	// Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+	StorageAutoscale DatabaseClusterStorageAutoscalePtrInput
+	// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+	StorageSizeMib pulumi.IntPtrInput
+	// An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
+	Tags pulumi.StringArrayInput
+	// The connection details for OpenSearch dashboard.
+	UiConnection DatabaseClusterUiConnectionPtrInput
+	Users        DatabaseUserArrayInput
 	// A string representing the version of the database engine in use for the cluster.
 	Version pulumi.StringPtrInput
 	// A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.
@@ -236,6 +281,11 @@ func (o DatabasesClusterOutput) ToDatabasesClusterOutputWithContext(ctx context.
 	return o
 }
 
+// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+func (o DatabasesClusterOutput) Autoscale() DatabaseClusterAutoscalePtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterAutoscalePtrOutput { return v.Autoscale }).(DatabaseClusterAutoscalePtrOutput)
+}
+
 func (o DatabasesClusterOutput) BackupRestore() DatabaseBackupPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) DatabaseBackupPtrOutput { return v.BackupRestore }).(DatabaseBackupPtrOutput)
 }
@@ -249,8 +299,8 @@ func (o DatabasesClusterOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringPtrOutput { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-func (o DatabasesClusterOutput) Database() DatabaseClusterOutput {
-	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterOutput { return v.Database }).(DatabaseClusterOutput)
+func (o DatabasesClusterOutput) Database() DatabaseClusterReadOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterReadOutput { return v.Database }).(DatabaseClusterReadOutput)
 }
 
 // An array of strings containing the names of databases created in the database cluster.
@@ -258,13 +308,22 @@ func (o DatabasesClusterOutput) DbNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringArrayOutput { return v.DbNames }).(pulumi.StringArrayOutput)
 }
 
-// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+func (o DatabasesClusterOutput) DoSettings() DatabaseClusterDoSettingsPtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterDoSettingsPtrOutput { return v.DoSettings }).(DatabaseClusterDoSettingsPtrOutput)
+}
+
+// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
 func (o DatabasesClusterOutput) Engine() DatabaseClusterEnginePtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterEnginePtrOutput { return v.Engine }).(DatabaseClusterEnginePtrOutput)
 }
 
 func (o DatabasesClusterOutput) MaintenanceWindow() DatabaseClusterMaintenanceWindowPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterMaintenanceWindowPtrOutput { return v.MaintenanceWindow }).(DatabaseClusterMaintenanceWindowPtrOutput)
+}
+
+// Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+func (o DatabasesClusterOutput) MetricsEndpoints() DatabaseServiceEndpointArrayOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseServiceEndpointArrayOutput { return v.MetricsEndpoints }).(DatabaseServiceEndpointArrayOutput)
 }
 
 // A unique, human-readable name referring to a database cluster.
@@ -281,12 +340,12 @@ func (o DatabasesClusterOutput) PrivateConnection() DatabaseClusterPrivateConnec
 	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterPrivateConnectionPtrOutput { return v.PrivateConnection }).(DatabaseClusterPrivateConnectionPtrOutput)
 }
 
-// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 func (o DatabasesClusterOutput) PrivateNetworkUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringPtrOutput { return v.PrivateNetworkUuid }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.
 func (o DatabasesClusterOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringPtrOutput { return v.ProjectId }).(pulumi.StringPtrOutput)
 }
@@ -305,6 +364,13 @@ func (o DatabasesClusterOutput) Rules() FirewallRuleArrayOutput {
 	return o.ApplyT(func(v *DatabasesCluster) FirewallRuleArrayOutput { return v.Rules }).(FirewallRuleArrayOutput)
 }
 
+// The connection details for Schema Registry.
+func (o DatabasesClusterOutput) SchemaRegistryConnection() DatabaseClusterSchemaRegistryConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterSchemaRegistryConnectionPtrOutput {
+		return v.SchemaRegistryConnection
+	}).(DatabaseClusterSchemaRegistryConnectionPtrOutput)
+}
+
 // A string representing the semantic version of the database engine in use for the cluster.
 func (o DatabasesClusterOutput) SemanticVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringPtrOutput { return v.SemanticVersion }).(pulumi.StringPtrOutput)
@@ -315,14 +381,39 @@ func (o DatabasesClusterOutput) Size() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringPtrOutput { return v.Size }).(pulumi.StringPtrOutput)
 }
 
+func (o DatabasesClusterOutput) StandbyConnection() DatabaseClusterStandbyConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterStandbyConnectionPtrOutput { return v.StandbyConnection }).(DatabaseClusterStandbyConnectionPtrOutput)
+}
+
+func (o DatabasesClusterOutput) StandbyPrivateConnection() DatabaseClusterStandbyPrivateConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterStandbyPrivateConnectionPtrOutput {
+		return v.StandbyPrivateConnection
+	}).(DatabaseClusterStandbyPrivateConnectionPtrOutput)
+}
+
 // A string representing the current status of the database cluster.
 func (o DatabasesClusterOutput) Status() DatabaseClusterStatusPtrOutput {
 	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterStatusPtrOutput { return v.Status }).(DatabaseClusterStatusPtrOutput)
 }
 
-// An array of tags that have been applied to the database cluster.
+// Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+func (o DatabasesClusterOutput) StorageAutoscale() DatabaseClusterStorageAutoscalePtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterStorageAutoscalePtrOutput { return v.StorageAutoscale }).(DatabaseClusterStorageAutoscalePtrOutput)
+}
+
+// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+func (o DatabasesClusterOutput) StorageSizeMib() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) pulumi.IntPtrOutput { return v.StorageSizeMib }).(pulumi.IntPtrOutput)
+}
+
+// An array of tags (as strings) to apply to the database cluster. <br><br>Requires `tag:create` scope.
 func (o DatabasesClusterOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DatabasesCluster) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// The connection details for OpenSearch dashboard.
+func (o DatabasesClusterOutput) UiConnection() DatabaseClusterUiConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesCluster) DatabaseClusterUiConnectionPtrOutput { return v.UiConnection }).(DatabaseClusterUiConnectionPtrOutput)
 }
 
 func (o DatabasesClusterOutput) Users() DatabaseUserArrayOutput {

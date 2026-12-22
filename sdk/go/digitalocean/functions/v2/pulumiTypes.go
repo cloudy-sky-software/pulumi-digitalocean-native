@@ -13,6 +13,819 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type AccessKey struct {
+	// The date and time the key was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// When the key expires (null for non-expiring keys).
+	ExpiresAt *string `pulumi:"expiresAt"`
+	// The access key's unique identifier with prefix 'dof_v1_'.
+	Id *string `pulumi:"id"`
+	// The access key's name.
+	Name *string `pulumi:"name"`
+	// The date and time the key was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+type AccessKeyOutput struct{ *pulumi.OutputState }
+
+func (AccessKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AccessKey)(nil)).Elem()
+}
+
+func (o AccessKeyOutput) ToAccessKeyOutput() AccessKeyOutput {
+	return o
+}
+
+func (o AccessKeyOutput) ToAccessKeyOutputWithContext(ctx context.Context) AccessKeyOutput {
+	return o
+}
+
+// The date and time the key was created.
+func (o AccessKeyOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKey) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// When the key expires (null for non-expiring keys).
+func (o AccessKeyOutput) ExpiresAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKey) *string { return v.ExpiresAt }).(pulumi.StringPtrOutput)
+}
+
+// The access key's unique identifier with prefix 'dof_v1_'.
+func (o AccessKeyOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKey) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The access key's name.
+func (o AccessKeyOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKey) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The date and time the key was last updated.
+func (o AccessKeyOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKey) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type AccessKeyArrayOutput struct{ *pulumi.OutputState }
+
+func (AccessKeyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AccessKey)(nil)).Elem()
+}
+
+func (o AccessKeyArrayOutput) ToAccessKeyArrayOutput() AccessKeyArrayOutput {
+	return o
+}
+
+func (o AccessKeyArrayOutput) ToAccessKeyArrayOutputWithContext(ctx context.Context) AccessKeyArrayOutput {
+	return o
+}
+
+func (o AccessKeyArrayOutput) Index(i pulumi.IntInput) AccessKeyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AccessKey {
+		return vs[0].([]AccessKey)[vs[1].(int)]
+	}).(AccessKeyOutput)
+}
+
+type AccessKeyCreateResponse struct {
+	// The date and time the key was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// When the key expires (null for non-expiring keys).
+	ExpiresAt *string `pulumi:"expiresAt"`
+	// The access key's unique identifier with prefix 'dof_v1_'.
+	Id *string `pulumi:"id"`
+	// The access key's name.
+	Name *string `pulumi:"name"`
+	// The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and securely store it.
+	Secret *string `pulumi:"secret"`
+	// The date and time the key was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+type AccessKeyCreateResponseOutput struct{ *pulumi.OutputState }
+
+func (AccessKeyCreateResponseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AccessKeyCreateResponse)(nil)).Elem()
+}
+
+func (o AccessKeyCreateResponseOutput) ToAccessKeyCreateResponseOutput() AccessKeyCreateResponseOutput {
+	return o
+}
+
+func (o AccessKeyCreateResponseOutput) ToAccessKeyCreateResponseOutputWithContext(ctx context.Context) AccessKeyCreateResponseOutput {
+	return o
+}
+
+// The date and time the key was created.
+func (o AccessKeyCreateResponseOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKeyCreateResponse) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// When the key expires (null for non-expiring keys).
+func (o AccessKeyCreateResponseOutput) ExpiresAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKeyCreateResponse) *string { return v.ExpiresAt }).(pulumi.StringPtrOutput)
+}
+
+// The access key's unique identifier with prefix 'dof_v1_'.
+func (o AccessKeyCreateResponseOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKeyCreateResponse) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The access key's name.
+func (o AccessKeyCreateResponseOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKeyCreateResponse) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and securely store it.
+func (o AccessKeyCreateResponseOutput) Secret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKeyCreateResponse) *string { return v.Secret }).(pulumi.StringPtrOutput)
+}
+
+// The date and time the key was last updated.
+func (o AccessKeyCreateResponseOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AccessKeyCreateResponse) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type AccessKeyCreateResponsePtrOutput struct{ *pulumi.OutputState }
+
+func (AccessKeyCreateResponsePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AccessKeyCreateResponse)(nil)).Elem()
+}
+
+func (o AccessKeyCreateResponsePtrOutput) ToAccessKeyCreateResponsePtrOutput() AccessKeyCreateResponsePtrOutput {
+	return o
+}
+
+func (o AccessKeyCreateResponsePtrOutput) ToAccessKeyCreateResponsePtrOutputWithContext(ctx context.Context) AccessKeyCreateResponsePtrOutput {
+	return o
+}
+
+func (o AccessKeyCreateResponsePtrOutput) Elem() AccessKeyCreateResponseOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) AccessKeyCreateResponse {
+		if v != nil {
+			return *v
+		}
+		var ret AccessKeyCreateResponse
+		return ret
+	}).(AccessKeyCreateResponseOutput)
+}
+
+// The date and time the key was created.
+func (o AccessKeyCreateResponsePtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// When the key expires (null for non-expiring keys).
+func (o AccessKeyCreateResponsePtrOutput) ExpiresAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExpiresAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The access key's unique identifier with prefix 'dof_v1_'.
+func (o AccessKeyCreateResponsePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The access key's name.
+func (o AccessKeyCreateResponsePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and securely store it.
+func (o AccessKeyCreateResponsePtrOutput) Secret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Secret
+	}).(pulumi.StringPtrOutput)
+}
+
+// The date and time the key was last updated.
+func (o AccessKeyCreateResponsePtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AccessKeyCreateResponse) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// FunctionsAccessKeyCreateQueryParamsInput is an input type that accepts FunctionsAccessKeyCreateQueryParamsArgs and FunctionsAccessKeyCreateQueryParamsOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyCreateQueryParamsInput` via:
+//
+//	FunctionsAccessKeyCreateQueryParamsArgs{...}
+type FunctionsAccessKeyCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyCreateQueryParamsOutput() FunctionsAccessKeyCreateQueryParamsOutput
+	ToFunctionsAccessKeyCreateQueryParamsOutputWithContext(context.Context) FunctionsAccessKeyCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (FunctionsAccessKeyCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (i FunctionsAccessKeyCreateQueryParamsArgs) ToFunctionsAccessKeyCreateQueryParamsOutput() FunctionsAccessKeyCreateQueryParamsOutput {
+	return i.ToFunctionsAccessKeyCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyCreateQueryParamsArgs) ToFunctionsAccessKeyCreateQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyCreateQueryParamsOutput)
+}
+
+func (i FunctionsAccessKeyCreateQueryParamsArgs) ToFunctionsAccessKeyCreateQueryParamsPtrOutput() FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyCreateQueryParamsArgs) ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyCreateQueryParamsOutput).ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// FunctionsAccessKeyCreateQueryParamsPtrInput is an input type that accepts FunctionsAccessKeyCreateQueryParamsArgs, FunctionsAccessKeyCreateQueryParamsPtr and FunctionsAccessKeyCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyCreateQueryParamsPtrInput` via:
+//
+//	        FunctionsAccessKeyCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionsAccessKeyCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyCreateQueryParamsPtrOutput() FunctionsAccessKeyCreateQueryParamsPtrOutput
+	ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(context.Context) FunctionsAccessKeyCreateQueryParamsPtrOutput
+}
+
+type functionsAccessKeyCreateQueryParamsPtrType FunctionsAccessKeyCreateQueryParamsArgs
+
+func FunctionsAccessKeyCreateQueryParamsPtr(v *FunctionsAccessKeyCreateQueryParamsArgs) FunctionsAccessKeyCreateQueryParamsPtrInput {
+	return (*functionsAccessKeyCreateQueryParamsPtrType)(v)
+}
+
+func (*functionsAccessKeyCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (i *functionsAccessKeyCreateQueryParamsPtrType) ToFunctionsAccessKeyCreateQueryParamsPtrOutput() FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *functionsAccessKeyCreateQueryParamsPtrType) ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsOutput) ToFunctionsAccessKeyCreateQueryParamsOutput() FunctionsAccessKeyCreateQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsOutput) ToFunctionsAccessKeyCreateQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyCreateQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsOutput) ToFunctionsAccessKeyCreateQueryParamsPtrOutput() FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return o.ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsOutput) ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionsAccessKeyCreateQueryParams) *FunctionsAccessKeyCreateQueryParams {
+		return &v
+	}).(FunctionsAccessKeyCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FunctionsAccessKeyCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v FunctionsAccessKeyCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type FunctionsAccessKeyCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsPtrOutput) ToFunctionsAccessKeyCreateQueryParamsPtrOutput() FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsPtrOutput) ToFunctionsAccessKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyCreateQueryParamsPtrOutput) Elem() FunctionsAccessKeyCreateQueryParamsOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyCreateQueryParams) FunctionsAccessKeyCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionsAccessKeyCreateQueryParams
+		return ret
+	}).(FunctionsAccessKeyCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FunctionsAccessKeyCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// FunctionsAccessKeyDeleteQueryParamsInput is an input type that accepts FunctionsAccessKeyDeleteQueryParamsArgs and FunctionsAccessKeyDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyDeleteQueryParamsInput` via:
+//
+//	FunctionsAccessKeyDeleteQueryParamsArgs{...}
+type FunctionsAccessKeyDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyDeleteQueryParamsOutput() FunctionsAccessKeyDeleteQueryParamsOutput
+	ToFunctionsAccessKeyDeleteQueryParamsOutputWithContext(context.Context) FunctionsAccessKeyDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (FunctionsAccessKeyDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyDeleteQueryParams)(nil)).Elem()
+}
+
+func (i FunctionsAccessKeyDeleteQueryParamsArgs) ToFunctionsAccessKeyDeleteQueryParamsOutput() FunctionsAccessKeyDeleteQueryParamsOutput {
+	return i.ToFunctionsAccessKeyDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyDeleteQueryParamsArgs) ToFunctionsAccessKeyDeleteQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyDeleteQueryParamsOutput)
+}
+
+func (i FunctionsAccessKeyDeleteQueryParamsArgs) ToFunctionsAccessKeyDeleteQueryParamsPtrOutput() FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyDeleteQueryParamsArgs) ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyDeleteQueryParamsOutput).ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// FunctionsAccessKeyDeleteQueryParamsPtrInput is an input type that accepts FunctionsAccessKeyDeleteQueryParamsArgs, FunctionsAccessKeyDeleteQueryParamsPtr and FunctionsAccessKeyDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyDeleteQueryParamsPtrInput` via:
+//
+//	        FunctionsAccessKeyDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionsAccessKeyDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyDeleteQueryParamsPtrOutput() FunctionsAccessKeyDeleteQueryParamsPtrOutput
+	ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(context.Context) FunctionsAccessKeyDeleteQueryParamsPtrOutput
+}
+
+type functionsAccessKeyDeleteQueryParamsPtrType FunctionsAccessKeyDeleteQueryParamsArgs
+
+func FunctionsAccessKeyDeleteQueryParamsPtr(v *FunctionsAccessKeyDeleteQueryParamsArgs) FunctionsAccessKeyDeleteQueryParamsPtrInput {
+	return (*functionsAccessKeyDeleteQueryParamsPtrType)(v)
+}
+
+func (*functionsAccessKeyDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *functionsAccessKeyDeleteQueryParamsPtrType) ToFunctionsAccessKeyDeleteQueryParamsPtrOutput() FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *functionsAccessKeyDeleteQueryParamsPtrType) ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyDeleteQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsOutput) ToFunctionsAccessKeyDeleteQueryParamsOutput() FunctionsAccessKeyDeleteQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsOutput) ToFunctionsAccessKeyDeleteQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyDeleteQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsOutput) ToFunctionsAccessKeyDeleteQueryParamsPtrOutput() FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return o.ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsOutput) ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionsAccessKeyDeleteQueryParams) *FunctionsAccessKeyDeleteQueryParams {
+		return &v
+	}).(FunctionsAccessKeyDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FunctionsAccessKeyDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v FunctionsAccessKeyDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type FunctionsAccessKeyDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyDeleteQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsPtrOutput) ToFunctionsAccessKeyDeleteQueryParamsPtrOutput() FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsPtrOutput) ToFunctionsAccessKeyDeleteQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyDeleteQueryParamsPtrOutput) Elem() FunctionsAccessKeyDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyDeleteQueryParams) FunctionsAccessKeyDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionsAccessKeyDeleteQueryParams
+		return ret
+	}).(FunctionsAccessKeyDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FunctionsAccessKeyDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// FunctionsAccessKeyPutQueryParamsInput is an input type that accepts FunctionsAccessKeyPutQueryParamsArgs and FunctionsAccessKeyPutQueryParamsOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyPutQueryParamsInput` via:
+//
+//	FunctionsAccessKeyPutQueryParamsArgs{...}
+type FunctionsAccessKeyPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyPutQueryParamsOutput() FunctionsAccessKeyPutQueryParamsOutput
+	ToFunctionsAccessKeyPutQueryParamsOutputWithContext(context.Context) FunctionsAccessKeyPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (FunctionsAccessKeyPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i FunctionsAccessKeyPutQueryParamsArgs) ToFunctionsAccessKeyPutQueryParamsOutput() FunctionsAccessKeyPutQueryParamsOutput {
+	return i.ToFunctionsAccessKeyPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyPutQueryParamsArgs) ToFunctionsAccessKeyPutQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyPutQueryParamsOutput)
+}
+
+func (i FunctionsAccessKeyPutQueryParamsArgs) ToFunctionsAccessKeyPutQueryParamsPtrOutput() FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyPutQueryParamsArgs) ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyPutQueryParamsOutput).ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// FunctionsAccessKeyPutQueryParamsPtrInput is an input type that accepts FunctionsAccessKeyPutQueryParamsArgs, FunctionsAccessKeyPutQueryParamsPtr and FunctionsAccessKeyPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyPutQueryParamsPtrInput` via:
+//
+//	        FunctionsAccessKeyPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionsAccessKeyPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyPutQueryParamsPtrOutput() FunctionsAccessKeyPutQueryParamsPtrOutput
+	ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(context.Context) FunctionsAccessKeyPutQueryParamsPtrOutput
+}
+
+type functionsAccessKeyPutQueryParamsPtrType FunctionsAccessKeyPutQueryParamsArgs
+
+func FunctionsAccessKeyPutQueryParamsPtr(v *FunctionsAccessKeyPutQueryParamsArgs) FunctionsAccessKeyPutQueryParamsPtrInput {
+	return (*functionsAccessKeyPutQueryParamsPtrType)(v)
+}
+
+func (*functionsAccessKeyPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i *functionsAccessKeyPutQueryParamsPtrType) ToFunctionsAccessKeyPutQueryParamsPtrOutput() FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *functionsAccessKeyPutQueryParamsPtrType) ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type FunctionsAccessKeyPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyPutQueryParamsOutput) ToFunctionsAccessKeyPutQueryParamsOutput() FunctionsAccessKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyPutQueryParamsOutput) ToFunctionsAccessKeyPutQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyPutQueryParamsOutput) ToFunctionsAccessKeyPutQueryParamsPtrOutput() FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return o.ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionsAccessKeyPutQueryParamsOutput) ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionsAccessKeyPutQueryParams) *FunctionsAccessKeyPutQueryParams {
+		return &v
+	}).(FunctionsAccessKeyPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FunctionsAccessKeyPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v FunctionsAccessKeyPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type FunctionsAccessKeyPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyPutQueryParamsPtrOutput) ToFunctionsAccessKeyPutQueryParamsPtrOutput() FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyPutQueryParamsPtrOutput) ToFunctionsAccessKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyPutQueryParamsPtrOutput) Elem() FunctionsAccessKeyPutQueryParamsOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyPutQueryParams) FunctionsAccessKeyPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionsAccessKeyPutQueryParams
+		return ret
+	}).(FunctionsAccessKeyPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o FunctionsAccessKeyPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type FunctionsAccessKeyQueryParams struct {
+	// Query params for the create operation.
+	Create *FunctionsAccessKeyCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *FunctionsAccessKeyDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *FunctionsAccessKeyPutQueryParams `pulumi:"put"`
+}
+
+// FunctionsAccessKeyQueryParamsInput is an input type that accepts FunctionsAccessKeyQueryParamsArgs and FunctionsAccessKeyQueryParamsOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyQueryParamsInput` via:
+//
+//	FunctionsAccessKeyQueryParamsArgs{...}
+type FunctionsAccessKeyQueryParamsInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyQueryParamsOutput() FunctionsAccessKeyQueryParamsOutput
+	ToFunctionsAccessKeyQueryParamsOutputWithContext(context.Context) FunctionsAccessKeyQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type FunctionsAccessKeyQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create FunctionsAccessKeyCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete FunctionsAccessKeyDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put FunctionsAccessKeyPutQueryParamsPtrInput `pulumi:"put"`
+}
+
+func (FunctionsAccessKeyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (i FunctionsAccessKeyQueryParamsArgs) ToFunctionsAccessKeyQueryParamsOutput() FunctionsAccessKeyQueryParamsOutput {
+	return i.ToFunctionsAccessKeyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyQueryParamsArgs) ToFunctionsAccessKeyQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyQueryParamsOutput)
+}
+
+func (i FunctionsAccessKeyQueryParamsArgs) ToFunctionsAccessKeyQueryParamsPtrOutput() FunctionsAccessKeyQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i FunctionsAccessKeyQueryParamsArgs) ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyQueryParamsOutput).ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// FunctionsAccessKeyQueryParamsPtrInput is an input type that accepts FunctionsAccessKeyQueryParamsArgs, FunctionsAccessKeyQueryParamsPtr and FunctionsAccessKeyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `FunctionsAccessKeyQueryParamsPtrInput` via:
+//
+//	        FunctionsAccessKeyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type FunctionsAccessKeyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToFunctionsAccessKeyQueryParamsPtrOutput() FunctionsAccessKeyQueryParamsPtrOutput
+	ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Context) FunctionsAccessKeyQueryParamsPtrOutput
+}
+
+type functionsAccessKeyQueryParamsPtrType FunctionsAccessKeyQueryParamsArgs
+
+func FunctionsAccessKeyQueryParamsPtr(v *FunctionsAccessKeyQueryParamsArgs) FunctionsAccessKeyQueryParamsPtrInput {
+	return (*functionsAccessKeyQueryParamsPtrType)(v)
+}
+
+func (*functionsAccessKeyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (i *functionsAccessKeyQueryParamsPtrType) ToFunctionsAccessKeyQueryParamsPtrOutput() FunctionsAccessKeyQueryParamsPtrOutput {
+	return i.ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *functionsAccessKeyQueryParamsPtrType) ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FunctionsAccessKeyQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type FunctionsAccessKeyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyQueryParamsOutput) ToFunctionsAccessKeyQueryParamsOutput() FunctionsAccessKeyQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyQueryParamsOutput) ToFunctionsAccessKeyQueryParamsOutputWithContext(ctx context.Context) FunctionsAccessKeyQueryParamsOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyQueryParamsOutput) ToFunctionsAccessKeyQueryParamsPtrOutput() FunctionsAccessKeyQueryParamsPtrOutput {
+	return o.ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o FunctionsAccessKeyQueryParamsOutput) ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FunctionsAccessKeyQueryParams) *FunctionsAccessKeyQueryParams {
+		return &v
+	}).(FunctionsAccessKeyQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o FunctionsAccessKeyQueryParamsOutput) Create() FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v FunctionsAccessKeyQueryParams) *FunctionsAccessKeyCreateQueryParams { return v.Create }).(FunctionsAccessKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o FunctionsAccessKeyQueryParamsOutput) Delete() FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v FunctionsAccessKeyQueryParams) *FunctionsAccessKeyDeleteQueryParams { return v.Delete }).(FunctionsAccessKeyDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o FunctionsAccessKeyQueryParamsOutput) Put() FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v FunctionsAccessKeyQueryParams) *FunctionsAccessKeyPutQueryParams { return v.Put }).(FunctionsAccessKeyPutQueryParamsPtrOutput)
+}
+
+type FunctionsAccessKeyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (FunctionsAccessKeyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (o FunctionsAccessKeyQueryParamsPtrOutput) ToFunctionsAccessKeyQueryParamsPtrOutput() FunctionsAccessKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyQueryParamsPtrOutput) ToFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) FunctionsAccessKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o FunctionsAccessKeyQueryParamsPtrOutput) Elem() FunctionsAccessKeyQueryParamsOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyQueryParams) FunctionsAccessKeyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret FunctionsAccessKeyQueryParams
+		return ret
+	}).(FunctionsAccessKeyQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o FunctionsAccessKeyQueryParamsPtrOutput) Create() FunctionsAccessKeyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyQueryParams) *FunctionsAccessKeyCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(FunctionsAccessKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o FunctionsAccessKeyQueryParamsPtrOutput) Delete() FunctionsAccessKeyDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyQueryParams) *FunctionsAccessKeyDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(FunctionsAccessKeyDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o FunctionsAccessKeyQueryParamsPtrOutput) Put() FunctionsAccessKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *FunctionsAccessKeyQueryParams) *FunctionsAccessKeyPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(FunctionsAccessKeyPutQueryParamsPtrOutput)
+}
+
 // Query params for the API request.
 type FunctionsNamespaceCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -1656,6 +2469,152 @@ func (o GetFunctionsTriggerQueryParamsPtrOutput) AdditionalParams() pulumi.Strin
 	}).(pulumi.StringMapOutput)
 }
 
+type ListFunctionsAccessKeyProperties struct {
+	AccessKeys []AccessKey `pulumi:"accessKeys"`
+	// Total number of access keys
+	Count *int `pulumi:"count"`
+}
+
+// Query params for the API request.
+type ListFunctionsAccessKeyQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ListFunctionsAccessKeyQueryParamsInput is an input type that accepts ListFunctionsAccessKeyQueryParamsArgs and ListFunctionsAccessKeyQueryParamsOutput values.
+// You can construct a concrete instance of `ListFunctionsAccessKeyQueryParamsInput` via:
+//
+//	ListFunctionsAccessKeyQueryParamsArgs{...}
+type ListFunctionsAccessKeyQueryParamsInput interface {
+	pulumi.Input
+
+	ToListFunctionsAccessKeyQueryParamsOutput() ListFunctionsAccessKeyQueryParamsOutput
+	ToListFunctionsAccessKeyQueryParamsOutputWithContext(context.Context) ListFunctionsAccessKeyQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListFunctionsAccessKeyQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ListFunctionsAccessKeyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListFunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (i ListFunctionsAccessKeyQueryParamsArgs) ToListFunctionsAccessKeyQueryParamsOutput() ListFunctionsAccessKeyQueryParamsOutput {
+	return i.ToListFunctionsAccessKeyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListFunctionsAccessKeyQueryParamsArgs) ToListFunctionsAccessKeyQueryParamsOutputWithContext(ctx context.Context) ListFunctionsAccessKeyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListFunctionsAccessKeyQueryParamsOutput)
+}
+
+func (i ListFunctionsAccessKeyQueryParamsArgs) ToListFunctionsAccessKeyQueryParamsPtrOutput() ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return i.ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListFunctionsAccessKeyQueryParamsArgs) ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListFunctionsAccessKeyQueryParamsOutput).ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListFunctionsAccessKeyQueryParamsPtrInput is an input type that accepts ListFunctionsAccessKeyQueryParamsArgs, ListFunctionsAccessKeyQueryParamsPtr and ListFunctionsAccessKeyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListFunctionsAccessKeyQueryParamsPtrInput` via:
+//
+//	        ListFunctionsAccessKeyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListFunctionsAccessKeyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListFunctionsAccessKeyQueryParamsPtrOutput() ListFunctionsAccessKeyQueryParamsPtrOutput
+	ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Context) ListFunctionsAccessKeyQueryParamsPtrOutput
+}
+
+type listFunctionsAccessKeyQueryParamsPtrType ListFunctionsAccessKeyQueryParamsArgs
+
+func ListFunctionsAccessKeyQueryParamsPtr(v *ListFunctionsAccessKeyQueryParamsArgs) ListFunctionsAccessKeyQueryParamsPtrInput {
+	return (*listFunctionsAccessKeyQueryParamsPtrType)(v)
+}
+
+func (*listFunctionsAccessKeyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListFunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (i *listFunctionsAccessKeyQueryParamsPtrType) ToListFunctionsAccessKeyQueryParamsPtrOutput() ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return i.ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listFunctionsAccessKeyQueryParamsPtrType) ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListFunctionsAccessKeyQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListFunctionsAccessKeyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListFunctionsAccessKeyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListFunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (o ListFunctionsAccessKeyQueryParamsOutput) ToListFunctionsAccessKeyQueryParamsOutput() ListFunctionsAccessKeyQueryParamsOutput {
+	return o
+}
+
+func (o ListFunctionsAccessKeyQueryParamsOutput) ToListFunctionsAccessKeyQueryParamsOutputWithContext(ctx context.Context) ListFunctionsAccessKeyQueryParamsOutput {
+	return o
+}
+
+func (o ListFunctionsAccessKeyQueryParamsOutput) ToListFunctionsAccessKeyQueryParamsPtrOutput() ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return o.ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListFunctionsAccessKeyQueryParamsOutput) ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListFunctionsAccessKeyQueryParams) *ListFunctionsAccessKeyQueryParams {
+		return &v
+	}).(ListFunctionsAccessKeyQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListFunctionsAccessKeyQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListFunctionsAccessKeyQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ListFunctionsAccessKeyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListFunctionsAccessKeyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListFunctionsAccessKeyQueryParams)(nil)).Elem()
+}
+
+func (o ListFunctionsAccessKeyQueryParamsPtrOutput) ToListFunctionsAccessKeyQueryParamsPtrOutput() ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListFunctionsAccessKeyQueryParamsPtrOutput) ToListFunctionsAccessKeyQueryParamsPtrOutputWithContext(ctx context.Context) ListFunctionsAccessKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListFunctionsAccessKeyQueryParamsPtrOutput) Elem() ListFunctionsAccessKeyQueryParamsOutput {
+	return o.ApplyT(func(v *ListFunctionsAccessKeyQueryParams) ListFunctionsAccessKeyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListFunctionsAccessKeyQueryParams
+		return ret
+	}).(ListFunctionsAccessKeyQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListFunctionsAccessKeyQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListFunctionsAccessKeyQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 type ListFunctionsNamespacesItems struct {
 	Namespaces []NamespaceInfo `pulumi:"namespaces"`
 }
@@ -2675,6 +3634,14 @@ func (o TriggerInfoScheduledRunsPropertiesPtrOutput) NextRunAt() pulumi.StringPt
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyCreateQueryParamsInput)(nil)).Elem(), FunctionsAccessKeyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyCreateQueryParamsPtrInput)(nil)).Elem(), FunctionsAccessKeyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyDeleteQueryParamsInput)(nil)).Elem(), FunctionsAccessKeyDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyDeleteQueryParamsPtrInput)(nil)).Elem(), FunctionsAccessKeyDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyPutQueryParamsInput)(nil)).Elem(), FunctionsAccessKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyPutQueryParamsPtrInput)(nil)).Elem(), FunctionsAccessKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyQueryParamsInput)(nil)).Elem(), FunctionsAccessKeyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsAccessKeyQueryParamsPtrInput)(nil)).Elem(), FunctionsAccessKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsNamespaceCreateQueryParamsInput)(nil)).Elem(), FunctionsNamespaceCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsNamespaceCreateQueryParamsPtrInput)(nil)).Elem(), FunctionsNamespaceCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionsNamespaceDeleteQueryParamsInput)(nil)).Elem(), FunctionsNamespaceDeleteQueryParamsArgs{})
@@ -2697,6 +3664,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionsNamespaceQueryParamsPtrInput)(nil)).Elem(), GetFunctionsNamespaceQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionsTriggerQueryParamsInput)(nil)).Elem(), GetFunctionsTriggerQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionsTriggerQueryParamsPtrInput)(nil)).Elem(), GetFunctionsTriggerQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListFunctionsAccessKeyQueryParamsInput)(nil)).Elem(), ListFunctionsAccessKeyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListFunctionsAccessKeyQueryParamsPtrInput)(nil)).Elem(), ListFunctionsAccessKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListFunctionsNamespacesQueryParamsInput)(nil)).Elem(), ListFunctionsNamespacesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListFunctionsNamespacesQueryParamsPtrInput)(nil)).Elem(), ListFunctionsNamespacesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListFunctionsTriggersQueryParamsInput)(nil)).Elem(), ListFunctionsTriggersQueryParamsArgs{})
@@ -2704,6 +3673,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledDetailsInput)(nil)).Elem(), ScheduledDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledDetailsBodyPropertiesInput)(nil)).Elem(), ScheduledDetailsBodyPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledDetailsBodyPropertiesPtrInput)(nil)).Elem(), ScheduledDetailsBodyPropertiesArgs{})
+	pulumi.RegisterOutputType(AccessKeyOutput{})
+	pulumi.RegisterOutputType(AccessKeyArrayOutput{})
+	pulumi.RegisterOutputType(AccessKeyCreateResponseOutput{})
+	pulumi.RegisterOutputType(AccessKeyCreateResponsePtrOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyPutQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyQueryParamsOutput{})
+	pulumi.RegisterOutputType(FunctionsAccessKeyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(FunctionsNamespaceCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(FunctionsNamespaceCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(FunctionsNamespaceDeleteQueryParamsOutput{})
@@ -2726,6 +3707,8 @@ func init() {
 	pulumi.RegisterOutputType(GetFunctionsNamespaceQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetFunctionsTriggerQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetFunctionsTriggerQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListFunctionsAccessKeyQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListFunctionsAccessKeyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListFunctionsNamespacesQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListFunctionsNamespacesQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListFunctionsTriggersQueryParamsOutput{})

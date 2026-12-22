@@ -49,7 +49,11 @@ export class TagsAssignResource extends pulumi.CustomResource {
      */
     declare public readonly queryParams: pulumi.Output<outputs.tags.v2.TagsAssignResourceQueryParams | undefined>;
     /**
-     * An array of objects containing resource_id and resource_type  attributes.
+     * An array of objects containing resource_id and resource_type
+     * attributes.
+     *
+     * This response will only include resources that you are authorized to see.
+     * For example, to see Droplets, include the `droplet:read` scope.
      */
     declare public readonly resources: pulumi.Output<outputs.tags.v2.ResourcesItemProperties[]>;
 
@@ -88,7 +92,11 @@ export interface TagsAssignResourceArgs {
      */
     queryParams?: pulumi.Input<inputs.tags.v2.TagsAssignResourceQueryParamsArgs | undefined>;
     /**
-     * An array of objects containing resource_id and resource_type  attributes.
+     * An array of objects containing resource_id and resource_type
+     * attributes.
+     *
+     * This response will only include resources that you are authorized to see.
+     * For example, to see Droplets, include the `droplet:read` scope.
      */
     resources: pulumi.Input<pulumi.Input<inputs.tags.v2.ResourcesItemPropertiesArgs>[]>;
     /**

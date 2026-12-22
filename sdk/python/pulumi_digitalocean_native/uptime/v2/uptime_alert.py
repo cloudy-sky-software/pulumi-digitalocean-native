@@ -304,7 +304,7 @@ class UptimeAlert(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def period(self) -> pulumi.Output[Optional['AlertUpdatablePeriod']]:
+    def period(self) -> pulumi.Output['AlertUpdatablePeriod']:
         """
         Period of time the threshold must be exceeded to trigger the alert.
         """

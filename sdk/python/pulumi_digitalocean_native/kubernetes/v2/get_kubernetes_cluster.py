@@ -33,7 +33,7 @@ class GetKubernetesClusterResult:
 
     @_builtins.property
     @pulumi.getter(name="kubernetesCluster")
-    def kubernetes_cluster(self) -> Optional['outputs.Cluster']:
+    def kubernetes_cluster(self) -> Optional['outputs.ClusterRead']:
         return pulumi.get(self, "kubernetes_cluster")
 
 

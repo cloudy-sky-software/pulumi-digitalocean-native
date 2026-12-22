@@ -67,10 +67,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [OutputType]
     public sealed class ListDatabasesReplicasResult
     {
-        public readonly ImmutableArray<Outputs.DatabaseReplica> Replicas;
+        public readonly ImmutableArray<Outputs.DatabaseReplicaRead> Replicas;
 
         [OutputConstructor]
-        private ListDatabasesReplicasResult(ImmutableArray<Outputs.DatabaseReplica> replicas)
+        private ListDatabasesReplicasResult(ImmutableArray<Outputs.DatabaseReplicaRead> replicas)
         {
             Replicas = replicas;
         }

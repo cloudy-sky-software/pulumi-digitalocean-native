@@ -21,7 +21,7 @@ __all__ = ['LoadBalancersDropletArgs', 'LoadBalancersDroplet']
 @pulumi.input_type
 class LoadBalancersDropletArgs:
     def __init__(__self__, *,
-                 droplet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]],
+                 droplet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  lb_id: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional['LoadBalancersDropletQueryParamsArgs']] = None):
         """
@@ -31,7 +31,8 @@ class LoadBalancersDropletArgs:
         :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
         :param pulumi.Input['LoadBalancersDropletQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         """
-        pulumi.set(__self__, "droplet_ids", droplet_ids)
+        if droplet_ids is not None:
+            pulumi.set(__self__, "droplet_ids", droplet_ids)
         if lb_id is not None:
             pulumi.set(__self__, "lb_id", lb_id)
         if query_params is not None:
@@ -39,14 +40,14 @@ class LoadBalancersDropletArgs:
 
     @_builtins.property
     @pulumi.getter(name="dropletIds")
-    def droplet_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
+    def droplet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         An array containing the IDs of the Droplets assigned to the load balancer.
         """
         return pulumi.get(self, "droplet_ids")
 
     @droplet_ids.setter
-    def droplet_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]):
+    def droplet_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "droplet_ids", value)
 
     @_builtins.property
@@ -97,7 +98,7 @@ class LoadBalancersDroplet(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: LoadBalancersDropletArgs,
+                 args: Optional[LoadBalancersDropletArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Create a LoadBalancersDroplet resource with the given unique name, props, and options.
@@ -129,8 +130,6 @@ class LoadBalancersDroplet(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = LoadBalancersDropletArgs.__new__(LoadBalancersDropletArgs)
 
-            if droplet_ids is None and not opts.urn:
-                raise TypeError("Missing required property 'droplet_ids'")
             __props__.__dict__["droplet_ids"] = droplet_ids
             __props__.__dict__["lb_id"] = lb_id
             __props__.__dict__["query_params"] = query_params
@@ -168,7 +167,7 @@ class LoadBalancersDroplet(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="dropletIds")
-    def droplet_ids(self) -> pulumi.Output[Sequence[_builtins.int]]:
+    def droplet_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.int]]]:
         """
         An array containing the IDs of the Droplets assigned to the load balancer.
         """

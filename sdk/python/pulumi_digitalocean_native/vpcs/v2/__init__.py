@@ -6,9 +6,19 @@ import builtins as _builtins
 from ... import _utilities
 import typing
 # Export this package's modules as members:
+from ._enums import *
 from .get_vpc import *
+from .get_vpc_subnet import *
+from .list_vpc_routes import *
+from .list_vpc_subnet_routes import *
+from .list_vpc_subnets import *
+from .list_vpc_subnets_members import *
 from .list_vpcs import *
 from .list_vpcs_members import *
+from .list_vpcs_peerings import *
 from .vpc import *
+from .vpc_subnet import *
+from .vpc_subnet_route import *
+from .vpcs_peering import *
 from ._inputs import *
 from . import outputs

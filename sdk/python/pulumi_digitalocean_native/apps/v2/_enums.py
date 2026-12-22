@@ -12,24 +12,40 @@ __all__ = [
     'AppAlertSpecOperator',
     'AppAlertSpecRule',
     'AppAlertSpecWindow',
+    'AppComponentHealthState',
     'AppComponentInstanceBaseInstanceSizeSlug',
     'AppDatabaseSpecEngine',
     'AppDomainSpecMinimumTlsVersion',
     'AppDomainSpecType',
+    'AppEgressSpecType',
+    'AppEventAutoscalingPropertiesPhase',
+    'AppEventType',
+    'AppInstanceComponentType',
+    'AppJobInvocationPhase',
+    'AppJobInvocationTriggerPropertiesType',
     'AppJobSpecPropertiesKind',
     'AppRollbackValidationConditionCode',
+    'AppServiceSpecPropertiesProtocol',
     'AppSpecRegion',
     'AppVariableDefinitionScope',
     'AppVariableDefinitionType',
+    'AppsDedicatedEgressIpStatus',
     'AppsDeploymentPhase',
     'AppsDeploymentProgressStepStatus',
     'AppsDomainPhase',
     'AppsImageSourceSpecRegistryType',
     'AppsInstanceSizeCpuType',
+    'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug',
+    'GetAppsEventLogQueryParamsType',
+    'GetAppsJobInvocationLogQueryParamsType',
     'GetAppsLogQueryParamsType',
     'GetAppsLogsActiveDeploymentAggregateQueryParamsType',
     'GetAppsLogsActiveDeploymentQueryParamsType',
     'GetAppsLogsAggregateQueryParamsType',
+    'ListAppsDeploymentsQueryParamsDeploymentTypesItem',
+    'ListAppsEventsQueryParamsEventTypesItem',
+    'Phase',
+    'TriggerPropertiesType',
 ]
 
 
@@ -68,12 +84,16 @@ class AppAlertSpecRule(_builtins.str, Enum):
     DEPLOYMENT_LIVE = "DEPLOYMENT_LIVE"
     DOMAIN_FAILED = "DOMAIN_FAILED"
     DOMAIN_LIVE = "DOMAIN_LIVE"
+    AUTOSCALE_FAILED = "AUTOSCALE_FAILED"
+    AUTOSCALE_SUCCEEDED = "AUTOSCALE_SUCCEEDED"
     FUNCTIONS_ACTIVATION_COUNT = "FUNCTIONS_ACTIVATION_COUNT"
     FUNCTIONS_AVERAGE_DURATION_MS = "FUNCTIONS_AVERAGE_DURATION_MS"
     FUNCTIONS_ERROR_RATE_PER_MINUTE = "FUNCTIONS_ERROR_RATE_PER_MINUTE"
     FUNCTIONS_AVERAGE_WAIT_TIME_MS = "FUNCTIONS_AVERAGE_WAIT_TIME_MS"
     FUNCTIONS_ERROR_COUNT = "FUNCTIONS_ERROR_COUNT"
     FUNCTIONS_GB_RATE_PER_SECOND = "FUNCTIONS_GB_RATE_PER_SECOND"
+    REQUESTS_PER_SECOND = "REQUESTS_PER_SECOND"
+    REQUEST_DURATION_P95_MS = "REQUEST_DURATION_P95_MS"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:AppAlertSpecWindow")
@@ -85,21 +105,29 @@ class AppAlertSpecWindow(_builtins.str, Enum):
     ONE_HOUR = "ONE_HOUR"
 
 
+@pulumi.type_token("digitalocean-native:apps/v2:AppComponentHealthState")
+class AppComponentHealthState(_builtins.str, Enum):
+    UNKNOWN = "UNKNOWN"
+    HEALTHY = "HEALTHY"
+    UNHEALTHY = "UNHEALTHY"
+
+
 @pulumi.type_token("digitalocean-native:apps/v2:AppComponentInstanceBaseInstanceSizeSlug")
 class AppComponentInstanceBaseInstanceSizeSlug(_builtins.str, Enum):
-    """
-    The instance size to use for this component. Default: `basic-xxs`
-    """
-    BASIC_XXS = "basic-xxs"
-    BASIC_XS = "basic-xs"
-    BASIC_S = "basic-s"
-    BASIC_M = "basic-m"
-    PROFESSIONAL_XS = "professional-xs"
-    PROFESSIONAL_S = "professional-s"
-    PROFESSIONAL_M = "professional-m"
-    PROFESSIONAL1L = "professional-1l"
-    PROFESSIONAL_L = "professional-l"
-    PROFESSIONAL_XL = "professional-xl"
+    APPS_S1VCPU05GB = "apps-s-1vcpu-0.5gb"
+    APPS_S1VCPU1GB_FIXED = "apps-s-1vcpu-1gb-fixed"
+    APPS_S1VCPU1GB = "apps-s-1vcpu-1gb"
+    APPS_S1VCPU2GB = "apps-s-1vcpu-2gb"
+    APPS_S2VCPU4GB = "apps-s-2vcpu-4gb"
+    APPS_D1VCPU05GB = "apps-d-1vcpu-0.5gb"
+    APPS_D1VCPU1GB = "apps-d-1vcpu-1gb"
+    APPS_D1VCPU2GB = "apps-d-1vcpu-2gb"
+    APPS_D1VCPU4GB = "apps-d-1vcpu-4gb"
+    APPS_D2VCPU4GB = "apps-d-2vcpu-4gb"
+    APPS_D2VCPU8GB = "apps-d-2vcpu-8gb"
+    APPS_D4VCPU8GB = "apps-d-4vcpu-8gb"
+    APPS_D4VCPU16GB = "apps-d-4vcpu-16gb"
+    APPS_D8VCPU32GB = "apps-d-8vcpu-32gb"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:AppDatabaseSpecEngine")
@@ -107,12 +135,20 @@ class AppDatabaseSpecEngine(_builtins.str, Enum):
     """
     - MYSQL: MySQL
     - PG: PostgreSQL
-    - REDIS: Redis
+    - REDIS: Caching
+    - MONGODB: MongoDB
+    - KAFKA: Kafka
+    - OPENSEARCH: OpenSearch
+    - VALKEY: ValKey
     """
     UNSET = "UNSET"
     MYSQL = "MYSQL"
     PG = "PG"
     REDIS = "REDIS"
+    MONGODB = "MONGODB"
+    KAFKA = "KAFKA"
+    OPENSEARCH = "OPENSEARCH"
+    VALKEY = "VALKEY"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:AppDomainSpecMinimumTlsVersion")
@@ -135,6 +171,69 @@ class AppDomainSpecType(_builtins.str, Enum):
     DEFAULT = "DEFAULT"
     PRIMARY = "PRIMARY"
     ALIAS = "ALIAS"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppEgressSpecType")
+class AppEgressSpecType(_builtins.str, Enum):
+    AUTOASSIGN = "AUTOASSIGN"
+    DEDICATED_IP = "DEDICATED_IP"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppEventAutoscalingPropertiesPhase")
+class AppEventAutoscalingPropertiesPhase(_builtins.str, Enum):
+    """
+    The current phase of the autoscaling event
+    """
+    UNKNOWN = "UNKNOWN"
+    PENDING = "PENDING"
+    IN_PROGRESS = "IN_PROGRESS"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELED = "CANCELED"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppEventType")
+class AppEventType(_builtins.str, Enum):
+    """
+    The type of event
+    """
+    UNKNOWN = "UNKNOWN"
+    DEPLOYMENT = "DEPLOYMENT"
+    AUTOSCALING = "AUTOSCALING"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppInstanceComponentType")
+class AppInstanceComponentType(_builtins.str, Enum):
+    """
+    Supported compute component by DigitalOcean App Platform.
+    """
+    SERVICE = "SERVICE"
+    WORKER = "WORKER"
+    JOB = "JOB"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppJobInvocationPhase")
+class AppJobInvocationPhase(_builtins.str, Enum):
+    """
+    The phase of the job invocation
+    """
+    UNKNOWN = "UNKNOWN"
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELED = "CANCELED"
+    SKIPPED = "SKIPPED"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppJobInvocationTriggerPropertiesType")
+class AppJobInvocationTriggerPropertiesType(_builtins.str, Enum):
+    """
+    The type of trigger that initiated the job invocation.
+    """
+    MANUAL = "MANUAL"
+    SCHEDULE = "SCHEDULE"
+    UNKNOWN = "UNKNOWN"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:AppJobSpecPropertiesKind")
@@ -178,19 +277,32 @@ class AppRollbackValidationConditionCode(_builtins.str, Enum):
     IMAGE_SOURCE_MISSING_DIGEST = "image_source_missing_digest"
 
 
+@pulumi.type_token("digitalocean-native:apps/v2:AppServiceSpecPropertiesProtocol")
+class AppServiceSpecPropertiesProtocol(_builtins.str, Enum):
+    """
+    The protocol which the service uses to serve traffic on the http_port.
+
+    - `HTTP`: The app is serving the HTTP protocol. Default.
+    - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+    """
+    HTTP = "HTTP"
+    HTTP2 = "HTTP2"
+
+
 @pulumi.type_token("digitalocean-native:apps/v2:AppSpecRegion")
 class AppSpecRegion(_builtins.str, Enum):
     """
     The slug form of the geographical origin of the app. Default: `nearest available`
     """
-    AMS = "ams"
+    ATL = "atl"
     NYC = "nyc"
-    FRA = "fra"
     SFO = "sfo"
-    SGP = "sgp"
-    BLR = "blr"
     TOR = "tor"
+    AMS = "ams"
+    FRA = "fra"
     LON = "lon"
+    BLR = "blr"
+    SGP = "sgp"
     SYD = "syd"
 
 
@@ -215,6 +327,14 @@ class AppVariableDefinitionType(_builtins.str, Enum):
     """
     GENERAL = "GENERAL"
     SECRET = "SECRET"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:AppsDedicatedEgressIpStatus")
+class AppsDedicatedEgressIpStatus(_builtins.str, Enum):
+    UNKNOWN = "UNKNOWN"
+    ASSIGNING = "ASSIGNING"
+    ASSIGNED = "ASSIGNED"
+    REMOVED = "REMOVED"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:AppsDeploymentPhase")
@@ -253,9 +373,11 @@ class AppsImageSourceSpecRegistryType(_builtins.str, Enum):
     """
     - DOCKER_HUB: The DockerHub container registry type.
     - DOCR: The DigitalOcean container registry type.
+    - GHCR: The Github container registry type.
     """
     DOCKER_HUB = "DOCKER_HUB"
     DOCR = "DOCR"
+    GHCR = "GHCR"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:AppsInstanceSizeCpuType")
@@ -265,12 +387,47 @@ class AppsInstanceSizeCpuType(_builtins.str, Enum):
     DEDICATED = "DEDICATED"
 
 
+@pulumi.type_token("digitalocean-native:apps/v2:AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug")
+class AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug(_builtins.str, Enum):
+    """
+    Deprecated size slugs for legacy plans. We strongly encourage customers
+    to use the new plans when creating or upgrading apps.
+    """
+    BASIC_XXS = "basic-xxs"
+    BASIC_XS = "basic-xs"
+    BASIC_S = "basic-s"
+    BASIC_M = "basic-m"
+    PROFESSIONAL_XS = "professional-xs"
+    PROFESSIONAL_S = "professional-s"
+    PROFESSIONAL_M = "professional-m"
+    PROFESSIONAL1L = "professional-1l"
+    PROFESSIONAL_L = "professional-l"
+    PROFESSIONAL_XL = "professional-xl"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:GetAppsEventLogQueryParamsType")
+class GetAppsEventLogQueryParamsType(_builtins.str, Enum):
+    UNSPECIFIED = "UNSPECIFIED"
+    BUILD = "BUILD"
+    DEPLOY = "DEPLOY"
+    RUN = "RUN"
+    RUN_RESTARTED = "RUN_RESTARTED"
+    AUTOSCALE_EVENT = "AUTOSCALE_EVENT"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:GetAppsJobInvocationLogQueryParamsType")
+class GetAppsJobInvocationLogQueryParamsType(_builtins.str, Enum):
+    JOB_INVOCATION = "JOB_INVOCATION"
+
+
 @pulumi.type_token("digitalocean-native:apps/v2:GetAppsLogQueryParamsType")
 class GetAppsLogQueryParamsType(_builtins.str, Enum):
     UNSPECIFIED = "UNSPECIFIED"
     BUILD = "BUILD"
     DEPLOY = "DEPLOY"
     RUN = "RUN"
+    RUN_RESTARTED = "RUN_RESTARTED"
+    AUTOSCALE_EVENT = "AUTOSCALE_EVENT"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:GetAppsLogsActiveDeploymentAggregateQueryParamsType")
@@ -279,6 +436,8 @@ class GetAppsLogsActiveDeploymentAggregateQueryParamsType(_builtins.str, Enum):
     BUILD = "BUILD"
     DEPLOY = "DEPLOY"
     RUN = "RUN"
+    RUN_RESTARTED = "RUN_RESTARTED"
+    AUTOSCALE_EVENT = "AUTOSCALE_EVENT"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:GetAppsLogsActiveDeploymentQueryParamsType")
@@ -287,6 +446,8 @@ class GetAppsLogsActiveDeploymentQueryParamsType(_builtins.str, Enum):
     BUILD = "BUILD"
     DEPLOY = "DEPLOY"
     RUN = "RUN"
+    RUN_RESTARTED = "RUN_RESTARTED"
+    AUTOSCALE_EVENT = "AUTOSCALE_EVENT"
 
 
 @pulumi.type_token("digitalocean-native:apps/v2:GetAppsLogsAggregateQueryParamsType")
@@ -295,3 +456,47 @@ class GetAppsLogsAggregateQueryParamsType(_builtins.str, Enum):
     BUILD = "BUILD"
     DEPLOY = "DEPLOY"
     RUN = "RUN"
+    RUN_RESTARTED = "RUN_RESTARTED"
+    AUTOSCALE_EVENT = "AUTOSCALE_EVENT"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:ListAppsDeploymentsQueryParamsDeploymentTypesItem")
+class ListAppsDeploymentsQueryParamsDeploymentTypesItem(_builtins.str, Enum):
+    MANUAL = "MANUAL"
+    DEPLOY_ON_PUSH = "DEPLOY_ON_PUSH"
+    MAINTENANCE = "MAINTENANCE"
+    MANUAL_ROLLBACK = "MANUAL_ROLLBACK"
+    AUTO_ROLLBACK = "AUTO_ROLLBACK"
+    UPDATE_DATABASE_TRUSTED_SOURCES = "UPDATE_DATABASE_TRUSTED_SOURCES"
+    AUTOSCALED = "AUTOSCALED"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:ListAppsEventsQueryParamsEventTypesItem")
+class ListAppsEventsQueryParamsEventTypesItem(_builtins.str, Enum):
+    UNKNOWN = "UNKNOWN"
+    DEPLOYMENT = "DEPLOYMENT"
+    AUTOSCALING = "AUTOSCALING"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:Phase")
+class Phase(_builtins.str, Enum):
+    """
+    The phase of the job invocation
+    """
+    UNKNOWN = "UNKNOWN"
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELED = "CANCELED"
+    SKIPPED = "SKIPPED"
+
+
+@pulumi.type_token("digitalocean-native:apps/v2:TriggerPropertiesType")
+class TriggerPropertiesType(_builtins.str, Enum):
+    """
+    The type of trigger that initiated the job invocation.
+    """
+    MANUAL = "MANUAL"
+    SCHEDULE = "SCHEDULE"
+    UNKNOWN = "UNKNOWN"

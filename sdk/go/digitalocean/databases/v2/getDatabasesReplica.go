@@ -31,7 +31,7 @@ type LookupDatabasesReplicaArgs struct {
 }
 
 type LookupDatabasesReplicaResult struct {
-	Replica *DatabaseReplica `pulumi:"replica"`
+	Replica *DatabaseReplicaRead `pulumi:"replica"`
 }
 
 func LookupDatabasesReplicaOutput(ctx *pulumi.Context, args LookupDatabasesReplicaOutputArgs, opts ...pulumi.InvokeOption) LookupDatabasesReplicaResultOutput {
@@ -66,8 +66,8 @@ func (o LookupDatabasesReplicaResultOutput) ToLookupDatabasesReplicaResultOutput
 	return o
 }
 
-func (o LookupDatabasesReplicaResultOutput) Replica() DatabaseReplicaPtrOutput {
-	return o.ApplyT(func(v LookupDatabasesReplicaResult) *DatabaseReplica { return v.Replica }).(DatabaseReplicaPtrOutput)
+func (o LookupDatabasesReplicaResultOutput) Replica() DatabaseReplicaReadPtrOutput {
+	return o.ApplyT(func(v LookupDatabasesReplicaResult) *DatabaseReplicaRead { return v.Replica }).(DatabaseReplicaReadPtrOutput)
 }
 
 func init() {

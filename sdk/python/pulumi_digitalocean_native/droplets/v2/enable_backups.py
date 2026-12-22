@@ -22,17 +22,20 @@ __all__ = ['EnableBackupsArgs', 'EnableBackups']
 @pulumi.input_type
 class EnableBackupsArgs:
     def __init__(__self__, *,
-                 type: pulumi.Input['Type'],
+                 type: pulumi.Input['DropletActionType'],
+                 backup_policy: pulumi.Input[Optional['EnableBackupsPropertiesBackupPolicyArgs']] = None,
                  droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional['EnableBackupsQueryParamsArgs']] = None):
         """
         The set of arguments for constructing a EnableBackups resource.
 
-        :param pulumi.Input['Type'] type: The type of action to initiate for the Droplet.
+        :param pulumi.Input['DropletActionType'] type: The type of action to initiate for the Droplet.
         :param pulumi.Input[_builtins.str] droplet_id: A unique identifier for a Droplet instance.
         :param pulumi.Input['EnableBackupsQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         """
         pulumi.set(__self__, "type", type)
+        if backup_policy is not None:
+            pulumi.set(__self__, "backup_policy", backup_policy)
         if droplet_id is not None:
             pulumi.set(__self__, "droplet_id", droplet_id)
         if query_params is not None:
@@ -40,15 +43,24 @@ class EnableBackupsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input['Type']:
+    def type(self) -> pulumi.Input['DropletActionType']:
         """
         The type of action to initiate for the Droplet.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input['Type']):
+    def type(self, value: pulumi.Input['DropletActionType']):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicy")
+    def backup_policy(self) -> pulumi.Input[Optional['EnableBackupsPropertiesBackupPolicyArgs']]:
+        return pulumi.get(self, "backup_policy")
+
+    @backup_policy.setter
+    def backup_policy(self, value: pulumi.Input[Optional['EnableBackupsPropertiesBackupPolicyArgs']]):
+        pulumi.set(self, "backup_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="dropletId")
@@ -81,18 +93,19 @@ class EnableBackups(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 backup_policy: pulumi.Input[Optional[Union['EnableBackupsPropertiesBackupPolicyArgs', 'EnableBackupsPropertiesBackupPolicyArgsDict', 'outputs.EnableBackupsPropertiesBackupPolicy']]] = None,
                  droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional[Union['EnableBackupsQueryParamsArgs', 'EnableBackupsQueryParamsArgsDict', 'outputs.EnableBackupsQueryParams']]] = None,
-                 type: pulumi.Input[Optional['Type']] = None,
+                 type: pulumi.Input[Optional['DropletActionType']] = None,
                  __props__=None):
         """
-        Specifies the action that will be taken on the Droplet.
+        Create a EnableBackups resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] droplet_id: A unique identifier for a Droplet instance.
         :param pulumi.Input[Union['EnableBackupsQueryParamsArgs', 'EnableBackupsQueryParamsArgsDict', 'outputs.EnableBackupsQueryParams']] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input['Type'] type: The type of action to initiate for the Droplet.
+        :param pulumi.Input['DropletActionType'] type: The type of action to initiate for the Droplet.
         """
         ...
     @overload
@@ -101,7 +114,7 @@ class EnableBackups(pulumi.CustomResource):
                  args: EnableBackupsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Specifies the action that will be taken on the Droplet.
+        Create a EnableBackups resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param EnableBackupsArgs args: The arguments to use to populate this resource's properties.
@@ -118,9 +131,10 @@ class EnableBackups(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 backup_policy: pulumi.Input[Optional[Union['EnableBackupsPropertiesBackupPolicyArgs', 'EnableBackupsPropertiesBackupPolicyArgsDict', 'outputs.EnableBackupsPropertiesBackupPolicy']]] = None,
                  droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional[Union['EnableBackupsQueryParamsArgs', 'EnableBackupsQueryParamsArgsDict', 'outputs.EnableBackupsQueryParams']]] = None,
-                 type: pulumi.Input[Optional['Type']] = None,
+                 type: pulumi.Input[Optional['DropletActionType']] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -130,6 +144,7 @@ class EnableBackups(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = EnableBackupsArgs.__new__(EnableBackupsArgs)
 
+            __props__.__dict__["backup_policy"] = backup_policy
             __props__.__dict__["droplet_id"] = droplet_id
             __props__.__dict__["query_params"] = query_params
             if type is None and not opts.urn:
@@ -159,6 +174,7 @@ class EnableBackups(pulumi.CustomResource):
         __props__ = EnableBackupsArgs.__new__(EnableBackupsArgs)
 
         __props__.__dict__["action"] = None
+        __props__.__dict__["backup_policy"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["type"] = None
         return EnableBackups(resource_name, opts=opts, __props__=__props__)
@@ -175,6 +191,11 @@ class EnableBackups(pulumi.CustomResource):
         return pulumi.get(self, "action")
 
     @_builtins.property
+    @pulumi.getter(name="backupPolicy")
+    def backup_policy(self) -> pulumi.Output[Optional['outputs.EnableBackupsPropertiesBackupPolicy']]:
+        return pulumi.get(self, "backup_policy")
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Output[Optional['outputs.EnableBackupsQueryParams']]:
         """
@@ -184,7 +205,7 @@ class EnableBackups(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Output['Type']:
+    def type(self) -> pulumi.Output[Optional['DropletActionType']]:
         """
         The type of action to initiate for the Droplet.
         """

@@ -102,6 +102,98 @@ func (o ActionStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context)
 	}).(pulumi.StringPtrOutput)
 }
 
+// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+type DiskInfoType string
+
+const (
+	DiskInfoTypeLocal   = DiskInfoType("local")
+	DiskInfoTypeBoot    = DiskInfoType("boot")
+	DiskInfoTypeScratch = DiskInfoType("scratch")
+)
+
+type DiskInfoTypeOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DiskInfoType)(nil)).Elem()
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypeOutput() DiskInfoTypeOutput {
+	return o
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypeOutputWithContext(ctx context.Context) DiskInfoTypeOutput {
+	return o
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypePtrOutput() DiskInfoTypePtrOutput {
+	return o.ToDiskInfoTypePtrOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypeOutput) ToDiskInfoTypePtrOutputWithContext(ctx context.Context) DiskInfoTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DiskInfoType) *DiskInfoType {
+		return &v
+	}).(DiskInfoTypePtrOutput)
+}
+
+func (o DiskInfoTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DiskInfoType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o DiskInfoTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e DiskInfoType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type DiskInfoTypePtrOutput struct{ *pulumi.OutputState }
+
+func (DiskInfoTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DiskInfoType)(nil)).Elem()
+}
+
+func (o DiskInfoTypePtrOutput) ToDiskInfoTypePtrOutput() DiskInfoTypePtrOutput {
+	return o
+}
+
+func (o DiskInfoTypePtrOutput) ToDiskInfoTypePtrOutputWithContext(ctx context.Context) DiskInfoTypePtrOutput {
+	return o
+}
+
+func (o DiskInfoTypePtrOutput) Elem() DiskInfoTypeOutput {
+	return o.ApplyT(func(v *DiskInfoType) DiskInfoType {
+		if v != nil {
+			return *v
+		}
+		var ret DiskInfoType
+		return ret
+	}).(DiskInfoTypeOutput)
+}
+
+func (o DiskInfoTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o DiskInfoTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *DiskInfoType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
 type DropletStatus string
 
@@ -315,6 +407,7 @@ const (
 	ImageRegionsItemSfo3 = ImageRegionsItem("sfo3")
 	ImageRegionsItemSgp1 = ImageRegionsItem("sgp1")
 	ImageRegionsItemTor1 = ImageRegionsItem("tor1")
+	ImageRegionsItemSyd1 = ImageRegionsItem("syd1")
 )
 
 type ImageRegionsItemOutput struct{ *pulumi.OutputState }
@@ -608,6 +701,342 @@ func (o ImageTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pu
 		v := string(*e)
 		return &v
 	}).(pulumi.StringPtrOutput)
+}
+
+type ListReservedIPsQueryParamsSort string
+
+const (
+	ListReservedIPsQueryParamsSortCreatedAt = ListReservedIPsQueryParamsSort("created_at")
+	ListReservedIPsQueryParamsSortUpdatedAt = ListReservedIPsQueryParamsSort("updated_at")
+	ListReservedIPsQueryParamsSortIp        = ListReservedIPsQueryParamsSort("ip")
+	ListReservedIPsQueryParamsSortId        = ListReservedIPsQueryParamsSort("id")
+	ListReservedIPsQueryParamsSortDropletId = ListReservedIPsQueryParamsSort("droplet_id")
+)
+
+func (ListReservedIPsQueryParamsSort) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListReservedIPsQueryParamsSort)(nil)).Elem()
+}
+
+func (e ListReservedIPsQueryParamsSort) ToListReservedIPsQueryParamsSortOutput() ListReservedIPsQueryParamsSortOutput {
+	return pulumi.ToOutput(e).(ListReservedIPsQueryParamsSortOutput)
+}
+
+func (e ListReservedIPsQueryParamsSort) ToListReservedIPsQueryParamsSortOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ListReservedIPsQueryParamsSortOutput)
+}
+
+func (e ListReservedIPsQueryParamsSort) ToListReservedIPsQueryParamsSortPtrOutput() ListReservedIPsQueryParamsSortPtrOutput {
+	return e.ToListReservedIPsQueryParamsSortPtrOutputWithContext(context.Background())
+}
+
+func (e ListReservedIPsQueryParamsSort) ToListReservedIPsQueryParamsSortPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortPtrOutput {
+	return ListReservedIPsQueryParamsSort(e).ToListReservedIPsQueryParamsSortOutputWithContext(ctx).ToListReservedIPsQueryParamsSortPtrOutputWithContext(ctx)
+}
+
+func (e ListReservedIPsQueryParamsSort) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ListReservedIPsQueryParamsSort) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ListReservedIPsQueryParamsSort) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ListReservedIPsQueryParamsSort) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ListReservedIPsQueryParamsSortOutput struct{ *pulumi.OutputState }
+
+func (ListReservedIPsQueryParamsSortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListReservedIPsQueryParamsSort)(nil)).Elem()
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToListReservedIPsQueryParamsSortOutput() ListReservedIPsQueryParamsSortOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToListReservedIPsQueryParamsSortOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToListReservedIPsQueryParamsSortPtrOutput() ListReservedIPsQueryParamsSortPtrOutput {
+	return o.ToListReservedIPsQueryParamsSortPtrOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToListReservedIPsQueryParamsSortPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListReservedIPsQueryParamsSort) *ListReservedIPsQueryParamsSort {
+		return &v
+	}).(ListReservedIPsQueryParamsSortPtrOutput)
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ListReservedIPsQueryParamsSort) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ListReservedIPsQueryParamsSort) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ListReservedIPsQueryParamsSortPtrOutput struct{ *pulumi.OutputState }
+
+func (ListReservedIPsQueryParamsSortPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListReservedIPsQueryParamsSort)(nil)).Elem()
+}
+
+func (o ListReservedIPsQueryParamsSortPtrOutput) ToListReservedIPsQueryParamsSortPtrOutput() ListReservedIPsQueryParamsSortPtrOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortPtrOutput) ToListReservedIPsQueryParamsSortPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortPtrOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortPtrOutput) Elem() ListReservedIPsQueryParamsSortOutput {
+	return o.ApplyT(func(v *ListReservedIPsQueryParamsSort) ListReservedIPsQueryParamsSort {
+		if v != nil {
+			return *v
+		}
+		var ret ListReservedIPsQueryParamsSort
+		return ret
+	}).(ListReservedIPsQueryParamsSortOutput)
+}
+
+func (o ListReservedIPsQueryParamsSortPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ListReservedIPsQueryParamsSort) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ListReservedIPsQueryParamsSortInput is an input type that accepts values of the ListReservedIPsQueryParamsSort enum
+// A concrete instance of `ListReservedIPsQueryParamsSortInput` can be one of the following:
+//
+//	ListReservedIPsQueryParamsSortCreatedAt
+//	ListReservedIPsQueryParamsSortUpdatedAt
+//	ListReservedIPsQueryParamsSortIp
+//	ListReservedIPsQueryParamsSortId
+//	ListReservedIPsQueryParamsSortDropletId
+type ListReservedIPsQueryParamsSortInput interface {
+	pulumi.Input
+
+	ToListReservedIPsQueryParamsSortOutput() ListReservedIPsQueryParamsSortOutput
+	ToListReservedIPsQueryParamsSortOutputWithContext(context.Context) ListReservedIPsQueryParamsSortOutput
+}
+
+var listReservedIPsQueryParamsSortPtrType = reflect.TypeOf((**ListReservedIPsQueryParamsSort)(nil)).Elem()
+
+type ListReservedIPsQueryParamsSortPtrInput interface {
+	pulumi.Input
+
+	ToListReservedIPsQueryParamsSortPtrOutput() ListReservedIPsQueryParamsSortPtrOutput
+	ToListReservedIPsQueryParamsSortPtrOutputWithContext(context.Context) ListReservedIPsQueryParamsSortPtrOutput
+}
+
+type listReservedIPsQueryParamsSortPtr string
+
+func ListReservedIPsQueryParamsSortPtr(v string) ListReservedIPsQueryParamsSortPtrInput {
+	return (*listReservedIPsQueryParamsSortPtr)(&v)
+}
+
+func (*listReservedIPsQueryParamsSortPtr) ElementType() reflect.Type {
+	return listReservedIPsQueryParamsSortPtrType
+}
+
+func (in *listReservedIPsQueryParamsSortPtr) ToListReservedIPsQueryParamsSortPtrOutput() ListReservedIPsQueryParamsSortPtrOutput {
+	return pulumi.ToOutput(in).(ListReservedIPsQueryParamsSortPtrOutput)
+}
+
+func (in *listReservedIPsQueryParamsSortPtr) ToListReservedIPsQueryParamsSortPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ListReservedIPsQueryParamsSortPtrOutput)
+}
+
+type ListReservedIPsQueryParamsSortDirection string
+
+const (
+	ListReservedIPsQueryParamsSortDirectionAsc  = ListReservedIPsQueryParamsSortDirection("asc")
+	ListReservedIPsQueryParamsSortDirectionDesc = ListReservedIPsQueryParamsSortDirection("desc")
+)
+
+func (ListReservedIPsQueryParamsSortDirection) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListReservedIPsQueryParamsSortDirection)(nil)).Elem()
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToListReservedIPsQueryParamsSortDirectionOutput() ListReservedIPsQueryParamsSortDirectionOutput {
+	return pulumi.ToOutput(e).(ListReservedIPsQueryParamsSortDirectionOutput)
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToListReservedIPsQueryParamsSortDirectionOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortDirectionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ListReservedIPsQueryParamsSortDirectionOutput)
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToListReservedIPsQueryParamsSortDirectionPtrOutput() ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return e.ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(context.Background())
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return ListReservedIPsQueryParamsSortDirection(e).ToListReservedIPsQueryParamsSortDirectionOutputWithContext(ctx).ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(ctx)
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ListReservedIPsQueryParamsSortDirection) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ListReservedIPsQueryParamsSortDirectionOutput struct{ *pulumi.OutputState }
+
+func (ListReservedIPsQueryParamsSortDirectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListReservedIPsQueryParamsSortDirection)(nil)).Elem()
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToListReservedIPsQueryParamsSortDirectionOutput() ListReservedIPsQueryParamsSortDirectionOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToListReservedIPsQueryParamsSortDirectionOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortDirectionOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToListReservedIPsQueryParamsSortDirectionPtrOutput() ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return o.ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListReservedIPsQueryParamsSortDirection) *ListReservedIPsQueryParamsSortDirection {
+		return &v
+	}).(ListReservedIPsQueryParamsSortDirectionPtrOutput)
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ListReservedIPsQueryParamsSortDirection) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ListReservedIPsQueryParamsSortDirection) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ListReservedIPsQueryParamsSortDirectionPtrOutput struct{ *pulumi.OutputState }
+
+func (ListReservedIPsQueryParamsSortDirectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListReservedIPsQueryParamsSortDirection)(nil)).Elem()
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionPtrOutput) ToListReservedIPsQueryParamsSortDirectionPtrOutput() ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionPtrOutput) ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return o
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionPtrOutput) Elem() ListReservedIPsQueryParamsSortDirectionOutput {
+	return o.ApplyT(func(v *ListReservedIPsQueryParamsSortDirection) ListReservedIPsQueryParamsSortDirection {
+		if v != nil {
+			return *v
+		}
+		var ret ListReservedIPsQueryParamsSortDirection
+		return ret
+	}).(ListReservedIPsQueryParamsSortDirectionOutput)
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ListReservedIPsQueryParamsSortDirectionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ListReservedIPsQueryParamsSortDirection) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ListReservedIPsQueryParamsSortDirectionInput is an input type that accepts values of the ListReservedIPsQueryParamsSortDirection enum
+// A concrete instance of `ListReservedIPsQueryParamsSortDirectionInput` can be one of the following:
+//
+//	ListReservedIPsQueryParamsSortDirectionAsc
+//	ListReservedIPsQueryParamsSortDirectionDesc
+type ListReservedIPsQueryParamsSortDirectionInput interface {
+	pulumi.Input
+
+	ToListReservedIPsQueryParamsSortDirectionOutput() ListReservedIPsQueryParamsSortDirectionOutput
+	ToListReservedIPsQueryParamsSortDirectionOutputWithContext(context.Context) ListReservedIPsQueryParamsSortDirectionOutput
+}
+
+var listReservedIPsQueryParamsSortDirectionPtrType = reflect.TypeOf((**ListReservedIPsQueryParamsSortDirection)(nil)).Elem()
+
+type ListReservedIPsQueryParamsSortDirectionPtrInput interface {
+	pulumi.Input
+
+	ToListReservedIPsQueryParamsSortDirectionPtrOutput() ListReservedIPsQueryParamsSortDirectionPtrOutput
+	ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(context.Context) ListReservedIPsQueryParamsSortDirectionPtrOutput
+}
+
+type listReservedIPsQueryParamsSortDirectionPtr string
+
+func ListReservedIPsQueryParamsSortDirectionPtr(v string) ListReservedIPsQueryParamsSortDirectionPtrInput {
+	return (*listReservedIPsQueryParamsSortDirectionPtr)(&v)
+}
+
+func (*listReservedIPsQueryParamsSortDirectionPtr) ElementType() reflect.Type {
+	return listReservedIPsQueryParamsSortDirectionPtrType
+}
+
+func (in *listReservedIPsQueryParamsSortDirectionPtr) ToListReservedIPsQueryParamsSortDirectionPtrOutput() ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return pulumi.ToOutput(in).(ListReservedIPsQueryParamsSortDirectionPtrOutput)
+}
+
+func (in *listReservedIPsQueryParamsSortDirectionPtr) ToListReservedIPsQueryParamsSortDirectionPtrOutputWithContext(ctx context.Context) ListReservedIPsQueryParamsSortDirectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ListReservedIPsQueryParamsSortDirectionPtrOutput)
 }
 
 // The type of the IPv4 network interface.
@@ -960,10 +1389,16 @@ func (in *reservedIpActionTypeTypePtr) ToReservedIpActionTypeTypePtrOutputWithCo
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ListReservedIPsQueryParamsSortInput)(nil)).Elem(), ListReservedIPsQueryParamsSort("created_at"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ListReservedIPsQueryParamsSortPtrInput)(nil)).Elem(), ListReservedIPsQueryParamsSort("created_at"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ListReservedIPsQueryParamsSortDirectionInput)(nil)).Elem(), ListReservedIPsQueryParamsSortDirection("asc"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ListReservedIPsQueryParamsSortDirectionPtrInput)(nil)).Elem(), ListReservedIPsQueryParamsSortDirection("asc"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpActionTypeTypeInput)(nil)).Elem(), ReservedIpActionTypeType("assign"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ReservedIpActionTypeTypePtrInput)(nil)).Elem(), ReservedIpActionTypeType("assign"))
 	pulumi.RegisterOutputType(ActionStatusOutput{})
 	pulumi.RegisterOutputType(ActionStatusPtrOutput{})
+	pulumi.RegisterOutputType(DiskInfoTypeOutput{})
+	pulumi.RegisterOutputType(DiskInfoTypePtrOutput{})
 	pulumi.RegisterOutputType(DropletStatusOutput{})
 	pulumi.RegisterOutputType(DropletStatusPtrOutput{})
 	pulumi.RegisterOutputType(ImageDistributionOutput{})
@@ -975,6 +1410,10 @@ func init() {
 	pulumi.RegisterOutputType(ImageStatusPtrOutput{})
 	pulumi.RegisterOutputType(ImageTypeOutput{})
 	pulumi.RegisterOutputType(ImageTypePtrOutput{})
+	pulumi.RegisterOutputType(ListReservedIPsQueryParamsSortOutput{})
+	pulumi.RegisterOutputType(ListReservedIPsQueryParamsSortPtrOutput{})
+	pulumi.RegisterOutputType(ListReservedIPsQueryParamsSortDirectionOutput{})
+	pulumi.RegisterOutputType(ListReservedIPsQueryParamsSortDirectionPtrOutput{})
 	pulumi.RegisterOutputType(NetworkV4TypeOutput{})
 	pulumi.RegisterOutputType(NetworkV4TypePtrOutput{})
 	pulumi.RegisterOutputType(NetworkV6TypeOutput{})

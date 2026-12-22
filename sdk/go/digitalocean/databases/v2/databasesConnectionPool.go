@@ -15,7 +15,7 @@ import (
 type DatabasesConnectionPool struct {
 	pulumi.CustomResourceState
 
-	Connection ConnectionPtrOutput `pulumi:"connection"`
+	Connection DatabasesConnectionPoolConnectionPtrOutput `pulumi:"connection"`
 	// The database for use with the connection pool.
 	Db pulumi.StringOutput `pulumi:"db"`
 	// The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and statement.
@@ -27,7 +27,9 @@ type DatabasesConnectionPool struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesConnectionPoolQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
-	Size pulumi.IntOutput `pulumi:"size"`
+	Size                     pulumi.IntOutput                  `pulumi:"size"`
+	StandbyConnection        StandbyConnectionPtrOutput        `pulumi:"standbyConnection"`
+	StandbyPrivateConnection StandbyPrivateConnectionPtrOutput `pulumi:"standbyPrivateConnection"`
 	// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
 	User pulumi.StringPtrOutput `pulumi:"user"`
 }
@@ -87,7 +89,7 @@ func DatabasesConnectionPoolExists(ctx *pulumi.Context,
 }
 
 type databasesConnectionPoolArgs struct {
-	Connection *Connection `pulumi:"connection"`
+	Connection *DatabasesConnectionPoolConnection `pulumi:"connection"`
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid *string `pulumi:"databaseClusterUuid"`
 	// The database for use with the connection pool.
@@ -100,14 +102,16 @@ type databasesConnectionPoolArgs struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams *DatabasesConnectionPoolQueryParams `pulumi:"queryParams"`
 	// The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
-	Size int `pulumi:"size"`
+	Size                     int                       `pulumi:"size"`
+	StandbyConnection        *StandbyConnection        `pulumi:"standbyConnection"`
+	StandbyPrivateConnection *StandbyPrivateConnection `pulumi:"standbyPrivateConnection"`
 	// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
 	User *string `pulumi:"user"`
 }
 
 // The set of arguments for constructing a DatabasesConnectionPool resource.
 type DatabasesConnectionPoolArgs struct {
-	Connection ConnectionPtrInput
+	Connection DatabasesConnectionPoolConnectionPtrInput
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid pulumi.StringPtrInput
 	// The database for use with the connection pool.
@@ -120,7 +124,9 @@ type DatabasesConnectionPoolArgs struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesConnectionPoolQueryParamsPtrInput
 	// The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
-	Size pulumi.IntInput
+	Size                     pulumi.IntInput
+	StandbyConnection        StandbyConnectionPtrInput
+	StandbyPrivateConnection StandbyPrivateConnectionPtrInput
 	// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.
 	User pulumi.StringPtrInput
 }
@@ -162,8 +168,8 @@ func (o DatabasesConnectionPoolOutput) ToDatabasesConnectionPoolOutputWithContex
 	return o
 }
 
-func (o DatabasesConnectionPoolOutput) Connection() ConnectionPtrOutput {
-	return o.ApplyT(func(v *DatabasesConnectionPool) ConnectionPtrOutput { return v.Connection }).(ConnectionPtrOutput)
+func (o DatabasesConnectionPoolOutput) Connection() DatabasesConnectionPoolConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesConnectionPool) DatabasesConnectionPoolConnectionPtrOutput { return v.Connection }).(DatabasesConnectionPoolConnectionPtrOutput)
 }
 
 // The database for use with the connection pool.
@@ -197,6 +203,14 @@ func (o DatabasesConnectionPoolOutput) QueryParams() DatabasesConnectionPoolQuer
 // The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
 func (o DatabasesConnectionPoolOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v *DatabasesConnectionPool) pulumi.IntOutput { return v.Size }).(pulumi.IntOutput)
+}
+
+func (o DatabasesConnectionPoolOutput) StandbyConnection() StandbyConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesConnectionPool) StandbyConnectionPtrOutput { return v.StandbyConnection }).(StandbyConnectionPtrOutput)
+}
+
+func (o DatabasesConnectionPoolOutput) StandbyPrivateConnection() StandbyPrivateConnectionPtrOutput {
+	return o.ApplyT(func(v *DatabasesConnectionPool) StandbyPrivateConnectionPtrOutput { return v.StandbyPrivateConnection }).(StandbyPrivateConnectionPtrOutput)
 }
 
 // The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the inbound user.

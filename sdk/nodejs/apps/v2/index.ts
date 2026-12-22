@@ -15,6 +15,16 @@ export type AppsAssignAlertDestination = import("./appsAssignAlertDestination").
 export const AppsAssignAlertDestination: typeof import("./appsAssignAlertDestination").AppsAssignAlertDestination = null as any;
 utilities.lazyLoad(exports, ["AppsAssignAlertDestination"], () => require("./appsAssignAlertDestination"));
 
+export { AppsCancelEventArgs } from "./appsCancelEvent";
+export type AppsCancelEvent = import("./appsCancelEvent").AppsCancelEvent;
+export const AppsCancelEvent: typeof import("./appsCancelEvent").AppsCancelEvent = null as any;
+utilities.lazyLoad(exports, ["AppsCancelEvent"], () => require("./appsCancelEvent"));
+
+export { AppsCancelJobInvocationArgs } from "./appsCancelJobInvocation";
+export type AppsCancelJobInvocation = import("./appsCancelJobInvocation").AppsCancelJobInvocation;
+export const AppsCancelJobInvocation: typeof import("./appsCancelJobInvocation").AppsCancelJobInvocation = null as any;
+utilities.lazyLoad(exports, ["AppsCancelJobInvocation"], () => require("./appsCancelJobInvocation"));
+
 export { AppsDeploymentArgs } from "./appsDeployment";
 export type AppsDeployment = import("./appsDeployment").AppsDeployment;
 export const AppsDeployment: typeof import("./appsDeployment").AppsDeployment = null as any;
@@ -24,6 +34,11 @@ export { AppsListMetricsBandwidthDailyArgs } from "./appsListMetricsBandwidthDai
 export type AppsListMetricsBandwidthDaily = import("./appsListMetricsBandwidthDaily").AppsListMetricsBandwidthDaily;
 export const AppsListMetricsBandwidthDaily: typeof import("./appsListMetricsBandwidthDaily").AppsListMetricsBandwidthDaily = null as any;
 utilities.lazyLoad(exports, ["AppsListMetricsBandwidthDaily"], () => require("./appsListMetricsBandwidthDaily"));
+
+export { AppsRestartArgs } from "./appsRestart";
+export type AppsRestart = import("./appsRestart").AppsRestart;
+export const AppsRestart: typeof import("./appsRestart").AppsRestart = null as any;
+utilities.lazyLoad(exports, ["AppsRestart"], () => require("./appsRestart"));
 
 export { AppsRollbackArgs } from "./appsRollback";
 export type AppsRollback = import("./appsRollback").AppsRollback;
@@ -50,10 +65,50 @@ export const getAppsDeployment: typeof import("./getAppsDeployment").getAppsDepl
 export const getAppsDeploymentOutput: typeof import("./getAppsDeployment").getAppsDeploymentOutput = null as any;
 utilities.lazyLoad(exports, ["getAppsDeployment","getAppsDeploymentOutput"], () => require("./getAppsDeployment"));
 
+export { GetAppsEventArgs, GetAppsEventResult, GetAppsEventOutputArgs } from "./getAppsEvent";
+export const getAppsEvent: typeof import("./getAppsEvent").getAppsEvent = null as any;
+export const getAppsEventOutput: typeof import("./getAppsEvent").getAppsEventOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsEvent","getAppsEventOutput"], () => require("./getAppsEvent"));
+
+export { GetAppsEventLogArgs, GetAppsEventLogResult, GetAppsEventLogOutputArgs } from "./getAppsEventLog";
+export const getAppsEventLog: typeof import("./getAppsEventLog").getAppsEventLog = null as any;
+export const getAppsEventLogOutput: typeof import("./getAppsEventLog").getAppsEventLogOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsEventLog","getAppsEventLogOutput"], () => require("./getAppsEventLog"));
+
+export { GetAppsExecArgs, GetAppsExecResult, GetAppsExecOutputArgs } from "./getAppsExec";
+export const getAppsExec: typeof import("./getAppsExec").getAppsExec = null as any;
+export const getAppsExecOutput: typeof import("./getAppsExec").getAppsExecOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsExec","getAppsExecOutput"], () => require("./getAppsExec"));
+
+export { GetAppsExecActiveDeploymentArgs, GetAppsExecActiveDeploymentResult, GetAppsExecActiveDeploymentOutputArgs } from "./getAppsExecActiveDeployment";
+export const getAppsExecActiveDeployment: typeof import("./getAppsExecActiveDeployment").getAppsExecActiveDeployment = null as any;
+export const getAppsExecActiveDeploymentOutput: typeof import("./getAppsExecActiveDeployment").getAppsExecActiveDeploymentOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsExecActiveDeployment","getAppsExecActiveDeploymentOutput"], () => require("./getAppsExecActiveDeployment"));
+
+export { GetAppsHealthArgs, GetAppsHealthResult, GetAppsHealthOutputArgs } from "./getAppsHealth";
+export const getAppsHealth: typeof import("./getAppsHealth").getAppsHealth = null as any;
+export const getAppsHealthOutput: typeof import("./getAppsHealth").getAppsHealthOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsHealth","getAppsHealthOutput"], () => require("./getAppsHealth"));
+
+export { GetAppsInstanceArgs, GetAppsInstanceResult, GetAppsInstanceOutputArgs } from "./getAppsInstance";
+export const getAppsInstance: typeof import("./getAppsInstance").getAppsInstance = null as any;
+export const getAppsInstanceOutput: typeof import("./getAppsInstance").getAppsInstanceOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsInstance","getAppsInstanceOutput"], () => require("./getAppsInstance"));
+
 export { GetAppsInstanceSizeArgs, GetAppsInstanceSizeResult, GetAppsInstanceSizeOutputArgs } from "./getAppsInstanceSize";
 export const getAppsInstanceSize: typeof import("./getAppsInstanceSize").getAppsInstanceSize = null as any;
 export const getAppsInstanceSizeOutput: typeof import("./getAppsInstanceSize").getAppsInstanceSizeOutput = null as any;
 utilities.lazyLoad(exports, ["getAppsInstanceSize","getAppsInstanceSizeOutput"], () => require("./getAppsInstanceSize"));
+
+export { GetAppsJobInvocationArgs, GetAppsJobInvocationResult, GetAppsJobInvocationOutputArgs } from "./getAppsJobInvocation";
+export const getAppsJobInvocation: typeof import("./getAppsJobInvocation").getAppsJobInvocation = null as any;
+export const getAppsJobInvocationOutput: typeof import("./getAppsJobInvocation").getAppsJobInvocationOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsJobInvocation","getAppsJobInvocationOutput"], () => require("./getAppsJobInvocation"));
+
+export { GetAppsJobInvocationLogArgs, GetAppsJobInvocationLogResult, GetAppsJobInvocationLogOutputArgs } from "./getAppsJobInvocationLog";
+export const getAppsJobInvocationLog: typeof import("./getAppsJobInvocationLog").getAppsJobInvocationLog = null as any;
+export const getAppsJobInvocationLogOutput: typeof import("./getAppsJobInvocationLog").getAppsJobInvocationLogOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsJobInvocationLog","getAppsJobInvocationLogOutput"], () => require("./getAppsJobInvocationLog"));
 
 export { GetAppsLogArgs, GetAppsLogResult, GetAppsLogOutputArgs } from "./getAppsLog";
 export const getAppsLog: typeof import("./getAppsLog").getAppsLog = null as any;
@@ -80,11 +135,6 @@ export const getAppsMetricsBandwidthDaily: typeof import("./getAppsMetricsBandwi
 export const getAppsMetricsBandwidthDailyOutput: typeof import("./getAppsMetricsBandwidthDaily").getAppsMetricsBandwidthDailyOutput = null as any;
 utilities.lazyLoad(exports, ["getAppsMetricsBandwidthDaily","getAppsMetricsBandwidthDailyOutput"], () => require("./getAppsMetricsBandwidthDaily"));
 
-export { GetAppsTierArgs, GetAppsTierResult, GetAppsTierOutputArgs } from "./getAppsTier";
-export const getAppsTier: typeof import("./getAppsTier").getAppsTier = null as any;
-export const getAppsTierOutput: typeof import("./getAppsTier").getAppsTierOutput = null as any;
-utilities.lazyLoad(exports, ["getAppsTier","getAppsTierOutput"], () => require("./getAppsTier"));
-
 export { ListAppsArgs, ListAppsResult, ListAppsOutputArgs } from "./listApps";
 export const listApps: typeof import("./listApps").listApps = null as any;
 export const listAppsOutput: typeof import("./listApps").listAppsOutput = null as any;
@@ -100,20 +150,25 @@ export const listAppsDeployments: typeof import("./listAppsDeployments").listApp
 export const listAppsDeploymentsOutput: typeof import("./listAppsDeployments").listAppsDeploymentsOutput = null as any;
 utilities.lazyLoad(exports, ["listAppsDeployments","listAppsDeploymentsOutput"], () => require("./listAppsDeployments"));
 
+export { ListAppsEventsArgs, ListAppsEventsResult, ListAppsEventsOutputArgs } from "./listAppsEvents";
+export const listAppsEvents: typeof import("./listAppsEvents").listAppsEvents = null as any;
+export const listAppsEventsOutput: typeof import("./listAppsEvents").listAppsEventsOutput = null as any;
+utilities.lazyLoad(exports, ["listAppsEvents","listAppsEventsOutput"], () => require("./listAppsEvents"));
+
 export { ListAppsInstanceSizesArgs, ListAppsInstanceSizesResult, ListAppsInstanceSizesOutputArgs } from "./listAppsInstanceSizes";
 export const listAppsInstanceSizes: typeof import("./listAppsInstanceSizes").listAppsInstanceSizes = null as any;
 export const listAppsInstanceSizesOutput: typeof import("./listAppsInstanceSizes").listAppsInstanceSizesOutput = null as any;
 utilities.lazyLoad(exports, ["listAppsInstanceSizes","listAppsInstanceSizesOutput"], () => require("./listAppsInstanceSizes"));
 
+export { ListAppsJobInvocationsArgs, ListAppsJobInvocationsResult, ListAppsJobInvocationsOutputArgs } from "./listAppsJobInvocations";
+export const listAppsJobInvocations: typeof import("./listAppsJobInvocations").listAppsJobInvocations = null as any;
+export const listAppsJobInvocationsOutput: typeof import("./listAppsJobInvocations").listAppsJobInvocationsOutput = null as any;
+utilities.lazyLoad(exports, ["listAppsJobInvocations","listAppsJobInvocationsOutput"], () => require("./listAppsJobInvocations"));
+
 export { ListAppsRegionsArgs, ListAppsRegionsResult, ListAppsRegionsOutputArgs } from "./listAppsRegions";
 export const listAppsRegions: typeof import("./listAppsRegions").listAppsRegions = null as any;
 export const listAppsRegionsOutput: typeof import("./listAppsRegions").listAppsRegionsOutput = null as any;
 utilities.lazyLoad(exports, ["listAppsRegions","listAppsRegionsOutput"], () => require("./listAppsRegions"));
-
-export { ListAppsTiersArgs, ListAppsTiersResult, ListAppsTiersOutputArgs } from "./listAppsTiers";
-export const listAppsTiers: typeof import("./listAppsTiers").listAppsTiers = null as any;
-export const listAppsTiersOutput: typeof import("./listAppsTiers").listAppsTiersOutput = null as any;
-utilities.lazyLoad(exports, ["listAppsTiers","listAppsTiersOutput"], () => require("./listAppsTiers"));
 
 
 // Export enums:
@@ -127,10 +182,16 @@ const _module = {
                 return new App(name, <any>undefined, { urn })
             case "digitalocean-native:apps/v2:AppsAssignAlertDestination":
                 return new AppsAssignAlertDestination(name, <any>undefined, { urn })
+            case "digitalocean-native:apps/v2:AppsCancelEvent":
+                return new AppsCancelEvent(name, <any>undefined, { urn })
+            case "digitalocean-native:apps/v2:AppsCancelJobInvocation":
+                return new AppsCancelJobInvocation(name, <any>undefined, { urn })
             case "digitalocean-native:apps/v2:AppsDeployment":
                 return new AppsDeployment(name, <any>undefined, { urn })
             case "digitalocean-native:apps/v2:AppsListMetricsBandwidthDaily":
                 return new AppsListMetricsBandwidthDaily(name, <any>undefined, { urn })
+            case "digitalocean-native:apps/v2:AppsRestart":
+                return new AppsRestart(name, <any>undefined, { urn })
             case "digitalocean-native:apps/v2:AppsRollback":
                 return new AppsRollback(name, <any>undefined, { urn })
             case "digitalocean-native:apps/v2:AppsValidateAppSpec":

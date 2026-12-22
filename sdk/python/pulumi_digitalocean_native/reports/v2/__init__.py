@@ -7,4 +7,6 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from .list_droplets_neighbors_ids import *
+from .list_droplets_pending_reclaim import *
 from ._inputs import *
+from . import outputs

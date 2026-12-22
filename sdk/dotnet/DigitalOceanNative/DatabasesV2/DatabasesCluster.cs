@@ -13,6 +13,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [DigitalOceanNativeResourceType("digitalocean-native:databases/v2:DatabasesCluster")]
     public partial class DatabasesCluster : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+        /// </summary>
+        [Output("autoscale")]
+        public Output<Outputs.DatabaseClusterAutoscale?> Autoscale { get; private set; } = null!;
+
         [Output("backupRestore")]
         public Output<Outputs.DatabaseBackup?> BackupRestore { get; private set; } = null!;
 
@@ -26,7 +32,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<string?> CreatedAt { get; private set; } = null!;
 
         [Output("database")]
-        public Output<Outputs.DatabaseCluster> Database { get; private set; } = null!;
+        public Output<Outputs.DatabaseClusterRead> Database { get; private set; } = null!;
 
         /// <summary>
         /// An array of strings containing the names of databases created in the database cluster.
@@ -34,14 +40,23 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Output("dbNames")]
         public Output<ImmutableArray<string>> DbNames { get; private set; } = null!;
 
+        [Output("doSettings")]
+        public Output<Outputs.DatabaseClusterDoSettings?> DoSettings { get; private set; } = null!;
+
         /// <summary>
-        /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+        /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
         /// </summary>
         [Output("engine")]
         public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseClusterEngine?> Engine { get; private set; } = null!;
 
         [Output("maintenanceWindow")]
         public Output<Outputs.DatabaseClusterMaintenanceWindow?> MaintenanceWindow { get; private set; } = null!;
+
+        /// <summary>
+        /// Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        /// </summary>
+        [Output("metricsEndpoints")]
+        public Output<ImmutableArray<Outputs.DatabaseServiceEndpoint>> MetricsEndpoints { get; private set; } = null!;
 
         /// <summary>
         /// A unique, human-readable name referring to a database cluster.
@@ -59,13 +74,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<Outputs.DatabaseClusterPrivateConnection?> PrivateConnection { get; private set; } = null!;
 
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+        /// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         [Output("privateNetworkUuid")]
         public Output<string?> PrivateNetworkUuid { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.&lt;br&gt;&lt;br&gt;Requires `project:assign_resource` scope.
         /// </summary>
         [Output("projectId")]
         public Output<string?> ProjectId { get; private set; } = null!;
@@ -86,6 +101,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<ImmutableArray<Outputs.FirewallRule>> Rules { get; private set; } = null!;
 
         /// <summary>
+        /// The connection details for Schema Registry.
+        /// </summary>
+        [Output("schemaRegistryConnection")]
+        public Output<Outputs.DatabaseClusterSchemaRegistryConnection?> SchemaRegistryConnection { get; private set; } = null!;
+
+        /// <summary>
         /// A string representing the semantic version of the database engine in use for the cluster.
         /// </summary>
         [Output("semanticVersion")]
@@ -97,6 +118,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Output("size")]
         public Output<string?> Size { get; private set; } = null!;
 
+        [Output("standbyConnection")]
+        public Output<Outputs.DatabaseClusterStandbyConnection?> StandbyConnection { get; private set; } = null!;
+
+        [Output("standbyPrivateConnection")]
+        public Output<Outputs.DatabaseClusterStandbyPrivateConnection?> StandbyPrivateConnection { get; private set; } = null!;
+
         /// <summary>
         /// A string representing the current status of the database cluster.
         /// </summary>
@@ -104,10 +131,28 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseClusterStatus?> Status { get; private set; } = null!;
 
         /// <summary>
-        /// An array of tags that have been applied to the database cluster.
+        /// Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+        /// </summary>
+        [Output("storageAutoscale")]
+        public Output<Outputs.DatabaseClusterStorageAutoscale?> StorageAutoscale { get; private set; } = null!;
+
+        /// <summary>
+        /// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        /// </summary>
+        [Output("storageSizeMib")]
+        public Output<int?> StorageSizeMib { get; private set; } = null!;
+
+        /// <summary>
+        /// An array of tags (as strings) to apply to the database cluster. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
+
+        /// <summary>
+        /// The connection details for OpenSearch dashboard.
+        /// </summary>
+        [Output("uiConnection")]
+        public Output<Outputs.DatabaseClusterUiConnection?> UiConnection { get; private set; } = null!;
 
         [Output("users")]
         public Output<ImmutableArray<Outputs.DatabaseUser>> Users { get; private set; } = null!;
@@ -176,6 +221,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
 
     public sealed class DatabasesClusterArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.
+        /// </summary>
+        [Input("autoscale")]
+        public Input<Inputs.DatabaseClusterAutoscaleArgs>? Autoscale { get; set; }
+
         [Input("backupRestore")]
         public Input<Inputs.DatabaseBackupArgs>? BackupRestore { get; set; }
 
@@ -200,14 +251,29 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
             set => _dbNames = value;
         }
 
+        [Input("doSettings")]
+        public Input<Inputs.DatabaseClusterDoSettingsArgs>? DoSettings { get; set; }
+
         /// <summary>
-        /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+        /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
         /// </summary>
         [Input("engine", required: true)]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseClusterEngine> Engine { get; set; } = null!;
 
         [Input("maintenanceWindow")]
         public Input<Inputs.DatabaseClusterMaintenanceWindowArgs>? MaintenanceWindow { get; set; }
+
+        [Input("metricsEndpoints")]
+        private InputList<Inputs.DatabaseServiceEndpointArgs>? _metricsEndpoints;
+
+        /// <summary>
+        /// Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).
+        /// </summary>
+        public InputList<Inputs.DatabaseServiceEndpointArgs> MetricsEndpoints
+        {
+            get => _metricsEndpoints ?? (_metricsEndpoints = new InputList<Inputs.DatabaseServiceEndpointArgs>());
+            set => _metricsEndpoints = value;
+        }
 
         /// <summary>
         /// A unique, human-readable name referring to a database cluster.
@@ -225,13 +291,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public Input<Inputs.DatabaseClusterPrivateConnectionArgs>? PrivateConnection { get; set; }
 
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region.
+        /// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster when creating a new database cluster, it will be assigned to your account's default VPC for the region. &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         [Input("privateNetworkUuid")]
         public Input<string>? PrivateNetworkUuid { get; set; }
 
         /// <summary>
-        /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.
+        /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.&lt;br&gt;&lt;br&gt;Requires `project:assign_resource` scope.
         /// </summary>
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
@@ -257,6 +323,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         }
 
         /// <summary>
+        /// The connection details for Schema Registry.
+        /// </summary>
+        [Input("schemaRegistryConnection")]
+        public Input<Inputs.DatabaseClusterSchemaRegistryConnectionArgs>? SchemaRegistryConnection { get; set; }
+
+        /// <summary>
         /// A string representing the semantic version of the database engine in use for the cluster.
         /// </summary>
         [Input("semanticVersion")]
@@ -268,23 +340,47 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         [Input("size", required: true)]
         public Input<string> Size { get; set; } = null!;
 
+        [Input("standbyConnection")]
+        public Input<Inputs.DatabaseClusterStandbyConnectionArgs>? StandbyConnection { get; set; }
+
+        [Input("standbyPrivateConnection")]
+        public Input<Inputs.DatabaseClusterStandbyPrivateConnectionArgs>? StandbyPrivateConnection { get; set; }
+
         /// <summary>
         /// A string representing the current status of the database cluster.
         /// </summary>
         [Input("status")]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseClusterStatus>? Status { get; set; }
 
+        /// <summary>
+        /// Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.
+        /// </summary>
+        [Input("storageAutoscale")]
+        public Input<Inputs.DatabaseClusterStorageAutoscaleArgs>? StorageAutoscale { get; set; }
+
+        /// <summary>
+        /// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+        /// </summary>
+        [Input("storageSizeMib")]
+        public Input<int>? StorageSizeMib { get; set; }
+
         [Input("tags")]
         private InputList<string>? _tags;
 
         /// <summary>
-        /// An array of tags that have been applied to the database cluster.
+        /// An array of tags (as strings) to apply to the database cluster. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         public InputList<string> Tags
         {
             get => _tags ?? (_tags = new InputList<string>());
             set => _tags = value;
         }
+
+        /// <summary>
+        /// The connection details for OpenSearch dashboard.
+        /// </summary>
+        [Input("uiConnection")]
+        public Input<Inputs.DatabaseClusterUiConnectionArgs>? UiConnection { get; set; }
 
         [Input("users")]
         private InputList<Inputs.DatabaseUserArgs>? _users;

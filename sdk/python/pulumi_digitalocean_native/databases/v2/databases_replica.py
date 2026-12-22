@@ -26,12 +26,14 @@ class DatabasesReplicaArgs:
                  connection: pulumi.Input[Optional['DatabaseReplicaConnectionArgs']] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 do_settings: pulumi.Input[Optional['DatabaseReplicaDoSettingsArgs']] = None,
                  private_connection: pulumi.Input[Optional['DatabaseReplicaPrivateConnectionArgs']] = None,
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional['DatabasesReplicaQueryParamsArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['DatabaseReplicaStatus']] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a DatabasesReplica resource.
@@ -39,12 +41,13 @@ class DatabasesReplicaArgs:
         :param pulumi.Input[_builtins.str] name: The name to give the read-only replicating
         :param pulumi.Input[_builtins.str] created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
-        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         :param pulumi.Input['DatabasesReplicaQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be placed in the same region as the cluster.
         :param pulumi.Input[_builtins.str] size: A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
         :param pulumi.Input['DatabaseReplicaStatus'] status: A string representing the current status of the database cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        :param pulumi.Input[_builtins.int] storage_size_mib: Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
         """
         pulumi.set(__self__, "name", name)
         if connection is not None:
@@ -53,6 +56,8 @@ class DatabasesReplicaArgs:
             pulumi.set(__self__, "created_at", created_at)
         if database_cluster_uuid is not None:
             pulumi.set(__self__, "database_cluster_uuid", database_cluster_uuid)
+        if do_settings is not None:
+            pulumi.set(__self__, "do_settings", do_settings)
         if private_connection is not None:
             pulumi.set(__self__, "private_connection", private_connection)
         if private_network_uuid is not None:
@@ -65,6 +70,8 @@ class DatabasesReplicaArgs:
             pulumi.set(__self__, "size", size)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if storage_size_mib is not None:
+            pulumi.set(__self__, "storage_size_mib", storage_size_mib)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -114,6 +121,15 @@ class DatabasesReplicaArgs:
         pulumi.set(self, "database_cluster_uuid", value)
 
     @_builtins.property
+    @pulumi.getter(name="doSettings")
+    def do_settings(self) -> pulumi.Input[Optional['DatabaseReplicaDoSettingsArgs']]:
+        return pulumi.get(self, "do_settings")
+
+    @do_settings.setter
+    def do_settings(self, value: pulumi.Input[Optional['DatabaseReplicaDoSettingsArgs']]):
+        pulumi.set(self, "do_settings", value)
+
+    @_builtins.property
     @pulumi.getter(name="privateConnection")
     def private_connection(self) -> pulumi.Input[Optional['DatabaseReplicaPrivateConnectionArgs']]:
         return pulumi.get(self, "private_connection")
@@ -126,7 +142,7 @@ class DatabasesReplicaArgs:
     @pulumi.getter(name="privateNetworkUuid")
     def private_network_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "private_network_uuid")
 
@@ -183,10 +199,22 @@ class DatabasesReplicaArgs:
         pulumi.set(self, "status", value)
 
     @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @storage_size_mib.setter
+    def storage_size_mib(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "storage_size_mib", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -204,6 +232,7 @@ class DatabasesReplica(pulumi.CustomResource):
                  connection: pulumi.Input[Optional[Union['DatabaseReplicaConnectionArgs', 'DatabaseReplicaConnectionArgsDict', 'outputs.DatabaseReplicaConnection']]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 do_settings: pulumi.Input[Optional[Union['DatabaseReplicaDoSettingsArgs', 'DatabaseReplicaDoSettingsArgsDict', 'outputs.DatabaseReplicaDoSettings']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_connection: pulumi.Input[Optional[Union['DatabaseReplicaPrivateConnectionArgs', 'DatabaseReplicaPrivateConnectionArgsDict', 'outputs.DatabaseReplicaPrivateConnection']]] = None,
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
@@ -211,6 +240,7 @@ class DatabasesReplica(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['DatabaseReplicaStatus']] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
@@ -221,12 +251,13 @@ class DatabasesReplica(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
         :param pulumi.Input[_builtins.str] name: The name to give the read-only replicating
-        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        :param pulumi.Input[_builtins.str] private_network_uuid: A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         :param pulumi.Input[Union['DatabasesReplicaQueryParamsArgs', 'DatabasesReplicaQueryParamsArgsDict', 'outputs.DatabasesReplicaQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be placed in the same region as the cluster.
         :param pulumi.Input[_builtins.str] size: A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
         :param pulumi.Input['DatabaseReplicaStatus'] status: A string representing the current status of the database cluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        :param pulumi.Input[_builtins.int] storage_size_mib: Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
         """
         ...
     @overload
@@ -255,6 +286,7 @@ class DatabasesReplica(pulumi.CustomResource):
                  connection: pulumi.Input[Optional[Union['DatabaseReplicaConnectionArgs', 'DatabaseReplicaConnectionArgsDict', 'outputs.DatabaseReplicaConnection']]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 do_settings: pulumi.Input[Optional[Union['DatabaseReplicaDoSettingsArgs', 'DatabaseReplicaDoSettingsArgsDict', 'outputs.DatabaseReplicaDoSettings']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_connection: pulumi.Input[Optional[Union['DatabaseReplicaPrivateConnectionArgs', 'DatabaseReplicaPrivateConnectionArgsDict', 'outputs.DatabaseReplicaPrivateConnection']]] = None,
                  private_network_uuid: pulumi.Input[Optional[_builtins.str]] = None,
@@ -262,6 +294,7 @@ class DatabasesReplica(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['DatabaseReplicaStatus']] = None,
+                 storage_size_mib: pulumi.Input[Optional[_builtins.int]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -275,6 +308,7 @@ class DatabasesReplica(pulumi.CustomResource):
             __props__.__dict__["connection"] = connection
             __props__.__dict__["created_at"] = created_at
             __props__.__dict__["database_cluster_uuid"] = database_cluster_uuid
+            __props__.__dict__["do_settings"] = do_settings
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
@@ -284,6 +318,7 @@ class DatabasesReplica(pulumi.CustomResource):
             __props__.__dict__["region"] = region
             __props__.__dict__["size"] = size
             __props__.__dict__["status"] = status
+            __props__.__dict__["storage_size_mib"] = storage_size_mib
             __props__.__dict__["tags"] = tags
             __props__.__dict__["replica"] = None
         super(DatabasesReplica, __self__).__init__(
@@ -310,6 +345,7 @@ class DatabasesReplica(pulumi.CustomResource):
 
         __props__.__dict__["connection"] = None
         __props__.__dict__["created_at"] = None
+        __props__.__dict__["do_settings"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["private_connection"] = None
         __props__.__dict__["private_network_uuid"] = None
@@ -318,6 +354,7 @@ class DatabasesReplica(pulumi.CustomResource):
         __props__.__dict__["replica"] = None
         __props__.__dict__["size"] = None
         __props__.__dict__["status"] = None
+        __props__.__dict__["storage_size_mib"] = None
         __props__.__dict__["tags"] = None
         return DatabasesReplica(resource_name, opts=opts, __props__=__props__)
 
@@ -341,6 +378,11 @@ class DatabasesReplica(pulumi.CustomResource):
         return pulumi.get(self, "created_at")
 
     @_builtins.property
+    @pulumi.getter(name="doSettings")
+    def do_settings(self) -> pulumi.Output[Optional['outputs.DatabaseReplicaDoSettings']]:
+        return pulumi.get(self, "do_settings")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -357,7 +399,7 @@ class DatabasesReplica(pulumi.CustomResource):
     @pulumi.getter(name="privateNetworkUuid")
     def private_network_uuid(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+        A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
         """
         return pulumi.get(self, "private_network_uuid")
 
@@ -379,7 +421,7 @@ class DatabasesReplica(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def replica(self) -> pulumi.Output[Optional['outputs.DatabaseReplica']]:
+    def replica(self) -> pulumi.Output[Optional['outputs.DatabaseReplicaRead']]:
         return pulumi.get(self, "replica")
 
     @_builtins.property
@@ -399,10 +441,18 @@ class DatabasesReplica(pulumi.CustomResource):
         return pulumi.get(self, "status")
 
     @_builtins.property
+    @pulumi.getter(name="storageSizeMib")
+    def storage_size_mib(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+        """
+        return pulumi.get(self, "storage_size_mib")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+        A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
         """
         return pulumi.get(self, "tags")
 

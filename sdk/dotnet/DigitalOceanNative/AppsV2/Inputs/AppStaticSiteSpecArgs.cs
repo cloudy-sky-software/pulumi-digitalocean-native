@@ -13,6 +13,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
 
     public sealed class AppStaticSiteSpecArgs : global::Pulumi.ResourceArgs
     {
+        [Input("bitbucket")]
+        public Input<Inputs.AppsBitbucketSourceSpecArgs>? Bitbucket { get; set; }
+
         /// <summary>
         /// An optional build command to run while building this component from source.
         /// </summary>
@@ -26,7 +29,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? CatchallDocument { get; set; }
 
         [Input("cors")]
-        public Input<Inputs.AppsCorsPolicyArgs>? Cors { get; set; }
+        public Input<Inputs.AppStaticSiteSpecPropertiesCorsArgs>? Cors { get; set; }
 
         /// <summary>
         /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -35,7 +38,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? DockerfilePath { get; set; }
 
         /// <summary>
-        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://www.digitalocean.com/docs/app-platform/).
+        /// An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         /// </summary>
         [Input("environmentSlug")]
         public Input<string>? EnvironmentSlug { get; set; }
@@ -77,7 +80,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         public Input<string>? IndexDocument { get; set; }
 
         [Input("logDestinations")]
-        public Input<Inputs.AppLogDestinationDefinitionArgs>? LogDestinations { get; set; }
+        private InputList<Inputs.AppLogDestinationDefinitionArgs>? _logDestinations;
+
+        /// <summary>
+        /// A list of configured log forwarding destinations.
+        /// </summary>
+        public InputList<Inputs.AppLogDestinationDefinitionArgs> LogDestinations
+        {
+            get => _logDestinations ?? (_logDestinations = new InputList<Inputs.AppLogDestinationDefinitionArgs>());
+            set => _logDestinations = value;
+        }
 
         /// <summary>
         /// The name. Must be unique across all components within the same app.
@@ -95,7 +107,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
         private InputList<Inputs.AppRouteSpecArgs>? _routes;
 
         /// <summary>
-        /// A list of HTTP routes that should be routed to this component.
+        /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         /// </summary>
         public InputList<Inputs.AppRouteSpecArgs> Routes
         {

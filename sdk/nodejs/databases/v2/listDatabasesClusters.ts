@@ -23,7 +23,7 @@ export interface ListDatabasesClustersArgs {
 }
 
 export interface ListDatabasesClustersResult {
-    readonly databases?: outputs.databases.v2.DatabaseCluster[];
+    readonly databases?: outputs.databases.v2.DatabaseClusterRead[];
 }
 export function listDatabasesClustersOutput(args?: ListDatabasesClustersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListDatabasesClustersResult> {
     args = args || {};

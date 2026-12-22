@@ -13,6 +13,426 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+type AmdGpuDeviceMetricsExporterPlugin struct {
+	// Indicates whether the AMD Device Metrics Exporter is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// AmdGpuDeviceMetricsExporterPluginInput is an input type that accepts AmdGpuDeviceMetricsExporterPluginArgs and AmdGpuDeviceMetricsExporterPluginOutput values.
+// You can construct a concrete instance of `AmdGpuDeviceMetricsExporterPluginInput` via:
+//
+//	AmdGpuDeviceMetricsExporterPluginArgs{...}
+type AmdGpuDeviceMetricsExporterPluginInput interface {
+	pulumi.Input
+
+	ToAmdGpuDeviceMetricsExporterPluginOutput() AmdGpuDeviceMetricsExporterPluginOutput
+	ToAmdGpuDeviceMetricsExporterPluginOutputWithContext(context.Context) AmdGpuDeviceMetricsExporterPluginOutput
+}
+
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+type AmdGpuDeviceMetricsExporterPluginArgs struct {
+	// Indicates whether the AMD Device Metrics Exporter is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (AmdGpuDeviceMetricsExporterPluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AmdGpuDeviceMetricsExporterPlugin)(nil)).Elem()
+}
+
+func (i AmdGpuDeviceMetricsExporterPluginArgs) ToAmdGpuDeviceMetricsExporterPluginOutput() AmdGpuDeviceMetricsExporterPluginOutput {
+	return i.ToAmdGpuDeviceMetricsExporterPluginOutputWithContext(context.Background())
+}
+
+func (i AmdGpuDeviceMetricsExporterPluginArgs) ToAmdGpuDeviceMetricsExporterPluginOutputWithContext(ctx context.Context) AmdGpuDeviceMetricsExporterPluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDeviceMetricsExporterPluginOutput)
+}
+
+func (i AmdGpuDeviceMetricsExporterPluginArgs) ToAmdGpuDeviceMetricsExporterPluginPtrOutput() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return i.ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(context.Background())
+}
+
+func (i AmdGpuDeviceMetricsExporterPluginArgs) ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(ctx context.Context) AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDeviceMetricsExporterPluginOutput).ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(ctx)
+}
+
+// AmdGpuDeviceMetricsExporterPluginPtrInput is an input type that accepts AmdGpuDeviceMetricsExporterPluginArgs, AmdGpuDeviceMetricsExporterPluginPtr and AmdGpuDeviceMetricsExporterPluginPtrOutput values.
+// You can construct a concrete instance of `AmdGpuDeviceMetricsExporterPluginPtrInput` via:
+//
+//	        AmdGpuDeviceMetricsExporterPluginArgs{...}
+//
+//	or:
+//
+//	        nil
+type AmdGpuDeviceMetricsExporterPluginPtrInput interface {
+	pulumi.Input
+
+	ToAmdGpuDeviceMetricsExporterPluginPtrOutput() AmdGpuDeviceMetricsExporterPluginPtrOutput
+	ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(context.Context) AmdGpuDeviceMetricsExporterPluginPtrOutput
+}
+
+type amdGpuDeviceMetricsExporterPluginPtrType AmdGpuDeviceMetricsExporterPluginArgs
+
+func AmdGpuDeviceMetricsExporterPluginPtr(v *AmdGpuDeviceMetricsExporterPluginArgs) AmdGpuDeviceMetricsExporterPluginPtrInput {
+	return (*amdGpuDeviceMetricsExporterPluginPtrType)(v)
+}
+
+func (*amdGpuDeviceMetricsExporterPluginPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AmdGpuDeviceMetricsExporterPlugin)(nil)).Elem()
+}
+
+func (i *amdGpuDeviceMetricsExporterPluginPtrType) ToAmdGpuDeviceMetricsExporterPluginPtrOutput() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return i.ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(context.Background())
+}
+
+func (i *amdGpuDeviceMetricsExporterPluginPtrType) ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(ctx context.Context) AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+type AmdGpuDeviceMetricsExporterPluginOutput struct{ *pulumi.OutputState }
+
+func (AmdGpuDeviceMetricsExporterPluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AmdGpuDeviceMetricsExporterPlugin)(nil)).Elem()
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginOutput) ToAmdGpuDeviceMetricsExporterPluginOutput() AmdGpuDeviceMetricsExporterPluginOutput {
+	return o
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginOutput) ToAmdGpuDeviceMetricsExporterPluginOutputWithContext(ctx context.Context) AmdGpuDeviceMetricsExporterPluginOutput {
+	return o
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginOutput) ToAmdGpuDeviceMetricsExporterPluginPtrOutput() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(context.Background())
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginOutput) ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(ctx context.Context) AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AmdGpuDeviceMetricsExporterPlugin) *AmdGpuDeviceMetricsExporterPlugin {
+		return &v
+	}).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// Indicates whether the AMD Device Metrics Exporter is enabled.
+func (o AmdGpuDeviceMetricsExporterPluginOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AmdGpuDeviceMetricsExporterPlugin) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type AmdGpuDeviceMetricsExporterPluginPtrOutput struct{ *pulumi.OutputState }
+
+func (AmdGpuDeviceMetricsExporterPluginPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AmdGpuDeviceMetricsExporterPlugin)(nil)).Elem()
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginPtrOutput) ToAmdGpuDeviceMetricsExporterPluginPtrOutput() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginPtrOutput) ToAmdGpuDeviceMetricsExporterPluginPtrOutputWithContext(ctx context.Context) AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o
+}
+
+func (o AmdGpuDeviceMetricsExporterPluginPtrOutput) Elem() AmdGpuDeviceMetricsExporterPluginOutput {
+	return o.ApplyT(func(v *AmdGpuDeviceMetricsExporterPlugin) AmdGpuDeviceMetricsExporterPlugin {
+		if v != nil {
+			return *v
+		}
+		var ret AmdGpuDeviceMetricsExporterPlugin
+		return ret
+	}).(AmdGpuDeviceMetricsExporterPluginOutput)
+}
+
+// Indicates whether the AMD Device Metrics Exporter is enabled.
+func (o AmdGpuDeviceMetricsExporterPluginPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AmdGpuDeviceMetricsExporterPlugin) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+type AmdGpuDevicePlugin struct {
+	// Indicates whether the AMD GPU Device Plugin is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// AmdGpuDevicePluginInput is an input type that accepts AmdGpuDevicePluginArgs and AmdGpuDevicePluginOutput values.
+// You can construct a concrete instance of `AmdGpuDevicePluginInput` via:
+//
+//	AmdGpuDevicePluginArgs{...}
+type AmdGpuDevicePluginInput interface {
+	pulumi.Input
+
+	ToAmdGpuDevicePluginOutput() AmdGpuDevicePluginOutput
+	ToAmdGpuDevicePluginOutputWithContext(context.Context) AmdGpuDevicePluginOutput
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+type AmdGpuDevicePluginArgs struct {
+	// Indicates whether the AMD GPU Device Plugin is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (AmdGpuDevicePluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AmdGpuDevicePlugin)(nil)).Elem()
+}
+
+func (i AmdGpuDevicePluginArgs) ToAmdGpuDevicePluginOutput() AmdGpuDevicePluginOutput {
+	return i.ToAmdGpuDevicePluginOutputWithContext(context.Background())
+}
+
+func (i AmdGpuDevicePluginArgs) ToAmdGpuDevicePluginOutputWithContext(ctx context.Context) AmdGpuDevicePluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDevicePluginOutput)
+}
+
+func (i AmdGpuDevicePluginArgs) ToAmdGpuDevicePluginPtrOutput() AmdGpuDevicePluginPtrOutput {
+	return i.ToAmdGpuDevicePluginPtrOutputWithContext(context.Background())
+}
+
+func (i AmdGpuDevicePluginArgs) ToAmdGpuDevicePluginPtrOutputWithContext(ctx context.Context) AmdGpuDevicePluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDevicePluginOutput).ToAmdGpuDevicePluginPtrOutputWithContext(ctx)
+}
+
+// AmdGpuDevicePluginPtrInput is an input type that accepts AmdGpuDevicePluginArgs, AmdGpuDevicePluginPtr and AmdGpuDevicePluginPtrOutput values.
+// You can construct a concrete instance of `AmdGpuDevicePluginPtrInput` via:
+//
+//	        AmdGpuDevicePluginArgs{...}
+//
+//	or:
+//
+//	        nil
+type AmdGpuDevicePluginPtrInput interface {
+	pulumi.Input
+
+	ToAmdGpuDevicePluginPtrOutput() AmdGpuDevicePluginPtrOutput
+	ToAmdGpuDevicePluginPtrOutputWithContext(context.Context) AmdGpuDevicePluginPtrOutput
+}
+
+type amdGpuDevicePluginPtrType AmdGpuDevicePluginArgs
+
+func AmdGpuDevicePluginPtr(v *AmdGpuDevicePluginArgs) AmdGpuDevicePluginPtrInput {
+	return (*amdGpuDevicePluginPtrType)(v)
+}
+
+func (*amdGpuDevicePluginPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AmdGpuDevicePlugin)(nil)).Elem()
+}
+
+func (i *amdGpuDevicePluginPtrType) ToAmdGpuDevicePluginPtrOutput() AmdGpuDevicePluginPtrOutput {
+	return i.ToAmdGpuDevicePluginPtrOutputWithContext(context.Background())
+}
+
+func (i *amdGpuDevicePluginPtrType) ToAmdGpuDevicePluginPtrOutputWithContext(ctx context.Context) AmdGpuDevicePluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+type AmdGpuDevicePluginOutput struct{ *pulumi.OutputState }
+
+func (AmdGpuDevicePluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AmdGpuDevicePlugin)(nil)).Elem()
+}
+
+func (o AmdGpuDevicePluginOutput) ToAmdGpuDevicePluginOutput() AmdGpuDevicePluginOutput {
+	return o
+}
+
+func (o AmdGpuDevicePluginOutput) ToAmdGpuDevicePluginOutputWithContext(ctx context.Context) AmdGpuDevicePluginOutput {
+	return o
+}
+
+func (o AmdGpuDevicePluginOutput) ToAmdGpuDevicePluginPtrOutput() AmdGpuDevicePluginPtrOutput {
+	return o.ToAmdGpuDevicePluginPtrOutputWithContext(context.Background())
+}
+
+func (o AmdGpuDevicePluginOutput) ToAmdGpuDevicePluginPtrOutputWithContext(ctx context.Context) AmdGpuDevicePluginPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AmdGpuDevicePlugin) *AmdGpuDevicePlugin {
+		return &v
+	}).(AmdGpuDevicePluginPtrOutput)
+}
+
+// Indicates whether the AMD GPU Device Plugin is enabled.
+func (o AmdGpuDevicePluginOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AmdGpuDevicePlugin) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type AmdGpuDevicePluginPtrOutput struct{ *pulumi.OutputState }
+
+func (AmdGpuDevicePluginPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AmdGpuDevicePlugin)(nil)).Elem()
+}
+
+func (o AmdGpuDevicePluginPtrOutput) ToAmdGpuDevicePluginPtrOutput() AmdGpuDevicePluginPtrOutput {
+	return o
+}
+
+func (o AmdGpuDevicePluginPtrOutput) ToAmdGpuDevicePluginPtrOutputWithContext(ctx context.Context) AmdGpuDevicePluginPtrOutput {
+	return o
+}
+
+func (o AmdGpuDevicePluginPtrOutput) Elem() AmdGpuDevicePluginOutput {
+	return o.ApplyT(func(v *AmdGpuDevicePlugin) AmdGpuDevicePlugin {
+		if v != nil {
+			return *v
+		}
+		var ret AmdGpuDevicePlugin
+		return ret
+	}).(AmdGpuDevicePluginOutput)
+}
+
+// Indicates whether the AMD GPU Device Plugin is enabled.
+func (o AmdGpuDevicePluginPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AmdGpuDevicePlugin) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+type AmdGpuDraDriver struct {
+	// Indicates whether the AMD GPU DRA Driver is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// AmdGpuDraDriverInput is an input type that accepts AmdGpuDraDriverArgs and AmdGpuDraDriverOutput values.
+// You can construct a concrete instance of `AmdGpuDraDriverInput` via:
+//
+//	AmdGpuDraDriverArgs{...}
+type AmdGpuDraDriverInput interface {
+	pulumi.Input
+
+	ToAmdGpuDraDriverOutput() AmdGpuDraDriverOutput
+	ToAmdGpuDraDriverOutputWithContext(context.Context) AmdGpuDraDriverOutput
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+type AmdGpuDraDriverArgs struct {
+	// Indicates whether the AMD GPU DRA Driver is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (AmdGpuDraDriverArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AmdGpuDraDriver)(nil)).Elem()
+}
+
+func (i AmdGpuDraDriverArgs) ToAmdGpuDraDriverOutput() AmdGpuDraDriverOutput {
+	return i.ToAmdGpuDraDriverOutputWithContext(context.Background())
+}
+
+func (i AmdGpuDraDriverArgs) ToAmdGpuDraDriverOutputWithContext(ctx context.Context) AmdGpuDraDriverOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDraDriverOutput)
+}
+
+func (i AmdGpuDraDriverArgs) ToAmdGpuDraDriverPtrOutput() AmdGpuDraDriverPtrOutput {
+	return i.ToAmdGpuDraDriverPtrOutputWithContext(context.Background())
+}
+
+func (i AmdGpuDraDriverArgs) ToAmdGpuDraDriverPtrOutputWithContext(ctx context.Context) AmdGpuDraDriverPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDraDriverOutput).ToAmdGpuDraDriverPtrOutputWithContext(ctx)
+}
+
+// AmdGpuDraDriverPtrInput is an input type that accepts AmdGpuDraDriverArgs, AmdGpuDraDriverPtr and AmdGpuDraDriverPtrOutput values.
+// You can construct a concrete instance of `AmdGpuDraDriverPtrInput` via:
+//
+//	        AmdGpuDraDriverArgs{...}
+//
+//	or:
+//
+//	        nil
+type AmdGpuDraDriverPtrInput interface {
+	pulumi.Input
+
+	ToAmdGpuDraDriverPtrOutput() AmdGpuDraDriverPtrOutput
+	ToAmdGpuDraDriverPtrOutputWithContext(context.Context) AmdGpuDraDriverPtrOutput
+}
+
+type amdGpuDraDriverPtrType AmdGpuDraDriverArgs
+
+func AmdGpuDraDriverPtr(v *AmdGpuDraDriverArgs) AmdGpuDraDriverPtrInput {
+	return (*amdGpuDraDriverPtrType)(v)
+}
+
+func (*amdGpuDraDriverPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AmdGpuDraDriver)(nil)).Elem()
+}
+
+func (i *amdGpuDraDriverPtrType) ToAmdGpuDraDriverPtrOutput() AmdGpuDraDriverPtrOutput {
+	return i.ToAmdGpuDraDriverPtrOutputWithContext(context.Background())
+}
+
+func (i *amdGpuDraDriverPtrType) ToAmdGpuDraDriverPtrOutputWithContext(ctx context.Context) AmdGpuDraDriverPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AmdGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+type AmdGpuDraDriverOutput struct{ *pulumi.OutputState }
+
+func (AmdGpuDraDriverOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AmdGpuDraDriver)(nil)).Elem()
+}
+
+func (o AmdGpuDraDriverOutput) ToAmdGpuDraDriverOutput() AmdGpuDraDriverOutput {
+	return o
+}
+
+func (o AmdGpuDraDriverOutput) ToAmdGpuDraDriverOutputWithContext(ctx context.Context) AmdGpuDraDriverOutput {
+	return o
+}
+
+func (o AmdGpuDraDriverOutput) ToAmdGpuDraDriverPtrOutput() AmdGpuDraDriverPtrOutput {
+	return o.ToAmdGpuDraDriverPtrOutputWithContext(context.Background())
+}
+
+func (o AmdGpuDraDriverOutput) ToAmdGpuDraDriverPtrOutputWithContext(ctx context.Context) AmdGpuDraDriverPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AmdGpuDraDriver) *AmdGpuDraDriver {
+		return &v
+	}).(AmdGpuDraDriverPtrOutput)
+}
+
+// Indicates whether the AMD GPU DRA Driver is enabled.
+func (o AmdGpuDraDriverOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AmdGpuDraDriver) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type AmdGpuDraDriverPtrOutput struct{ *pulumi.OutputState }
+
+func (AmdGpuDraDriverPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AmdGpuDraDriver)(nil)).Elem()
+}
+
+func (o AmdGpuDraDriverPtrOutput) ToAmdGpuDraDriverPtrOutput() AmdGpuDraDriverPtrOutput {
+	return o
+}
+
+func (o AmdGpuDraDriverPtrOutput) ToAmdGpuDraDriverPtrOutputWithContext(ctx context.Context) AmdGpuDraDriverPtrOutput {
+	return o
+}
+
+func (o AmdGpuDraDriverPtrOutput) Elem() AmdGpuDraDriverOutput {
+	return o.ApplyT(func(v *AmdGpuDraDriver) AmdGpuDraDriver {
+		if v != nil {
+			return *v
+		}
+		var ret AmdGpuDraDriver
+		return ret
+	}).(AmdGpuDraDriverOutput)
+}
+
+// Indicates whether the AMD GPU DRA Driver is enabled.
+func (o AmdGpuDraDriverPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AmdGpuDraDriver) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type AssociatedKubernetesResource struct {
 	// The ID of a resource associated with a Kubernetes cluster.
 	Id *string `pulumi:"id"`
@@ -75,44 +495,85 @@ type AssociatedKubernetesResources struct {
 }
 
 type Cluster struct {
+	// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+	AmdGpuDeviceMetricsExporterPlugin *AmdGpuDeviceMetricsExporterPlugin `pulumi:"amdGpuDeviceMetricsExporterPlugin"`
+	// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+	AmdGpuDevicePlugin *AmdGpuDevicePlugin `pulumi:"amdGpuDevicePlugin"`
+	// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+	AmdGpuDraDriver *AmdGpuDraDriver `pulumi:"amdGpuDraDriver"`
 	// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 	AutoUpgrade *bool `pulumi:"autoUpgrade"`
-	// The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+	// An object specifying custom cluster autoscaler configuration.
+	ClusterAutoscalerConfiguration *ClusterAutoscalerConfiguration `pulumi:"clusterAutoscalerConfiguration"`
+	// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
 	ClusterSubnet *string `pulumi:"clusterSubnet"`
+	// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+	ControlPlaneFirewall *ControlPlaneFirewall `pulumi:"controlPlaneFirewall"`
+	// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+	CorednsAutoscaler *CorednsAutoscaler `pulumi:"corednsAutoscaler"`
 	// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// The base URL of the API server on the Kubernetes master node.
 	Endpoint *string `pulumi:"endpoint"`
-	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+	GpuOperatorReady *bool `pulumi:"gpuOperatorReady"`
+	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 	Ha *bool `pulumi:"ha"`
 	// A unique ID that can be used to identify and reference a Kubernetes cluster.
 	Id *string `pulumi:"id"`
+	// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+	Insights *InsightsOptIn2 `pulumi:"insights"`
 	// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
 	Ipv4 *string `pulumi:"ipv4"`
+	// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+	IsolatedWorkers *bool `pulumi:"isolatedWorkers"`
 	// An object specifying the maintenance window policy for the Kubernetes cluster.
 	MaintenancePolicy *MaintenancePolicy `pulumi:"maintenancePolicy"`
+	// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+	MaxPodsPerNode *ClusterMaxPodsPerNode `pulumi:"maxPodsPerNode"`
 	// A human-readable name for a Kubernetes cluster.
 	Name string `pulumi:"name"`
+	// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+	NfsCsiPlugin *NfsCsiPlugin `pulumi:"nfsCsiPlugin"`
 	// An object specifying the details of the worker nodes available to the Kubernetes cluster.
 	NodePools []KubernetesNodePoolType `pulumi:"nodePools"`
+	// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+	NvidiaGpuDevicePlugin *NvidiaGpuDevicePlugin `pulumi:"nvidiaGpuDevicePlugin"`
+	// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+	NvidiaGpuDraDriver *NvidiaGpuDraDriver `pulumi:"nvidiaGpuDraDriver"`
+	// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+	P2pOciRegistryPlugin *P2pOciRegistryPlugin `pulumi:"p2pOciRegistryPlugin"`
+	// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+	RdmaSharedDevPlugin *RdmaSharedDevPlugin `pulumi:"rdmaSharedDevPlugin"`
 	// The slug identifier for the region where the Kubernetes cluster is located.
 	Region string `pulumi:"region"`
-	// A read-only boolean value indicating if a container registry is integrated with the cluster.
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
 	RegistryEnabled *bool `pulumi:"registryEnabled"`
+	// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+	RoutingAgent *RoutingAgent `pulumi:"routingAgent"`
 	// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
 	ServiceSubnet *string `pulumi:"serviceSubnet"`
+	// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+	Sso *Sso `pulumi:"sso"`
 	// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
 	Status *ClusterStatusProperties `pulumi:"status"`
 	// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
 	SurgeUpgrade *bool `pulumi:"surgeUpgrade"`
-	// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+	// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 	Tags []string `pulumi:"tags"`
 	// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
 	Version string `pulumi:"version"`
-	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 	VpcUuid *string `pulumi:"vpcUuid"`
+	// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+	// create, the default subnet for the VPC is used. This value cannot be changed
+	// after the cluster is created.
+	//
+	// `vpc_uuid` must also be set.
+	// <br><br>Requires `vpc:read` scope.
+	WorkerSubnetUuid *string `pulumi:"workerSubnetUuid"`
 }
 
 // Defaults sets the appropriate defaults for Cluster
@@ -125,10 +586,20 @@ func (val *Cluster) Defaults() *Cluster {
 		autoUpgrade_ := false
 		tmp.AutoUpgrade = &autoUpgrade_
 	}
-	if tmp.Ha == nil {
-		ha_ := false
-		tmp.Ha = &ha_
+	if tmp.GpuOperatorReady == nil {
+		gpuOperatorReady_ := false
+		tmp.GpuOperatorReady = &gpuOperatorReady_
 	}
+	if tmp.IsolatedWorkers == nil {
+		isolatedWorkers_ := false
+		tmp.IsolatedWorkers = &isolatedWorkers_
+	}
+	if tmp.MaxPodsPerNode == nil {
+		maxPodsPerNode_ := ClusterMaxPodsPerNode(110)
+		tmp.MaxPodsPerNode = &maxPodsPerNode_
+	}
+	tmp.Sso = tmp.Sso.Defaults()
+
 	if tmp.SurgeUpgrade == nil {
 		surgeUpgrade_ := false
 		tmp.SurgeUpgrade = &surgeUpgrade_
@@ -150,14 +621,44 @@ func (o ClusterOutput) ToClusterOutputWithContext(ctx context.Context) ClusterOu
 	return o
 }
 
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+func (o ClusterOutput) AmdGpuDeviceMetricsExporterPlugin() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ApplyT(func(v Cluster) *AmdGpuDeviceMetricsExporterPlugin { return v.AmdGpuDeviceMetricsExporterPlugin }).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+func (o ClusterOutput) AmdGpuDevicePlugin() AmdGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v Cluster) *AmdGpuDevicePlugin { return v.AmdGpuDevicePlugin }).(AmdGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+func (o ClusterOutput) AmdGpuDraDriver() AmdGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v Cluster) *AmdGpuDraDriver { return v.AmdGpuDraDriver }).(AmdGpuDraDriverPtrOutput)
+}
+
 // A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 func (o ClusterOutput) AutoUpgrade() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Cluster) *bool { return v.AutoUpgrade }).(pulumi.BoolPtrOutput)
 }
 
-// The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+// An object specifying custom cluster autoscaler configuration.
+func (o ClusterOutput) ClusterAutoscalerConfiguration() ClusterAutoscalerConfigurationPtrOutput {
+	return o.ApplyT(func(v Cluster) *ClusterAutoscalerConfiguration { return v.ClusterAutoscalerConfiguration }).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
 func (o ClusterOutput) ClusterSubnet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Cluster) *string { return v.ClusterSubnet }).(pulumi.StringPtrOutput)
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+func (o ClusterOutput) ControlPlaneFirewall() ControlPlaneFirewallPtrOutput {
+	return o.ApplyT(func(v Cluster) *ControlPlaneFirewall { return v.ControlPlaneFirewall }).(ControlPlaneFirewallPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+func (o ClusterOutput) CorednsAutoscaler() CorednsAutoscalerPtrOutput {
+	return o.ApplyT(func(v Cluster) *CorednsAutoscaler { return v.CorednsAutoscaler }).(CorednsAutoscalerPtrOutput)
 }
 
 // A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
@@ -170,7 +671,12 @@ func (o ClusterOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Cluster) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
-// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o ClusterOutput) GpuOperatorReady() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Cluster) *bool { return v.GpuOperatorReady }).(pulumi.BoolPtrOutput)
+}
+
+// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 func (o ClusterOutput) Ha() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Cluster) *bool { return v.Ha }).(pulumi.BoolPtrOutput)
 }
@@ -180,9 +686,19 @@ func (o ClusterOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Cluster) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
+// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+func (o ClusterOutput) Insights() InsightsOptIn2PtrOutput {
+	return o.ApplyT(func(v Cluster) *InsightsOptIn2 { return v.Insights }).(InsightsOptIn2PtrOutput)
+}
+
 // The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
 func (o ClusterOutput) Ipv4() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Cluster) *string { return v.Ipv4 }).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+func (o ClusterOutput) IsolatedWorkers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Cluster) *bool { return v.IsolatedWorkers }).(pulumi.BoolPtrOutput)
 }
 
 // An object specifying the maintenance window policy for the Kubernetes cluster.
@@ -190,9 +706,19 @@ func (o ClusterOutput) MaintenancePolicy() MaintenancePolicyPtrOutput {
 	return o.ApplyT(func(v Cluster) *MaintenancePolicy { return v.MaintenancePolicy }).(MaintenancePolicyPtrOutput)
 }
 
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+func (o ClusterOutput) MaxPodsPerNode() ClusterMaxPodsPerNodePtrOutput {
+	return o.ApplyT(func(v Cluster) *ClusterMaxPodsPerNode { return v.MaxPodsPerNode }).(ClusterMaxPodsPerNodePtrOutput)
+}
+
 // A human-readable name for a Kubernetes cluster.
 func (o ClusterOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Cluster) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+func (o ClusterOutput) NfsCsiPlugin() NfsCsiPluginPtrOutput {
+	return o.ApplyT(func(v Cluster) *NfsCsiPlugin { return v.NfsCsiPlugin }).(NfsCsiPluginPtrOutput)
 }
 
 // An object specifying the details of the worker nodes available to the Kubernetes cluster.
@@ -200,19 +726,49 @@ func (o ClusterOutput) NodePools() KubernetesNodePoolTypeArrayOutput {
 	return o.ApplyT(func(v Cluster) []KubernetesNodePoolType { return v.NodePools }).(KubernetesNodePoolTypeArrayOutput)
 }
 
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+func (o ClusterOutput) NvidiaGpuDevicePlugin() NvidiaGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v Cluster) *NvidiaGpuDevicePlugin { return v.NvidiaGpuDevicePlugin }).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+func (o ClusterOutput) NvidiaGpuDraDriver() NvidiaGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v Cluster) *NvidiaGpuDraDriver { return v.NvidiaGpuDraDriver }).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+func (o ClusterOutput) P2pOciRegistryPlugin() P2pOciRegistryPluginPtrOutput {
+	return o.ApplyT(func(v Cluster) *P2pOciRegistryPlugin { return v.P2pOciRegistryPlugin }).(P2pOciRegistryPluginPtrOutput)
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+func (o ClusterOutput) RdmaSharedDevPlugin() RdmaSharedDevPluginPtrOutput {
+	return o.ApplyT(func(v Cluster) *RdmaSharedDevPlugin { return v.RdmaSharedDevPlugin }).(RdmaSharedDevPluginPtrOutput)
+}
+
 // The slug identifier for the region where the Kubernetes cluster is located.
 func (o ClusterOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v Cluster) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// A read-only boolean value indicating if a container registry is integrated with the cluster.
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
 func (o ClusterOutput) RegistryEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Cluster) *bool { return v.RegistryEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+func (o ClusterOutput) RoutingAgent() RoutingAgentPtrOutput {
+	return o.ApplyT(func(v Cluster) *RoutingAgent { return v.RoutingAgent }).(RoutingAgentPtrOutput)
 }
 
 // The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
 func (o ClusterOutput) ServiceSubnet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Cluster) *string { return v.ServiceSubnet }).(pulumi.StringPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+func (o ClusterOutput) Sso() SsoPtrOutput {
+	return o.ApplyT(func(v Cluster) *Sso { return v.Sso }).(SsoPtrOutput)
 }
 
 // An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
@@ -225,7 +781,7 @@ func (o ClusterOutput) SurgeUpgrade() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Cluster) *bool { return v.SurgeUpgrade }).(pulumi.BoolPtrOutput)
 }
 
-// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 func (o ClusterOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Cluster) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -240,9 +796,19 @@ func (o ClusterOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v Cluster) string { return v.Version }).(pulumi.StringOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 func (o ClusterOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Cluster) *string { return v.VpcUuid }).(pulumi.StringPtrOutput)
+}
+
+// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+// create, the default subnet for the VPC is used. This value cannot be changed
+// after the cluster is created.
+//
+// `vpc_uuid` must also be set.
+// <br><br>Requires `vpc:read` scope.
+func (o ClusterOutput) WorkerSubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Cluster) *string { return v.WorkerSubnetUuid }).(pulumi.StringPtrOutput)
 }
 
 type ClusterPtrOutput struct{ *pulumi.OutputState }
@@ -269,6 +835,36 @@ func (o ClusterPtrOutput) Elem() ClusterOutput {
 	}).(ClusterOutput)
 }
 
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+func (o ClusterPtrOutput) AmdGpuDeviceMetricsExporterPlugin() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ApplyT(func(v *Cluster) *AmdGpuDeviceMetricsExporterPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.AmdGpuDeviceMetricsExporterPlugin
+	}).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+func (o ClusterPtrOutput) AmdGpuDevicePlugin() AmdGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v *Cluster) *AmdGpuDevicePlugin {
+		if v == nil {
+			return nil
+		}
+		return v.AmdGpuDevicePlugin
+	}).(AmdGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+func (o ClusterPtrOutput) AmdGpuDraDriver() AmdGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v *Cluster) *AmdGpuDraDriver {
+		if v == nil {
+			return nil
+		}
+		return v.AmdGpuDraDriver
+	}).(AmdGpuDraDriverPtrOutput)
+}
+
 // A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
 func (o ClusterPtrOutput) AutoUpgrade() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) *bool {
@@ -279,7 +875,17 @@ func (o ClusterPtrOutput) AutoUpgrade() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The range of IP addresses in the overlay network of the Kubernetes cluster in CIDR notation.
+// An object specifying custom cluster autoscaler configuration.
+func (o ClusterPtrOutput) ClusterAutoscalerConfiguration() ClusterAutoscalerConfigurationPtrOutput {
+	return o.ApplyT(func(v *Cluster) *ClusterAutoscalerConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterAutoscalerConfiguration
+	}).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
 func (o ClusterPtrOutput) ClusterSubnet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) *string {
 		if v == nil {
@@ -287,6 +893,26 @@ func (o ClusterPtrOutput) ClusterSubnet() pulumi.StringPtrOutput {
 		}
 		return v.ClusterSubnet
 	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+func (o ClusterPtrOutput) ControlPlaneFirewall() ControlPlaneFirewallPtrOutput {
+	return o.ApplyT(func(v *Cluster) *ControlPlaneFirewall {
+		if v == nil {
+			return nil
+		}
+		return v.ControlPlaneFirewall
+	}).(ControlPlaneFirewallPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+func (o ClusterPtrOutput) CorednsAutoscaler() CorednsAutoscalerPtrOutput {
+	return o.ApplyT(func(v *Cluster) *CorednsAutoscaler {
+		if v == nil {
+			return nil
+		}
+		return v.CorednsAutoscaler
+	}).(CorednsAutoscalerPtrOutput)
 }
 
 // A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
@@ -309,7 +935,17 @@ func (o ClusterPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled.
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o ClusterPtrOutput) GpuOperatorReady() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Cluster) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.GpuOperatorReady
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
 func (o ClusterPtrOutput) Ha() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) *bool {
 		if v == nil {
@@ -329,6 +965,16 @@ func (o ClusterPtrOutput) Id() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+func (o ClusterPtrOutput) Insights() InsightsOptIn2PtrOutput {
+	return o.ApplyT(func(v *Cluster) *InsightsOptIn2 {
+		if v == nil {
+			return nil
+		}
+		return v.Insights
+	}).(InsightsOptIn2PtrOutput)
+}
+
 // The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
 func (o ClusterPtrOutput) Ipv4() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) *string {
@@ -337,6 +983,16 @@ func (o ClusterPtrOutput) Ipv4() pulumi.StringPtrOutput {
 		}
 		return v.Ipv4
 	}).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+func (o ClusterPtrOutput) IsolatedWorkers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Cluster) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsolatedWorkers
+	}).(pulumi.BoolPtrOutput)
 }
 
 // An object specifying the maintenance window policy for the Kubernetes cluster.
@@ -349,6 +1005,16 @@ func (o ClusterPtrOutput) MaintenancePolicy() MaintenancePolicyPtrOutput {
 	}).(MaintenancePolicyPtrOutput)
 }
 
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+func (o ClusterPtrOutput) MaxPodsPerNode() ClusterMaxPodsPerNodePtrOutput {
+	return o.ApplyT(func(v *Cluster) *ClusterMaxPodsPerNode {
+		if v == nil {
+			return nil
+		}
+		return v.MaxPodsPerNode
+	}).(ClusterMaxPodsPerNodePtrOutput)
+}
+
 // A human-readable name for a Kubernetes cluster.
 func (o ClusterPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) *string {
@@ -357,6 +1023,16 @@ func (o ClusterPtrOutput) Name() pulumi.StringPtrOutput {
 		}
 		return &v.Name
 	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+func (o ClusterPtrOutput) NfsCsiPlugin() NfsCsiPluginPtrOutput {
+	return o.ApplyT(func(v *Cluster) *NfsCsiPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.NfsCsiPlugin
+	}).(NfsCsiPluginPtrOutput)
 }
 
 // An object specifying the details of the worker nodes available to the Kubernetes cluster.
@@ -369,6 +1045,46 @@ func (o ClusterPtrOutput) NodePools() KubernetesNodePoolTypeArrayOutput {
 	}).(KubernetesNodePoolTypeArrayOutput)
 }
 
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+func (o ClusterPtrOutput) NvidiaGpuDevicePlugin() NvidiaGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v *Cluster) *NvidiaGpuDevicePlugin {
+		if v == nil {
+			return nil
+		}
+		return v.NvidiaGpuDevicePlugin
+	}).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+func (o ClusterPtrOutput) NvidiaGpuDraDriver() NvidiaGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v *Cluster) *NvidiaGpuDraDriver {
+		if v == nil {
+			return nil
+		}
+		return v.NvidiaGpuDraDriver
+	}).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+func (o ClusterPtrOutput) P2pOciRegistryPlugin() P2pOciRegistryPluginPtrOutput {
+	return o.ApplyT(func(v *Cluster) *P2pOciRegistryPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.P2pOciRegistryPlugin
+	}).(P2pOciRegistryPluginPtrOutput)
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+func (o ClusterPtrOutput) RdmaSharedDevPlugin() RdmaSharedDevPluginPtrOutput {
+	return o.ApplyT(func(v *Cluster) *RdmaSharedDevPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.RdmaSharedDevPlugin
+	}).(RdmaSharedDevPluginPtrOutput)
+}
+
 // The slug identifier for the region where the Kubernetes cluster is located.
 func (o ClusterPtrOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) *string {
@@ -379,7 +1095,7 @@ func (o ClusterPtrOutput) Region() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// A read-only boolean value indicating if a container registry is integrated with the cluster.
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
 func (o ClusterPtrOutput) RegistryEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) *bool {
 		if v == nil {
@@ -387,6 +1103,16 @@ func (o ClusterPtrOutput) RegistryEnabled() pulumi.BoolPtrOutput {
 		}
 		return v.RegistryEnabled
 	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+func (o ClusterPtrOutput) RoutingAgent() RoutingAgentPtrOutput {
+	return o.ApplyT(func(v *Cluster) *RoutingAgent {
+		if v == nil {
+			return nil
+		}
+		return v.RoutingAgent
+	}).(RoutingAgentPtrOutput)
 }
 
 // The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
@@ -397,6 +1123,16 @@ func (o ClusterPtrOutput) ServiceSubnet() pulumi.StringPtrOutput {
 		}
 		return v.ServiceSubnet
 	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+func (o ClusterPtrOutput) Sso() SsoPtrOutput {
+	return o.ApplyT(func(v *Cluster) *Sso {
+		if v == nil {
+			return nil
+		}
+		return v.Sso
+	}).(SsoPtrOutput)
 }
 
 // An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
@@ -419,7 +1155,7 @@ func (o ClusterPtrOutput) SurgeUpgrade() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`.
+// An array of tags to apply to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` and `tag:create` scope, as well as `tag:delete` if existing tags are getting removed.
 func (o ClusterPtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Cluster) []string {
 		if v == nil {
@@ -449,7 +1185,7 @@ func (o ClusterPtrOutput) Version() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.
+// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
 func (o ClusterPtrOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) *string {
 		if v == nil {
@@ -459,24 +1195,1057 @@ func (o ClusterPtrOutput) VpcUuid() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-type ClusterArrayOutput struct{ *pulumi.OutputState }
-
-func (ClusterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]Cluster)(nil)).Elem()
+// The UUID of the VPC subnet to attach worker nodes to. When omitted on
+// create, the default subnet for the VPC is used. This value cannot be changed
+// after the cluster is created.
+//
+// `vpc_uuid` must also be set.
+// <br><br>Requires `vpc:read` scope.
+func (o ClusterPtrOutput) WorkerSubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkerSubnetUuid
+	}).(pulumi.StringPtrOutput)
 }
 
-func (o ClusterArrayOutput) ToClusterArrayOutput() ClusterArrayOutput {
+// An object specifying custom cluster autoscaler configuration.
+type ClusterAutoscalerConfiguration struct {
+	// Customizes expanders used by cluster-autoscaler.
+	// The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+	// until either a single node type is left, or the list of expanders is exhausted.
+	// If this flag is unset, autoscaler will use its default expander `random`.
+	// Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+	//
+	// Available expanders:
+	// - `random`: Randomly selects a node group to scale.
+	// - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+	// - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+	Expanders []ClusterAutoscalerConfigurationExpandersItem `pulumi:"expanders"`
+	// Used to customize how long a node is unneeded before being scaled down.
+	ScaleDownUnneededTime *string `pulumi:"scaleDownUnneededTime"`
+	// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+	ScaleDownUtilizationThreshold *float64 `pulumi:"scaleDownUtilizationThreshold"`
+}
+
+// ClusterAutoscalerConfigurationInput is an input type that accepts ClusterAutoscalerConfigurationArgs and ClusterAutoscalerConfigurationOutput values.
+// You can construct a concrete instance of `ClusterAutoscalerConfigurationInput` via:
+//
+//	ClusterAutoscalerConfigurationArgs{...}
+type ClusterAutoscalerConfigurationInput interface {
+	pulumi.Input
+
+	ToClusterAutoscalerConfigurationOutput() ClusterAutoscalerConfigurationOutput
+	ToClusterAutoscalerConfigurationOutputWithContext(context.Context) ClusterAutoscalerConfigurationOutput
+}
+
+// An object specifying custom cluster autoscaler configuration.
+type ClusterAutoscalerConfigurationArgs struct {
+	// Customizes expanders used by cluster-autoscaler.
+	// The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+	// until either a single node type is left, or the list of expanders is exhausted.
+	// If this flag is unset, autoscaler will use its default expander `random`.
+	// Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+	//
+	// Available expanders:
+	// - `random`: Randomly selects a node group to scale.
+	// - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+	// - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+	Expanders ClusterAutoscalerConfigurationExpandersItemArrayInput `pulumi:"expanders"`
+	// Used to customize how long a node is unneeded before being scaled down.
+	ScaleDownUnneededTime pulumi.StringPtrInput `pulumi:"scaleDownUnneededTime"`
+	// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+	ScaleDownUtilizationThreshold pulumi.Float64PtrInput `pulumi:"scaleDownUtilizationThreshold"`
+}
+
+func (ClusterAutoscalerConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterAutoscalerConfiguration)(nil)).Elem()
+}
+
+func (i ClusterAutoscalerConfigurationArgs) ToClusterAutoscalerConfigurationOutput() ClusterAutoscalerConfigurationOutput {
+	return i.ToClusterAutoscalerConfigurationOutputWithContext(context.Background())
+}
+
+func (i ClusterAutoscalerConfigurationArgs) ToClusterAutoscalerConfigurationOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAutoscalerConfigurationOutput)
+}
+
+func (i ClusterAutoscalerConfigurationArgs) ToClusterAutoscalerConfigurationPtrOutput() ClusterAutoscalerConfigurationPtrOutput {
+	return i.ToClusterAutoscalerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterAutoscalerConfigurationArgs) ToClusterAutoscalerConfigurationPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAutoscalerConfigurationOutput).ToClusterAutoscalerConfigurationPtrOutputWithContext(ctx)
+}
+
+// ClusterAutoscalerConfigurationPtrInput is an input type that accepts ClusterAutoscalerConfigurationArgs, ClusterAutoscalerConfigurationPtr and ClusterAutoscalerConfigurationPtrOutput values.
+// You can construct a concrete instance of `ClusterAutoscalerConfigurationPtrInput` via:
+//
+//	        ClusterAutoscalerConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterAutoscalerConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToClusterAutoscalerConfigurationPtrOutput() ClusterAutoscalerConfigurationPtrOutput
+	ToClusterAutoscalerConfigurationPtrOutputWithContext(context.Context) ClusterAutoscalerConfigurationPtrOutput
+}
+
+type clusterAutoscalerConfigurationPtrType ClusterAutoscalerConfigurationArgs
+
+func ClusterAutoscalerConfigurationPtr(v *ClusterAutoscalerConfigurationArgs) ClusterAutoscalerConfigurationPtrInput {
+	return (*clusterAutoscalerConfigurationPtrType)(v)
+}
+
+func (*clusterAutoscalerConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterAutoscalerConfiguration)(nil)).Elem()
+}
+
+func (i *clusterAutoscalerConfigurationPtrType) ToClusterAutoscalerConfigurationPtrOutput() ClusterAutoscalerConfigurationPtrOutput {
+	return i.ToClusterAutoscalerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterAutoscalerConfigurationPtrType) ToClusterAutoscalerConfigurationPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// An object specifying custom cluster autoscaler configuration.
+type ClusterAutoscalerConfigurationOutput struct{ *pulumi.OutputState }
+
+func (ClusterAutoscalerConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterAutoscalerConfiguration)(nil)).Elem()
+}
+
+func (o ClusterAutoscalerConfigurationOutput) ToClusterAutoscalerConfigurationOutput() ClusterAutoscalerConfigurationOutput {
 	return o
 }
 
-func (o ClusterArrayOutput) ToClusterArrayOutputWithContext(ctx context.Context) ClusterArrayOutput {
+func (o ClusterAutoscalerConfigurationOutput) ToClusterAutoscalerConfigurationOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationOutput {
 	return o
 }
 
-func (o ClusterArrayOutput) Index(i pulumi.IntInput) ClusterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Cluster {
-		return vs[0].([]Cluster)[vs[1].(int)]
-	}).(ClusterOutput)
+func (o ClusterAutoscalerConfigurationOutput) ToClusterAutoscalerConfigurationPtrOutput() ClusterAutoscalerConfigurationPtrOutput {
+	return o.ToClusterAutoscalerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterAutoscalerConfigurationOutput) ToClusterAutoscalerConfigurationPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterAutoscalerConfiguration) *ClusterAutoscalerConfiguration {
+		return &v
+	}).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// Customizes expanders used by cluster-autoscaler.
+// The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+// until either a single node type is left, or the list of expanders is exhausted.
+// If this flag is unset, autoscaler will use its default expander `random`.
+// Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+//
+// Available expanders:
+// - `random`: Randomly selects a node group to scale.
+// - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+// - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+func (o ClusterAutoscalerConfigurationOutput) Expanders() ClusterAutoscalerConfigurationExpandersItemArrayOutput {
+	return o.ApplyT(func(v ClusterAutoscalerConfiguration) []ClusterAutoscalerConfigurationExpandersItem {
+		return v.Expanders
+	}).(ClusterAutoscalerConfigurationExpandersItemArrayOutput)
+}
+
+// Used to customize how long a node is unneeded before being scaled down.
+func (o ClusterAutoscalerConfigurationOutput) ScaleDownUnneededTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterAutoscalerConfiguration) *string { return v.ScaleDownUnneededTime }).(pulumi.StringPtrOutput)
+}
+
+// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+func (o ClusterAutoscalerConfigurationOutput) ScaleDownUtilizationThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v ClusterAutoscalerConfiguration) *float64 { return v.ScaleDownUtilizationThreshold }).(pulumi.Float64PtrOutput)
+}
+
+type ClusterAutoscalerConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterAutoscalerConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterAutoscalerConfiguration)(nil)).Elem()
+}
+
+func (o ClusterAutoscalerConfigurationPtrOutput) ToClusterAutoscalerConfigurationPtrOutput() ClusterAutoscalerConfigurationPtrOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationPtrOutput) ToClusterAutoscalerConfigurationPtrOutputWithContext(ctx context.Context) ClusterAutoscalerConfigurationPtrOutput {
+	return o
+}
+
+func (o ClusterAutoscalerConfigurationPtrOutput) Elem() ClusterAutoscalerConfigurationOutput {
+	return o.ApplyT(func(v *ClusterAutoscalerConfiguration) ClusterAutoscalerConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterAutoscalerConfiguration
+		return ret
+	}).(ClusterAutoscalerConfigurationOutput)
+}
+
+// Customizes expanders used by cluster-autoscaler.
+// The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+// until either a single node type is left, or the list of expanders is exhausted.
+// If this flag is unset, autoscaler will use its default expander `random`.
+// Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+//
+// Available expanders:
+// - `random`: Randomly selects a node group to scale.
+// - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+// - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+func (o ClusterAutoscalerConfigurationPtrOutput) Expanders() ClusterAutoscalerConfigurationExpandersItemArrayOutput {
+	return o.ApplyT(func(v *ClusterAutoscalerConfiguration) []ClusterAutoscalerConfigurationExpandersItem {
+		if v == nil {
+			return nil
+		}
+		return v.Expanders
+	}).(ClusterAutoscalerConfigurationExpandersItemArrayOutput)
+}
+
+// Used to customize how long a node is unneeded before being scaled down.
+func (o ClusterAutoscalerConfigurationPtrOutput) ScaleDownUnneededTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterAutoscalerConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ScaleDownUnneededTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+func (o ClusterAutoscalerConfigurationPtrOutput) ScaleDownUtilizationThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *ClusterAutoscalerConfiguration) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.ScaleDownUtilizationThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+type ClusterRead struct {
+	// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+	AmdGpuDeviceMetricsExporterPlugin *AmdGpuDeviceMetricsExporterPlugin `pulumi:"amdGpuDeviceMetricsExporterPlugin"`
+	// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+	AmdGpuDevicePlugin *AmdGpuDevicePlugin `pulumi:"amdGpuDevicePlugin"`
+	// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+	AmdGpuDraDriver *AmdGpuDraDriver `pulumi:"amdGpuDraDriver"`
+	// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
+	AutoUpgrade *bool `pulumi:"autoUpgrade"`
+	// An object specifying custom cluster autoscaler configuration.
+	ClusterAutoscalerConfiguration *ClusterAutoscalerConfiguration `pulumi:"clusterAutoscalerConfiguration"`
+	// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+	ClusterSubnet *string `pulumi:"clusterSubnet"`
+	// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+	ControlPlaneFirewall *ControlPlaneFirewall `pulumi:"controlPlaneFirewall"`
+	// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+	CorednsAutoscaler *CorednsAutoscaler `pulumi:"corednsAutoscaler"`
+	// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// A boolean value indicating whether the managed Gateway API is disabled for the cluster. Set to `true` to opt out of the managed Gateway API. Once a cluster has opted out, DOKS stops reconciling the Gateway API CRDs, and you become responsible for installing, upgrading, and maintaining them. While you run your own versions of the Gateway API CRDs, using Gateway API with the `cilium` GatewayClass is not supported. This cannot be set back to `false`; attempting to do so returns a `422` error. When omitted, the current value is left unchanged.
+	DisableManagedGatewayApi *bool `pulumi:"disableManagedGatewayApi"`
+	// The base URL of the API server on the Kubernetes master node.
+	Endpoint *string `pulumi:"endpoint"`
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+	GpuOperatorReady *bool `pulumi:"gpuOperatorReady"`
+	// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+	Ha *bool `pulumi:"ha"`
+	// A unique ID that can be used to identify and reference a Kubernetes cluster.
+	Id *string `pulumi:"id"`
+	// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
+	Ipv4 *string `pulumi:"ipv4"`
+	// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+	IsolatedWorkers *bool `pulumi:"isolatedWorkers"`
+	// An object specifying the maintenance window policy for the Kubernetes cluster.
+	MaintenancePolicy *MaintenancePolicy `pulumi:"maintenancePolicy"`
+	// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+	MaxPodsPerNode *ClusterReadMaxPodsPerNode `pulumi:"maxPodsPerNode"`
+	// A human-readable name for a Kubernetes cluster.
+	Name string `pulumi:"name"`
+	// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+	NfsCsiPlugin *NfsCsiPlugin `pulumi:"nfsCsiPlugin"`
+	// An object specifying the details of the worker nodes available to the Kubernetes cluster.
+	NodePools []KubernetesNodePoolType `pulumi:"nodePools"`
+	// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+	NvidiaGpuDevicePlugin *NvidiaGpuDevicePlugin `pulumi:"nvidiaGpuDevicePlugin"`
+	// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+	NvidiaGpuDraDriver *NvidiaGpuDraDriver `pulumi:"nvidiaGpuDraDriver"`
+	// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+	P2pOciRegistryPlugin *P2pOciRegistryPlugin `pulumi:"p2pOciRegistryPlugin"`
+	// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+	RdmaSharedDevPlugin *RdmaSharedDevPlugin `pulumi:"rdmaSharedDevPlugin"`
+	// The slug identifier for the region where the Kubernetes cluster is located.
+	Region string `pulumi:"region"`
+	// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+	Registries []string `pulumi:"registries"`
+	// A read-only boolean value indicating if a container registry is integrated with the cluster.
+	RegistryEnabled *bool `pulumi:"registryEnabled"`
+	// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+	RoutingAgent *RoutingAgent `pulumi:"routingAgent"`
+	// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+	ServiceSubnet *string `pulumi:"serviceSubnet"`
+	// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+	Sso *Sso `pulumi:"sso"`
+	// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+	Status *ClusterReadStatusProperties `pulumi:"status"`
+	// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+	SurgeUpgrade *bool `pulumi:"surgeUpgrade"`
+	// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
+	Tags []string `pulumi:"tags"`
+	// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last updated.
+	UpdatedAt *string `pulumi:"updatedAt"`
+	// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+	Version string `pulumi:"version"`
+	// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
+	VpcUuid *string `pulumi:"vpcUuid"`
+	// The UUID of the VPC subnet worker nodes are attached to. When unset, the
+	// default subnet for the VPC is used.<br><br>Requires `vpc:read` scope.
+	WorkerSubnetUuid *string `pulumi:"workerSubnetUuid"`
+}
+
+// Defaults sets the appropriate defaults for ClusterRead
+func (val *ClusterRead) Defaults() *ClusterRead {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.AutoUpgrade == nil {
+		autoUpgrade_ := false
+		tmp.AutoUpgrade = &autoUpgrade_
+	}
+	if tmp.GpuOperatorReady == nil {
+		gpuOperatorReady_ := false
+		tmp.GpuOperatorReady = &gpuOperatorReady_
+	}
+	if tmp.Ha == nil {
+		ha_ := false
+		tmp.Ha = &ha_
+	}
+	if tmp.IsolatedWorkers == nil {
+		isolatedWorkers_ := false
+		tmp.IsolatedWorkers = &isolatedWorkers_
+	}
+	if tmp.MaxPodsPerNode == nil {
+		maxPodsPerNode_ := ClusterReadMaxPodsPerNode(110)
+		tmp.MaxPodsPerNode = &maxPodsPerNode_
+	}
+	tmp.Sso = tmp.Sso.Defaults()
+
+	if tmp.SurgeUpgrade == nil {
+		surgeUpgrade_ := false
+		tmp.SurgeUpgrade = &surgeUpgrade_
+	}
+	return &tmp
+}
+
+type ClusterReadOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterRead)(nil)).Elem()
+}
+
+func (o ClusterReadOutput) ToClusterReadOutput() ClusterReadOutput {
+	return o
+}
+
+func (o ClusterReadOutput) ToClusterReadOutputWithContext(ctx context.Context) ClusterReadOutput {
+	return o
+}
+
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+func (o ClusterReadOutput) AmdGpuDeviceMetricsExporterPlugin() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *AmdGpuDeviceMetricsExporterPlugin { return v.AmdGpuDeviceMetricsExporterPlugin }).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+func (o ClusterReadOutput) AmdGpuDevicePlugin() AmdGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *AmdGpuDevicePlugin { return v.AmdGpuDevicePlugin }).(AmdGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+func (o ClusterReadOutput) AmdGpuDraDriver() AmdGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *AmdGpuDraDriver { return v.AmdGpuDraDriver }).(AmdGpuDraDriverPtrOutput)
+}
+
+// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
+func (o ClusterReadOutput) AutoUpgrade() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.AutoUpgrade }).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying custom cluster autoscaler configuration.
+func (o ClusterReadOutput) ClusterAutoscalerConfiguration() ClusterAutoscalerConfigurationPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *ClusterAutoscalerConfiguration { return v.ClusterAutoscalerConfiguration }).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+func (o ClusterReadOutput) ClusterSubnet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.ClusterSubnet }).(pulumi.StringPtrOutput)
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+func (o ClusterReadOutput) ControlPlaneFirewall() ControlPlaneFirewallPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *ControlPlaneFirewall { return v.ControlPlaneFirewall }).(ControlPlaneFirewallPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+func (o ClusterReadOutput) CorednsAutoscaler() CorednsAutoscalerPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *CorednsAutoscaler { return v.CorednsAutoscaler }).(CorednsAutoscalerPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
+func (o ClusterReadOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether the managed Gateway API is disabled for the cluster. Set to `true` to opt out of the managed Gateway API. Once a cluster has opted out, DOKS stops reconciling the Gateway API CRDs, and you become responsible for installing, upgrading, and maintaining them. While you run your own versions of the Gateway API CRDs, using Gateway API with the `cilium` GatewayClass is not supported. This cannot be set back to `false`; attempting to do so returns a `422` error. When omitted, the current value is left unchanged.
+func (o ClusterReadOutput) DisableManagedGatewayApi() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.DisableManagedGatewayApi }).(pulumi.BoolPtrOutput)
+}
+
+// The base URL of the API server on the Kubernetes master node.
+func (o ClusterReadOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o ClusterReadOutput) GpuOperatorReady() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.GpuOperatorReady }).(pulumi.BoolPtrOutput)
+}
+
+// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+func (o ClusterReadOutput) Ha() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.Ha }).(pulumi.BoolPtrOutput)
+}
+
+// A unique ID that can be used to identify and reference a Kubernetes cluster.
+func (o ClusterReadOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
+func (o ClusterReadOutput) Ipv4() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.Ipv4 }).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+func (o ClusterReadOutput) IsolatedWorkers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.IsolatedWorkers }).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying the maintenance window policy for the Kubernetes cluster.
+func (o ClusterReadOutput) MaintenancePolicy() MaintenancePolicyPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *MaintenancePolicy { return v.MaintenancePolicy }).(MaintenancePolicyPtrOutput)
+}
+
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+func (o ClusterReadOutput) MaxPodsPerNode() ClusterReadMaxPodsPerNodePtrOutput {
+	return o.ApplyT(func(v ClusterRead) *ClusterReadMaxPodsPerNode { return v.MaxPodsPerNode }).(ClusterReadMaxPodsPerNodePtrOutput)
+}
+
+// A human-readable name for a Kubernetes cluster.
+func (o ClusterReadOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterRead) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+func (o ClusterReadOutput) NfsCsiPlugin() NfsCsiPluginPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *NfsCsiPlugin { return v.NfsCsiPlugin }).(NfsCsiPluginPtrOutput)
+}
+
+// An object specifying the details of the worker nodes available to the Kubernetes cluster.
+func (o ClusterReadOutput) NodePools() KubernetesNodePoolTypeArrayOutput {
+	return o.ApplyT(func(v ClusterRead) []KubernetesNodePoolType { return v.NodePools }).(KubernetesNodePoolTypeArrayOutput)
+}
+
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+func (o ClusterReadOutput) NvidiaGpuDevicePlugin() NvidiaGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *NvidiaGpuDevicePlugin { return v.NvidiaGpuDevicePlugin }).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+func (o ClusterReadOutput) NvidiaGpuDraDriver() NvidiaGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *NvidiaGpuDraDriver { return v.NvidiaGpuDraDriver }).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+func (o ClusterReadOutput) P2pOciRegistryPlugin() P2pOciRegistryPluginPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *P2pOciRegistryPlugin { return v.P2pOciRegistryPlugin }).(P2pOciRegistryPluginPtrOutput)
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+func (o ClusterReadOutput) RdmaSharedDevPlugin() RdmaSharedDevPluginPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *RdmaSharedDevPlugin { return v.RdmaSharedDevPlugin }).(RdmaSharedDevPluginPtrOutput)
+}
+
+// The slug identifier for the region where the Kubernetes cluster is located.
+func (o ClusterReadOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterRead) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o ClusterReadOutput) Registries() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ClusterRead) []string { return v.Registries }).(pulumi.StringArrayOutput)
+}
+
+// A read-only boolean value indicating if a container registry is integrated with the cluster.
+func (o ClusterReadOutput) RegistryEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.RegistryEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+func (o ClusterReadOutput) RoutingAgent() RoutingAgentPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *RoutingAgent { return v.RoutingAgent }).(RoutingAgentPtrOutput)
+}
+
+// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+func (o ClusterReadOutput) ServiceSubnet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.ServiceSubnet }).(pulumi.StringPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+func (o ClusterReadOutput) Sso() SsoPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *Sso { return v.Sso }).(SsoPtrOutput)
+}
+
+// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+func (o ClusterReadOutput) Status() ClusterReadStatusPropertiesPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *ClusterReadStatusProperties { return v.Status }).(ClusterReadStatusPropertiesPtrOutput)
+}
+
+// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+func (o ClusterReadOutput) SurgeUpgrade() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *bool { return v.SurgeUpgrade }).(pulumi.BoolPtrOutput)
+}
+
+// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
+func (o ClusterReadOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ClusterRead) []string { return v.Tags }).(pulumi.StringArrayOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last updated.
+func (o ClusterReadOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+func (o ClusterReadOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterRead) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
+func (o ClusterReadOutput) VpcUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.VpcUuid }).(pulumi.StringPtrOutput)
+}
+
+// The UUID of the VPC subnet worker nodes are attached to. When unset, the
+// default subnet for the VPC is used.<br><br>Requires `vpc:read` scope.
+func (o ClusterReadOutput) WorkerSubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterRead) *string { return v.WorkerSubnetUuid }).(pulumi.StringPtrOutput)
+}
+
+type ClusterReadPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterRead)(nil)).Elem()
+}
+
+func (o ClusterReadPtrOutput) ToClusterReadPtrOutput() ClusterReadPtrOutput {
+	return o
+}
+
+func (o ClusterReadPtrOutput) ToClusterReadPtrOutputWithContext(ctx context.Context) ClusterReadPtrOutput {
+	return o
+}
+
+func (o ClusterReadPtrOutput) Elem() ClusterReadOutput {
+	return o.ApplyT(func(v *ClusterRead) ClusterRead {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterRead
+		return ret
+	}).(ClusterReadOutput)
+}
+
+// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+func (o ClusterReadPtrOutput) AmdGpuDeviceMetricsExporterPlugin() AmdGpuDeviceMetricsExporterPluginPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *AmdGpuDeviceMetricsExporterPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.AmdGpuDeviceMetricsExporterPlugin
+	}).(AmdGpuDeviceMetricsExporterPluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+func (o ClusterReadPtrOutput) AmdGpuDevicePlugin() AmdGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *AmdGpuDevicePlugin {
+		if v == nil {
+			return nil
+		}
+		return v.AmdGpuDevicePlugin
+	}).(AmdGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+func (o ClusterReadPtrOutput) AmdGpuDraDriver() AmdGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *AmdGpuDraDriver {
+		if v == nil {
+			return nil
+		}
+		return v.AmdGpuDraDriver
+	}).(AmdGpuDraDriverPtrOutput)
+}
+
+// A boolean value indicating whether the cluster will be automatically upgraded to new patch releases during its maintenance window.
+func (o ClusterReadPtrOutput) AutoUpgrade() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AutoUpgrade
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying custom cluster autoscaler configuration.
+func (o ClusterReadPtrOutput) ClusterAutoscalerConfiguration() ClusterAutoscalerConfigurationPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *ClusterAutoscalerConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterAutoscalerConfiguration
+	}).(ClusterAutoscalerConfigurationPtrOutput)
+}
+
+// The range of IP addresses for the overlay network of the Kubernetes cluster in CIDR notation.
+func (o ClusterReadPtrOutput) ClusterSubnet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterSubnet
+	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+func (o ClusterReadPtrOutput) ControlPlaneFirewall() ControlPlaneFirewallPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *ControlPlaneFirewall {
+		if v == nil {
+			return nil
+		}
+		return v.ControlPlaneFirewall
+	}).(ControlPlaneFirewallPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+func (o ClusterReadPtrOutput) CorednsAutoscaler() CorednsAutoscalerPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *CorednsAutoscaler {
+		if v == nil {
+			return nil
+		}
+		return v.CorednsAutoscaler
+	}).(CorednsAutoscalerPtrOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was created.
+func (o ClusterReadPtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether the managed Gateway API is disabled for the cluster. Set to `true` to opt out of the managed Gateway API. Once a cluster has opted out, DOKS stops reconciling the Gateway API CRDs, and you become responsible for installing, upgrading, and maintaining them. While you run your own versions of the Gateway API CRDs, using Gateway API with the `cilium` GatewayClass is not supported. This cannot be set back to `false`; attempting to do so returns a `422` error. When omitted, the current value is left unchanged.
+func (o ClusterReadPtrOutput) DisableManagedGatewayApi() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableManagedGatewayApi
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The base URL of the API server on the Kubernetes master node.
+func (o ClusterReadPtrOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Endpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o ClusterReadPtrOutput) GpuOperatorReady() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.GpuOperatorReady
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A boolean value indicating whether the control plane is run in a highly available configuration in the cluster. Highly available control planes incur less downtime. The property cannot be disabled. When omitted on create, the default is version-dependent; for DOKS 1.36.0 and later, the default is true; for earlier versions, the default is false.
+func (o ClusterReadPtrOutput) Ha() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Ha
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A unique ID that can be used to identify and reference a Kubernetes cluster.
+func (o ClusterReadPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The public IPv4 address of the Kubernetes master node. This will not be set if high availability is configured on the cluster (v1.21+)
+func (o ClusterReadPtrOutput) Ipv4() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ipv4
+	}).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether worker nodes in the cluster are not assigned public IP addresses. When omitted on create, the default value is false. When enabled, a NAT gateway must exist in the VPC where the cluster is created.
+func (o ClusterReadPtrOutput) IsolatedWorkers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsolatedWorkers
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying the maintenance window policy for the Kubernetes cluster.
+func (o ClusterReadPtrOutput) MaintenancePolicy() MaintenancePolicyPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *MaintenancePolicy {
+		if v == nil {
+			return nil
+		}
+		return v.MaintenancePolicy
+	}).(MaintenancePolicyPtrOutput)
+}
+
+// The maximum number of pods that can run on each worker node in the cluster. When omitted on create, the default value is 110. This can only be set at creation time. Supported on Kubernetes 1.34.12-do.3 and later, 1.35.9-do.3 and later, 1.36.5-do.3 and later, and 1.37.0-do.3 and later.
+func (o ClusterReadPtrOutput) MaxPodsPerNode() ClusterReadMaxPodsPerNodePtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *ClusterReadMaxPodsPerNode {
+		if v == nil {
+			return nil
+		}
+		return v.MaxPodsPerNode
+	}).(ClusterReadMaxPodsPerNodePtrOutput)
+}
+
+// A human-readable name for a Kubernetes cluster.
+func (o ClusterReadPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+func (o ClusterReadPtrOutput) NfsCsiPlugin() NfsCsiPluginPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *NfsCsiPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.NfsCsiPlugin
+	}).(NfsCsiPluginPtrOutput)
+}
+
+// An object specifying the details of the worker nodes available to the Kubernetes cluster.
+func (o ClusterReadPtrOutput) NodePools() KubernetesNodePoolTypeArrayOutput {
+	return o.ApplyT(func(v *ClusterRead) []KubernetesNodePoolType {
+		if v == nil {
+			return nil
+		}
+		return v.NodePools
+	}).(KubernetesNodePoolTypeArrayOutput)
+}
+
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+func (o ClusterReadPtrOutput) NvidiaGpuDevicePlugin() NvidiaGpuDevicePluginPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *NvidiaGpuDevicePlugin {
+		if v == nil {
+			return nil
+		}
+		return v.NvidiaGpuDevicePlugin
+	}).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+func (o ClusterReadPtrOutput) NvidiaGpuDraDriver() NvidiaGpuDraDriverPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *NvidiaGpuDraDriver {
+		if v == nil {
+			return nil
+		}
+		return v.NvidiaGpuDraDriver
+	}).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+func (o ClusterReadPtrOutput) P2pOciRegistryPlugin() P2pOciRegistryPluginPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *P2pOciRegistryPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.P2pOciRegistryPlugin
+	}).(P2pOciRegistryPluginPtrOutput)
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+func (o ClusterReadPtrOutput) RdmaSharedDevPlugin() RdmaSharedDevPluginPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *RdmaSharedDevPlugin {
+		if v == nil {
+			return nil
+		}
+		return v.RdmaSharedDevPlugin
+	}).(RdmaSharedDevPluginPtrOutput)
+}
+
+// The slug identifier for the region where the Kubernetes cluster is located.
+func (o ClusterReadPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// A boolean value indicating whether GPU nodes in the cluster are launched with images that do not include pre-installed GPU drivers, allowing GPU drivers to be managed by a GPU operator instead. Mutually exclusive with other GPU-related cluster options, such as `nvidia_gpu_dra_driver` and `amd_gpu_dra_driver`. When omitted on create, the default value is false.
+func (o ClusterReadPtrOutput) Registries() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ClusterRead) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Registries
+	}).(pulumi.StringArrayOutput)
+}
+
+// A read-only boolean value indicating if a container registry is integrated with the cluster.
+func (o ClusterReadPtrOutput) RegistryEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+func (o ClusterReadPtrOutput) RoutingAgent() RoutingAgentPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *RoutingAgent {
+		if v == nil {
+			return nil
+		}
+		return v.RoutingAgent
+	}).(RoutingAgentPtrOutput)
+}
+
+// The range of assignable IP addresses for services running in the Kubernetes cluster in CIDR notation.
+func (o ClusterReadPtrOutput) ServiceSubnet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ServiceSubnet
+	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+func (o ClusterReadPtrOutput) Sso() SsoPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *Sso {
+		if v == nil {
+			return nil
+		}
+		return v.Sso
+	}).(SsoPtrOutput)
+}
+
+// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+func (o ClusterReadPtrOutput) Status() ClusterReadStatusPropertiesPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *ClusterReadStatusProperties {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(ClusterReadStatusPropertiesPtrOutput)
+}
+
+// A boolean value indicating whether surge upgrade is enabled/disabled for the cluster. Surge upgrade makes cluster upgrades fast and reliable by bringing up new nodes before destroying the outdated nodes.
+func (o ClusterReadPtrOutput) SurgeUpgrade() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SurgeUpgrade
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An array of tags applied to the Kubernetes cluster. All clusters are automatically tagged `k8s` and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
+func (o ClusterReadPtrOutput) Tags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ClusterRead) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringArrayOutput)
+}
+
+// A time value given in ISO8601 combined date and time format that represents when the Kubernetes cluster was last updated.
+func (o ClusterReadPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The slug identifier for the version of Kubernetes used for the cluster. If set to a minor version (e.g. "1.14"), the latest version within it will be used (e.g. "1.14.6-do.1"); if set to "latest", the latest published version will be used. See the `/v2/kubernetes/options` endpoint to find all currently available versions.
+func (o ClusterReadPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string specifying the UUID of the VPC to which the Kubernetes cluster is assigned.<br><br>Requires `vpc:read` scope.
+func (o ClusterReadPtrOutput) VpcUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The UUID of the VPC subnet worker nodes are attached to. When unset, the
+// default subnet for the VPC is used.<br><br>Requires `vpc:read` scope.
+func (o ClusterReadPtrOutput) WorkerSubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterRead) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkerSubnetUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClusterReadArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterRead)(nil)).Elem()
+}
+
+func (o ClusterReadArrayOutput) ToClusterReadArrayOutput() ClusterReadArrayOutput {
+	return o
+}
+
+func (o ClusterReadArrayOutput) ToClusterReadArrayOutputWithContext(ctx context.Context) ClusterReadArrayOutput {
+	return o
+}
+
+func (o ClusterReadArrayOutput) Index(i pulumi.IntInput) ClusterReadOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterRead {
+		return vs[0].([]ClusterRead)[vs[1].(int)]
+	}).(ClusterReadOutput)
+}
+
+// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+type ClusterReadStatusProperties struct {
+	// An optional message providing additional information about the current cluster state.
+	Message *string `pulumi:"message"`
+	// A string indicating the current status of the cluster.
+	State *ClusterReadStatusPropertiesState `pulumi:"state"`
+}
+
+// An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
+type ClusterReadStatusPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadStatusPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterReadStatusProperties)(nil)).Elem()
+}
+
+func (o ClusterReadStatusPropertiesOutput) ToClusterReadStatusPropertiesOutput() ClusterReadStatusPropertiesOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesOutput) ToClusterReadStatusPropertiesOutputWithContext(ctx context.Context) ClusterReadStatusPropertiesOutput {
+	return o
+}
+
+// An optional message providing additional information about the current cluster state.
+func (o ClusterReadStatusPropertiesOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterReadStatusProperties) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// A string indicating the current status of the cluster.
+func (o ClusterReadStatusPropertiesOutput) State() ClusterReadStatusPropertiesStatePtrOutput {
+	return o.ApplyT(func(v ClusterReadStatusProperties) *ClusterReadStatusPropertiesState { return v.State }).(ClusterReadStatusPropertiesStatePtrOutput)
+}
+
+type ClusterReadStatusPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterReadStatusPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterReadStatusProperties)(nil)).Elem()
+}
+
+func (o ClusterReadStatusPropertiesPtrOutput) ToClusterReadStatusPropertiesPtrOutput() ClusterReadStatusPropertiesPtrOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesPtrOutput) ToClusterReadStatusPropertiesPtrOutputWithContext(ctx context.Context) ClusterReadStatusPropertiesPtrOutput {
+	return o
+}
+
+func (o ClusterReadStatusPropertiesPtrOutput) Elem() ClusterReadStatusPropertiesOutput {
+	return o.ApplyT(func(v *ClusterReadStatusProperties) ClusterReadStatusProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterReadStatusProperties
+		return ret
+	}).(ClusterReadStatusPropertiesOutput)
+}
+
+// An optional message providing additional information about the current cluster state.
+func (o ClusterReadStatusPropertiesPtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterReadStatusProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string indicating the current status of the cluster.
+func (o ClusterReadStatusPropertiesPtrOutput) State() ClusterReadStatusPropertiesStatePtrOutput {
+	return o.ApplyT(func(v *ClusterReadStatusProperties) *ClusterReadStatusPropertiesState {
+		if v == nil {
+			return nil
+		}
+		return v.State
+	}).(ClusterReadStatusPropertiesStatePtrOutput)
 }
 
 // An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
@@ -728,6 +2497,305 @@ func (o ClusterlintResultsDiagnosticsItemPropertiesObjectPropertiesPtrOutput) Na
 	}).(pulumi.StringPtrOutput)
 }
 
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+type ControlPlaneFirewall struct {
+	// An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+	AllowedAddresses []string `pulumi:"allowedAddresses"`
+	// Indicates whether the control plane firewall is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// ControlPlaneFirewallInput is an input type that accepts ControlPlaneFirewallArgs and ControlPlaneFirewallOutput values.
+// You can construct a concrete instance of `ControlPlaneFirewallInput` via:
+//
+//	ControlPlaneFirewallArgs{...}
+type ControlPlaneFirewallInput interface {
+	pulumi.Input
+
+	ToControlPlaneFirewallOutput() ControlPlaneFirewallOutput
+	ToControlPlaneFirewallOutputWithContext(context.Context) ControlPlaneFirewallOutput
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+type ControlPlaneFirewallArgs struct {
+	// An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+	AllowedAddresses pulumi.StringArrayInput `pulumi:"allowedAddresses"`
+	// Indicates whether the control plane firewall is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (ControlPlaneFirewallArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ControlPlaneFirewall)(nil)).Elem()
+}
+
+func (i ControlPlaneFirewallArgs) ToControlPlaneFirewallOutput() ControlPlaneFirewallOutput {
+	return i.ToControlPlaneFirewallOutputWithContext(context.Background())
+}
+
+func (i ControlPlaneFirewallArgs) ToControlPlaneFirewallOutputWithContext(ctx context.Context) ControlPlaneFirewallOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ControlPlaneFirewallOutput)
+}
+
+func (i ControlPlaneFirewallArgs) ToControlPlaneFirewallPtrOutput() ControlPlaneFirewallPtrOutput {
+	return i.ToControlPlaneFirewallPtrOutputWithContext(context.Background())
+}
+
+func (i ControlPlaneFirewallArgs) ToControlPlaneFirewallPtrOutputWithContext(ctx context.Context) ControlPlaneFirewallPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ControlPlaneFirewallOutput).ToControlPlaneFirewallPtrOutputWithContext(ctx)
+}
+
+// ControlPlaneFirewallPtrInput is an input type that accepts ControlPlaneFirewallArgs, ControlPlaneFirewallPtr and ControlPlaneFirewallPtrOutput values.
+// You can construct a concrete instance of `ControlPlaneFirewallPtrInput` via:
+//
+//	        ControlPlaneFirewallArgs{...}
+//
+//	or:
+//
+//	        nil
+type ControlPlaneFirewallPtrInput interface {
+	pulumi.Input
+
+	ToControlPlaneFirewallPtrOutput() ControlPlaneFirewallPtrOutput
+	ToControlPlaneFirewallPtrOutputWithContext(context.Context) ControlPlaneFirewallPtrOutput
+}
+
+type controlPlaneFirewallPtrType ControlPlaneFirewallArgs
+
+func ControlPlaneFirewallPtr(v *ControlPlaneFirewallArgs) ControlPlaneFirewallPtrInput {
+	return (*controlPlaneFirewallPtrType)(v)
+}
+
+func (*controlPlaneFirewallPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ControlPlaneFirewall)(nil)).Elem()
+}
+
+func (i *controlPlaneFirewallPtrType) ToControlPlaneFirewallPtrOutput() ControlPlaneFirewallPtrOutput {
+	return i.ToControlPlaneFirewallPtrOutputWithContext(context.Background())
+}
+
+func (i *controlPlaneFirewallPtrType) ToControlPlaneFirewallPtrOutputWithContext(ctx context.Context) ControlPlaneFirewallPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ControlPlaneFirewallPtrOutput)
+}
+
+// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+type ControlPlaneFirewallOutput struct{ *pulumi.OutputState }
+
+func (ControlPlaneFirewallOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ControlPlaneFirewall)(nil)).Elem()
+}
+
+func (o ControlPlaneFirewallOutput) ToControlPlaneFirewallOutput() ControlPlaneFirewallOutput {
+	return o
+}
+
+func (o ControlPlaneFirewallOutput) ToControlPlaneFirewallOutputWithContext(ctx context.Context) ControlPlaneFirewallOutput {
+	return o
+}
+
+func (o ControlPlaneFirewallOutput) ToControlPlaneFirewallPtrOutput() ControlPlaneFirewallPtrOutput {
+	return o.ToControlPlaneFirewallPtrOutputWithContext(context.Background())
+}
+
+func (o ControlPlaneFirewallOutput) ToControlPlaneFirewallPtrOutputWithContext(ctx context.Context) ControlPlaneFirewallPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ControlPlaneFirewall) *ControlPlaneFirewall {
+		return &v
+	}).(ControlPlaneFirewallPtrOutput)
+}
+
+// An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+func (o ControlPlaneFirewallOutput) AllowedAddresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ControlPlaneFirewall) []string { return v.AllowedAddresses }).(pulumi.StringArrayOutput)
+}
+
+// Indicates whether the control plane firewall is enabled.
+func (o ControlPlaneFirewallOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ControlPlaneFirewall) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type ControlPlaneFirewallPtrOutput struct{ *pulumi.OutputState }
+
+func (ControlPlaneFirewallPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ControlPlaneFirewall)(nil)).Elem()
+}
+
+func (o ControlPlaneFirewallPtrOutput) ToControlPlaneFirewallPtrOutput() ControlPlaneFirewallPtrOutput {
+	return o
+}
+
+func (o ControlPlaneFirewallPtrOutput) ToControlPlaneFirewallPtrOutputWithContext(ctx context.Context) ControlPlaneFirewallPtrOutput {
+	return o
+}
+
+func (o ControlPlaneFirewallPtrOutput) Elem() ControlPlaneFirewallOutput {
+	return o.ApplyT(func(v *ControlPlaneFirewall) ControlPlaneFirewall {
+		if v != nil {
+			return *v
+		}
+		var ret ControlPlaneFirewall
+		return ret
+	}).(ControlPlaneFirewallOutput)
+}
+
+// An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+func (o ControlPlaneFirewallPtrOutput) AllowedAddresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ControlPlaneFirewall) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedAddresses
+	}).(pulumi.StringArrayOutput)
+}
+
+// Indicates whether the control plane firewall is enabled.
+func (o ControlPlaneFirewallPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ControlPlaneFirewall) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+type CorednsAutoscaler struct {
+	// Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// CorednsAutoscalerInput is an input type that accepts CorednsAutoscalerArgs and CorednsAutoscalerOutput values.
+// You can construct a concrete instance of `CorednsAutoscalerInput` via:
+//
+//	CorednsAutoscalerArgs{...}
+type CorednsAutoscalerInput interface {
+	pulumi.Input
+
+	ToCorednsAutoscalerOutput() CorednsAutoscalerOutput
+	ToCorednsAutoscalerOutputWithContext(context.Context) CorednsAutoscalerOutput
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+type CorednsAutoscalerArgs struct {
+	// Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (CorednsAutoscalerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CorednsAutoscaler)(nil)).Elem()
+}
+
+func (i CorednsAutoscalerArgs) ToCorednsAutoscalerOutput() CorednsAutoscalerOutput {
+	return i.ToCorednsAutoscalerOutputWithContext(context.Background())
+}
+
+func (i CorednsAutoscalerArgs) ToCorednsAutoscalerOutputWithContext(ctx context.Context) CorednsAutoscalerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CorednsAutoscalerOutput)
+}
+
+func (i CorednsAutoscalerArgs) ToCorednsAutoscalerPtrOutput() CorednsAutoscalerPtrOutput {
+	return i.ToCorednsAutoscalerPtrOutputWithContext(context.Background())
+}
+
+func (i CorednsAutoscalerArgs) ToCorednsAutoscalerPtrOutputWithContext(ctx context.Context) CorednsAutoscalerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CorednsAutoscalerOutput).ToCorednsAutoscalerPtrOutputWithContext(ctx)
+}
+
+// CorednsAutoscalerPtrInput is an input type that accepts CorednsAutoscalerArgs, CorednsAutoscalerPtr and CorednsAutoscalerPtrOutput values.
+// You can construct a concrete instance of `CorednsAutoscalerPtrInput` via:
+//
+//	        CorednsAutoscalerArgs{...}
+//
+//	or:
+//
+//	        nil
+type CorednsAutoscalerPtrInput interface {
+	pulumi.Input
+
+	ToCorednsAutoscalerPtrOutput() CorednsAutoscalerPtrOutput
+	ToCorednsAutoscalerPtrOutputWithContext(context.Context) CorednsAutoscalerPtrOutput
+}
+
+type corednsAutoscalerPtrType CorednsAutoscalerArgs
+
+func CorednsAutoscalerPtr(v *CorednsAutoscalerArgs) CorednsAutoscalerPtrInput {
+	return (*corednsAutoscalerPtrType)(v)
+}
+
+func (*corednsAutoscalerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CorednsAutoscaler)(nil)).Elem()
+}
+
+func (i *corednsAutoscalerPtrType) ToCorednsAutoscalerPtrOutput() CorednsAutoscalerPtrOutput {
+	return i.ToCorednsAutoscalerPtrOutputWithContext(context.Background())
+}
+
+func (i *corednsAutoscalerPtrType) ToCorednsAutoscalerPtrOutputWithContext(ctx context.Context) CorednsAutoscalerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CorednsAutoscalerPtrOutput)
+}
+
+// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+type CorednsAutoscalerOutput struct{ *pulumi.OutputState }
+
+func (CorednsAutoscalerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CorednsAutoscaler)(nil)).Elem()
+}
+
+func (o CorednsAutoscalerOutput) ToCorednsAutoscalerOutput() CorednsAutoscalerOutput {
+	return o
+}
+
+func (o CorednsAutoscalerOutput) ToCorednsAutoscalerOutputWithContext(ctx context.Context) CorednsAutoscalerOutput {
+	return o
+}
+
+func (o CorednsAutoscalerOutput) ToCorednsAutoscalerPtrOutput() CorednsAutoscalerPtrOutput {
+	return o.ToCorednsAutoscalerPtrOutputWithContext(context.Background())
+}
+
+func (o CorednsAutoscalerOutput) ToCorednsAutoscalerPtrOutputWithContext(ctx context.Context) CorednsAutoscalerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CorednsAutoscaler) *CorednsAutoscaler {
+		return &v
+	}).(CorednsAutoscalerPtrOutput)
+}
+
+// Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+func (o CorednsAutoscalerOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CorednsAutoscaler) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type CorednsAutoscalerPtrOutput struct{ *pulumi.OutputState }
+
+func (CorednsAutoscalerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CorednsAutoscaler)(nil)).Elem()
+}
+
+func (o CorednsAutoscalerPtrOutput) ToCorednsAutoscalerPtrOutput() CorednsAutoscalerPtrOutput {
+	return o
+}
+
+func (o CorednsAutoscalerPtrOutput) ToCorednsAutoscalerPtrOutputWithContext(ctx context.Context) CorednsAutoscalerPtrOutput {
+	return o
+}
+
+func (o CorednsAutoscalerPtrOutput) Elem() CorednsAutoscalerOutput {
+	return o.ApplyT(func(v *CorednsAutoscaler) CorednsAutoscaler {
+		if v != nil {
+			return *v
+		}
+		var ret CorednsAutoscaler
+		return ret
+	}).(CorednsAutoscalerOutput)
+}
+
+// Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+func (o CorednsAutoscalerPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CorednsAutoscaler) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type Credentials struct {
 	// A base64 encoding of bytes representing the certificate authority data for accessing the cluster.
 	CertificateAuthorityData *string `pulumi:"certificateAuthorityData"`
@@ -737,7 +2805,7 @@ type Credentials struct {
 	//
 	// Newly created Kubernetes clusters do not return credentials using
 	// certificate-based authentication. For additional information,
-	// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+	// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
 	ClientCertificateData *string `pulumi:"clientCertificateData"`
 	// A base64 encoding of bytes representing the x509 client key
 	// data for access the cluster. This is only returned for clusters without
@@ -745,7 +2813,7 @@ type Credentials struct {
 	//
 	// Newly created Kubernetes clusters do not return credentials using
 	// certificate-based authentication. For additional information,
-	// [see here](https://www.digitalocean.com/docs/kubernetes/how-to/connect-to-cluster/#authenticate).
+	// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
 	ClientKeyData *string `pulumi:"clientKeyData"`
 	// A time value given in ISO8601 combined date and time format that represents when the access token expires.
 	ExpiresAt *string `pulumi:"expiresAt"`
@@ -1059,7 +3127,7 @@ func (o GetKubernetesClusterLintResultQueryParamsPtrOutput) RunId() pulumi.Strin
 }
 
 type GetKubernetesClusterProperties struct {
-	KubernetesCluster *Cluster `pulumi:"kubernetesCluster"`
+	KubernetesCluster *ClusterRead `pulumi:"kubernetesCluster"`
 }
 
 // Defaults sets the appropriate defaults for GetKubernetesClusterProperties
@@ -1678,6 +3746,309 @@ func (o GetKubernetesNodePoolQueryParamsPtrOutput) AdditionalParams() pulumi.Str
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+type GetKubernetesStatusMessageProperties struct {
+	Messages []StatusMessages `pulumi:"messages"`
+}
+
+// Query params for the API request.
+type GetKubernetesStatusMessageQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+	Since *string `pulumi:"since"`
+}
+
+// GetKubernetesStatusMessageQueryParamsInput is an input type that accepts GetKubernetesStatusMessageQueryParamsArgs and GetKubernetesStatusMessageQueryParamsOutput values.
+// You can construct a concrete instance of `GetKubernetesStatusMessageQueryParamsInput` via:
+//
+//	GetKubernetesStatusMessageQueryParamsArgs{...}
+type GetKubernetesStatusMessageQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetKubernetesStatusMessageQueryParamsOutput() GetKubernetesStatusMessageQueryParamsOutput
+	ToGetKubernetesStatusMessageQueryParamsOutputWithContext(context.Context) GetKubernetesStatusMessageQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetKubernetesStatusMessageQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+	Since pulumi.StringPtrInput `pulumi:"since"`
+}
+
+func (GetKubernetesStatusMessageQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesStatusMessageQueryParams)(nil)).Elem()
+}
+
+func (i GetKubernetesStatusMessageQueryParamsArgs) ToGetKubernetesStatusMessageQueryParamsOutput() GetKubernetesStatusMessageQueryParamsOutput {
+	return i.ToGetKubernetesStatusMessageQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesStatusMessageQueryParamsArgs) ToGetKubernetesStatusMessageQueryParamsOutputWithContext(ctx context.Context) GetKubernetesStatusMessageQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesStatusMessageQueryParamsOutput)
+}
+
+func (i GetKubernetesStatusMessageQueryParamsArgs) ToGetKubernetesStatusMessageQueryParamsPtrOutput() GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return i.ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesStatusMessageQueryParamsArgs) ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(ctx context.Context) GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesStatusMessageQueryParamsOutput).ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetKubernetesStatusMessageQueryParamsPtrInput is an input type that accepts GetKubernetesStatusMessageQueryParamsArgs, GetKubernetesStatusMessageQueryParamsPtr and GetKubernetesStatusMessageQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetKubernetesStatusMessageQueryParamsPtrInput` via:
+//
+//	        GetKubernetesStatusMessageQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetKubernetesStatusMessageQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetKubernetesStatusMessageQueryParamsPtrOutput() GetKubernetesStatusMessageQueryParamsPtrOutput
+	ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(context.Context) GetKubernetesStatusMessageQueryParamsPtrOutput
+}
+
+type getKubernetesStatusMessageQueryParamsPtrType GetKubernetesStatusMessageQueryParamsArgs
+
+func GetKubernetesStatusMessageQueryParamsPtr(v *GetKubernetesStatusMessageQueryParamsArgs) GetKubernetesStatusMessageQueryParamsPtrInput {
+	return (*getKubernetesStatusMessageQueryParamsPtrType)(v)
+}
+
+func (*getKubernetesStatusMessageQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetKubernetesStatusMessageQueryParams)(nil)).Elem()
+}
+
+func (i *getKubernetesStatusMessageQueryParamsPtrType) ToGetKubernetesStatusMessageQueryParamsPtrOutput() GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return i.ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getKubernetesStatusMessageQueryParamsPtrType) ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(ctx context.Context) GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesStatusMessageQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetKubernetesStatusMessageQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesStatusMessageQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesStatusMessageQueryParams)(nil)).Elem()
+}
+
+func (o GetKubernetesStatusMessageQueryParamsOutput) ToGetKubernetesStatusMessageQueryParamsOutput() GetKubernetesStatusMessageQueryParamsOutput {
+	return o
+}
+
+func (o GetKubernetesStatusMessageQueryParamsOutput) ToGetKubernetesStatusMessageQueryParamsOutputWithContext(ctx context.Context) GetKubernetesStatusMessageQueryParamsOutput {
+	return o
+}
+
+func (o GetKubernetesStatusMessageQueryParamsOutput) ToGetKubernetesStatusMessageQueryParamsPtrOutput() GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return o.ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetKubernetesStatusMessageQueryParamsOutput) ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(ctx context.Context) GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetKubernetesStatusMessageQueryParams) *GetKubernetesStatusMessageQueryParams {
+		return &v
+	}).(GetKubernetesStatusMessageQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetKubernetesStatusMessageQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetKubernetesStatusMessageQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+func (o GetKubernetesStatusMessageQueryParamsOutput) Since() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetKubernetesStatusMessageQueryParams) *string { return v.Since }).(pulumi.StringPtrOutput)
+}
+
+type GetKubernetesStatusMessageQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesStatusMessageQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetKubernetesStatusMessageQueryParams)(nil)).Elem()
+}
+
+func (o GetKubernetesStatusMessageQueryParamsPtrOutput) ToGetKubernetesStatusMessageQueryParamsPtrOutput() GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetKubernetesStatusMessageQueryParamsPtrOutput) ToGetKubernetesStatusMessageQueryParamsPtrOutputWithContext(ctx context.Context) GetKubernetesStatusMessageQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetKubernetesStatusMessageQueryParamsPtrOutput) Elem() GetKubernetesStatusMessageQueryParamsOutput {
+	return o.ApplyT(func(v *GetKubernetesStatusMessageQueryParams) GetKubernetesStatusMessageQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetKubernetesStatusMessageQueryParams
+		return ret
+	}).(GetKubernetesStatusMessageQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetKubernetesStatusMessageQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetKubernetesStatusMessageQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+func (o GetKubernetesStatusMessageQueryParamsPtrOutput) Since() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetKubernetesStatusMessageQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Since
+	}).(pulumi.StringPtrOutput)
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+type InsightsOptIn2 struct {
+	// A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+	Logs *bool `pulumi:"logs"`
+}
+
+// InsightsOptIn2Input is an input type that accepts InsightsOptIn2Args and InsightsOptIn2Output values.
+// You can construct a concrete instance of `InsightsOptIn2Input` via:
+//
+//	InsightsOptIn2Args{...}
+type InsightsOptIn2Input interface {
+	pulumi.Input
+
+	ToInsightsOptIn2Output() InsightsOptIn2Output
+	ToInsightsOptIn2OutputWithContext(context.Context) InsightsOptIn2Output
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+type InsightsOptIn2Args struct {
+	// A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+	Logs pulumi.BoolPtrInput `pulumi:"logs"`
+}
+
+func (InsightsOptIn2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsOptIn2)(nil)).Elem()
+}
+
+func (i InsightsOptIn2Args) ToInsightsOptIn2Output() InsightsOptIn2Output {
+	return i.ToInsightsOptIn2OutputWithContext(context.Background())
+}
+
+func (i InsightsOptIn2Args) ToInsightsOptIn2OutputWithContext(ctx context.Context) InsightsOptIn2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsOptIn2Output)
+}
+
+func (i InsightsOptIn2Args) ToInsightsOptIn2PtrOutput() InsightsOptIn2PtrOutput {
+	return i.ToInsightsOptIn2PtrOutputWithContext(context.Background())
+}
+
+func (i InsightsOptIn2Args) ToInsightsOptIn2PtrOutputWithContext(ctx context.Context) InsightsOptIn2PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsOptIn2Output).ToInsightsOptIn2PtrOutputWithContext(ctx)
+}
+
+// InsightsOptIn2PtrInput is an input type that accepts InsightsOptIn2Args, InsightsOptIn2Ptr and InsightsOptIn2PtrOutput values.
+// You can construct a concrete instance of `InsightsOptIn2PtrInput` via:
+//
+//	        InsightsOptIn2Args{...}
+//
+//	or:
+//
+//	        nil
+type InsightsOptIn2PtrInput interface {
+	pulumi.Input
+
+	ToInsightsOptIn2PtrOutput() InsightsOptIn2PtrOutput
+	ToInsightsOptIn2PtrOutputWithContext(context.Context) InsightsOptIn2PtrOutput
+}
+
+type insightsOptIn2PtrType InsightsOptIn2Args
+
+func InsightsOptIn2Ptr(v *InsightsOptIn2Args) InsightsOptIn2PtrInput {
+	return (*insightsOptIn2PtrType)(v)
+}
+
+func (*insightsOptIn2PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InsightsOptIn2)(nil)).Elem()
+}
+
+func (i *insightsOptIn2PtrType) ToInsightsOptIn2PtrOutput() InsightsOptIn2PtrOutput {
+	return i.ToInsightsOptIn2PtrOutputWithContext(context.Background())
+}
+
+func (i *insightsOptIn2PtrType) ToInsightsOptIn2PtrOutputWithContext(ctx context.Context) InsightsOptIn2PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InsightsOptIn2PtrOutput)
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+type InsightsOptIn2Output struct{ *pulumi.OutputState }
+
+func (InsightsOptIn2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*InsightsOptIn2)(nil)).Elem()
+}
+
+func (o InsightsOptIn2Output) ToInsightsOptIn2Output() InsightsOptIn2Output {
+	return o
+}
+
+func (o InsightsOptIn2Output) ToInsightsOptIn2OutputWithContext(ctx context.Context) InsightsOptIn2Output {
+	return o
+}
+
+func (o InsightsOptIn2Output) ToInsightsOptIn2PtrOutput() InsightsOptIn2PtrOutput {
+	return o.ToInsightsOptIn2PtrOutputWithContext(context.Background())
+}
+
+func (o InsightsOptIn2Output) ToInsightsOptIn2PtrOutputWithContext(ctx context.Context) InsightsOptIn2PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InsightsOptIn2) *InsightsOptIn2 {
+		return &v
+	}).(InsightsOptIn2PtrOutput)
+}
+
+// A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+func (o InsightsOptIn2Output) Logs() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InsightsOptIn2) *bool { return v.Logs }).(pulumi.BoolPtrOutput)
+}
+
+type InsightsOptIn2PtrOutput struct{ *pulumi.OutputState }
+
+func (InsightsOptIn2PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InsightsOptIn2)(nil)).Elem()
+}
+
+func (o InsightsOptIn2PtrOutput) ToInsightsOptIn2PtrOutput() InsightsOptIn2PtrOutput {
+	return o
+}
+
+func (o InsightsOptIn2PtrOutput) ToInsightsOptIn2PtrOutputWithContext(ctx context.Context) InsightsOptIn2PtrOutput {
+	return o
+}
+
+func (o InsightsOptIn2PtrOutput) Elem() InsightsOptIn2Output {
+	return o.ApplyT(func(v *InsightsOptIn2) InsightsOptIn2 {
+		if v != nil {
+			return *v
+		}
+		var ret InsightsOptIn2
+		return ret
+	}).(InsightsOptIn2Output)
+}
+
+// A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+func (o InsightsOptIn2PtrOutput) Logs() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InsightsOptIn2) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Logs
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Query params for the API request.
@@ -2442,6 +4813,8 @@ type KubernetesNodePoolType struct {
 	AutoScale *bool `pulumi:"autoScale"`
 	// The number of Droplet instances in the node pool.
 	Count *int `pulumi:"count"`
+	// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+	GpuPartitionMode *KubernetesNodePoolGpuPartitionGpuPartitionMode `pulumi:"gpuPartitionMode"`
 	// A unique ID that can be used to identify and reference a specific node pool.
 	Id *string `pulumi:"id"`
 	// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
@@ -2456,7 +4829,9 @@ type KubernetesNodePoolType struct {
 	Nodes []Node `pulumi:"nodes"`
 	// The slug identifier for the type of Droplet used as workers in the node pool.
 	Size *string `pulumi:"size"`
-	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+	// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+	SpotReclaimedAt *string `pulumi:"spotReclaimedAt"`
+	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 	// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
 	Taints []KubernetesNodePoolTaint `pulumi:"taints"`
@@ -2478,6 +4853,8 @@ type KubernetesNodePoolTypeArgs struct {
 	AutoScale pulumi.BoolPtrInput `pulumi:"autoScale"`
 	// The number of Droplet instances in the node pool.
 	Count pulumi.IntPtrInput `pulumi:"count"`
+	// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+	GpuPartitionMode KubernetesNodePoolGpuPartitionGpuPartitionModePtrInput `pulumi:"gpuPartitionMode"`
 	// A unique ID that can be used to identify and reference a specific node pool.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
@@ -2492,7 +4869,9 @@ type KubernetesNodePoolTypeArgs struct {
 	Nodes NodeArrayInput `pulumi:"nodes"`
 	// The slug identifier for the type of Droplet used as workers in the node pool.
 	Size pulumi.StringPtrInput `pulumi:"size"`
-	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+	// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+	SpotReclaimedAt pulumi.StringPtrInput `pulumi:"spotReclaimedAt"`
+	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
 	Taints KubernetesNodePoolTaintArrayInput `pulumi:"taints"`
@@ -2559,6 +4938,13 @@ func (o KubernetesNodePoolTypeOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v KubernetesNodePoolType) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
+// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+func (o KubernetesNodePoolTypeOutput) GpuPartitionMode() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolType) *KubernetesNodePoolGpuPartitionGpuPartitionMode {
+		return v.GpuPartitionMode
+	}).(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput)
+}
+
 // A unique ID that can be used to identify and reference a specific node pool.
 func (o KubernetesNodePoolTypeOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesNodePoolType) *string { return v.Id }).(pulumi.StringPtrOutput)
@@ -2594,7 +4980,12 @@ func (o KubernetesNodePoolTypeOutput) Size() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v KubernetesNodePoolType) *string { return v.Size }).(pulumi.StringPtrOutput)
 }
 
-// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+func (o KubernetesNodePoolTypeOutput) SpotReclaimedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KubernetesNodePoolType) *string { return v.SpotReclaimedAt }).(pulumi.StringPtrOutput)
+}
+
+// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 func (o KubernetesNodePoolTypeOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v KubernetesNodePoolType) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -2646,6 +5037,16 @@ func (o KubernetesNodePoolTypePtrOutput) Count() pulumi.IntPtrOutput {
 		}
 		return v.Count
 	}).(pulumi.IntPtrOutput)
+}
+
+// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+func (o KubernetesNodePoolTypePtrOutput) GpuPartitionMode() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolType) *KubernetesNodePoolGpuPartitionGpuPartitionMode {
+		if v == nil {
+			return nil
+		}
+		return v.GpuPartitionMode
+	}).(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput)
 }
 
 // A unique ID that can be used to identify and reference a specific node pool.
@@ -2718,7 +5119,17 @@ func (o KubernetesNodePoolTypePtrOutput) Size() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+func (o KubernetesNodePoolTypePtrOutput) SpotReclaimedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePoolType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SpotReclaimedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 func (o KubernetesNodePoolTypePtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesNodePoolType) []string {
 		if v == nil {
@@ -4051,6 +6462,445 @@ func (o KubernetesRegionArrayOutput) Index(i pulumi.IntInput) KubernetesRegionOu
 }
 
 // Query params for the API request.
+type KubernetesRegistrieCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// KubernetesRegistrieCreateQueryParamsInput is an input type that accepts KubernetesRegistrieCreateQueryParamsArgs and KubernetesRegistrieCreateQueryParamsOutput values.
+// You can construct a concrete instance of `KubernetesRegistrieCreateQueryParamsInput` via:
+//
+//	KubernetesRegistrieCreateQueryParamsArgs{...}
+type KubernetesRegistrieCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToKubernetesRegistrieCreateQueryParamsOutput() KubernetesRegistrieCreateQueryParamsOutput
+	ToKubernetesRegistrieCreateQueryParamsOutputWithContext(context.Context) KubernetesRegistrieCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type KubernetesRegistrieCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (KubernetesRegistrieCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesRegistrieCreateQueryParams)(nil)).Elem()
+}
+
+func (i KubernetesRegistrieCreateQueryParamsArgs) ToKubernetesRegistrieCreateQueryParamsOutput() KubernetesRegistrieCreateQueryParamsOutput {
+	return i.ToKubernetesRegistrieCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i KubernetesRegistrieCreateQueryParamsArgs) ToKubernetesRegistrieCreateQueryParamsOutputWithContext(ctx context.Context) KubernetesRegistrieCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieCreateQueryParamsOutput)
+}
+
+func (i KubernetesRegistrieCreateQueryParamsArgs) ToKubernetesRegistrieCreateQueryParamsPtrOutput() KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return i.ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesRegistrieCreateQueryParamsArgs) ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieCreateQueryParamsOutput).ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// KubernetesRegistrieCreateQueryParamsPtrInput is an input type that accepts KubernetesRegistrieCreateQueryParamsArgs, KubernetesRegistrieCreateQueryParamsPtr and KubernetesRegistrieCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `KubernetesRegistrieCreateQueryParamsPtrInput` via:
+//
+//	        KubernetesRegistrieCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesRegistrieCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesRegistrieCreateQueryParamsPtrOutput() KubernetesRegistrieCreateQueryParamsPtrOutput
+	ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(context.Context) KubernetesRegistrieCreateQueryParamsPtrOutput
+}
+
+type kubernetesRegistrieCreateQueryParamsPtrType KubernetesRegistrieCreateQueryParamsArgs
+
+func KubernetesRegistrieCreateQueryParamsPtr(v *KubernetesRegistrieCreateQueryParamsArgs) KubernetesRegistrieCreateQueryParamsPtrInput {
+	return (*kubernetesRegistrieCreateQueryParamsPtrType)(v)
+}
+
+func (*kubernetesRegistrieCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesRegistrieCreateQueryParams)(nil)).Elem()
+}
+
+func (i *kubernetesRegistrieCreateQueryParamsPtrType) ToKubernetesRegistrieCreateQueryParamsPtrOutput() KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return i.ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesRegistrieCreateQueryParamsPtrType) ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type KubernetesRegistrieCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (KubernetesRegistrieCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesRegistrieCreateQueryParams)(nil)).Elem()
+}
+
+func (o KubernetesRegistrieCreateQueryParamsOutput) ToKubernetesRegistrieCreateQueryParamsOutput() KubernetesRegistrieCreateQueryParamsOutput {
+	return o
+}
+
+func (o KubernetesRegistrieCreateQueryParamsOutput) ToKubernetesRegistrieCreateQueryParamsOutputWithContext(ctx context.Context) KubernetesRegistrieCreateQueryParamsOutput {
+	return o
+}
+
+func (o KubernetesRegistrieCreateQueryParamsOutput) ToKubernetesRegistrieCreateQueryParamsPtrOutput() KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return o.ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesRegistrieCreateQueryParamsOutput) ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesRegistrieCreateQueryParams) *KubernetesRegistrieCreateQueryParams {
+		return &v
+	}).(KubernetesRegistrieCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o KubernetesRegistrieCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v KubernetesRegistrieCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type KubernetesRegistrieCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesRegistrieCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesRegistrieCreateQueryParams)(nil)).Elem()
+}
+
+func (o KubernetesRegistrieCreateQueryParamsPtrOutput) ToKubernetesRegistrieCreateQueryParamsPtrOutput() KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o KubernetesRegistrieCreateQueryParamsPtrOutput) ToKubernetesRegistrieCreateQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o KubernetesRegistrieCreateQueryParamsPtrOutput) Elem() KubernetesRegistrieCreateQueryParamsOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieCreateQueryParams) KubernetesRegistrieCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesRegistrieCreateQueryParams
+		return ret
+	}).(KubernetesRegistrieCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o KubernetesRegistrieCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type KubernetesRegistrieDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// KubernetesRegistrieDeleteQueryParamsInput is an input type that accepts KubernetesRegistrieDeleteQueryParamsArgs and KubernetesRegistrieDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `KubernetesRegistrieDeleteQueryParamsInput` via:
+//
+//	KubernetesRegistrieDeleteQueryParamsArgs{...}
+type KubernetesRegistrieDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToKubernetesRegistrieDeleteQueryParamsOutput() KubernetesRegistrieDeleteQueryParamsOutput
+	ToKubernetesRegistrieDeleteQueryParamsOutputWithContext(context.Context) KubernetesRegistrieDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type KubernetesRegistrieDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (KubernetesRegistrieDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesRegistrieDeleteQueryParams)(nil)).Elem()
+}
+
+func (i KubernetesRegistrieDeleteQueryParamsArgs) ToKubernetesRegistrieDeleteQueryParamsOutput() KubernetesRegistrieDeleteQueryParamsOutput {
+	return i.ToKubernetesRegistrieDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i KubernetesRegistrieDeleteQueryParamsArgs) ToKubernetesRegistrieDeleteQueryParamsOutputWithContext(ctx context.Context) KubernetesRegistrieDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieDeleteQueryParamsOutput)
+}
+
+func (i KubernetesRegistrieDeleteQueryParamsArgs) ToKubernetesRegistrieDeleteQueryParamsPtrOutput() KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return i.ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesRegistrieDeleteQueryParamsArgs) ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieDeleteQueryParamsOutput).ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// KubernetesRegistrieDeleteQueryParamsPtrInput is an input type that accepts KubernetesRegistrieDeleteQueryParamsArgs, KubernetesRegistrieDeleteQueryParamsPtr and KubernetesRegistrieDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `KubernetesRegistrieDeleteQueryParamsPtrInput` via:
+//
+//	        KubernetesRegistrieDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesRegistrieDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesRegistrieDeleteQueryParamsPtrOutput() KubernetesRegistrieDeleteQueryParamsPtrOutput
+	ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(context.Context) KubernetesRegistrieDeleteQueryParamsPtrOutput
+}
+
+type kubernetesRegistrieDeleteQueryParamsPtrType KubernetesRegistrieDeleteQueryParamsArgs
+
+func KubernetesRegistrieDeleteQueryParamsPtr(v *KubernetesRegistrieDeleteQueryParamsArgs) KubernetesRegistrieDeleteQueryParamsPtrInput {
+	return (*kubernetesRegistrieDeleteQueryParamsPtrType)(v)
+}
+
+func (*kubernetesRegistrieDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesRegistrieDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *kubernetesRegistrieDeleteQueryParamsPtrType) ToKubernetesRegistrieDeleteQueryParamsPtrOutput() KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return i.ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesRegistrieDeleteQueryParamsPtrType) ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type KubernetesRegistrieDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (KubernetesRegistrieDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesRegistrieDeleteQueryParams)(nil)).Elem()
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsOutput) ToKubernetesRegistrieDeleteQueryParamsOutput() KubernetesRegistrieDeleteQueryParamsOutput {
+	return o
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsOutput) ToKubernetesRegistrieDeleteQueryParamsOutputWithContext(ctx context.Context) KubernetesRegistrieDeleteQueryParamsOutput {
+	return o
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsOutput) ToKubernetesRegistrieDeleteQueryParamsPtrOutput() KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return o.ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsOutput) ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesRegistrieDeleteQueryParams) *KubernetesRegistrieDeleteQueryParams {
+		return &v
+	}).(KubernetesRegistrieDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o KubernetesRegistrieDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v KubernetesRegistrieDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type KubernetesRegistrieDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesRegistrieDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesRegistrieDeleteQueryParams)(nil)).Elem()
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsPtrOutput) ToKubernetesRegistrieDeleteQueryParamsPtrOutput() KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsPtrOutput) ToKubernetesRegistrieDeleteQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o KubernetesRegistrieDeleteQueryParamsPtrOutput) Elem() KubernetesRegistrieDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieDeleteQueryParams) KubernetesRegistrieDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesRegistrieDeleteQueryParams
+		return ret
+	}).(KubernetesRegistrieDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o KubernetesRegistrieDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type KubernetesRegistrieQueryParams struct {
+	// Query params for the create operation.
+	Create *KubernetesRegistrieCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *KubernetesRegistrieDeleteQueryParams `pulumi:"delete"`
+}
+
+// KubernetesRegistrieQueryParamsInput is an input type that accepts KubernetesRegistrieQueryParamsArgs and KubernetesRegistrieQueryParamsOutput values.
+// You can construct a concrete instance of `KubernetesRegistrieQueryParamsInput` via:
+//
+//	KubernetesRegistrieQueryParamsArgs{...}
+type KubernetesRegistrieQueryParamsInput interface {
+	pulumi.Input
+
+	ToKubernetesRegistrieQueryParamsOutput() KubernetesRegistrieQueryParamsOutput
+	ToKubernetesRegistrieQueryParamsOutputWithContext(context.Context) KubernetesRegistrieQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type KubernetesRegistrieQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create KubernetesRegistrieCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete KubernetesRegistrieDeleteQueryParamsPtrInput `pulumi:"delete"`
+}
+
+func (KubernetesRegistrieQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesRegistrieQueryParams)(nil)).Elem()
+}
+
+func (i KubernetesRegistrieQueryParamsArgs) ToKubernetesRegistrieQueryParamsOutput() KubernetesRegistrieQueryParamsOutput {
+	return i.ToKubernetesRegistrieQueryParamsOutputWithContext(context.Background())
+}
+
+func (i KubernetesRegistrieQueryParamsArgs) ToKubernetesRegistrieQueryParamsOutputWithContext(ctx context.Context) KubernetesRegistrieQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieQueryParamsOutput)
+}
+
+func (i KubernetesRegistrieQueryParamsArgs) ToKubernetesRegistrieQueryParamsPtrOutput() KubernetesRegistrieQueryParamsPtrOutput {
+	return i.ToKubernetesRegistrieQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i KubernetesRegistrieQueryParamsArgs) ToKubernetesRegistrieQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieQueryParamsOutput).ToKubernetesRegistrieQueryParamsPtrOutputWithContext(ctx)
+}
+
+// KubernetesRegistrieQueryParamsPtrInput is an input type that accepts KubernetesRegistrieQueryParamsArgs, KubernetesRegistrieQueryParamsPtr and KubernetesRegistrieQueryParamsPtrOutput values.
+// You can construct a concrete instance of `KubernetesRegistrieQueryParamsPtrInput` via:
+//
+//	        KubernetesRegistrieQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type KubernetesRegistrieQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToKubernetesRegistrieQueryParamsPtrOutput() KubernetesRegistrieQueryParamsPtrOutput
+	ToKubernetesRegistrieQueryParamsPtrOutputWithContext(context.Context) KubernetesRegistrieQueryParamsPtrOutput
+}
+
+type kubernetesRegistrieQueryParamsPtrType KubernetesRegistrieQueryParamsArgs
+
+func KubernetesRegistrieQueryParamsPtr(v *KubernetesRegistrieQueryParamsArgs) KubernetesRegistrieQueryParamsPtrInput {
+	return (*kubernetesRegistrieQueryParamsPtrType)(v)
+}
+
+func (*kubernetesRegistrieQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesRegistrieQueryParams)(nil)).Elem()
+}
+
+func (i *kubernetesRegistrieQueryParamsPtrType) ToKubernetesRegistrieQueryParamsPtrOutput() KubernetesRegistrieQueryParamsPtrOutput {
+	return i.ToKubernetesRegistrieQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *kubernetesRegistrieQueryParamsPtrType) ToKubernetesRegistrieQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KubernetesRegistrieQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type KubernetesRegistrieQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (KubernetesRegistrieQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KubernetesRegistrieQueryParams)(nil)).Elem()
+}
+
+func (o KubernetesRegistrieQueryParamsOutput) ToKubernetesRegistrieQueryParamsOutput() KubernetesRegistrieQueryParamsOutput {
+	return o
+}
+
+func (o KubernetesRegistrieQueryParamsOutput) ToKubernetesRegistrieQueryParamsOutputWithContext(ctx context.Context) KubernetesRegistrieQueryParamsOutput {
+	return o
+}
+
+func (o KubernetesRegistrieQueryParamsOutput) ToKubernetesRegistrieQueryParamsPtrOutput() KubernetesRegistrieQueryParamsPtrOutput {
+	return o.ToKubernetesRegistrieQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o KubernetesRegistrieQueryParamsOutput) ToKubernetesRegistrieQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KubernetesRegistrieQueryParams) *KubernetesRegistrieQueryParams {
+		return &v
+	}).(KubernetesRegistrieQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o KubernetesRegistrieQueryParamsOutput) Create() KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v KubernetesRegistrieQueryParams) *KubernetesRegistrieCreateQueryParams { return v.Create }).(KubernetesRegistrieCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o KubernetesRegistrieQueryParamsOutput) Delete() KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v KubernetesRegistrieQueryParams) *KubernetesRegistrieDeleteQueryParams { return v.Delete }).(KubernetesRegistrieDeleteQueryParamsPtrOutput)
+}
+
+type KubernetesRegistrieQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (KubernetesRegistrieQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KubernetesRegistrieQueryParams)(nil)).Elem()
+}
+
+func (o KubernetesRegistrieQueryParamsPtrOutput) ToKubernetesRegistrieQueryParamsPtrOutput() KubernetesRegistrieQueryParamsPtrOutput {
+	return o
+}
+
+func (o KubernetesRegistrieQueryParamsPtrOutput) ToKubernetesRegistrieQueryParamsPtrOutputWithContext(ctx context.Context) KubernetesRegistrieQueryParamsPtrOutput {
+	return o
+}
+
+func (o KubernetesRegistrieQueryParamsPtrOutput) Elem() KubernetesRegistrieQueryParamsOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieQueryParams) KubernetesRegistrieQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret KubernetesRegistrieQueryParams
+		return ret
+	}).(KubernetesRegistrieQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o KubernetesRegistrieQueryParamsPtrOutput) Create() KubernetesRegistrieCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieQueryParams) *KubernetesRegistrieCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(KubernetesRegistrieCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o KubernetesRegistrieQueryParamsPtrOutput) Delete() KubernetesRegistrieDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *KubernetesRegistrieQueryParams) *KubernetesRegistrieDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(KubernetesRegistrieDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
 type KubernetesRegistryCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -5303,9 +8153,9 @@ func (o ListKubernetesAssociatedResourcesQueryParamsPtrOutput) AdditionalParams(
 }
 
 type ListKubernetesClustersItems struct {
-	KubernetesClusters []Cluster  `pulumi:"kubernetesClusters"`
-	Links              *PageLinks `pulumi:"links"`
-	Meta               MetaMeta   `pulumi:"meta"`
+	KubernetesClusters []ClusterRead `pulumi:"kubernetesClusters"`
+	Links              *PageLinks    `pulumi:"links"`
+	Meta               MetaMeta      `pulumi:"meta"`
 }
 
 // Query params for the API request.
@@ -6003,6 +8853,146 @@ func (o MetaMetaOutput) Total() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v MetaMeta) *int { return v.Total }).(pulumi.IntPtrOutput)
 }
 
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+type NfsCsiPlugin struct {
+	// Indicates whether the NFS CSI plugin is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// NfsCsiPluginInput is an input type that accepts NfsCsiPluginArgs and NfsCsiPluginOutput values.
+// You can construct a concrete instance of `NfsCsiPluginInput` via:
+//
+//	NfsCsiPluginArgs{...}
+type NfsCsiPluginInput interface {
+	pulumi.Input
+
+	ToNfsCsiPluginOutput() NfsCsiPluginOutput
+	ToNfsCsiPluginOutputWithContext(context.Context) NfsCsiPluginOutput
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+type NfsCsiPluginArgs struct {
+	// Indicates whether the NFS CSI plugin is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (NfsCsiPluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NfsCsiPlugin)(nil)).Elem()
+}
+
+func (i NfsCsiPluginArgs) ToNfsCsiPluginOutput() NfsCsiPluginOutput {
+	return i.ToNfsCsiPluginOutputWithContext(context.Background())
+}
+
+func (i NfsCsiPluginArgs) ToNfsCsiPluginOutputWithContext(ctx context.Context) NfsCsiPluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NfsCsiPluginOutput)
+}
+
+func (i NfsCsiPluginArgs) ToNfsCsiPluginPtrOutput() NfsCsiPluginPtrOutput {
+	return i.ToNfsCsiPluginPtrOutputWithContext(context.Background())
+}
+
+func (i NfsCsiPluginArgs) ToNfsCsiPluginPtrOutputWithContext(ctx context.Context) NfsCsiPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NfsCsiPluginOutput).ToNfsCsiPluginPtrOutputWithContext(ctx)
+}
+
+// NfsCsiPluginPtrInput is an input type that accepts NfsCsiPluginArgs, NfsCsiPluginPtr and NfsCsiPluginPtrOutput values.
+// You can construct a concrete instance of `NfsCsiPluginPtrInput` via:
+//
+//	        NfsCsiPluginArgs{...}
+//
+//	or:
+//
+//	        nil
+type NfsCsiPluginPtrInput interface {
+	pulumi.Input
+
+	ToNfsCsiPluginPtrOutput() NfsCsiPluginPtrOutput
+	ToNfsCsiPluginPtrOutputWithContext(context.Context) NfsCsiPluginPtrOutput
+}
+
+type nfsCsiPluginPtrType NfsCsiPluginArgs
+
+func NfsCsiPluginPtr(v *NfsCsiPluginArgs) NfsCsiPluginPtrInput {
+	return (*nfsCsiPluginPtrType)(v)
+}
+
+func (*nfsCsiPluginPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NfsCsiPlugin)(nil)).Elem()
+}
+
+func (i *nfsCsiPluginPtrType) ToNfsCsiPluginPtrOutput() NfsCsiPluginPtrOutput {
+	return i.ToNfsCsiPluginPtrOutputWithContext(context.Background())
+}
+
+func (i *nfsCsiPluginPtrType) ToNfsCsiPluginPtrOutputWithContext(ctx context.Context) NfsCsiPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NfsCsiPluginPtrOutput)
+}
+
+// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+type NfsCsiPluginOutput struct{ *pulumi.OutputState }
+
+func (NfsCsiPluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NfsCsiPlugin)(nil)).Elem()
+}
+
+func (o NfsCsiPluginOutput) ToNfsCsiPluginOutput() NfsCsiPluginOutput {
+	return o
+}
+
+func (o NfsCsiPluginOutput) ToNfsCsiPluginOutputWithContext(ctx context.Context) NfsCsiPluginOutput {
+	return o
+}
+
+func (o NfsCsiPluginOutput) ToNfsCsiPluginPtrOutput() NfsCsiPluginPtrOutput {
+	return o.ToNfsCsiPluginPtrOutputWithContext(context.Background())
+}
+
+func (o NfsCsiPluginOutput) ToNfsCsiPluginPtrOutputWithContext(ctx context.Context) NfsCsiPluginPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NfsCsiPlugin) *NfsCsiPlugin {
+		return &v
+	}).(NfsCsiPluginPtrOutput)
+}
+
+// Indicates whether the NFS CSI plugin is enabled.
+func (o NfsCsiPluginOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NfsCsiPlugin) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type NfsCsiPluginPtrOutput struct{ *pulumi.OutputState }
+
+func (NfsCsiPluginPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NfsCsiPlugin)(nil)).Elem()
+}
+
+func (o NfsCsiPluginPtrOutput) ToNfsCsiPluginPtrOutput() NfsCsiPluginPtrOutput {
+	return o
+}
+
+func (o NfsCsiPluginPtrOutput) ToNfsCsiPluginPtrOutputWithContext(ctx context.Context) NfsCsiPluginPtrOutput {
+	return o
+}
+
+func (o NfsCsiPluginPtrOutput) Elem() NfsCsiPluginOutput {
+	return o.ApplyT(func(v *NfsCsiPlugin) NfsCsiPlugin {
+		if v != nil {
+			return *v
+		}
+		var ret NfsCsiPlugin
+		return ret
+	}).(NfsCsiPluginOutput)
+}
+
+// Indicates whether the NFS CSI plugin is enabled.
+func (o NfsCsiPluginPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NfsCsiPlugin) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type Node struct {
 	// A time value given in ISO8601 combined date and time format that represents when the node was created.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -6285,6 +9275,426 @@ func (o NodeStatusPropertiesPtrOutput) State() NodeStatusPropertiesStatePtrOutpu
 	}).(NodeStatusPropertiesStatePtrOutput)
 }
 
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+type NvidiaGpuDevicePlugin struct {
+	// Indicates whether the Nvidia GPU Device Plugin is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// NvidiaGpuDevicePluginInput is an input type that accepts NvidiaGpuDevicePluginArgs and NvidiaGpuDevicePluginOutput values.
+// You can construct a concrete instance of `NvidiaGpuDevicePluginInput` via:
+//
+//	NvidiaGpuDevicePluginArgs{...}
+type NvidiaGpuDevicePluginInput interface {
+	pulumi.Input
+
+	ToNvidiaGpuDevicePluginOutput() NvidiaGpuDevicePluginOutput
+	ToNvidiaGpuDevicePluginOutputWithContext(context.Context) NvidiaGpuDevicePluginOutput
+}
+
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+type NvidiaGpuDevicePluginArgs struct {
+	// Indicates whether the Nvidia GPU Device Plugin is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (NvidiaGpuDevicePluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NvidiaGpuDevicePlugin)(nil)).Elem()
+}
+
+func (i NvidiaGpuDevicePluginArgs) ToNvidiaGpuDevicePluginOutput() NvidiaGpuDevicePluginOutput {
+	return i.ToNvidiaGpuDevicePluginOutputWithContext(context.Background())
+}
+
+func (i NvidiaGpuDevicePluginArgs) ToNvidiaGpuDevicePluginOutputWithContext(ctx context.Context) NvidiaGpuDevicePluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NvidiaGpuDevicePluginOutput)
+}
+
+func (i NvidiaGpuDevicePluginArgs) ToNvidiaGpuDevicePluginPtrOutput() NvidiaGpuDevicePluginPtrOutput {
+	return i.ToNvidiaGpuDevicePluginPtrOutputWithContext(context.Background())
+}
+
+func (i NvidiaGpuDevicePluginArgs) ToNvidiaGpuDevicePluginPtrOutputWithContext(ctx context.Context) NvidiaGpuDevicePluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NvidiaGpuDevicePluginOutput).ToNvidiaGpuDevicePluginPtrOutputWithContext(ctx)
+}
+
+// NvidiaGpuDevicePluginPtrInput is an input type that accepts NvidiaGpuDevicePluginArgs, NvidiaGpuDevicePluginPtr and NvidiaGpuDevicePluginPtrOutput values.
+// You can construct a concrete instance of `NvidiaGpuDevicePluginPtrInput` via:
+//
+//	        NvidiaGpuDevicePluginArgs{...}
+//
+//	or:
+//
+//	        nil
+type NvidiaGpuDevicePluginPtrInput interface {
+	pulumi.Input
+
+	ToNvidiaGpuDevicePluginPtrOutput() NvidiaGpuDevicePluginPtrOutput
+	ToNvidiaGpuDevicePluginPtrOutputWithContext(context.Context) NvidiaGpuDevicePluginPtrOutput
+}
+
+type nvidiaGpuDevicePluginPtrType NvidiaGpuDevicePluginArgs
+
+func NvidiaGpuDevicePluginPtr(v *NvidiaGpuDevicePluginArgs) NvidiaGpuDevicePluginPtrInput {
+	return (*nvidiaGpuDevicePluginPtrType)(v)
+}
+
+func (*nvidiaGpuDevicePluginPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NvidiaGpuDevicePlugin)(nil)).Elem()
+}
+
+func (i *nvidiaGpuDevicePluginPtrType) ToNvidiaGpuDevicePluginPtrOutput() NvidiaGpuDevicePluginPtrOutput {
+	return i.ToNvidiaGpuDevicePluginPtrOutputWithContext(context.Background())
+}
+
+func (i *nvidiaGpuDevicePluginPtrType) ToNvidiaGpuDevicePluginPtrOutputWithContext(ctx context.Context) NvidiaGpuDevicePluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+type NvidiaGpuDevicePluginOutput struct{ *pulumi.OutputState }
+
+func (NvidiaGpuDevicePluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NvidiaGpuDevicePlugin)(nil)).Elem()
+}
+
+func (o NvidiaGpuDevicePluginOutput) ToNvidiaGpuDevicePluginOutput() NvidiaGpuDevicePluginOutput {
+	return o
+}
+
+func (o NvidiaGpuDevicePluginOutput) ToNvidiaGpuDevicePluginOutputWithContext(ctx context.Context) NvidiaGpuDevicePluginOutput {
+	return o
+}
+
+func (o NvidiaGpuDevicePluginOutput) ToNvidiaGpuDevicePluginPtrOutput() NvidiaGpuDevicePluginPtrOutput {
+	return o.ToNvidiaGpuDevicePluginPtrOutputWithContext(context.Background())
+}
+
+func (o NvidiaGpuDevicePluginOutput) ToNvidiaGpuDevicePluginPtrOutputWithContext(ctx context.Context) NvidiaGpuDevicePluginPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NvidiaGpuDevicePlugin) *NvidiaGpuDevicePlugin {
+		return &v
+	}).(NvidiaGpuDevicePluginPtrOutput)
+}
+
+// Indicates whether the Nvidia GPU Device Plugin is enabled.
+func (o NvidiaGpuDevicePluginOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NvidiaGpuDevicePlugin) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type NvidiaGpuDevicePluginPtrOutput struct{ *pulumi.OutputState }
+
+func (NvidiaGpuDevicePluginPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NvidiaGpuDevicePlugin)(nil)).Elem()
+}
+
+func (o NvidiaGpuDevicePluginPtrOutput) ToNvidiaGpuDevicePluginPtrOutput() NvidiaGpuDevicePluginPtrOutput {
+	return o
+}
+
+func (o NvidiaGpuDevicePluginPtrOutput) ToNvidiaGpuDevicePluginPtrOutputWithContext(ctx context.Context) NvidiaGpuDevicePluginPtrOutput {
+	return o
+}
+
+func (o NvidiaGpuDevicePluginPtrOutput) Elem() NvidiaGpuDevicePluginOutput {
+	return o.ApplyT(func(v *NvidiaGpuDevicePlugin) NvidiaGpuDevicePlugin {
+		if v != nil {
+			return *v
+		}
+		var ret NvidiaGpuDevicePlugin
+		return ret
+	}).(NvidiaGpuDevicePluginOutput)
+}
+
+// Indicates whether the Nvidia GPU Device Plugin is enabled.
+func (o NvidiaGpuDevicePluginPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NvidiaGpuDevicePlugin) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+type NvidiaGpuDraDriver struct {
+	// Indicates whether the NVIDIA GPU DRA Driver is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// NvidiaGpuDraDriverInput is an input type that accepts NvidiaGpuDraDriverArgs and NvidiaGpuDraDriverOutput values.
+// You can construct a concrete instance of `NvidiaGpuDraDriverInput` via:
+//
+//	NvidiaGpuDraDriverArgs{...}
+type NvidiaGpuDraDriverInput interface {
+	pulumi.Input
+
+	ToNvidiaGpuDraDriverOutput() NvidiaGpuDraDriverOutput
+	ToNvidiaGpuDraDriverOutputWithContext(context.Context) NvidiaGpuDraDriverOutput
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+type NvidiaGpuDraDriverArgs struct {
+	// Indicates whether the NVIDIA GPU DRA Driver is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (NvidiaGpuDraDriverArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NvidiaGpuDraDriver)(nil)).Elem()
+}
+
+func (i NvidiaGpuDraDriverArgs) ToNvidiaGpuDraDriverOutput() NvidiaGpuDraDriverOutput {
+	return i.ToNvidiaGpuDraDriverOutputWithContext(context.Background())
+}
+
+func (i NvidiaGpuDraDriverArgs) ToNvidiaGpuDraDriverOutputWithContext(ctx context.Context) NvidiaGpuDraDriverOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NvidiaGpuDraDriverOutput)
+}
+
+func (i NvidiaGpuDraDriverArgs) ToNvidiaGpuDraDriverPtrOutput() NvidiaGpuDraDriverPtrOutput {
+	return i.ToNvidiaGpuDraDriverPtrOutputWithContext(context.Background())
+}
+
+func (i NvidiaGpuDraDriverArgs) ToNvidiaGpuDraDriverPtrOutputWithContext(ctx context.Context) NvidiaGpuDraDriverPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NvidiaGpuDraDriverOutput).ToNvidiaGpuDraDriverPtrOutputWithContext(ctx)
+}
+
+// NvidiaGpuDraDriverPtrInput is an input type that accepts NvidiaGpuDraDriverArgs, NvidiaGpuDraDriverPtr and NvidiaGpuDraDriverPtrOutput values.
+// You can construct a concrete instance of `NvidiaGpuDraDriverPtrInput` via:
+//
+//	        NvidiaGpuDraDriverArgs{...}
+//
+//	or:
+//
+//	        nil
+type NvidiaGpuDraDriverPtrInput interface {
+	pulumi.Input
+
+	ToNvidiaGpuDraDriverPtrOutput() NvidiaGpuDraDriverPtrOutput
+	ToNvidiaGpuDraDriverPtrOutputWithContext(context.Context) NvidiaGpuDraDriverPtrOutput
+}
+
+type nvidiaGpuDraDriverPtrType NvidiaGpuDraDriverArgs
+
+func NvidiaGpuDraDriverPtr(v *NvidiaGpuDraDriverArgs) NvidiaGpuDraDriverPtrInput {
+	return (*nvidiaGpuDraDriverPtrType)(v)
+}
+
+func (*nvidiaGpuDraDriverPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NvidiaGpuDraDriver)(nil)).Elem()
+}
+
+func (i *nvidiaGpuDraDriverPtrType) ToNvidiaGpuDraDriverPtrOutput() NvidiaGpuDraDriverPtrOutput {
+	return i.ToNvidiaGpuDraDriverPtrOutputWithContext(context.Background())
+}
+
+func (i *nvidiaGpuDraDriverPtrType) ToNvidiaGpuDraDriverPtrOutputWithContext(ctx context.Context) NvidiaGpuDraDriverPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+type NvidiaGpuDraDriverOutput struct{ *pulumi.OutputState }
+
+func (NvidiaGpuDraDriverOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NvidiaGpuDraDriver)(nil)).Elem()
+}
+
+func (o NvidiaGpuDraDriverOutput) ToNvidiaGpuDraDriverOutput() NvidiaGpuDraDriverOutput {
+	return o
+}
+
+func (o NvidiaGpuDraDriverOutput) ToNvidiaGpuDraDriverOutputWithContext(ctx context.Context) NvidiaGpuDraDriverOutput {
+	return o
+}
+
+func (o NvidiaGpuDraDriverOutput) ToNvidiaGpuDraDriverPtrOutput() NvidiaGpuDraDriverPtrOutput {
+	return o.ToNvidiaGpuDraDriverPtrOutputWithContext(context.Background())
+}
+
+func (o NvidiaGpuDraDriverOutput) ToNvidiaGpuDraDriverPtrOutputWithContext(ctx context.Context) NvidiaGpuDraDriverPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NvidiaGpuDraDriver) *NvidiaGpuDraDriver {
+		return &v
+	}).(NvidiaGpuDraDriverPtrOutput)
+}
+
+// Indicates whether the NVIDIA GPU DRA Driver is enabled.
+func (o NvidiaGpuDraDriverOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NvidiaGpuDraDriver) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type NvidiaGpuDraDriverPtrOutput struct{ *pulumi.OutputState }
+
+func (NvidiaGpuDraDriverPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NvidiaGpuDraDriver)(nil)).Elem()
+}
+
+func (o NvidiaGpuDraDriverPtrOutput) ToNvidiaGpuDraDriverPtrOutput() NvidiaGpuDraDriverPtrOutput {
+	return o
+}
+
+func (o NvidiaGpuDraDriverPtrOutput) ToNvidiaGpuDraDriverPtrOutputWithContext(ctx context.Context) NvidiaGpuDraDriverPtrOutput {
+	return o
+}
+
+func (o NvidiaGpuDraDriverPtrOutput) Elem() NvidiaGpuDraDriverOutput {
+	return o.ApplyT(func(v *NvidiaGpuDraDriver) NvidiaGpuDraDriver {
+		if v != nil {
+			return *v
+		}
+		var ret NvidiaGpuDraDriver
+		return ret
+	}).(NvidiaGpuDraDriverOutput)
+}
+
+// Indicates whether the NVIDIA GPU DRA Driver is enabled.
+func (o NvidiaGpuDraDriverPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NvidiaGpuDraDriver) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+type P2pOciRegistryPlugin struct {
+	// Indicates whether the Peer-to-peer OCI registry component is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// P2pOciRegistryPluginInput is an input type that accepts P2pOciRegistryPluginArgs and P2pOciRegistryPluginOutput values.
+// You can construct a concrete instance of `P2pOciRegistryPluginInput` via:
+//
+//	P2pOciRegistryPluginArgs{...}
+type P2pOciRegistryPluginInput interface {
+	pulumi.Input
+
+	ToP2pOciRegistryPluginOutput() P2pOciRegistryPluginOutput
+	ToP2pOciRegistryPluginOutputWithContext(context.Context) P2pOciRegistryPluginOutput
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+type P2pOciRegistryPluginArgs struct {
+	// Indicates whether the Peer-to-peer OCI registry component is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (P2pOciRegistryPluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*P2pOciRegistryPlugin)(nil)).Elem()
+}
+
+func (i P2pOciRegistryPluginArgs) ToP2pOciRegistryPluginOutput() P2pOciRegistryPluginOutput {
+	return i.ToP2pOciRegistryPluginOutputWithContext(context.Background())
+}
+
+func (i P2pOciRegistryPluginArgs) ToP2pOciRegistryPluginOutputWithContext(ctx context.Context) P2pOciRegistryPluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(P2pOciRegistryPluginOutput)
+}
+
+func (i P2pOciRegistryPluginArgs) ToP2pOciRegistryPluginPtrOutput() P2pOciRegistryPluginPtrOutput {
+	return i.ToP2pOciRegistryPluginPtrOutputWithContext(context.Background())
+}
+
+func (i P2pOciRegistryPluginArgs) ToP2pOciRegistryPluginPtrOutputWithContext(ctx context.Context) P2pOciRegistryPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(P2pOciRegistryPluginOutput).ToP2pOciRegistryPluginPtrOutputWithContext(ctx)
+}
+
+// P2pOciRegistryPluginPtrInput is an input type that accepts P2pOciRegistryPluginArgs, P2pOciRegistryPluginPtr and P2pOciRegistryPluginPtrOutput values.
+// You can construct a concrete instance of `P2pOciRegistryPluginPtrInput` via:
+//
+//	        P2pOciRegistryPluginArgs{...}
+//
+//	or:
+//
+//	        nil
+type P2pOciRegistryPluginPtrInput interface {
+	pulumi.Input
+
+	ToP2pOciRegistryPluginPtrOutput() P2pOciRegistryPluginPtrOutput
+	ToP2pOciRegistryPluginPtrOutputWithContext(context.Context) P2pOciRegistryPluginPtrOutput
+}
+
+type p2pOciRegistryPluginPtrType P2pOciRegistryPluginArgs
+
+func P2pOciRegistryPluginPtr(v *P2pOciRegistryPluginArgs) P2pOciRegistryPluginPtrInput {
+	return (*p2pOciRegistryPluginPtrType)(v)
+}
+
+func (*p2pOciRegistryPluginPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**P2pOciRegistryPlugin)(nil)).Elem()
+}
+
+func (i *p2pOciRegistryPluginPtrType) ToP2pOciRegistryPluginPtrOutput() P2pOciRegistryPluginPtrOutput {
+	return i.ToP2pOciRegistryPluginPtrOutputWithContext(context.Background())
+}
+
+func (i *p2pOciRegistryPluginPtrType) ToP2pOciRegistryPluginPtrOutputWithContext(ctx context.Context) P2pOciRegistryPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(P2pOciRegistryPluginPtrOutput)
+}
+
+// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+type P2pOciRegistryPluginOutput struct{ *pulumi.OutputState }
+
+func (P2pOciRegistryPluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*P2pOciRegistryPlugin)(nil)).Elem()
+}
+
+func (o P2pOciRegistryPluginOutput) ToP2pOciRegistryPluginOutput() P2pOciRegistryPluginOutput {
+	return o
+}
+
+func (o P2pOciRegistryPluginOutput) ToP2pOciRegistryPluginOutputWithContext(ctx context.Context) P2pOciRegistryPluginOutput {
+	return o
+}
+
+func (o P2pOciRegistryPluginOutput) ToP2pOciRegistryPluginPtrOutput() P2pOciRegistryPluginPtrOutput {
+	return o.ToP2pOciRegistryPluginPtrOutputWithContext(context.Background())
+}
+
+func (o P2pOciRegistryPluginOutput) ToP2pOciRegistryPluginPtrOutputWithContext(ctx context.Context) P2pOciRegistryPluginPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v P2pOciRegistryPlugin) *P2pOciRegistryPlugin {
+		return &v
+	}).(P2pOciRegistryPluginPtrOutput)
+}
+
+// Indicates whether the Peer-to-peer OCI registry component is enabled.
+func (o P2pOciRegistryPluginOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v P2pOciRegistryPlugin) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type P2pOciRegistryPluginPtrOutput struct{ *pulumi.OutputState }
+
+func (P2pOciRegistryPluginPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**P2pOciRegistryPlugin)(nil)).Elem()
+}
+
+func (o P2pOciRegistryPluginPtrOutput) ToP2pOciRegistryPluginPtrOutput() P2pOciRegistryPluginPtrOutput {
+	return o
+}
+
+func (o P2pOciRegistryPluginPtrOutput) ToP2pOciRegistryPluginPtrOutputWithContext(ctx context.Context) P2pOciRegistryPluginPtrOutput {
+	return o
+}
+
+func (o P2pOciRegistryPluginPtrOutput) Elem() P2pOciRegistryPluginOutput {
+	return o.ApplyT(func(v *P2pOciRegistryPlugin) P2pOciRegistryPlugin {
+		if v != nil {
+			return *v
+		}
+		var ret P2pOciRegistryPlugin
+		return ret
+	}).(P2pOciRegistryPluginOutput)
+}
+
+// Indicates whether the Peer-to-peer OCI registry component is enabled.
+func (o P2pOciRegistryPluginPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *P2pOciRegistryPlugin) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type PageLinks struct {
 	Pages *PageLinksPagesProperties `pulumi:"pages"`
 }
@@ -6437,6 +9847,581 @@ func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+type RdmaSharedDevPlugin struct {
+	// Indicates whether the RDMA shared device plugin is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// RdmaSharedDevPluginInput is an input type that accepts RdmaSharedDevPluginArgs and RdmaSharedDevPluginOutput values.
+// You can construct a concrete instance of `RdmaSharedDevPluginInput` via:
+//
+//	RdmaSharedDevPluginArgs{...}
+type RdmaSharedDevPluginInput interface {
+	pulumi.Input
+
+	ToRdmaSharedDevPluginOutput() RdmaSharedDevPluginOutput
+	ToRdmaSharedDevPluginOutputWithContext(context.Context) RdmaSharedDevPluginOutput
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+type RdmaSharedDevPluginArgs struct {
+	// Indicates whether the RDMA shared device plugin is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (RdmaSharedDevPluginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RdmaSharedDevPlugin)(nil)).Elem()
+}
+
+func (i RdmaSharedDevPluginArgs) ToRdmaSharedDevPluginOutput() RdmaSharedDevPluginOutput {
+	return i.ToRdmaSharedDevPluginOutputWithContext(context.Background())
+}
+
+func (i RdmaSharedDevPluginArgs) ToRdmaSharedDevPluginOutputWithContext(ctx context.Context) RdmaSharedDevPluginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RdmaSharedDevPluginOutput)
+}
+
+func (i RdmaSharedDevPluginArgs) ToRdmaSharedDevPluginPtrOutput() RdmaSharedDevPluginPtrOutput {
+	return i.ToRdmaSharedDevPluginPtrOutputWithContext(context.Background())
+}
+
+func (i RdmaSharedDevPluginArgs) ToRdmaSharedDevPluginPtrOutputWithContext(ctx context.Context) RdmaSharedDevPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RdmaSharedDevPluginOutput).ToRdmaSharedDevPluginPtrOutputWithContext(ctx)
+}
+
+// RdmaSharedDevPluginPtrInput is an input type that accepts RdmaSharedDevPluginArgs, RdmaSharedDevPluginPtr and RdmaSharedDevPluginPtrOutput values.
+// You can construct a concrete instance of `RdmaSharedDevPluginPtrInput` via:
+//
+//	        RdmaSharedDevPluginArgs{...}
+//
+//	or:
+//
+//	        nil
+type RdmaSharedDevPluginPtrInput interface {
+	pulumi.Input
+
+	ToRdmaSharedDevPluginPtrOutput() RdmaSharedDevPluginPtrOutput
+	ToRdmaSharedDevPluginPtrOutputWithContext(context.Context) RdmaSharedDevPluginPtrOutput
+}
+
+type rdmaSharedDevPluginPtrType RdmaSharedDevPluginArgs
+
+func RdmaSharedDevPluginPtr(v *RdmaSharedDevPluginArgs) RdmaSharedDevPluginPtrInput {
+	return (*rdmaSharedDevPluginPtrType)(v)
+}
+
+func (*rdmaSharedDevPluginPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RdmaSharedDevPlugin)(nil)).Elem()
+}
+
+func (i *rdmaSharedDevPluginPtrType) ToRdmaSharedDevPluginPtrOutput() RdmaSharedDevPluginPtrOutput {
+	return i.ToRdmaSharedDevPluginPtrOutputWithContext(context.Background())
+}
+
+func (i *rdmaSharedDevPluginPtrType) ToRdmaSharedDevPluginPtrOutputWithContext(ctx context.Context) RdmaSharedDevPluginPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RdmaSharedDevPluginPtrOutput)
+}
+
+// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+type RdmaSharedDevPluginOutput struct{ *pulumi.OutputState }
+
+func (RdmaSharedDevPluginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RdmaSharedDevPlugin)(nil)).Elem()
+}
+
+func (o RdmaSharedDevPluginOutput) ToRdmaSharedDevPluginOutput() RdmaSharedDevPluginOutput {
+	return o
+}
+
+func (o RdmaSharedDevPluginOutput) ToRdmaSharedDevPluginOutputWithContext(ctx context.Context) RdmaSharedDevPluginOutput {
+	return o
+}
+
+func (o RdmaSharedDevPluginOutput) ToRdmaSharedDevPluginPtrOutput() RdmaSharedDevPluginPtrOutput {
+	return o.ToRdmaSharedDevPluginPtrOutputWithContext(context.Background())
+}
+
+func (o RdmaSharedDevPluginOutput) ToRdmaSharedDevPluginPtrOutputWithContext(ctx context.Context) RdmaSharedDevPluginPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RdmaSharedDevPlugin) *RdmaSharedDevPlugin {
+		return &v
+	}).(RdmaSharedDevPluginPtrOutput)
+}
+
+// Indicates whether the RDMA shared device plugin is enabled.
+func (o RdmaSharedDevPluginOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RdmaSharedDevPlugin) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type RdmaSharedDevPluginPtrOutput struct{ *pulumi.OutputState }
+
+func (RdmaSharedDevPluginPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RdmaSharedDevPlugin)(nil)).Elem()
+}
+
+func (o RdmaSharedDevPluginPtrOutput) ToRdmaSharedDevPluginPtrOutput() RdmaSharedDevPluginPtrOutput {
+	return o
+}
+
+func (o RdmaSharedDevPluginPtrOutput) ToRdmaSharedDevPluginPtrOutputWithContext(ctx context.Context) RdmaSharedDevPluginPtrOutput {
+	return o
+}
+
+func (o RdmaSharedDevPluginPtrOutput) Elem() RdmaSharedDevPluginOutput {
+	return o.ApplyT(func(v *RdmaSharedDevPlugin) RdmaSharedDevPlugin {
+		if v != nil {
+			return *v
+		}
+		var ret RdmaSharedDevPlugin
+		return ret
+	}).(RdmaSharedDevPluginOutput)
+}
+
+// Indicates whether the RDMA shared device plugin is enabled.
+func (o RdmaSharedDevPluginPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RdmaSharedDevPlugin) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+type RoutingAgent struct {
+	// Indicates whether the routing-agent component is enabled.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// RoutingAgentInput is an input type that accepts RoutingAgentArgs and RoutingAgentOutput values.
+// You can construct a concrete instance of `RoutingAgentInput` via:
+//
+//	RoutingAgentArgs{...}
+type RoutingAgentInput interface {
+	pulumi.Input
+
+	ToRoutingAgentOutput() RoutingAgentOutput
+	ToRoutingAgentOutputWithContext(context.Context) RoutingAgentOutput
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+type RoutingAgentArgs struct {
+	// Indicates whether the routing-agent component is enabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (RoutingAgentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoutingAgent)(nil)).Elem()
+}
+
+func (i RoutingAgentArgs) ToRoutingAgentOutput() RoutingAgentOutput {
+	return i.ToRoutingAgentOutputWithContext(context.Background())
+}
+
+func (i RoutingAgentArgs) ToRoutingAgentOutputWithContext(ctx context.Context) RoutingAgentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoutingAgentOutput)
+}
+
+func (i RoutingAgentArgs) ToRoutingAgentPtrOutput() RoutingAgentPtrOutput {
+	return i.ToRoutingAgentPtrOutputWithContext(context.Background())
+}
+
+func (i RoutingAgentArgs) ToRoutingAgentPtrOutputWithContext(ctx context.Context) RoutingAgentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoutingAgentOutput).ToRoutingAgentPtrOutputWithContext(ctx)
+}
+
+// RoutingAgentPtrInput is an input type that accepts RoutingAgentArgs, RoutingAgentPtr and RoutingAgentPtrOutput values.
+// You can construct a concrete instance of `RoutingAgentPtrInput` via:
+//
+//	        RoutingAgentArgs{...}
+//
+//	or:
+//
+//	        nil
+type RoutingAgentPtrInput interface {
+	pulumi.Input
+
+	ToRoutingAgentPtrOutput() RoutingAgentPtrOutput
+	ToRoutingAgentPtrOutputWithContext(context.Context) RoutingAgentPtrOutput
+}
+
+type routingAgentPtrType RoutingAgentArgs
+
+func RoutingAgentPtr(v *RoutingAgentArgs) RoutingAgentPtrInput {
+	return (*routingAgentPtrType)(v)
+}
+
+func (*routingAgentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RoutingAgent)(nil)).Elem()
+}
+
+func (i *routingAgentPtrType) ToRoutingAgentPtrOutput() RoutingAgentPtrOutput {
+	return i.ToRoutingAgentPtrOutputWithContext(context.Background())
+}
+
+func (i *routingAgentPtrType) ToRoutingAgentPtrOutputWithContext(ctx context.Context) RoutingAgentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoutingAgentPtrOutput)
+}
+
+// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+type RoutingAgentOutput struct{ *pulumi.OutputState }
+
+func (RoutingAgentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoutingAgent)(nil)).Elem()
+}
+
+func (o RoutingAgentOutput) ToRoutingAgentOutput() RoutingAgentOutput {
+	return o
+}
+
+func (o RoutingAgentOutput) ToRoutingAgentOutputWithContext(ctx context.Context) RoutingAgentOutput {
+	return o
+}
+
+func (o RoutingAgentOutput) ToRoutingAgentPtrOutput() RoutingAgentPtrOutput {
+	return o.ToRoutingAgentPtrOutputWithContext(context.Background())
+}
+
+func (o RoutingAgentOutput) ToRoutingAgentPtrOutputWithContext(ctx context.Context) RoutingAgentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RoutingAgent) *RoutingAgent {
+		return &v
+	}).(RoutingAgentPtrOutput)
+}
+
+// Indicates whether the routing-agent component is enabled.
+func (o RoutingAgentOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RoutingAgent) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type RoutingAgentPtrOutput struct{ *pulumi.OutputState }
+
+func (RoutingAgentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RoutingAgent)(nil)).Elem()
+}
+
+func (o RoutingAgentPtrOutput) ToRoutingAgentPtrOutput() RoutingAgentPtrOutput {
+	return o
+}
+
+func (o RoutingAgentPtrOutput) ToRoutingAgentPtrOutputWithContext(ctx context.Context) RoutingAgentPtrOutput {
+	return o
+}
+
+func (o RoutingAgentPtrOutput) Elem() RoutingAgentOutput {
+	return o.ApplyT(func(v *RoutingAgent) RoutingAgent {
+		if v != nil {
+			return *v
+		}
+		var ret RoutingAgent
+		return ret
+	}).(RoutingAgentOutput)
+}
+
+// Indicates whether the routing-agent component is enabled.
+func (o RoutingAgentPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RoutingAgent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+type Sso struct {
+	// The OIDC client ID registered with the identity provider. Required when
+	// `enabled` is `true`.
+	ClientId *string `pulumi:"clientId"`
+	// Indicates whether SSO authentication is enabled for the cluster.
+	Enabled *bool `pulumi:"enabled"`
+	// The OIDC issuer URL for the identity provider. Required when `enabled` is
+	// `true`.
+	IssuerUrl *string `pulumi:"issuerUrl"`
+	// Indicates whether any non-SSO forms of authentication are disallowed.
+	// Can only be set to `true` when `enabled` is
+	// `true`.
+	Required *bool `pulumi:"required"`
+}
+
+// Defaults sets the appropriate defaults for Sso
+func (val *Sso) Defaults() *Sso {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Enabled == nil {
+		enabled_ := false
+		tmp.Enabled = &enabled_
+	}
+	if tmp.Required == nil {
+		required_ := false
+		tmp.Required = &required_
+	}
+	return &tmp
+}
+
+// SsoInput is an input type that accepts SsoArgs and SsoOutput values.
+// You can construct a concrete instance of `SsoInput` via:
+//
+//	SsoArgs{...}
+type SsoInput interface {
+	pulumi.Input
+
+	ToSsoOutput() SsoOutput
+	ToSsoOutputWithContext(context.Context) SsoOutput
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+type SsoArgs struct {
+	// The OIDC client ID registered with the identity provider. Required when
+	// `enabled` is `true`.
+	ClientId pulumi.StringPtrInput `pulumi:"clientId"`
+	// Indicates whether SSO authentication is enabled for the cluster.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// The OIDC issuer URL for the identity provider. Required when `enabled` is
+	// `true`.
+	IssuerUrl pulumi.StringPtrInput `pulumi:"issuerUrl"`
+	// Indicates whether any non-SSO forms of authentication are disallowed.
+	// Can only be set to `true` when `enabled` is
+	// `true`.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+}
+
+// Defaults sets the appropriate defaults for SsoArgs
+func (val *SsoArgs) Defaults() *SsoArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Enabled == nil {
+		tmp.Enabled = pulumi.BoolPtr(false)
+	}
+	if tmp.Required == nil {
+		tmp.Required = pulumi.BoolPtr(false)
+	}
+	return &tmp
+}
+func (SsoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*Sso)(nil)).Elem()
+}
+
+func (i SsoArgs) ToSsoOutput() SsoOutput {
+	return i.ToSsoOutputWithContext(context.Background())
+}
+
+func (i SsoArgs) ToSsoOutputWithContext(ctx context.Context) SsoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoOutput)
+}
+
+func (i SsoArgs) ToSsoPtrOutput() SsoPtrOutput {
+	return i.ToSsoPtrOutputWithContext(context.Background())
+}
+
+func (i SsoArgs) ToSsoPtrOutputWithContext(ctx context.Context) SsoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoOutput).ToSsoPtrOutputWithContext(ctx)
+}
+
+// SsoPtrInput is an input type that accepts SsoArgs, SsoPtr and SsoPtrOutput values.
+// You can construct a concrete instance of `SsoPtrInput` via:
+//
+//	        SsoArgs{...}
+//
+//	or:
+//
+//	        nil
+type SsoPtrInput interface {
+	pulumi.Input
+
+	ToSsoPtrOutput() SsoPtrOutput
+	ToSsoPtrOutputWithContext(context.Context) SsoPtrOutput
+}
+
+type ssoPtrType SsoArgs
+
+func SsoPtr(v *SsoArgs) SsoPtrInput {
+	return (*ssoPtrType)(v)
+}
+
+func (*ssoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**Sso)(nil)).Elem()
+}
+
+func (i *ssoPtrType) ToSsoPtrOutput() SsoPtrOutput {
+	return i.ToSsoPtrOutputWithContext(context.Background())
+}
+
+func (i *ssoPtrType) ToSsoPtrOutputWithContext(ctx context.Context) SsoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoPtrOutput)
+}
+
+// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+type SsoOutput struct{ *pulumi.OutputState }
+
+func (SsoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Sso)(nil)).Elem()
+}
+
+func (o SsoOutput) ToSsoOutput() SsoOutput {
+	return o
+}
+
+func (o SsoOutput) ToSsoOutputWithContext(ctx context.Context) SsoOutput {
+	return o
+}
+
+func (o SsoOutput) ToSsoPtrOutput() SsoPtrOutput {
+	return o.ToSsoPtrOutputWithContext(context.Background())
+}
+
+func (o SsoOutput) ToSsoPtrOutputWithContext(ctx context.Context) SsoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v Sso) *Sso {
+		return &v
+	}).(SsoPtrOutput)
+}
+
+// The OIDC client ID registered with the identity provider. Required when
+// `enabled` is `true`.
+func (o SsoOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Sso) *string { return v.ClientId }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether SSO authentication is enabled for the cluster.
+func (o SsoOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Sso) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// The OIDC issuer URL for the identity provider. Required when `enabled` is
+// `true`.
+func (o SsoOutput) IssuerUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Sso) *string { return v.IssuerUrl }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether any non-SSO forms of authentication are disallowed.
+// Can only be set to `true` when `enabled` is
+// `true`.
+func (o SsoOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Sso) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+type SsoPtrOutput struct{ *pulumi.OutputState }
+
+func (SsoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**Sso)(nil)).Elem()
+}
+
+func (o SsoPtrOutput) ToSsoPtrOutput() SsoPtrOutput {
+	return o
+}
+
+func (o SsoPtrOutput) ToSsoPtrOutputWithContext(ctx context.Context) SsoPtrOutput {
+	return o
+}
+
+func (o SsoPtrOutput) Elem() SsoOutput {
+	return o.ApplyT(func(v *Sso) Sso {
+		if v != nil {
+			return *v
+		}
+		var ret Sso
+		return ret
+	}).(SsoOutput)
+}
+
+// The OIDC client ID registered with the identity provider. Required when
+// `enabled` is `true`.
+func (o SsoPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Sso) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether SSO authentication is enabled for the cluster.
+func (o SsoPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Sso) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The OIDC issuer URL for the identity provider. Required when `enabled` is
+// `true`.
+func (o SsoPtrOutput) IssuerUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Sso) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IssuerUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether any non-SSO forms of authentication are disallowed.
+// Can only be set to `true` when `enabled` is
+// `true`.
+func (o SsoPtrOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Sso) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Required
+	}).(pulumi.BoolPtrOutput)
+}
+
+type StatusMessages struct {
+	// Status information about the cluster which impacts it's lifecycle.
+	Message *string `pulumi:"message"`
+	// A timestamp in ISO8601 format that represents when the status message was emitted.
+	Timestamp *string `pulumi:"timestamp"`
+}
+
+type StatusMessagesOutput struct{ *pulumi.OutputState }
+
+func (StatusMessagesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StatusMessages)(nil)).Elem()
+}
+
+func (o StatusMessagesOutput) ToStatusMessagesOutput() StatusMessagesOutput {
+	return o
+}
+
+func (o StatusMessagesOutput) ToStatusMessagesOutputWithContext(ctx context.Context) StatusMessagesOutput {
+	return o
+}
+
+// Status information about the cluster which impacts it's lifecycle.
+func (o StatusMessagesOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StatusMessages) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// A timestamp in ISO8601 format that represents when the status message was emitted.
+func (o StatusMessagesOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StatusMessages) *string { return v.Timestamp }).(pulumi.StringPtrOutput)
+}
+
+type StatusMessagesArrayOutput struct{ *pulumi.OutputState }
+
+func (StatusMessagesArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StatusMessages)(nil)).Elem()
+}
+
+func (o StatusMessagesArrayOutput) ToStatusMessagesArrayOutput() StatusMessagesArrayOutput {
+	return o
+}
+
+func (o StatusMessagesArrayOutput) ToStatusMessagesArrayOutputWithContext(ctx context.Context) StatusMessagesArrayOutput {
+	return o
+}
+
+func (o StatusMessagesArrayOutput) Index(i pulumi.IntInput) StatusMessagesOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) StatusMessages {
+		return vs[0].([]StatusMessages)[vs[1].(int)]
+	}).(StatusMessagesOutput)
+}
+
 // An object containing a `state` attribute whose value is set to a string indicating the current status of the cluster.
 type StatusProperties struct {
 	// An optional message providing additional information about the current cluster state.
@@ -6514,68 +10499,68 @@ func (o StatusPropertiesPtrOutput) State() StatusPropertiesStatePtrOutput {
 	}).(StatusPropertiesStatePtrOutput)
 }
 
-type User struct {
-	KubernetesClusterUser *UserKubernetesClusterUserProperties `pulumi:"kubernetesClusterUser"`
+type User2 struct {
+	KubernetesClusterUser *User2KubernetesClusterUserProperties `pulumi:"kubernetesClusterUser"`
 }
 
-type UserKubernetesClusterUserProperties struct {
+type User2KubernetesClusterUserProperties struct {
 	// A list of in-cluster groups that the user belongs to.
 	Groups []string `pulumi:"groups"`
 	// The username for the cluster admin user.
 	Username *string `pulumi:"username"`
 }
 
-type UserKubernetesClusterUserPropertiesOutput struct{ *pulumi.OutputState }
+type User2KubernetesClusterUserPropertiesOutput struct{ *pulumi.OutputState }
 
-func (UserKubernetesClusterUserPropertiesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*UserKubernetesClusterUserProperties)(nil)).Elem()
+func (User2KubernetesClusterUserPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*User2KubernetesClusterUserProperties)(nil)).Elem()
 }
 
-func (o UserKubernetesClusterUserPropertiesOutput) ToUserKubernetesClusterUserPropertiesOutput() UserKubernetesClusterUserPropertiesOutput {
+func (o User2KubernetesClusterUserPropertiesOutput) ToUser2KubernetesClusterUserPropertiesOutput() User2KubernetesClusterUserPropertiesOutput {
 	return o
 }
 
-func (o UserKubernetesClusterUserPropertiesOutput) ToUserKubernetesClusterUserPropertiesOutputWithContext(ctx context.Context) UserKubernetesClusterUserPropertiesOutput {
+func (o User2KubernetesClusterUserPropertiesOutput) ToUser2KubernetesClusterUserPropertiesOutputWithContext(ctx context.Context) User2KubernetesClusterUserPropertiesOutput {
 	return o
 }
 
 // A list of in-cluster groups that the user belongs to.
-func (o UserKubernetesClusterUserPropertiesOutput) Groups() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v UserKubernetesClusterUserProperties) []string { return v.Groups }).(pulumi.StringArrayOutput)
+func (o User2KubernetesClusterUserPropertiesOutput) Groups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v User2KubernetesClusterUserProperties) []string { return v.Groups }).(pulumi.StringArrayOutput)
 }
 
 // The username for the cluster admin user.
-func (o UserKubernetesClusterUserPropertiesOutput) Username() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v UserKubernetesClusterUserProperties) *string { return v.Username }).(pulumi.StringPtrOutput)
+func (o User2KubernetesClusterUserPropertiesOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v User2KubernetesClusterUserProperties) *string { return v.Username }).(pulumi.StringPtrOutput)
 }
 
-type UserKubernetesClusterUserPropertiesPtrOutput struct{ *pulumi.OutputState }
+type User2KubernetesClusterUserPropertiesPtrOutput struct{ *pulumi.OutputState }
 
-func (UserKubernetesClusterUserPropertiesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**UserKubernetesClusterUserProperties)(nil)).Elem()
+func (User2KubernetesClusterUserPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**User2KubernetesClusterUserProperties)(nil)).Elem()
 }
 
-func (o UserKubernetesClusterUserPropertiesPtrOutput) ToUserKubernetesClusterUserPropertiesPtrOutput() UserKubernetesClusterUserPropertiesPtrOutput {
+func (o User2KubernetesClusterUserPropertiesPtrOutput) ToUser2KubernetesClusterUserPropertiesPtrOutput() User2KubernetesClusterUserPropertiesPtrOutput {
 	return o
 }
 
-func (o UserKubernetesClusterUserPropertiesPtrOutput) ToUserKubernetesClusterUserPropertiesPtrOutputWithContext(ctx context.Context) UserKubernetesClusterUserPropertiesPtrOutput {
+func (o User2KubernetesClusterUserPropertiesPtrOutput) ToUser2KubernetesClusterUserPropertiesPtrOutputWithContext(ctx context.Context) User2KubernetesClusterUserPropertiesPtrOutput {
 	return o
 }
 
-func (o UserKubernetesClusterUserPropertiesPtrOutput) Elem() UserKubernetesClusterUserPropertiesOutput {
-	return o.ApplyT(func(v *UserKubernetesClusterUserProperties) UserKubernetesClusterUserProperties {
+func (o User2KubernetesClusterUserPropertiesPtrOutput) Elem() User2KubernetesClusterUserPropertiesOutput {
+	return o.ApplyT(func(v *User2KubernetesClusterUserProperties) User2KubernetesClusterUserProperties {
 		if v != nil {
 			return *v
 		}
-		var ret UserKubernetesClusterUserProperties
+		var ret User2KubernetesClusterUserProperties
 		return ret
-	}).(UserKubernetesClusterUserPropertiesOutput)
+	}).(User2KubernetesClusterUserPropertiesOutput)
 }
 
 // A list of in-cluster groups that the user belongs to.
-func (o UserKubernetesClusterUserPropertiesPtrOutput) Groups() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *UserKubernetesClusterUserProperties) []string {
+func (o User2KubernetesClusterUserPropertiesPtrOutput) Groups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *User2KubernetesClusterUserProperties) []string {
 		if v == nil {
 			return nil
 		}
@@ -6584,8 +10569,8 @@ func (o UserKubernetesClusterUserPropertiesPtrOutput) Groups() pulumi.StringArra
 }
 
 // The username for the cluster admin user.
-func (o UserKubernetesClusterUserPropertiesPtrOutput) Username() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *UserKubernetesClusterUserProperties) *string {
+func (o User2KubernetesClusterUserPropertiesPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *User2KubernetesClusterUserProperties) *string {
 		if v == nil {
 			return nil
 		}
@@ -6594,6 +10579,18 @@ func (o UserKubernetesClusterUserPropertiesPtrOutput) Username() pulumi.StringPt
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AmdGpuDeviceMetricsExporterPluginInput)(nil)).Elem(), AmdGpuDeviceMetricsExporterPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AmdGpuDeviceMetricsExporterPluginPtrInput)(nil)).Elem(), AmdGpuDeviceMetricsExporterPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AmdGpuDevicePluginInput)(nil)).Elem(), AmdGpuDevicePluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AmdGpuDevicePluginPtrInput)(nil)).Elem(), AmdGpuDevicePluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AmdGpuDraDriverInput)(nil)).Elem(), AmdGpuDraDriverArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AmdGpuDraDriverPtrInput)(nil)).Elem(), AmdGpuDraDriverArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAutoscalerConfigurationInput)(nil)).Elem(), ClusterAutoscalerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterAutoscalerConfigurationPtrInput)(nil)).Elem(), ClusterAutoscalerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ControlPlaneFirewallInput)(nil)).Elem(), ControlPlaneFirewallArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ControlPlaneFirewallPtrInput)(nil)).Elem(), ControlPlaneFirewallArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CorednsAutoscalerInput)(nil)).Elem(), CorednsAutoscalerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CorednsAutoscalerPtrInput)(nil)).Elem(), CorednsAutoscalerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesAvailableUpgradeQueryParamsInput)(nil)).Elem(), GetKubernetesAvailableUpgradeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesAvailableUpgradeQueryParamsPtrInput)(nil)).Elem(), GetKubernetesAvailableUpgradeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterLintResultQueryParamsInput)(nil)).Elem(), GetKubernetesClusterLintResultQueryParamsArgs{})
@@ -6606,6 +10603,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesCredentialQueryParamsPtrInput)(nil)).Elem(), GetKubernetesCredentialQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolQueryParamsInput)(nil)).Elem(), GetKubernetesNodePoolQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesNodePoolQueryParamsPtrInput)(nil)).Elem(), GetKubernetesNodePoolQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesStatusMessageQueryParamsInput)(nil)).Elem(), GetKubernetesStatusMessageQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesStatusMessageQueryParamsPtrInput)(nil)).Elem(), GetKubernetesStatusMessageQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsOptIn2Input)(nil)).Elem(), InsightsOptIn2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InsightsOptIn2PtrInput)(nil)).Elem(), InsightsOptIn2Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterCreateQueryParamsInput)(nil)).Elem(), KubernetesClusterCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterCreateQueryParamsPtrInput)(nil)).Elem(), KubernetesClusterCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesClusterDeleteQueryParamsInput)(nil)).Elem(), KubernetesClusterDeleteQueryParamsArgs{})
@@ -6634,6 +10635,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRecycleNodePoolCreateQueryParamsPtrInput)(nil)).Elem(), KubernetesRecycleNodePoolCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRecycleNodePoolQueryParamsInput)(nil)).Elem(), KubernetesRecycleNodePoolQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRecycleNodePoolQueryParamsPtrInput)(nil)).Elem(), KubernetesRecycleNodePoolQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistrieCreateQueryParamsInput)(nil)).Elem(), KubernetesRegistrieCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistrieCreateQueryParamsPtrInput)(nil)).Elem(), KubernetesRegistrieCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistrieDeleteQueryParamsInput)(nil)).Elem(), KubernetesRegistrieDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistrieDeleteQueryParamsPtrInput)(nil)).Elem(), KubernetesRegistrieDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistrieQueryParamsInput)(nil)).Elem(), KubernetesRegistrieQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistrieQueryParamsPtrInput)(nil)).Elem(), KubernetesRegistrieQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistryCreateQueryParamsInput)(nil)).Elem(), KubernetesRegistryCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistryCreateQueryParamsPtrInput)(nil)).Elem(), KubernetesRegistryCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesRegistryDeleteQueryParamsInput)(nil)).Elem(), KubernetesRegistryDeleteQueryParamsArgs{})
@@ -6658,21 +10665,51 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListKubernetesOptionsQueryParamsPtrInput)(nil)).Elem(), ListKubernetesOptionsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyInput)(nil)).Elem(), MaintenancePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyPtrInput)(nil)).Elem(), MaintenancePolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NfsCsiPluginInput)(nil)).Elem(), NfsCsiPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NfsCsiPluginPtrInput)(nil)).Elem(), NfsCsiPluginArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeInput)(nil)).Elem(), NodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeArrayInput)(nil)).Elem(), NodeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeStatusPropertiesInput)(nil)).Elem(), NodeStatusPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeStatusPropertiesPtrInput)(nil)).Elem(), NodeStatusPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NvidiaGpuDevicePluginInput)(nil)).Elem(), NvidiaGpuDevicePluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NvidiaGpuDevicePluginPtrInput)(nil)).Elem(), NvidiaGpuDevicePluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NvidiaGpuDraDriverInput)(nil)).Elem(), NvidiaGpuDraDriverArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NvidiaGpuDraDriverPtrInput)(nil)).Elem(), NvidiaGpuDraDriverArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*P2pOciRegistryPluginInput)(nil)).Elem(), P2pOciRegistryPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*P2pOciRegistryPluginPtrInput)(nil)).Elem(), P2pOciRegistryPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RdmaSharedDevPluginInput)(nil)).Elem(), RdmaSharedDevPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RdmaSharedDevPluginPtrInput)(nil)).Elem(), RdmaSharedDevPluginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoutingAgentInput)(nil)).Elem(), RoutingAgentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoutingAgentPtrInput)(nil)).Elem(), RoutingAgentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoInput)(nil)).Elem(), SsoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoPtrInput)(nil)).Elem(), SsoArgs{})
+	pulumi.RegisterOutputType(AmdGpuDeviceMetricsExporterPluginOutput{})
+	pulumi.RegisterOutputType(AmdGpuDeviceMetricsExporterPluginPtrOutput{})
+	pulumi.RegisterOutputType(AmdGpuDevicePluginOutput{})
+	pulumi.RegisterOutputType(AmdGpuDevicePluginPtrOutput{})
+	pulumi.RegisterOutputType(AmdGpuDraDriverOutput{})
+	pulumi.RegisterOutputType(AmdGpuDraDriverPtrOutput{})
 	pulumi.RegisterOutputType(AssociatedKubernetesResourceOutput{})
 	pulumi.RegisterOutputType(AssociatedKubernetesResourceArrayOutput{})
 	pulumi.RegisterOutputType(ClusterOutput{})
 	pulumi.RegisterOutputType(ClusterPtrOutput{})
-	pulumi.RegisterOutputType(ClusterArrayOutput{})
+	pulumi.RegisterOutputType(ClusterAutoscalerConfigurationOutput{})
+	pulumi.RegisterOutputType(ClusterAutoscalerConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ClusterReadOutput{})
+	pulumi.RegisterOutputType(ClusterReadPtrOutput{})
+	pulumi.RegisterOutputType(ClusterReadArrayOutput{})
+	pulumi.RegisterOutputType(ClusterReadStatusPropertiesOutput{})
+	pulumi.RegisterOutputType(ClusterReadStatusPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ClusterStatusPropertiesOutput{})
 	pulumi.RegisterOutputType(ClusterStatusPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ClusterlintResultsDiagnosticsItemPropertiesOutput{})
 	pulumi.RegisterOutputType(ClusterlintResultsDiagnosticsItemPropertiesArrayOutput{})
 	pulumi.RegisterOutputType(ClusterlintResultsDiagnosticsItemPropertiesObjectPropertiesOutput{})
 	pulumi.RegisterOutputType(ClusterlintResultsDiagnosticsItemPropertiesObjectPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ControlPlaneFirewallOutput{})
+	pulumi.RegisterOutputType(ControlPlaneFirewallPtrOutput{})
+	pulumi.RegisterOutputType(CorednsAutoscalerOutput{})
+	pulumi.RegisterOutputType(CorednsAutoscalerPtrOutput{})
 	pulumi.RegisterOutputType(GetKubernetesAvailableUpgradeQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetKubernetesAvailableUpgradeQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterLintResultQueryParamsOutput{})
@@ -6685,6 +10722,10 @@ func init() {
 	pulumi.RegisterOutputType(GetKubernetesCredentialQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetKubernetesNodePoolQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetKubernetesStatusMessageQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetKubernetesStatusMessageQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(InsightsOptIn2Output{})
+	pulumi.RegisterOutputType(InsightsOptIn2PtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesClusterDeleteQueryParamsOutput{})
@@ -6718,6 +10759,12 @@ func init() {
 	pulumi.RegisterOutputType(KubernetesRecycleNodePoolQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesRegionOutput{})
 	pulumi.RegisterOutputType(KubernetesRegionArrayOutput{})
+	pulumi.RegisterOutputType(KubernetesRegistrieCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(KubernetesRegistrieCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesRegistrieDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(KubernetesRegistrieDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(KubernetesRegistrieQueryParamsOutput{})
+	pulumi.RegisterOutputType(KubernetesRegistrieQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesRegistryCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(KubernetesRegistryCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesRegistryDeleteQueryParamsOutput{})
@@ -6747,16 +10794,32 @@ func init() {
 	pulumi.RegisterOutputType(MaintenancePolicyOutput{})
 	pulumi.RegisterOutputType(MaintenancePolicyPtrOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})
+	pulumi.RegisterOutputType(NfsCsiPluginOutput{})
+	pulumi.RegisterOutputType(NfsCsiPluginPtrOutput{})
 	pulumi.RegisterOutputType(NodeOutput{})
 	pulumi.RegisterOutputType(NodeArrayOutput{})
 	pulumi.RegisterOutputType(NodeStatusPropertiesOutput{})
 	pulumi.RegisterOutputType(NodeStatusPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(NvidiaGpuDevicePluginOutput{})
+	pulumi.RegisterOutputType(NvidiaGpuDevicePluginPtrOutput{})
+	pulumi.RegisterOutputType(NvidiaGpuDraDriverOutput{})
+	pulumi.RegisterOutputType(NvidiaGpuDraDriverPtrOutput{})
+	pulumi.RegisterOutputType(P2pOciRegistryPluginOutput{})
+	pulumi.RegisterOutputType(P2pOciRegistryPluginPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksOutput{})
 	pulumi.RegisterOutputType(PageLinksPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(RdmaSharedDevPluginOutput{})
+	pulumi.RegisterOutputType(RdmaSharedDevPluginPtrOutput{})
+	pulumi.RegisterOutputType(RoutingAgentOutput{})
+	pulumi.RegisterOutputType(RoutingAgentPtrOutput{})
+	pulumi.RegisterOutputType(SsoOutput{})
+	pulumi.RegisterOutputType(SsoPtrOutput{})
+	pulumi.RegisterOutputType(StatusMessagesOutput{})
+	pulumi.RegisterOutputType(StatusMessagesArrayOutput{})
 	pulumi.RegisterOutputType(StatusPropertiesOutput{})
 	pulumi.RegisterOutputType(StatusPropertiesPtrOutput{})
-	pulumi.RegisterOutputType(UserKubernetesClusterUserPropertiesOutput{})
-	pulumi.RegisterOutputType(UserKubernetesClusterUserPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(User2KubernetesClusterUserPropertiesOutput{})
+	pulumi.RegisterOutputType(User2KubernetesClusterUserPropertiesPtrOutput{})
 }

@@ -21,6 +21,8 @@ type DatabasesClusterSize struct {
 	QueryParams DatabasesClusterSizeQueryParamsPtrOutput `pulumi:"queryParams"`
 	// A slug identifier representing desired the size of the nodes in the database cluster.
 	Size pulumi.StringOutput `pulumi:"size"`
+	// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+	StorageSizeMib pulumi.IntPtrOutput `pulumi:"storageSizeMib"`
 }
 
 // NewDatabasesClusterSize registers a new resource with the given unique name, arguments, and options.
@@ -83,6 +85,8 @@ type databasesClusterSizeArgs struct {
 	QueryParams *DatabasesClusterSizeQueryParams `pulumi:"queryParams"`
 	// A slug identifier representing desired the size of the nodes in the database cluster.
 	Size string `pulumi:"size"`
+	// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+	StorageSizeMib *int `pulumi:"storageSizeMib"`
 }
 
 // The set of arguments for constructing a DatabasesClusterSize resource.
@@ -95,6 +99,8 @@ type DatabasesClusterSizeArgs struct {
 	QueryParams DatabasesClusterSizeQueryParamsPtrInput
 	// A slug identifier representing desired the size of the nodes in the database cluster.
 	Size pulumi.StringInput
+	// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+	StorageSizeMib pulumi.IntPtrInput
 }
 
 func (DatabasesClusterSizeArgs) ElementType() reflect.Type {
@@ -147,6 +153,11 @@ func (o DatabasesClusterSizeOutput) QueryParams() DatabasesClusterSizeQueryParam
 // A slug identifier representing desired the size of the nodes in the database cluster.
 func (o DatabasesClusterSizeOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v *DatabasesClusterSize) pulumi.StringOutput { return v.Size }).(pulumi.StringOutput)
+}
+
+// Total storage allocated to the cluster, in MiB, including the base amount provided by the 'size'. The value must fall within the storage range for the cluster's plan.
+func (o DatabasesClusterSizeOutput) StorageSizeMib() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DatabasesClusterSize) pulumi.IntPtrOutput { return v.StorageSizeMib }).(pulumi.IntPtrOutput)
 }
 
 func init() {

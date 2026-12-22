@@ -13,9 +13,11 @@ from .get_kubernetes_cluster_lint_result import *
 from .get_kubernetes_cluster_user import *
 from .get_kubernetes_credential import *
 from .get_kubernetes_node_pool import *
+from .get_kubernetes_status_message import *
 from .kubernetes_cluster import *
 from .kubernetes_node_pool import *
 from .kubernetes_recycle_node_pool import *
+from .kubernetes_registrie import *
 from .kubernetes_registry import *
 from .kubernetes_run_cluster_lint import *
 from .kubernetes_upgrade_cluster import *

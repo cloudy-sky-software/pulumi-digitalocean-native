@@ -17,7 +17,6 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
-    'ActionRegionSlug',
     'AttachCreateQueryParams',
     'AttachQueryParams',
     'DetachCreateQueryParams',
@@ -39,12 +38,6 @@ __all__ = [
     'XfsCreateQueryParams',
     'XfsQueryParams',
 ]
-
-@pulumi.output_type
-class ActionRegionSlug(dict):
-    def __init__(__self__):
-        pass
-
 
 @pulumi.output_type
 class AttachCreateQueryParams(dict):
@@ -382,7 +375,7 @@ class Region(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -419,7 +412,7 @@ class Region(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 
@@ -571,7 +564,7 @@ class Snapshots(dict):
         :param _builtins.str resource_id: The unique identifier for the resource that the snapshot originated from.
         :param 'SnapshotsPropertiesResourceType' resource_type: The type of resource that the snapshot originated from.
         :param _builtins.float size_gigabytes: The billable size of the snapshot in gigabytes.
-        :param Sequence[_builtins.str] tags: An array of Tags the snapshot has been tagged with.
+        :param Sequence[_builtins.str] tags: An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "min_disk_size", min_disk_size)
@@ -642,7 +635,7 @@ class Snapshots(dict):
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
-        An array of Tags the snapshot has been tagged with.
+        An array of Tags the snapshot has been tagged with.<br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -678,7 +671,7 @@ class VolumeAction(dict):
                  completed_at: Optional[_builtins.str] = None,
                  id: Optional[_builtins.int] = None,
                  region: Optional['outputs.Region'] = None,
-                 region_slug: Optional['outputs.ActionRegionSlug'] = None,
+                 region_slug: Optional[_builtins.str] = None,
                  resource_id: Optional[_builtins.int] = None,
                  resource_type: Optional[_builtins.str] = None,
                  started_at: Optional[_builtins.str] = None,
@@ -687,6 +680,7 @@ class VolumeAction(dict):
         """
         :param _builtins.str completed_at: A time value given in ISO8601 combined date and time format that represents when the action was completed.
         :param _builtins.int id: A unique numeric ID that can be used to identify and reference an action.
+        :param _builtins.str region_slug: A human-readable string that is used as a unique identifier for each region.
         :param _builtins.int resource_id: A unique identifier for the resource that the action is associated with.
         :param _builtins.str resource_type: The type of resource that the action is associated with.
         :param _builtins.str started_at: A time value given in ISO8601 combined date and time format that represents when the action was initiated.
@@ -737,7 +731,10 @@ class VolumeAction(dict):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional['outputs.ActionRegionSlug']:
+    def region_slug(self) -> Optional[_builtins.str]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property
@@ -828,7 +825,7 @@ class VolumeFull(dict):
         :param _builtins.str id: The unique identifier for the block storage volume.
         :param _builtins.str name: A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and "-", up to a limit of 64 characters. The name must begin with a letter.
         :param _builtins.int size_gigabytes: The size of the block storage volume in GiB (1024^3). This field does not apply  when creating a volume from a snapshot.
-        :param Sequence[_builtins.str] tags: A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        :param Sequence[_builtins.str] tags: A flat array of tag names as strings applied to the resource. <br><br>Requires `tag:read` scope.
         """
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
@@ -924,7 +921,7 @@ class VolumeFull(dict):
     @pulumi.getter
     def tags(self) -> Optional[Sequence[_builtins.str]]:
         """
-        A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+        A flat array of tag names as strings applied to the resource. <br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -941,7 +938,7 @@ class VolumeFullPropertiesRegion(dict):
         :param _builtins.bool available: This is a boolean value that represents whether new Droplets can be created in this region.
         :param Sequence[_builtins.str] features: This attribute is set to an array which contains features available in this region
         :param _builtins.str name: The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
-        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        :param Sequence[_builtins.str] sizes: This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         :param _builtins.str slug: A human-readable string that is used as a unique identifier for each region.
         """
         pulumi.set(__self__, "available", available)
@@ -978,7 +975,7 @@ class VolumeFullPropertiesRegion(dict):
     @pulumi.getter
     def sizes(self) -> Sequence[_builtins.str]:
         """
-        This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+        This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
         """
         return pulumi.get(self, "sizes")
 

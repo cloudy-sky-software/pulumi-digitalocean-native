@@ -550,7 +550,10 @@ func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 type Resources struct {
 	// The number of tagged objects for this type of resource.
 	Count *int `pulumi:"count"`
@@ -558,7 +561,10 @@ type Resources struct {
 	LastTaggedUri *string `pulumi:"lastTaggedUri"`
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 type ResourcesOutput struct{ *pulumi.OutputState }
 
 func (ResourcesOutput) ElementType() reflect.Type {
@@ -1343,7 +1349,10 @@ type Tags struct {
 	//
 	// Tagged resources in the control panel will always display the canonical capitalization. For example, if you create a tag named "PROD", you can tag resources in the control panel by entering "prod". The tag will still display with its canonical capitalization, "PROD".
 	Name *string `pulumi:"name"`
-	// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+	// An embedded object containing key value pairs of resource type and resource statistics.
+	// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+	//
+	// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 	Resources *TagsResources `pulumi:"resources"`
 }
 
@@ -1375,7 +1384,10 @@ func (o TagsOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Tags) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 func (o TagsOutput) Resources() TagsResourcesPtrOutput {
 	return o.ApplyT(func(v Tags) *TagsResources { return v.Resources }).(TagsResourcesPtrOutput)
 }
@@ -1421,7 +1433,10 @@ func (o TagsPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 func (o TagsPtrOutput) Resources() TagsResourcesPtrOutput {
 	return o.ApplyT(func(v *Tags) *TagsResources {
 		if v == nil {
@@ -1731,7 +1746,10 @@ func (o TagsAssignResourceQueryParamsPtrOutput) Create() TagsAssignResourceCreat
 	}).(TagsAssignResourceCreateQueryParamsPtrOutput)
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 type TagsResources struct {
 	// The number of tagged objects for this type of resource.
 	Count *int `pulumi:"count"`
@@ -1739,7 +1757,10 @@ type TagsResources struct {
 	LastTaggedUri *string `pulumi:"lastTaggedUri"`
 }
 
-// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+// An embedded object containing key value pairs of resource type and resource statistics.
+// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the last resource tagged with the current tag.
+//
+// This will only include resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
 type TagsResourcesOutput struct{ *pulumi.OutputState }
 
 func (TagsResourcesOutput) ElementType() reflect.Type {

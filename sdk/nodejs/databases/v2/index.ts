@@ -10,10 +10,20 @@ export type Database = import("./database").Database;
 export const Database: typeof import("./database").Database = null as any;
 utilities.lazyLoad(exports, ["Database"], () => require("./database"));
 
+export { DatabasesAutoscaleArgs } from "./databasesAutoscale";
+export type DatabasesAutoscale = import("./databasesAutoscale").DatabasesAutoscale;
+export const DatabasesAutoscale: typeof import("./databasesAutoscale").DatabasesAutoscale = null as any;
+utilities.lazyLoad(exports, ["DatabasesAutoscale"], () => require("./databasesAutoscale"));
+
 export { DatabasesClusterArgs } from "./databasesCluster";
 export type DatabasesCluster = import("./databasesCluster").DatabasesCluster;
 export const DatabasesCluster: typeof import("./databasesCluster").DatabasesCluster = null as any;
 utilities.lazyLoad(exports, ["DatabasesCluster"], () => require("./databasesCluster"));
+
+export { DatabasesClusterMetricsCredentialArgs } from "./databasesClusterMetricsCredential";
+export type DatabasesClusterMetricsCredential = import("./databasesClusterMetricsCredential").DatabasesClusterMetricsCredential;
+export const DatabasesClusterMetricsCredential: typeof import("./databasesClusterMetricsCredential").DatabasesClusterMetricsCredential = null as any;
+utilities.lazyLoad(exports, ["DatabasesClusterMetricsCredential"], () => require("./databasesClusterMetricsCredential"));
 
 export { DatabasesClusterSizeArgs } from "./databasesClusterSize";
 export type DatabasesClusterSize = import("./databasesClusterSize").DatabasesClusterSize;
@@ -25,6 +35,11 @@ export type DatabasesConnectionPool = import("./databasesConnectionPool").Databa
 export const DatabasesConnectionPool: typeof import("./databasesConnectionPool").DatabasesConnectionPool = null as any;
 utilities.lazyLoad(exports, ["DatabasesConnectionPool"], () => require("./databasesConnectionPool"));
 
+export { DatabasesDoSettingArgs } from "./databasesDoSetting";
+export type DatabasesDoSetting = import("./databasesDoSetting").DatabasesDoSetting;
+export const DatabasesDoSetting: typeof import("./databasesDoSetting").DatabasesDoSetting = null as any;
+utilities.lazyLoad(exports, ["DatabasesDoSetting"], () => require("./databasesDoSetting"));
+
 export { DatabasesEvictionPolicyArgs } from "./databasesEvictionPolicy";
 export type DatabasesEvictionPolicy = import("./databasesEvictionPolicy").DatabasesEvictionPolicy;
 export const DatabasesEvictionPolicy: typeof import("./databasesEvictionPolicy").DatabasesEvictionPolicy = null as any;
@@ -34,6 +49,31 @@ export { DatabasesFirewallRulesArgs } from "./databasesFirewallRules";
 export type DatabasesFirewallRules = import("./databasesFirewallRules").DatabasesFirewallRules;
 export const DatabasesFirewallRules: typeof import("./databasesFirewallRules").DatabasesFirewallRules = null as any;
 utilities.lazyLoad(exports, ["DatabasesFirewallRules"], () => require("./databasesFirewallRules"));
+
+export { DatabasesKafkaSchemaArgs } from "./databasesKafkaSchema";
+export type DatabasesKafkaSchema = import("./databasesKafkaSchema").DatabasesKafkaSchema;
+export const DatabasesKafkaSchema: typeof import("./databasesKafkaSchema").DatabasesKafkaSchema = null as any;
+utilities.lazyLoad(exports, ["DatabasesKafkaSchema"], () => require("./databasesKafkaSchema"));
+
+export { DatabasesKafkaSchemaConfigArgs } from "./databasesKafkaSchemaConfig";
+export type DatabasesKafkaSchemaConfig = import("./databasesKafkaSchemaConfig").DatabasesKafkaSchemaConfig;
+export const DatabasesKafkaSchemaConfig: typeof import("./databasesKafkaSchemaConfig").DatabasesKafkaSchemaConfig = null as any;
+utilities.lazyLoad(exports, ["DatabasesKafkaSchemaConfig"], () => require("./databasesKafkaSchemaConfig"));
+
+export { DatabasesKafkaSchemaSubjectConfigArgs } from "./databasesKafkaSchemaSubjectConfig";
+export type DatabasesKafkaSchemaSubjectConfig = import("./databasesKafkaSchemaSubjectConfig").DatabasesKafkaSchemaSubjectConfig;
+export const DatabasesKafkaSchemaSubjectConfig: typeof import("./databasesKafkaSchemaSubjectConfig").DatabasesKafkaSchemaSubjectConfig = null as any;
+utilities.lazyLoad(exports, ["DatabasesKafkaSchemaSubjectConfig"], () => require("./databasesKafkaSchemaSubjectConfig"));
+
+export { DatabasesKafkaTopicArgs } from "./databasesKafkaTopic";
+export type DatabasesKafkaTopic = import("./databasesKafkaTopic").DatabasesKafkaTopic;
+export const DatabasesKafkaTopic: typeof import("./databasesKafkaTopic").DatabasesKafkaTopic = null as any;
+utilities.lazyLoad(exports, ["DatabasesKafkaTopic"], () => require("./databasesKafkaTopic"));
+
+export { DatabasesLogsinkArgs } from "./databasesLogsink";
+export type DatabasesLogsink = import("./databasesLogsink").DatabasesLogsink;
+export const DatabasesLogsink: typeof import("./databasesLogsink").DatabasesLogsink = null as any;
+utilities.lazyLoad(exports, ["DatabasesLogsink"], () => require("./databasesLogsink"));
 
 export { DatabasesMaintenanceWindowArgs } from "./databasesMaintenanceWindow";
 export type DatabasesMaintenanceWindow = import("./databasesMaintenanceWindow").DatabasesMaintenanceWindow;
@@ -80,6 +120,11 @@ export const getDatabase: typeof import("./getDatabase").getDatabase = null as a
 export const getDatabaseOutput: typeof import("./getDatabase").getDatabaseOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabase","getDatabaseOutput"], () => require("./getDatabase"));
 
+export { GetDatabasesAutoscaleArgs, GetDatabasesAutoscaleResult, GetDatabasesAutoscaleOutputArgs } from "./getDatabasesAutoscale";
+export const getDatabasesAutoscale: typeof import("./getDatabasesAutoscale").getDatabasesAutoscale = null as any;
+export const getDatabasesAutoscaleOutput: typeof import("./getDatabasesAutoscale").getDatabasesAutoscaleOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesAutoscale","getDatabasesAutoscaleOutput"], () => require("./getDatabasesAutoscale"));
+
 export { GetDatabasesCaArgs, GetDatabasesCaResult, GetDatabasesCaOutputArgs } from "./getDatabasesCa";
 export const getDatabasesCa: typeof import("./getDatabasesCa").getDatabasesCa = null as any;
 export const getDatabasesCaOutput: typeof import("./getDatabasesCa").getDatabasesCaOutput = null as any;
@@ -89,6 +134,11 @@ export { GetDatabasesClusterArgs, GetDatabasesClusterResult, GetDatabasesCluster
 export const getDatabasesCluster: typeof import("./getDatabasesCluster").getDatabasesCluster = null as any;
 export const getDatabasesClusterOutput: typeof import("./getDatabasesCluster").getDatabasesClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabasesCluster","getDatabasesClusterOutput"], () => require("./getDatabasesCluster"));
+
+export { GetDatabasesClusterMetricsCredentialArgs, GetDatabasesClusterMetricsCredentialResult, GetDatabasesClusterMetricsCredentialOutputArgs } from "./getDatabasesClusterMetricsCredential";
+export const getDatabasesClusterMetricsCredential: typeof import("./getDatabasesClusterMetricsCredential").getDatabasesClusterMetricsCredential = null as any;
+export const getDatabasesClusterMetricsCredentialOutput: typeof import("./getDatabasesClusterMetricsCredential").getDatabasesClusterMetricsCredentialOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesClusterMetricsCredential","getDatabasesClusterMetricsCredentialOutput"], () => require("./getDatabasesClusterMetricsCredential"));
 
 export { GetDatabasesConfigArgs, GetDatabasesConfigResult, GetDatabasesConfigOutputArgs } from "./getDatabasesConfig";
 export const getDatabasesConfig: typeof import("./getDatabasesConfig").getDatabasesConfig = null as any;
@@ -100,10 +150,45 @@ export const getDatabasesConnectionPool: typeof import("./getDatabasesConnection
 export const getDatabasesConnectionPoolOutput: typeof import("./getDatabasesConnectionPool").getDatabasesConnectionPoolOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabasesConnectionPool","getDatabasesConnectionPoolOutput"], () => require("./getDatabasesConnectionPool"));
 
+export { GetDatabasesDoSettingArgs, GetDatabasesDoSettingResult, GetDatabasesDoSettingOutputArgs } from "./getDatabasesDoSetting";
+export const getDatabasesDoSetting: typeof import("./getDatabasesDoSetting").getDatabasesDoSetting = null as any;
+export const getDatabasesDoSettingOutput: typeof import("./getDatabasesDoSetting").getDatabasesDoSettingOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesDoSetting","getDatabasesDoSettingOutput"], () => require("./getDatabasesDoSetting"));
+
 export { GetDatabasesEvictionPolicyArgs, GetDatabasesEvictionPolicyResult, GetDatabasesEvictionPolicyOutputArgs } from "./getDatabasesEvictionPolicy";
 export const getDatabasesEvictionPolicy: typeof import("./getDatabasesEvictionPolicy").getDatabasesEvictionPolicy = null as any;
 export const getDatabasesEvictionPolicyOutput: typeof import("./getDatabasesEvictionPolicy").getDatabasesEvictionPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabasesEvictionPolicy","getDatabasesEvictionPolicyOutput"], () => require("./getDatabasesEvictionPolicy"));
+
+export { GetDatabasesKafkaSchemaArgs, GetDatabasesKafkaSchemaResult, GetDatabasesKafkaSchemaOutputArgs } from "./getDatabasesKafkaSchema";
+export const getDatabasesKafkaSchema: typeof import("./getDatabasesKafkaSchema").getDatabasesKafkaSchema = null as any;
+export const getDatabasesKafkaSchemaOutput: typeof import("./getDatabasesKafkaSchema").getDatabasesKafkaSchemaOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesKafkaSchema","getDatabasesKafkaSchemaOutput"], () => require("./getDatabasesKafkaSchema"));
+
+export { GetDatabasesKafkaSchemaConfigArgs, GetDatabasesKafkaSchemaConfigResult, GetDatabasesKafkaSchemaConfigOutputArgs } from "./getDatabasesKafkaSchemaConfig";
+export const getDatabasesKafkaSchemaConfig: typeof import("./getDatabasesKafkaSchemaConfig").getDatabasesKafkaSchemaConfig = null as any;
+export const getDatabasesKafkaSchemaConfigOutput: typeof import("./getDatabasesKafkaSchemaConfig").getDatabasesKafkaSchemaConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesKafkaSchemaConfig","getDatabasesKafkaSchemaConfigOutput"], () => require("./getDatabasesKafkaSchemaConfig"));
+
+export { GetDatabasesKafkaSchemaSubjectConfigArgs, GetDatabasesKafkaSchemaSubjectConfigResult, GetDatabasesKafkaSchemaSubjectConfigOutputArgs } from "./getDatabasesKafkaSchemaSubjectConfig";
+export const getDatabasesKafkaSchemaSubjectConfig: typeof import("./getDatabasesKafkaSchemaSubjectConfig").getDatabasesKafkaSchemaSubjectConfig = null as any;
+export const getDatabasesKafkaSchemaSubjectConfigOutput: typeof import("./getDatabasesKafkaSchemaSubjectConfig").getDatabasesKafkaSchemaSubjectConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesKafkaSchemaSubjectConfig","getDatabasesKafkaSchemaSubjectConfigOutput"], () => require("./getDatabasesKafkaSchemaSubjectConfig"));
+
+export { GetDatabasesKafkaSchemaVersionArgs, GetDatabasesKafkaSchemaVersionResult, GetDatabasesKafkaSchemaVersionOutputArgs } from "./getDatabasesKafkaSchemaVersion";
+export const getDatabasesKafkaSchemaVersion: typeof import("./getDatabasesKafkaSchemaVersion").getDatabasesKafkaSchemaVersion = null as any;
+export const getDatabasesKafkaSchemaVersionOutput: typeof import("./getDatabasesKafkaSchemaVersion").getDatabasesKafkaSchemaVersionOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesKafkaSchemaVersion","getDatabasesKafkaSchemaVersionOutput"], () => require("./getDatabasesKafkaSchemaVersion"));
+
+export { GetDatabasesKafkaTopicArgs, GetDatabasesKafkaTopicResult, GetDatabasesKafkaTopicOutputArgs } from "./getDatabasesKafkaTopic";
+export const getDatabasesKafkaTopic: typeof import("./getDatabasesKafkaTopic").getDatabasesKafkaTopic = null as any;
+export const getDatabasesKafkaTopicOutput: typeof import("./getDatabasesKafkaTopic").getDatabasesKafkaTopicOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesKafkaTopic","getDatabasesKafkaTopicOutput"], () => require("./getDatabasesKafkaTopic"));
+
+export { GetDatabasesLogsinkArgs, GetDatabasesLogsinkResult, GetDatabasesLogsinkOutputArgs } from "./getDatabasesLogsink";
+export const getDatabasesLogsink: typeof import("./getDatabasesLogsink").getDatabasesLogsink = null as any;
+export const getDatabasesLogsinkOutput: typeof import("./getDatabasesLogsink").getDatabasesLogsinkOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesLogsink","getDatabasesLogsinkOutput"], () => require("./getDatabasesLogsink"));
 
 export { GetDatabasesMigrationStatuArgs, GetDatabasesMigrationStatuResult, GetDatabasesMigrationStatuOutputArgs } from "./getDatabasesMigrationStatu";
 export const getDatabasesMigrationStatu: typeof import("./getDatabasesMigrationStatu").getDatabasesMigrationStatu = null as any;
@@ -145,10 +230,35 @@ export const listDatabasesConnectionPools: typeof import("./listDatabasesConnect
 export const listDatabasesConnectionPoolsOutput: typeof import("./listDatabasesConnectionPools").listDatabasesConnectionPoolsOutput = null as any;
 utilities.lazyLoad(exports, ["listDatabasesConnectionPools","listDatabasesConnectionPoolsOutput"], () => require("./listDatabasesConnectionPools"));
 
+export { ListDatabasesEventsLogsArgs, ListDatabasesEventsLogsResult, ListDatabasesEventsLogsOutputArgs } from "./listDatabasesEventsLogs";
+export const listDatabasesEventsLogs: typeof import("./listDatabasesEventsLogs").listDatabasesEventsLogs = null as any;
+export const listDatabasesEventsLogsOutput: typeof import("./listDatabasesEventsLogs").listDatabasesEventsLogsOutput = null as any;
+utilities.lazyLoad(exports, ["listDatabasesEventsLogs","listDatabasesEventsLogsOutput"], () => require("./listDatabasesEventsLogs"));
+
 export { ListDatabasesFirewallRulesArgs, ListDatabasesFirewallRulesResult, ListDatabasesFirewallRulesOutputArgs } from "./listDatabasesFirewallRules";
 export const listDatabasesFirewallRules: typeof import("./listDatabasesFirewallRules").listDatabasesFirewallRules = null as any;
 export const listDatabasesFirewallRulesOutput: typeof import("./listDatabasesFirewallRules").listDatabasesFirewallRulesOutput = null as any;
 utilities.lazyLoad(exports, ["listDatabasesFirewallRules","listDatabasesFirewallRulesOutput"], () => require("./listDatabasesFirewallRules"));
+
+export { ListDatabasesKafkaSchemasArgs, ListDatabasesKafkaSchemasResult, ListDatabasesKafkaSchemasOutputArgs } from "./listDatabasesKafkaSchemas";
+export const listDatabasesKafkaSchemas: typeof import("./listDatabasesKafkaSchemas").listDatabasesKafkaSchemas = null as any;
+export const listDatabasesKafkaSchemasOutput: typeof import("./listDatabasesKafkaSchemas").listDatabasesKafkaSchemasOutput = null as any;
+utilities.lazyLoad(exports, ["listDatabasesKafkaSchemas","listDatabasesKafkaSchemasOutput"], () => require("./listDatabasesKafkaSchemas"));
+
+export { ListDatabasesKafkaTopicsArgs, ListDatabasesKafkaTopicsResult, ListDatabasesKafkaTopicsOutputArgs } from "./listDatabasesKafkaTopics";
+export const listDatabasesKafkaTopics: typeof import("./listDatabasesKafkaTopics").listDatabasesKafkaTopics = null as any;
+export const listDatabasesKafkaTopicsOutput: typeof import("./listDatabasesKafkaTopics").listDatabasesKafkaTopicsOutput = null as any;
+utilities.lazyLoad(exports, ["listDatabasesKafkaTopics","listDatabasesKafkaTopicsOutput"], () => require("./listDatabasesKafkaTopics"));
+
+export { ListDatabasesLogsinkArgs, ListDatabasesLogsinkResult, ListDatabasesLogsinkOutputArgs } from "./listDatabasesLogsink";
+export const listDatabasesLogsink: typeof import("./listDatabasesLogsink").listDatabasesLogsink = null as any;
+export const listDatabasesLogsinkOutput: typeof import("./listDatabasesLogsink").listDatabasesLogsinkOutput = null as any;
+utilities.lazyLoad(exports, ["listDatabasesLogsink","listDatabasesLogsinkOutput"], () => require("./listDatabasesLogsink"));
+
+export { ListDatabasesOpeasearchIndexesArgs, ListDatabasesOpeasearchIndexesResult, ListDatabasesOpeasearchIndexesOutputArgs } from "./listDatabasesOpeasearchIndexes";
+export const listDatabasesOpeasearchIndexes: typeof import("./listDatabasesOpeasearchIndexes").listDatabasesOpeasearchIndexes = null as any;
+export const listDatabasesOpeasearchIndexesOutput: typeof import("./listDatabasesOpeasearchIndexes").listDatabasesOpeasearchIndexesOutput = null as any;
+utilities.lazyLoad(exports, ["listDatabasesOpeasearchIndexes","listDatabasesOpeasearchIndexesOutput"], () => require("./listDatabasesOpeasearchIndexes"));
 
 export { ListDatabasesOptionsArgs, ListDatabasesOptionsResult, ListDatabasesOptionsOutputArgs } from "./listDatabasesOptions";
 export const listDatabasesOptions: typeof import("./listDatabasesOptions").listDatabasesOptions = null as any;
@@ -175,16 +285,32 @@ const _module = {
         switch (type) {
             case "digitalocean-native:databases/v2:Database":
                 return new Database(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesAutoscale":
+                return new DatabasesAutoscale(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesCluster":
                 return new DatabasesCluster(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesClusterMetricsCredential":
+                return new DatabasesClusterMetricsCredential(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesClusterSize":
                 return new DatabasesClusterSize(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesConnectionPool":
                 return new DatabasesConnectionPool(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesDoSetting":
+                return new DatabasesDoSetting(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesEvictionPolicy":
                 return new DatabasesEvictionPolicy(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesFirewallRules":
                 return new DatabasesFirewallRules(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesKafkaSchema":
+                return new DatabasesKafkaSchema(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesKafkaSchemaConfig":
+                return new DatabasesKafkaSchemaConfig(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesKafkaSchemaSubjectConfig":
+                return new DatabasesKafkaSchemaSubjectConfig(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesKafkaTopic":
+                return new DatabasesKafkaTopic(name, <any>undefined, { urn })
+            case "digitalocean-native:databases/v2:DatabasesLogsink":
+                return new DatabasesLogsink(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesMaintenanceWindow":
                 return new DatabasesMaintenanceWindow(name, <any>undefined, { urn })
             case "digitalocean-native:databases/v2:DatabasesMajorVersion":

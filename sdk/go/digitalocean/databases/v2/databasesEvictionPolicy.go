@@ -15,7 +15,7 @@ import (
 type DatabasesEvictionPolicy struct {
 	pulumi.CustomResourceState
 
-	// A string specifying the desired eviction policy for the Redis cluster.
+	// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 	//
 	// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 	// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -79,7 +79,7 @@ func DatabasesEvictionPolicyExists(ctx *pulumi.Context,
 type databasesEvictionPolicyArgs struct {
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid *string `pulumi:"databaseClusterUuid"`
-	// A string specifying the desired eviction policy for the Redis cluster.
+	// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 	//
 	// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 	// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -96,7 +96,7 @@ type databasesEvictionPolicyArgs struct {
 type DatabasesEvictionPolicyArgs struct {
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid pulumi.StringPtrInput
-	// A string specifying the desired eviction policy for the Redis cluster.
+	// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 	//
 	// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 	// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -146,7 +146,7 @@ func (o DatabasesEvictionPolicyOutput) ToDatabasesEvictionPolicyOutputWithContex
 	return o
 }
 
-// A string specifying the desired eviction policy for the Redis cluster.
+// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 //
 // - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 // - `allkeys_lru:` Evict any key, least recently used (LRU) first.

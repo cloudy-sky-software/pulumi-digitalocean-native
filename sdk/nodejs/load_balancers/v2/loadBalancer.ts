@@ -7,6 +7,9 @@ import * as outputs from "../../types/output";
 import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
+/**
+ * The request schema for creating a load balancer. This is the same as the update schema with the addition of the create-only `ip` field, which assigns a Bring Your Own IP (BYOIP) address to the load balancer.
+ */
 export class LoadBalancer extends pulumi.CustomResource {
     /**
      * Get an existing LoadBalancer resource's state with the given name, ID, and optional extra
@@ -57,6 +60,10 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly disableLetsEncryptDnsRecords: pulumi.Output<boolean | undefined>;
     /**
+     * An array of objects specifying the domain configurations for a Global load balancer.
+     */
+    declare public readonly domains: pulumi.Output<outputs.load_balancers.v2.Domains[] | undefined>;
+    /**
      * A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
      */
     declare public readonly enableBackendKeepalive: pulumi.Output<boolean | undefined>;
@@ -73,6 +80,10 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly forwardingRules: pulumi.Output<outputs.load_balancers.v2.ForwardingRule[] | undefined>;
     /**
+     * An object specifying forwarding configurations for a Global load balancer.
+     */
+    declare public readonly glbSettings: pulumi.Output<outputs.load_balancers.v2.GlbSettings | undefined>;
+    /**
      * An object specifying health check settings for the load balancer.
      */
     declare public readonly healthCheck: pulumi.Output<outputs.load_balancers.v2.HealthCheck | undefined>;
@@ -81,14 +92,26 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly httpIdleTimeoutSeconds: pulumi.Output<number | undefined>;
     /**
-     * An attribute containing the public-facing IP address of the load balancer.
+     * An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
      */
     declare public readonly ip: pulumi.Output<string | undefined>;
+    /**
+     * An attribute containing the public-facing IPv6 address of the load balancer.
+     */
+    declare public readonly ipv6: pulumi.Output<string | undefined>;
     declare public /*out*/ readonly loadBalancer: pulumi.Output<outputs.load_balancers.v2.LoadBalancer | undefined>;
     /**
      * A human-readable name for a load balancer instance.
      */
     declare public readonly name: pulumi.Output<string | undefined>;
+    /**
+     * A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+     */
+    declare public readonly network: pulumi.Output<enums.load_balancers.v2.LoadBalancerBaseNetwork | undefined>;
+    /**
+     * A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+     */
+    declare public readonly networkStack: pulumi.Output<enums.load_balancers.v2.LoadBalancerBaseNetworkStack | undefined>;
     /**
      * The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
      */
@@ -127,6 +150,26 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly stickySessions: pulumi.Output<outputs.load_balancers.v2.StickySessions | undefined>;
     /**
+     * A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+     */
+    declare public readonly subnetUuid: pulumi.Output<string | undefined>;
+    /**
+     * The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+     */
+    declare public readonly tag: pulumi.Output<string | undefined>;
+    /**
+     * An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+     */
+    declare public readonly targetLoadBalancerIds: pulumi.Output<string[] | undefined>;
+    /**
+     * A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+     */
+    declare public readonly tlsCipherPolicy: pulumi.Output<enums.load_balancers.v2.LoadBalancerBaseTlsCipherPolicy | undefined>;
+    /**
+     * A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+     */
+    declare public readonly type: pulumi.Output<enums.load_balancers.v2.LoadBalancerBaseType | undefined>;
+    /**
      * A string specifying the UUID of the VPC to which the load balancer is assigned.
      */
     declare public readonly vpcUuid: pulumi.Output<string | undefined>;
@@ -148,14 +191,19 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["algorithm"] = (args?.algorithm) ?? "round_robin";
             resourceInputs["createdAt"] = args?.createdAt;
             resourceInputs["disableLetsEncryptDnsRecords"] = (args?.disableLetsEncryptDnsRecords) ?? false;
+            resourceInputs["domains"] = args?.domains;
             resourceInputs["enableBackendKeepalive"] = (args?.enableBackendKeepalive) ?? false;
             resourceInputs["enableProxyProtocol"] = (args?.enableProxyProtocol) ?? false;
             resourceInputs["firewall"] = args?.firewall;
             resourceInputs["forwardingRules"] = args?.forwardingRules;
+            resourceInputs["glbSettings"] = args?.glbSettings;
             resourceInputs["healthCheck"] = args ? pulumi.output(args.healthCheck).apply(v => v === undefined ? undefined : inputs.load_balancers.v2.healthCheckArgsProvideDefaults(v)) : undefined;
             resourceInputs["httpIdleTimeoutSeconds"] = (args?.httpIdleTimeoutSeconds) ?? 60;
             resourceInputs["ip"] = args?.ip;
+            resourceInputs["ipv6"] = args?.ipv6;
             resourceInputs["name"] = args?.name;
+            resourceInputs["network"] = (args?.network) ?? "EXTERNAL";
+            resourceInputs["networkStack"] = (args?.networkStack) ?? "IPV4";
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["redirectHttpToHttps"] = (args?.redirectHttpToHttps) ?? false;
@@ -164,21 +212,31 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["sizeUnit"] = (args?.sizeUnit) ?? 1;
             resourceInputs["status"] = args?.status;
             resourceInputs["stickySessions"] = args ? pulumi.output(args.stickySessions).apply(v => v === undefined ? undefined : inputs.load_balancers.v2.stickySessionsArgsProvideDefaults(v)) : undefined;
+            resourceInputs["subnetUuid"] = args?.subnetUuid;
+            resourceInputs["tag"] = args?.tag;
+            resourceInputs["targetLoadBalancerIds"] = args?.targetLoadBalancerIds;
+            resourceInputs["tlsCipherPolicy"] = (args?.tlsCipherPolicy) ?? "DEFAULT";
+            resourceInputs["type"] = (args?.type) ?? "REGIONAL";
             resourceInputs["vpcUuid"] = args?.vpcUuid;
             resourceInputs["loadBalancer"] = undefined /*out*/;
         } else {
             resourceInputs["algorithm"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["disableLetsEncryptDnsRecords"] = undefined /*out*/;
+            resourceInputs["domains"] = undefined /*out*/;
             resourceInputs["enableBackendKeepalive"] = undefined /*out*/;
             resourceInputs["enableProxyProtocol"] = undefined /*out*/;
             resourceInputs["firewall"] = undefined /*out*/;
             resourceInputs["forwardingRules"] = undefined /*out*/;
+            resourceInputs["glbSettings"] = undefined /*out*/;
             resourceInputs["healthCheck"] = undefined /*out*/;
             resourceInputs["httpIdleTimeoutSeconds"] = undefined /*out*/;
             resourceInputs["ip"] = undefined /*out*/;
+            resourceInputs["ipv6"] = undefined /*out*/;
             resourceInputs["loadBalancer"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
+            resourceInputs["network"] = undefined /*out*/;
+            resourceInputs["networkStack"] = undefined /*out*/;
             resourceInputs["projectId"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["redirectHttpToHttps"] = undefined /*out*/;
@@ -187,6 +245,11 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["sizeUnit"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["stickySessions"] = undefined /*out*/;
+            resourceInputs["subnetUuid"] = undefined /*out*/;
+            resourceInputs["tag"] = undefined /*out*/;
+            resourceInputs["targetLoadBalancerIds"] = undefined /*out*/;
+            resourceInputs["tlsCipherPolicy"] = undefined /*out*/;
+            resourceInputs["type"] = undefined /*out*/;
             resourceInputs["vpcUuid"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -211,6 +274,10 @@ export interface LoadBalancerArgs {
      */
     disableLetsEncryptDnsRecords?: pulumi.Input<boolean | undefined>;
     /**
+     * An array of objects specifying the domain configurations for a Global load balancer.
+     */
+    domains?: pulumi.Input<pulumi.Input<inputs.load_balancers.v2.DomainsArgs>[] | undefined>;
+    /**
      * A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
      */
     enableBackendKeepalive?: pulumi.Input<boolean | undefined>;
@@ -227,6 +294,10 @@ export interface LoadBalancerArgs {
      */
     forwardingRules: pulumi.Input<pulumi.Input<inputs.load_balancers.v2.ForwardingRuleArgs>[]>;
     /**
+     * An object specifying forwarding configurations for a Global load balancer.
+     */
+    glbSettings?: pulumi.Input<inputs.load_balancers.v2.GlbSettingsArgs | undefined>;
+    /**
      * An object specifying health check settings for the load balancer.
      */
     healthCheck?: pulumi.Input<inputs.load_balancers.v2.HealthCheckArgs | undefined>;
@@ -235,13 +306,25 @@ export interface LoadBalancerArgs {
      */
     httpIdleTimeoutSeconds?: pulumi.Input<number | undefined>;
     /**
-     * An attribute containing the public-facing IP address of the load balancer.
+     * An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
      */
     ip?: pulumi.Input<string | undefined>;
+    /**
+     * An attribute containing the public-facing IPv6 address of the load balancer.
+     */
+    ipv6?: pulumi.Input<string | undefined>;
     /**
      * A human-readable name for a load balancer instance.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+     */
+    network?: pulumi.Input<enums.load_balancers.v2.LoadBalancerBaseNetwork | undefined>;
+    /**
+     * A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+     */
+    networkStack?: pulumi.Input<enums.load_balancers.v2.LoadBalancerBaseNetworkStack | undefined>;
     /**
      * The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
      */
@@ -279,6 +362,26 @@ export interface LoadBalancerArgs {
      * An object specifying sticky sessions settings for the load balancer.
      */
     stickySessions?: pulumi.Input<inputs.load_balancers.v2.StickySessionsArgs | undefined>;
+    /**
+     * A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+     */
+    subnetUuid?: pulumi.Input<string | undefined>;
+    /**
+     * The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+     */
+    tag?: pulumi.Input<string | undefined>;
+    /**
+     * An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+     */
+    targetLoadBalancerIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+     */
+    tlsCipherPolicy?: pulumi.Input<enums.load_balancers.v2.LoadBalancerBaseTlsCipherPolicy | undefined>;
+    /**
+     * A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+     */
+    type?: pulumi.Input<enums.load_balancers.v2.LoadBalancerBaseType | undefined>;
     /**
      * A string specifying the UUID of the VPC to which the load balancer is assigned.
      */

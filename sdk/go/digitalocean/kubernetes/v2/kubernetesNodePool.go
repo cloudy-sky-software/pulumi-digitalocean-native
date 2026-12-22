@@ -18,6 +18,8 @@ type KubernetesNodePool struct {
 	AutoScale pulumi.BoolPtrOutput `pulumi:"autoScale"`
 	// The number of Droplet instances in the node pool.
 	Count pulumi.IntOutput `pulumi:"count"`
+	// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+	GpuPartitionMode KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput `pulumi:"gpuPartitionMode"`
 	// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
 	Labels pulumi.AnyOutput `pulumi:"labels"`
 	// The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
@@ -33,7 +35,9 @@ type KubernetesNodePool struct {
 	QueryParams KubernetesNodePoolQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The slug identifier for the type of Droplet used as workers in the node pool.
 	Size pulumi.StringOutput `pulumi:"size"`
-	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+	// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+	SpotReclaimedAt pulumi.StringPtrOutput `pulumi:"spotReclaimedAt"`
+	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
 	Taints KubernetesNodePoolTaintArrayOutput `pulumi:"taints"`
@@ -91,6 +95,8 @@ type kubernetesNodePoolArgs struct {
 	ClusterId *string `pulumi:"clusterId"`
 	// The number of Droplet instances in the node pool.
 	Count *int `pulumi:"count"`
+	// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+	GpuPartitionMode *KubernetesNodePoolGpuPartitionGpuPartitionMode `pulumi:"gpuPartitionMode"`
 	// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
 	Labels interface{} `pulumi:"labels"`
 	// The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
@@ -105,7 +111,9 @@ type kubernetesNodePoolArgs struct {
 	QueryParams *KubernetesNodePoolQueryParams `pulumi:"queryParams"`
 	// The slug identifier for the type of Droplet used as workers in the node pool.
 	Size *string `pulumi:"size"`
-	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+	// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+	SpotReclaimedAt *string `pulumi:"spotReclaimedAt"`
+	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 	Tags []string `pulumi:"tags"`
 	// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
 	Taints []KubernetesNodePoolTaint `pulumi:"taints"`
@@ -119,6 +127,8 @@ type KubernetesNodePoolArgs struct {
 	ClusterId pulumi.StringPtrInput
 	// The number of Droplet instances in the node pool.
 	Count pulumi.IntPtrInput
+	// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+	GpuPartitionMode KubernetesNodePoolGpuPartitionGpuPartitionModePtrInput
 	// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
 	Labels pulumi.Input
 	// The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
@@ -133,7 +143,9 @@ type KubernetesNodePoolArgs struct {
 	QueryParams KubernetesNodePoolQueryParamsPtrInput
 	// The slug identifier for the type of Droplet used as workers in the node pool.
 	Size pulumi.StringPtrInput
-	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+	// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+	SpotReclaimedAt pulumi.StringPtrInput
+	// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 	Tags pulumi.StringArrayInput
 	// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
 	Taints KubernetesNodePoolTaintArrayInput
@@ -186,6 +198,13 @@ func (o KubernetesNodePoolOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.IntOutput { return v.Count }).(pulumi.IntOutput)
 }
 
+// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+func (o KubernetesNodePoolOutput) GpuPartitionMode() KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePool) KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput {
+		return v.GpuPartitionMode
+	}).(KubernetesNodePoolGpuPartitionGpuPartitionModePtrOutput)
+}
+
 // An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
 func (o KubernetesNodePoolOutput) Labels() pulumi.AnyOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.AnyOutput { return v.Labels }).(pulumi.AnyOutput)
@@ -225,7 +244,12 @@ func (o KubernetesNodePoolOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringOutput { return v.Size }).(pulumi.StringOutput)
 }
 
-// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+func (o KubernetesNodePoolOutput) SpotReclaimedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringPtrOutput { return v.SpotReclaimedAt }).(pulumi.StringPtrOutput)
+}
+
+// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
 func (o KubernetesNodePoolOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *KubernetesNodePool) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

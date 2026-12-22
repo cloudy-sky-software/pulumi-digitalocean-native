@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.Outputs
         /// </summary>
         public readonly Outputs.FirewallDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.FirewallPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.FirewallReadQueryParams? Read;
@@ -36,10 +40,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2.Outputs
 
             Outputs.FirewallDeleteQueryParams? delete,
 
+            Outputs.FirewallPutQueryParams? put,
+
             Outputs.FirewallReadQueryParams? read)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
         }
     }

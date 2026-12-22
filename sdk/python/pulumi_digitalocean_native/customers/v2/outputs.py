@@ -111,6 +111,7 @@ class InvoicePreview(dict):
     """
     def __init__(__self__, *,
                  amount: Optional[_builtins.str] = None,
+                 invoice_id: Optional[_builtins.str] = None,
                  invoice_period: Optional[_builtins.str] = None,
                  invoice_uuid: Optional[_builtins.str] = None,
                  updated_at: Optional[_builtins.str] = None):
@@ -118,12 +119,15 @@ class InvoicePreview(dict):
         The invoice preview.
 
         :param _builtins.str amount: Total amount of the invoice, in USD.  This will reflect month-to-date usage in the invoice preview.
+        :param _builtins.str invoice_id: ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
         :param _builtins.str invoice_period: Billing period of usage for which the invoice is issued, in `YYYY-MM`  format.
         :param _builtins.str invoice_uuid: The UUID of the invoice. The canonical reference for the invoice.
         :param _builtins.str updated_at: Time the invoice was last updated.  This is only included with the invoice preview.
         """
         if amount is not None:
             pulumi.set(__self__, "amount", amount)
+        if invoice_id is not None:
+            pulumi.set(__self__, "invoice_id", invoice_id)
         if invoice_period is not None:
             pulumi.set(__self__, "invoice_period", invoice_period)
         if invoice_uuid is not None:
@@ -138,6 +142,14 @@ class InvoicePreview(dict):
         Total amount of the invoice, in USD.  This will reflect month-to-date usage in the invoice preview.
         """
         return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> Optional[_builtins.str]:
+        """
+        ID of the invoice. Listed on the face of the invoice PDF as the "Invoice number".
+        """
+        return pulumi.get(self, "invoice_id")
 
     @_builtins.property
     @pulumi.getter(name="invoicePeriod")

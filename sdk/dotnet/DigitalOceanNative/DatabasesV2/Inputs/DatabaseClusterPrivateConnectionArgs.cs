@@ -26,7 +26,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
         public Input<string>? Host { get; set; }
 
         /// <summary>
-        /// The randomly generated password for the default user.
+        /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
@@ -50,7 +50,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
         public Input<string>? Uri { get; set; }
 
         /// <summary>
-        /// The default user for the database.
+        /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         [Input("user")]
         public Input<string>? User { get; set; }

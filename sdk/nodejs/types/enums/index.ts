@@ -3,51 +3,113 @@
 
 // Export sub-modules:
 import * as account from "./account";
+import * as action_gateway from "./action-gateway";
 import * as actions from "./actions";
+import * as add_ons from "./add-ons";
+import * as api from "./api";
+import * as approvals from "./approvals";
 import * as apps from "./apps";
+import * as async_invoke from "./async-invoke";
+import * as batches from "./batches";
 import * as cdn from "./cdn";
 import * as certificates from "./certificates";
+import * as chat from "./chat";
+import * as code from "./code";
+import * as consent from "./consent";
 import * as customers from "./customers";
 import * as databases from "./databases";
+import * as dedicated_inferences from "./dedicated-inferences";
 import * as domains from "./domains";
 import * as droplets from "./droplets";
+import * as embeddings from "./embeddings";
 import * as firewalls from "./firewalls";
 import * as floating_ips from "./floating_ips";
+import * as gen_ai from "./gen-ai";
+import * as harness_runtime from "./harness-runtime";
 import * as images from "./images";
 import * as kubernetes from "./kubernetes";
 import * as load_balancers from "./load_balancers";
+import * as messages from "./messages";
+import * as microvms from "./microvms";
+import * as models from "./models";
 import * as monitoring from "./monitoring";
+import * as nfs from "./nfs";
 import * as one_clicks from "./one-clicks";
+import * as organizations from "./organizations";
+import * as partner_network_connect from "./partner_network_connect";
 import * as projects from "./projects";
+import * as registries from "./registries";
 import * as registry from "./registry";
 import * as reserved_ips from "./reserved_ips";
+import * as reserved_ipv6 from "./reserved_ipv6";
+import * as responses from "./responses";
+import * as sandboxes from "./sandboxes";
+import * as security from "./security";
+import * as signals from "./signals";
+import * as sizes from "./sizes";
 import * as snapshots from "./snapshots";
+import * as systemone from "./systemone";
 import * as tags from "./tags";
+import * as tools from "./tools";
 import * as uptime from "./uptime";
 import * as volumes from "./volumes";
+import * as vpc_nat_gateways from "./vpc_nat_gateways";
+import * as vpc_peerings from "./vpc_peerings";
+import * as vpcs from "./vpcs";
 
 export {
     account,
+    action_gateway,
     actions,
+    add_ons,
+    api,
+    approvals,
     apps,
+    async_invoke,
+    batches,
     cdn,
     certificates,
+    chat,
+    code,
+    consent,
     customers,
     databases,
+    dedicated_inferences,
     domains,
     droplets,
+    embeddings,
     firewalls,
     floating_ips,
+    gen_ai,
+    harness_runtime,
     images,
     kubernetes,
     load_balancers,
+    messages,
+    microvms,
+    models,
     monitoring,
+    nfs,
     one_clicks,
+    organizations,
+    partner_network_connect,
     projects,
+    registries,
     registry,
     reserved_ips,
+    reserved_ipv6,
+    responses,
+    sandboxes,
+    security,
+    signals,
+    sizes,
     snapshots,
+    systemone,
     tags,
+    tools,
     uptime,
     volumes,
+    vpc_nat_gateways,
+    vpc_peerings,
+    vpcs,
 };

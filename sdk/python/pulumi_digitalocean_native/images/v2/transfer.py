@@ -224,7 +224,10 @@ class Transfer(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> pulumi.Output[Optional['outputs.TransferRegionSlug']]:
+    def region_slug(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        A human-readable string that is used as a unique identifier for each region.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property

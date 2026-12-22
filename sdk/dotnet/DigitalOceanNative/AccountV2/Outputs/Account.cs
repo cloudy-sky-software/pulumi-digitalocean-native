@@ -16,6 +16,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AccountV2.Outputs
     {
         /// <summary>
         /// The total number of Droplets current user or team may have active at one time.
+        /// &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
         /// </summary>
         public readonly int DropletLimit;
         /// <summary>
@@ -28,6 +29,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AccountV2.Outputs
         public readonly bool EmailVerified;
         /// <summary>
         /// The total number of Floating IPs the current user or team may have.
+        /// &lt;br&gt;&lt;br&gt;Requires `reserved_ip:read` scope.
         /// </summary>
         public readonly int FloatingIpLimit;
         /// <summary>

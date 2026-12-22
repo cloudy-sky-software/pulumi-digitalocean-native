@@ -8,6 +8,7 @@ from enum import Enum
 
 __all__ = [
     'FirewallPropertiesStatus',
+    'FirewallRuleBaseAction',
     'FirewallRuleBaseProtocol',
 ]
 
@@ -20,6 +21,15 @@ class FirewallPropertiesStatus(_builtins.str, Enum):
     WAITING = "waiting"
     SUCCEEDED = "succeeded"
     FAILED = "failed"
+
+
+@pulumi.type_token("digitalocean-native:firewalls/v2:FirewallRuleBaseAction")
+class FirewallRuleBaseAction(_builtins.str, Enum):
+    """
+    The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+    """
+    ALLOW = "allow"
+    DENY = "deny"
 
 
 @pulumi.type_token("digitalocean-native:firewalls/v2:FirewallRuleBaseProtocol")

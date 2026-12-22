@@ -27,7 +27,7 @@ type ListDatabasesClustersArgs struct {
 }
 
 type ListDatabasesClustersResult struct {
-	Databases []DatabaseCluster `pulumi:"databases"`
+	Databases []DatabaseClusterRead `pulumi:"databases"`
 }
 
 func ListDatabasesClustersOutput(ctx *pulumi.Context, args ListDatabasesClustersOutputArgs, opts ...pulumi.InvokeOption) ListDatabasesClustersResultOutput {
@@ -58,8 +58,8 @@ func (o ListDatabasesClustersResultOutput) ToListDatabasesClustersResultOutputWi
 	return o
 }
 
-func (o ListDatabasesClustersResultOutput) Databases() DatabaseClusterArrayOutput {
-	return o.ApplyT(func(v ListDatabasesClustersResult) []DatabaseCluster { return v.Databases }).(DatabaseClusterArrayOutput)
+func (o ListDatabasesClustersResultOutput) Databases() DatabaseClusterReadArrayOutput {
+	return o.ApplyT(func(v ListDatabasesClustersResult) []DatabaseClusterRead { return v.Databases }).(DatabaseClusterReadArrayOutput)
 }
 
 func init() {

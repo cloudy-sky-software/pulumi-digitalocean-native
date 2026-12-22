@@ -73,6 +73,14 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
         public static AlertPolicyType V1dbaasalertsmemoryUtilizationAlerts { get; } = new AlertPolicyType("v1/dbaas/alerts/memory_utilization_alerts");
         public static AlertPolicyType V1dbaasalertsdiskUtilizationAlerts { get; } = new AlertPolicyType("v1/dbaas/alerts/disk_utilization_alerts");
         public static AlertPolicyType V1dbaasalertscpuAlerts { get; } = new AlertPolicyType("v1/dbaas/alerts/cpu_alerts");
+        public static AlertPolicyType V1dropletautoscaleAlertscurrentInstances { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/current_instances");
+        public static AlertPolicyType V1dropletautoscaleAlertstargetInstances { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/target_instances");
+        public static AlertPolicyType V1dropletautoscaleAlertscurrentCpuUtilization { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/current_cpu_utilization");
+        public static AlertPolicyType V1dropletautoscaleAlertstargetCpuUtilization { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/target_cpu_utilization");
+        public static AlertPolicyType V1dropletautoscaleAlertscurrentMemoryUtilization { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/current_memory_utilization");
+        public static AlertPolicyType V1dropletautoscaleAlertstargetMemoryUtilization { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/target_memory_utilization");
+        public static AlertPolicyType V1dropletautoscaleAlertsscaleUp { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/scale_up");
+        public static AlertPolicyType V1dropletautoscaleAlertsscaleDown { get; } = new AlertPolicyType("v1/droplet/autoscale_alerts/scale_down");
 
         public static bool operator ==(AlertPolicyType left, AlertPolicyType right) => left.Equals(right);
         public static bool operator !=(AlertPolicyType left, AlertPolicyType right) => !left.Equals(right);
@@ -147,6 +155,272 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+    /// cluster or `opensearch_ext` for an externally managed one.
+    /// </summary>
+    [EnumType]
+    public readonly struct DestinationOmitCredentialsType : IEquatable<DestinationOmitCredentialsType>
+    {
+        private readonly string _value;
+
+        private DestinationOmitCredentialsType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DestinationOmitCredentialsType OpensearchDbaas { get; } = new DestinationOmitCredentialsType("opensearch_dbaas");
+        public static DestinationOmitCredentialsType OpensearchExt { get; } = new DestinationOmitCredentialsType("opensearch_ext");
+
+        public static bool operator ==(DestinationOmitCredentialsType left, DestinationOmitCredentialsType right) => left.Equals(right);
+        public static bool operator !=(DestinationOmitCredentialsType left, DestinationOmitCredentialsType right) => !left.Equals(right);
+
+        public static explicit operator string(DestinationOmitCredentialsType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DestinationOmitCredentialsType other && Equals(other);
+        public bool Equals(DestinationOmitCredentialsType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate : IEquatable<GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate Avg { get; } = new GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("avg");
+        public static GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate Max { get; } = new GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("max");
+        public static GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate Min { get; } = new GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate("min");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate left, GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate left, GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate : IEquatable<GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate Avg { get; } = new GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("avg");
+        public static GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate Max { get; } = new GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("max");
+        public static GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate Min { get; } = new GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate("min");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate left, GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate left, GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlLoadQueryParamsAggregate : IEquatable<GetMonitoringDatabaseMysqlLoadQueryParamsAggregate>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlLoadQueryParamsAggregate(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlLoadQueryParamsAggregate Avg { get; } = new GetMonitoringDatabaseMysqlLoadQueryParamsAggregate("avg");
+        public static GetMonitoringDatabaseMysqlLoadQueryParamsAggregate Max { get; } = new GetMonitoringDatabaseMysqlLoadQueryParamsAggregate("max");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlLoadQueryParamsAggregate left, GetMonitoringDatabaseMysqlLoadQueryParamsAggregate right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlLoadQueryParamsAggregate left, GetMonitoringDatabaseMysqlLoadQueryParamsAggregate right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlLoadQueryParamsAggregate value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlLoadQueryParamsAggregate other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlLoadQueryParamsAggregate other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlLoadQueryParamsMetric : IEquatable<GetMonitoringDatabaseMysqlLoadQueryParamsMetric>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlLoadQueryParamsMetric(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlLoadQueryParamsMetric Load1 { get; } = new GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load1");
+        public static GetMonitoringDatabaseMysqlLoadQueryParamsMetric Load5 { get; } = new GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load5");
+        public static GetMonitoringDatabaseMysqlLoadQueryParamsMetric Load15 { get; } = new GetMonitoringDatabaseMysqlLoadQueryParamsMetric("load15");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlLoadQueryParamsMetric left, GetMonitoringDatabaseMysqlLoadQueryParamsMetric right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlLoadQueryParamsMetric left, GetMonitoringDatabaseMysqlLoadQueryParamsMetric right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlLoadQueryParamsMetric value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlLoadQueryParamsMetric other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlLoadQueryParamsMetric other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate : IEquatable<GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate Avg { get; } = new GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("avg");
+        public static GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate Max { get; } = new GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("max");
+        public static GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate Min { get; } = new GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate("min");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate left, GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate left, GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlOpRateQueryParamsMetric : IEquatable<GetMonitoringDatabaseMysqlOpRateQueryParamsMetric>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlOpRateQueryParamsMetric(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlOpRateQueryParamsMetric Select { get; } = new GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("select");
+        public static GetMonitoringDatabaseMysqlOpRateQueryParamsMetric Insert { get; } = new GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("insert");
+        public static GetMonitoringDatabaseMysqlOpRateQueryParamsMetric Update { get; } = new GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("update");
+        public static GetMonitoringDatabaseMysqlOpRateQueryParamsMetric Delete { get; } = new GetMonitoringDatabaseMysqlOpRateQueryParamsMetric("delete");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlOpRateQueryParamsMetric left, GetMonitoringDatabaseMysqlOpRateQueryParamsMetric right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlOpRateQueryParamsMetric left, GetMonitoringDatabaseMysqlOpRateQueryParamsMetric right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlOpRateQueryParamsMetric value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlOpRateQueryParamsMetric other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlOpRateQueryParamsMetric other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric : IEquatable<GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric Insert { get; } = new GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("insert");
+        public static GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric Fetch { get; } = new GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("fetch");
+        public static GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric Update { get; } = new GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("update");
+        public static GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric Delete { get; } = new GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric("delete");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric left, GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric left, GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric : IEquatable<GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric>
+    {
+        private readonly string _value;
+
+        private GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric Insert { get; } = new GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("insert");
+        public static GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric Fetch { get; } = new GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("fetch");
+        public static GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric Update { get; } = new GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("update");
+        public static GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric Delete { get; } = new GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric("delete");
+
+        public static bool operator ==(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric left, GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric right) => left.Equals(right);
+        public static bool operator !=(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric left, GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric right) => !left.Equals(right);
+
+        public static explicit operator string(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric other && Equals(other);
+        public bool Equals(GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct GetMonitoringDropletBandwidthMetricQueryParamsDirection : IEquatable<GetMonitoringDropletBandwidthMetricQueryParamsDirection>
     {
@@ -204,6 +478,34 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
     }
 
     [EnumType]
+    public readonly struct Metrics2Status : IEquatable<Metrics2Status>
+    {
+        private readonly string _value;
+
+        private Metrics2Status(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static Metrics2Status Success { get; } = new Metrics2Status("success");
+        public static Metrics2Status Error { get; } = new Metrics2Status("error");
+
+        public static bool operator ==(Metrics2Status left, Metrics2Status right) => left.Equals(right);
+        public static bool operator !=(Metrics2Status left, Metrics2Status right) => !left.Equals(right);
+
+        public static explicit operator string(Metrics2Status value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is Metrics2Status other && Equals(other);
+        public bool Equals(Metrics2Status other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
     public readonly struct MetricsDataResultType : IEquatable<MetricsDataResultType>
     {
         private readonly string _value;
@@ -231,26 +533,60 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
     }
 
     [EnumType]
-    public readonly struct MetricsStatus : IEquatable<MetricsStatus>
+    public readonly struct MonitoringAlertPolicyType : IEquatable<MonitoringAlertPolicyType>
     {
         private readonly string _value;
 
-        private MetricsStatus(string value)
+        private MonitoringAlertPolicyType(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static MetricsStatus Success { get; } = new MetricsStatus("success");
-        public static MetricsStatus Error { get; } = new MetricsStatus("error");
+        public static MonitoringAlertPolicyType V1insightsdropletload1 { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/load_1");
+        public static MonitoringAlertPolicyType V1insightsdropletload5 { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/load_5");
+        public static MonitoringAlertPolicyType V1insightsdropletload15 { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/load_15");
+        public static MonitoringAlertPolicyType V1insightsdropletmemoryUtilizationPercent { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/memory_utilization_percent");
+        public static MonitoringAlertPolicyType V1insightsdropletdiskUtilizationPercent { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/disk_utilization_percent");
+        public static MonitoringAlertPolicyType V1insightsdropletcpu { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/cpu");
+        public static MonitoringAlertPolicyType V1insightsdropletdiskRead { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/disk_read");
+        public static MonitoringAlertPolicyType V1insightsdropletdiskWrite { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/disk_write");
+        public static MonitoringAlertPolicyType V1insightsdropletpublicOutboundBandwidth { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/public_outbound_bandwidth");
+        public static MonitoringAlertPolicyType V1insightsdropletpublicInboundBandwidth { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/public_inbound_bandwidth");
+        public static MonitoringAlertPolicyType V1insightsdropletprivateOutboundBandwidth { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/private_outbound_bandwidth");
+        public static MonitoringAlertPolicyType V1insightsdropletprivateInboundBandwidth { get; } = new MonitoringAlertPolicyType("v1/insights/droplet/private_inbound_bandwidth");
+        public static MonitoringAlertPolicyType V1insightslbaasavgCpuUtilizationPercent { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/avg_cpu_utilization_percent");
+        public static MonitoringAlertPolicyType V1insightslbaasconnectionUtilizationPercent { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/connection_utilization_percent");
+        public static MonitoringAlertPolicyType V1insightslbaasdropletHealth { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/droplet_health");
+        public static MonitoringAlertPolicyType V1insightslbaastlsConnectionsPerSecondUtilizationPercent { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/tls_connections_per_second_utilization_percent");
+        public static MonitoringAlertPolicyType V1insightslbaasincreaseInHttpErrorRatePercentage5xx { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx");
+        public static MonitoringAlertPolicyType V1insightslbaasincreaseInHttpErrorRatePercentage4xx { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx");
+        public static MonitoringAlertPolicyType V1insightslbaasincreaseInHttpErrorRateCount5xx { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_count_5xx");
+        public static MonitoringAlertPolicyType V1insightslbaasincreaseInHttpErrorRateCount4xx { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/increase_in_http_error_rate_count_4xx");
+        public static MonitoringAlertPolicyType V1insightslbaashighHttpRequestResponseTime { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time");
+        public static MonitoringAlertPolicyType V1insightslbaashighHttpRequestResponseTime50p { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time_50p");
+        public static MonitoringAlertPolicyType V1insightslbaashighHttpRequestResponseTime95p { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time_95p");
+        public static MonitoringAlertPolicyType V1insightslbaashighHttpRequestResponseTime99p { get; } = new MonitoringAlertPolicyType("v1/insights/lbaas/high_http_request_response_time_99p");
+        public static MonitoringAlertPolicyType V1dbaasalertsload15Alerts { get; } = new MonitoringAlertPolicyType("v1/dbaas/alerts/load_15_alerts");
+        public static MonitoringAlertPolicyType V1dbaasalertsmemoryUtilizationAlerts { get; } = new MonitoringAlertPolicyType("v1/dbaas/alerts/memory_utilization_alerts");
+        public static MonitoringAlertPolicyType V1dbaasalertsdiskUtilizationAlerts { get; } = new MonitoringAlertPolicyType("v1/dbaas/alerts/disk_utilization_alerts");
+        public static MonitoringAlertPolicyType V1dbaasalertscpuAlerts { get; } = new MonitoringAlertPolicyType("v1/dbaas/alerts/cpu_alerts");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertscurrentInstances { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/current_instances");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertstargetInstances { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/target_instances");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertscurrentCpuUtilization { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/current_cpu_utilization");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertstargetCpuUtilization { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/target_cpu_utilization");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertscurrentMemoryUtilization { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/current_memory_utilization");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertstargetMemoryUtilization { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/target_memory_utilization");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertsscaleUp { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/scale_up");
+        public static MonitoringAlertPolicyType V1dropletautoscaleAlertsscaleDown { get; } = new MonitoringAlertPolicyType("v1/droplet/autoscale_alerts/scale_down");
 
-        public static bool operator ==(MetricsStatus left, MetricsStatus right) => left.Equals(right);
-        public static bool operator !=(MetricsStatus left, MetricsStatus right) => !left.Equals(right);
+        public static bool operator ==(MonitoringAlertPolicyType left, MonitoringAlertPolicyType right) => left.Equals(right);
+        public static bool operator !=(MonitoringAlertPolicyType left, MonitoringAlertPolicyType right) => !left.Equals(right);
 
-        public static explicit operator string(MetricsStatus value) => value._value;
+        public static explicit operator string(MonitoringAlertPolicyType value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is MetricsStatus other && Equals(other);
-        public bool Equals(MetricsStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is MonitoringAlertPolicyType other && Equals(other);
+        public bool Equals(MonitoringAlertPolicyType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -258,6 +594,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
+    /// cluster or `opensearch_ext` for an externally managed one.
+    /// </summary>
     [EnumType]
     public readonly struct Type : IEquatable<Type>
     {
@@ -268,34 +608,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.MonitoringV2
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static Type V1insightsdropletload1 { get; } = new Type("v1/insights/droplet/load_1");
-        public static Type V1insightsdropletload5 { get; } = new Type("v1/insights/droplet/load_5");
-        public static Type V1insightsdropletload15 { get; } = new Type("v1/insights/droplet/load_15");
-        public static Type V1insightsdropletmemoryUtilizationPercent { get; } = new Type("v1/insights/droplet/memory_utilization_percent");
-        public static Type V1insightsdropletdiskUtilizationPercent { get; } = new Type("v1/insights/droplet/disk_utilization_percent");
-        public static Type V1insightsdropletcpu { get; } = new Type("v1/insights/droplet/cpu");
-        public static Type V1insightsdropletdiskRead { get; } = new Type("v1/insights/droplet/disk_read");
-        public static Type V1insightsdropletdiskWrite { get; } = new Type("v1/insights/droplet/disk_write");
-        public static Type V1insightsdropletpublicOutboundBandwidth { get; } = new Type("v1/insights/droplet/public_outbound_bandwidth");
-        public static Type V1insightsdropletpublicInboundBandwidth { get; } = new Type("v1/insights/droplet/public_inbound_bandwidth");
-        public static Type V1insightsdropletprivateOutboundBandwidth { get; } = new Type("v1/insights/droplet/private_outbound_bandwidth");
-        public static Type V1insightsdropletprivateInboundBandwidth { get; } = new Type("v1/insights/droplet/private_inbound_bandwidth");
-        public static Type V1insightslbaasavgCpuUtilizationPercent { get; } = new Type("v1/insights/lbaas/avg_cpu_utilization_percent");
-        public static Type V1insightslbaasconnectionUtilizationPercent { get; } = new Type("v1/insights/lbaas/connection_utilization_percent");
-        public static Type V1insightslbaasdropletHealth { get; } = new Type("v1/insights/lbaas/droplet_health");
-        public static Type V1insightslbaastlsConnectionsPerSecondUtilizationPercent { get; } = new Type("v1/insights/lbaas/tls_connections_per_second_utilization_percent");
-        public static Type V1insightslbaasincreaseInHttpErrorRatePercentage5xx { get; } = new Type("v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx");
-        public static Type V1insightslbaasincreaseInHttpErrorRatePercentage4xx { get; } = new Type("v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx");
-        public static Type V1insightslbaasincreaseInHttpErrorRateCount5xx { get; } = new Type("v1/insights/lbaas/increase_in_http_error_rate_count_5xx");
-        public static Type V1insightslbaasincreaseInHttpErrorRateCount4xx { get; } = new Type("v1/insights/lbaas/increase_in_http_error_rate_count_4xx");
-        public static Type V1insightslbaashighHttpRequestResponseTime { get; } = new Type("v1/insights/lbaas/high_http_request_response_time");
-        public static Type V1insightslbaashighHttpRequestResponseTime50p { get; } = new Type("v1/insights/lbaas/high_http_request_response_time_50p");
-        public static Type V1insightslbaashighHttpRequestResponseTime95p { get; } = new Type("v1/insights/lbaas/high_http_request_response_time_95p");
-        public static Type V1insightslbaashighHttpRequestResponseTime99p { get; } = new Type("v1/insights/lbaas/high_http_request_response_time_99p");
-        public static Type V1dbaasalertsload15Alerts { get; } = new Type("v1/dbaas/alerts/load_15_alerts");
-        public static Type V1dbaasalertsmemoryUtilizationAlerts { get; } = new Type("v1/dbaas/alerts/memory_utilization_alerts");
-        public static Type V1dbaasalertsdiskUtilizationAlerts { get; } = new Type("v1/dbaas/alerts/disk_utilization_alerts");
-        public static Type V1dbaasalertscpuAlerts { get; } = new Type("v1/dbaas/alerts/cpu_alerts");
+        public static Type OpensearchDbaas { get; } = new Type("opensearch_dbaas");
+        public static Type OpensearchExt { get; } = new Type("opensearch_ext");
 
         public static bool operator ==(Type left, Type right) => left.Equals(right);
         public static bool operator !=(Type left, Type right) => !left.Equals(right);

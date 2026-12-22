@@ -17,10 +17,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Inputs
     public sealed class AppIngressSpecRuleMatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The authority to match on.
+        /// </summary>
+        [Input("authority")]
+        public Input<Inputs.AppIngressSpecRuleStringMatchExactArgs>? Authority { get; set; }
+
+        /// <summary>
         /// The path to match on.
         /// </summary>
-        [Input("path", required: true)]
-        public Input<Inputs.AppIngressSpecRuleStringMatchArgs> Path { get; set; } = null!;
+        [Input("path")]
+        public Input<Inputs.AppIngressSpecRuleStringMatchPrefixArgs>? Path { get; set; }
 
         public AppIngressSpecRuleMatchArgs()
         {

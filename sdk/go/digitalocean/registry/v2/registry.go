@@ -15,6 +15,8 @@ import (
 type Registry struct {
 	pulumi.CustomResourceState
 
+	// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+	Insights RegistryInsightsOptInPtrOutput `pulumi:"insights"`
 	// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Query params to send with the API requests for this resource.
@@ -75,6 +77,8 @@ func RegistryExists(ctx *pulumi.Context,
 }
 
 type registryArgs struct {
+	// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+	Insights *RegistryInsightsOptIn `pulumi:"insights"`
 	// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
 	Name *string `pulumi:"name"`
 	// Query params to send with the API requests for this resource.
@@ -87,6 +91,8 @@ type registryArgs struct {
 
 // The set of arguments for constructing a Registry resource.
 type RegistryArgs struct {
+	// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+	Insights RegistryInsightsOptInPtrInput
 	// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
 	Name pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
@@ -132,6 +138,11 @@ func (o RegistryOutput) ToRegistryOutput() RegistryOutput {
 
 func (o RegistryOutput) ToRegistryOutputWithContext(ctx context.Context) RegistryOutput {
 	return o
+}
+
+// An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+func (o RegistryOutput) Insights() RegistryInsightsOptInPtrOutput {
+	return o.ApplyT(func(v *Registry) RegistryInsightsOptInPtrOutput { return v.Insights }).(RegistryInsightsOptInPtrOutput)
 }
 
 // A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.

@@ -27,8 +27,8 @@ type GetMonitoringDropletLoad5MetricArgs struct {
 }
 
 type GetMonitoringDropletLoad5MetricResult struct {
-	Data   MetricsData   `pulumi:"data"`
-	Status MetricsStatus `pulumi:"status"`
+	Data   MetricsData    `pulumi:"data"`
+	Status Metrics2Status `pulumi:"status"`
 }
 
 func GetMonitoringDropletLoad5MetricOutput(ctx *pulumi.Context, args GetMonitoringDropletLoad5MetricOutputArgs, opts ...pulumi.InvokeOption) GetMonitoringDropletLoad5MetricResultOutput {
@@ -63,8 +63,8 @@ func (o GetMonitoringDropletLoad5MetricResultOutput) Data() MetricsDataOutput {
 	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricResult) MetricsData { return v.Data }).(MetricsDataOutput)
 }
 
-func (o GetMonitoringDropletLoad5MetricResultOutput) Status() MetricsStatusOutput {
-	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricResult) MetricsStatus { return v.Status }).(MetricsStatusOutput)
+func (o GetMonitoringDropletLoad5MetricResultOutput) Status() Metrics2StatusOutput {
+	return o.ApplyT(func(v GetMonitoringDropletLoad5MetricResult) Metrics2Status { return v.Status }).(Metrics2StatusOutput)
 }
 
 func init() {

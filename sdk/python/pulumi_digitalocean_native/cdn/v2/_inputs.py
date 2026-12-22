@@ -20,6 +20,8 @@ __all__ = [
     'CdnEndpointCreateQueryParamsArgsDict',
     'CdnEndpointDeleteQueryParamsArgs',
     'CdnEndpointDeleteQueryParamsArgsDict',
+    'CdnEndpointPutQueryParamsArgs',
+    'CdnEndpointPutQueryParamsArgsDict',
     'CdnEndpointQueryParamsArgs',
     'CdnEndpointQueryParamsArgsDict',
     'CdnEndpointReadQueryParamsArgs',
@@ -98,6 +100,40 @@ class CdnEndpointDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
+class CdnEndpointPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class CdnEndpointPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class CdnEndpointQueryParamsArgsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
@@ -110,6 +146,10 @@ class CdnEndpointQueryParamsArgsDict(TypedDict):
     """
     Query params for the delete operation.
     """
+    put: NotRequired[pulumi.Input[Optional['CdnEndpointPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
     read: NotRequired[pulumi.Input[Optional['CdnEndpointReadQueryParamsArgsDict']]]
     """
     Query params for the read operation.
@@ -120,18 +160,22 @@ class CdnEndpointQueryParamsArgs:
     def __init__(__self__, *,
                  create: pulumi.Input[Optional['CdnEndpointCreateQueryParamsArgs']] = None,
                  delete: pulumi.Input[Optional['CdnEndpointDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['CdnEndpointPutQueryParamsArgs']] = None,
                  read: pulumi.Input[Optional['CdnEndpointReadQueryParamsArgs']] = None):
         """
         Query params for each of the operations of the resource.
 
         :param pulumi.Input['CdnEndpointCreateQueryParamsArgs'] create: Query params for the create operation.
         :param pulumi.Input['CdnEndpointDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['CdnEndpointPutQueryParamsArgs'] put: Query params for the put operation.
         :param pulumi.Input['CdnEndpointReadQueryParamsArgs'] read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -158,6 +202,18 @@ class CdnEndpointQueryParamsArgs:
     @delete.setter
     def delete(self, value: pulumi.Input[Optional['CdnEndpointDeleteQueryParamsArgs']]):
         pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['CdnEndpointPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['CdnEndpointPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
 
     @_builtins.property
     @pulumi.getter

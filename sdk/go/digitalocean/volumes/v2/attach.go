@@ -22,7 +22,7 @@ type Attach struct {
 	QueryParams AttachQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The slug identifier for the region where the resource will initially be  available.
 	Region VolumeActionCreateBaseRegionPtrOutput `pulumi:"region"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// The volume action to initiate.
 	Type VolumeActionCreateBaseTypePtrOutput `pulumi:"type"`
@@ -89,7 +89,7 @@ type attachArgs struct {
 	QueryParams *AttachQueryParams `pulumi:"queryParams"`
 	// The slug identifier for the region where the resource will initially be  available.
 	Region *VolumeActionCreateBaseRegion `pulumi:"region"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 	// The volume action to initiate.
 	Type VolumeActionCreateBaseType `pulumi:"type"`
@@ -105,7 +105,7 @@ type AttachArgs struct {
 	QueryParams AttachQueryParamsPtrInput
 	// The slug identifier for the region where the resource will initially be  available.
 	Region VolumeActionCreateBaseRegionPtrInput
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 	// The volume action to initiate.
 	Type VolumeActionCreateBaseTypeInput
@@ -169,7 +169,7 @@ func (o AttachOutput) Region() VolumeActionCreateBaseRegionPtrOutput {
 	return o.ApplyT(func(v *Attach) VolumeActionCreateBaseRegionPtrOutput { return v.Region }).(VolumeActionCreateBaseRegionPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o AttachOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Attach) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

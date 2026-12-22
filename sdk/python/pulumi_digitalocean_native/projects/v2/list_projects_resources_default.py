@@ -50,6 +50,9 @@ class ListProjectsResourcesDefaultResult:
     @_builtins.property
     @pulumi.getter
     def resources(self) -> Optional[Sequence['outputs.Resource']]:
+        """
+        The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
+        """
         return pulumi.get(self, "resources")
 
 

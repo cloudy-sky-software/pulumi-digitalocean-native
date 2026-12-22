@@ -25,6 +25,9 @@ export interface ListProjectsResourcesDefaultArgs {
 export interface ListProjectsResourcesDefaultResult {
     readonly links?: outputs.projects.v2.PageLinks;
     readonly meta: outputs.projects.v2.MetaMeta;
+    /**
+     * The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
+     */
     readonly resources?: outputs.projects.v2.Resource[];
 }
 export function listProjectsResourcesDefaultOutput(args?: ListProjectsResourcesDefaultOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<ListProjectsResourcesDefaultResult> {

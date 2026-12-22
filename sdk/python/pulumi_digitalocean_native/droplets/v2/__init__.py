@@ -7,22 +7,31 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .autoscalepool import *
+from .change_backup_policy import *
 from .change_kernel import *
 from .disable_backups import *
 from .droplet import *
 from .enable_backups import *
 from .enable_ipv6 import *
+from .get_autoscalepool import *
 from .get_droplet import *
 from .get_droplet_action import *
+from .get_droplets_backup_policy import *
 from .get_droplets_destroy_associated_resources_statu import *
+from .list_autoscalepools import *
+from .list_autoscalepools_history import *
+from .list_autoscalepools_members import *
 from .list_droplet_actions import *
 from .list_droplets import *
 from .list_droplets_associated_resources import *
+from .list_droplets_backup_policies import *
 from .list_droplets_backups import *
 from .list_droplets_firewalls import *
 from .list_droplets_kernels import *
 from .list_droplets_neighbors import *
 from .list_droplets_snapshots import *
+from .list_droplets_supported_backup_policies import *
 from .password_reset import *
 from .power_cycle import *
 from .power_off import *

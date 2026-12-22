@@ -14,35 +14,54 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
     [OutputType]
     public sealed class DatabaseUser
     {
+        /// <summary>
+        /// Access certificate for TLS client authentication. (Kafka only)
+        /// </summary>
+        public readonly string? AccessCert;
+        /// <summary>
+        /// Access key for TLS client authentication. (Kafka only)
+        /// </summary>
+        public readonly string? AccessKey;
         public readonly Outputs.MysqlSettings? MysqlSettings;
         /// <summary>
         /// The name of a database user.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// A randomly generated password for the database user.
+        /// A randomly generated password for the database user.&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         public readonly string? Password;
         /// <summary>
-        /// A string representing the database user's role. The value will be either
-        /// "primary" or "normal".
+        /// A string representing the database user's role. For Valkey clusters, the
+        /// value will be either "default" or "regular". For all other engines, the
+        /// value will be either "primary" or "normal".
         /// </summary>
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseUserRole? Role;
+        public readonly Outputs.UserSettings? Settings;
 
         [OutputConstructor]
         private DatabaseUser(
+            string? accessCert,
+
+            string? accessKey,
+
             Outputs.MysqlSettings? mysqlSettings,
 
             string name,
 
             string? password,
 
-            CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseUserRole? role)
+            CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseUserRole? role,
+
+            Outputs.UserSettings? settings)
         {
+            AccessCert = accessCert;
+            AccessKey = accessKey;
             MysqlSettings = mysqlSettings;
             Name = name;
             Password = password;
             Role = role;
+            Settings = settings;
         }
     }
 }

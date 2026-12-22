@@ -24,7 +24,7 @@ type MonitoringAlertPolicy struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams MonitoringAlertPolicyQueryParamsPtrOutput `pulumi:"queryParams"`
 	Tags        pulumi.StringArrayOutput                  `pulumi:"tags"`
-	Type        TypeOutput                                `pulumi:"type"`
+	Type        MonitoringAlertPolicyTypeOutput           `pulumi:"type"`
 	Value       pulumi.Float64Output                      `pulumi:"value"`
 	Window      WindowOutput                              `pulumi:"window"`
 }
@@ -110,7 +110,7 @@ type monitoringAlertPolicyArgs struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams *MonitoringAlertPolicyQueryParams `pulumi:"queryParams"`
 	Tags        []string                          `pulumi:"tags"`
-	Type        Type                              `pulumi:"type"`
+	Type        MonitoringAlertPolicyType         `pulumi:"type"`
 	Value       float64                           `pulumi:"value"`
 	Window      Window                            `pulumi:"window"`
 }
@@ -125,7 +125,7 @@ type MonitoringAlertPolicyArgs struct {
 	// Query params to send with the API requests for this resource.
 	QueryParams MonitoringAlertPolicyQueryParamsPtrInput
 	Tags        pulumi.StringArrayInput
-	Type        TypeInput
+	Type        MonitoringAlertPolicyTypeInput
 	Value       pulumi.Float64Input
 	Window      WindowInput
 }
@@ -200,8 +200,8 @@ func (o MonitoringAlertPolicyOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MonitoringAlertPolicy) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
-func (o MonitoringAlertPolicyOutput) Type() TypeOutput {
-	return o.ApplyT(func(v *MonitoringAlertPolicy) TypeOutput { return v.Type }).(TypeOutput)
+func (o MonitoringAlertPolicyOutput) Type() MonitoringAlertPolicyTypeOutput {
+	return o.ApplyT(func(v *MonitoringAlertPolicy) MonitoringAlertPolicyTypeOutput { return v.Type }).(MonitoringAlertPolicyTypeOutput)
 }
 
 func (o MonitoringAlertPolicyOutput) Value() pulumi.Float64Output {

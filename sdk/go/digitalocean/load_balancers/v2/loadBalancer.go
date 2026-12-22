@@ -12,6 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// The request schema for creating a load balancer. This is the same as the update schema with the addition of the create-only `ip` field, which assigns a Bring Your Own IP (BYOIP) address to the load balancer.
 type LoadBalancer struct {
 	pulumi.CustomResourceState
 
@@ -21,6 +22,8 @@ type LoadBalancer struct {
 	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
 	// A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer.
 	DisableLetsEncryptDnsRecords pulumi.BoolPtrOutput `pulumi:"disableLetsEncryptDnsRecords"`
+	// An array of objects specifying the domain configurations for a Global load balancer.
+	Domains DomainsArrayOutput `pulumi:"domains"`
 	// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 	EnableBackendKeepalive pulumi.BoolPtrOutput `pulumi:"enableBackendKeepalive"`
 	// A boolean value indicating whether PROXY Protocol is in use.
@@ -29,15 +32,23 @@ type LoadBalancer struct {
 	Firewall LbFirewallPtrOutput `pulumi:"firewall"`
 	// An array of objects specifying the forwarding rules for a load balancer.
 	ForwardingRules ForwardingRuleArrayOutput `pulumi:"forwardingRules"`
+	// An object specifying forwarding configurations for a Global load balancer.
+	GlbSettings GlbSettingsPtrOutput `pulumi:"glbSettings"`
 	// An object specifying health check settings for the load balancer.
 	HealthCheck HealthCheckPtrOutput `pulumi:"healthCheck"`
 	// An integer value which configures the idle timeout for HTTP requests to the target droplets.
 	HttpIdleTimeoutSeconds pulumi.IntPtrOutput `pulumi:"httpIdleTimeoutSeconds"`
-	// An attribute containing the public-facing IP address of the load balancer.
-	Ip           pulumi.StringPtrOutput    `pulumi:"ip"`
+	// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
+	Ip pulumi.StringPtrOutput `pulumi:"ip"`
+	// An attribute containing the public-facing IPv6 address of the load balancer.
+	Ipv6         pulumi.StringPtrOutput    `pulumi:"ipv6"`
 	LoadBalancer LoadBalancerTypePtrOutput `pulumi:"loadBalancer"`
 	// A human-readable name for a load balancer instance.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
+	// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+	Network LoadBalancerBaseNetworkPtrOutput `pulumi:"network"`
+	// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+	NetworkStack LoadBalancerBaseNetworkStackPtrOutput `pulumi:"networkStack"`
 	// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
 	ProjectId pulumi.StringPtrOutput `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
@@ -59,6 +70,16 @@ type LoadBalancer struct {
 	Status LoadBalancerBaseStatusPtrOutput `pulumi:"status"`
 	// An object specifying sticky sessions settings for the load balancer.
 	StickySessions StickySessionsPtrOutput `pulumi:"stickySessions"`
+	// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+	SubnetUuid pulumi.StringPtrOutput `pulumi:"subnetUuid"`
+	// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+	Tag pulumi.StringPtrOutput `pulumi:"tag"`
+	// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+	TargetLoadBalancerIds pulumi.StringArrayOutput `pulumi:"targetLoadBalancerIds"`
+	// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+	TlsCipherPolicy LoadBalancerBaseTlsCipherPolicyPtrOutput `pulumi:"tlsCipherPolicy"`
+	// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+	Type LoadBalancerBaseTypePtrOutput `pulumi:"type"`
 	// A string specifying the UUID of the VPC to which the load balancer is assigned.
 	VpcUuid pulumi.StringPtrOutput `pulumi:"vpcUuid"`
 }
@@ -91,6 +112,12 @@ func NewLoadBalancer(ctx *pulumi.Context,
 	if args.HttpIdleTimeoutSeconds == nil {
 		args.HttpIdleTimeoutSeconds = pulumi.IntPtr(60)
 	}
+	if args.Network == nil {
+		args.Network = LoadBalancerBaseNetwork("EXTERNAL")
+	}
+	if args.NetworkStack == nil {
+		args.NetworkStack = LoadBalancerBaseNetworkStack("IPV4")
+	}
 	if args.RedirectHttpToHttps == nil {
 		args.RedirectHttpToHttps = pulumi.BoolPtr(false)
 	}
@@ -102,6 +129,12 @@ func NewLoadBalancer(ctx *pulumi.Context,
 	}
 	if args.StickySessions != nil {
 		args.StickySessions = args.StickySessions.ToStickySessionsPtrOutput().ApplyT(func(v *StickySessions) *StickySessions { return v.Defaults() }).(StickySessionsPtrOutput)
+	}
+	if args.TlsCipherPolicy == nil {
+		args.TlsCipherPolicy = LoadBalancerBaseTlsCipherPolicy("DEFAULT")
+	}
+	if args.Type == nil {
+		args.Type = LoadBalancerBaseType("REGIONAL")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource LoadBalancer
@@ -148,6 +181,8 @@ type loadBalancerArgs struct {
 	CreatedAt *string `pulumi:"createdAt"`
 	// A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer.
 	DisableLetsEncryptDnsRecords *bool `pulumi:"disableLetsEncryptDnsRecords"`
+	// An array of objects specifying the domain configurations for a Global load balancer.
+	Domains []Domains `pulumi:"domains"`
 	// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 	EnableBackendKeepalive *bool `pulumi:"enableBackendKeepalive"`
 	// A boolean value indicating whether PROXY Protocol is in use.
@@ -156,14 +191,22 @@ type loadBalancerArgs struct {
 	Firewall *LbFirewall `pulumi:"firewall"`
 	// An array of objects specifying the forwarding rules for a load balancer.
 	ForwardingRules []ForwardingRule `pulumi:"forwardingRules"`
+	// An object specifying forwarding configurations for a Global load balancer.
+	GlbSettings *GlbSettings `pulumi:"glbSettings"`
 	// An object specifying health check settings for the load balancer.
 	HealthCheck *HealthCheck `pulumi:"healthCheck"`
 	// An integer value which configures the idle timeout for HTTP requests to the target droplets.
 	HttpIdleTimeoutSeconds *int `pulumi:"httpIdleTimeoutSeconds"`
-	// An attribute containing the public-facing IP address of the load balancer.
+	// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
 	Ip *string `pulumi:"ip"`
+	// An attribute containing the public-facing IPv6 address of the load balancer.
+	Ipv6 *string `pulumi:"ipv6"`
 	// A human-readable name for a load balancer instance.
 	Name *string `pulumi:"name"`
+	// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+	Network *LoadBalancerBaseNetwork `pulumi:"network"`
+	// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+	NetworkStack *LoadBalancerBaseNetworkStack `pulumi:"networkStack"`
 	// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
 	ProjectId *string `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
@@ -185,6 +228,16 @@ type loadBalancerArgs struct {
 	Status *LoadBalancerBaseStatus `pulumi:"status"`
 	// An object specifying sticky sessions settings for the load balancer.
 	StickySessions *StickySessions `pulumi:"stickySessions"`
+	// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+	SubnetUuid *string `pulumi:"subnetUuid"`
+	// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+	Tag *string `pulumi:"tag"`
+	// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+	TargetLoadBalancerIds []string `pulumi:"targetLoadBalancerIds"`
+	// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+	TlsCipherPolicy *LoadBalancerBaseTlsCipherPolicy `pulumi:"tlsCipherPolicy"`
+	// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+	Type *LoadBalancerBaseType `pulumi:"type"`
 	// A string specifying the UUID of the VPC to which the load balancer is assigned.
 	VpcUuid *string `pulumi:"vpcUuid"`
 }
@@ -197,6 +250,8 @@ type LoadBalancerArgs struct {
 	CreatedAt pulumi.StringPtrInput
 	// A boolean value indicating whether to disable automatic DNS record creation for Let's Encrypt certificates that are added to the load balancer.
 	DisableLetsEncryptDnsRecords pulumi.BoolPtrInput
+	// An array of objects specifying the domain configurations for a Global load balancer.
+	Domains DomainsArrayInput
 	// A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 	EnableBackendKeepalive pulumi.BoolPtrInput
 	// A boolean value indicating whether PROXY Protocol is in use.
@@ -205,14 +260,22 @@ type LoadBalancerArgs struct {
 	Firewall LbFirewallPtrInput
 	// An array of objects specifying the forwarding rules for a load balancer.
 	ForwardingRules ForwardingRuleArrayInput
+	// An object specifying forwarding configurations for a Global load balancer.
+	GlbSettings GlbSettingsPtrInput
 	// An object specifying health check settings for the load balancer.
 	HealthCheck HealthCheckPtrInput
 	// An integer value which configures the idle timeout for HTTP requests to the target droplets.
 	HttpIdleTimeoutSeconds pulumi.IntPtrInput
-	// An attribute containing the public-facing IP address of the load balancer.
+	// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
 	Ip pulumi.StringPtrInput
+	// An attribute containing the public-facing IPv6 address of the load balancer.
+	Ipv6 pulumi.StringPtrInput
 	// A human-readable name for a load balancer instance.
 	Name pulumi.StringPtrInput
+	// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+	Network LoadBalancerBaseNetworkPtrInput
+	// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+	NetworkStack LoadBalancerBaseNetworkStackPtrInput
 	// The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
 	ProjectId pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
@@ -234,6 +297,16 @@ type LoadBalancerArgs struct {
 	Status LoadBalancerBaseStatusPtrInput
 	// An object specifying sticky sessions settings for the load balancer.
 	StickySessions StickySessionsPtrInput
+	// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+	SubnetUuid pulumi.StringPtrInput
+	// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+	Tag pulumi.StringPtrInput
+	// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+	TargetLoadBalancerIds pulumi.StringArrayInput
+	// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+	TlsCipherPolicy LoadBalancerBaseTlsCipherPolicyPtrInput
+	// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+	Type LoadBalancerBaseTypePtrInput
 	// A string specifying the UUID of the VPC to which the load balancer is assigned.
 	VpcUuid pulumi.StringPtrInput
 }
@@ -290,6 +363,11 @@ func (o LoadBalancerOutput) DisableLetsEncryptDnsRecords() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v *LoadBalancer) pulumi.BoolPtrOutput { return v.DisableLetsEncryptDnsRecords }).(pulumi.BoolPtrOutput)
 }
 
+// An array of objects specifying the domain configurations for a Global load balancer.
+func (o LoadBalancerOutput) Domains() DomainsArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) DomainsArrayOutput { return v.Domains }).(DomainsArrayOutput)
+}
+
 // A boolean value indicating whether HTTP keepalive connections are maintained to target Droplets.
 func (o LoadBalancerOutput) EnableBackendKeepalive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.BoolPtrOutput { return v.EnableBackendKeepalive }).(pulumi.BoolPtrOutput)
@@ -310,6 +388,11 @@ func (o LoadBalancerOutput) ForwardingRules() ForwardingRuleArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) ForwardingRuleArrayOutput { return v.ForwardingRules }).(ForwardingRuleArrayOutput)
 }
 
+// An object specifying forwarding configurations for a Global load balancer.
+func (o LoadBalancerOutput) GlbSettings() GlbSettingsPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) GlbSettingsPtrOutput { return v.GlbSettings }).(GlbSettingsPtrOutput)
+}
+
 // An object specifying health check settings for the load balancer.
 func (o LoadBalancerOutput) HealthCheck() HealthCheckPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) HealthCheckPtrOutput { return v.HealthCheck }).(HealthCheckPtrOutput)
@@ -320,9 +403,14 @@ func (o LoadBalancerOutput) HttpIdleTimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.IntPtrOutput { return v.HttpIdleTimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
-// An attribute containing the public-facing IP address of the load balancer.
+// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating the load balancer, cannot be changed afterward, and is not supported for `GLOBAL` or `INTERNAL` load balancers.
 func (o LoadBalancerOutput) Ip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// An attribute containing the public-facing IPv6 address of the load balancer.
+func (o LoadBalancerOutput) Ipv6() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.Ipv6 }).(pulumi.StringPtrOutput)
 }
 
 func (o LoadBalancerOutput) LoadBalancer() LoadBalancerTypePtrOutput {
@@ -332,6 +420,16 @@ func (o LoadBalancerOutput) LoadBalancer() LoadBalancerTypePtrOutput {
 // A human-readable name for a load balancer instance.
 func (o LoadBalancerOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the load balancer.
+func (o LoadBalancerOutput) Network() LoadBalancerBaseNetworkPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerBaseNetworkPtrOutput { return v.Network }).(LoadBalancerBaseNetworkPtrOutput)
+}
+
+// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property cannot be updated after creating the load balancer.
+func (o LoadBalancerOutput) NetworkStack() LoadBalancerBaseNetworkStackPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerBaseNetworkStackPtrOutput { return v.NetworkStack }).(LoadBalancerBaseNetworkStackPtrOutput)
 }
 
 // The ID of the project that the load balancer is associated with. If no ID is provided at creation, the load balancer associates with the user's default project. If an invalid project ID is provided, the load balancer will not be created.
@@ -377,6 +475,31 @@ func (o LoadBalancerOutput) Status() LoadBalancerBaseStatusPtrOutput {
 // An object specifying sticky sessions settings for the load balancer.
 func (o LoadBalancerOutput) StickySessions() StickySessionsPtrOutput {
 	return o.ApplyT(func(v *LoadBalancer) StickySessionsPtrOutput { return v.StickySessions }).(StickySessionsPtrOutput)
+}
+
+// A string specifying the UUID of the VPC subnet to which the load balancer is assigned.
+func (o LoadBalancerOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.SubnetUuid }).(pulumi.StringPtrOutput)
+}
+
+// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
+func (o LoadBalancerOutput) Tag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringPtrOutput { return v.Tag }).(pulumi.StringPtrOutput)
+}
+
+// An array containing the UUIDs of the Regional load balancers to be used as target backends for a Global load balancer.
+func (o LoadBalancerOutput) TargetLoadBalancerIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.TargetLoadBalancerIds }).(pulumi.StringArrayOutput)
+}
+
+// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
+func (o LoadBalancerOutput) TlsCipherPolicy() LoadBalancerBaseTlsCipherPolicyPtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerBaseTlsCipherPolicyPtrOutput { return v.TlsCipherPolicy }).(LoadBalancerBaseTlsCipherPolicyPtrOutput)
+}
+
+// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
+func (o LoadBalancerOutput) Type() LoadBalancerBaseTypePtrOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerBaseTypePtrOutput { return v.Type }).(LoadBalancerBaseTypePtrOutput)
 }
 
 // A string specifying the UUID of the VPC to which the load balancer is assigned.

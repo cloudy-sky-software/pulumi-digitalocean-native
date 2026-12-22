@@ -116,12 +116,16 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public static AppAlertSpecRule DeploymentLive { get; } = new AppAlertSpecRule("DEPLOYMENT_LIVE");
         public static AppAlertSpecRule DomainFailed { get; } = new AppAlertSpecRule("DOMAIN_FAILED");
         public static AppAlertSpecRule DomainLive { get; } = new AppAlertSpecRule("DOMAIN_LIVE");
+        public static AppAlertSpecRule AutoscaleFailed { get; } = new AppAlertSpecRule("AUTOSCALE_FAILED");
+        public static AppAlertSpecRule AutoscaleSucceeded { get; } = new AppAlertSpecRule("AUTOSCALE_SUCCEEDED");
         public static AppAlertSpecRule FunctionsActivationCount { get; } = new AppAlertSpecRule("FUNCTIONS_ACTIVATION_COUNT");
         public static AppAlertSpecRule FunctionsAverageDurationMs { get; } = new AppAlertSpecRule("FUNCTIONS_AVERAGE_DURATION_MS");
         public static AppAlertSpecRule FunctionsErrorRatePerMinute { get; } = new AppAlertSpecRule("FUNCTIONS_ERROR_RATE_PER_MINUTE");
         public static AppAlertSpecRule FunctionsAverageWaitTimeMs { get; } = new AppAlertSpecRule("FUNCTIONS_AVERAGE_WAIT_TIME_MS");
         public static AppAlertSpecRule FunctionsErrorCount { get; } = new AppAlertSpecRule("FUNCTIONS_ERROR_COUNT");
         public static AppAlertSpecRule FunctionsGbRatePerSecond { get; } = new AppAlertSpecRule("FUNCTIONS_GB_RATE_PER_SECOND");
+        public static AppAlertSpecRule RequestsPerSecond { get; } = new AppAlertSpecRule("REQUESTS_PER_SECOND");
+        public static AppAlertSpecRule RequestDurationP95Ms { get; } = new AppAlertSpecRule("REQUEST_DURATION_P95_MS");
 
         public static bool operator ==(AppAlertSpecRule left, AppAlertSpecRule right) => left.Equals(right);
         public static bool operator !=(AppAlertSpecRule left, AppAlertSpecRule right) => !left.Equals(right);
@@ -169,9 +173,35 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public override string ToString() => _value;
     }
 
-    /// <summary>
-    /// The instance size to use for this component. Default: `basic-xxs`
-    /// </summary>
+    [EnumType]
+    public readonly struct AppComponentHealthState : IEquatable<AppComponentHealthState>
+    {
+        private readonly string _value;
+
+        private AppComponentHealthState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppComponentHealthState Unknown { get; } = new AppComponentHealthState("UNKNOWN");
+        public static AppComponentHealthState Healthy { get; } = new AppComponentHealthState("HEALTHY");
+        public static AppComponentHealthState Unhealthy { get; } = new AppComponentHealthState("UNHEALTHY");
+
+        public static bool operator ==(AppComponentHealthState left, AppComponentHealthState right) => left.Equals(right);
+        public static bool operator !=(AppComponentHealthState left, AppComponentHealthState right) => !left.Equals(right);
+
+        public static explicit operator string(AppComponentHealthState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppComponentHealthState other && Equals(other);
+        public bool Equals(AppComponentHealthState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct AppComponentInstanceBaseInstanceSizeSlug : IEquatable<AppComponentInstanceBaseInstanceSizeSlug>
     {
@@ -182,16 +212,20 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static AppComponentInstanceBaseInstanceSizeSlug BasicXxs { get; } = new AppComponentInstanceBaseInstanceSizeSlug("basic-xxs");
-        public static AppComponentInstanceBaseInstanceSizeSlug BasicXs { get; } = new AppComponentInstanceBaseInstanceSizeSlug("basic-xs");
-        public static AppComponentInstanceBaseInstanceSizeSlug BasicS { get; } = new AppComponentInstanceBaseInstanceSizeSlug("basic-s");
-        public static AppComponentInstanceBaseInstanceSizeSlug BasicM { get; } = new AppComponentInstanceBaseInstanceSizeSlug("basic-m");
-        public static AppComponentInstanceBaseInstanceSizeSlug ProfessionalXs { get; } = new AppComponentInstanceBaseInstanceSizeSlug("professional-xs");
-        public static AppComponentInstanceBaseInstanceSizeSlug ProfessionalS { get; } = new AppComponentInstanceBaseInstanceSizeSlug("professional-s");
-        public static AppComponentInstanceBaseInstanceSizeSlug ProfessionalM { get; } = new AppComponentInstanceBaseInstanceSizeSlug("professional-m");
-        public static AppComponentInstanceBaseInstanceSizeSlug Professional1l { get; } = new AppComponentInstanceBaseInstanceSizeSlug("professional-1l");
-        public static AppComponentInstanceBaseInstanceSizeSlug ProfessionalL { get; } = new AppComponentInstanceBaseInstanceSizeSlug("professional-l");
-        public static AppComponentInstanceBaseInstanceSizeSlug ProfessionalXl { get; } = new AppComponentInstanceBaseInstanceSizeSlug("professional-xl");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsS1vcpu05gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-s-1vcpu-0.5gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsS1vcpu1gbFixed { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-s-1vcpu-1gb-fixed");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsS1vcpu1gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-s-1vcpu-1gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsS1vcpu2gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-s-1vcpu-2gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsS2vcpu4gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-s-2vcpu-4gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD1vcpu05gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-1vcpu-0.5gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD1vcpu1gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-1vcpu-1gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD1vcpu2gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-1vcpu-2gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD1vcpu4gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-1vcpu-4gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD2vcpu4gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-2vcpu-4gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD2vcpu8gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-2vcpu-8gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD4vcpu8gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-4vcpu-8gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD4vcpu16gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-4vcpu-16gb");
+        public static AppComponentInstanceBaseInstanceSizeSlug AppsD8vcpu32gb { get; } = new AppComponentInstanceBaseInstanceSizeSlug("apps-d-8vcpu-32gb");
 
         public static bool operator ==(AppComponentInstanceBaseInstanceSizeSlug left, AppComponentInstanceBaseInstanceSizeSlug right) => left.Equals(right);
         public static bool operator !=(AppComponentInstanceBaseInstanceSizeSlug left, AppComponentInstanceBaseInstanceSizeSlug right) => !left.Equals(right);
@@ -211,7 +245,11 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
     /// <summary>
     /// - MYSQL: MySQL
     /// - PG: PostgreSQL
-    /// - REDIS: Redis
+    /// - REDIS: Caching
+    /// - MONGODB: MongoDB
+    /// - KAFKA: Kafka
+    /// - OPENSEARCH: OpenSearch
+    /// - VALKEY: ValKey
     /// </summary>
     [EnumType]
     public readonly struct AppDatabaseSpecEngine : IEquatable<AppDatabaseSpecEngine>
@@ -227,6 +265,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public static AppDatabaseSpecEngine Mysql { get; } = new AppDatabaseSpecEngine("MYSQL");
         public static AppDatabaseSpecEngine Pg { get; } = new AppDatabaseSpecEngine("PG");
         public static AppDatabaseSpecEngine Redis { get; } = new AppDatabaseSpecEngine("REDIS");
+        public static AppDatabaseSpecEngine Mongodb { get; } = new AppDatabaseSpecEngine("MONGODB");
+        public static AppDatabaseSpecEngine Kafka { get; } = new AppDatabaseSpecEngine("KAFKA");
+        public static AppDatabaseSpecEngine Opensearch { get; } = new AppDatabaseSpecEngine("OPENSEARCH");
+        public static AppDatabaseSpecEngine Valkey { get; } = new AppDatabaseSpecEngine("VALKEY");
 
         public static bool operator ==(AppDatabaseSpecEngine left, AppDatabaseSpecEngine right) => left.Equals(right);
         public static bool operator !=(AppDatabaseSpecEngine left, AppDatabaseSpecEngine right) => !left.Equals(right);
@@ -302,6 +344,201 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is AppDomainSpecType other && Equals(other);
         public bool Equals(AppDomainSpecType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct AppEgressSpecType : IEquatable<AppEgressSpecType>
+    {
+        private readonly string _value;
+
+        private AppEgressSpecType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppEgressSpecType Autoassign { get; } = new AppEgressSpecType("AUTOASSIGN");
+        public static AppEgressSpecType DedicatedIp { get; } = new AppEgressSpecType("DEDICATED_IP");
+
+        public static bool operator ==(AppEgressSpecType left, AppEgressSpecType right) => left.Equals(right);
+        public static bool operator !=(AppEgressSpecType left, AppEgressSpecType right) => !left.Equals(right);
+
+        public static explicit operator string(AppEgressSpecType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppEgressSpecType other && Equals(other);
+        public bool Equals(AppEgressSpecType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The current phase of the autoscaling event
+    /// </summary>
+    [EnumType]
+    public readonly struct AppEventAutoscalingPropertiesPhase : IEquatable<AppEventAutoscalingPropertiesPhase>
+    {
+        private readonly string _value;
+
+        private AppEventAutoscalingPropertiesPhase(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppEventAutoscalingPropertiesPhase Unknown { get; } = new AppEventAutoscalingPropertiesPhase("UNKNOWN");
+        public static AppEventAutoscalingPropertiesPhase Pending { get; } = new AppEventAutoscalingPropertiesPhase("PENDING");
+        public static AppEventAutoscalingPropertiesPhase InProgress { get; } = new AppEventAutoscalingPropertiesPhase("IN_PROGRESS");
+        public static AppEventAutoscalingPropertiesPhase Succeeded { get; } = new AppEventAutoscalingPropertiesPhase("SUCCEEDED");
+        public static AppEventAutoscalingPropertiesPhase Failed { get; } = new AppEventAutoscalingPropertiesPhase("FAILED");
+        public static AppEventAutoscalingPropertiesPhase Canceled { get; } = new AppEventAutoscalingPropertiesPhase("CANCELED");
+
+        public static bool operator ==(AppEventAutoscalingPropertiesPhase left, AppEventAutoscalingPropertiesPhase right) => left.Equals(right);
+        public static bool operator !=(AppEventAutoscalingPropertiesPhase left, AppEventAutoscalingPropertiesPhase right) => !left.Equals(right);
+
+        public static explicit operator string(AppEventAutoscalingPropertiesPhase value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppEventAutoscalingPropertiesPhase other && Equals(other);
+        public bool Equals(AppEventAutoscalingPropertiesPhase other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of event
+    /// </summary>
+    [EnumType]
+    public readonly struct AppEventType : IEquatable<AppEventType>
+    {
+        private readonly string _value;
+
+        private AppEventType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppEventType Unknown { get; } = new AppEventType("UNKNOWN");
+        public static AppEventType Deployment { get; } = new AppEventType("DEPLOYMENT");
+        public static AppEventType Autoscaling { get; } = new AppEventType("AUTOSCALING");
+
+        public static bool operator ==(AppEventType left, AppEventType right) => left.Equals(right);
+        public static bool operator !=(AppEventType left, AppEventType right) => !left.Equals(right);
+
+        public static explicit operator string(AppEventType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppEventType other && Equals(other);
+        public bool Equals(AppEventType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Supported compute component by DigitalOcean App Platform.
+    /// </summary>
+    [EnumType]
+    public readonly struct AppInstanceComponentType : IEquatable<AppInstanceComponentType>
+    {
+        private readonly string _value;
+
+        private AppInstanceComponentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppInstanceComponentType Service { get; } = new AppInstanceComponentType("SERVICE");
+        public static AppInstanceComponentType Worker { get; } = new AppInstanceComponentType("WORKER");
+        public static AppInstanceComponentType Job { get; } = new AppInstanceComponentType("JOB");
+
+        public static bool operator ==(AppInstanceComponentType left, AppInstanceComponentType right) => left.Equals(right);
+        public static bool operator !=(AppInstanceComponentType left, AppInstanceComponentType right) => !left.Equals(right);
+
+        public static explicit operator string(AppInstanceComponentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppInstanceComponentType other && Equals(other);
+        public bool Equals(AppInstanceComponentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The phase of the job invocation
+    /// </summary>
+    [EnumType]
+    public readonly struct AppJobInvocationPhase : IEquatable<AppJobInvocationPhase>
+    {
+        private readonly string _value;
+
+        private AppJobInvocationPhase(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppJobInvocationPhase Unknown { get; } = new AppJobInvocationPhase("UNKNOWN");
+        public static AppJobInvocationPhase Pending { get; } = new AppJobInvocationPhase("PENDING");
+        public static AppJobInvocationPhase Running { get; } = new AppJobInvocationPhase("RUNNING");
+        public static AppJobInvocationPhase Succeeded { get; } = new AppJobInvocationPhase("SUCCEEDED");
+        public static AppJobInvocationPhase Failed { get; } = new AppJobInvocationPhase("FAILED");
+        public static AppJobInvocationPhase Canceled { get; } = new AppJobInvocationPhase("CANCELED");
+        public static AppJobInvocationPhase Skipped { get; } = new AppJobInvocationPhase("SKIPPED");
+
+        public static bool operator ==(AppJobInvocationPhase left, AppJobInvocationPhase right) => left.Equals(right);
+        public static bool operator !=(AppJobInvocationPhase left, AppJobInvocationPhase right) => !left.Equals(right);
+
+        public static explicit operator string(AppJobInvocationPhase value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppJobInvocationPhase other && Equals(other);
+        public bool Equals(AppJobInvocationPhase other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of trigger that initiated the job invocation.
+    /// </summary>
+    [EnumType]
+    public readonly struct AppJobInvocationTriggerPropertiesType : IEquatable<AppJobInvocationTriggerPropertiesType>
+    {
+        private readonly string _value;
+
+        private AppJobInvocationTriggerPropertiesType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppJobInvocationTriggerPropertiesType Manual { get; } = new AppJobInvocationTriggerPropertiesType("MANUAL");
+        public static AppJobInvocationTriggerPropertiesType Schedule { get; } = new AppJobInvocationTriggerPropertiesType("SCHEDULE");
+        public static AppJobInvocationTriggerPropertiesType Unknown { get; } = new AppJobInvocationTriggerPropertiesType("UNKNOWN");
+
+        public static bool operator ==(AppJobInvocationTriggerPropertiesType left, AppJobInvocationTriggerPropertiesType right) => left.Equals(right);
+        public static bool operator !=(AppJobInvocationTriggerPropertiesType left, AppJobInvocationTriggerPropertiesType right) => !left.Equals(right);
+
+        public static explicit operator string(AppJobInvocationTriggerPropertiesType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppJobInvocationTriggerPropertiesType other && Equals(other);
+        public bool Equals(AppJobInvocationTriggerPropertiesType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -395,6 +632,40 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
     }
 
     /// <summary>
+    /// The protocol which the service uses to serve traffic on the http_port.
+    /// 
+    /// - `HTTP`: The app is serving the HTTP protocol. Default.
+    /// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
+    /// </summary>
+    [EnumType]
+    public readonly struct AppServiceSpecPropertiesProtocol : IEquatable<AppServiceSpecPropertiesProtocol>
+    {
+        private readonly string _value;
+
+        private AppServiceSpecPropertiesProtocol(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppServiceSpecPropertiesProtocol Http { get; } = new AppServiceSpecPropertiesProtocol("HTTP");
+        public static AppServiceSpecPropertiesProtocol Http2 { get; } = new AppServiceSpecPropertiesProtocol("HTTP2");
+
+        public static bool operator ==(AppServiceSpecPropertiesProtocol left, AppServiceSpecPropertiesProtocol right) => left.Equals(right);
+        public static bool operator !=(AppServiceSpecPropertiesProtocol left, AppServiceSpecPropertiesProtocol right) => !left.Equals(right);
+
+        public static explicit operator string(AppServiceSpecPropertiesProtocol value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppServiceSpecPropertiesProtocol other && Equals(other);
+        public bool Equals(AppServiceSpecPropertiesProtocol other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The slug form of the geographical origin of the app. Default: `nearest available`
     /// </summary>
     [EnumType]
@@ -407,14 +678,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static AppSpecRegion Ams { get; } = new AppSpecRegion("ams");
+        public static AppSpecRegion Atl { get; } = new AppSpecRegion("atl");
         public static AppSpecRegion Nyc { get; } = new AppSpecRegion("nyc");
-        public static AppSpecRegion Fra { get; } = new AppSpecRegion("fra");
         public static AppSpecRegion Sfo { get; } = new AppSpecRegion("sfo");
-        public static AppSpecRegion Sgp { get; } = new AppSpecRegion("sgp");
-        public static AppSpecRegion Blr { get; } = new AppSpecRegion("blr");
         public static AppSpecRegion Tor { get; } = new AppSpecRegion("tor");
+        public static AppSpecRegion Ams { get; } = new AppSpecRegion("ams");
+        public static AppSpecRegion Fra { get; } = new AppSpecRegion("fra");
         public static AppSpecRegion Lon { get; } = new AppSpecRegion("lon");
+        public static AppSpecRegion Blr { get; } = new AppSpecRegion("blr");
+        public static AppSpecRegion Sgp { get; } = new AppSpecRegion("sgp");
         public static AppSpecRegion Syd { get; } = new AppSpecRegion("syd");
 
         public static bool operator ==(AppSpecRegion left, AppSpecRegion right) => left.Equals(right);
@@ -492,6 +764,36 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is AppVariableDefinitionType other && Equals(other);
         public bool Equals(AppVariableDefinitionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct AppsDedicatedEgressIpStatus : IEquatable<AppsDedicatedEgressIpStatus>
+    {
+        private readonly string _value;
+
+        private AppsDedicatedEgressIpStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppsDedicatedEgressIpStatus Unknown { get; } = new AppsDedicatedEgressIpStatus("UNKNOWN");
+        public static AppsDedicatedEgressIpStatus Assigning { get; } = new AppsDedicatedEgressIpStatus("ASSIGNING");
+        public static AppsDedicatedEgressIpStatus Assigned { get; } = new AppsDedicatedEgressIpStatus("ASSIGNED");
+        public static AppsDedicatedEgressIpStatus Removed { get; } = new AppsDedicatedEgressIpStatus("REMOVED");
+
+        public static bool operator ==(AppsDedicatedEgressIpStatus left, AppsDedicatedEgressIpStatus right) => left.Equals(right);
+        public static bool operator !=(AppsDedicatedEgressIpStatus left, AppsDedicatedEgressIpStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AppsDedicatedEgressIpStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppsDedicatedEgressIpStatus other && Equals(other);
+        public bool Equals(AppsDedicatedEgressIpStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -599,6 +901,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
     /// <summary>
     /// - DOCKER_HUB: The DockerHub container registry type.
     /// - DOCR: The DigitalOcean container registry type.
+    /// - GHCR: The Github container registry type.
     /// </summary>
     [EnumType]
     public readonly struct AppsImageSourceSpecRegistryType : IEquatable<AppsImageSourceSpecRegistryType>
@@ -612,6 +915,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
 
         public static AppsImageSourceSpecRegistryType DockerHub { get; } = new AppsImageSourceSpecRegistryType("DOCKER_HUB");
         public static AppsImageSourceSpecRegistryType Docr { get; } = new AppsImageSourceSpecRegistryType("DOCR");
+        public static AppsImageSourceSpecRegistryType Ghcr { get; } = new AppsImageSourceSpecRegistryType("GHCR");
 
         public static bool operator ==(AppsImageSourceSpecRegistryType left, AppsImageSourceSpecRegistryType right) => left.Equals(right);
         public static bool operator !=(AppsImageSourceSpecRegistryType left, AppsImageSourceSpecRegistryType right) => !left.Equals(right);
@@ -657,6 +961,105 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// Deprecated size slugs for legacy plans. We strongly encourage customers
+    /// to use the new plans when creating or upgrading apps.
+    /// </summary>
+    [EnumType]
+    public readonly struct AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug : IEquatable<AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug>
+    {
+        private readonly string _value;
+
+        private AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug BasicXxs { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("basic-xxs");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug BasicXs { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("basic-xs");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug BasicS { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("basic-s");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug BasicM { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("basic-m");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug ProfessionalXs { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("professional-xs");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug ProfessionalS { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("professional-s");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug ProfessionalM { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("professional-m");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug Professional1l { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("professional-1l");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug ProfessionalL { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("professional-l");
+        public static AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug ProfessionalXl { get; } = new AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug("professional-xl");
+
+        public static bool operator ==(AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug left, AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug right) => left.Equals(right);
+        public static bool operator !=(AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug left, AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug right) => !left.Equals(right);
+
+        public static explicit operator string(AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug other && Equals(other);
+        public bool Equals(AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetAppsEventLogQueryParamsType : IEquatable<GetAppsEventLogQueryParamsType>
+    {
+        private readonly string _value;
+
+        private GetAppsEventLogQueryParamsType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetAppsEventLogQueryParamsType Unspecified { get; } = new GetAppsEventLogQueryParamsType("UNSPECIFIED");
+        public static GetAppsEventLogQueryParamsType Build { get; } = new GetAppsEventLogQueryParamsType("BUILD");
+        public static GetAppsEventLogQueryParamsType Deploy { get; } = new GetAppsEventLogQueryParamsType("DEPLOY");
+        public static GetAppsEventLogQueryParamsType Run { get; } = new GetAppsEventLogQueryParamsType("RUN");
+        public static GetAppsEventLogQueryParamsType RunRestarted { get; } = new GetAppsEventLogQueryParamsType("RUN_RESTARTED");
+        public static GetAppsEventLogQueryParamsType AutoscaleEvent { get; } = new GetAppsEventLogQueryParamsType("AUTOSCALE_EVENT");
+
+        public static bool operator ==(GetAppsEventLogQueryParamsType left, GetAppsEventLogQueryParamsType right) => left.Equals(right);
+        public static bool operator !=(GetAppsEventLogQueryParamsType left, GetAppsEventLogQueryParamsType right) => !left.Equals(right);
+
+        public static explicit operator string(GetAppsEventLogQueryParamsType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetAppsEventLogQueryParamsType other && Equals(other);
+        public bool Equals(GetAppsEventLogQueryParamsType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GetAppsJobInvocationLogQueryParamsType : IEquatable<GetAppsJobInvocationLogQueryParamsType>
+    {
+        private readonly string _value;
+
+        private GetAppsJobInvocationLogQueryParamsType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GetAppsJobInvocationLogQueryParamsType JobInvocation { get; } = new GetAppsJobInvocationLogQueryParamsType("JOB_INVOCATION");
+
+        public static bool operator ==(GetAppsJobInvocationLogQueryParamsType left, GetAppsJobInvocationLogQueryParamsType right) => left.Equals(right);
+        public static bool operator !=(GetAppsJobInvocationLogQueryParamsType left, GetAppsJobInvocationLogQueryParamsType right) => !left.Equals(right);
+
+        public static explicit operator string(GetAppsJobInvocationLogQueryParamsType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GetAppsJobInvocationLogQueryParamsType other && Equals(other);
+        public bool Equals(GetAppsJobInvocationLogQueryParamsType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct GetAppsLogQueryParamsType : IEquatable<GetAppsLogQueryParamsType>
     {
@@ -671,6 +1074,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public static GetAppsLogQueryParamsType Build { get; } = new GetAppsLogQueryParamsType("BUILD");
         public static GetAppsLogQueryParamsType Deploy { get; } = new GetAppsLogQueryParamsType("DEPLOY");
         public static GetAppsLogQueryParamsType Run { get; } = new GetAppsLogQueryParamsType("RUN");
+        public static GetAppsLogQueryParamsType RunRestarted { get; } = new GetAppsLogQueryParamsType("RUN_RESTARTED");
+        public static GetAppsLogQueryParamsType AutoscaleEvent { get; } = new GetAppsLogQueryParamsType("AUTOSCALE_EVENT");
 
         public static bool operator ==(GetAppsLogQueryParamsType left, GetAppsLogQueryParamsType right) => left.Equals(right);
         public static bool operator !=(GetAppsLogQueryParamsType left, GetAppsLogQueryParamsType right) => !left.Equals(right);
@@ -701,6 +1106,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public static GetAppsLogsActiveDeploymentAggregateQueryParamsType Build { get; } = new GetAppsLogsActiveDeploymentAggregateQueryParamsType("BUILD");
         public static GetAppsLogsActiveDeploymentAggregateQueryParamsType Deploy { get; } = new GetAppsLogsActiveDeploymentAggregateQueryParamsType("DEPLOY");
         public static GetAppsLogsActiveDeploymentAggregateQueryParamsType Run { get; } = new GetAppsLogsActiveDeploymentAggregateQueryParamsType("RUN");
+        public static GetAppsLogsActiveDeploymentAggregateQueryParamsType RunRestarted { get; } = new GetAppsLogsActiveDeploymentAggregateQueryParamsType("RUN_RESTARTED");
+        public static GetAppsLogsActiveDeploymentAggregateQueryParamsType AutoscaleEvent { get; } = new GetAppsLogsActiveDeploymentAggregateQueryParamsType("AUTOSCALE_EVENT");
 
         public static bool operator ==(GetAppsLogsActiveDeploymentAggregateQueryParamsType left, GetAppsLogsActiveDeploymentAggregateQueryParamsType right) => left.Equals(right);
         public static bool operator !=(GetAppsLogsActiveDeploymentAggregateQueryParamsType left, GetAppsLogsActiveDeploymentAggregateQueryParamsType right) => !left.Equals(right);
@@ -731,6 +1138,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public static GetAppsLogsActiveDeploymentQueryParamsType Build { get; } = new GetAppsLogsActiveDeploymentQueryParamsType("BUILD");
         public static GetAppsLogsActiveDeploymentQueryParamsType Deploy { get; } = new GetAppsLogsActiveDeploymentQueryParamsType("DEPLOY");
         public static GetAppsLogsActiveDeploymentQueryParamsType Run { get; } = new GetAppsLogsActiveDeploymentQueryParamsType("RUN");
+        public static GetAppsLogsActiveDeploymentQueryParamsType RunRestarted { get; } = new GetAppsLogsActiveDeploymentQueryParamsType("RUN_RESTARTED");
+        public static GetAppsLogsActiveDeploymentQueryParamsType AutoscaleEvent { get; } = new GetAppsLogsActiveDeploymentQueryParamsType("AUTOSCALE_EVENT");
 
         public static bool operator ==(GetAppsLogsActiveDeploymentQueryParamsType left, GetAppsLogsActiveDeploymentQueryParamsType right) => left.Equals(right);
         public static bool operator !=(GetAppsLogsActiveDeploymentQueryParamsType left, GetAppsLogsActiveDeploymentQueryParamsType right) => !left.Equals(right);
@@ -761,6 +1170,8 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         public static GetAppsLogsAggregateQueryParamsType Build { get; } = new GetAppsLogsAggregateQueryParamsType("BUILD");
         public static GetAppsLogsAggregateQueryParamsType Deploy { get; } = new GetAppsLogsAggregateQueryParamsType("DEPLOY");
         public static GetAppsLogsAggregateQueryParamsType Run { get; } = new GetAppsLogsAggregateQueryParamsType("RUN");
+        public static GetAppsLogsAggregateQueryParamsType RunRestarted { get; } = new GetAppsLogsAggregateQueryParamsType("RUN_RESTARTED");
+        public static GetAppsLogsAggregateQueryParamsType AutoscaleEvent { get; } = new GetAppsLogsAggregateQueryParamsType("AUTOSCALE_EVENT");
 
         public static bool operator ==(GetAppsLogsAggregateQueryParamsType left, GetAppsLogsAggregateQueryParamsType right) => left.Equals(right);
         public static bool operator !=(GetAppsLogsAggregateQueryParamsType left, GetAppsLogsAggregateQueryParamsType right) => !left.Equals(right);
@@ -770,6 +1181,136 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is GetAppsLogsAggregateQueryParamsType other && Equals(other);
         public bool Equals(GetAppsLogsAggregateQueryParamsType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ListAppsDeploymentsQueryParamsDeploymentTypesItem : IEquatable<ListAppsDeploymentsQueryParamsDeploymentTypesItem>
+    {
+        private readonly string _value;
+
+        private ListAppsDeploymentsQueryParamsDeploymentTypesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem Manual { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("MANUAL");
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem DeployOnPush { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("DEPLOY_ON_PUSH");
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem Maintenance { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("MAINTENANCE");
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem ManualRollback { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("MANUAL_ROLLBACK");
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem AutoRollback { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("AUTO_ROLLBACK");
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem UpdateDatabaseTrustedSources { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("UPDATE_DATABASE_TRUSTED_SOURCES");
+        public static ListAppsDeploymentsQueryParamsDeploymentTypesItem Autoscaled { get; } = new ListAppsDeploymentsQueryParamsDeploymentTypesItem("AUTOSCALED");
+
+        public static bool operator ==(ListAppsDeploymentsQueryParamsDeploymentTypesItem left, ListAppsDeploymentsQueryParamsDeploymentTypesItem right) => left.Equals(right);
+        public static bool operator !=(ListAppsDeploymentsQueryParamsDeploymentTypesItem left, ListAppsDeploymentsQueryParamsDeploymentTypesItem right) => !left.Equals(right);
+
+        public static explicit operator string(ListAppsDeploymentsQueryParamsDeploymentTypesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ListAppsDeploymentsQueryParamsDeploymentTypesItem other && Equals(other);
+        public bool Equals(ListAppsDeploymentsQueryParamsDeploymentTypesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ListAppsEventsQueryParamsEventTypesItem : IEquatable<ListAppsEventsQueryParamsEventTypesItem>
+    {
+        private readonly string _value;
+
+        private ListAppsEventsQueryParamsEventTypesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ListAppsEventsQueryParamsEventTypesItem Unknown { get; } = new ListAppsEventsQueryParamsEventTypesItem("UNKNOWN");
+        public static ListAppsEventsQueryParamsEventTypesItem Deployment { get; } = new ListAppsEventsQueryParamsEventTypesItem("DEPLOYMENT");
+        public static ListAppsEventsQueryParamsEventTypesItem Autoscaling { get; } = new ListAppsEventsQueryParamsEventTypesItem("AUTOSCALING");
+
+        public static bool operator ==(ListAppsEventsQueryParamsEventTypesItem left, ListAppsEventsQueryParamsEventTypesItem right) => left.Equals(right);
+        public static bool operator !=(ListAppsEventsQueryParamsEventTypesItem left, ListAppsEventsQueryParamsEventTypesItem right) => !left.Equals(right);
+
+        public static explicit operator string(ListAppsEventsQueryParamsEventTypesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ListAppsEventsQueryParamsEventTypesItem other && Equals(other);
+        public bool Equals(ListAppsEventsQueryParamsEventTypesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The phase of the job invocation
+    /// </summary>
+    [EnumType]
+    public readonly struct Phase : IEquatable<Phase>
+    {
+        private readonly string _value;
+
+        private Phase(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static Phase Unknown { get; } = new Phase("UNKNOWN");
+        public static Phase Pending { get; } = new Phase("PENDING");
+        public static Phase Running { get; } = new Phase("RUNNING");
+        public static Phase Succeeded { get; } = new Phase("SUCCEEDED");
+        public static Phase Failed { get; } = new Phase("FAILED");
+        public static Phase Canceled { get; } = new Phase("CANCELED");
+        public static Phase Skipped { get; } = new Phase("SKIPPED");
+
+        public static bool operator ==(Phase left, Phase right) => left.Equals(right);
+        public static bool operator !=(Phase left, Phase right) => !left.Equals(right);
+
+        public static explicit operator string(Phase value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is Phase other && Equals(other);
+        public bool Equals(Phase other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of trigger that initiated the job invocation.
+    /// </summary>
+    [EnumType]
+    public readonly struct TriggerPropertiesType : IEquatable<TriggerPropertiesType>
+    {
+        private readonly string _value;
+
+        private TriggerPropertiesType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TriggerPropertiesType Manual { get; } = new TriggerPropertiesType("MANUAL");
+        public static TriggerPropertiesType Schedule { get; } = new TriggerPropertiesType("SCHEDULE");
+        public static TriggerPropertiesType Unknown { get; } = new TriggerPropertiesType("UNKNOWN");
+
+        public static bool operator ==(TriggerPropertiesType left, TriggerPropertiesType right) => left.Equals(right);
+        public static bool operator !=(TriggerPropertiesType left, TriggerPropertiesType right) => !left.Equals(right);
+
+        public static explicit operator string(TriggerPropertiesType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TriggerPropertiesType other && Equals(other);
+        public bool Equals(TriggerPropertiesType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

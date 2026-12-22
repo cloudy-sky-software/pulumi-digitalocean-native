@@ -16,6 +16,18 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
+    'AmdGpuDeviceMetricsExporterPluginArgs',
+    'AmdGpuDeviceMetricsExporterPluginArgsDict',
+    'AmdGpuDevicePluginArgs',
+    'AmdGpuDevicePluginArgsDict',
+    'AmdGpuDraDriverArgs',
+    'AmdGpuDraDriverArgsDict',
+    'ClusterAutoscalerConfigurationArgs',
+    'ClusterAutoscalerConfigurationArgsDict',
+    'ControlPlaneFirewallArgs',
+    'ControlPlaneFirewallArgsDict',
+    'CorednsAutoscalerArgs',
+    'CorednsAutoscalerArgsDict',
     'GetKubernetesAvailableUpgradeQueryParams',
     'GetKubernetesAvailableUpgradeQueryParamsDict',
     'GetKubernetesClusterLintResultQueryParams',
@@ -28,6 +40,10 @@ __all__ = [
     'GetKubernetesCredentialQueryParamsDict',
     'GetKubernetesNodePoolQueryParams',
     'GetKubernetesNodePoolQueryParamsDict',
+    'GetKubernetesStatusMessageQueryParams',
+    'GetKubernetesStatusMessageQueryParamsDict',
+    'InsightsOptIn2Args',
+    'InsightsOptIn2ArgsDict',
     'KubernetesClusterCreateQueryParamsArgs',
     'KubernetesClusterCreateQueryParamsArgsDict',
     'KubernetesClusterDeleteQueryParamsArgs',
@@ -56,6 +72,12 @@ __all__ = [
     'KubernetesRecycleNodePoolCreateQueryParamsArgsDict',
     'KubernetesRecycleNodePoolQueryParamsArgs',
     'KubernetesRecycleNodePoolQueryParamsArgsDict',
+    'KubernetesRegistrieCreateQueryParamsArgs',
+    'KubernetesRegistrieCreateQueryParamsArgsDict',
+    'KubernetesRegistrieDeleteQueryParamsArgs',
+    'KubernetesRegistrieDeleteQueryParamsArgsDict',
+    'KubernetesRegistrieQueryParamsArgs',
+    'KubernetesRegistrieQueryParamsArgsDict',
     'KubernetesRegistryCreateQueryParamsArgs',
     'KubernetesRegistryCreateQueryParamsArgsDict',
     'KubernetesRegistryDeleteQueryParamsArgs',
@@ -80,11 +102,316 @@ __all__ = [
     'ListKubernetesOptionsQueryParamsDict',
     'MaintenancePolicyArgs',
     'MaintenancePolicyArgsDict',
+    'NfsCsiPluginArgs',
+    'NfsCsiPluginArgsDict',
     'NodeArgs',
     'NodeArgsDict',
     'NodeStatusPropertiesArgs',
     'NodeStatusPropertiesArgsDict',
+    'NvidiaGpuDevicePluginArgs',
+    'NvidiaGpuDevicePluginArgsDict',
+    'NvidiaGpuDraDriverArgs',
+    'NvidiaGpuDraDriverArgsDict',
+    'P2pOciRegistryPluginArgs',
+    'P2pOciRegistryPluginArgsDict',
+    'RdmaSharedDevPluginArgs',
+    'RdmaSharedDevPluginArgsDict',
+    'RoutingAgentArgs',
+    'RoutingAgentArgsDict',
+    'SsoArgs',
+    'SsoArgsDict',
 ]
+
+class AmdGpuDeviceMetricsExporterPluginArgsDict(TypedDict):
+    """
+    An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the AMD Device Metrics Exporter is enabled.
+    """
+
+@pulumi.input_type
+class AmdGpuDeviceMetricsExporterPluginArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the AMD Device Metrics Exporter is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the AMD Device Metrics Exporter is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class AmdGpuDevicePluginArgsDict(TypedDict):
+    """
+    An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the AMD GPU Device Plugin is enabled.
+    """
+
+@pulumi.input_type
+class AmdGpuDevicePluginArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an AMD GPU node pool.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the AMD GPU Device Plugin is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the AMD GPU Device Plugin is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class AmdGpuDraDriverArgsDict(TypedDict):
+    """
+    An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the AMD GPU DRA Driver is enabled.
+    """
+
+@pulumi.input_type
+class AmdGpuDraDriverArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `amd_gpu_device_plugin`.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the AMD GPU DRA Driver is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the AMD GPU DRA Driver is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class ClusterAutoscalerConfigurationArgsDict(TypedDict):
+    """
+    An object specifying custom cluster autoscaler configuration.
+    """
+    expanders: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ClusterAutoscalerConfigurationExpandersItem']]]]]
+    """
+    Customizes expanders used by cluster-autoscaler.
+    The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+    until either a single node type is left, or the list of expanders is exhausted.
+    If this flag is unset, autoscaler will use its default expander `random`.
+    Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+
+    Available expanders:
+    - `random`: Randomly selects a node group to scale.
+    - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+    - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+    """
+    scale_down_unneeded_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Used to customize how long a node is unneeded before being scaled down.
+    """
+    scale_down_utilization_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+    """
+
+@pulumi.input_type
+class ClusterAutoscalerConfigurationArgs:
+    def __init__(__self__, *,
+                 expanders: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterAutoscalerConfigurationExpandersItem']]]] = None,
+                 scale_down_unneeded_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 scale_down_utilization_threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        An object specifying custom cluster autoscaler configuration.
+
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterAutoscalerConfigurationExpandersItem']]] expanders: Customizes expanders used by cluster-autoscaler.
+               The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+               until either a single node type is left, or the list of expanders is exhausted.
+               If this flag is unset, autoscaler will use its default expander `random`.
+               Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+               
+               Available expanders:
+               - `random`: Randomly selects a node group to scale.
+               - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+               - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+        :param pulumi.Input[_builtins.str] scale_down_unneeded_time: Used to customize how long a node is unneeded before being scaled down.
+        :param pulumi.Input[_builtins.float] scale_down_utilization_threshold: Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+        """
+        if expanders is not None:
+            pulumi.set(__self__, "expanders", expanders)
+        if scale_down_unneeded_time is not None:
+            pulumi.set(__self__, "scale_down_unneeded_time", scale_down_unneeded_time)
+        if scale_down_utilization_threshold is not None:
+            pulumi.set(__self__, "scale_down_utilization_threshold", scale_down_utilization_threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def expanders(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterAutoscalerConfigurationExpandersItem']]]]:
+        """
+        Customizes expanders used by cluster-autoscaler.
+        The autoscaler will apply each expander from the provided list to narrow down the selection of node types created to scale up,
+        until either a single node type is left, or the list of expanders is exhausted.
+        If this flag is unset, autoscaler will use its default expander `random`.
+        Passing an empty list (_not_ `null`) will unset any previous expander customizations.
+
+        Available expanders:
+        - `random`: Randomly selects a node group to scale.
+        - `priority`: Selects the node group with the highest priority as per [user-provided configuration](https://docs.digitalocean.com/products/kubernetes/how-to/autoscale/#configuring-priority-expander)
+        - `least_waste`: Selects the node group that will result in the least amount of idle resources.
+        """
+        return pulumi.get(self, "expanders")
+
+    @expanders.setter
+    def expanders(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterAutoscalerConfigurationExpandersItem']]]]):
+        pulumi.set(self, "expanders", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scaleDownUnneededTime")
+    def scale_down_unneeded_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Used to customize how long a node is unneeded before being scaled down.
+        """
+        return pulumi.get(self, "scale_down_unneeded_time")
+
+    @scale_down_unneeded_time.setter
+    def scale_down_unneeded_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scale_down_unneeded_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scaleDownUtilizationThreshold")
+    def scale_down_utilization_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
+        """
+        return pulumi.get(self, "scale_down_utilization_threshold")
+
+    @scale_down_utilization_threshold.setter
+    def scale_down_utilization_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "scale_down_utilization_threshold", value)
+
+
+class ControlPlaneFirewallArgsDict(TypedDict):
+    """
+    An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+    """
+    allowed_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the control plane firewall is enabled.
+    """
+
+@pulumi.input_type
+class ControlPlaneFirewallArgs:
+    def __init__(__self__, *,
+                 allowed_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early availability (invite only).
+
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_addresses: An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the control plane firewall is enabled.
+        """
+        if allowed_addresses is not None:
+            pulumi.set(__self__, "allowed_addresses", allowed_addresses)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedAddresses")
+    def allowed_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
+        """
+        return pulumi.get(self, "allowed_addresses")
+
+    @allowed_addresses.setter
+    def allowed_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_addresses", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the control plane firewall is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class CorednsAutoscalerArgsDict(TypedDict):
+    """
+    An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+    """
+
+@pulumi.input_type
+class CorednsAutoscalerArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
 
 class GetKubernetesAvailableUpgradeQueryParamsDict(TypedDict):
     """
@@ -332,6 +659,94 @@ class GetKubernetesNodePoolQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
+class GetKubernetesStatusMessageQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    since: NotRequired[_builtins.str]
+    """
+    A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+    """
+
+@pulumi.input_type
+class GetKubernetesStatusMessageQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 since: Optional[_builtins.str] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str since: A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if since is not None:
+            pulumi.set(__self__, "since", since)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def since(self) -> Optional[_builtins.str]:
+        """
+        A timestamp used to return status messages emitted since the specified time. The timestamp should be in ISO8601 format.
+        """
+        return pulumi.get(self, "since")
+
+    @since.setter
+    def since(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "since", value)
+
+
+class InsightsOptIn2ArgsDict(TypedDict):
+    """
+    An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+    """
+    logs: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+    """
+
+@pulumi.input_type
+class InsightsOptIn2Args:
+    def __init__(__self__, *,
+                 logs: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the Kubernetes cluster. This is only accepted when creating a cluster and is not returned in responses. If the object is omitted, or if `logs` is not set, no opt-in is recorded for the cluster.
+
+        :param pulumi.Input[_builtins.bool] logs: A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+        """
+        if logs is not None:
+            pulumi.set(__self__, "logs", logs)
+
+    @_builtins.property
+    @pulumi.getter
+    def logs(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating whether the cluster's logs are sent to Insights. Setting this to `false` records an explicit opt-out. When omitted, no choice is recorded.
+        """
+        return pulumi.get(self, "logs")
+
+    @logs.setter
+    def logs(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "logs", value)
+
+
 class KubernetesClusterCreateQueryParamsArgsDict(TypedDict):
     """
     Query params for the API request.
@@ -571,6 +986,10 @@ class KubernetesNodePoolArgsDict(TypedDict):
     """
     The number of Droplet instances in the node pool.
     """
+    gpu_partition_mode: NotRequired[pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']]]
+    """
+    The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+    """
     id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A unique ID that can be used to identify and reference a specific node pool.
@@ -599,9 +1018,13 @@ class KubernetesNodePoolArgsDict(TypedDict):
     """
     The slug identifier for the type of Droplet used as workers in the node pool.
     """
+    spot_reclaimed_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+    """
     tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+    An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
     """
     taints: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolTaintArgsDict']]]]]
     """
@@ -613,6 +1036,7 @@ class KubernetesNodePoolArgs:
     def __init__(__self__, *,
                  auto_scale: pulumi.Input[Optional[_builtins.bool]] = None,
                  count: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu_partition_mode: pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']] = None,
                  id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: Optional[Any] = None,
                  max_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -620,11 +1044,13 @@ class KubernetesNodePoolArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['NodeArgs']]]] = None,
                  size: pulumi.Input[Optional[_builtins.str]] = None,
+                 spot_reclaimed_at: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  taints: pulumi.Input[Optional[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.bool] auto_scale: A boolean value indicating whether auto-scaling is enabled for this node pool.
         :param pulumi.Input[_builtins.int] count: The number of Droplet instances in the node pool.
+        :param pulumi.Input['KubernetesNodePoolGpuPartitionGpuPartitionMode'] gpu_partition_mode: The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
         :param pulumi.Input[_builtins.str] id: A unique ID that can be used to identify and reference a specific node pool.
         :param Any labels: An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
         :param pulumi.Input[_builtins.int] max_nodes: The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
@@ -632,13 +1058,16 @@ class KubernetesNodePoolArgs:
         :param pulumi.Input[_builtins.str] name: A human-readable name for the node pool.
         :param pulumi.Input[Sequence[pulumi.Input['NodeArgs']]] nodes: An object specifying the details of a specific worker node in a node pool.
         :param pulumi.Input[_builtins.str] size: The slug identifier for the type of Droplet used as workers in the node pool.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        :param pulumi.Input[_builtins.str] spot_reclaimed_at: A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
         :param pulumi.Input[Sequence[pulumi.Input['KubernetesNodePoolTaintArgs']]] taints: An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
         """
         if auto_scale is not None:
             pulumi.set(__self__, "auto_scale", auto_scale)
         if count is not None:
             pulumi.set(__self__, "count", count)
+        if gpu_partition_mode is not None:
+            pulumi.set(__self__, "gpu_partition_mode", gpu_partition_mode)
         if id is not None:
             pulumi.set(__self__, "id", id)
         if labels is not None:
@@ -653,6 +1082,8 @@ class KubernetesNodePoolArgs:
             pulumi.set(__self__, "nodes", nodes)
         if size is not None:
             pulumi.set(__self__, "size", size)
+        if spot_reclaimed_at is not None:
+            pulumi.set(__self__, "spot_reclaimed_at", spot_reclaimed_at)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if taints is not None:
@@ -681,6 +1112,18 @@ class KubernetesNodePoolArgs:
     @count.setter
     def count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuPartitionMode")
+    def gpu_partition_mode(self) -> pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']]:
+        """
+        The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        """
+        return pulumi.get(self, "gpu_partition_mode")
+
+    @gpu_partition_mode.setter
+    def gpu_partition_mode(self, value: pulumi.Input[Optional['KubernetesNodePoolGpuPartitionGpuPartitionMode']]):
+        pulumi.set(self, "gpu_partition_mode", value)
 
     @_builtins.property
     @pulumi.getter
@@ -767,10 +1210,22 @@ class KubernetesNodePoolArgs:
         pulumi.set(self, "size", value)
 
     @_builtins.property
+    @pulumi.getter(name="spotReclaimedAt")
+    def spot_reclaimed_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        """
+        return pulumi.get(self, "spot_reclaimed_at")
+
+    @spot_reclaimed_at.setter
+    def spot_reclaimed_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "spot_reclaimed_at", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. <br><br>Requires `tag:read` scope.
         """
         return pulumi.get(self, "tags")
 
@@ -1156,6 +1611,128 @@ class KubernetesRecycleNodePoolQueryParamsArgs:
     @create.setter
     def create(self, value: pulumi.Input[Optional['KubernetesRecycleNodePoolCreateQueryParamsArgs']]):
         pulumi.set(self, "create", value)
+
+
+class KubernetesRegistrieCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class KubernetesRegistrieCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class KubernetesRegistrieDeleteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class KubernetesRegistrieDeleteQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class KubernetesRegistrieQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['KubernetesRegistrieCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['KubernetesRegistrieDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+
+@pulumi.input_type
+class KubernetesRegistrieQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['KubernetesRegistrieCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['KubernetesRegistrieDeleteQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['KubernetesRegistrieCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['KubernetesRegistrieDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['KubernetesRegistrieCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['KubernetesRegistrieCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['KubernetesRegistrieDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['KubernetesRegistrieDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
 
 
 class KubernetesRegistryCreateQueryParamsArgsDict(TypedDict):
@@ -1670,6 +2247,40 @@ class MaintenancePolicyArgs:
         pulumi.set(self, "start_time", value)
 
 
+class NfsCsiPluginArgsDict(TypedDict):
+    """
+    An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the NFS CSI plugin is enabled.
+    """
+
+@pulumi.input_type
+class NfsCsiPluginArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the NFS CSI plugin is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the NFS CSI plugin is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
 class NodeArgsDict(TypedDict):
     created_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1831,5 +2442,285 @@ class NodeStatusPropertiesArgs:
     @state.setter
     def state(self, value: pulumi.Input[Optional['NodeStatusPropertiesState']]):
         pulumi.set(self, "state", value)
+
+
+class NvidiaGpuDevicePluginArgsDict(TypedDict):
+    """
+    An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the Nvidia GPU Device Plugin is enabled.
+    """
+
+@pulumi.input_type
+class NvidiaGpuDevicePluginArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by default for clusters with an Nvidia GPU node pool.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the Nvidia GPU Device Plugin is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the Nvidia GPU Device Plugin is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class NvidiaGpuDraDriverArgsDict(TypedDict):
+    """
+    An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the NVIDIA GPU DRA Driver is enabled.
+    """
+
+@pulumi.input_type
+class NvidiaGpuDraDriverArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive with `nvidia_gpu_device_plugin`.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the NVIDIA GPU DRA Driver is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the NVIDIA GPU DRA Driver is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class P2pOciRegistryPluginArgsDict(TypedDict):
+    """
+    An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the Peer-to-peer OCI registry component is enabled.
+    """
+
+@pulumi.input_type
+class P2pOciRegistryPluginArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the Peer-to-peer OCI registry component is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the Peer-to-peer OCI registry component is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class RdmaSharedDevPluginArgsDict(TypedDict):
+    """
+    An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the RDMA shared device plugin is enabled.
+    """
+
+@pulumi.input_type
+class RdmaSharedDevPluginArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the RDMA shared device plugin is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the RDMA shared device plugin is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class RoutingAgentArgsDict(TypedDict):
+    """
+    An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether the routing-agent component is enabled.
+    """
+
+@pulumi.input_type
+class RoutingAgentArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether the routing-agent component is enabled.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether the routing-agent component is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class SsoArgsDict(TypedDict):
+    """
+    An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+    """
+    client_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The OIDC client ID registered with the identity provider. Required when
+    `enabled` is `true`.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether SSO authentication is enabled for the cluster.
+    """
+    issuer_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The OIDC issuer URL for the identity provider. Required when `enabled` is
+    `true`.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Indicates whether any non-SSO forms of authentication are disallowed.
+    Can only be set to `true` when `enabled` is
+    `true`.
+    """
+
+@pulumi.input_type
+class SsoArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 issuer_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
+
+        :param pulumi.Input[_builtins.str] client_id: The OIDC client ID registered with the identity provider. Required when
+               `enabled` is `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether SSO authentication is enabled for the cluster.
+        :param pulumi.Input[_builtins.str] issuer_url: The OIDC issuer URL for the identity provider. Required when `enabled` is
+               `true`.
+        :param pulumi.Input[_builtins.bool] required: Indicates whether any non-SSO forms of authentication are disallowed.
+               Can only be set to `true` when `enabled` is
+               `true`.
+        """
+        if client_id is not None:
+            pulumi.set(__self__, "client_id", client_id)
+        if enabled is None:
+            enabled = False
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if issuer_url is not None:
+            pulumi.set(__self__, "issuer_url", issuer_url)
+        if required is None:
+            required = False
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OIDC client ID registered with the identity provider. Required when
+        `enabled` is `true`.
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether SSO authentication is enabled for the cluster.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="issuerUrl")
+    def issuer_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OIDC issuer URL for the identity provider. Required when `enabled` is
+        `true`.
+        """
+        return pulumi.get(self, "issuer_url")
+
+    @issuer_url.setter
+    def issuer_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "issuer_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether any non-SSO forms of authentication are disallowed.
+        Can only be set to `true` when `enabled` is
+        `true`.
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
 
 

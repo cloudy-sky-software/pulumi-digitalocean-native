@@ -13,6 +13,50 @@ export const ActionStatus = {
  */
 export type ActionStatus = (typeof ActionStatus)[keyof typeof ActionStatus];
 
+export const AutoscalePoolDropletTemplateRegion = {
+    Nyc1: "nyc1",
+    Nyc2: "nyc2",
+    Nyc3: "nyc3",
+    Ams2: "ams2",
+    Ams3: "ams3",
+    Sfo1: "sfo1",
+    Sfo2: "sfo2",
+    Sfo3: "sfo3",
+    Sgp1: "sgp1",
+    Lon1: "lon1",
+    Fra1: "fra1",
+    Tor1: "tor1",
+    Blr1: "blr1",
+    Syd1: "syd1",
+} as const;
+
+/**
+ * The datacenter in which all of the Droplets will be created.
+ */
+export type AutoscalePoolDropletTemplateRegion = (typeof AutoscalePoolDropletTemplateRegion)[keyof typeof AutoscalePoolDropletTemplateRegion];
+
+export const AutoscalePoolStatus = {
+    Active: "active",
+    Deleting: "deleting",
+    Error: "error",
+} as const;
+
+/**
+ * The current status of the autoscale pool.
+ */
+export type AutoscalePoolStatus = (typeof AutoscalePoolStatus)[keyof typeof AutoscalePoolStatus];
+
+export const DiskInfoType = {
+    Local: "local",
+    Boot: "boot",
+    Scratch: "scratch",
+} as const;
+
+/**
+ * The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+ */
+export type DiskInfoType = (typeof DiskInfoType)[keyof typeof DiskInfoType];
+
 export const DropletActionType = {
     EnableBackups: "enable_backups",
     DisableBackups: "disable_backups",
@@ -35,6 +79,45 @@ export const DropletActionType = {
  * The type of action to initiate for the Droplet.
  */
 export type DropletActionType = (typeof DropletActionType)[keyof typeof DropletActionType];
+
+export const DropletBackupPolicyHour = {
+    Zero: 0,
+    Four: 4,
+    Eight: 8,
+    DropletBackupPolicyHour_12: 12,
+    DropletBackupPolicyHour_16: 16,
+    DropletBackupPolicyHour_20: 20,
+} as const;
+
+/**
+ * The hour of the day that the backup window will start.
+ */
+export type DropletBackupPolicyHour = (typeof DropletBackupPolicyHour)[keyof typeof DropletBackupPolicyHour];
+
+export const DropletBackupPolicyPlan = {
+    Daily: "daily",
+    Weekly: "weekly",
+} as const;
+
+/**
+ * The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+ */
+export type DropletBackupPolicyPlan = (typeof DropletBackupPolicyPlan)[keyof typeof DropletBackupPolicyPlan];
+
+export const DropletBackupPolicyWeekday = {
+    Sun: "SUN",
+    Mon: "MON",
+    Tue: "TUE",
+    Wed: "WED",
+    Thu: "THU",
+    Fri: "FRI",
+    Sat: "SAT",
+} as const;
+
+/**
+ * The day of the week on which the backup will occur.
+ */
+export type DropletBackupPolicyWeekday = (typeof DropletBackupPolicyWeekday)[keyof typeof DropletBackupPolicyWeekday];
 
 export const DropletSnapshotPropertiesType = {
     Snapshot: "snapshot",
@@ -69,6 +152,16 @@ export const FirewallPropertiesStatus = {
  */
 export type FirewallPropertiesStatus = (typeof FirewallPropertiesStatus)[keyof typeof FirewallPropertiesStatus];
 
+export const FirewallRuleBaseAction = {
+    Allow: "allow",
+    Deny: "deny",
+} as const;
+
+/**
+ * The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+ */
+export type FirewallRuleBaseAction = (typeof FirewallRuleBaseAction)[keyof typeof FirewallRuleBaseAction];
+
 export const FirewallRuleBaseProtocol = {
     Tcp: "tcp",
     Udp: "udp",
@@ -79,6 +172,28 @@ export const FirewallRuleBaseProtocol = {
  * The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
  */
 export type FirewallRuleBaseProtocol = (typeof FirewallRuleBaseProtocol)[keyof typeof FirewallRuleBaseProtocol];
+
+export const HistoryReason = {
+    ConfigurationChange: "CONFIGURATION_CHANGE",
+    ScaleUp: "SCALE_UP",
+    ScaleDown: "SCALE_DOWN",
+} as const;
+
+/**
+ * The reason for the scaling event.
+ */
+export type HistoryReason = (typeof HistoryReason)[keyof typeof HistoryReason];
+
+export const HistoryStatus = {
+    InProgress: "in_progress",
+    Success: "success",
+    Error: "error",
+} as const;
+
+/**
+ * The status of the scaling event.
+ */
+export type HistoryStatus = (typeof HistoryStatus)[keyof typeof HistoryStatus];
 
 export const ImageDistribution = {
     ArchLinux: "Arch Linux",
@@ -116,6 +231,7 @@ export const ImageRegionsItem = {
     Sfo3: "sfo3",
     Sgp1: "sgp1",
     Tor1: "tor1",
+    Syd1: "syd1",
 } as const;
 
 /**
@@ -149,6 +265,35 @@ export const ImageType = {
  * Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
  */
 export type ImageType = (typeof ImageType)[keyof typeof ImageType];
+
+export const ListDropletsQueryParamsType = {
+    Droplets: "droplets",
+    Gpus: "gpus",
+} as const;
+
+export type ListDropletsQueryParamsType = (typeof ListDropletsQueryParamsType)[keyof typeof ListDropletsQueryParamsType];
+
+export const MemberHealthStatus = {
+    Healthy: "healthy",
+    Unhealthy: "unhealthy",
+} as const;
+
+/**
+ * The health status of the Droplet.
+ */
+export type MemberHealthStatus = (typeof MemberHealthStatus)[keyof typeof MemberHealthStatus];
+
+export const MemberStatus = {
+    Provisioning: "provisioning",
+    Active: "active",
+    Deleting: "deleting",
+    Off: "off",
+} as const;
+
+/**
+ * The power status of the Droplet.
+ */
+export type MemberStatus = (typeof MemberStatus)[keyof typeof MemberStatus];
 
 export const NetworkV4Type = {
     Public: "public",

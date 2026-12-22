@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AccountV2.Outputs
         /// </summary>
         public readonly Outputs.SshKeyDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.SshKeyPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.SshKeyReadQueryParams? Read;
@@ -36,10 +40,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AccountV2.Outputs
 
             Outputs.SshKeyDeleteQueryParams? delete,
 
+            Outputs.SshKeyPutQueryParams? put,
+
             Outputs.SshKeyReadQueryParams? read)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
         }
     }

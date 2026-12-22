@@ -157,6 +157,1031 @@ func (o GetVpcQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
 	}).(pulumi.StringMapOutput)
 }
 
+type GetVpcSubnetProperties struct {
+	VpcSubnet *VpcSubnetType `pulumi:"vpcSubnet"`
+}
+
+// Query params for the API request.
+type GetVpcSubnetQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetVpcSubnetQueryParamsInput is an input type that accepts GetVpcSubnetQueryParamsArgs and GetVpcSubnetQueryParamsOutput values.
+// You can construct a concrete instance of `GetVpcSubnetQueryParamsInput` via:
+//
+//	GetVpcSubnetQueryParamsArgs{...}
+type GetVpcSubnetQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetQueryParamsOutput() GetVpcSubnetQueryParamsOutput
+	ToGetVpcSubnetQueryParamsOutputWithContext(context.Context) GetVpcSubnetQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetVpcSubnetQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetVpcSubnetQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (i GetVpcSubnetQueryParamsArgs) ToGetVpcSubnetQueryParamsOutput() GetVpcSubnetQueryParamsOutput {
+	return i.ToGetVpcSubnetQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetQueryParamsArgs) ToGetVpcSubnetQueryParamsOutputWithContext(ctx context.Context) GetVpcSubnetQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetQueryParamsOutput)
+}
+
+func (i GetVpcSubnetQueryParamsArgs) ToGetVpcSubnetQueryParamsPtrOutput() GetVpcSubnetQueryParamsPtrOutput {
+	return i.ToGetVpcSubnetQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetVpcSubnetQueryParamsArgs) ToGetVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) GetVpcSubnetQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetQueryParamsOutput).ToGetVpcSubnetQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetVpcSubnetQueryParamsPtrInput is an input type that accepts GetVpcSubnetQueryParamsArgs, GetVpcSubnetQueryParamsPtr and GetVpcSubnetQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetVpcSubnetQueryParamsPtrInput` via:
+//
+//	        GetVpcSubnetQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetVpcSubnetQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetVpcSubnetQueryParamsPtrOutput() GetVpcSubnetQueryParamsPtrOutput
+	ToGetVpcSubnetQueryParamsPtrOutputWithContext(context.Context) GetVpcSubnetQueryParamsPtrOutput
+}
+
+type getVpcSubnetQueryParamsPtrType GetVpcSubnetQueryParamsArgs
+
+func GetVpcSubnetQueryParamsPtr(v *GetVpcSubnetQueryParamsArgs) GetVpcSubnetQueryParamsPtrInput {
+	return (*getVpcSubnetQueryParamsPtrType)(v)
+}
+
+func (*getVpcSubnetQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetVpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (i *getVpcSubnetQueryParamsPtrType) ToGetVpcSubnetQueryParamsPtrOutput() GetVpcSubnetQueryParamsPtrOutput {
+	return i.ToGetVpcSubnetQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getVpcSubnetQueryParamsPtrType) ToGetVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) GetVpcSubnetQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVpcSubnetQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetVpcSubnetQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (o GetVpcSubnetQueryParamsOutput) ToGetVpcSubnetQueryParamsOutput() GetVpcSubnetQueryParamsOutput {
+	return o
+}
+
+func (o GetVpcSubnetQueryParamsOutput) ToGetVpcSubnetQueryParamsOutputWithContext(ctx context.Context) GetVpcSubnetQueryParamsOutput {
+	return o
+}
+
+func (o GetVpcSubnetQueryParamsOutput) ToGetVpcSubnetQueryParamsPtrOutput() GetVpcSubnetQueryParamsPtrOutput {
+	return o.ToGetVpcSubnetQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetVpcSubnetQueryParamsOutput) ToGetVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) GetVpcSubnetQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetVpcSubnetQueryParams) *GetVpcSubnetQueryParams {
+		return &v
+	}).(GetVpcSubnetQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetVpcSubnetQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetVpcSubnetQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetVpcSubnetQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetVpcSubnetQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetVpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (o GetVpcSubnetQueryParamsPtrOutput) ToGetVpcSubnetQueryParamsPtrOutput() GetVpcSubnetQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetVpcSubnetQueryParamsPtrOutput) ToGetVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) GetVpcSubnetQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetVpcSubnetQueryParamsPtrOutput) Elem() GetVpcSubnetQueryParamsOutput {
+	return o.ApplyT(func(v *GetVpcSubnetQueryParams) GetVpcSubnetQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetVpcSubnetQueryParams
+		return ret
+	}).(GetVpcSubnetQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetVpcSubnetQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetVpcSubnetQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+type ListVpcRoutesItems struct {
+	Links  *PageLinks `pulumi:"links"`
+	Meta   MetaMeta   `pulumi:"meta"`
+	Routes []Route    `pulumi:"routes"`
+}
+
+// Query params for the API request.
+type ListVpcRoutesQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcRoutesQueryParams
+func (val *ListVpcRoutesQueryParams) Defaults() *ListVpcRoutesQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListVpcRoutesQueryParamsInput is an input type that accepts ListVpcRoutesQueryParamsArgs and ListVpcRoutesQueryParamsOutput values.
+// You can construct a concrete instance of `ListVpcRoutesQueryParamsInput` via:
+//
+//	ListVpcRoutesQueryParamsArgs{...}
+type ListVpcRoutesQueryParamsInput interface {
+	pulumi.Input
+
+	ToListVpcRoutesQueryParamsOutput() ListVpcRoutesQueryParamsOutput
+	ToListVpcRoutesQueryParamsOutputWithContext(context.Context) ListVpcRoutesQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListVpcRoutesQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcRoutesQueryParamsArgs
+func (val *ListVpcRoutesQueryParamsArgs) Defaults() *ListVpcRoutesQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListVpcRoutesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcRoutesQueryParams)(nil)).Elem()
+}
+
+func (i ListVpcRoutesQueryParamsArgs) ToListVpcRoutesQueryParamsOutput() ListVpcRoutesQueryParamsOutput {
+	return i.ToListVpcRoutesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListVpcRoutesQueryParamsArgs) ToListVpcRoutesQueryParamsOutputWithContext(ctx context.Context) ListVpcRoutesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcRoutesQueryParamsOutput)
+}
+
+func (i ListVpcRoutesQueryParamsArgs) ToListVpcRoutesQueryParamsPtrOutput() ListVpcRoutesQueryParamsPtrOutput {
+	return i.ToListVpcRoutesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListVpcRoutesQueryParamsArgs) ToListVpcRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcRoutesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcRoutesQueryParamsOutput).ToListVpcRoutesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListVpcRoutesQueryParamsPtrInput is an input type that accepts ListVpcRoutesQueryParamsArgs, ListVpcRoutesQueryParamsPtr and ListVpcRoutesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListVpcRoutesQueryParamsPtrInput` via:
+//
+//	        ListVpcRoutesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListVpcRoutesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListVpcRoutesQueryParamsPtrOutput() ListVpcRoutesQueryParamsPtrOutput
+	ToListVpcRoutesQueryParamsPtrOutputWithContext(context.Context) ListVpcRoutesQueryParamsPtrOutput
+}
+
+type listVpcRoutesQueryParamsPtrType ListVpcRoutesQueryParamsArgs
+
+func ListVpcRoutesQueryParamsPtr(v *ListVpcRoutesQueryParamsArgs) ListVpcRoutesQueryParamsPtrInput {
+	return (*listVpcRoutesQueryParamsPtrType)(v)
+}
+
+func (*listVpcRoutesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcRoutesQueryParams)(nil)).Elem()
+}
+
+func (i *listVpcRoutesQueryParamsPtrType) ToListVpcRoutesQueryParamsPtrOutput() ListVpcRoutesQueryParamsPtrOutput {
+	return i.ToListVpcRoutesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listVpcRoutesQueryParamsPtrType) ToListVpcRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcRoutesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcRoutesQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListVpcRoutesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListVpcRoutesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcRoutesQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcRoutesQueryParamsOutput) ToListVpcRoutesQueryParamsOutput() ListVpcRoutesQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcRoutesQueryParamsOutput) ToListVpcRoutesQueryParamsOutputWithContext(ctx context.Context) ListVpcRoutesQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcRoutesQueryParamsOutput) ToListVpcRoutesQueryParamsPtrOutput() ListVpcRoutesQueryParamsPtrOutput {
+	return o.ToListVpcRoutesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListVpcRoutesQueryParamsOutput) ToListVpcRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcRoutesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListVpcRoutesQueryParams) *ListVpcRoutesQueryParams {
+		return &v
+	}).(ListVpcRoutesQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcRoutesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListVpcRoutesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcRoutesQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcRoutesQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcRoutesQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcRoutesQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListVpcRoutesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListVpcRoutesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcRoutesQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcRoutesQueryParamsPtrOutput) ToListVpcRoutesQueryParamsPtrOutput() ListVpcRoutesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcRoutesQueryParamsPtrOutput) ToListVpcRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcRoutesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcRoutesQueryParamsPtrOutput) Elem() ListVpcRoutesQueryParamsOutput {
+	return o.ApplyT(func(v *ListVpcRoutesQueryParams) ListVpcRoutesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListVpcRoutesQueryParams
+		return ret
+	}).(ListVpcRoutesQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcRoutesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListVpcRoutesQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcRoutesQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcRoutesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcRoutesQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcRoutesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+type ListVpcSubnetRoutesItems struct {
+	Links  *PageLinks `pulumi:"links"`
+	Meta   MetaMeta   `pulumi:"meta"`
+	Routes []Route    `pulumi:"routes"`
+}
+
+// Query params for the API request.
+type ListVpcSubnetRoutesQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcSubnetRoutesQueryParams
+func (val *ListVpcSubnetRoutesQueryParams) Defaults() *ListVpcSubnetRoutesQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListVpcSubnetRoutesQueryParamsInput is an input type that accepts ListVpcSubnetRoutesQueryParamsArgs and ListVpcSubnetRoutesQueryParamsOutput values.
+// You can construct a concrete instance of `ListVpcSubnetRoutesQueryParamsInput` via:
+//
+//	ListVpcSubnetRoutesQueryParamsArgs{...}
+type ListVpcSubnetRoutesQueryParamsInput interface {
+	pulumi.Input
+
+	ToListVpcSubnetRoutesQueryParamsOutput() ListVpcSubnetRoutesQueryParamsOutput
+	ToListVpcSubnetRoutesQueryParamsOutputWithContext(context.Context) ListVpcSubnetRoutesQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListVpcSubnetRoutesQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcSubnetRoutesQueryParamsArgs
+func (val *ListVpcSubnetRoutesQueryParamsArgs) Defaults() *ListVpcSubnetRoutesQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListVpcSubnetRoutesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcSubnetRoutesQueryParams)(nil)).Elem()
+}
+
+func (i ListVpcSubnetRoutesQueryParamsArgs) ToListVpcSubnetRoutesQueryParamsOutput() ListVpcSubnetRoutesQueryParamsOutput {
+	return i.ToListVpcSubnetRoutesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListVpcSubnetRoutesQueryParamsArgs) ToListVpcSubnetRoutesQueryParamsOutputWithContext(ctx context.Context) ListVpcSubnetRoutesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetRoutesQueryParamsOutput)
+}
+
+func (i ListVpcSubnetRoutesQueryParamsArgs) ToListVpcSubnetRoutesQueryParamsPtrOutput() ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return i.ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListVpcSubnetRoutesQueryParamsArgs) ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetRoutesQueryParamsOutput).ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListVpcSubnetRoutesQueryParamsPtrInput is an input type that accepts ListVpcSubnetRoutesQueryParamsArgs, ListVpcSubnetRoutesQueryParamsPtr and ListVpcSubnetRoutesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListVpcSubnetRoutesQueryParamsPtrInput` via:
+//
+//	        ListVpcSubnetRoutesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListVpcSubnetRoutesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListVpcSubnetRoutesQueryParamsPtrOutput() ListVpcSubnetRoutesQueryParamsPtrOutput
+	ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(context.Context) ListVpcSubnetRoutesQueryParamsPtrOutput
+}
+
+type listVpcSubnetRoutesQueryParamsPtrType ListVpcSubnetRoutesQueryParamsArgs
+
+func ListVpcSubnetRoutesQueryParamsPtr(v *ListVpcSubnetRoutesQueryParamsArgs) ListVpcSubnetRoutesQueryParamsPtrInput {
+	return (*listVpcSubnetRoutesQueryParamsPtrType)(v)
+}
+
+func (*listVpcSubnetRoutesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcSubnetRoutesQueryParams)(nil)).Elem()
+}
+
+func (i *listVpcSubnetRoutesQueryParamsPtrType) ToListVpcSubnetRoutesQueryParamsPtrOutput() ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return i.ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listVpcSubnetRoutesQueryParamsPtrType) ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetRoutesQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListVpcSubnetRoutesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListVpcSubnetRoutesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcSubnetRoutesQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcSubnetRoutesQueryParamsOutput) ToListVpcSubnetRoutesQueryParamsOutput() ListVpcSubnetRoutesQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcSubnetRoutesQueryParamsOutput) ToListVpcSubnetRoutesQueryParamsOutputWithContext(ctx context.Context) ListVpcSubnetRoutesQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcSubnetRoutesQueryParamsOutput) ToListVpcSubnetRoutesQueryParamsPtrOutput() ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return o.ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListVpcSubnetRoutesQueryParamsOutput) ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListVpcSubnetRoutesQueryParams) *ListVpcSubnetRoutesQueryParams {
+		return &v
+	}).(ListVpcSubnetRoutesQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcSubnetRoutesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListVpcSubnetRoutesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcSubnetRoutesQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetRoutesQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcSubnetRoutesQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetRoutesQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListVpcSubnetRoutesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListVpcSubnetRoutesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcSubnetRoutesQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcSubnetRoutesQueryParamsPtrOutput) ToListVpcSubnetRoutesQueryParamsPtrOutput() ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcSubnetRoutesQueryParamsPtrOutput) ToListVpcSubnetRoutesQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetRoutesQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcSubnetRoutesQueryParamsPtrOutput) Elem() ListVpcSubnetRoutesQueryParamsOutput {
+	return o.ApplyT(func(v *ListVpcSubnetRoutesQueryParams) ListVpcSubnetRoutesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListVpcSubnetRoutesQueryParams
+		return ret
+	}).(ListVpcSubnetRoutesQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcSubnetRoutesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListVpcSubnetRoutesQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcSubnetRoutesQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetRoutesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcSubnetRoutesQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetRoutesQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+type ListVpcSubnetsItems struct {
+	Links      *PageLinks      `pulumi:"links"`
+	Meta       MetaMeta        `pulumi:"meta"`
+	VpcSubnets []VpcSubnetType `pulumi:"vpcSubnets"`
+}
+
+type ListVpcSubnetsMembersItems struct {
+	Links   *PageLinks  `pulumi:"links"`
+	Members []VpcMember `pulumi:"members"`
+	Meta    MetaMeta    `pulumi:"meta"`
+}
+
+// Query params for the API request.
+type ListVpcSubnetsMembersQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+	// Used to filter VPC subnet members by resource type.
+	ResourceType *ListVpcSubnetsMembersQueryParamsResourceType `pulumi:"resourceType"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcSubnetsMembersQueryParams
+func (val *ListVpcSubnetsMembersQueryParams) Defaults() *ListVpcSubnetsMembersQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListVpcSubnetsMembersQueryParamsInput is an input type that accepts ListVpcSubnetsMembersQueryParamsArgs and ListVpcSubnetsMembersQueryParamsOutput values.
+// You can construct a concrete instance of `ListVpcSubnetsMembersQueryParamsInput` via:
+//
+//	ListVpcSubnetsMembersQueryParamsArgs{...}
+type ListVpcSubnetsMembersQueryParamsInput interface {
+	pulumi.Input
+
+	ToListVpcSubnetsMembersQueryParamsOutput() ListVpcSubnetsMembersQueryParamsOutput
+	ToListVpcSubnetsMembersQueryParamsOutputWithContext(context.Context) ListVpcSubnetsMembersQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListVpcSubnetsMembersQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+	// Used to filter VPC subnet members by resource type.
+	ResourceType ListVpcSubnetsMembersQueryParamsResourceTypePtrInput `pulumi:"resourceType"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcSubnetsMembersQueryParamsArgs
+func (val *ListVpcSubnetsMembersQueryParamsArgs) Defaults() *ListVpcSubnetsMembersQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListVpcSubnetsMembersQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcSubnetsMembersQueryParams)(nil)).Elem()
+}
+
+func (i ListVpcSubnetsMembersQueryParamsArgs) ToListVpcSubnetsMembersQueryParamsOutput() ListVpcSubnetsMembersQueryParamsOutput {
+	return i.ToListVpcSubnetsMembersQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListVpcSubnetsMembersQueryParamsArgs) ToListVpcSubnetsMembersQueryParamsOutputWithContext(ctx context.Context) ListVpcSubnetsMembersQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetsMembersQueryParamsOutput)
+}
+
+func (i ListVpcSubnetsMembersQueryParamsArgs) ToListVpcSubnetsMembersQueryParamsPtrOutput() ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return i.ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListVpcSubnetsMembersQueryParamsArgs) ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetsMembersQueryParamsOutput).ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListVpcSubnetsMembersQueryParamsPtrInput is an input type that accepts ListVpcSubnetsMembersQueryParamsArgs, ListVpcSubnetsMembersQueryParamsPtr and ListVpcSubnetsMembersQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListVpcSubnetsMembersQueryParamsPtrInput` via:
+//
+//	        ListVpcSubnetsMembersQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListVpcSubnetsMembersQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListVpcSubnetsMembersQueryParamsPtrOutput() ListVpcSubnetsMembersQueryParamsPtrOutput
+	ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(context.Context) ListVpcSubnetsMembersQueryParamsPtrOutput
+}
+
+type listVpcSubnetsMembersQueryParamsPtrType ListVpcSubnetsMembersQueryParamsArgs
+
+func ListVpcSubnetsMembersQueryParamsPtr(v *ListVpcSubnetsMembersQueryParamsArgs) ListVpcSubnetsMembersQueryParamsPtrInput {
+	return (*listVpcSubnetsMembersQueryParamsPtrType)(v)
+}
+
+func (*listVpcSubnetsMembersQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcSubnetsMembersQueryParams)(nil)).Elem()
+}
+
+func (i *listVpcSubnetsMembersQueryParamsPtrType) ToListVpcSubnetsMembersQueryParamsPtrOutput() ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return i.ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listVpcSubnetsMembersQueryParamsPtrType) ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetsMembersQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListVpcSubnetsMembersQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListVpcSubnetsMembersQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcSubnetsMembersQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcSubnetsMembersQueryParamsOutput) ToListVpcSubnetsMembersQueryParamsOutput() ListVpcSubnetsMembersQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcSubnetsMembersQueryParamsOutput) ToListVpcSubnetsMembersQueryParamsOutputWithContext(ctx context.Context) ListVpcSubnetsMembersQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcSubnetsMembersQueryParamsOutput) ToListVpcSubnetsMembersQueryParamsPtrOutput() ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return o.ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListVpcSubnetsMembersQueryParamsOutput) ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListVpcSubnetsMembersQueryParams) *ListVpcSubnetsMembersQueryParams {
+		return &v
+	}).(ListVpcSubnetsMembersQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcSubnetsMembersQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListVpcSubnetsMembersQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcSubnetsMembersQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetsMembersQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcSubnetsMembersQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetsMembersQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+// Used to filter VPC subnet members by resource type.
+func (o ListVpcSubnetsMembersQueryParamsOutput) ResourceType() ListVpcSubnetsMembersQueryParamsResourceTypePtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetsMembersQueryParams) *ListVpcSubnetsMembersQueryParamsResourceType {
+		return v.ResourceType
+	}).(ListVpcSubnetsMembersQueryParamsResourceTypePtrOutput)
+}
+
+type ListVpcSubnetsMembersQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListVpcSubnetsMembersQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcSubnetsMembersQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) ToListVpcSubnetsMembersQueryParamsPtrOutput() ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) ToListVpcSubnetsMembersQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsMembersQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) Elem() ListVpcSubnetsMembersQueryParamsOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsMembersQueryParams) ListVpcSubnetsMembersQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListVpcSubnetsMembersQueryParams
+		return ret
+	}).(ListVpcSubnetsMembersQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsMembersQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsMembersQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsMembersQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
+// Used to filter VPC subnet members by resource type.
+func (o ListVpcSubnetsMembersQueryParamsPtrOutput) ResourceType() ListVpcSubnetsMembersQueryParamsResourceTypePtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsMembersQueryParams) *ListVpcSubnetsMembersQueryParamsResourceType {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceType
+	}).(ListVpcSubnetsMembersQueryParamsResourceTypePtrOutput)
+}
+
+// Query params for the API request.
+type ListVpcSubnetsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcSubnetsQueryParams
+func (val *ListVpcSubnetsQueryParams) Defaults() *ListVpcSubnetsQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListVpcSubnetsQueryParamsInput is an input type that accepts ListVpcSubnetsQueryParamsArgs and ListVpcSubnetsQueryParamsOutput values.
+// You can construct a concrete instance of `ListVpcSubnetsQueryParamsInput` via:
+//
+//	ListVpcSubnetsQueryParamsArgs{...}
+type ListVpcSubnetsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListVpcSubnetsQueryParamsOutput() ListVpcSubnetsQueryParamsOutput
+	ToListVpcSubnetsQueryParamsOutputWithContext(context.Context) ListVpcSubnetsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListVpcSubnetsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcSubnetsQueryParamsArgs
+func (val *ListVpcSubnetsQueryParamsArgs) Defaults() *ListVpcSubnetsQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListVpcSubnetsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcSubnetsQueryParams)(nil)).Elem()
+}
+
+func (i ListVpcSubnetsQueryParamsArgs) ToListVpcSubnetsQueryParamsOutput() ListVpcSubnetsQueryParamsOutput {
+	return i.ToListVpcSubnetsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListVpcSubnetsQueryParamsArgs) ToListVpcSubnetsQueryParamsOutputWithContext(ctx context.Context) ListVpcSubnetsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetsQueryParamsOutput)
+}
+
+func (i ListVpcSubnetsQueryParamsArgs) ToListVpcSubnetsQueryParamsPtrOutput() ListVpcSubnetsQueryParamsPtrOutput {
+	return i.ToListVpcSubnetsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListVpcSubnetsQueryParamsArgs) ToListVpcSubnetsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetsQueryParamsOutput).ToListVpcSubnetsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListVpcSubnetsQueryParamsPtrInput is an input type that accepts ListVpcSubnetsQueryParamsArgs, ListVpcSubnetsQueryParamsPtr and ListVpcSubnetsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListVpcSubnetsQueryParamsPtrInput` via:
+//
+//	        ListVpcSubnetsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListVpcSubnetsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListVpcSubnetsQueryParamsPtrOutput() ListVpcSubnetsQueryParamsPtrOutput
+	ToListVpcSubnetsQueryParamsPtrOutputWithContext(context.Context) ListVpcSubnetsQueryParamsPtrOutput
+}
+
+type listVpcSubnetsQueryParamsPtrType ListVpcSubnetsQueryParamsArgs
+
+func ListVpcSubnetsQueryParamsPtr(v *ListVpcSubnetsQueryParamsArgs) ListVpcSubnetsQueryParamsPtrInput {
+	return (*listVpcSubnetsQueryParamsPtrType)(v)
+}
+
+func (*listVpcSubnetsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcSubnetsQueryParams)(nil)).Elem()
+}
+
+func (i *listVpcSubnetsQueryParamsPtrType) ToListVpcSubnetsQueryParamsPtrOutput() ListVpcSubnetsQueryParamsPtrOutput {
+	return i.ToListVpcSubnetsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listVpcSubnetsQueryParamsPtrType) ToListVpcSubnetsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcSubnetsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListVpcSubnetsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListVpcSubnetsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcSubnetsQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcSubnetsQueryParamsOutput) ToListVpcSubnetsQueryParamsOutput() ListVpcSubnetsQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcSubnetsQueryParamsOutput) ToListVpcSubnetsQueryParamsOutputWithContext(ctx context.Context) ListVpcSubnetsQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcSubnetsQueryParamsOutput) ToListVpcSubnetsQueryParamsPtrOutput() ListVpcSubnetsQueryParamsPtrOutput {
+	return o.ToListVpcSubnetsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListVpcSubnetsQueryParamsOutput) ToListVpcSubnetsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListVpcSubnetsQueryParams) *ListVpcSubnetsQueryParams {
+		return &v
+	}).(ListVpcSubnetsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcSubnetsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListVpcSubnetsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcSubnetsQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcSubnetsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcSubnetsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListVpcSubnetsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListVpcSubnetsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcSubnetsQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcSubnetsQueryParamsPtrOutput) ToListVpcSubnetsQueryParamsPtrOutput() ListVpcSubnetsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcSubnetsQueryParamsPtrOutput) ToListVpcSubnetsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcSubnetsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcSubnetsQueryParamsPtrOutput) Elem() ListVpcSubnetsQueryParamsOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsQueryParams) ListVpcSubnetsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListVpcSubnetsQueryParams
+		return ret
+	}).(ListVpcSubnetsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcSubnetsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcSubnetsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcSubnetsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcSubnetsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
+}
+
 type ListVpcsItems struct {
 	Links *PageLinks `pulumi:"links"`
 	Meta  MetaMeta   `pulumi:"meta"`
@@ -178,7 +1203,7 @@ type ListVpcsMembersQueryParams struct {
 	// Number of items returned per page
 	PerPage *int `pulumi:"perPage"`
 	// Used to filter VPC members by a resource type.
-	ResourceType *string `pulumi:"resourceType"`
+	ResourceType *ListVpcsMembersQueryParamsResourceType `pulumi:"resourceType"`
 }
 
 // Defaults sets the appropriate defaults for ListVpcsMembersQueryParams
@@ -218,7 +1243,7 @@ type ListVpcsMembersQueryParamsArgs struct {
 	// Number of items returned per page
 	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
 	// Used to filter VPC members by a resource type.
-	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
+	ResourceType ListVpcsMembersQueryParamsResourceTypePtrInput `pulumi:"resourceType"`
 }
 
 // Defaults sets the appropriate defaults for ListVpcsMembersQueryParamsArgs
@@ -329,8 +1354,8 @@ func (o ListVpcsMembersQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
 }
 
 // Used to filter VPC members by a resource type.
-func (o ListVpcsMembersQueryParamsOutput) ResourceType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ListVpcsMembersQueryParams) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
+func (o ListVpcsMembersQueryParamsOutput) ResourceType() ListVpcsMembersQueryParamsResourceTypePtrOutput {
+	return o.ApplyT(func(v ListVpcsMembersQueryParams) *ListVpcsMembersQueryParamsResourceType { return v.ResourceType }).(ListVpcsMembersQueryParamsResourceTypePtrOutput)
 }
 
 type ListVpcsMembersQueryParamsPtrOutput struct{ *pulumi.OutputState }
@@ -388,13 +1413,228 @@ func (o ListVpcsMembersQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
 }
 
 // Used to filter VPC members by a resource type.
-func (o ListVpcsMembersQueryParamsPtrOutput) ResourceType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ListVpcsMembersQueryParams) *string {
+func (o ListVpcsMembersQueryParamsPtrOutput) ResourceType() ListVpcsMembersQueryParamsResourceTypePtrOutput {
+	return o.ApplyT(func(v *ListVpcsMembersQueryParams) *ListVpcsMembersQueryParamsResourceType {
 		if v == nil {
 			return nil
 		}
 		return v.ResourceType
-	}).(pulumi.StringPtrOutput)
+	}).(ListVpcsMembersQueryParamsResourceTypePtrOutput)
+}
+
+type ListVpcsPeeringsItems struct {
+	Links    *PageLinks   `pulumi:"links"`
+	Meta     MetaMeta     `pulumi:"meta"`
+	Peerings []VpcPeering `pulumi:"peerings"`
+}
+
+// Query params for the API request.
+type ListVpcsPeeringsQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page *int `pulumi:"page"`
+	// Number of items returned per page
+	PerPage *int `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcsPeeringsQueryParams
+func (val *ListVpcsPeeringsQueryParams) Defaults() *ListVpcsPeeringsQueryParams {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		page_ := 1
+		tmp.Page = &page_
+	}
+	if tmp.PerPage == nil {
+		perPage_ := 20
+		tmp.PerPage = &perPage_
+	}
+	return &tmp
+}
+
+// ListVpcsPeeringsQueryParamsInput is an input type that accepts ListVpcsPeeringsQueryParamsArgs and ListVpcsPeeringsQueryParamsOutput values.
+// You can construct a concrete instance of `ListVpcsPeeringsQueryParamsInput` via:
+//
+//	ListVpcsPeeringsQueryParamsArgs{...}
+type ListVpcsPeeringsQueryParamsInput interface {
+	pulumi.Input
+
+	ToListVpcsPeeringsQueryParamsOutput() ListVpcsPeeringsQueryParamsOutput
+	ToListVpcsPeeringsQueryParamsOutputWithContext(context.Context) ListVpcsPeeringsQueryParamsOutput
+}
+
+// Query params for the API request.
+type ListVpcsPeeringsQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Which 'page' of paginated results to return.
+	Page pulumi.IntPtrInput `pulumi:"page"`
+	// Number of items returned per page
+	PerPage pulumi.IntPtrInput `pulumi:"perPage"`
+}
+
+// Defaults sets the appropriate defaults for ListVpcsPeeringsQueryParamsArgs
+func (val *ListVpcsPeeringsQueryParamsArgs) Defaults() *ListVpcsPeeringsQueryParamsArgs {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.Page == nil {
+		tmp.Page = pulumi.IntPtr(1)
+	}
+	if tmp.PerPage == nil {
+		tmp.PerPage = pulumi.IntPtr(20)
+	}
+	return &tmp
+}
+func (ListVpcsPeeringsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcsPeeringsQueryParams)(nil)).Elem()
+}
+
+func (i ListVpcsPeeringsQueryParamsArgs) ToListVpcsPeeringsQueryParamsOutput() ListVpcsPeeringsQueryParamsOutput {
+	return i.ToListVpcsPeeringsQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ListVpcsPeeringsQueryParamsArgs) ToListVpcsPeeringsQueryParamsOutputWithContext(ctx context.Context) ListVpcsPeeringsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcsPeeringsQueryParamsOutput)
+}
+
+func (i ListVpcsPeeringsQueryParamsArgs) ToListVpcsPeeringsQueryParamsPtrOutput() ListVpcsPeeringsQueryParamsPtrOutput {
+	return i.ToListVpcsPeeringsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ListVpcsPeeringsQueryParamsArgs) ToListVpcsPeeringsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcsPeeringsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcsPeeringsQueryParamsOutput).ToListVpcsPeeringsQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ListVpcsPeeringsQueryParamsPtrInput is an input type that accepts ListVpcsPeeringsQueryParamsArgs, ListVpcsPeeringsQueryParamsPtr and ListVpcsPeeringsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ListVpcsPeeringsQueryParamsPtrInput` via:
+//
+//	        ListVpcsPeeringsQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListVpcsPeeringsQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToListVpcsPeeringsQueryParamsPtrOutput() ListVpcsPeeringsQueryParamsPtrOutput
+	ToListVpcsPeeringsQueryParamsPtrOutputWithContext(context.Context) ListVpcsPeeringsQueryParamsPtrOutput
+}
+
+type listVpcsPeeringsQueryParamsPtrType ListVpcsPeeringsQueryParamsArgs
+
+func ListVpcsPeeringsQueryParamsPtr(v *ListVpcsPeeringsQueryParamsArgs) ListVpcsPeeringsQueryParamsPtrInput {
+	return (*listVpcsPeeringsQueryParamsPtrType)(v)
+}
+
+func (*listVpcsPeeringsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcsPeeringsQueryParams)(nil)).Elem()
+}
+
+func (i *listVpcsPeeringsQueryParamsPtrType) ToListVpcsPeeringsQueryParamsPtrOutput() ListVpcsPeeringsQueryParamsPtrOutput {
+	return i.ToListVpcsPeeringsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *listVpcsPeeringsQueryParamsPtrType) ToListVpcsPeeringsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcsPeeringsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListVpcsPeeringsQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ListVpcsPeeringsQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ListVpcsPeeringsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListVpcsPeeringsQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcsPeeringsQueryParamsOutput) ToListVpcsPeeringsQueryParamsOutput() ListVpcsPeeringsQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcsPeeringsQueryParamsOutput) ToListVpcsPeeringsQueryParamsOutputWithContext(ctx context.Context) ListVpcsPeeringsQueryParamsOutput {
+	return o
+}
+
+func (o ListVpcsPeeringsQueryParamsOutput) ToListVpcsPeeringsQueryParamsPtrOutput() ListVpcsPeeringsQueryParamsPtrOutput {
+	return o.ToListVpcsPeeringsQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ListVpcsPeeringsQueryParamsOutput) ToListVpcsPeeringsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcsPeeringsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListVpcsPeeringsQueryParams) *ListVpcsPeeringsQueryParams {
+		return &v
+	}).(ListVpcsPeeringsQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcsPeeringsQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ListVpcsPeeringsQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcsPeeringsQueryParamsOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcsPeeringsQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcsPeeringsQueryParamsOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListVpcsPeeringsQueryParams) *int { return v.PerPage }).(pulumi.IntPtrOutput)
+}
+
+type ListVpcsPeeringsQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListVpcsPeeringsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListVpcsPeeringsQueryParams)(nil)).Elem()
+}
+
+func (o ListVpcsPeeringsQueryParamsPtrOutput) ToListVpcsPeeringsQueryParamsPtrOutput() ListVpcsPeeringsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcsPeeringsQueryParamsPtrOutput) ToListVpcsPeeringsQueryParamsPtrOutputWithContext(ctx context.Context) ListVpcsPeeringsQueryParamsPtrOutput {
+	return o
+}
+
+func (o ListVpcsPeeringsQueryParamsPtrOutput) Elem() ListVpcsPeeringsQueryParamsOutput {
+	return o.ApplyT(func(v *ListVpcsPeeringsQueryParams) ListVpcsPeeringsQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ListVpcsPeeringsQueryParams
+		return ret
+	}).(ListVpcsPeeringsQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ListVpcsPeeringsQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ListVpcsPeeringsQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Which 'page' of paginated results to return.
+func (o ListVpcsPeeringsQueryParamsPtrOutput) Page() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcsPeeringsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Page
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of items returned per page
+func (o ListVpcsPeeringsQueryParamsPtrOutput) PerPage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListVpcsPeeringsQueryParams) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PerPage
+	}).(pulumi.IntPtrOutput)
 }
 
 // Query params for the API request.
@@ -780,6 +2020,178 @@ func (o PageLinksPagesPropertiesPtrOutput) Prev() pulumi.StringPtrOutput {
 		}
 		return v.Prev
 	}).(pulumi.StringPtrOutput)
+}
+
+type Route struct {
+	// The time when the route was created.
+	CreatedAt *string `pulumi:"createdAt"`
+	// The destination IPv4 network for the route in CIDR notation.
+	DestinationCidr string `pulumi:"destinationCidr"`
+	// The unique identifier of the route.
+	Id string `pulumi:"id"`
+	// Whether the caller can update or delete the route.
+	Modifiable *bool `pulumi:"modifiable"`
+	// The URNs of resources that act as next hops for the route. Supported
+	// next hops are Droplets, using a numeric ID in the format
+	// `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the format
+	// `do:nat_gateway:<uuid>`.
+	TargetUrns []string `pulumi:"targetUrns"`
+	// The route type inferred from how the route is sourced.
+	Type RouteType `pulumi:"type"`
+}
+
+type RouteOutput struct{ *pulumi.OutputState }
+
+func (RouteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Route)(nil)).Elem()
+}
+
+func (o RouteOutput) ToRouteOutput() RouteOutput {
+	return o
+}
+
+func (o RouteOutput) ToRouteOutputWithContext(ctx context.Context) RouteOutput {
+	return o
+}
+
+// The time when the route was created.
+func (o RouteOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Route) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// The destination IPv4 network for the route in CIDR notation.
+func (o RouteOutput) DestinationCidr() pulumi.StringOutput {
+	return o.ApplyT(func(v Route) string { return v.DestinationCidr }).(pulumi.StringOutput)
+}
+
+// The unique identifier of the route.
+func (o RouteOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v Route) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether the caller can update or delete the route.
+func (o RouteOutput) Modifiable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Route) *bool { return v.Modifiable }).(pulumi.BoolPtrOutput)
+}
+
+// The URNs of resources that act as next hops for the route. Supported
+// next hops are Droplets, using a numeric ID in the format
+// `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the format
+// `do:nat_gateway:<uuid>`.
+func (o RouteOutput) TargetUrns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v Route) []string { return v.TargetUrns }).(pulumi.StringArrayOutput)
+}
+
+// The route type inferred from how the route is sourced.
+func (o RouteOutput) Type() RouteTypeOutput {
+	return o.ApplyT(func(v Route) RouteType { return v.Type }).(RouteTypeOutput)
+}
+
+type RoutePtrOutput struct{ *pulumi.OutputState }
+
+func (RoutePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**Route)(nil)).Elem()
+}
+
+func (o RoutePtrOutput) ToRoutePtrOutput() RoutePtrOutput {
+	return o
+}
+
+func (o RoutePtrOutput) ToRoutePtrOutputWithContext(ctx context.Context) RoutePtrOutput {
+	return o
+}
+
+func (o RoutePtrOutput) Elem() RouteOutput {
+	return o.ApplyT(func(v *Route) Route {
+		if v != nil {
+			return *v
+		}
+		var ret Route
+		return ret
+	}).(RouteOutput)
+}
+
+// The time when the route was created.
+func (o RoutePtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Route) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The destination IPv4 network for the route in CIDR notation.
+func (o RoutePtrOutput) DestinationCidr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Route) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DestinationCidr
+	}).(pulumi.StringPtrOutput)
+}
+
+// The unique identifier of the route.
+func (o RoutePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Route) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the caller can update or delete the route.
+func (o RoutePtrOutput) Modifiable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Route) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Modifiable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The URNs of resources that act as next hops for the route. Supported
+// next hops are Droplets, using a numeric ID in the format
+// `do:droplet:<id>`, and VPC NAT Gateways, using a UUID in the format
+// `do:nat_gateway:<uuid>`.
+func (o RoutePtrOutput) TargetUrns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Route) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetUrns
+	}).(pulumi.StringArrayOutput)
+}
+
+// The route type inferred from how the route is sourced.
+func (o RoutePtrOutput) Type() RouteTypePtrOutput {
+	return o.ApplyT(func(v *Route) *RouteType {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(RouteTypePtrOutput)
+}
+
+type RouteArrayOutput struct{ *pulumi.OutputState }
+
+func (RouteArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Route)(nil)).Elem()
+}
+
+func (o RouteArrayOutput) ToRouteArrayOutput() RouteArrayOutput {
+	return o
+}
+
+func (o RouteArrayOutput) ToRouteArrayOutputWithContext(ctx context.Context) RouteArrayOutput {
+	return o
+}
+
+func (o RouteArrayOutput) Index(i pulumi.IntInput) RouteOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Route {
+		return vs[0].([]Route)[vs[1].(int)]
+	}).(RouteOutput)
 }
 
 type VpcType struct {
@@ -1317,12 +2729,300 @@ func (o VpcMemberArrayOutput) Index(i pulumi.IntInput) VpcMemberOutput {
 	}).(VpcMemberOutput)
 }
 
+type VpcPeering struct {
+	// A time value given in ISO8601 combined date and time format.
+	CreatedAt *string `pulumi:"createdAt"`
+	// A unique ID that can be used to identify and reference the VPC peering.
+	Id *string `pulumi:"id"`
+	// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.
+	Name *string `pulumi:"name"`
+	// The current status of the VPC peering.
+	Status *VpcPeeringBaseStatus `pulumi:"status"`
+	// An array of the two peered VPCs IDs.
+	VpcIds []string `pulumi:"vpcIds"`
+}
+
+type VpcPeeringOutput struct{ *pulumi.OutputState }
+
+func (VpcPeeringOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcPeering)(nil)).Elem()
+}
+
+func (o VpcPeeringOutput) ToVpcPeeringOutput() VpcPeeringOutput {
+	return o
+}
+
+func (o VpcPeeringOutput) ToVpcPeeringOutputWithContext(ctx context.Context) VpcPeeringOutput {
+	return o
+}
+
+// A time value given in ISO8601 combined date and time format.
+func (o VpcPeeringOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcPeering) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+}
+
+// A unique ID that can be used to identify and reference the VPC peering.
+func (o VpcPeeringOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcPeering) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.
+func (o VpcPeeringOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VpcPeering) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The current status of the VPC peering.
+func (o VpcPeeringOutput) Status() VpcPeeringBaseStatusPtrOutput {
+	return o.ApplyT(func(v VpcPeering) *VpcPeeringBaseStatus { return v.Status }).(VpcPeeringBaseStatusPtrOutput)
+}
+
+// An array of the two peered VPCs IDs.
+func (o VpcPeeringOutput) VpcIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v VpcPeering) []string { return v.VpcIds }).(pulumi.StringArrayOutput)
+}
+
+type VpcPeeringPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcPeeringPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcPeering)(nil)).Elem()
+}
+
+func (o VpcPeeringPtrOutput) ToVpcPeeringPtrOutput() VpcPeeringPtrOutput {
+	return o
+}
+
+func (o VpcPeeringPtrOutput) ToVpcPeeringPtrOutputWithContext(ctx context.Context) VpcPeeringPtrOutput {
+	return o
+}
+
+func (o VpcPeeringPtrOutput) Elem() VpcPeeringOutput {
+	return o.ApplyT(func(v *VpcPeering) VpcPeering {
+		if v != nil {
+			return *v
+		}
+		var ret VpcPeering
+		return ret
+	}).(VpcPeeringOutput)
+}
+
+// A time value given in ISO8601 combined date and time format.
+func (o VpcPeeringPtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcPeering) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// A unique ID that can be used to identify and reference the VPC peering.
+func (o VpcPeeringPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcPeering) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and dashes.
+func (o VpcPeeringPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcPeering) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The current status of the VPC peering.
+func (o VpcPeeringPtrOutput) Status() VpcPeeringBaseStatusPtrOutput {
+	return o.ApplyT(func(v *VpcPeering) *VpcPeeringBaseStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(VpcPeeringBaseStatusPtrOutput)
+}
+
+// An array of the two peered VPCs IDs.
+func (o VpcPeeringPtrOutput) VpcIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *VpcPeering) []string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcIds
+	}).(pulumi.StringArrayOutput)
+}
+
+type VpcPeeringArrayOutput struct{ *pulumi.OutputState }
+
+func (VpcPeeringArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VpcPeering)(nil)).Elem()
+}
+
+func (o VpcPeeringArrayOutput) ToVpcPeeringArrayOutput() VpcPeeringArrayOutput {
+	return o
+}
+
+func (o VpcPeeringArrayOutput) ToVpcPeeringArrayOutputWithContext(ctx context.Context) VpcPeeringArrayOutput {
+	return o
+}
+
+func (o VpcPeeringArrayOutput) Index(i pulumi.IntInput) VpcPeeringOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VpcPeering {
+		return vs[0].([]VpcPeering)[vs[1].(int)]
+	}).(VpcPeeringOutput)
+}
+
+// Query params for the API request.
+type VpcPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcPutQueryParamsInput is an input type that accepts VpcPutQueryParamsArgs and VpcPutQueryParamsOutput values.
+// You can construct a concrete instance of `VpcPutQueryParamsInput` via:
+//
+//	VpcPutQueryParamsArgs{...}
+type VpcPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcPutQueryParamsOutput() VpcPutQueryParamsOutput
+	ToVpcPutQueryParamsOutputWithContext(context.Context) VpcPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcPutQueryParams)(nil)).Elem()
+}
+
+func (i VpcPutQueryParamsArgs) ToVpcPutQueryParamsOutput() VpcPutQueryParamsOutput {
+	return i.ToVpcPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcPutQueryParamsArgs) ToVpcPutQueryParamsOutputWithContext(ctx context.Context) VpcPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcPutQueryParamsOutput)
+}
+
+func (i VpcPutQueryParamsArgs) ToVpcPutQueryParamsPtrOutput() VpcPutQueryParamsPtrOutput {
+	return i.ToVpcPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcPutQueryParamsArgs) ToVpcPutQueryParamsPtrOutputWithContext(ctx context.Context) VpcPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcPutQueryParamsOutput).ToVpcPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcPutQueryParamsPtrInput is an input type that accepts VpcPutQueryParamsArgs, VpcPutQueryParamsPtr and VpcPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcPutQueryParamsPtrInput` via:
+//
+//	        VpcPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcPutQueryParamsPtrOutput() VpcPutQueryParamsPtrOutput
+	ToVpcPutQueryParamsPtrOutputWithContext(context.Context) VpcPutQueryParamsPtrOutput
+}
+
+type vpcPutQueryParamsPtrType VpcPutQueryParamsArgs
+
+func VpcPutQueryParamsPtr(v *VpcPutQueryParamsArgs) VpcPutQueryParamsPtrInput {
+	return (*vpcPutQueryParamsPtrType)(v)
+}
+
+func (*vpcPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcPutQueryParams)(nil)).Elem()
+}
+
+func (i *vpcPutQueryParamsPtrType) ToVpcPutQueryParamsPtrOutput() VpcPutQueryParamsPtrOutput {
+	return i.ToVpcPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcPutQueryParamsPtrType) ToVpcPutQueryParamsPtrOutputWithContext(ctx context.Context) VpcPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcPutQueryParams)(nil)).Elem()
+}
+
+func (o VpcPutQueryParamsOutput) ToVpcPutQueryParamsOutput() VpcPutQueryParamsOutput {
+	return o
+}
+
+func (o VpcPutQueryParamsOutput) ToVpcPutQueryParamsOutputWithContext(ctx context.Context) VpcPutQueryParamsOutput {
+	return o
+}
+
+func (o VpcPutQueryParamsOutput) ToVpcPutQueryParamsPtrOutput() VpcPutQueryParamsPtrOutput {
+	return o.ToVpcPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcPutQueryParamsOutput) ToVpcPutQueryParamsPtrOutputWithContext(ctx context.Context) VpcPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcPutQueryParams) *VpcPutQueryParams {
+		return &v
+	}).(VpcPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcPutQueryParams)(nil)).Elem()
+}
+
+func (o VpcPutQueryParamsPtrOutput) ToVpcPutQueryParamsPtrOutput() VpcPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcPutQueryParamsPtrOutput) ToVpcPutQueryParamsPtrOutputWithContext(ctx context.Context) VpcPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcPutQueryParamsPtrOutput) Elem() VpcPutQueryParamsOutput {
+	return o.ApplyT(func(v *VpcPutQueryParams) VpcPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcPutQueryParams
+		return ret
+	}).(VpcPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for each of the operations of the resource.
 type VpcQueryParams struct {
 	// Query params for the create operation.
 	Create *VpcCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *VpcDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *VpcPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *VpcReadQueryParams `pulumi:"read"`
 	// Query params for the update operation.
@@ -1346,6 +3046,8 @@ type VpcQueryParamsArgs struct {
 	Create VpcCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete VpcDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put VpcPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read VpcReadQueryParamsPtrInput `pulumi:"read"`
 	// Query params for the update operation.
@@ -1440,6 +3142,11 @@ func (o VpcQueryParamsOutput) Delete() VpcDeleteQueryParamsPtrOutput {
 	return o.ApplyT(func(v VpcQueryParams) *VpcDeleteQueryParams { return v.Delete }).(VpcDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o VpcQueryParamsOutput) Put() VpcPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcQueryParams) *VpcPutQueryParams { return v.Put }).(VpcPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o VpcQueryParamsOutput) Read() VpcReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v VpcQueryParams) *VpcReadQueryParams { return v.Read }).(VpcReadQueryParamsPtrOutput)
@@ -1492,6 +3199,16 @@ func (o VpcQueryParamsPtrOutput) Delete() VpcDeleteQueryParamsPtrOutput {
 		}
 		return v.Delete
 	}).(VpcDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o VpcQueryParamsPtrOutput) Put() VpcPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcQueryParams) *VpcPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(VpcPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -1654,6 +3371,1712 @@ func (o VpcReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
 	}).(pulumi.StringMapOutput)
 }
 
+type VpcSubnetType struct {
+	// The time when the VPC subnet was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// Whether this is the default subnet for the VPC.
+	Default *bool `pulumi:"default"`
+	// The unique identifier of the VPC subnet.
+	Id string `pulumi:"id"`
+	// The IPv4 range assigned to the subnet in CIDR notation.
+	IpRange string `pulumi:"ipRange"`
+	// Additional information about the VPC subnet.
+	Meta *VpcSubnetMeta `pulumi:"meta"`
+	// The human-readable name of the VPC subnet.
+	Name string `pulumi:"name"`
+	// The slug of the region containing the VPC subnet.
+	Region string `pulumi:"region"`
+	// The type of the VPC subnet.
+	Type VpcSubnetTypeEnum `pulumi:"type"`
+	// The uniform resource name of the VPC subnet.
+	Urn string `pulumi:"urn"`
+}
+
+type VpcSubnetTypeOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetType)(nil)).Elem()
+}
+
+func (o VpcSubnetTypeOutput) ToVpcSubnetTypeOutput() VpcSubnetTypeOutput {
+	return o
+}
+
+func (o VpcSubnetTypeOutput) ToVpcSubnetTypeOutputWithContext(ctx context.Context) VpcSubnetTypeOutput {
+	return o
+}
+
+// The time when the VPC subnet was created.
+func (o VpcSubnetTypeOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v VpcSubnetType) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Whether this is the default subnet for the VPC.
+func (o VpcSubnetTypeOutput) Default() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v VpcSubnetType) *bool { return v.Default }).(pulumi.BoolPtrOutput)
+}
+
+// The unique identifier of the VPC subnet.
+func (o VpcSubnetTypeOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v VpcSubnetType) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The IPv4 range assigned to the subnet in CIDR notation.
+func (o VpcSubnetTypeOutput) IpRange() pulumi.StringOutput {
+	return o.ApplyT(func(v VpcSubnetType) string { return v.IpRange }).(pulumi.StringOutput)
+}
+
+// Additional information about the VPC subnet.
+func (o VpcSubnetTypeOutput) Meta() VpcSubnetMetaPtrOutput {
+	return o.ApplyT(func(v VpcSubnetType) *VpcSubnetMeta { return v.Meta }).(VpcSubnetMetaPtrOutput)
+}
+
+// The human-readable name of the VPC subnet.
+func (o VpcSubnetTypeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v VpcSubnetType) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The slug of the region containing the VPC subnet.
+func (o VpcSubnetTypeOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v VpcSubnetType) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The type of the VPC subnet.
+func (o VpcSubnetTypeOutput) Type() VpcSubnetTypeEnumOutput {
+	return o.ApplyT(func(v VpcSubnetType) VpcSubnetTypeEnum { return v.Type }).(VpcSubnetTypeEnumOutput)
+}
+
+// The uniform resource name of the VPC subnet.
+func (o VpcSubnetTypeOutput) Urn() pulumi.StringOutput {
+	return o.ApplyT(func(v VpcSubnetType) string { return v.Urn }).(pulumi.StringOutput)
+}
+
+type VpcSubnetTypePtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetType)(nil)).Elem()
+}
+
+func (o VpcSubnetTypePtrOutput) ToVpcSubnetTypePtrOutput() VpcSubnetTypePtrOutput {
+	return o
+}
+
+func (o VpcSubnetTypePtrOutput) ToVpcSubnetTypePtrOutputWithContext(ctx context.Context) VpcSubnetTypePtrOutput {
+	return o
+}
+
+func (o VpcSubnetTypePtrOutput) Elem() VpcSubnetTypeOutput {
+	return o.ApplyT(func(v *VpcSubnetType) VpcSubnetType {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetType
+		return ret
+	}).(VpcSubnetTypeOutput)
+}
+
+// The time when the VPC subnet was created.
+func (o VpcSubnetTypePtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether this is the default subnet for the VPC.
+func (o VpcSubnetTypePtrOutput) Default() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Default
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The unique identifier of the VPC subnet.
+func (o VpcSubnetTypePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// The IPv4 range assigned to the subnet in CIDR notation.
+func (o VpcSubnetTypePtrOutput) IpRange() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IpRange
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the VPC subnet.
+func (o VpcSubnetTypePtrOutput) Meta() VpcSubnetMetaPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *VpcSubnetMeta {
+		if v == nil {
+			return nil
+		}
+		return v.Meta
+	}).(VpcSubnetMetaPtrOutput)
+}
+
+// The human-readable name of the VPC subnet.
+func (o VpcSubnetTypePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// The slug of the region containing the VPC subnet.
+func (o VpcSubnetTypePtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// The type of the VPC subnet.
+func (o VpcSubnetTypePtrOutput) Type() VpcSubnetTypeEnumPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *VpcSubnetTypeEnum {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(VpcSubnetTypeEnumPtrOutput)
+}
+
+// The uniform resource name of the VPC subnet.
+func (o VpcSubnetTypePtrOutput) Urn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Urn
+	}).(pulumi.StringPtrOutput)
+}
+
+type VpcSubnetTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VpcSubnetType)(nil)).Elem()
+}
+
+func (o VpcSubnetTypeArrayOutput) ToVpcSubnetTypeArrayOutput() VpcSubnetTypeArrayOutput {
+	return o
+}
+
+func (o VpcSubnetTypeArrayOutput) ToVpcSubnetTypeArrayOutputWithContext(ctx context.Context) VpcSubnetTypeArrayOutput {
+	return o
+}
+
+func (o VpcSubnetTypeArrayOutput) Index(i pulumi.IntInput) VpcSubnetTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VpcSubnetType {
+		return vs[0].([]VpcSubnetType)[vs[1].(int)]
+	}).(VpcSubnetTypeOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetCreateQueryParamsInput is an input type that accepts VpcSubnetCreateQueryParamsArgs and VpcSubnetCreateQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetCreateQueryParamsInput` via:
+//
+//	VpcSubnetCreateQueryParamsArgs{...}
+type VpcSubnetCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetCreateQueryParamsOutput() VpcSubnetCreateQueryParamsOutput
+	ToVpcSubnetCreateQueryParamsOutputWithContext(context.Context) VpcSubnetCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetCreateQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetCreateQueryParamsArgs) ToVpcSubnetCreateQueryParamsOutput() VpcSubnetCreateQueryParamsOutput {
+	return i.ToVpcSubnetCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetCreateQueryParamsArgs) ToVpcSubnetCreateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetCreateQueryParamsOutput)
+}
+
+func (i VpcSubnetCreateQueryParamsArgs) ToVpcSubnetCreateQueryParamsPtrOutput() VpcSubnetCreateQueryParamsPtrOutput {
+	return i.ToVpcSubnetCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetCreateQueryParamsArgs) ToVpcSubnetCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetCreateQueryParamsOutput).ToVpcSubnetCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetCreateQueryParamsPtrInput is an input type that accepts VpcSubnetCreateQueryParamsArgs, VpcSubnetCreateQueryParamsPtr and VpcSubnetCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetCreateQueryParamsPtrInput` via:
+//
+//	        VpcSubnetCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetCreateQueryParamsPtrOutput() VpcSubnetCreateQueryParamsPtrOutput
+	ToVpcSubnetCreateQueryParamsPtrOutputWithContext(context.Context) VpcSubnetCreateQueryParamsPtrOutput
+}
+
+type vpcSubnetCreateQueryParamsPtrType VpcSubnetCreateQueryParamsArgs
+
+func VpcSubnetCreateQueryParamsPtr(v *VpcSubnetCreateQueryParamsArgs) VpcSubnetCreateQueryParamsPtrInput {
+	return (*vpcSubnetCreateQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetCreateQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetCreateQueryParamsPtrType) ToVpcSubnetCreateQueryParamsPtrOutput() VpcSubnetCreateQueryParamsPtrOutput {
+	return i.ToVpcSubnetCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetCreateQueryParamsPtrType) ToVpcSubnetCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetCreateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetCreateQueryParamsOutput) ToVpcSubnetCreateQueryParamsOutput() VpcSubnetCreateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetCreateQueryParamsOutput) ToVpcSubnetCreateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetCreateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetCreateQueryParamsOutput) ToVpcSubnetCreateQueryParamsPtrOutput() VpcSubnetCreateQueryParamsPtrOutput {
+	return o.ToVpcSubnetCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetCreateQueryParamsOutput) ToVpcSubnetCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetCreateQueryParams) *VpcSubnetCreateQueryParams {
+		return &v
+	}).(VpcSubnetCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetCreateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetCreateQueryParamsPtrOutput) ToVpcSubnetCreateQueryParamsPtrOutput() VpcSubnetCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetCreateQueryParamsPtrOutput) ToVpcSubnetCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetCreateQueryParamsPtrOutput) Elem() VpcSubnetCreateQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetCreateQueryParams) VpcSubnetCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetCreateQueryParams
+		return ret
+	}).(VpcSubnetCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetDeleteQueryParamsInput is an input type that accepts VpcSubnetDeleteQueryParamsArgs and VpcSubnetDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetDeleteQueryParamsInput` via:
+//
+//	VpcSubnetDeleteQueryParamsArgs{...}
+type VpcSubnetDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetDeleteQueryParamsOutput() VpcSubnetDeleteQueryParamsOutput
+	ToVpcSubnetDeleteQueryParamsOutputWithContext(context.Context) VpcSubnetDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetDeleteQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetDeleteQueryParamsArgs) ToVpcSubnetDeleteQueryParamsOutput() VpcSubnetDeleteQueryParamsOutput {
+	return i.ToVpcSubnetDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetDeleteQueryParamsArgs) ToVpcSubnetDeleteQueryParamsOutputWithContext(ctx context.Context) VpcSubnetDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetDeleteQueryParamsOutput)
+}
+
+func (i VpcSubnetDeleteQueryParamsArgs) ToVpcSubnetDeleteQueryParamsPtrOutput() VpcSubnetDeleteQueryParamsPtrOutput {
+	return i.ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetDeleteQueryParamsArgs) ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetDeleteQueryParamsOutput).ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetDeleteQueryParamsPtrInput is an input type that accepts VpcSubnetDeleteQueryParamsArgs, VpcSubnetDeleteQueryParamsPtr and VpcSubnetDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetDeleteQueryParamsPtrInput` via:
+//
+//	        VpcSubnetDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetDeleteQueryParamsPtrOutput() VpcSubnetDeleteQueryParamsPtrOutput
+	ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(context.Context) VpcSubnetDeleteQueryParamsPtrOutput
+}
+
+type vpcSubnetDeleteQueryParamsPtrType VpcSubnetDeleteQueryParamsArgs
+
+func VpcSubnetDeleteQueryParamsPtr(v *VpcSubnetDeleteQueryParamsArgs) VpcSubnetDeleteQueryParamsPtrInput {
+	return (*vpcSubnetDeleteQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetDeleteQueryParamsPtrType) ToVpcSubnetDeleteQueryParamsPtrOutput() VpcSubnetDeleteQueryParamsPtrOutput {
+	return i.ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetDeleteQueryParamsPtrType) ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetDeleteQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetDeleteQueryParamsOutput) ToVpcSubnetDeleteQueryParamsOutput() VpcSubnetDeleteQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetDeleteQueryParamsOutput) ToVpcSubnetDeleteQueryParamsOutputWithContext(ctx context.Context) VpcSubnetDeleteQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetDeleteQueryParamsOutput) ToVpcSubnetDeleteQueryParamsPtrOutput() VpcSubnetDeleteQueryParamsPtrOutput {
+	return o.ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetDeleteQueryParamsOutput) ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetDeleteQueryParams) *VpcSubnetDeleteQueryParams {
+		return &v
+	}).(VpcSubnetDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetDeleteQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetDeleteQueryParamsPtrOutput) ToVpcSubnetDeleteQueryParamsPtrOutput() VpcSubnetDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetDeleteQueryParamsPtrOutput) ToVpcSubnetDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetDeleteQueryParamsPtrOutput) Elem() VpcSubnetDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetDeleteQueryParams) VpcSubnetDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetDeleteQueryParams
+		return ret
+	}).(VpcSubnetDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Additional information about the VPC subnet.
+type VpcSubnetMeta struct {
+	// Member statistics, excluding resources the caller is not permitted to read.
+	Stats *VpcSubnetStatistics `pulumi:"stats"`
+}
+
+// Additional information about the VPC subnet.
+type VpcSubnetMetaOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetMetaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetMeta)(nil)).Elem()
+}
+
+func (o VpcSubnetMetaOutput) ToVpcSubnetMetaOutput() VpcSubnetMetaOutput {
+	return o
+}
+
+func (o VpcSubnetMetaOutput) ToVpcSubnetMetaOutputWithContext(ctx context.Context) VpcSubnetMetaOutput {
+	return o
+}
+
+// Member statistics, excluding resources the caller is not permitted to read.
+func (o VpcSubnetMetaOutput) Stats() VpcSubnetStatisticsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetMeta) *VpcSubnetStatistics { return v.Stats }).(VpcSubnetStatisticsPtrOutput)
+}
+
+type VpcSubnetMetaPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetMetaPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetMeta)(nil)).Elem()
+}
+
+func (o VpcSubnetMetaPtrOutput) ToVpcSubnetMetaPtrOutput() VpcSubnetMetaPtrOutput {
+	return o
+}
+
+func (o VpcSubnetMetaPtrOutput) ToVpcSubnetMetaPtrOutputWithContext(ctx context.Context) VpcSubnetMetaPtrOutput {
+	return o
+}
+
+func (o VpcSubnetMetaPtrOutput) Elem() VpcSubnetMetaOutput {
+	return o.ApplyT(func(v *VpcSubnetMeta) VpcSubnetMeta {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetMeta
+		return ret
+	}).(VpcSubnetMetaOutput)
+}
+
+// Member statistics, excluding resources the caller is not permitted to read.
+func (o VpcSubnetMetaPtrOutput) Stats() VpcSubnetStatisticsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetMeta) *VpcSubnetStatistics {
+		if v == nil {
+			return nil
+		}
+		return v.Stats
+	}).(VpcSubnetStatisticsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VpcSubnetQueryParams struct {
+	// Query params for the create operation.
+	Create *VpcSubnetCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *VpcSubnetDeleteQueryParams `pulumi:"delete"`
+	// Query params for the read operation.
+	Read *VpcSubnetReadQueryParams `pulumi:"read"`
+	// Query params for the update operation.
+	Update *VpcSubnetUpdateQueryParams `pulumi:"update"`
+}
+
+// VpcSubnetQueryParamsInput is an input type that accepts VpcSubnetQueryParamsArgs and VpcSubnetQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetQueryParamsInput` via:
+//
+//	VpcSubnetQueryParamsArgs{...}
+type VpcSubnetQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetQueryParamsOutput() VpcSubnetQueryParamsOutput
+	ToVpcSubnetQueryParamsOutputWithContext(context.Context) VpcSubnetQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type VpcSubnetQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create VpcSubnetCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete VpcSubnetDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the read operation.
+	Read VpcSubnetReadQueryParamsPtrInput `pulumi:"read"`
+	// Query params for the update operation.
+	Update VpcSubnetUpdateQueryParamsPtrInput `pulumi:"update"`
+}
+
+func (VpcSubnetQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetQueryParamsArgs) ToVpcSubnetQueryParamsOutput() VpcSubnetQueryParamsOutput {
+	return i.ToVpcSubnetQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetQueryParamsArgs) ToVpcSubnetQueryParamsOutputWithContext(ctx context.Context) VpcSubnetQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetQueryParamsOutput)
+}
+
+func (i VpcSubnetQueryParamsArgs) ToVpcSubnetQueryParamsPtrOutput() VpcSubnetQueryParamsPtrOutput {
+	return i.ToVpcSubnetQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetQueryParamsArgs) ToVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetQueryParamsOutput).ToVpcSubnetQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetQueryParamsPtrInput is an input type that accepts VpcSubnetQueryParamsArgs, VpcSubnetQueryParamsPtr and VpcSubnetQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetQueryParamsPtrInput` via:
+//
+//	        VpcSubnetQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetQueryParamsPtrOutput() VpcSubnetQueryParamsPtrOutput
+	ToVpcSubnetQueryParamsPtrOutputWithContext(context.Context) VpcSubnetQueryParamsPtrOutput
+}
+
+type vpcSubnetQueryParamsPtrType VpcSubnetQueryParamsArgs
+
+func VpcSubnetQueryParamsPtr(v *VpcSubnetQueryParamsArgs) VpcSubnetQueryParamsPtrInput {
+	return (*vpcSubnetQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetQueryParamsPtrType) ToVpcSubnetQueryParamsPtrOutput() VpcSubnetQueryParamsPtrOutput {
+	return i.ToVpcSubnetQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetQueryParamsPtrType) ToVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VpcSubnetQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetQueryParamsOutput) ToVpcSubnetQueryParamsOutput() VpcSubnetQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetQueryParamsOutput) ToVpcSubnetQueryParamsOutputWithContext(ctx context.Context) VpcSubnetQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetQueryParamsOutput) ToVpcSubnetQueryParamsPtrOutput() VpcSubnetQueryParamsPtrOutput {
+	return o.ToVpcSubnetQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetQueryParamsOutput) ToVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetQueryParams) *VpcSubnetQueryParams {
+		return &v
+	}).(VpcSubnetQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o VpcSubnetQueryParamsOutput) Create() VpcSubnetCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetQueryParams) *VpcSubnetCreateQueryParams { return v.Create }).(VpcSubnetCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o VpcSubnetQueryParamsOutput) Delete() VpcSubnetDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetQueryParams) *VpcSubnetDeleteQueryParams { return v.Delete }).(VpcSubnetDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o VpcSubnetQueryParamsOutput) Read() VpcSubnetReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetQueryParams) *VpcSubnetReadQueryParams { return v.Read }).(VpcSubnetReadQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o VpcSubnetQueryParamsOutput) Update() VpcSubnetUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetQueryParams) *VpcSubnetUpdateQueryParams { return v.Update }).(VpcSubnetUpdateQueryParamsPtrOutput)
+}
+
+type VpcSubnetQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetQueryParamsPtrOutput) ToVpcSubnetQueryParamsPtrOutput() VpcSubnetQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetQueryParamsPtrOutput) ToVpcSubnetQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetQueryParamsPtrOutput) Elem() VpcSubnetQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetQueryParams) VpcSubnetQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetQueryParams
+		return ret
+	}).(VpcSubnetQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o VpcSubnetQueryParamsPtrOutput) Create() VpcSubnetCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetQueryParams) *VpcSubnetCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(VpcSubnetCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o VpcSubnetQueryParamsPtrOutput) Delete() VpcSubnetDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetQueryParams) *VpcSubnetDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(VpcSubnetDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o VpcSubnetQueryParamsPtrOutput) Read() VpcSubnetReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetQueryParams) *VpcSubnetReadQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(VpcSubnetReadQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o VpcSubnetQueryParamsPtrOutput) Update() VpcSubnetUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetQueryParams) *VpcSubnetUpdateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(VpcSubnetUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetReadQueryParamsInput is an input type that accepts VpcSubnetReadQueryParamsArgs and VpcSubnetReadQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetReadQueryParamsInput` via:
+//
+//	VpcSubnetReadQueryParamsArgs{...}
+type VpcSubnetReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetReadQueryParamsOutput() VpcSubnetReadQueryParamsOutput
+	ToVpcSubnetReadQueryParamsOutputWithContext(context.Context) VpcSubnetReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetReadQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetReadQueryParamsArgs) ToVpcSubnetReadQueryParamsOutput() VpcSubnetReadQueryParamsOutput {
+	return i.ToVpcSubnetReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetReadQueryParamsArgs) ToVpcSubnetReadQueryParamsOutputWithContext(ctx context.Context) VpcSubnetReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetReadQueryParamsOutput)
+}
+
+func (i VpcSubnetReadQueryParamsArgs) ToVpcSubnetReadQueryParamsPtrOutput() VpcSubnetReadQueryParamsPtrOutput {
+	return i.ToVpcSubnetReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetReadQueryParamsArgs) ToVpcSubnetReadQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetReadQueryParamsOutput).ToVpcSubnetReadQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetReadQueryParamsPtrInput is an input type that accepts VpcSubnetReadQueryParamsArgs, VpcSubnetReadQueryParamsPtr and VpcSubnetReadQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetReadQueryParamsPtrInput` via:
+//
+//	        VpcSubnetReadQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetReadQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetReadQueryParamsPtrOutput() VpcSubnetReadQueryParamsPtrOutput
+	ToVpcSubnetReadQueryParamsPtrOutputWithContext(context.Context) VpcSubnetReadQueryParamsPtrOutput
+}
+
+type vpcSubnetReadQueryParamsPtrType VpcSubnetReadQueryParamsArgs
+
+func VpcSubnetReadQueryParamsPtr(v *VpcSubnetReadQueryParamsArgs) VpcSubnetReadQueryParamsPtrInput {
+	return (*vpcSubnetReadQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetReadQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetReadQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetReadQueryParamsPtrType) ToVpcSubnetReadQueryParamsPtrOutput() VpcSubnetReadQueryParamsPtrOutput {
+	return i.ToVpcSubnetReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetReadQueryParamsPtrType) ToVpcSubnetReadQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetReadQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetReadQueryParamsOutput) ToVpcSubnetReadQueryParamsOutput() VpcSubnetReadQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetReadQueryParamsOutput) ToVpcSubnetReadQueryParamsOutputWithContext(ctx context.Context) VpcSubnetReadQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetReadQueryParamsOutput) ToVpcSubnetReadQueryParamsPtrOutput() VpcSubnetReadQueryParamsPtrOutput {
+	return o.ToVpcSubnetReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetReadQueryParamsOutput) ToVpcSubnetReadQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetReadQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetReadQueryParams) *VpcSubnetReadQueryParams {
+		return &v
+	}).(VpcSubnetReadQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetReadQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetReadQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetReadQueryParamsPtrOutput) ToVpcSubnetReadQueryParamsPtrOutput() VpcSubnetReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetReadQueryParamsPtrOutput) ToVpcSubnetReadQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetReadQueryParamsPtrOutput) Elem() VpcSubnetReadQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetReadQueryParams) VpcSubnetReadQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetReadQueryParams
+		return ret
+	}).(VpcSubnetReadQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetReadQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetRouteCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetRouteCreateQueryParamsInput is an input type that accepts VpcSubnetRouteCreateQueryParamsArgs and VpcSubnetRouteCreateQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteCreateQueryParamsInput` via:
+//
+//	VpcSubnetRouteCreateQueryParamsArgs{...}
+type VpcSubnetRouteCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteCreateQueryParamsOutput() VpcSubnetRouteCreateQueryParamsOutput
+	ToVpcSubnetRouteCreateQueryParamsOutputWithContext(context.Context) VpcSubnetRouteCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetRouteCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetRouteCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteCreateQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetRouteCreateQueryParamsArgs) ToVpcSubnetRouteCreateQueryParamsOutput() VpcSubnetRouteCreateQueryParamsOutput {
+	return i.ToVpcSubnetRouteCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteCreateQueryParamsArgs) ToVpcSubnetRouteCreateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteCreateQueryParamsOutput)
+}
+
+func (i VpcSubnetRouteCreateQueryParamsArgs) ToVpcSubnetRouteCreateQueryParamsPtrOutput() VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteCreateQueryParamsArgs) ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteCreateQueryParamsOutput).ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetRouteCreateQueryParamsPtrInput is an input type that accepts VpcSubnetRouteCreateQueryParamsArgs, VpcSubnetRouteCreateQueryParamsPtr and VpcSubnetRouteCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteCreateQueryParamsPtrInput` via:
+//
+//	        VpcSubnetRouteCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetRouteCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteCreateQueryParamsPtrOutput() VpcSubnetRouteCreateQueryParamsPtrOutput
+	ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(context.Context) VpcSubnetRouteCreateQueryParamsPtrOutput
+}
+
+type vpcSubnetRouteCreateQueryParamsPtrType VpcSubnetRouteCreateQueryParamsArgs
+
+func VpcSubnetRouteCreateQueryParamsPtr(v *VpcSubnetRouteCreateQueryParamsArgs) VpcSubnetRouteCreateQueryParamsPtrInput {
+	return (*vpcSubnetRouteCreateQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetRouteCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteCreateQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetRouteCreateQueryParamsPtrType) ToVpcSubnetRouteCreateQueryParamsPtrOutput() VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetRouteCreateQueryParamsPtrType) ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetRouteCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteCreateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteCreateQueryParamsOutput) ToVpcSubnetRouteCreateQueryParamsOutput() VpcSubnetRouteCreateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteCreateQueryParamsOutput) ToVpcSubnetRouteCreateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteCreateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteCreateQueryParamsOutput) ToVpcSubnetRouteCreateQueryParamsPtrOutput() VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return o.ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetRouteCreateQueryParamsOutput) ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetRouteCreateQueryParams) *VpcSubnetRouteCreateQueryParams {
+		return &v
+	}).(VpcSubnetRouteCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetRouteCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetRouteCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetRouteCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteCreateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteCreateQueryParamsPtrOutput) ToVpcSubnetRouteCreateQueryParamsPtrOutput() VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteCreateQueryParamsPtrOutput) ToVpcSubnetRouteCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteCreateQueryParamsPtrOutput) Elem() VpcSubnetRouteCreateQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteCreateQueryParams) VpcSubnetRouteCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetRouteCreateQueryParams
+		return ret
+	}).(VpcSubnetRouteCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetRouteCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetRouteDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetRouteDeleteQueryParamsInput is an input type that accepts VpcSubnetRouteDeleteQueryParamsArgs and VpcSubnetRouteDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteDeleteQueryParamsInput` via:
+//
+//	VpcSubnetRouteDeleteQueryParamsArgs{...}
+type VpcSubnetRouteDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteDeleteQueryParamsOutput() VpcSubnetRouteDeleteQueryParamsOutput
+	ToVpcSubnetRouteDeleteQueryParamsOutputWithContext(context.Context) VpcSubnetRouteDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetRouteDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetRouteDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteDeleteQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetRouteDeleteQueryParamsArgs) ToVpcSubnetRouteDeleteQueryParamsOutput() VpcSubnetRouteDeleteQueryParamsOutput {
+	return i.ToVpcSubnetRouteDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteDeleteQueryParamsArgs) ToVpcSubnetRouteDeleteQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteDeleteQueryParamsOutput)
+}
+
+func (i VpcSubnetRouteDeleteQueryParamsArgs) ToVpcSubnetRouteDeleteQueryParamsPtrOutput() VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteDeleteQueryParamsArgs) ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteDeleteQueryParamsOutput).ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetRouteDeleteQueryParamsPtrInput is an input type that accepts VpcSubnetRouteDeleteQueryParamsArgs, VpcSubnetRouteDeleteQueryParamsPtr and VpcSubnetRouteDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteDeleteQueryParamsPtrInput` via:
+//
+//	        VpcSubnetRouteDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetRouteDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteDeleteQueryParamsPtrOutput() VpcSubnetRouteDeleteQueryParamsPtrOutput
+	ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(context.Context) VpcSubnetRouteDeleteQueryParamsPtrOutput
+}
+
+type vpcSubnetRouteDeleteQueryParamsPtrType VpcSubnetRouteDeleteQueryParamsArgs
+
+func VpcSubnetRouteDeleteQueryParamsPtr(v *VpcSubnetRouteDeleteQueryParamsArgs) VpcSubnetRouteDeleteQueryParamsPtrInput {
+	return (*vpcSubnetRouteDeleteQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetRouteDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetRouteDeleteQueryParamsPtrType) ToVpcSubnetRouteDeleteQueryParamsPtrOutput() VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetRouteDeleteQueryParamsPtrType) ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetRouteDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteDeleteQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsOutput) ToVpcSubnetRouteDeleteQueryParamsOutput() VpcSubnetRouteDeleteQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsOutput) ToVpcSubnetRouteDeleteQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteDeleteQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsOutput) ToVpcSubnetRouteDeleteQueryParamsPtrOutput() VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return o.ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsOutput) ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetRouteDeleteQueryParams) *VpcSubnetRouteDeleteQueryParams {
+		return &v
+	}).(VpcSubnetRouteDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetRouteDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetRouteDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetRouteDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteDeleteQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsPtrOutput) ToVpcSubnetRouteDeleteQueryParamsPtrOutput() VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsPtrOutput) ToVpcSubnetRouteDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteDeleteQueryParamsPtrOutput) Elem() VpcSubnetRouteDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteDeleteQueryParams) VpcSubnetRouteDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetRouteDeleteQueryParams
+		return ret
+	}).(VpcSubnetRouteDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetRouteDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VpcSubnetRouteQueryParams struct {
+	// Query params for the create operation.
+	Create *VpcSubnetRouteCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *VpcSubnetRouteDeleteQueryParams `pulumi:"delete"`
+	// Query params for the update operation.
+	Update *VpcSubnetRouteUpdateQueryParams `pulumi:"update"`
+}
+
+// VpcSubnetRouteQueryParamsInput is an input type that accepts VpcSubnetRouteQueryParamsArgs and VpcSubnetRouteQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteQueryParamsInput` via:
+//
+//	VpcSubnetRouteQueryParamsArgs{...}
+type VpcSubnetRouteQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteQueryParamsOutput() VpcSubnetRouteQueryParamsOutput
+	ToVpcSubnetRouteQueryParamsOutputWithContext(context.Context) VpcSubnetRouteQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type VpcSubnetRouteQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create VpcSubnetRouteCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete VpcSubnetRouteDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the update operation.
+	Update VpcSubnetRouteUpdateQueryParamsPtrInput `pulumi:"update"`
+}
+
+func (VpcSubnetRouteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetRouteQueryParamsArgs) ToVpcSubnetRouteQueryParamsOutput() VpcSubnetRouteQueryParamsOutput {
+	return i.ToVpcSubnetRouteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteQueryParamsArgs) ToVpcSubnetRouteQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteQueryParamsOutput)
+}
+
+func (i VpcSubnetRouteQueryParamsArgs) ToVpcSubnetRouteQueryParamsPtrOutput() VpcSubnetRouteQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteQueryParamsArgs) ToVpcSubnetRouteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteQueryParamsOutput).ToVpcSubnetRouteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetRouteQueryParamsPtrInput is an input type that accepts VpcSubnetRouteQueryParamsArgs, VpcSubnetRouteQueryParamsPtr and VpcSubnetRouteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteQueryParamsPtrInput` via:
+//
+//	        VpcSubnetRouteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetRouteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteQueryParamsPtrOutput() VpcSubnetRouteQueryParamsPtrOutput
+	ToVpcSubnetRouteQueryParamsPtrOutputWithContext(context.Context) VpcSubnetRouteQueryParamsPtrOutput
+}
+
+type vpcSubnetRouteQueryParamsPtrType VpcSubnetRouteQueryParamsArgs
+
+func VpcSubnetRouteQueryParamsPtr(v *VpcSubnetRouteQueryParamsArgs) VpcSubnetRouteQueryParamsPtrInput {
+	return (*vpcSubnetRouteQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetRouteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetRouteQueryParamsPtrType) ToVpcSubnetRouteQueryParamsPtrOutput() VpcSubnetRouteQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetRouteQueryParamsPtrType) ToVpcSubnetRouteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VpcSubnetRouteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteQueryParamsOutput) ToVpcSubnetRouteQueryParamsOutput() VpcSubnetRouteQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteQueryParamsOutput) ToVpcSubnetRouteQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteQueryParamsOutput) ToVpcSubnetRouteQueryParamsPtrOutput() VpcSubnetRouteQueryParamsPtrOutput {
+	return o.ToVpcSubnetRouteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetRouteQueryParamsOutput) ToVpcSubnetRouteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetRouteQueryParams) *VpcSubnetRouteQueryParams {
+		return &v
+	}).(VpcSubnetRouteQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o VpcSubnetRouteQueryParamsOutput) Create() VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetRouteQueryParams) *VpcSubnetRouteCreateQueryParams { return v.Create }).(VpcSubnetRouteCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o VpcSubnetRouteQueryParamsOutput) Delete() VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetRouteQueryParams) *VpcSubnetRouteDeleteQueryParams { return v.Delete }).(VpcSubnetRouteDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o VpcSubnetRouteQueryParamsOutput) Update() VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcSubnetRouteQueryParams) *VpcSubnetRouteUpdateQueryParams { return v.Update }).(VpcSubnetRouteUpdateQueryParamsPtrOutput)
+}
+
+type VpcSubnetRouteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteQueryParamsPtrOutput) ToVpcSubnetRouteQueryParamsPtrOutput() VpcSubnetRouteQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteQueryParamsPtrOutput) ToVpcSubnetRouteQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteQueryParamsPtrOutput) Elem() VpcSubnetRouteQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteQueryParams) VpcSubnetRouteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetRouteQueryParams
+		return ret
+	}).(VpcSubnetRouteQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o VpcSubnetRouteQueryParamsPtrOutput) Create() VpcSubnetRouteCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteQueryParams) *VpcSubnetRouteCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(VpcSubnetRouteCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o VpcSubnetRouteQueryParamsPtrOutput) Delete() VpcSubnetRouteDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteQueryParams) *VpcSubnetRouteDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(VpcSubnetRouteDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o VpcSubnetRouteQueryParamsPtrOutput) Update() VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteQueryParams) *VpcSubnetRouteUpdateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(VpcSubnetRouteUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetRouteUpdateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetRouteUpdateQueryParamsInput is an input type that accepts VpcSubnetRouteUpdateQueryParamsArgs and VpcSubnetRouteUpdateQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteUpdateQueryParamsInput` via:
+//
+//	VpcSubnetRouteUpdateQueryParamsArgs{...}
+type VpcSubnetRouteUpdateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteUpdateQueryParamsOutput() VpcSubnetRouteUpdateQueryParamsOutput
+	ToVpcSubnetRouteUpdateQueryParamsOutputWithContext(context.Context) VpcSubnetRouteUpdateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetRouteUpdateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetRouteUpdateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteUpdateQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetRouteUpdateQueryParamsArgs) ToVpcSubnetRouteUpdateQueryParamsOutput() VpcSubnetRouteUpdateQueryParamsOutput {
+	return i.ToVpcSubnetRouteUpdateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteUpdateQueryParamsArgs) ToVpcSubnetRouteUpdateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteUpdateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteUpdateQueryParamsOutput)
+}
+
+func (i VpcSubnetRouteUpdateQueryParamsArgs) ToVpcSubnetRouteUpdateQueryParamsPtrOutput() VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetRouteUpdateQueryParamsArgs) ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteUpdateQueryParamsOutput).ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetRouteUpdateQueryParamsPtrInput is an input type that accepts VpcSubnetRouteUpdateQueryParamsArgs, VpcSubnetRouteUpdateQueryParamsPtr and VpcSubnetRouteUpdateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetRouteUpdateQueryParamsPtrInput` via:
+//
+//	        VpcSubnetRouteUpdateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetRouteUpdateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetRouteUpdateQueryParamsPtrOutput() VpcSubnetRouteUpdateQueryParamsPtrOutput
+	ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(context.Context) VpcSubnetRouteUpdateQueryParamsPtrOutput
+}
+
+type vpcSubnetRouteUpdateQueryParamsPtrType VpcSubnetRouteUpdateQueryParamsArgs
+
+func VpcSubnetRouteUpdateQueryParamsPtr(v *VpcSubnetRouteUpdateQueryParamsArgs) VpcSubnetRouteUpdateQueryParamsPtrInput {
+	return (*vpcSubnetRouteUpdateQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetRouteUpdateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteUpdateQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetRouteUpdateQueryParamsPtrType) ToVpcSubnetRouteUpdateQueryParamsPtrOutput() VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return i.ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetRouteUpdateQueryParamsPtrType) ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetRouteUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetRouteUpdateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteUpdateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetRouteUpdateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsOutput) ToVpcSubnetRouteUpdateQueryParamsOutput() VpcSubnetRouteUpdateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsOutput) ToVpcSubnetRouteUpdateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetRouteUpdateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsOutput) ToVpcSubnetRouteUpdateQueryParamsPtrOutput() VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return o.ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsOutput) ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetRouteUpdateQueryParams) *VpcSubnetRouteUpdateQueryParams {
+		return &v
+	}).(VpcSubnetRouteUpdateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetRouteUpdateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetRouteUpdateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetRouteUpdateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetRouteUpdateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetRouteUpdateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsPtrOutput) ToVpcSubnetRouteUpdateQueryParamsPtrOutput() VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsPtrOutput) ToVpcSubnetRouteUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetRouteUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetRouteUpdateQueryParamsPtrOutput) Elem() VpcSubnetRouteUpdateQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteUpdateQueryParams) VpcSubnetRouteUpdateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetRouteUpdateQueryParams
+		return ret
+	}).(VpcSubnetRouteUpdateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetRouteUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetRouteUpdateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Member statistics, excluding resources the caller is not permitted to read.
+type VpcSubnetStatistics struct {
+	// The number of members in the VPC subnet.
+	Members *int `pulumi:"members"`
+	// The number of members grouped by resource type.
+	Resources map[string]int `pulumi:"resources"`
+}
+
+// Member statistics, excluding resources the caller is not permitted to read.
+type VpcSubnetStatisticsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetStatisticsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetStatistics)(nil)).Elem()
+}
+
+func (o VpcSubnetStatisticsOutput) ToVpcSubnetStatisticsOutput() VpcSubnetStatisticsOutput {
+	return o
+}
+
+func (o VpcSubnetStatisticsOutput) ToVpcSubnetStatisticsOutputWithContext(ctx context.Context) VpcSubnetStatisticsOutput {
+	return o
+}
+
+// The number of members in the VPC subnet.
+func (o VpcSubnetStatisticsOutput) Members() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v VpcSubnetStatistics) *int { return v.Members }).(pulumi.IntPtrOutput)
+}
+
+// The number of members grouped by resource type.
+func (o VpcSubnetStatisticsOutput) Resources() pulumi.IntMapOutput {
+	return o.ApplyT(func(v VpcSubnetStatistics) map[string]int { return v.Resources }).(pulumi.IntMapOutput)
+}
+
+type VpcSubnetStatisticsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetStatisticsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetStatistics)(nil)).Elem()
+}
+
+func (o VpcSubnetStatisticsPtrOutput) ToVpcSubnetStatisticsPtrOutput() VpcSubnetStatisticsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetStatisticsPtrOutput) ToVpcSubnetStatisticsPtrOutputWithContext(ctx context.Context) VpcSubnetStatisticsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetStatisticsPtrOutput) Elem() VpcSubnetStatisticsOutput {
+	return o.ApplyT(func(v *VpcSubnetStatistics) VpcSubnetStatistics {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetStatistics
+		return ret
+	}).(VpcSubnetStatisticsOutput)
+}
+
+// The number of members in the VPC subnet.
+func (o VpcSubnetStatisticsPtrOutput) Members() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *VpcSubnetStatistics) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Members
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of members grouped by resource type.
+func (o VpcSubnetStatisticsPtrOutput) Resources() pulumi.IntMapOutput {
+	return o.ApplyT(func(v *VpcSubnetStatistics) map[string]int {
+		if v == nil {
+			return nil
+		}
+		return v.Resources
+	}).(pulumi.IntMapOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetUpdateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcSubnetUpdateQueryParamsInput is an input type that accepts VpcSubnetUpdateQueryParamsArgs and VpcSubnetUpdateQueryParamsOutput values.
+// You can construct a concrete instance of `VpcSubnetUpdateQueryParamsInput` via:
+//
+//	VpcSubnetUpdateQueryParamsArgs{...}
+type VpcSubnetUpdateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcSubnetUpdateQueryParamsOutput() VpcSubnetUpdateQueryParamsOutput
+	ToVpcSubnetUpdateQueryParamsOutputWithContext(context.Context) VpcSubnetUpdateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcSubnetUpdateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcSubnetUpdateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetUpdateQueryParams)(nil)).Elem()
+}
+
+func (i VpcSubnetUpdateQueryParamsArgs) ToVpcSubnetUpdateQueryParamsOutput() VpcSubnetUpdateQueryParamsOutput {
+	return i.ToVpcSubnetUpdateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetUpdateQueryParamsArgs) ToVpcSubnetUpdateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetUpdateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetUpdateQueryParamsOutput)
+}
+
+func (i VpcSubnetUpdateQueryParamsArgs) ToVpcSubnetUpdateQueryParamsPtrOutput() VpcSubnetUpdateQueryParamsPtrOutput {
+	return i.ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcSubnetUpdateQueryParamsArgs) ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetUpdateQueryParamsOutput).ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcSubnetUpdateQueryParamsPtrInput is an input type that accepts VpcSubnetUpdateQueryParamsArgs, VpcSubnetUpdateQueryParamsPtr and VpcSubnetUpdateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcSubnetUpdateQueryParamsPtrInput` via:
+//
+//	        VpcSubnetUpdateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcSubnetUpdateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcSubnetUpdateQueryParamsPtrOutput() VpcSubnetUpdateQueryParamsPtrOutput
+	ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(context.Context) VpcSubnetUpdateQueryParamsPtrOutput
+}
+
+type vpcSubnetUpdateQueryParamsPtrType VpcSubnetUpdateQueryParamsArgs
+
+func VpcSubnetUpdateQueryParamsPtr(v *VpcSubnetUpdateQueryParamsArgs) VpcSubnetUpdateQueryParamsPtrInput {
+	return (*vpcSubnetUpdateQueryParamsPtrType)(v)
+}
+
+func (*vpcSubnetUpdateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetUpdateQueryParams)(nil)).Elem()
+}
+
+func (i *vpcSubnetUpdateQueryParamsPtrType) ToVpcSubnetUpdateQueryParamsPtrOutput() VpcSubnetUpdateQueryParamsPtrOutput {
+	return i.ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcSubnetUpdateQueryParamsPtrType) ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcSubnetUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcSubnetUpdateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetUpdateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcSubnetUpdateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetUpdateQueryParamsOutput) ToVpcSubnetUpdateQueryParamsOutput() VpcSubnetUpdateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetUpdateQueryParamsOutput) ToVpcSubnetUpdateQueryParamsOutputWithContext(ctx context.Context) VpcSubnetUpdateQueryParamsOutput {
+	return o
+}
+
+func (o VpcSubnetUpdateQueryParamsOutput) ToVpcSubnetUpdateQueryParamsPtrOutput() VpcSubnetUpdateQueryParamsPtrOutput {
+	return o.ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcSubnetUpdateQueryParamsOutput) ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetUpdateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcSubnetUpdateQueryParams) *VpcSubnetUpdateQueryParams {
+		return &v
+	}).(VpcSubnetUpdateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetUpdateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcSubnetUpdateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcSubnetUpdateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcSubnetUpdateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcSubnetUpdateQueryParams)(nil)).Elem()
+}
+
+func (o VpcSubnetUpdateQueryParamsPtrOutput) ToVpcSubnetUpdateQueryParamsPtrOutput() VpcSubnetUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetUpdateQueryParamsPtrOutput) ToVpcSubnetUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcSubnetUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcSubnetUpdateQueryParamsPtrOutput) Elem() VpcSubnetUpdateQueryParamsOutput {
+	return o.ApplyT(func(v *VpcSubnetUpdateQueryParams) VpcSubnetUpdateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcSubnetUpdateQueryParams
+		return ret
+	}).(VpcSubnetUpdateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcSubnetUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcSubnetUpdateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for the API request.
 type VpcUpdateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
@@ -1794,27 +5217,516 @@ func (o VpcUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput
 	}).(pulumi.StringMapOutput)
 }
 
+// Query params for the API request.
+type VpcsPeeringCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcsPeeringCreateQueryParamsInput is an input type that accepts VpcsPeeringCreateQueryParamsArgs and VpcsPeeringCreateQueryParamsOutput values.
+// You can construct a concrete instance of `VpcsPeeringCreateQueryParamsInput` via:
+//
+//	VpcsPeeringCreateQueryParamsArgs{...}
+type VpcsPeeringCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcsPeeringCreateQueryParamsOutput() VpcsPeeringCreateQueryParamsOutput
+	ToVpcsPeeringCreateQueryParamsOutputWithContext(context.Context) VpcsPeeringCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcsPeeringCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcsPeeringCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcsPeeringCreateQueryParams)(nil)).Elem()
+}
+
+func (i VpcsPeeringCreateQueryParamsArgs) ToVpcsPeeringCreateQueryParamsOutput() VpcsPeeringCreateQueryParamsOutput {
+	return i.ToVpcsPeeringCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcsPeeringCreateQueryParamsArgs) ToVpcsPeeringCreateQueryParamsOutputWithContext(ctx context.Context) VpcsPeeringCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringCreateQueryParamsOutput)
+}
+
+func (i VpcsPeeringCreateQueryParamsArgs) ToVpcsPeeringCreateQueryParamsPtrOutput() VpcsPeeringCreateQueryParamsPtrOutput {
+	return i.ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcsPeeringCreateQueryParamsArgs) ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringCreateQueryParamsOutput).ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcsPeeringCreateQueryParamsPtrInput is an input type that accepts VpcsPeeringCreateQueryParamsArgs, VpcsPeeringCreateQueryParamsPtr and VpcsPeeringCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcsPeeringCreateQueryParamsPtrInput` via:
+//
+//	        VpcsPeeringCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcsPeeringCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcsPeeringCreateQueryParamsPtrOutput() VpcsPeeringCreateQueryParamsPtrOutput
+	ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(context.Context) VpcsPeeringCreateQueryParamsPtrOutput
+}
+
+type vpcsPeeringCreateQueryParamsPtrType VpcsPeeringCreateQueryParamsArgs
+
+func VpcsPeeringCreateQueryParamsPtr(v *VpcsPeeringCreateQueryParamsArgs) VpcsPeeringCreateQueryParamsPtrInput {
+	return (*vpcsPeeringCreateQueryParamsPtrType)(v)
+}
+
+func (*vpcsPeeringCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcsPeeringCreateQueryParams)(nil)).Elem()
+}
+
+func (i *vpcsPeeringCreateQueryParamsPtrType) ToVpcsPeeringCreateQueryParamsPtrOutput() VpcsPeeringCreateQueryParamsPtrOutput {
+	return i.ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcsPeeringCreateQueryParamsPtrType) ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcsPeeringCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcsPeeringCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcsPeeringCreateQueryParams)(nil)).Elem()
+}
+
+func (o VpcsPeeringCreateQueryParamsOutput) ToVpcsPeeringCreateQueryParamsOutput() VpcsPeeringCreateQueryParamsOutput {
+	return o
+}
+
+func (o VpcsPeeringCreateQueryParamsOutput) ToVpcsPeeringCreateQueryParamsOutputWithContext(ctx context.Context) VpcsPeeringCreateQueryParamsOutput {
+	return o
+}
+
+func (o VpcsPeeringCreateQueryParamsOutput) ToVpcsPeeringCreateQueryParamsPtrOutput() VpcsPeeringCreateQueryParamsPtrOutput {
+	return o.ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcsPeeringCreateQueryParamsOutput) ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcsPeeringCreateQueryParams) *VpcsPeeringCreateQueryParams {
+		return &v
+	}).(VpcsPeeringCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcsPeeringCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcsPeeringCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcsPeeringCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcsPeeringCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcsPeeringCreateQueryParams)(nil)).Elem()
+}
+
+func (o VpcsPeeringCreateQueryParamsPtrOutput) ToVpcsPeeringCreateQueryParamsPtrOutput() VpcsPeeringCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcsPeeringCreateQueryParamsPtrOutput) ToVpcsPeeringCreateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcsPeeringCreateQueryParamsPtrOutput) Elem() VpcsPeeringCreateQueryParamsOutput {
+	return o.ApplyT(func(v *VpcsPeeringCreateQueryParams) VpcsPeeringCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcsPeeringCreateQueryParams
+		return ret
+	}).(VpcsPeeringCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcsPeeringCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcsPeeringCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VpcsPeeringQueryParams struct {
+	// Query params for the create operation.
+	Create *VpcsPeeringCreateQueryParams `pulumi:"create"`
+	// Query params for the update operation.
+	Update *VpcsPeeringUpdateQueryParams `pulumi:"update"`
+}
+
+// VpcsPeeringQueryParamsInput is an input type that accepts VpcsPeeringQueryParamsArgs and VpcsPeeringQueryParamsOutput values.
+// You can construct a concrete instance of `VpcsPeeringQueryParamsInput` via:
+//
+//	VpcsPeeringQueryParamsArgs{...}
+type VpcsPeeringQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcsPeeringQueryParamsOutput() VpcsPeeringQueryParamsOutput
+	ToVpcsPeeringQueryParamsOutputWithContext(context.Context) VpcsPeeringQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type VpcsPeeringQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create VpcsPeeringCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the update operation.
+	Update VpcsPeeringUpdateQueryParamsPtrInput `pulumi:"update"`
+}
+
+func (VpcsPeeringQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcsPeeringQueryParams)(nil)).Elem()
+}
+
+func (i VpcsPeeringQueryParamsArgs) ToVpcsPeeringQueryParamsOutput() VpcsPeeringQueryParamsOutput {
+	return i.ToVpcsPeeringQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcsPeeringQueryParamsArgs) ToVpcsPeeringQueryParamsOutputWithContext(ctx context.Context) VpcsPeeringQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringQueryParamsOutput)
+}
+
+func (i VpcsPeeringQueryParamsArgs) ToVpcsPeeringQueryParamsPtrOutput() VpcsPeeringQueryParamsPtrOutput {
+	return i.ToVpcsPeeringQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcsPeeringQueryParamsArgs) ToVpcsPeeringQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringQueryParamsOutput).ToVpcsPeeringQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcsPeeringQueryParamsPtrInput is an input type that accepts VpcsPeeringQueryParamsArgs, VpcsPeeringQueryParamsPtr and VpcsPeeringQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcsPeeringQueryParamsPtrInput` via:
+//
+//	        VpcsPeeringQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcsPeeringQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcsPeeringQueryParamsPtrOutput() VpcsPeeringQueryParamsPtrOutput
+	ToVpcsPeeringQueryParamsPtrOutputWithContext(context.Context) VpcsPeeringQueryParamsPtrOutput
+}
+
+type vpcsPeeringQueryParamsPtrType VpcsPeeringQueryParamsArgs
+
+func VpcsPeeringQueryParamsPtr(v *VpcsPeeringQueryParamsArgs) VpcsPeeringQueryParamsPtrInput {
+	return (*vpcsPeeringQueryParamsPtrType)(v)
+}
+
+func (*vpcsPeeringQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcsPeeringQueryParams)(nil)).Elem()
+}
+
+func (i *vpcsPeeringQueryParamsPtrType) ToVpcsPeeringQueryParamsPtrOutput() VpcsPeeringQueryParamsPtrOutput {
+	return i.ToVpcsPeeringQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcsPeeringQueryParamsPtrType) ToVpcsPeeringQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VpcsPeeringQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcsPeeringQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcsPeeringQueryParams)(nil)).Elem()
+}
+
+func (o VpcsPeeringQueryParamsOutput) ToVpcsPeeringQueryParamsOutput() VpcsPeeringQueryParamsOutput {
+	return o
+}
+
+func (o VpcsPeeringQueryParamsOutput) ToVpcsPeeringQueryParamsOutputWithContext(ctx context.Context) VpcsPeeringQueryParamsOutput {
+	return o
+}
+
+func (o VpcsPeeringQueryParamsOutput) ToVpcsPeeringQueryParamsPtrOutput() VpcsPeeringQueryParamsPtrOutput {
+	return o.ToVpcsPeeringQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcsPeeringQueryParamsOutput) ToVpcsPeeringQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcsPeeringQueryParams) *VpcsPeeringQueryParams {
+		return &v
+	}).(VpcsPeeringQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o VpcsPeeringQueryParamsOutput) Create() VpcsPeeringCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcsPeeringQueryParams) *VpcsPeeringCreateQueryParams { return v.Create }).(VpcsPeeringCreateQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o VpcsPeeringQueryParamsOutput) Update() VpcsPeeringUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VpcsPeeringQueryParams) *VpcsPeeringUpdateQueryParams { return v.Update }).(VpcsPeeringUpdateQueryParamsPtrOutput)
+}
+
+type VpcsPeeringQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcsPeeringQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcsPeeringQueryParams)(nil)).Elem()
+}
+
+func (o VpcsPeeringQueryParamsPtrOutput) ToVpcsPeeringQueryParamsPtrOutput() VpcsPeeringQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcsPeeringQueryParamsPtrOutput) ToVpcsPeeringQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcsPeeringQueryParamsPtrOutput) Elem() VpcsPeeringQueryParamsOutput {
+	return o.ApplyT(func(v *VpcsPeeringQueryParams) VpcsPeeringQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcsPeeringQueryParams
+		return ret
+	}).(VpcsPeeringQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o VpcsPeeringQueryParamsPtrOutput) Create() VpcsPeeringCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcsPeeringQueryParams) *VpcsPeeringCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(VpcsPeeringCreateQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o VpcsPeeringQueryParamsPtrOutput) Update() VpcsPeeringUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VpcsPeeringQueryParams) *VpcsPeeringUpdateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(VpcsPeeringUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcsPeeringUpdateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VpcsPeeringUpdateQueryParamsInput is an input type that accepts VpcsPeeringUpdateQueryParamsArgs and VpcsPeeringUpdateQueryParamsOutput values.
+// You can construct a concrete instance of `VpcsPeeringUpdateQueryParamsInput` via:
+//
+//	VpcsPeeringUpdateQueryParamsArgs{...}
+type VpcsPeeringUpdateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVpcsPeeringUpdateQueryParamsOutput() VpcsPeeringUpdateQueryParamsOutput
+	ToVpcsPeeringUpdateQueryParamsOutputWithContext(context.Context) VpcsPeeringUpdateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VpcsPeeringUpdateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VpcsPeeringUpdateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcsPeeringUpdateQueryParams)(nil)).Elem()
+}
+
+func (i VpcsPeeringUpdateQueryParamsArgs) ToVpcsPeeringUpdateQueryParamsOutput() VpcsPeeringUpdateQueryParamsOutput {
+	return i.ToVpcsPeeringUpdateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VpcsPeeringUpdateQueryParamsArgs) ToVpcsPeeringUpdateQueryParamsOutputWithContext(ctx context.Context) VpcsPeeringUpdateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringUpdateQueryParamsOutput)
+}
+
+func (i VpcsPeeringUpdateQueryParamsArgs) ToVpcsPeeringUpdateQueryParamsPtrOutput() VpcsPeeringUpdateQueryParamsPtrOutput {
+	return i.ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VpcsPeeringUpdateQueryParamsArgs) ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringUpdateQueryParamsOutput).ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VpcsPeeringUpdateQueryParamsPtrInput is an input type that accepts VpcsPeeringUpdateQueryParamsArgs, VpcsPeeringUpdateQueryParamsPtr and VpcsPeeringUpdateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VpcsPeeringUpdateQueryParamsPtrInput` via:
+//
+//	        VpcsPeeringUpdateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VpcsPeeringUpdateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVpcsPeeringUpdateQueryParamsPtrOutput() VpcsPeeringUpdateQueryParamsPtrOutput
+	ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(context.Context) VpcsPeeringUpdateQueryParamsPtrOutput
+}
+
+type vpcsPeeringUpdateQueryParamsPtrType VpcsPeeringUpdateQueryParamsArgs
+
+func VpcsPeeringUpdateQueryParamsPtr(v *VpcsPeeringUpdateQueryParamsArgs) VpcsPeeringUpdateQueryParamsPtrInput {
+	return (*vpcsPeeringUpdateQueryParamsPtrType)(v)
+}
+
+func (*vpcsPeeringUpdateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcsPeeringUpdateQueryParams)(nil)).Elem()
+}
+
+func (i *vpcsPeeringUpdateQueryParamsPtrType) ToVpcsPeeringUpdateQueryParamsPtrOutput() VpcsPeeringUpdateQueryParamsPtrOutput {
+	return i.ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *vpcsPeeringUpdateQueryParamsPtrType) ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VpcsPeeringUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VpcsPeeringUpdateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VpcsPeeringUpdateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcsPeeringUpdateQueryParams)(nil)).Elem()
+}
+
+func (o VpcsPeeringUpdateQueryParamsOutput) ToVpcsPeeringUpdateQueryParamsOutput() VpcsPeeringUpdateQueryParamsOutput {
+	return o
+}
+
+func (o VpcsPeeringUpdateQueryParamsOutput) ToVpcsPeeringUpdateQueryParamsOutputWithContext(ctx context.Context) VpcsPeeringUpdateQueryParamsOutput {
+	return o
+}
+
+func (o VpcsPeeringUpdateQueryParamsOutput) ToVpcsPeeringUpdateQueryParamsPtrOutput() VpcsPeeringUpdateQueryParamsPtrOutput {
+	return o.ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VpcsPeeringUpdateQueryParamsOutput) ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringUpdateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcsPeeringUpdateQueryParams) *VpcsPeeringUpdateQueryParams {
+		return &v
+	}).(VpcsPeeringUpdateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcsPeeringUpdateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VpcsPeeringUpdateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VpcsPeeringUpdateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcsPeeringUpdateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcsPeeringUpdateQueryParams)(nil)).Elem()
+}
+
+func (o VpcsPeeringUpdateQueryParamsPtrOutput) ToVpcsPeeringUpdateQueryParamsPtrOutput() VpcsPeeringUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcsPeeringUpdateQueryParamsPtrOutput) ToVpcsPeeringUpdateQueryParamsPtrOutputWithContext(ctx context.Context) VpcsPeeringUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VpcsPeeringUpdateQueryParamsPtrOutput) Elem() VpcsPeeringUpdateQueryParamsOutput {
+	return o.ApplyT(func(v *VpcsPeeringUpdateQueryParams) VpcsPeeringUpdateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VpcsPeeringUpdateQueryParams
+		return ret
+	}).(VpcsPeeringUpdateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VpcsPeeringUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VpcsPeeringUpdateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcQueryParamsInput)(nil)).Elem(), GetVpcQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcQueryParamsPtrInput)(nil)).Elem(), GetVpcQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetQueryParamsInput)(nil)).Elem(), GetVpcSubnetQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVpcSubnetQueryParamsPtrInput)(nil)).Elem(), GetVpcSubnetQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcRoutesQueryParamsInput)(nil)).Elem(), ListVpcRoutesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcRoutesQueryParamsPtrInput)(nil)).Elem(), ListVpcRoutesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcSubnetRoutesQueryParamsInput)(nil)).Elem(), ListVpcSubnetRoutesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcSubnetRoutesQueryParamsPtrInput)(nil)).Elem(), ListVpcSubnetRoutesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcSubnetsMembersQueryParamsInput)(nil)).Elem(), ListVpcSubnetsMembersQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcSubnetsMembersQueryParamsPtrInput)(nil)).Elem(), ListVpcSubnetsMembersQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcSubnetsQueryParamsInput)(nil)).Elem(), ListVpcSubnetsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcSubnetsQueryParamsPtrInput)(nil)).Elem(), ListVpcSubnetsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcsMembersQueryParamsInput)(nil)).Elem(), ListVpcsMembersQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcsMembersQueryParamsPtrInput)(nil)).Elem(), ListVpcsMembersQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcsPeeringsQueryParamsInput)(nil)).Elem(), ListVpcsPeeringsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcsPeeringsQueryParamsPtrInput)(nil)).Elem(), ListVpcsPeeringsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcsQueryParamsInput)(nil)).Elem(), ListVpcsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVpcsQueryParamsPtrInput)(nil)).Elem(), ListVpcsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcCreateQueryParamsInput)(nil)).Elem(), VpcCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcCreateQueryParamsPtrInput)(nil)).Elem(), VpcCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcDeleteQueryParamsInput)(nil)).Elem(), VpcDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcDeleteQueryParamsPtrInput)(nil)).Elem(), VpcDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcPutQueryParamsInput)(nil)).Elem(), VpcPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcPutQueryParamsPtrInput)(nil)).Elem(), VpcPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcQueryParamsInput)(nil)).Elem(), VpcQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcQueryParamsPtrInput)(nil)).Elem(), VpcQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcReadQueryParamsInput)(nil)).Elem(), VpcReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcReadQueryParamsPtrInput)(nil)).Elem(), VpcReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetCreateQueryParamsInput)(nil)).Elem(), VpcSubnetCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetCreateQueryParamsPtrInput)(nil)).Elem(), VpcSubnetCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetDeleteQueryParamsInput)(nil)).Elem(), VpcSubnetDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetDeleteQueryParamsPtrInput)(nil)).Elem(), VpcSubnetDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetQueryParamsInput)(nil)).Elem(), VpcSubnetQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetQueryParamsPtrInput)(nil)).Elem(), VpcSubnetQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetReadQueryParamsInput)(nil)).Elem(), VpcSubnetReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetReadQueryParamsPtrInput)(nil)).Elem(), VpcSubnetReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteCreateQueryParamsInput)(nil)).Elem(), VpcSubnetRouteCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteCreateQueryParamsPtrInput)(nil)).Elem(), VpcSubnetRouteCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteDeleteQueryParamsInput)(nil)).Elem(), VpcSubnetRouteDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteDeleteQueryParamsPtrInput)(nil)).Elem(), VpcSubnetRouteDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteQueryParamsInput)(nil)).Elem(), VpcSubnetRouteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteQueryParamsPtrInput)(nil)).Elem(), VpcSubnetRouteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteUpdateQueryParamsInput)(nil)).Elem(), VpcSubnetRouteUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetRouteUpdateQueryParamsPtrInput)(nil)).Elem(), VpcSubnetRouteUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetUpdateQueryParamsInput)(nil)).Elem(), VpcSubnetUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcSubnetUpdateQueryParamsPtrInput)(nil)).Elem(), VpcSubnetUpdateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcUpdateQueryParamsInput)(nil)).Elem(), VpcUpdateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcUpdateQueryParamsPtrInput)(nil)).Elem(), VpcUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcsPeeringCreateQueryParamsInput)(nil)).Elem(), VpcsPeeringCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcsPeeringCreateQueryParamsPtrInput)(nil)).Elem(), VpcsPeeringCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcsPeeringQueryParamsInput)(nil)).Elem(), VpcsPeeringQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcsPeeringQueryParamsPtrInput)(nil)).Elem(), VpcsPeeringQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcsPeeringUpdateQueryParamsInput)(nil)).Elem(), VpcsPeeringUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcsPeeringUpdateQueryParamsPtrInput)(nil)).Elem(), VpcsPeeringUpdateQueryParamsArgs{})
 	pulumi.RegisterOutputType(GetVpcQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetVpcQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetVpcSubnetQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListVpcRoutesQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListVpcRoutesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListVpcSubnetRoutesQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListVpcSubnetRoutesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListVpcSubnetsMembersQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListVpcSubnetsMembersQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListVpcSubnetsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListVpcSubnetsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListVpcsMembersQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListVpcsMembersQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ListVpcsPeeringsQueryParamsOutput{})
+	pulumi.RegisterOutputType(ListVpcsPeeringsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListVpcsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListVpcsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MetaMetaOutput{})
@@ -1822,6 +5734,9 @@ func init() {
 	pulumi.RegisterOutputType(PageLinksPtrOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesOutput{})
 	pulumi.RegisterOutputType(PageLinksPagesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(RouteOutput{})
+	pulumi.RegisterOutputType(RoutePtrOutput{})
+	pulumi.RegisterOutputType(RouteArrayOutput{})
 	pulumi.RegisterOutputType(VpcTypeOutput{})
 	pulumi.RegisterOutputType(VpcTypePtrOutput{})
 	pulumi.RegisterOutputType(VpcTypeArrayOutput{})
@@ -1831,10 +5746,46 @@ func init() {
 	pulumi.RegisterOutputType(VpcDeleteQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VpcMemberOutput{})
 	pulumi.RegisterOutputType(VpcMemberArrayOutput{})
+	pulumi.RegisterOutputType(VpcPeeringOutput{})
+	pulumi.RegisterOutputType(VpcPeeringPtrOutput{})
+	pulumi.RegisterOutputType(VpcPeeringArrayOutput{})
+	pulumi.RegisterOutputType(VpcPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VpcQueryParamsOutput{})
 	pulumi.RegisterOutputType(VpcQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VpcReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(VpcReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetTypeOutput{})
+	pulumi.RegisterOutputType(VpcSubnetTypePtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetTypeArrayOutput{})
+	pulumi.RegisterOutputType(VpcSubnetCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetMetaOutput{})
+	pulumi.RegisterOutputType(VpcSubnetMetaPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteUpdateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetRouteUpdateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetStatisticsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetStatisticsPtrOutput{})
+	pulumi.RegisterOutputType(VpcSubnetUpdateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcSubnetUpdateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VpcUpdateQueryParamsOutput{})
 	pulumi.RegisterOutputType(VpcUpdateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcsPeeringCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcsPeeringCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcsPeeringQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcsPeeringQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VpcsPeeringUpdateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VpcsPeeringUpdateQueryParamsPtrOutput{})
 }

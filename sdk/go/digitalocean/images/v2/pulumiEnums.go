@@ -388,6 +388,7 @@ const (
 	ImageRegionsItemSfo3 = ImageRegionsItem("sfo3")
 	ImageRegionsItemSgp1 = ImageRegionsItem("sgp1")
 	ImageRegionsItemTor1 = ImageRegionsItem("tor1")
+	ImageRegionsItemSyd1 = ImageRegionsItem("syd1")
 )
 
 type ImageRegionsItemOutput struct{ *pulumi.OutputState }
@@ -889,6 +890,7 @@ const (
 	ImagesCustomPropertiesRegionSfo3 = ImagesCustomPropertiesRegion("sfo3")
 	ImagesCustomPropertiesRegionSgp1 = ImagesCustomPropertiesRegion("sgp1")
 	ImagesCustomPropertiesRegionTor1 = ImagesCustomPropertiesRegion("tor1")
+	ImagesCustomPropertiesRegionSyd1 = ImagesCustomPropertiesRegion("syd1")
 )
 
 func (ImagesCustomPropertiesRegion) ElementType() reflect.Type {
@@ -1027,6 +1029,7 @@ func (o ImagesCustomPropertiesRegionPtrOutput) ToStringPtrOutputWithContext(ctx 
 //	ImagesCustomPropertiesRegionSfo3
 //	ImagesCustomPropertiesRegionSgp1
 //	ImagesCustomPropertiesRegionTor1
+//	ImagesCustomPropertiesRegionSyd1
 type ImagesCustomPropertiesRegionInput interface {
 	pulumi.Input
 
@@ -1336,6 +1339,7 @@ const (
 	TransferPropertiesRegionSfo3 = TransferPropertiesRegion("sfo3")
 	TransferPropertiesRegionSgp1 = TransferPropertiesRegion("sgp1")
 	TransferPropertiesRegionTor1 = TransferPropertiesRegion("tor1")
+	TransferPropertiesRegionSyd1 = TransferPropertiesRegion("syd1")
 )
 
 func (TransferPropertiesRegion) ElementType() reflect.Type {
@@ -1474,6 +1478,7 @@ func (o TransferPropertiesRegionPtrOutput) ToStringPtrOutputWithContext(ctx cont
 //	TransferPropertiesRegionSfo3
 //	TransferPropertiesRegionSgp1
 //	TransferPropertiesRegionTor1
+//	TransferPropertiesRegionSyd1
 type TransferPropertiesRegionInput interface {
 	pulumi.Input
 

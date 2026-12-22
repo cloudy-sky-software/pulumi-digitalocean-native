@@ -19,6 +19,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     {
         public readonly Outputs.AppsDeployment? ActiveDeployment;
         public readonly string? CreatedAt;
+        public readonly ImmutableArray<Outputs.AppsDedicatedEgressIp> DedicatedIps;
         public readonly string? DefaultIngress;
         public readonly ImmutableArray<Outputs.AppsDomain> Domains;
         public readonly string? Id;
@@ -30,6 +31,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         public readonly string? OwnerUuid;
         public readonly Outputs.AppPendingDeployment? PendingDeployment;
         public readonly Outputs.AppPinnedDeployment? PinnedDeployment;
+        /// <summary>
+        /// Requires `project:read` scope.
+        /// </summary>
         public readonly string? ProjectId;
         public readonly Outputs.AppsRegion? Region;
         /// <summary>
@@ -38,12 +42,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         public readonly Outputs.AppSpec Spec;
         public readonly string? TierSlug;
         public readonly string? UpdatedAt;
+        public readonly Outputs.AppsVpc? Vpc;
 
         [OutputConstructor]
         private App(
             Outputs.AppsDeployment? activeDeployment,
 
             string? createdAt,
+
+            ImmutableArray<Outputs.AppsDedicatedEgressIp> dedicatedIps,
 
             string? defaultIngress,
 
@@ -75,10 +82,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             string? tierSlug,
 
-            string? updatedAt)
+            string? updatedAt,
+
+            Outputs.AppsVpc? vpc)
         {
             ActiveDeployment = activeDeployment;
             CreatedAt = createdAt;
+            DedicatedIps = dedicatedIps;
             DefaultIngress = defaultIngress;
             Domains = domains;
             Id = id;
@@ -95,6 +105,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
             Spec = spec;
             TierSlug = tierSlug;
             UpdatedAt = updatedAt;
+            Vpc = vpc;
         }
     }
 }

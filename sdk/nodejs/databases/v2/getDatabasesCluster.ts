@@ -27,7 +27,7 @@ export interface GetDatabasesClusterArgs {
 }
 
 export interface GetDatabasesClusterResult {
-    readonly database: outputs.databases.v2.DatabaseCluster;
+    readonly database: outputs.databases.v2.DatabaseClusterRead;
 }
 export function getDatabasesClusterOutput(args: GetDatabasesClusterOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDatabasesClusterResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

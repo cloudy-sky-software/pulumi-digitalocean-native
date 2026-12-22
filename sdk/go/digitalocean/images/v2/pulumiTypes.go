@@ -17,9 +17,10 @@ type Action struct {
 	// A time value given in ISO8601 combined date and time format that represents when the action was completed.
 	CompletedAt *string `pulumi:"completedAt"`
 	// A unique numeric ID that can be used to identify and reference an action.
-	Id         *int              `pulumi:"id"`
-	Region     *Region           `pulumi:"region"`
-	RegionSlug *ActionRegionSlug `pulumi:"regionSlug"`
+	Id     *int    `pulumi:"id"`
+	Region *Region `pulumi:"region"`
+	// A human-readable string that is used as a unique identifier for each region.
+	RegionSlug *string `pulumi:"regionSlug"`
 	// A unique identifier for the resource that the action is associated with.
 	ResourceId *int `pulumi:"resourceId"`
 	// The type of resource that the action is associated with.
@@ -73,8 +74,9 @@ func (o ActionOutput) Region() RegionPtrOutput {
 	return o.ApplyT(func(v Action) *Region { return v.Region }).(RegionPtrOutput)
 }
 
-func (o ActionOutput) RegionSlug() ActionRegionSlugPtrOutput {
-	return o.ApplyT(func(v Action) *ActionRegionSlug { return v.RegionSlug }).(ActionRegionSlugPtrOutput)
+// A human-readable string that is used as a unique identifier for each region.
+func (o ActionOutput) RegionSlug() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Action) *string { return v.RegionSlug }).(pulumi.StringPtrOutput)
 }
 
 // A unique identifier for the resource that the action is associated with.
@@ -120,47 +122,6 @@ func (o ActionArrayOutput) Index(i pulumi.IntInput) ActionOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Action {
 		return vs[0].([]Action)[vs[1].(int)]
 	}).(ActionOutput)
-}
-
-type ActionRegionSlug struct {
-}
-
-type ActionRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutput() ActionRegionSlugOutput {
-	return o
-}
-
-func (o ActionRegionSlugOutput) ToActionRegionSlugOutputWithContext(ctx context.Context) ActionRegionSlugOutput {
-	return o
-}
-
-type ActionRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (ActionRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ActionRegionSlug)(nil)).Elem()
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutput() ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) ToActionRegionSlugPtrOutputWithContext(ctx context.Context) ActionRegionSlugPtrOutput {
-	return o
-}
-
-func (o ActionRegionSlugPtrOutput) Elem() ActionRegionSlugOutput {
-	return o.ApplyT(func(v *ActionRegionSlug) ActionRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret ActionRegionSlug
-		return ret
-	}).(ActionRegionSlugOutput)
 }
 
 // Query params for the API request.
@@ -441,47 +402,6 @@ func (o ConvertQueryParamsPtrOutput) Create() ConvertCreateQueryParamsPtrOutput 
 		}
 		return v.Create
 	}).(ConvertCreateQueryParamsPtrOutput)
-}
-
-type ConvertRegionSlug struct {
-}
-
-type ConvertRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (ConvertRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ConvertRegionSlug)(nil)).Elem()
-}
-
-func (o ConvertRegionSlugOutput) ToConvertRegionSlugOutput() ConvertRegionSlugOutput {
-	return o
-}
-
-func (o ConvertRegionSlugOutput) ToConvertRegionSlugOutputWithContext(ctx context.Context) ConvertRegionSlugOutput {
-	return o
-}
-
-type ConvertRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (ConvertRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ConvertRegionSlug)(nil)).Elem()
-}
-
-func (o ConvertRegionSlugPtrOutput) ToConvertRegionSlugPtrOutput() ConvertRegionSlugPtrOutput {
-	return o
-}
-
-func (o ConvertRegionSlugPtrOutput) ToConvertRegionSlugPtrOutputWithContext(ctx context.Context) ConvertRegionSlugPtrOutput {
-	return o
-}
-
-func (o ConvertRegionSlugPtrOutput) Elem() ConvertRegionSlugOutput {
-	return o.ApplyT(func(v *ConvertRegionSlug) ConvertRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret ConvertRegionSlug
-		return ret
-	}).(ConvertRegionSlugOutput)
 }
 
 // Query params for the API request.
@@ -795,7 +715,7 @@ type Image struct {
 	// A status string indicating the state of a custom image. This may be `NEW`,
 	//  `available`, `pending`, `deleted`, or `retired`.
 	Status *ImageStatus `pulumi:"status"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 	// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this specifies whether an image is a DigitalOcean base OS image, user-generated Droplet snapshot, automatically created Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS worker nodes).
 	Type *ImageType `pulumi:"type"`
@@ -879,7 +799,7 @@ func (o ImageOutput) Status() ImageStatusPtrOutput {
 	return o.ApplyT(func(v Image) *ImageStatus { return v.Status }).(ImageStatusPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o ImageOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Image) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -1037,7 +957,7 @@ func (o ImagePtrOutput) Status() ImageStatusPtrOutput {
 	}).(ImageStatusPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o ImagePtrOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Image) []string {
 		if v == nil {
@@ -1075,6 +995,1132 @@ func (o ImageArrayOutput) Index(i pulumi.IntInput) ImageOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Image {
 		return vs[0].([]Image)[vs[1].(int)]
 	}).(ImageOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferAcceptCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ImagesAccountTransferAcceptCreateQueryParamsInput is an input type that accepts ImagesAccountTransferAcceptCreateQueryParamsArgs and ImagesAccountTransferAcceptCreateQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferAcceptCreateQueryParamsInput` via:
+//
+//	ImagesAccountTransferAcceptCreateQueryParamsArgs{...}
+type ImagesAccountTransferAcceptCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferAcceptCreateQueryParamsOutput() ImagesAccountTransferAcceptCreateQueryParamsOutput
+	ToImagesAccountTransferAcceptCreateQueryParamsOutputWithContext(context.Context) ImagesAccountTransferAcceptCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type ImagesAccountTransferAcceptCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ImagesAccountTransferAcceptCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferAcceptCreateQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferAcceptCreateQueryParamsArgs) ToImagesAccountTransferAcceptCreateQueryParamsOutput() ImagesAccountTransferAcceptCreateQueryParamsOutput {
+	return i.ToImagesAccountTransferAcceptCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferAcceptCreateQueryParamsArgs) ToImagesAccountTransferAcceptCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferAcceptCreateQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferAcceptCreateQueryParamsArgs) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutput() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferAcceptCreateQueryParamsArgs) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferAcceptCreateQueryParamsOutput).ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferAcceptCreateQueryParamsPtrInput is an input type that accepts ImagesAccountTransferAcceptCreateQueryParamsArgs, ImagesAccountTransferAcceptCreateQueryParamsPtr and ImagesAccountTransferAcceptCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferAcceptCreateQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferAcceptCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferAcceptCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferAcceptCreateQueryParamsPtrOutput() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput
+	ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferAcceptCreateQueryParamsPtrOutput
+}
+
+type imagesAccountTransferAcceptCreateQueryParamsPtrType ImagesAccountTransferAcceptCreateQueryParamsArgs
+
+func ImagesAccountTransferAcceptCreateQueryParamsPtr(v *ImagesAccountTransferAcceptCreateQueryParamsArgs) ImagesAccountTransferAcceptCreateQueryParamsPtrInput {
+	return (*imagesAccountTransferAcceptCreateQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferAcceptCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferAcceptCreateQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferAcceptCreateQueryParamsPtrType) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutput() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferAcceptCreateQueryParamsPtrType) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferAcceptCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferAcceptCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferAcceptCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferAcceptCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsOutput) ToImagesAccountTransferAcceptCreateQueryParamsOutput() ImagesAccountTransferAcceptCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsOutput) ToImagesAccountTransferAcceptCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsOutput) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutput() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsOutput) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferAcceptCreateQueryParams) *ImagesAccountTransferAcceptCreateQueryParams {
+		return &v
+	}).(ImagesAccountTransferAcceptCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferAcceptCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ImagesAccountTransferAcceptCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ImagesAccountTransferAcceptCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferAcceptCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferAcceptCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsPtrOutput) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutput() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsPtrOutput) ToImagesAccountTransferAcceptCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptCreateQueryParamsPtrOutput) Elem() ImagesAccountTransferAcceptCreateQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferAcceptCreateQueryParams) ImagesAccountTransferAcceptCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferAcceptCreateQueryParams
+		return ret
+	}).(ImagesAccountTransferAcceptCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferAcceptCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferAcceptCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferAcceptQueryParams struct {
+	// Query params for the create operation.
+	Create *ImagesAccountTransferAcceptCreateQueryParams `pulumi:"create"`
+}
+
+// ImagesAccountTransferAcceptQueryParamsInput is an input type that accepts ImagesAccountTransferAcceptQueryParamsArgs and ImagesAccountTransferAcceptQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferAcceptQueryParamsInput` via:
+//
+//	ImagesAccountTransferAcceptQueryParamsArgs{...}
+type ImagesAccountTransferAcceptQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferAcceptQueryParamsOutput() ImagesAccountTransferAcceptQueryParamsOutput
+	ToImagesAccountTransferAcceptQueryParamsOutputWithContext(context.Context) ImagesAccountTransferAcceptQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferAcceptQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create ImagesAccountTransferAcceptCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (ImagesAccountTransferAcceptQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferAcceptQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferAcceptQueryParamsArgs) ToImagesAccountTransferAcceptQueryParamsOutput() ImagesAccountTransferAcceptQueryParamsOutput {
+	return i.ToImagesAccountTransferAcceptQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferAcceptQueryParamsArgs) ToImagesAccountTransferAcceptQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferAcceptQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferAcceptQueryParamsArgs) ToImagesAccountTransferAcceptQueryParamsPtrOutput() ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferAcceptQueryParamsArgs) ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferAcceptQueryParamsOutput).ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferAcceptQueryParamsPtrInput is an input type that accepts ImagesAccountTransferAcceptQueryParamsArgs, ImagesAccountTransferAcceptQueryParamsPtr and ImagesAccountTransferAcceptQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferAcceptQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferAcceptQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferAcceptQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferAcceptQueryParamsPtrOutput() ImagesAccountTransferAcceptQueryParamsPtrOutput
+	ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferAcceptQueryParamsPtrOutput
+}
+
+type imagesAccountTransferAcceptQueryParamsPtrType ImagesAccountTransferAcceptQueryParamsArgs
+
+func ImagesAccountTransferAcceptQueryParamsPtr(v *ImagesAccountTransferAcceptQueryParamsArgs) ImagesAccountTransferAcceptQueryParamsPtrInput {
+	return (*imagesAccountTransferAcceptQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferAcceptQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferAcceptQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferAcceptQueryParamsPtrType) ToImagesAccountTransferAcceptQueryParamsPtrOutput() ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferAcceptQueryParamsPtrType) ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferAcceptQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferAcceptQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferAcceptQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferAcceptQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsOutput) ToImagesAccountTransferAcceptQueryParamsOutput() ImagesAccountTransferAcceptQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsOutput) ToImagesAccountTransferAcceptQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsOutput) ToImagesAccountTransferAcceptQueryParamsPtrOutput() ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsOutput) ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferAcceptQueryParams) *ImagesAccountTransferAcceptQueryParams {
+		return &v
+	}).(ImagesAccountTransferAcceptQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferAcceptQueryParamsOutput) Create() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v ImagesAccountTransferAcceptQueryParams) *ImagesAccountTransferAcceptCreateQueryParams {
+		return v.Create
+	}).(ImagesAccountTransferAcceptCreateQueryParamsPtrOutput)
+}
+
+type ImagesAccountTransferAcceptQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferAcceptQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferAcceptQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsPtrOutput) ToImagesAccountTransferAcceptQueryParamsPtrOutput() ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsPtrOutput) ToImagesAccountTransferAcceptQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferAcceptQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferAcceptQueryParamsPtrOutput) Elem() ImagesAccountTransferAcceptQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferAcceptQueryParams) ImagesAccountTransferAcceptQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferAcceptQueryParams
+		return ret
+	}).(ImagesAccountTransferAcceptQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferAcceptQueryParamsPtrOutput) Create() ImagesAccountTransferAcceptCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferAcceptQueryParams) *ImagesAccountTransferAcceptCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(ImagesAccountTransferAcceptCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferCancelCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ImagesAccountTransferCancelCreateQueryParamsInput is an input type that accepts ImagesAccountTransferCancelCreateQueryParamsArgs and ImagesAccountTransferCancelCreateQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferCancelCreateQueryParamsInput` via:
+//
+//	ImagesAccountTransferCancelCreateQueryParamsArgs{...}
+type ImagesAccountTransferCancelCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferCancelCreateQueryParamsOutput() ImagesAccountTransferCancelCreateQueryParamsOutput
+	ToImagesAccountTransferCancelCreateQueryParamsOutputWithContext(context.Context) ImagesAccountTransferCancelCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type ImagesAccountTransferCancelCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ImagesAccountTransferCancelCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferCancelCreateQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferCancelCreateQueryParamsArgs) ToImagesAccountTransferCancelCreateQueryParamsOutput() ImagesAccountTransferCancelCreateQueryParamsOutput {
+	return i.ToImagesAccountTransferCancelCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferCancelCreateQueryParamsArgs) ToImagesAccountTransferCancelCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferCancelCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCancelCreateQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferCancelCreateQueryParamsArgs) ToImagesAccountTransferCancelCreateQueryParamsPtrOutput() ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferCancelCreateQueryParamsArgs) ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCancelCreateQueryParamsOutput).ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferCancelCreateQueryParamsPtrInput is an input type that accepts ImagesAccountTransferCancelCreateQueryParamsArgs, ImagesAccountTransferCancelCreateQueryParamsPtr and ImagesAccountTransferCancelCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferCancelCreateQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferCancelCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferCancelCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferCancelCreateQueryParamsPtrOutput() ImagesAccountTransferCancelCreateQueryParamsPtrOutput
+	ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferCancelCreateQueryParamsPtrOutput
+}
+
+type imagesAccountTransferCancelCreateQueryParamsPtrType ImagesAccountTransferCancelCreateQueryParamsArgs
+
+func ImagesAccountTransferCancelCreateQueryParamsPtr(v *ImagesAccountTransferCancelCreateQueryParamsArgs) ImagesAccountTransferCancelCreateQueryParamsPtrInput {
+	return (*imagesAccountTransferCancelCreateQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferCancelCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferCancelCreateQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferCancelCreateQueryParamsPtrType) ToImagesAccountTransferCancelCreateQueryParamsPtrOutput() ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferCancelCreateQueryParamsPtrType) ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCancelCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferCancelCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferCancelCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferCancelCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsOutput) ToImagesAccountTransferCancelCreateQueryParamsOutput() ImagesAccountTransferCancelCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsOutput) ToImagesAccountTransferCancelCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferCancelCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsOutput) ToImagesAccountTransferCancelCreateQueryParamsPtrOutput() ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsOutput) ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferCancelCreateQueryParams) *ImagesAccountTransferCancelCreateQueryParams {
+		return &v
+	}).(ImagesAccountTransferCancelCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferCancelCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ImagesAccountTransferCancelCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ImagesAccountTransferCancelCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferCancelCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferCancelCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsPtrOutput) ToImagesAccountTransferCancelCreateQueryParamsPtrOutput() ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsPtrOutput) ToImagesAccountTransferCancelCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelCreateQueryParamsPtrOutput) Elem() ImagesAccountTransferCancelCreateQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferCancelCreateQueryParams) ImagesAccountTransferCancelCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferCancelCreateQueryParams
+		return ret
+	}).(ImagesAccountTransferCancelCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferCancelCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferCancelCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferCancelQueryParams struct {
+	// Query params for the create operation.
+	Create *ImagesAccountTransferCancelCreateQueryParams `pulumi:"create"`
+}
+
+// ImagesAccountTransferCancelQueryParamsInput is an input type that accepts ImagesAccountTransferCancelQueryParamsArgs and ImagesAccountTransferCancelQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferCancelQueryParamsInput` via:
+//
+//	ImagesAccountTransferCancelQueryParamsArgs{...}
+type ImagesAccountTransferCancelQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferCancelQueryParamsOutput() ImagesAccountTransferCancelQueryParamsOutput
+	ToImagesAccountTransferCancelQueryParamsOutputWithContext(context.Context) ImagesAccountTransferCancelQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferCancelQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create ImagesAccountTransferCancelCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (ImagesAccountTransferCancelQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferCancelQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferCancelQueryParamsArgs) ToImagesAccountTransferCancelQueryParamsOutput() ImagesAccountTransferCancelQueryParamsOutput {
+	return i.ToImagesAccountTransferCancelQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferCancelQueryParamsArgs) ToImagesAccountTransferCancelQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferCancelQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCancelQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferCancelQueryParamsArgs) ToImagesAccountTransferCancelQueryParamsPtrOutput() ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferCancelQueryParamsArgs) ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCancelQueryParamsOutput).ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferCancelQueryParamsPtrInput is an input type that accepts ImagesAccountTransferCancelQueryParamsArgs, ImagesAccountTransferCancelQueryParamsPtr and ImagesAccountTransferCancelQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferCancelQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferCancelQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferCancelQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferCancelQueryParamsPtrOutput() ImagesAccountTransferCancelQueryParamsPtrOutput
+	ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferCancelQueryParamsPtrOutput
+}
+
+type imagesAccountTransferCancelQueryParamsPtrType ImagesAccountTransferCancelQueryParamsArgs
+
+func ImagesAccountTransferCancelQueryParamsPtr(v *ImagesAccountTransferCancelQueryParamsArgs) ImagesAccountTransferCancelQueryParamsPtrInput {
+	return (*imagesAccountTransferCancelQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferCancelQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferCancelQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferCancelQueryParamsPtrType) ToImagesAccountTransferCancelQueryParamsPtrOutput() ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferCancelQueryParamsPtrType) ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCancelQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferCancelQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferCancelQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferCancelQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferCancelQueryParamsOutput) ToImagesAccountTransferCancelQueryParamsOutput() ImagesAccountTransferCancelQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelQueryParamsOutput) ToImagesAccountTransferCancelQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferCancelQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelQueryParamsOutput) ToImagesAccountTransferCancelQueryParamsPtrOutput() ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferCancelQueryParamsOutput) ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferCancelQueryParams) *ImagesAccountTransferCancelQueryParams {
+		return &v
+	}).(ImagesAccountTransferCancelQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferCancelQueryParamsOutput) Create() ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v ImagesAccountTransferCancelQueryParams) *ImagesAccountTransferCancelCreateQueryParams {
+		return v.Create
+	}).(ImagesAccountTransferCancelCreateQueryParamsPtrOutput)
+}
+
+type ImagesAccountTransferCancelQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferCancelQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferCancelQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferCancelQueryParamsPtrOutput) ToImagesAccountTransferCancelQueryParamsPtrOutput() ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelQueryParamsPtrOutput) ToImagesAccountTransferCancelQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCancelQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCancelQueryParamsPtrOutput) Elem() ImagesAccountTransferCancelQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferCancelQueryParams) ImagesAccountTransferCancelQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferCancelQueryParams
+		return ret
+	}).(ImagesAccountTransferCancelQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferCancelQueryParamsPtrOutput) Create() ImagesAccountTransferCancelCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferCancelQueryParams) *ImagesAccountTransferCancelCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(ImagesAccountTransferCancelCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ImagesAccountTransferCreateQueryParamsInput is an input type that accepts ImagesAccountTransferCreateQueryParamsArgs and ImagesAccountTransferCreateQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferCreateQueryParamsInput` via:
+//
+//	ImagesAccountTransferCreateQueryParamsArgs{...}
+type ImagesAccountTransferCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferCreateQueryParamsOutput() ImagesAccountTransferCreateQueryParamsOutput
+	ToImagesAccountTransferCreateQueryParamsOutputWithContext(context.Context) ImagesAccountTransferCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type ImagesAccountTransferCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ImagesAccountTransferCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferCreateQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferCreateQueryParamsArgs) ToImagesAccountTransferCreateQueryParamsOutput() ImagesAccountTransferCreateQueryParamsOutput {
+	return i.ToImagesAccountTransferCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferCreateQueryParamsArgs) ToImagesAccountTransferCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCreateQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferCreateQueryParamsArgs) ToImagesAccountTransferCreateQueryParamsPtrOutput() ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferCreateQueryParamsArgs) ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCreateQueryParamsOutput).ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferCreateQueryParamsPtrInput is an input type that accepts ImagesAccountTransferCreateQueryParamsArgs, ImagesAccountTransferCreateQueryParamsPtr and ImagesAccountTransferCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferCreateQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferCreateQueryParamsPtrOutput() ImagesAccountTransferCreateQueryParamsPtrOutput
+	ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferCreateQueryParamsPtrOutput
+}
+
+type imagesAccountTransferCreateQueryParamsPtrType ImagesAccountTransferCreateQueryParamsArgs
+
+func ImagesAccountTransferCreateQueryParamsPtr(v *ImagesAccountTransferCreateQueryParamsArgs) ImagesAccountTransferCreateQueryParamsPtrInput {
+	return (*imagesAccountTransferCreateQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferCreateQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferCreateQueryParamsPtrType) ToImagesAccountTransferCreateQueryParamsPtrOutput() ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferCreateQueryParamsPtrType) ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferCreateQueryParamsOutput) ToImagesAccountTransferCreateQueryParamsOutput() ImagesAccountTransferCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCreateQueryParamsOutput) ToImagesAccountTransferCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCreateQueryParamsOutput) ToImagesAccountTransferCreateQueryParamsPtrOutput() ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferCreateQueryParamsOutput) ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferCreateQueryParams) *ImagesAccountTransferCreateQueryParams {
+		return &v
+	}).(ImagesAccountTransferCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ImagesAccountTransferCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ImagesAccountTransferCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferCreateQueryParamsPtrOutput) ToImagesAccountTransferCreateQueryParamsPtrOutput() ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCreateQueryParamsPtrOutput) ToImagesAccountTransferCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferCreateQueryParamsPtrOutput) Elem() ImagesAccountTransferCreateQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferCreateQueryParams) ImagesAccountTransferCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferCreateQueryParams
+		return ret
+	}).(ImagesAccountTransferCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferDeclineCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// ImagesAccountTransferDeclineCreateQueryParamsInput is an input type that accepts ImagesAccountTransferDeclineCreateQueryParamsArgs and ImagesAccountTransferDeclineCreateQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferDeclineCreateQueryParamsInput` via:
+//
+//	ImagesAccountTransferDeclineCreateQueryParamsArgs{...}
+type ImagesAccountTransferDeclineCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferDeclineCreateQueryParamsOutput() ImagesAccountTransferDeclineCreateQueryParamsOutput
+	ToImagesAccountTransferDeclineCreateQueryParamsOutputWithContext(context.Context) ImagesAccountTransferDeclineCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type ImagesAccountTransferDeclineCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (ImagesAccountTransferDeclineCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferDeclineCreateQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferDeclineCreateQueryParamsArgs) ToImagesAccountTransferDeclineCreateQueryParamsOutput() ImagesAccountTransferDeclineCreateQueryParamsOutput {
+	return i.ToImagesAccountTransferDeclineCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferDeclineCreateQueryParamsArgs) ToImagesAccountTransferDeclineCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferDeclineCreateQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferDeclineCreateQueryParamsArgs) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutput() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferDeclineCreateQueryParamsArgs) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferDeclineCreateQueryParamsOutput).ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferDeclineCreateQueryParamsPtrInput is an input type that accepts ImagesAccountTransferDeclineCreateQueryParamsArgs, ImagesAccountTransferDeclineCreateQueryParamsPtr and ImagesAccountTransferDeclineCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferDeclineCreateQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferDeclineCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferDeclineCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferDeclineCreateQueryParamsPtrOutput() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput
+	ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferDeclineCreateQueryParamsPtrOutput
+}
+
+type imagesAccountTransferDeclineCreateQueryParamsPtrType ImagesAccountTransferDeclineCreateQueryParamsArgs
+
+func ImagesAccountTransferDeclineCreateQueryParamsPtr(v *ImagesAccountTransferDeclineCreateQueryParamsArgs) ImagesAccountTransferDeclineCreateQueryParamsPtrInput {
+	return (*imagesAccountTransferDeclineCreateQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferDeclineCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferDeclineCreateQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferDeclineCreateQueryParamsPtrType) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutput() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferDeclineCreateQueryParamsPtrType) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferDeclineCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type ImagesAccountTransferDeclineCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferDeclineCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferDeclineCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsOutput) ToImagesAccountTransferDeclineCreateQueryParamsOutput() ImagesAccountTransferDeclineCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsOutput) ToImagesAccountTransferDeclineCreateQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineCreateQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsOutput) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutput() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsOutput) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferDeclineCreateQueryParams) *ImagesAccountTransferDeclineCreateQueryParams {
+		return &v
+	}).(ImagesAccountTransferDeclineCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferDeclineCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v ImagesAccountTransferDeclineCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type ImagesAccountTransferDeclineCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferDeclineCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferDeclineCreateQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsPtrOutput) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutput() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsPtrOutput) ToImagesAccountTransferDeclineCreateQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineCreateQueryParamsPtrOutput) Elem() ImagesAccountTransferDeclineCreateQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferDeclineCreateQueryParams) ImagesAccountTransferDeclineCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferDeclineCreateQueryParams
+		return ret
+	}).(ImagesAccountTransferDeclineCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o ImagesAccountTransferDeclineCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferDeclineCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferDeclineQueryParams struct {
+	// Query params for the create operation.
+	Create *ImagesAccountTransferDeclineCreateQueryParams `pulumi:"create"`
+}
+
+// ImagesAccountTransferDeclineQueryParamsInput is an input type that accepts ImagesAccountTransferDeclineQueryParamsArgs and ImagesAccountTransferDeclineQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferDeclineQueryParamsInput` via:
+//
+//	ImagesAccountTransferDeclineQueryParamsArgs{...}
+type ImagesAccountTransferDeclineQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferDeclineQueryParamsOutput() ImagesAccountTransferDeclineQueryParamsOutput
+	ToImagesAccountTransferDeclineQueryParamsOutputWithContext(context.Context) ImagesAccountTransferDeclineQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferDeclineQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create ImagesAccountTransferDeclineCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (ImagesAccountTransferDeclineQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferDeclineQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferDeclineQueryParamsArgs) ToImagesAccountTransferDeclineQueryParamsOutput() ImagesAccountTransferDeclineQueryParamsOutput {
+	return i.ToImagesAccountTransferDeclineQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferDeclineQueryParamsArgs) ToImagesAccountTransferDeclineQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferDeclineQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferDeclineQueryParamsArgs) ToImagesAccountTransferDeclineQueryParamsPtrOutput() ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferDeclineQueryParamsArgs) ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferDeclineQueryParamsOutput).ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferDeclineQueryParamsPtrInput is an input type that accepts ImagesAccountTransferDeclineQueryParamsArgs, ImagesAccountTransferDeclineQueryParamsPtr and ImagesAccountTransferDeclineQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferDeclineQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferDeclineQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferDeclineQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferDeclineQueryParamsPtrOutput() ImagesAccountTransferDeclineQueryParamsPtrOutput
+	ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferDeclineQueryParamsPtrOutput
+}
+
+type imagesAccountTransferDeclineQueryParamsPtrType ImagesAccountTransferDeclineQueryParamsArgs
+
+func ImagesAccountTransferDeclineQueryParamsPtr(v *ImagesAccountTransferDeclineQueryParamsArgs) ImagesAccountTransferDeclineQueryParamsPtrInput {
+	return (*imagesAccountTransferDeclineQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferDeclineQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferDeclineQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferDeclineQueryParamsPtrType) ToImagesAccountTransferDeclineQueryParamsPtrOutput() ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferDeclineQueryParamsPtrType) ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferDeclineQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferDeclineQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferDeclineQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferDeclineQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsOutput) ToImagesAccountTransferDeclineQueryParamsOutput() ImagesAccountTransferDeclineQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsOutput) ToImagesAccountTransferDeclineQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsOutput) ToImagesAccountTransferDeclineQueryParamsPtrOutput() ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsOutput) ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferDeclineQueryParams) *ImagesAccountTransferDeclineQueryParams {
+		return &v
+	}).(ImagesAccountTransferDeclineQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferDeclineQueryParamsOutput) Create() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v ImagesAccountTransferDeclineQueryParams) *ImagesAccountTransferDeclineCreateQueryParams {
+		return v.Create
+	}).(ImagesAccountTransferDeclineCreateQueryParamsPtrOutput)
+}
+
+type ImagesAccountTransferDeclineQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferDeclineQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferDeclineQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsPtrOutput) ToImagesAccountTransferDeclineQueryParamsPtrOutput() ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsPtrOutput) ToImagesAccountTransferDeclineQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferDeclineQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferDeclineQueryParamsPtrOutput) Elem() ImagesAccountTransferDeclineQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferDeclineQueryParams) ImagesAccountTransferDeclineQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferDeclineQueryParams
+		return ret
+	}).(ImagesAccountTransferDeclineQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferDeclineQueryParamsPtrOutput) Create() ImagesAccountTransferDeclineCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferDeclineQueryParams) *ImagesAccountTransferDeclineCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(ImagesAccountTransferDeclineCreateQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferQueryParams struct {
+	// Query params for the create operation.
+	Create *ImagesAccountTransferCreateQueryParams `pulumi:"create"`
+}
+
+// ImagesAccountTransferQueryParamsInput is an input type that accepts ImagesAccountTransferQueryParamsArgs and ImagesAccountTransferQueryParamsOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferQueryParamsInput` via:
+//
+//	ImagesAccountTransferQueryParamsArgs{...}
+type ImagesAccountTransferQueryParamsInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferQueryParamsOutput() ImagesAccountTransferQueryParamsOutput
+	ToImagesAccountTransferQueryParamsOutputWithContext(context.Context) ImagesAccountTransferQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create ImagesAccountTransferCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (ImagesAccountTransferQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferQueryParams)(nil)).Elem()
+}
+
+func (i ImagesAccountTransferQueryParamsArgs) ToImagesAccountTransferQueryParamsOutput() ImagesAccountTransferQueryParamsOutput {
+	return i.ToImagesAccountTransferQueryParamsOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferQueryParamsArgs) ToImagesAccountTransferQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferQueryParamsOutput)
+}
+
+func (i ImagesAccountTransferQueryParamsArgs) ToImagesAccountTransferQueryParamsPtrOutput() ImagesAccountTransferQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagesAccountTransferQueryParamsArgs) ToImagesAccountTransferQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferQueryParamsOutput).ToImagesAccountTransferQueryParamsPtrOutputWithContext(ctx)
+}
+
+// ImagesAccountTransferQueryParamsPtrInput is an input type that accepts ImagesAccountTransferQueryParamsArgs, ImagesAccountTransferQueryParamsPtr and ImagesAccountTransferQueryParamsPtrOutput values.
+// You can construct a concrete instance of `ImagesAccountTransferQueryParamsPtrInput` via:
+//
+//	        ImagesAccountTransferQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagesAccountTransferQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToImagesAccountTransferQueryParamsPtrOutput() ImagesAccountTransferQueryParamsPtrOutput
+	ToImagesAccountTransferQueryParamsPtrOutputWithContext(context.Context) ImagesAccountTransferQueryParamsPtrOutput
+}
+
+type imagesAccountTransferQueryParamsPtrType ImagesAccountTransferQueryParamsArgs
+
+func ImagesAccountTransferQueryParamsPtr(v *ImagesAccountTransferQueryParamsArgs) ImagesAccountTransferQueryParamsPtrInput {
+	return (*imagesAccountTransferQueryParamsPtrType)(v)
+}
+
+func (*imagesAccountTransferQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferQueryParams)(nil)).Elem()
+}
+
+func (i *imagesAccountTransferQueryParamsPtrType) ToImagesAccountTransferQueryParamsPtrOutput() ImagesAccountTransferQueryParamsPtrOutput {
+	return i.ToImagesAccountTransferQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagesAccountTransferQueryParamsPtrType) ToImagesAccountTransferQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagesAccountTransferQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type ImagesAccountTransferQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagesAccountTransferQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferQueryParamsOutput) ToImagesAccountTransferQueryParamsOutput() ImagesAccountTransferQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferQueryParamsOutput) ToImagesAccountTransferQueryParamsOutputWithContext(ctx context.Context) ImagesAccountTransferQueryParamsOutput {
+	return o
+}
+
+func (o ImagesAccountTransferQueryParamsOutput) ToImagesAccountTransferQueryParamsPtrOutput() ImagesAccountTransferQueryParamsPtrOutput {
+	return o.ToImagesAccountTransferQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagesAccountTransferQueryParamsOutput) ToImagesAccountTransferQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagesAccountTransferQueryParams) *ImagesAccountTransferQueryParams {
+		return &v
+	}).(ImagesAccountTransferQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferQueryParamsOutput) Create() ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v ImagesAccountTransferQueryParams) *ImagesAccountTransferCreateQueryParams { return v.Create }).(ImagesAccountTransferCreateQueryParamsPtrOutput)
+}
+
+type ImagesAccountTransferQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagesAccountTransferQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagesAccountTransferQueryParams)(nil)).Elem()
+}
+
+func (o ImagesAccountTransferQueryParamsPtrOutput) ToImagesAccountTransferQueryParamsPtrOutput() ImagesAccountTransferQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferQueryParamsPtrOutput) ToImagesAccountTransferQueryParamsPtrOutputWithContext(ctx context.Context) ImagesAccountTransferQueryParamsPtrOutput {
+	return o
+}
+
+func (o ImagesAccountTransferQueryParamsPtrOutput) Elem() ImagesAccountTransferQueryParamsOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferQueryParams) ImagesAccountTransferQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret ImagesAccountTransferQueryParams
+		return ret
+	}).(ImagesAccountTransferQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o ImagesAccountTransferQueryParamsPtrOutput) Create() ImagesAccountTransferCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *ImagesAccountTransferQueryParams) *ImagesAccountTransferCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(ImagesAccountTransferCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -1958,7 +3004,7 @@ type Region struct {
 	Features []string `pulumi:"features"`
 	// The display name of the region.  This will be a full name that is used in the control panel and other interfaces.
 	Name string `pulumi:"name"`
-	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+	// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 	Sizes []string `pulumi:"sizes"`
 	// A human-readable string that is used as a unique identifier for each region.
 	Slug string `pulumi:"slug"`
@@ -1993,7 +3039,7 @@ func (o RegionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Region) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Region) []string { return v.Sizes }).(pulumi.StringArrayOutput)
 }
@@ -2057,7 +3103,7 @@ func (o RegionPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
+// This attribute is set to an array which contains the identifying slugs for the sizes available in this region. sizes:read is required to view.
 func (o RegionPtrOutput) Sizes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Region) []string {
 		if v == nil {
@@ -2357,47 +3403,6 @@ func (o TransferQueryParamsPtrOutput) Create() TransferCreateQueryParamsPtrOutpu
 	}).(TransferCreateQueryParamsPtrOutput)
 }
 
-type TransferRegionSlug struct {
-}
-
-type TransferRegionSlugOutput struct{ *pulumi.OutputState }
-
-func (TransferRegionSlugOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*TransferRegionSlug)(nil)).Elem()
-}
-
-func (o TransferRegionSlugOutput) ToTransferRegionSlugOutput() TransferRegionSlugOutput {
-	return o
-}
-
-func (o TransferRegionSlugOutput) ToTransferRegionSlugOutputWithContext(ctx context.Context) TransferRegionSlugOutput {
-	return o
-}
-
-type TransferRegionSlugPtrOutput struct{ *pulumi.OutputState }
-
-func (TransferRegionSlugPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**TransferRegionSlug)(nil)).Elem()
-}
-
-func (o TransferRegionSlugPtrOutput) ToTransferRegionSlugPtrOutput() TransferRegionSlugPtrOutput {
-	return o
-}
-
-func (o TransferRegionSlugPtrOutput) ToTransferRegionSlugPtrOutputWithContext(ctx context.Context) TransferRegionSlugPtrOutput {
-	return o
-}
-
-func (o TransferRegionSlugPtrOutput) Elem() TransferRegionSlugOutput {
-	return o.ApplyT(func(v *TransferRegionSlug) TransferRegionSlug {
-		if v != nil {
-			return *v
-		}
-		var ret TransferRegionSlug
-		return ret
-	}).(TransferRegionSlugOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ConvertCreateQueryParamsInput)(nil)).Elem(), ConvertCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConvertCreateQueryParamsPtrInput)(nil)).Elem(), ConvertCreateQueryParamsArgs{})
@@ -2407,6 +3412,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImageActionQueryParamsPtrInput)(nil)).Elem(), GetImageActionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImageQueryParamsInput)(nil)).Elem(), GetImageQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetImageQueryParamsPtrInput)(nil)).Elem(), GetImageQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferAcceptCreateQueryParamsInput)(nil)).Elem(), ImagesAccountTransferAcceptCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferAcceptCreateQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferAcceptCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferAcceptQueryParamsInput)(nil)).Elem(), ImagesAccountTransferAcceptQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferAcceptQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferAcceptQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferCancelCreateQueryParamsInput)(nil)).Elem(), ImagesAccountTransferCancelCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferCancelCreateQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferCancelCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferCancelQueryParamsInput)(nil)).Elem(), ImagesAccountTransferCancelQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferCancelQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferCancelQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferCreateQueryParamsInput)(nil)).Elem(), ImagesAccountTransferCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferCreateQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferDeclineCreateQueryParamsInput)(nil)).Elem(), ImagesAccountTransferDeclineCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferDeclineCreateQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferDeclineCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferDeclineQueryParamsInput)(nil)).Elem(), ImagesAccountTransferDeclineQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferDeclineQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferDeclineQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferQueryParamsInput)(nil)).Elem(), ImagesAccountTransferQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagesAccountTransferQueryParamsPtrInput)(nil)).Elem(), ImagesAccountTransferQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImagesCustomCreateQueryParamsInput)(nil)).Elem(), ImagesCustomCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImagesCustomCreateQueryParamsPtrInput)(nil)).Elem(), ImagesCustomCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ImagesCustomQueryParamsInput)(nil)).Elem(), ImagesCustomQueryParamsArgs{})
@@ -2421,14 +3442,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TransferQueryParamsPtrInput)(nil)).Elem(), TransferQueryParamsArgs{})
 	pulumi.RegisterOutputType(ActionOutput{})
 	pulumi.RegisterOutputType(ActionArrayOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugOutput{})
-	pulumi.RegisterOutputType(ActionRegionSlugPtrOutput{})
 	pulumi.RegisterOutputType(ConvertCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(ConvertCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ConvertQueryParamsOutput{})
 	pulumi.RegisterOutputType(ConvertQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(ConvertRegionSlugOutput{})
-	pulumi.RegisterOutputType(ConvertRegionSlugPtrOutput{})
 	pulumi.RegisterOutputType(GetImageActionQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetImageActionQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetImageQueryParamsOutput{})
@@ -2436,6 +3453,22 @@ func init() {
 	pulumi.RegisterOutputType(ImageOutput{})
 	pulumi.RegisterOutputType(ImagePtrOutput{})
 	pulumi.RegisterOutputType(ImageArrayOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferAcceptCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferAcceptCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferAcceptQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferAcceptQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferCancelCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferCancelCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferCancelQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferCancelQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferDeclineCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferDeclineCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferDeclineQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferDeclineQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferQueryParamsOutput{})
+	pulumi.RegisterOutputType(ImagesAccountTransferQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ImagesCustomCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(ImagesCustomCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ImagesCustomQueryParamsOutput{})
@@ -2455,6 +3488,4 @@ func init() {
 	pulumi.RegisterOutputType(TransferCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(TransferQueryParamsOutput{})
 	pulumi.RegisterOutputType(TransferQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(TransferRegionSlugOutput{})
-	pulumi.RegisterOutputType(TransferRegionSlugPtrOutput{})
 }

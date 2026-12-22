@@ -18,13 +18,24 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     public sealed class AppIngressSpec
     {
         /// <summary>
+        /// Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+        /// page is shown in a full-viewport iframe. The target must allow framing: avoid
+        /// `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
+        /// that blocks the platform. If omitted, the default platform error page is used.
+        /// </summary>
+        public readonly string? CustomErrorPageUrl;
+        /// <summary>
         /// Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
         /// </summary>
         public readonly ImmutableArray<Outputs.AppIngressSpecRule> Rules;
 
         [OutputConstructor]
-        private AppIngressSpec(ImmutableArray<Outputs.AppIngressSpecRule> rules)
+        private AppIngressSpec(
+            string? customErrorPageUrl,
+
+            ImmutableArray<Outputs.AppIngressSpecRule> rules)
         {
+            CustomErrorPageUrl = customErrorPageUrl;
             Rules = rules;
         }
     }

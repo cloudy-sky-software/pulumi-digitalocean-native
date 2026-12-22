@@ -10,6 +10,31 @@ export const getVpc: typeof import("./getVpc").getVpc = null as any;
 export const getVpcOutput: typeof import("./getVpc").getVpcOutput = null as any;
 utilities.lazyLoad(exports, ["getVpc","getVpcOutput"], () => require("./getVpc"));
 
+export { GetVpcSubnetArgs, GetVpcSubnetResult, GetVpcSubnetOutputArgs } from "./getVpcSubnet";
+export const getVpcSubnet: typeof import("./getVpcSubnet").getVpcSubnet = null as any;
+export const getVpcSubnetOutput: typeof import("./getVpcSubnet").getVpcSubnetOutput = null as any;
+utilities.lazyLoad(exports, ["getVpcSubnet","getVpcSubnetOutput"], () => require("./getVpcSubnet"));
+
+export { ListVpcRoutesArgs, ListVpcRoutesResult, ListVpcRoutesOutputArgs } from "./listVpcRoutes";
+export const listVpcRoutes: typeof import("./listVpcRoutes").listVpcRoutes = null as any;
+export const listVpcRoutesOutput: typeof import("./listVpcRoutes").listVpcRoutesOutput = null as any;
+utilities.lazyLoad(exports, ["listVpcRoutes","listVpcRoutesOutput"], () => require("./listVpcRoutes"));
+
+export { ListVpcSubnetRoutesArgs, ListVpcSubnetRoutesResult, ListVpcSubnetRoutesOutputArgs } from "./listVpcSubnetRoutes";
+export const listVpcSubnetRoutes: typeof import("./listVpcSubnetRoutes").listVpcSubnetRoutes = null as any;
+export const listVpcSubnetRoutesOutput: typeof import("./listVpcSubnetRoutes").listVpcSubnetRoutesOutput = null as any;
+utilities.lazyLoad(exports, ["listVpcSubnetRoutes","listVpcSubnetRoutesOutput"], () => require("./listVpcSubnetRoutes"));
+
+export { ListVpcSubnetsArgs, ListVpcSubnetsResult, ListVpcSubnetsOutputArgs } from "./listVpcSubnets";
+export const listVpcSubnets: typeof import("./listVpcSubnets").listVpcSubnets = null as any;
+export const listVpcSubnetsOutput: typeof import("./listVpcSubnets").listVpcSubnetsOutput = null as any;
+utilities.lazyLoad(exports, ["listVpcSubnets","listVpcSubnetsOutput"], () => require("./listVpcSubnets"));
+
+export { ListVpcSubnetsMembersArgs, ListVpcSubnetsMembersResult, ListVpcSubnetsMembersOutputArgs } from "./listVpcSubnetsMembers";
+export const listVpcSubnetsMembers: typeof import("./listVpcSubnetsMembers").listVpcSubnetsMembers = null as any;
+export const listVpcSubnetsMembersOutput: typeof import("./listVpcSubnetsMembers").listVpcSubnetsMembersOutput = null as any;
+utilities.lazyLoad(exports, ["listVpcSubnetsMembers","listVpcSubnetsMembersOutput"], () => require("./listVpcSubnetsMembers"));
+
 export { ListVpcsArgs, ListVpcsResult, ListVpcsOutputArgs } from "./listVpcs";
 export const listVpcs: typeof import("./listVpcs").listVpcs = null as any;
 export const listVpcsOutput: typeof import("./listVpcs").listVpcsOutput = null as any;
@@ -20,11 +45,34 @@ export const listVpcsMembers: typeof import("./listVpcsMembers").listVpcsMembers
 export const listVpcsMembersOutput: typeof import("./listVpcsMembers").listVpcsMembersOutput = null as any;
 utilities.lazyLoad(exports, ["listVpcsMembers","listVpcsMembersOutput"], () => require("./listVpcsMembers"));
 
+export { ListVpcsPeeringsArgs, ListVpcsPeeringsResult, ListVpcsPeeringsOutputArgs } from "./listVpcsPeerings";
+export const listVpcsPeerings: typeof import("./listVpcsPeerings").listVpcsPeerings = null as any;
+export const listVpcsPeeringsOutput: typeof import("./listVpcsPeerings").listVpcsPeeringsOutput = null as any;
+utilities.lazyLoad(exports, ["listVpcsPeerings","listVpcsPeeringsOutput"], () => require("./listVpcsPeerings"));
+
 export { VpcArgs } from "./vpc";
 export type Vpc = import("./vpc").Vpc;
 export const Vpc: typeof import("./vpc").Vpc = null as any;
 utilities.lazyLoad(exports, ["Vpc"], () => require("./vpc"));
 
+export { VpcSubnetArgs } from "./vpcSubnet";
+export type VpcSubnet = import("./vpcSubnet").VpcSubnet;
+export const VpcSubnet: typeof import("./vpcSubnet").VpcSubnet = null as any;
+utilities.lazyLoad(exports, ["VpcSubnet"], () => require("./vpcSubnet"));
+
+export { VpcSubnetRouteArgs } from "./vpcSubnetRoute";
+export type VpcSubnetRoute = import("./vpcSubnetRoute").VpcSubnetRoute;
+export const VpcSubnetRoute: typeof import("./vpcSubnetRoute").VpcSubnetRoute = null as any;
+utilities.lazyLoad(exports, ["VpcSubnetRoute"], () => require("./vpcSubnetRoute"));
+
+export { VpcsPeeringArgs } from "./vpcsPeering";
+export type VpcsPeering = import("./vpcsPeering").VpcsPeering;
+export const VpcsPeering: typeof import("./vpcsPeering").VpcsPeering = null as any;
+utilities.lazyLoad(exports, ["VpcsPeering"], () => require("./vpcsPeering"));
+
+
+// Export enums:
+export * from "../../types/enums/vpcs/v2";
 
 const _module = {
     version: utilities.getVersion(),
@@ -32,6 +80,12 @@ const _module = {
         switch (type) {
             case "digitalocean-native:vpcs/v2:Vpc":
                 return new Vpc(name, <any>undefined, { urn })
+            case "digitalocean-native:vpcs/v2:VpcSubnet":
+                return new VpcSubnet(name, <any>undefined, { urn })
+            case "digitalocean-native:vpcs/v2:VpcSubnetRoute":
+                return new VpcSubnetRoute(name, <any>undefined, { urn })
+            case "digitalocean-native:vpcs/v2:VpcsPeering":
+                return new VpcsPeering(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

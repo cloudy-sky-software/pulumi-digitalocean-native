@@ -33,7 +33,7 @@ class ListDatabasesClustersResult:
 
     @_builtins.property
     @pulumi.getter
-    def databases(self) -> Optional[Sequence['outputs.DatabaseCluster']]:
+    def databases(self) -> Optional[Sequence['outputs.DatabaseClusterRead']]:
         return pulumi.get(self, "databases")
 
 

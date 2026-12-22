@@ -23,25 +23,36 @@ __all__ = ['DatabasesUserArgs', 'DatabasesUser']
 class DatabasesUserArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
+                 access_cert: pulumi.Input[Optional[_builtins.str]] = None,
+                 access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  mysql_settings: pulumi.Input[Optional['MysqlSettingsArgs']] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  query_params: pulumi.Input[Optional['DatabasesUserQueryParamsArgs']] = None,
                  readonly: pulumi.Input[Optional[_builtins.bool]] = None,
-                 role: pulumi.Input[Optional['DatabaseUserRole']] = None):
+                 role: pulumi.Input[Optional['DatabaseUserRole']] = None,
+                 settings: pulumi.Input[Optional['UserSettingsArgs']] = None):
         """
         The set of arguments for constructing a DatabasesUser resource.
 
         :param pulumi.Input[_builtins.str] name: The name of a database user.
+        :param pulumi.Input[_builtins.str] access_cert: Access certificate for TLS client authentication. (Kafka only)
+        :param pulumi.Input[_builtins.str] access_key: Access key for TLS client authentication. (Kafka only)
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
-        :param pulumi.Input[_builtins.str] password: A randomly generated password for the database user.
+        :param pulumi.Input[_builtins.str] password: A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
         :param pulumi.Input['DatabasesUserQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[_builtins.bool] readonly: For MongoDB clusters, set to `true` to create a read-only user.
+        :param pulumi.Input[_builtins.bool] readonly: (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
+               For MongoDB clusters, set to `true` to create a read-only user.
                This option is not currently supported for other database engines.
-        :param pulumi.Input['DatabaseUserRole'] role: A string representing the database user's role. The value will be either
-               "primary" or "normal".
+        :param pulumi.Input['DatabaseUserRole'] role: A string representing the database user's role. For Valkey clusters, the
+               value will be either "default" or "regular". For all other engines, the
+               value will be either "primary" or "normal".
         """
         pulumi.set(__self__, "name", name)
+        if access_cert is not None:
+            pulumi.set(__self__, "access_cert", access_cert)
+        if access_key is not None:
+            pulumi.set(__self__, "access_key", access_key)
         if database_cluster_uuid is not None:
             pulumi.set(__self__, "database_cluster_uuid", database_cluster_uuid)
         if mysql_settings is not None:
@@ -54,6 +65,8 @@ class DatabasesUserArgs:
             pulumi.set(__self__, "readonly", readonly)
         if role is not None:
             pulumi.set(__self__, "role", role)
+        if settings is not None:
+            pulumi.set(__self__, "settings", settings)
 
     @_builtins.property
     @pulumi.getter
@@ -66,6 +79,30 @@ class DatabasesUserArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessCert")
+    def access_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Access certificate for TLS client authentication. (Kafka only)
+        """
+        return pulumi.get(self, "access_cert")
+
+    @access_cert.setter
+    def access_cert(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "access_cert", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKey")
+    def access_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Access key for TLS client authentication. (Kafka only)
+        """
+        return pulumi.get(self, "access_key")
+
+    @access_key.setter
+    def access_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "access_key", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseClusterUuid")
@@ -92,7 +129,7 @@ class DatabasesUserArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A randomly generated password for the database user.
+        A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -116,6 +153,7 @@ class DatabasesUserArgs:
     @pulumi.getter
     def readonly(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
+        (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
         For MongoDB clusters, set to `true` to create a read-only user.
         This option is not currently supported for other database engines.
         """
@@ -129,14 +167,24 @@ class DatabasesUserArgs:
     @pulumi.getter
     def role(self) -> pulumi.Input[Optional['DatabaseUserRole']]:
         """
-        A string representing the database user's role. The value will be either
-        "primary" or "normal".
+        A string representing the database user's role. For Valkey clusters, the
+        value will be either "default" or "regular". For all other engines, the
+        value will be either "primary" or "normal".
         """
         return pulumi.get(self, "role")
 
     @role.setter
     def role(self, value: pulumi.Input[Optional['DatabaseUserRole']]):
         pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def settings(self) -> pulumi.Input[Optional['UserSettingsArgs']]:
+        return pulumi.get(self, "settings")
+
+    @settings.setter
+    def settings(self, value: pulumi.Input[Optional['UserSettingsArgs']]):
+        pulumi.set(self, "settings", value)
 
 
 @pulumi.type_token("digitalocean-native:databases/v2:DatabasesUser")
@@ -145,6 +193,8 @@ class DatabasesUser(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 access_cert: pulumi.Input[Optional[_builtins.str]] = None,
+                 access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  mysql_settings: pulumi.Input[Optional[Union['MysqlSettingsArgs', 'MysqlSettingsArgsDict', 'outputs.MysqlSettings']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -152,20 +202,25 @@ class DatabasesUser(pulumi.CustomResource):
                  query_params: pulumi.Input[Optional[Union['DatabasesUserQueryParamsArgs', 'DatabasesUserQueryParamsArgsDict', 'outputs.DatabasesUserQueryParams']]] = None,
                  readonly: pulumi.Input[Optional[_builtins.bool]] = None,
                  role: pulumi.Input[Optional['DatabaseUserRole']] = None,
+                 settings: pulumi.Input[Optional[Union['UserSettingsArgs', 'UserSettingsArgsDict', 'outputs.UserSettings']]] = None,
                  __props__=None):
         """
         Create a DatabasesUser resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] access_cert: Access certificate for TLS client authentication. (Kafka only)
+        :param pulumi.Input[_builtins.str] access_key: Access key for TLS client authentication. (Kafka only)
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
         :param pulumi.Input[_builtins.str] name: The name of a database user.
-        :param pulumi.Input[_builtins.str] password: A randomly generated password for the database user.
+        :param pulumi.Input[_builtins.str] password: A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
         :param pulumi.Input[Union['DatabasesUserQueryParamsArgs', 'DatabasesUserQueryParamsArgsDict', 'outputs.DatabasesUserQueryParams']] query_params: Query params to send with the API requests for this resource.
-        :param pulumi.Input[_builtins.bool] readonly: For MongoDB clusters, set to `true` to create a read-only user.
+        :param pulumi.Input[_builtins.bool] readonly: (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
+               For MongoDB clusters, set to `true` to create a read-only user.
                This option is not currently supported for other database engines.
-        :param pulumi.Input['DatabaseUserRole'] role: A string representing the database user's role. The value will be either
-               "primary" or "normal".
+        :param pulumi.Input['DatabaseUserRole'] role: A string representing the database user's role. For Valkey clusters, the
+               value will be either "default" or "regular". For all other engines, the
+               value will be either "primary" or "normal".
         """
         ...
     @overload
@@ -191,6 +246,8 @@ class DatabasesUser(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 access_cert: pulumi.Input[Optional[_builtins.str]] = None,
+                 access_key: pulumi.Input[Optional[_builtins.str]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  mysql_settings: pulumi.Input[Optional[Union['MysqlSettingsArgs', 'MysqlSettingsArgsDict', 'outputs.MysqlSettings']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -198,6 +255,7 @@ class DatabasesUser(pulumi.CustomResource):
                  query_params: pulumi.Input[Optional[Union['DatabasesUserQueryParamsArgs', 'DatabasesUserQueryParamsArgsDict', 'outputs.DatabasesUserQueryParams']]] = None,
                  readonly: pulumi.Input[Optional[_builtins.bool]] = None,
                  role: pulumi.Input[Optional['DatabaseUserRole']] = None,
+                 settings: pulumi.Input[Optional[Union['UserSettingsArgs', 'UserSettingsArgsDict', 'outputs.UserSettings']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -207,6 +265,8 @@ class DatabasesUser(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = DatabasesUserArgs.__new__(DatabasesUserArgs)
 
+            __props__.__dict__["access_cert"] = access_cert
+            __props__.__dict__["access_key"] = access_key
             __props__.__dict__["database_cluster_uuid"] = database_cluster_uuid
             __props__.__dict__["mysql_settings"] = mysql_settings
             if name is None and not opts.urn:
@@ -216,6 +276,7 @@ class DatabasesUser(pulumi.CustomResource):
             __props__.__dict__["query_params"] = query_params
             __props__.__dict__["readonly"] = readonly
             __props__.__dict__["role"] = role
+            __props__.__dict__["settings"] = settings
             __props__.__dict__["user"] = None
         super(DatabasesUser, __self__).__init__(
             'digitalocean-native:databases/v2:DatabasesUser',
@@ -239,12 +300,15 @@ class DatabasesUser(pulumi.CustomResource):
 
         __props__ = DatabasesUserArgs.__new__(DatabasesUserArgs)
 
+        __props__.__dict__["access_cert"] = None
+        __props__.__dict__["access_key"] = None
         __props__.__dict__["mysql_settings"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["password"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["readonly"] = None
         __props__.__dict__["role"] = None
+        __props__.__dict__["settings"] = None
         __props__.__dict__["user"] = None
         return DatabasesUser(resource_name, opts=opts, __props__=__props__)
 
@@ -253,6 +317,22 @@ class DatabasesUser(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'digitalocean-native:databases/v2:DatabasesUser', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="accessCert")
+    def access_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Access certificate for TLS client authentication. (Kafka only)
+        """
+        return pulumi.get(self, "access_cert")
+
+    @_builtins.property
+    @pulumi.getter(name="accessKey")
+    def access_key(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Access key for TLS client authentication. (Kafka only)
+        """
+        return pulumi.get(self, "access_key")
 
     @_builtins.property
     @pulumi.getter(name="mysqlSettings")
@@ -271,7 +351,7 @@ class DatabasesUser(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A randomly generated password for the database user.
+        A randomly generated password for the database user.<br>Requires `database:view_credentials` scope.
         """
         return pulumi.get(self, "password")
 
@@ -287,6 +367,7 @@ class DatabasesUser(pulumi.CustomResource):
     @pulumi.getter
     def readonly(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
+        (To be deprecated: use settings.mongo_user_settings.role instead for access controls to MongoDB databases).
         For MongoDB clusters, set to `true` to create a read-only user.
         This option is not currently supported for other database engines.
         """
@@ -296,10 +377,16 @@ class DatabasesUser(pulumi.CustomResource):
     @pulumi.getter
     def role(self) -> pulumi.Output[Optional['DatabaseUserRole']]:
         """
-        A string representing the database user's role. The value will be either
-        "primary" or "normal".
+        A string representing the database user's role. For Valkey clusters, the
+        value will be either "default" or "regular". For all other engines, the
+        value will be either "primary" or "normal".
         """
         return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter
+    def settings(self) -> pulumi.Output[Optional['outputs.UserSettings']]:
+        return pulumi.get(self, "settings")
 
     @_builtins.property
     @pulumi.getter

@@ -13,6 +13,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
 
     public sealed class DatabaseUserArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Access certificate for TLS client authentication. (Kafka only)
+        /// </summary>
+        [Input("accessCert")]
+        public Input<string>? AccessCert { get; set; }
+
+        /// <summary>
+        /// Access key for TLS client authentication. (Kafka only)
+        /// </summary>
+        [Input("accessKey")]
+        public Input<string>? AccessKey { get; set; }
+
         [Input("mysqlSettings")]
         public Input<Inputs.MysqlSettingsArgs>? MysqlSettings { get; set; }
 
@@ -23,17 +35,21 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// A randomly generated password for the database user.
+        /// A randomly generated password for the database user.&lt;br&gt;Requires `database:view_credentials` scope.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
 
         /// <summary>
-        /// A string representing the database user's role. The value will be either
-        /// "primary" or "normal".
+        /// A string representing the database user's role. For Valkey clusters, the
+        /// value will be either "default" or "regular". For all other engines, the
+        /// value will be either "primary" or "normal".
         /// </summary>
         [Input("role")]
         public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.DatabaseUserRole>? Role { get; set; }
+
+        [Input("settings")]
+        public Input<Inputs.UserSettingsArgs>? Settings { get; set; }
 
         public DatabaseUserArgs()
         {

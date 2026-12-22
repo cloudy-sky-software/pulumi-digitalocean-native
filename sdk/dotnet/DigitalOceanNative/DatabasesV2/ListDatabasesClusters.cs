@@ -55,10 +55,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
     [OutputType]
     public sealed class ListDatabasesClustersResult
     {
-        public readonly ImmutableArray<Outputs.DatabaseCluster> Databases;
+        public readonly ImmutableArray<Outputs.DatabaseClusterRead> Databases;
 
         [OutputConstructor]
-        private ListDatabasesClustersResult(ImmutableArray<Outputs.DatabaseCluster> databases)
+        private ListDatabasesClustersResult(ImmutableArray<Outputs.DatabaseClusterRead> databases)
         {
             Databases = databases;
         }

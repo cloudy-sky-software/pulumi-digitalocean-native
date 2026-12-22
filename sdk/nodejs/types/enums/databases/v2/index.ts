@@ -2,17 +2,67 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const CompatibilityLevel = {
+    None: "NONE",
+    Backward: "BACKWARD",
+    BackwardTransitive: "BACKWARD_TRANSITIVE",
+    Forward: "FORWARD",
+    ForwardTransitive: "FORWARD_TRANSITIVE",
+    Full: "FULL",
+    FullTransitive: "FULL_TRANSITIVE",
+} as const;
+
+/**
+ * The compatibility level of the schema registry.
+ */
+export type CompatibilityLevel = (typeof CompatibilityLevel)[keyof typeof CompatibilityLevel];
+
 export const DatabaseClusterEngine = {
     Pg: "pg",
     Mysql: "mysql",
     Redis: "redis",
+    Valkey: "valkey",
     Mongodb: "mongodb",
+    Kafka: "kafka",
+    Opensearch: "opensearch",
+    AdvancedPg: "advanced_pg",
+    AdvancedMysql: "advanced_mysql",
 } as const;
 
 /**
- * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Redis, and "mongodb" for MongoDB.
+ * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
  */
 export type DatabaseClusterEngine = (typeof DatabaseClusterEngine)[keyof typeof DatabaseClusterEngine];
+
+export const DatabaseClusterReadEngine = {
+    Pg: "pg",
+    Mysql: "mysql",
+    Redis: "redis",
+    Valkey: "valkey",
+    Mongodb: "mongodb",
+    Kafka: "kafka",
+    Opensearch: "opensearch",
+    AdvancedPg: "advanced_pg",
+    AdvancedMysql: "advanced_mysql",
+} as const;
+
+/**
+ * A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch, "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition.
+ */
+export type DatabaseClusterReadEngine = (typeof DatabaseClusterReadEngine)[keyof typeof DatabaseClusterReadEngine];
+
+export const DatabaseClusterReadStatus = {
+    Creating: "creating",
+    Online: "online",
+    Resizing: "resizing",
+    Migrating: "migrating",
+    Forking: "forking",
+} as const;
+
+/**
+ * A string representing the current status of the database cluster.
+ */
+export type DatabaseClusterReadStatus = (typeof DatabaseClusterReadStatus)[keyof typeof DatabaseClusterReadStatus];
 
 export const DatabaseClusterStatus = {
     Creating: "creating",
@@ -26,6 +76,30 @@ export const DatabaseClusterStatus = {
  * A string representing the current status of the database cluster.
  */
 export type DatabaseClusterStatus = (typeof DatabaseClusterStatus)[keyof typeof DatabaseClusterStatus];
+
+export const DatabaseKafkaSchemaCreateSchemaType = {
+    Avro: "AVRO",
+    Json: "JSON",
+    Protobuf: "PROTOBUF",
+} as const;
+
+/**
+ * The type of the schema.
+ */
+export type DatabaseKafkaSchemaCreateSchemaType = (typeof DatabaseKafkaSchemaCreateSchemaType)[keyof typeof DatabaseKafkaSchemaCreateSchemaType];
+
+export const DatabaseReplicaReadStatus = {
+    Creating: "creating",
+    Online: "online",
+    Resizing: "resizing",
+    Migrating: "migrating",
+    Forking: "forking",
+} as const;
+
+/**
+ * A string representing the current status of the database cluster.
+ */
+export type DatabaseReplicaReadStatus = (typeof DatabaseReplicaReadStatus)[keyof typeof DatabaseReplicaReadStatus];
 
 export const DatabaseReplicaStatus = {
     Creating: "creating",
@@ -43,13 +117,31 @@ export type DatabaseReplicaStatus = (typeof DatabaseReplicaStatus)[keyof typeof 
 export const DatabaseUserRole = {
     Primary: "primary",
     Normal: "normal",
+    Default: "default",
+    Regular: "regular",
 } as const;
 
 /**
- * A string representing the database user's role. The value will be either
- * "primary" or "normal".
+ * A string representing the database user's role. For Valkey clusters, the
+ * value will be either "default" or "regular". For all other engines, the
+ * value will be either "primary" or "normal".
  */
 export type DatabaseUserRole = (typeof DatabaseUserRole)[keyof typeof DatabaseUserRole];
+
+export const EventsLogsEventType = {
+    ClusterMaintenancePerform: "cluster_maintenance_perform",
+    ClusterMasterPromotion: "cluster_master_promotion",
+    ClusterCreate: "cluster_create",
+    ClusterUpdate: "cluster_update",
+    ClusterDelete: "cluster_delete",
+    ClusterPoweron: "cluster_poweron",
+    ClusterPoweroff: "cluster_poweroff",
+} as const;
+
+/**
+ * Type of the event.
+ */
+export type EventsLogsEventType = (typeof EventsLogsEventType)[keyof typeof EventsLogsEventType];
 
 export const EvictionPolicy = {
     Noeviction: "noeviction",
@@ -61,7 +153,7 @@ export const EvictionPolicy = {
 } as const;
 
 /**
- * A string specifying the desired eviction policy for the Redis cluster.
+ * A string specifying the desired eviction policy for a Caching or Valkey cluster.
  *
  * - `noeviction`: Don't evict any data, returns error when memory limit is reached.
  * - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -95,7 +187,7 @@ export const GetDatabasesEvictionPolicyPropertiesEvictionPolicy = {
 } as const;
 
 /**
- * A string specifying the desired eviction policy for the Redis cluster.
+ * A string specifying the desired eviction policy for a Caching or Valkey cluster.
  *
  * - `noeviction`: Don't evict any data, returns error when memory limit is reached.
  * - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -106,7 +198,253 @@ export const GetDatabasesEvictionPolicyPropertiesEvictionPolicy = {
  */
 export type GetDatabasesEvictionPolicyPropertiesEvictionPolicy = (typeof GetDatabasesEvictionPolicyPropertiesEvictionPolicy)[keyof typeof GetDatabasesEvictionPolicyPropertiesEvictionPolicy];
 
-export const MysqlInternalTmpMemStorageEngine = {
+export const GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel = {
+    None: "NONE",
+    Backward: "BACKWARD",
+    BackwardTransitive: "BACKWARD_TRANSITIVE",
+    Forward: "FORWARD",
+    ForwardTransitive: "FORWARD_TRANSITIVE",
+    Full: "FULL",
+    FullTransitive: "FULL_TRANSITIVE",
+} as const;
+
+/**
+ * The compatibility level of the schema registry.
+ */
+export type GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel = (typeof GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel)[keyof typeof GetDatabasesKafkaSchemaConfigPropertiesCompatibilityLevel];
+
+export const GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel = {
+    None: "NONE",
+    Backward: "BACKWARD",
+    BackwardTransitive: "BACKWARD_TRANSITIVE",
+    Forward: "FORWARD",
+    ForwardTransitive: "FORWARD_TRANSITIVE",
+    Full: "FULL",
+    FullTransitive: "FULL_TRANSITIVE",
+} as const;
+
+/**
+ * The compatibility level of the schema registry.
+ */
+export type GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel = (typeof GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel)[keyof typeof GetDatabasesKafkaSchemaSubjectConfigPropertiesCompatibilityLevel];
+
+export const KafkaAdvancedConfigCompressionType = {
+    Gzip: "gzip",
+    Snappy: "snappy",
+    Lz4: "lz4",
+    Zstd: "zstd",
+    Uncompressed: "uncompressed",
+    Producer: "producer",
+} as const;
+
+/**
+ * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer.
+ */
+export type KafkaAdvancedConfigCompressionType = (typeof KafkaAdvancedConfigCompressionType)[keyof typeof KafkaAdvancedConfigCompressionType];
+
+export const KafkaAdvancedConfigLogCleanupPolicy = {
+    Delete: "delete",
+    Compact: "compact",
+    Compactdelete: "compact,delete",
+} as const;
+
+/**
+ * The default cleanup policy for segments beyond the retention window
+ */
+export type KafkaAdvancedConfigLogCleanupPolicy = (typeof KafkaAdvancedConfigLogCleanupPolicy)[keyof typeof KafkaAdvancedConfigLogCleanupPolicy];
+
+export const KafkaAdvancedConfigLogMessageTimestampType = {
+    CreateTime: "CreateTime",
+    LogAppendTime: "LogAppendTime",
+} as const;
+
+/**
+ * Define whether the timestamp in the message is message create time or log append time.
+ */
+export type KafkaAdvancedConfigLogMessageTimestampType = (typeof KafkaAdvancedConfigLogMessageTimestampType)[keyof typeof KafkaAdvancedConfigLogMessageTimestampType];
+
+export const KafkaSchemaVerboseSchemaType = {
+    Avro: "AVRO",
+    Json: "JSON",
+    Protobuf: "PROTOBUF",
+} as const;
+
+/**
+ * The type of the schema.
+ */
+export type KafkaSchemaVerboseSchemaType = (typeof KafkaSchemaVerboseSchemaType)[keyof typeof KafkaSchemaVerboseSchemaType];
+
+export const KafkaSchemaVersionVerboseSchemaType = {
+    Avro: "AVRO",
+    Json: "JSON",
+    Protobuf: "PROTOBUF",
+} as const;
+
+/**
+ * The type of the schema.
+ */
+export type KafkaSchemaVersionVerboseSchemaType = (typeof KafkaSchemaVersionVerboseSchemaType)[keyof typeof KafkaSchemaVersionVerboseSchemaType];
+
+export const KafkaTopicConfigCleanupPolicy = {
+    Delete: "delete",
+    Compact: "compact",
+    CompactDelete: "compact_delete",
+} as const;
+
+/**
+ * The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest value for each key.
+ */
+export type KafkaTopicConfigCleanupPolicy = (typeof KafkaTopicConfigCleanupPolicy)[keyof typeof KafkaTopicConfigCleanupPolicy];
+
+export const KafkaTopicConfigCompressionType = {
+    Producer: "producer",
+    Gzip: "gzip",
+    Snappy: "snappy",
+    Iz4: "Iz4",
+    Zstd: "zstd",
+    Uncompressed: "uncompressed",
+} as const;
+
+/**
+ * The compression_type specifies the compression type of the topic.
+ */
+export type KafkaTopicConfigCompressionType = (typeof KafkaTopicConfigCompressionType)[keyof typeof KafkaTopicConfigCompressionType];
+
+export const KafkaTopicConfigMessageFormatVersion = {
+    KafkaTopicConfigMessageFormatVersion_080: "0.8.0",
+    KafkaTopicConfigMessageFormatVersion_081: "0.8.1",
+    KafkaTopicConfigMessageFormatVersion_082: "0.8.2",
+    KafkaTopicConfigMessageFormatVersion_090: "0.9.0",
+    KafkaTopicConfigMessageFormatVersion_0100Iv0: "0.10.0-IV0",
+    KafkaTopicConfigMessageFormatVersion_0100Iv1: "0.10.0-IV1",
+    KafkaTopicConfigMessageFormatVersion_0101Iv0: "0.10.1-IV0",
+    KafkaTopicConfigMessageFormatVersion_0101Iv1: "0.10.1-IV1",
+    KafkaTopicConfigMessageFormatVersion_0101Iv2: "0.10.1-IV2",
+    KafkaTopicConfigMessageFormatVersion_0102Iv0: "0.10.2-IV0",
+    KafkaTopicConfigMessageFormatVersion_0110Iv0: "0.11.0-IV0",
+    KafkaTopicConfigMessageFormatVersion_0110Iv1: "0.11.0-IV1",
+    KafkaTopicConfigMessageFormatVersion_0110Iv2: "0.11.0-IV2",
+    KafkaTopicConfigMessageFormatVersion_10Iv0: "1.0-IV0",
+    KafkaTopicConfigMessageFormatVersion_11Iv0: "1.1-IV0",
+    KafkaTopicConfigMessageFormatVersion_20Iv0: "2.0-IV0",
+    KafkaTopicConfigMessageFormatVersion_20Iv1: "2.0-IV1",
+    KafkaTopicConfigMessageFormatVersion_21Iv0: "2.1-IV0",
+    KafkaTopicConfigMessageFormatVersion_21Iv1: "2.1-IV1",
+    KafkaTopicConfigMessageFormatVersion_21Iv2: "2.1-IV2",
+    KafkaTopicConfigMessageFormatVersion_22Iv0: "2.2-IV0",
+    KafkaTopicConfigMessageFormatVersion_22Iv1: "2.2-IV1",
+    KafkaTopicConfigMessageFormatVersion_23Iv0: "2.3-IV0",
+    KafkaTopicConfigMessageFormatVersion_23Iv1: "2.3-IV1",
+    KafkaTopicConfigMessageFormatVersion_24Iv0: "2.4-IV0",
+    KafkaTopicConfigMessageFormatVersion_24Iv1: "2.4-IV1",
+    KafkaTopicConfigMessageFormatVersion_25Iv0: "2.5-IV0",
+    KafkaTopicConfigMessageFormatVersion_26Iv0: "2.6-IV0",
+    KafkaTopicConfigMessageFormatVersion_27Iv0: "2.7-IV0",
+    KafkaTopicConfigMessageFormatVersion_27Iv1: "2.7-IV1",
+    KafkaTopicConfigMessageFormatVersion_27Iv2: "2.7-IV2",
+    KafkaTopicConfigMessageFormatVersion_28Iv0: "2.8-IV0",
+    KafkaTopicConfigMessageFormatVersion_28Iv1: "2.8-IV1",
+    KafkaTopicConfigMessageFormatVersion_30Iv0: "3.0-IV0",
+    KafkaTopicConfigMessageFormatVersion_30Iv1: "3.0-IV1",
+    KafkaTopicConfigMessageFormatVersion_31Iv0: "3.1-IV0",
+    KafkaTopicConfigMessageFormatVersion_32Iv0: "3.2-IV0",
+    KafkaTopicConfigMessageFormatVersion_33Iv0: "3.3-IV0",
+    KafkaTopicConfigMessageFormatVersion_33Iv1: "3.3-IV1",
+    KafkaTopicConfigMessageFormatVersion_33Iv2: "3.3-IV2",
+    KafkaTopicConfigMessageFormatVersion_33Iv3: "3.3-IV3",
+} as const;
+
+/**
+ * The message_format_version specifies the message format version used by the broker to append messages to the logs. The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a  particular message format version, all existing messages on disk must be smaller or equal to the specified version.
+ */
+export type KafkaTopicConfigMessageFormatVersion = (typeof KafkaTopicConfigMessageFormatVersion)[keyof typeof KafkaTopicConfigMessageFormatVersion];
+
+export const KafkaTopicConfigMessageTimestampType = {
+    CreateTime: "create_time",
+    LogAppendTime: "log_append_time",
+} as const;
+
+/**
+ * The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a message.
+ */
+export type KafkaTopicConfigMessageTimestampType = (typeof KafkaTopicConfigMessageTimestampType)[keyof typeof KafkaTopicConfigMessageTimestampType];
+
+export const KafkaTopicPropertiesState = {
+    Active: "active",
+    Configuring: "configuring",
+    Deleting: "deleting",
+    Unknown: "unknown",
+} as const;
+
+/**
+ * The state of the Kafka topic.
+ */
+export type KafkaTopicPropertiesState = (typeof KafkaTopicPropertiesState)[keyof typeof KafkaTopicPropertiesState];
+
+export const KafkaTopicVerboseState = {
+    Active: "active",
+    Configuring: "configuring",
+    Deleting: "deleting",
+    Unknown: "unknown",
+} as const;
+
+/**
+ * The state of the Kafka topic.
+ */
+export type KafkaTopicVerboseState = (typeof KafkaTopicVerboseState)[keyof typeof KafkaTopicVerboseState];
+
+export const LogsinkBaseSinkType = {
+    Rsyslog: "rsyslog",
+    Elasticsearch: "elasticsearch",
+    Opensearch: "opensearch",
+    Datadog: "datadog",
+} as const;
+
+/**
+ * Type of logsink integration.
+ *
+ * - Use `datadog` for Datadog integration **only with MongoDB clusters**.
+ * - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding.
+ * - Other supported types include `elasticsearch` and `opensearch`.
+ *
+ * More details about the configuration can be found in the `config` property.
+ */
+export type LogsinkBaseSinkType = (typeof LogsinkBaseSinkType)[keyof typeof LogsinkBaseSinkType];
+
+export const LogsinkBaseVerboseSinkType = {
+    Rsyslog: "rsyslog",
+    Elasticsearch: "elasticsearch",
+    Opensearch: "opensearch",
+} as const;
+
+export type LogsinkBaseVerboseSinkType = (typeof LogsinkBaseVerboseSinkType)[keyof typeof LogsinkBaseVerboseSinkType];
+
+export const MongoAdvancedConfigDefaultReadConcern = {
+    Local: "local",
+    Available: "available",
+    Majority: "majority",
+} as const;
+
+/**
+ * Specifies the default consistency behavior of reads from the database. Data that is returned from the query with may or may not have been acknowledged by all nodes in the replicaset depending on this value.  Learn more [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
+ */
+export type MongoAdvancedConfigDefaultReadConcern = (typeof MongoAdvancedConfigDefaultReadConcern)[keyof typeof MongoAdvancedConfigDefaultReadConcern];
+
+export const MysqlAdvancedConfigInnodbFlushNeighbors = {
+    Zero: 0,
+    One: 1,
+    Two: 2,
+} as const;
+
+/**
+ * Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent.
+ *   - 0 &mdash; disables this functionality, dirty pages in the same extent are not flushed.
+ *   - 1 &mdash; flushes contiguous dirty pages in the same extent.
+ *   - 2 &mdash; flushes dirty pages in the same extent.
+ */
+export type MysqlAdvancedConfigInnodbFlushNeighbors = (typeof MysqlAdvancedConfigInnodbFlushNeighbors)[keyof typeof MysqlAdvancedConfigInnodbFlushNeighbors];
+
+export const MysqlAdvancedConfigInternalTmpMemStorageEngine = {
     TempTable: "TempTable",
     Memory: "MEMORY",
 } as const;
@@ -114,7 +452,19 @@ export const MysqlInternalTmpMemStorageEngine = {
 /**
  * The storage engine for in-memory internal temporary tables.
  */
-export type MysqlInternalTmpMemStorageEngine = (typeof MysqlInternalTmpMemStorageEngine)[keyof typeof MysqlInternalTmpMemStorageEngine];
+export type MysqlAdvancedConfigInternalTmpMemStorageEngine = (typeof MysqlAdvancedConfigInternalTmpMemStorageEngine)[keyof typeof MysqlAdvancedConfigInternalTmpMemStorageEngine];
+
+export const MysqlAdvancedConfigLogOutput = {
+    Insights: "INSIGHTS",
+    Table: "TABLE",
+    Insightstable: "INSIGHTS,TABLE",
+    None: "NONE",
+} as const;
+
+/**
+ * Defines the destination for logs. Can be `INSIGHTS`, `TABLE`, or both (`INSIGHTS,TABLE`), or `NONE` to disable logs. To specify both destinations, use `INSIGHTS,TABLE` (order matters). Default is NONE.
+ */
+export type MysqlAdvancedConfigLogOutput = (typeof MysqlAdvancedConfigLogOutput)[keyof typeof MysqlAdvancedConfigLogOutput];
 
 export const MysqlSettingsAuthPlugin = {
     MysqlNativePassword: "mysql_native_password",
@@ -132,6 +482,7 @@ export type MysqlSettingsAuthPlugin = (typeof MysqlSettingsAuthPlugin)[keyof typ
 
 export const OnlineMigrationStatus = {
     Running: "running",
+    Syncing: "syncing",
     Canceled: "canceled",
     Error: "error",
     Done: "done",
@@ -142,7 +493,31 @@ export const OnlineMigrationStatus = {
  */
 export type OnlineMigrationStatus = (typeof OnlineMigrationStatus)[keyof typeof OnlineMigrationStatus];
 
-export const PgbouncerAutodbPoolMode = {
+export const OpensearchIndexPropertiesHealth = {
+    Unknown: "unknown",
+    Green: "green",
+    Yellow: "yellow",
+    Red: "red",
+} as const;
+
+/**
+ * The health of the OpenSearch index.
+ */
+export type OpensearchIndexPropertiesHealth = (typeof OpensearchIndexPropertiesHealth)[keyof typeof OpensearchIndexPropertiesHealth];
+
+export const OpensearchIndexPropertiesStatus = {
+    Unknown: "unknown",
+    Open: "open",
+    Close: "close",
+    None: "none",
+} as const;
+
+/**
+ * The status of the OpenSearch index.
+ */
+export type OpensearchIndexPropertiesStatus = (typeof OpensearchIndexPropertiesStatus)[keyof typeof OpensearchIndexPropertiesStatus];
+
+export const PgbouncerAdvancedConfigAutodbPoolMode = {
     Session: "session",
     Transaction: "transaction",
     Statement: "statement",
@@ -151,9 +526,9 @@ export const PgbouncerAutodbPoolMode = {
 /**
  * PGBouncer pool mode
  */
-export type PgbouncerAutodbPoolMode = (typeof PgbouncerAutodbPoolMode)[keyof typeof PgbouncerAutodbPoolMode];
+export type PgbouncerAdvancedConfigAutodbPoolMode = (typeof PgbouncerAdvancedConfigAutodbPoolMode)[keyof typeof PgbouncerAdvancedConfigAutodbPoolMode];
 
-export const PgbouncerIgnoreStartupParametersItem = {
+export const PgbouncerAdvancedConfigIgnoreStartupParametersItem = {
     ExtraFloatDigits: "extra_float_digits",
     SearchPath: "search_path",
 } as const;
@@ -161,9 +536,9 @@ export const PgbouncerIgnoreStartupParametersItem = {
 /**
  * Enum of parameters to ignore when given in startup packet.
  */
-export type PgbouncerIgnoreStartupParametersItem = (typeof PgbouncerIgnoreStartupParametersItem)[keyof typeof PgbouncerIgnoreStartupParametersItem];
+export type PgbouncerAdvancedConfigIgnoreStartupParametersItem = (typeof PgbouncerAdvancedConfigIgnoreStartupParametersItem)[keyof typeof PgbouncerAdvancedConfigIgnoreStartupParametersItem];
 
-export const PostgresDefaultToastCompression = {
+export const PostgresAdvancedConfigDefaultToastCompression = {
     Lz4: "lz4",
     Pglz: "pglz",
 } as const;
@@ -171,9 +546,9 @@ export const PostgresDefaultToastCompression = {
 /**
  * Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
  */
-export type PostgresDefaultToastCompression = (typeof PostgresDefaultToastCompression)[keyof typeof PostgresDefaultToastCompression];
+export type PostgresAdvancedConfigDefaultToastCompression = (typeof PostgresAdvancedConfigDefaultToastCompression)[keyof typeof PostgresAdvancedConfigDefaultToastCompression];
 
-export const PostgresLogErrorVerbosity = {
+export const PostgresAdvancedConfigLogErrorVerbosity = {
     Terse: "TERSE",
     Default: "DEFAULT",
     Verbose: "VERBOSE",
@@ -182,9 +557,9 @@ export const PostgresLogErrorVerbosity = {
 /**
  * Controls the amount of detail written in the server log for each message that is logged.
  */
-export type PostgresLogErrorVerbosity = (typeof PostgresLogErrorVerbosity)[keyof typeof PostgresLogErrorVerbosity];
+export type PostgresAdvancedConfigLogErrorVerbosity = (typeof PostgresAdvancedConfigLogErrorVerbosity)[keyof typeof PostgresAdvancedConfigLogErrorVerbosity];
 
-export const PostgresLogLinePrefix = {
+export const PostgresAdvancedConfigLogLinePrefix = {
     Pidpuserudbdappaclienth: "pid=%p,user=%u,db=%d,app=%a,client=%h",
     Mpquserudbdappa: "%m [%p] %q[user=%u,db=%d,app=%a]",
     Tpl1Userudbdappaclienth: "%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h",
@@ -193,9 +568,9 @@ export const PostgresLogLinePrefix = {
 /**
  * Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
  */
-export type PostgresLogLinePrefix = (typeof PostgresLogLinePrefix)[keyof typeof PostgresLogLinePrefix];
+export type PostgresAdvancedConfigLogLinePrefix = (typeof PostgresAdvancedConfigLogLinePrefix)[keyof typeof PostgresAdvancedConfigLogLinePrefix];
 
-export const PostgresPgStatStatementsTrack = {
+export const PostgresAdvancedConfigPgStatStatementsTrack = {
     All: "all",
     Top: "top",
     None: "none",
@@ -204,9 +579,22 @@ export const PostgresPgStatStatementsTrack = {
 /**
  * Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable statement statistics collection. The default value is top.
  */
-export type PostgresPgStatStatementsTrack = (typeof PostgresPgStatStatementsTrack)[keyof typeof PostgresPgStatStatementsTrack];
+export type PostgresAdvancedConfigPgStatStatementsTrack = (typeof PostgresAdvancedConfigPgStatStatementsTrack)[keyof typeof PostgresAdvancedConfigPgStatStatementsTrack];
 
-export const PostgresSynchronousReplication = {
+export const PostgresAdvancedConfigPgauditPropertiesLogItem = {
+    Read: "read",
+    Write: "write",
+    Function: "function",
+    Role: "role",
+    Ddl: "ddl",
+    Misc: "misc",
+    MiscSet: "misc_set",
+    All: "all",
+} as const;
+
+export type PostgresAdvancedConfigPgauditPropertiesLogItem = (typeof PostgresAdvancedConfigPgauditPropertiesLogItem)[keyof typeof PostgresAdvancedConfigPgauditPropertiesLogItem];
+
+export const PostgresAdvancedConfigSynchronousReplication = {
     Off: "off",
     Quorum: "quorum",
 } as const;
@@ -214,9 +602,9 @@ export const PostgresSynchronousReplication = {
 /**
  * Synchronous replication type. Note that the service plan also needs to support synchronous replication.
  */
-export type PostgresSynchronousReplication = (typeof PostgresSynchronousReplication)[keyof typeof PostgresSynchronousReplication];
+export type PostgresAdvancedConfigSynchronousReplication = (typeof PostgresAdvancedConfigSynchronousReplication)[keyof typeof PostgresAdvancedConfigSynchronousReplication];
 
-export const PostgresTrackCommitTimestamp = {
+export const PostgresAdvancedConfigTrackCommitTimestamp = {
     Off: "off",
     On: "on",
 } as const;
@@ -224,9 +612,9 @@ export const PostgresTrackCommitTimestamp = {
 /**
  * Record commit time of transactions.
  */
-export type PostgresTrackCommitTimestamp = (typeof PostgresTrackCommitTimestamp)[keyof typeof PostgresTrackCommitTimestamp];
+export type PostgresAdvancedConfigTrackCommitTimestamp = (typeof PostgresAdvancedConfigTrackCommitTimestamp)[keyof typeof PostgresAdvancedConfigTrackCommitTimestamp];
 
-export const PostgresTrackFunctions = {
+export const PostgresAdvancedConfigTrackFunctions = {
     All: "all",
     Pl: "pl",
     None: "none",
@@ -235,9 +623,9 @@ export const PostgresTrackFunctions = {
 /**
  * Enables tracking of function call counts and time used.
  */
-export type PostgresTrackFunctions = (typeof PostgresTrackFunctions)[keyof typeof PostgresTrackFunctions];
+export type PostgresAdvancedConfigTrackFunctions = (typeof PostgresAdvancedConfigTrackFunctions)[keyof typeof PostgresAdvancedConfigTrackFunctions];
 
-export const PostgresTrackIoTiming = {
+export const PostgresAdvancedConfigTrackIoTiming = {
     Off: "off",
     On: "on",
 } as const;
@@ -245,51 +633,63 @@ export const PostgresTrackIoTiming = {
 /**
  * Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the operating system for the current time, which may cause significant overhead on some platforms.
  */
-export type PostgresTrackIoTiming = (typeof PostgresTrackIoTiming)[keyof typeof PostgresTrackIoTiming];
+export type PostgresAdvancedConfigTrackIoTiming = (typeof PostgresAdvancedConfigTrackIoTiming)[keyof typeof PostgresAdvancedConfigTrackIoTiming];
 
-export const RedisRedisAclChannelsDefault = {
+export const RedisAdvancedConfigRedisAclChannelsDefault = {
     Allchannels: "allchannels",
     Resetchannels: "resetchannels",
 } as const;
 
 /**
- * Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Redis configuration acl-pubsub-default.
+ * Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration acl-pubsub-default.
  */
-export type RedisRedisAclChannelsDefault = (typeof RedisRedisAclChannelsDefault)[keyof typeof RedisRedisAclChannelsDefault];
+export type RedisAdvancedConfigRedisAclChannelsDefault = (typeof RedisAdvancedConfigRedisAclChannelsDefault)[keyof typeof RedisAdvancedConfigRedisAclChannelsDefault];
 
-export const RedisRedisMaxmemoryPolicy = {
+export const RedisAdvancedConfigRedisMaxmemoryPolicy = {
     Noeviction: "noeviction",
-    AllkeysLru: "allkeys_lru",
-    AllkeysRandom: "allkeys_random",
-    VolatileLru: "volatile_lru",
-    VolatileRandom: "volatile_random",
-    VolatileTtl: "volatile_ttl",
+    AllkeysLru: "allkeys-lru",
+    AllkeysRandom: "allkeys-random",
+    VolatileLru: "volatile-lru",
+    VolatileRandom: "volatile-random",
+    VolatileTtl: "volatile-ttl",
 } as const;
 
 /**
- * A string specifying the desired eviction policy for the Redis cluster.
+ * A string specifying the desired eviction policy for the Caching cluster.
  *
  * - `noeviction`: Don't evict any data, returns error when memory limit is reached.
- * - `allkeys_lru:` Evict any key, least recently used (LRU) first.
- * - `allkeys_random`: Evict keys in a random order.
- * - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
- * - `volatile_random`: Evict keys with expiration only in a random order.
- * - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+ * - `allkeys-lru:` Evict any key, least recently used (LRU) first.
+ * - `allkeys-random`: Evict keys in a random order.
+ * - `volatile-lru`: Evict keys with expiration only, least recently used (LRU) first.
+ * - `volatile-random`: Evict keys with expiration only in a random order.
+ * - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
  */
-export type RedisRedisMaxmemoryPolicy = (typeof RedisRedisMaxmemoryPolicy)[keyof typeof RedisRedisMaxmemoryPolicy];
+export type RedisAdvancedConfigRedisMaxmemoryPolicy = (typeof RedisAdvancedConfigRedisMaxmemoryPolicy)[keyof typeof RedisAdvancedConfigRedisMaxmemoryPolicy];
 
-export const RedisRedisPersistence = {
+export const RedisAdvancedConfigRedisPersistence = {
     Off: "off",
     Rdb: "rdb",
 } as const;
 
 /**
- * When persistence is 'rdb', Redis does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+ * Creates an RDB dump of the database every 10 minutes that can be used  to recover data after a node crash. The database does not create the  dump if no keys have changed since the last dump. When set to `off`,  the database cannot fork services, and data can be lost if a service  is restarted or powered off. DigitalOcean Managed Caching databases  do not support the Append Only File (AOF) persistence method.
  */
-export type RedisRedisPersistence = (typeof RedisRedisPersistence)[keyof typeof RedisRedisPersistence];
+export type RedisAdvancedConfigRedisPersistence = (typeof RedisAdvancedConfigRedisPersistence)[keyof typeof RedisAdvancedConfigRedisPersistence];
+
+export const RsyslogLogsinkFormat = {
+    Rfc5424: "rfc5424",
+    Rfc3164: "rfc3164",
+    Custom: "custom",
+} as const;
+
+/**
+ * Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424` (current syslog message format) or custom
+ */
+export type RsyslogLogsinkFormat = (typeof RsyslogLogsinkFormat)[keyof typeof RsyslogLogsinkFormat];
 
 export const Status = {
     Running: "running",
+    Syncing: "syncing",
     Canceled: "canceled",
     Error: "error",
     Done: "done",
@@ -299,3 +699,80 @@ export const Status = {
  * The current status of the migration.
  */
 export type Status = (typeof Status)[keyof typeof Status];
+
+export const UserSettingsAclItemPropertiesPermission = {
+    Admin: "admin",
+    Consume: "consume",
+    Produce: "produce",
+    Produceconsume: "produceconsume",
+} as const;
+
+/**
+ * Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
+ */
+export type UserSettingsAclItemPropertiesPermission = (typeof UserSettingsAclItemPropertiesPermission)[keyof typeof UserSettingsAclItemPropertiesPermission];
+
+export const UserSettingsMongoUserSettingsPropertiesRole = {
+    ReadOnly: "readOnly",
+    ReadWrite: "readWrite",
+    DbAdmin: "dbAdmin",
+} as const;
+
+/**
+ * The role to assign to the user with each role mapping to a MongoDB built-in role.  `readOnly` maps to a [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role. `dbAdmin` maps to a [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
+ */
+export type UserSettingsMongoUserSettingsPropertiesRole = (typeof UserSettingsMongoUserSettingsPropertiesRole)[keyof typeof UserSettingsMongoUserSettingsPropertiesRole];
+
+export const UserSettingsOpensearchAclItemPropertiesPermission = {
+    Deny: "deny",
+    Admin: "admin",
+    Read: "read",
+    Readwrite: "readwrite",
+    Write: "write",
+} as const;
+
+/**
+ * Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
+ */
+export type UserSettingsOpensearchAclItemPropertiesPermission = (typeof UserSettingsOpensearchAclItemPropertiesPermission)[keyof typeof UserSettingsOpensearchAclItemPropertiesPermission];
+
+export const ValkeyAdvancedConfigValkeyAclChannelsDefault = {
+    Allchannels: "allchannels",
+    Resetchannels: "resetchannels",
+} as const;
+
+/**
+ * Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+ */
+export type ValkeyAdvancedConfigValkeyAclChannelsDefault = (typeof ValkeyAdvancedConfigValkeyAclChannelsDefault)[keyof typeof ValkeyAdvancedConfigValkeyAclChannelsDefault];
+
+export const ValkeyAdvancedConfigValkeyMaxmemoryPolicy = {
+    Noeviction: "noeviction",
+    AllkeysLru: "allkeys_lru",
+    AllkeysRandom: "allkeys_random",
+    VolatileLru: "volatile_lru",
+    VolatileRandom: "volatile_random",
+    VolatileTtl: "volatile_ttl",
+} as const;
+
+/**
+ * A string specifying the desired eviction policy for a Caching or Valkey cluster.
+ *
+ * - `noeviction`: Don't evict any data, returns error when memory limit is reached.
+ * - `allkeys_lru:` Evict any key, least recently used (LRU) first.
+ * - `allkeys_random`: Evict keys in a random order.
+ * - `volatile_lru`: Evict keys with expiration only, least recently used (LRU) first.
+ * - `volatile_random`: Evict keys with expiration only in a random order.
+ * - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
+ */
+export type ValkeyAdvancedConfigValkeyMaxmemoryPolicy = (typeof ValkeyAdvancedConfigValkeyMaxmemoryPolicy)[keyof typeof ValkeyAdvancedConfigValkeyMaxmemoryPolicy];
+
+export const ValkeyAdvancedConfigValkeyPersistence = {
+    Off: "off",
+    Rdb: "rdb",
+} as const;
+
+/**
+ * When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service can't be forked.
+ */
+export type ValkeyAdvancedConfigValkeyPersistence = (typeof ValkeyAdvancedConfigValkeyPersistence)[keyof typeof ValkeyAdvancedConfigValkeyPersistence];

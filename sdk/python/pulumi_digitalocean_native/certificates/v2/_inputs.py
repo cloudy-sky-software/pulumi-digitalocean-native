@@ -248,6 +248,10 @@ class ListCertificatesQueryParamsDict(TypedDict):
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
+    name: NotRequired[_builtins.str]
+    """
+    Name of expected certificate
+    """
     page: NotRequired[_builtins.int]
     """
     Which 'page' of paginated results to return.
@@ -261,17 +265,23 @@ class ListCertificatesQueryParamsDict(TypedDict):
 class ListCertificatesQueryParams:
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 name: Optional[_builtins.str] = None,
                  page: Optional[_builtins.int] = None,
                  per_page: Optional[_builtins.int] = None):
         """
         Query params for the API request.
 
         :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str name: Name of expected certificate
         :param _builtins.int page: Which 'page' of paginated results to return.
         :param _builtins.int per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
+        if name is None:
+            name = ''
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if page is None:
             page = 1
         if page is not None:
@@ -292,6 +302,18 @@ class ListCertificatesQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of expected certificate
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter

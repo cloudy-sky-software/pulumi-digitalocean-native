@@ -13,6 +13,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
     [DigitalOceanNativeResourceType("digitalocean-native:droplets/v2:Droplet")]
     public partial class Droplet : global::Pulumi.CustomResource
     {
+        [Output("backupPolicy")]
+        public Output<Outputs.DropletCreateBackupPolicy?> BackupPolicy { get; private set; } = null!;
+
         /// <summary>
         /// A boolean indicating whether automated backups should be enabled for the Droplet.
         /// </summary>
@@ -20,7 +23,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public Output<bool?> Backups { get; private set; } = null!;
 
         /// <summary>
-        /// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+        /// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.&lt;br&gt;Requires `image:read` scope.
         /// </summary>
         [Output("image")]
         public Output<Union<string, int>?> Image { get; private set; } = null!;
@@ -50,6 +53,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public Output<bool?> PrivateNetworking { get; private set; } = null!;
 
         /// <summary>
+        /// An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        /// </summary>
+        [Output("publicNetworking")]
+        public Output<bool?> PublicNetworking { get; private set; } = null!;
+
+        /// <summary>
         /// Query params to send with the API requests for this resource.
         /// </summary>
         [Output("queryParams")]
@@ -68,13 +77,19 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public Output<string?> Size { get; private set; } = null!;
 
         /// <summary>
-        /// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+        /// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.&lt;br&gt;Requires `ssh_key:read` scope.
         /// </summary>
         [Output("sshKeys")]
         public Output<ImmutableArray<Union<string, int>>> SshKeys { get; private set; } = null!;
 
         /// <summary>
-        /// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+        /// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.&lt;br&gt;Requires `vpc:read` scope.
+        /// </summary>
+        [Output("subnetUuid")]
+        public Output<string?> SubnetUuid { get; private set; } = null!;
+
+        /// <summary>
+        /// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
@@ -86,13 +101,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public Output<string?> UserData { get; private set; } = null!;
 
         /// <summary>
-        /// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+        /// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.&lt;br&gt;Requires `block_storage:read` scpoe.
         /// </summary>
         [Output("volumes")]
         public Output<ImmutableArray<string>> Volumes { get; private set; } = null!;
 
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+        /// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         [Output("vpcUuid")]
         public Output<string?> VpcUuid { get; private set; } = null!;
@@ -149,6 +164,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
 
     public sealed class DropletArgs : global::Pulumi.ResourceArgs
     {
+        [Input("backupPolicy")]
+        public Input<Inputs.DropletCreateBackupPolicyArgs>? BackupPolicy { get; set; }
+
         /// <summary>
         /// A boolean indicating whether automated backups should be enabled for the Droplet.
         /// </summary>
@@ -156,7 +174,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public Input<bool>? Backups { get; set; }
 
         /// <summary>
-        /// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+        /// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.&lt;br&gt;Requires `image:read` scope.
         /// </summary>
         [Input("image", required: true)]
         public InputUnion<string, int> Image { get; set; } = null!;
@@ -186,6 +204,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public Input<bool>? PrivateNetworking { get; set; }
 
         /// <summary>
+        /// An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+        /// </summary>
+        [Input("publicNetworking")]
+        public Input<bool>? PublicNetworking { get; set; }
+
+        /// <summary>
         /// Query params to send with the API requests for this resource.
         /// </summary>
         [Input("queryParams")]
@@ -207,7 +231,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         private InputList<Union<string, int>>? _sshKeys;
 
         /// <summary>
-        /// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+        /// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.&lt;br&gt;Requires `ssh_key:read` scope.
         /// </summary>
         public InputList<Union<string, int>> SshKeys
         {
@@ -215,11 +239,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
             set => _sshKeys = value;
         }
 
+        /// <summary>
+        /// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.&lt;br&gt;Requires `vpc:read` scope.
+        /// </summary>
+        [Input("subnetUuid")]
+        public Input<string>? SubnetUuid { get; set; }
+
         [Input("tags")]
         private InputList<string>? _tags;
 
         /// <summary>
-        /// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+        /// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.&lt;br&gt;Requires `tag:create` scope.
         /// </summary>
         public InputList<string> Tags
         {
@@ -237,7 +267,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         private InputList<string>? _volumes;
 
         /// <summary>
-        /// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+        /// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.&lt;br&gt;Requires `block_storage:read` scpoe.
         /// </summary>
         public InputList<string> Volumes
         {
@@ -246,7 +276,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         }
 
         /// <summary>
-        /// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+        /// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.&lt;br&gt;Requires `vpc:read` scope.
         /// </summary>
         [Input("vpcUuid")]
         public Input<string>? VpcUuid { get; set; }
@@ -263,6 +293,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
             Ipv6 = false;
             Monitoring = false;
             PrivateNetworking = false;
+            PublicNetworking = true;
         }
         public static new DropletArgs Empty => new DropletArgs();
     }

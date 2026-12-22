@@ -40,6 +40,37 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.FirewallsV2
     }
 
     /// <summary>
+    /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+    /// </summary>
+    [EnumType]
+    public readonly struct FirewallRuleBaseAction : IEquatable<FirewallRuleBaseAction>
+    {
+        private readonly string _value;
+
+        private FirewallRuleBaseAction(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FirewallRuleBaseAction Allow { get; } = new FirewallRuleBaseAction("allow");
+        public static FirewallRuleBaseAction Deny { get; } = new FirewallRuleBaseAction("deny");
+
+        public static bool operator ==(FirewallRuleBaseAction left, FirewallRuleBaseAction right) => left.Equals(right);
+        public static bool operator !=(FirewallRuleBaseAction left, FirewallRuleBaseAction right) => !left.Equals(right);
+
+        public static explicit operator string(FirewallRuleBaseAction value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FirewallRuleBaseAction other && Equals(other);
+        public bool Equals(FirewallRuleBaseAction other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     /// </summary>
     [EnumType]

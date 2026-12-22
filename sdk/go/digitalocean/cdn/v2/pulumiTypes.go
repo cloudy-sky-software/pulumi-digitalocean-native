@@ -486,12 +486,154 @@ func (o CdnEndpointDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringM
 	}).(pulumi.StringMapOutput)
 }
 
+// Query params for the API request.
+type CdnEndpointPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// CdnEndpointPutQueryParamsInput is an input type that accepts CdnEndpointPutQueryParamsArgs and CdnEndpointPutQueryParamsOutput values.
+// You can construct a concrete instance of `CdnEndpointPutQueryParamsInput` via:
+//
+//	CdnEndpointPutQueryParamsArgs{...}
+type CdnEndpointPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToCdnEndpointPutQueryParamsOutput() CdnEndpointPutQueryParamsOutput
+	ToCdnEndpointPutQueryParamsOutputWithContext(context.Context) CdnEndpointPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type CdnEndpointPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (CdnEndpointPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CdnEndpointPutQueryParams)(nil)).Elem()
+}
+
+func (i CdnEndpointPutQueryParamsArgs) ToCdnEndpointPutQueryParamsOutput() CdnEndpointPutQueryParamsOutput {
+	return i.ToCdnEndpointPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i CdnEndpointPutQueryParamsArgs) ToCdnEndpointPutQueryParamsOutputWithContext(ctx context.Context) CdnEndpointPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CdnEndpointPutQueryParamsOutput)
+}
+
+func (i CdnEndpointPutQueryParamsArgs) ToCdnEndpointPutQueryParamsPtrOutput() CdnEndpointPutQueryParamsPtrOutput {
+	return i.ToCdnEndpointPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i CdnEndpointPutQueryParamsArgs) ToCdnEndpointPutQueryParamsPtrOutputWithContext(ctx context.Context) CdnEndpointPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CdnEndpointPutQueryParamsOutput).ToCdnEndpointPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// CdnEndpointPutQueryParamsPtrInput is an input type that accepts CdnEndpointPutQueryParamsArgs, CdnEndpointPutQueryParamsPtr and CdnEndpointPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `CdnEndpointPutQueryParamsPtrInput` via:
+//
+//	        CdnEndpointPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CdnEndpointPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToCdnEndpointPutQueryParamsPtrOutput() CdnEndpointPutQueryParamsPtrOutput
+	ToCdnEndpointPutQueryParamsPtrOutputWithContext(context.Context) CdnEndpointPutQueryParamsPtrOutput
+}
+
+type cdnEndpointPutQueryParamsPtrType CdnEndpointPutQueryParamsArgs
+
+func CdnEndpointPutQueryParamsPtr(v *CdnEndpointPutQueryParamsArgs) CdnEndpointPutQueryParamsPtrInput {
+	return (*cdnEndpointPutQueryParamsPtrType)(v)
+}
+
+func (*cdnEndpointPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CdnEndpointPutQueryParams)(nil)).Elem()
+}
+
+func (i *cdnEndpointPutQueryParamsPtrType) ToCdnEndpointPutQueryParamsPtrOutput() CdnEndpointPutQueryParamsPtrOutput {
+	return i.ToCdnEndpointPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *cdnEndpointPutQueryParamsPtrType) ToCdnEndpointPutQueryParamsPtrOutputWithContext(ctx context.Context) CdnEndpointPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CdnEndpointPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type CdnEndpointPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (CdnEndpointPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CdnEndpointPutQueryParams)(nil)).Elem()
+}
+
+func (o CdnEndpointPutQueryParamsOutput) ToCdnEndpointPutQueryParamsOutput() CdnEndpointPutQueryParamsOutput {
+	return o
+}
+
+func (o CdnEndpointPutQueryParamsOutput) ToCdnEndpointPutQueryParamsOutputWithContext(ctx context.Context) CdnEndpointPutQueryParamsOutput {
+	return o
+}
+
+func (o CdnEndpointPutQueryParamsOutput) ToCdnEndpointPutQueryParamsPtrOutput() CdnEndpointPutQueryParamsPtrOutput {
+	return o.ToCdnEndpointPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o CdnEndpointPutQueryParamsOutput) ToCdnEndpointPutQueryParamsPtrOutputWithContext(ctx context.Context) CdnEndpointPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CdnEndpointPutQueryParams) *CdnEndpointPutQueryParams {
+		return &v
+	}).(CdnEndpointPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o CdnEndpointPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v CdnEndpointPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type CdnEndpointPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (CdnEndpointPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CdnEndpointPutQueryParams)(nil)).Elem()
+}
+
+func (o CdnEndpointPutQueryParamsPtrOutput) ToCdnEndpointPutQueryParamsPtrOutput() CdnEndpointPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o CdnEndpointPutQueryParamsPtrOutput) ToCdnEndpointPutQueryParamsPtrOutputWithContext(ctx context.Context) CdnEndpointPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o CdnEndpointPutQueryParamsPtrOutput) Elem() CdnEndpointPutQueryParamsOutput {
+	return o.ApplyT(func(v *CdnEndpointPutQueryParams) CdnEndpointPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret CdnEndpointPutQueryParams
+		return ret
+	}).(CdnEndpointPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o CdnEndpointPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *CdnEndpointPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
 // Query params for each of the operations of the resource.
 type CdnEndpointQueryParams struct {
 	// Query params for the create operation.
 	Create *CdnEndpointCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *CdnEndpointDeleteQueryParams `pulumi:"delete"`
+	// Query params for the put operation.
+	Put *CdnEndpointPutQueryParams `pulumi:"put"`
 	// Query params for the read operation.
 	Read *CdnEndpointReadQueryParams `pulumi:"read"`
 }
@@ -513,6 +655,8 @@ type CdnEndpointQueryParamsArgs struct {
 	Create CdnEndpointCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete CdnEndpointDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the put operation.
+	Put CdnEndpointPutQueryParamsPtrInput `pulumi:"put"`
 	// Query params for the read operation.
 	Read CdnEndpointReadQueryParamsPtrInput `pulumi:"read"`
 }
@@ -605,6 +749,11 @@ func (o CdnEndpointQueryParamsOutput) Delete() CdnEndpointDeleteQueryParamsPtrOu
 	return o.ApplyT(func(v CdnEndpointQueryParams) *CdnEndpointDeleteQueryParams { return v.Delete }).(CdnEndpointDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the put operation.
+func (o CdnEndpointQueryParamsOutput) Put() CdnEndpointPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v CdnEndpointQueryParams) *CdnEndpointPutQueryParams { return v.Put }).(CdnEndpointPutQueryParamsPtrOutput)
+}
+
 // Query params for the read operation.
 func (o CdnEndpointQueryParamsOutput) Read() CdnEndpointReadQueryParamsPtrOutput {
 	return o.ApplyT(func(v CdnEndpointQueryParams) *CdnEndpointReadQueryParams { return v.Read }).(CdnEndpointReadQueryParamsPtrOutput)
@@ -652,6 +801,16 @@ func (o CdnEndpointQueryParamsPtrOutput) Delete() CdnEndpointDeleteQueryParamsPt
 		}
 		return v.Delete
 	}).(CdnEndpointDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o CdnEndpointQueryParamsPtrOutput) Put() CdnEndpointPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *CdnEndpointQueryParams) *CdnEndpointPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(CdnEndpointPutQueryParamsPtrOutput)
 }
 
 // Query params for the read operation.
@@ -1355,6 +1514,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointCreateQueryParamsPtrInput)(nil)).Elem(), CdnEndpointCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointDeleteQueryParamsInput)(nil)).Elem(), CdnEndpointDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointDeleteQueryParamsPtrInput)(nil)).Elem(), CdnEndpointDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointPutQueryParamsInput)(nil)).Elem(), CdnEndpointPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointPutQueryParamsPtrInput)(nil)).Elem(), CdnEndpointPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointQueryParamsInput)(nil)).Elem(), CdnEndpointQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointQueryParamsPtrInput)(nil)).Elem(), CdnEndpointQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CdnEndpointReadQueryParamsInput)(nil)).Elem(), CdnEndpointReadQueryParamsArgs{})
@@ -1370,6 +1531,8 @@ func init() {
 	pulumi.RegisterOutputType(CdnEndpointCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(CdnEndpointDeleteQueryParamsOutput{})
 	pulumi.RegisterOutputType(CdnEndpointDeleteQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(CdnEndpointPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(CdnEndpointPutQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(CdnEndpointQueryParamsOutput{})
 	pulumi.RegisterOutputType(CdnEndpointQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(CdnEndpointReadQueryParamsOutput{})

@@ -17,22 +17,25 @@ type DatabasesReplica struct {
 
 	Connection DatabaseReplicaConnectionPtrOutput `pulumi:"connection"`
 	// A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
-	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
+	CreatedAt  pulumi.StringPtrOutput             `pulumi:"createdAt"`
+	DoSettings DatabaseReplicaDoSettingsPtrOutput `pulumi:"doSettings"`
 	// The name to give the read-only replicating
 	Name              pulumi.StringOutput                       `pulumi:"name"`
 	PrivateConnection DatabaseReplicaPrivateConnectionPtrOutput `pulumi:"privateConnection"`
-	// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 	PrivateNetworkUuid pulumi.StringPtrOutput `pulumi:"privateNetworkUuid"`
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesReplicaQueryParamsPtrOutput `pulumi:"queryParams"`
 	// A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be placed in the same region as the cluster.
-	Region  pulumi.StringPtrOutput   `pulumi:"region"`
-	Replica DatabaseReplicaPtrOutput `pulumi:"replica"`
+	Region  pulumi.StringPtrOutput       `pulumi:"region"`
+	Replica DatabaseReplicaReadPtrOutput `pulumi:"replica"`
 	// A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
 	Size pulumi.StringOutput `pulumi:"size"`
 	// A string representing the current status of the database cluster.
 	Status DatabaseReplicaStatusPtrOutput `pulumi:"status"`
-	// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+	// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+	StorageSizeMib pulumi.IntPtrOutput `pulumi:"storageSizeMib"`
+	// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 }
 
@@ -89,11 +92,12 @@ type databasesReplicaArgs struct {
 	// A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// A unique identifier for a database cluster.
-	DatabaseClusterUuid *string `pulumi:"databaseClusterUuid"`
+	DatabaseClusterUuid *string                    `pulumi:"databaseClusterUuid"`
+	DoSettings          *DatabaseReplicaDoSettings `pulumi:"doSettings"`
 	// The name to give the read-only replicating
 	Name              string                            `pulumi:"name"`
 	PrivateConnection *DatabaseReplicaPrivateConnection `pulumi:"privateConnection"`
-	// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 	PrivateNetworkUuid *string `pulumi:"privateNetworkUuid"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *DatabasesReplicaQueryParams `pulumi:"queryParams"`
@@ -103,7 +107,9 @@ type databasesReplicaArgs struct {
 	Size *string `pulumi:"size"`
 	// A string representing the current status of the database cluster.
 	Status *DatabaseReplicaStatus `pulumi:"status"`
-	// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+	// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+	StorageSizeMib *int `pulumi:"storageSizeMib"`
+	// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -114,10 +120,11 @@ type DatabasesReplicaArgs struct {
 	CreatedAt pulumi.StringPtrInput
 	// A unique identifier for a database cluster.
 	DatabaseClusterUuid pulumi.StringPtrInput
+	DoSettings          DatabaseReplicaDoSettingsPtrInput
 	// The name to give the read-only replicating
 	Name              pulumi.StringInput
 	PrivateConnection DatabaseReplicaPrivateConnectionPtrInput
-	// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 	PrivateNetworkUuid pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams DatabasesReplicaQueryParamsPtrInput
@@ -127,7 +134,9 @@ type DatabasesReplicaArgs struct {
 	Size pulumi.StringPtrInput
 	// A string representing the current status of the database cluster.
 	Status DatabaseReplicaStatusPtrInput
-	// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+	// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+	StorageSizeMib pulumi.IntPtrInput
+	// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 }
 
@@ -177,6 +186,10 @@ func (o DatabasesReplicaOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesReplica) pulumi.StringPtrOutput { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
+func (o DatabasesReplicaOutput) DoSettings() DatabaseReplicaDoSettingsPtrOutput {
+	return o.ApplyT(func(v *DatabasesReplica) DatabaseReplicaDoSettingsPtrOutput { return v.DoSettings }).(DatabaseReplicaDoSettingsPtrOutput)
+}
+
 // The name to give the read-only replicating
 func (o DatabasesReplicaOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *DatabasesReplica) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -186,7 +199,7 @@ func (o DatabasesReplicaOutput) PrivateConnection() DatabaseReplicaPrivateConnec
 	return o.ApplyT(func(v *DatabasesReplica) DatabaseReplicaPrivateConnectionPtrOutput { return v.PrivateConnection }).(DatabaseReplicaPrivateConnectionPtrOutput)
 }
 
-// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region.
+// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica will be assigned to your account's default VPC for the region. <br><br>Requires `vpc:read` scope.
 func (o DatabasesReplicaOutput) PrivateNetworkUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesReplica) pulumi.StringPtrOutput { return v.PrivateNetworkUuid }).(pulumi.StringPtrOutput)
 }
@@ -201,8 +214,8 @@ func (o DatabasesReplicaOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabasesReplica) pulumi.StringPtrOutput { return v.Region }).(pulumi.StringPtrOutput)
 }
 
-func (o DatabasesReplicaOutput) Replica() DatabaseReplicaPtrOutput {
-	return o.ApplyT(func(v *DatabasesReplica) DatabaseReplicaPtrOutput { return v.Replica }).(DatabaseReplicaPtrOutput)
+func (o DatabasesReplicaOutput) Replica() DatabaseReplicaReadPtrOutput {
+	return o.ApplyT(func(v *DatabasesReplica) DatabaseReplicaReadPtrOutput { return v.Replica }).(DatabaseReplicaReadPtrOutput)
 }
 
 // A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at least as large as the node size for the database cluster from which it is replicating.
@@ -215,7 +228,12 @@ func (o DatabasesReplicaOutput) Status() DatabaseReplicaStatusPtrOutput {
 	return o.ApplyT(func(v *DatabasesReplica) DatabaseReplicaStatusPtrOutput { return v.Status }).(DatabaseReplicaStatusPtrOutput)
 }
 
-// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags.
+// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.
+func (o DatabasesReplicaOutput) StorageSizeMib() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DatabasesReplica) pulumi.IntPtrOutput { return v.StorageSizeMib }).(pulumi.IntPtrOutput)
+}
+
+// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either be existing or new tags. <br><br>Requires `tag:create` scope.
 func (o DatabasesReplicaOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *DatabasesReplica) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

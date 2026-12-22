@@ -54,7 +54,7 @@ export class VolumeSnapshot extends pulumi.CustomResource {
     declare public readonly queryParams: pulumi.Output<outputs.volumes.v2.VolumeSnapshotQueryParams | undefined>;
     declare public /*out*/ readonly snapshot: pulumi.Output<outputs.volumes.v2.Snapshots | undefined>;
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
 
@@ -98,7 +98,7 @@ export interface VolumeSnapshotArgs {
      */
     queryParams?: pulumi.Input<inputs.volumes.v2.VolumeSnapshotQueryParamsArgs | undefined>;
     /**
-     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+     * A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
      */
     tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

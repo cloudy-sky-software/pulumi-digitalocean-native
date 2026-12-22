@@ -26,6 +26,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
         /// </summary>
         public readonly Outputs.DatabasesUserDeleteQueryParams? Delete;
         /// <summary>
+        /// Query params for the put operation.
+        /// </summary>
+        public readonly Outputs.DatabasesUserPutQueryParams? Put;
+        /// <summary>
         /// Query params for the read operation.
         /// </summary>
         public readonly Outputs.DatabasesUserReadQueryParams? Read;
@@ -36,10 +40,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Outputs
 
             Outputs.DatabasesUserDeleteQueryParams? delete,
 
+            Outputs.DatabasesUserPutQueryParams? put,
+
             Outputs.DatabasesUserReadQueryParams? read)
         {
             Create = create;
             Delete = delete;
+            Put = put;
             Read = read;
         }
     }

@@ -16,7 +16,7 @@ type Firewall struct {
 
 	// A time value given in ISO8601 combined date and time format that represents when the firewall was created.
 	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
-	// An array containing the IDs of the Droplets assigned to the firewall.
+	// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 	DropletIds   pulumi.IntArrayOutput                    `pulumi:"dropletIds"`
 	Firewall     FirewallTypePtrOutput                    `pulumi:"firewall"`
 	InboundRules FirewallRulesInboundRulesItemArrayOutput `pulumi:"inboundRules"`
@@ -80,7 +80,7 @@ func FirewallExists(ctx *pulumi.Context,
 type firewallArgs struct {
 	// A time value given in ISO8601 combined date and time format that represents when the firewall was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// An array containing the IDs of the Droplets assigned to the firewall.
+	// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 	DropletIds   []int                           `pulumi:"dropletIds"`
 	InboundRules []FirewallRulesInboundRulesItem `pulumi:"inboundRules"`
 	// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
@@ -99,7 +99,7 @@ type firewallArgs struct {
 type FirewallArgs struct {
 	// A time value given in ISO8601 combined date and time format that represents when the firewall was created.
 	CreatedAt pulumi.StringPtrInput
-	// An array containing the IDs of the Droplets assigned to the firewall.
+	// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 	DropletIds   pulumi.IntArrayInput
 	InboundRules FirewallRulesInboundRulesItemArrayInput
 	// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters must either be alphanumeric characters, a period (.), or a dash (-).
@@ -156,7 +156,7 @@ func (o FirewallOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringPtrOutput { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// An array containing the IDs of the Droplets assigned to the firewall.
+// An array containing the IDs of the Droplets assigned to the firewall. <br><br>Requires `droplet:read` scope.
 func (o FirewallOutput) DropletIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.IntArrayOutput { return v.DropletIds }).(pulumi.IntArrayOutput)
 }

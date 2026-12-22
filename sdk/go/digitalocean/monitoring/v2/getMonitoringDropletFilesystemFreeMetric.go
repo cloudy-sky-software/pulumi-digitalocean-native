@@ -27,8 +27,8 @@ type GetMonitoringDropletFilesystemFreeMetricArgs struct {
 }
 
 type GetMonitoringDropletFilesystemFreeMetricResult struct {
-	Data   MetricsData   `pulumi:"data"`
-	Status MetricsStatus `pulumi:"status"`
+	Data   MetricsData    `pulumi:"data"`
+	Status Metrics2Status `pulumi:"status"`
 }
 
 func GetMonitoringDropletFilesystemFreeMetricOutput(ctx *pulumi.Context, args GetMonitoringDropletFilesystemFreeMetricOutputArgs, opts ...pulumi.InvokeOption) GetMonitoringDropletFilesystemFreeMetricResultOutput {
@@ -63,8 +63,8 @@ func (o GetMonitoringDropletFilesystemFreeMetricResultOutput) Data() MetricsData
 	return o.ApplyT(func(v GetMonitoringDropletFilesystemFreeMetricResult) MetricsData { return v.Data }).(MetricsDataOutput)
 }
 
-func (o GetMonitoringDropletFilesystemFreeMetricResultOutput) Status() MetricsStatusOutput {
-	return o.ApplyT(func(v GetMonitoringDropletFilesystemFreeMetricResult) MetricsStatus { return v.Status }).(MetricsStatusOutput)
+func (o GetMonitoringDropletFilesystemFreeMetricResultOutput) Status() Metrics2StatusOutput {
+	return o.ApplyT(func(v GetMonitoringDropletFilesystemFreeMetricResult) Metrics2Status { return v.Status }).(Metrics2StatusOutput)
 }
 
 func init() {

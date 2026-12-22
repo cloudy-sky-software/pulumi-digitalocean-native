@@ -34,7 +34,7 @@ type Xfs struct {
 	SizeGigabytes pulumi.IntPtrOutput `pulumi:"sizeGigabytes"`
 	// The unique identifier for the volume snapshot from which to create the volume.
 	SnapshotId pulumi.StringPtrOutput `pulumi:"snapshotId"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags   pulumi.StringArrayOutput `pulumi:"tags"`
 	Volume VolumeFullPtrOutput      `pulumi:"volume"`
 }
@@ -107,7 +107,7 @@ type xfsArgs struct {
 	SizeGigabytes *int `pulumi:"sizeGigabytes"`
 	// The unique identifier for the volume snapshot from which to create the volume.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -132,7 +132,7 @@ type XfsArgs struct {
 	SizeGigabytes pulumi.IntPtrInput
 	// The unique identifier for the volume snapshot from which to create the volume.
 	SnapshotId pulumi.StringPtrInput
-	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+	// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 }
 
@@ -222,7 +222,7 @@ func (o XfsOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Xfs) pulumi.StringPtrOutput { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags.
+// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new tags. <br><br>Requires `tag:create` scope.
 func (o XfsOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Xfs) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }

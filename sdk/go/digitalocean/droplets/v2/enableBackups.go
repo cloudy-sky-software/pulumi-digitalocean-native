@@ -12,15 +12,15 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Specifies the action that will be taken on the Droplet.
 type EnableBackups struct {
 	pulumi.CustomResourceState
 
-	Action ActionPtrOutput `pulumi:"action"`
+	Action       ActionPtrOutput                              `pulumi:"action"`
+	BackupPolicy EnableBackupsPropertiesBackupPolicyPtrOutput `pulumi:"backupPolicy"`
 	// Query params to send with the API requests for this resource.
 	QueryParams EnableBackupsQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The type of action to initiate for the Droplet.
-	Type TypeOutput `pulumi:"type"`
+	Type DropletActionTypePtrOutput `pulumi:"type"`
 }
 
 // NewEnableBackups registers a new resource with the given unique name, arguments, and options.
@@ -72,22 +72,24 @@ func EnableBackupsExists(ctx *pulumi.Context,
 }
 
 type enableBackupsArgs struct {
+	BackupPolicy *EnableBackupsPropertiesBackupPolicy `pulumi:"backupPolicy"`
 	// A unique identifier for a Droplet instance.
 	DropletId *string `pulumi:"dropletId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *EnableBackupsQueryParams `pulumi:"queryParams"`
 	// The type of action to initiate for the Droplet.
-	Type Type `pulumi:"type"`
+	Type DropletActionType `pulumi:"type"`
 }
 
 // The set of arguments for constructing a EnableBackups resource.
 type EnableBackupsArgs struct {
+	BackupPolicy EnableBackupsPropertiesBackupPolicyPtrInput
 	// A unique identifier for a Droplet instance.
 	DropletId pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams EnableBackupsQueryParamsPtrInput
 	// The type of action to initiate for the Droplet.
-	Type TypeInput
+	Type DropletActionTypeInput
 }
 
 func (EnableBackupsArgs) ElementType() reflect.Type {
@@ -131,14 +133,18 @@ func (o EnableBackupsOutput) Action() ActionPtrOutput {
 	return o.ApplyT(func(v *EnableBackups) ActionPtrOutput { return v.Action }).(ActionPtrOutput)
 }
 
+func (o EnableBackupsOutput) BackupPolicy() EnableBackupsPropertiesBackupPolicyPtrOutput {
+	return o.ApplyT(func(v *EnableBackups) EnableBackupsPropertiesBackupPolicyPtrOutput { return v.BackupPolicy }).(EnableBackupsPropertiesBackupPolicyPtrOutput)
+}
+
 // Query params to send with the API requests for this resource.
 func (o EnableBackupsOutput) QueryParams() EnableBackupsQueryParamsPtrOutput {
 	return o.ApplyT(func(v *EnableBackups) EnableBackupsQueryParamsPtrOutput { return v.QueryParams }).(EnableBackupsQueryParamsPtrOutput)
 }
 
 // The type of action to initiate for the Droplet.
-func (o EnableBackupsOutput) Type() TypeOutput {
-	return o.ApplyT(func(v *EnableBackups) TypeOutput { return v.Type }).(TypeOutput)
+func (o EnableBackupsOutput) Type() DropletActionTypePtrOutput {
+	return o.ApplyT(func(v *EnableBackups) DropletActionTypePtrOutput { return v.Type }).(DropletActionTypePtrOutput)
 }
 
 func init() {

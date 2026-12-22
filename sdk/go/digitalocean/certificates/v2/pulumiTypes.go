@@ -962,6 +962,8 @@ type ListCertificatesItems struct {
 type ListCertificatesQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Name of expected certificate
+	Name *string `pulumi:"name"`
 	// Which 'page' of paginated results to return.
 	Page *int `pulumi:"page"`
 	// Number of items returned per page
@@ -974,6 +976,10 @@ func (val *ListCertificatesQueryParams) Defaults() *ListCertificatesQueryParams 
 		return nil
 	}
 	tmp := *val
+	if tmp.Name == nil {
+		name_ := ""
+		tmp.Name = &name_
+	}
 	if tmp.Page == nil {
 		page_ := 1
 		tmp.Page = &page_
@@ -1000,6 +1006,8 @@ type ListCertificatesQueryParamsInput interface {
 type ListCertificatesQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Name of expected certificate
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Which 'page' of paginated results to return.
 	Page pulumi.IntPtrInput `pulumi:"page"`
 	// Number of items returned per page
@@ -1012,6 +1020,9 @@ func (val *ListCertificatesQueryParamsArgs) Defaults() *ListCertificatesQueryPar
 		return nil
 	}
 	tmp := *val
+	if tmp.Name == nil {
+		tmp.Name = pulumi.StringPtr("")
+	}
 	if tmp.Page == nil {
 		tmp.Page = pulumi.IntPtr(1)
 	}
@@ -1103,6 +1114,11 @@ func (o ListCertificatesQueryParamsOutput) AdditionalParams() pulumi.StringMapOu
 	return o.ApplyT(func(v ListCertificatesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
+// Name of expected certificate
+func (o ListCertificatesQueryParamsOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListCertificatesQueryParams) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
 // Which 'page' of paginated results to return.
 func (o ListCertificatesQueryParamsOutput) Page() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ListCertificatesQueryParams) *int { return v.Page }).(pulumi.IntPtrOutput)
@@ -1145,6 +1161,16 @@ func (o ListCertificatesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMa
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// Name of expected certificate
+func (o ListCertificatesQueryParamsPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListCertificatesQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
 }
 
 // Which 'page' of paginated results to return.

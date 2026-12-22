@@ -16,10 +16,16 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
+    'DomainsArgs',
+    'DomainsArgsDict',
     'ForwardingRuleArgs',
     'ForwardingRuleArgsDict',
     'GetLoadBalancerQueryParams',
     'GetLoadBalancerQueryParamsDict',
+    'GlbSettingsArgs',
+    'GlbSettingsArgsDict',
+    'GlbSettingsCdnPropertiesArgs',
+    'GlbSettingsCdnPropertiesArgsDict',
     'HealthCheckArgs',
     'HealthCheckArgsDict',
     'LbFirewallArgs',
@@ -30,6 +36,8 @@ __all__ = [
     'LoadBalancerCreateQueryParamsArgsDict',
     'LoadBalancerDeleteQueryParamsArgs',
     'LoadBalancerDeleteQueryParamsArgsDict',
+    'LoadBalancerPutQueryParamsArgs',
+    'LoadBalancerPutQueryParamsArgsDict',
     'LoadBalancerQueryParamsArgs',
     'LoadBalancerQueryParamsArgsDict',
     'LoadBalancerReadQueryParamsArgs',
@@ -49,6 +57,80 @@ __all__ = [
     'StickySessionsArgs',
     'StickySessionsArgsDict',
 ]
+
+class DomainsArgsDict(TypedDict):
+    """
+    An object specifying domain configurations for a Global load balancer.
+    """
+    certificate_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the TLS certificate used for SSL termination.
+    """
+    is_managed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    FQDN to associate with a Global load balancer.
+    """
+
+@pulumi.input_type
+class DomainsArgs:
+    def __init__(__self__, *,
+                 certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_managed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        An object specifying domain configurations for a Global load balancer.
+
+        :param pulumi.Input[_builtins.str] certificate_id: The ID of the TLS certificate used for SSL termination.
+        :param pulumi.Input[_builtins.bool] is_managed: A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+        :param pulumi.Input[_builtins.str] name: FQDN to associate with a Global load balancer.
+        """
+        if certificate_id is not None:
+            pulumi.set(__self__, "certificate_id", certificate_id)
+        if is_managed is not None:
+            pulumi.set(__self__, "is_managed", is_managed)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateId")
+    def certificate_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the TLS certificate used for SSL termination.
+        """
+        return pulumi.get(self, "certificate_id")
+
+    @certificate_id.setter
+    def certificate_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "certificate_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isManaged")
+    def is_managed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records required to enable Global load balancers will be automatically added.
+        """
+        return pulumi.get(self, "is_managed")
+
+    @is_managed.setter
+    def is_managed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_managed", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        FQDN to associate with a Global load balancer.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
 
 class ForwardingRuleArgsDict(TypedDict):
     """
@@ -212,6 +294,154 @@ class GetLoadBalancerQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+
+class GlbSettingsArgsDict(TypedDict):
+    """
+    An object specifying forwarding configurations for a Global load balancer.
+    """
+    cdn: NotRequired[pulumi.Input[Optional['GlbSettingsCdnPropertiesArgsDict']]]
+    """
+    An object specifying CDN configurations for a Global load balancer.
+    """
+    failover_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+    """
+    region_priorities: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.int]]]]]
+    """
+    A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+    """
+    target_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    An integer representing the port on the target backends which the load balancer will forward traffic to.
+    """
+    target_protocol: NotRequired[pulumi.Input[Optional['GlbSettingsTargetProtocol']]]
+    """
+    The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+    """
+
+@pulumi.input_type
+class GlbSettingsArgs:
+    def __init__(__self__, *,
+                 cdn: pulumi.Input[Optional['GlbSettingsCdnPropertiesArgs']] = None,
+                 failover_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 region_priorities: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.int]]]] = None,
+                 target_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 target_protocol: pulumi.Input[Optional['GlbSettingsTargetProtocol']] = None):
+        """
+        An object specifying forwarding configurations for a Global load balancer.
+
+        :param pulumi.Input['GlbSettingsCdnPropertiesArgs'] cdn: An object specifying CDN configurations for a Global load balancer.
+        :param pulumi.Input[_builtins.int] failover_threshold: An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.int]]] region_priorities: A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+        :param pulumi.Input[_builtins.int] target_port: An integer representing the port on the target backends which the load balancer will forward traffic to.
+        :param pulumi.Input['GlbSettingsTargetProtocol'] target_protocol: The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+        """
+        if cdn is not None:
+            pulumi.set(__self__, "cdn", cdn)
+        if failover_threshold is not None:
+            pulumi.set(__self__, "failover_threshold", failover_threshold)
+        if region_priorities is not None:
+            pulumi.set(__self__, "region_priorities", region_priorities)
+        if target_port is not None:
+            pulumi.set(__self__, "target_port", target_port)
+        if target_protocol is not None:
+            pulumi.set(__self__, "target_protocol", target_protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def cdn(self) -> pulumi.Input[Optional['GlbSettingsCdnPropertiesArgs']]:
+        """
+        An object specifying CDN configurations for a Global load balancer.
+        """
+        return pulumi.get(self, "cdn")
+
+    @cdn.setter
+    def cdn(self, value: pulumi.Input[Optional['GlbSettingsCdnPropertiesArgs']]):
+        pulumi.set(self, "cdn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="failoverThreshold")
+    def failover_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to forward traffic to once this failure threshold has been reached for the higher priority region.
+        """
+        return pulumi.get(self, "failover_threshold")
+
+    @failover_threshold.setter
+    def failover_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "failover_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="regionPriorities")
+    def region_priorities(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.int]]]]:
+        """
+        A map of region string to an integer priority value indicating preference for which regional target a Global load balancer will forward traffic to. A lower value indicates a higher priority.
+        """
+        return pulumi.get(self, "region_priorities")
+
+    @region_priorities.setter
+    def region_priorities(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "region_priorities", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetPort")
+    def target_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An integer representing the port on the target backends which the load balancer will forward traffic to.
+        """
+        return pulumi.get(self, "target_port")
+
+    @target_port.setter
+    def target_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "target_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetProtocol")
+    def target_protocol(self) -> pulumi.Input[Optional['GlbSettingsTargetProtocol']]:
+        """
+        The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are `http`, `https` and `http2`.
+        """
+        return pulumi.get(self, "target_protocol")
+
+    @target_protocol.setter
+    def target_protocol(self, value: pulumi.Input[Optional['GlbSettingsTargetProtocol']]):
+        pulumi.set(self, "target_protocol", value)
+
+
+class GlbSettingsCdnPropertiesArgsDict(TypedDict):
+    """
+    An object specifying CDN configurations for a Global load balancer.
+    """
+    is_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    A boolean flag to enable CDN caching.
+    """
+
+@pulumi.input_type
+class GlbSettingsCdnPropertiesArgs:
+    def __init__(__self__, *,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        An object specifying CDN configurations for a Global load balancer.
+
+        :param pulumi.Input[_builtins.bool] is_enabled: A boolean flag to enable CDN caching.
+        """
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        A boolean flag to enable CDN caching.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @is_enabled.setter
+    def is_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_enabled", value)
 
 
 class HealthCheckArgsDict(TypedDict):
@@ -582,6 +812,40 @@ class LoadBalancerDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
+class LoadBalancerPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class LoadBalancerPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
 class LoadBalancerQueryParamsArgsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
@@ -594,6 +858,10 @@ class LoadBalancerQueryParamsArgsDict(TypedDict):
     """
     Query params for the delete operation.
     """
+    put: NotRequired[pulumi.Input[Optional['LoadBalancerPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
     read: NotRequired[pulumi.Input[Optional['LoadBalancerReadQueryParamsArgsDict']]]
     """
     Query params for the read operation.
@@ -604,18 +872,22 @@ class LoadBalancerQueryParamsArgs:
     def __init__(__self__, *,
                  create: pulumi.Input[Optional['LoadBalancerCreateQueryParamsArgs']] = None,
                  delete: pulumi.Input[Optional['LoadBalancerDeleteQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['LoadBalancerPutQueryParamsArgs']] = None,
                  read: pulumi.Input[Optional['LoadBalancerReadQueryParamsArgs']] = None):
         """
         Query params for each of the operations of the resource.
 
         :param pulumi.Input['LoadBalancerCreateQueryParamsArgs'] create: Query params for the create operation.
         :param pulumi.Input['LoadBalancerDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['LoadBalancerPutQueryParamsArgs'] put: Query params for the put operation.
         :param pulumi.Input['LoadBalancerReadQueryParamsArgs'] read: Query params for the read operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
         if delete is not None:
             pulumi.set(__self__, "delete", delete)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
         if read is not None:
             pulumi.set(__self__, "read", read)
 
@@ -642,6 +914,18 @@ class LoadBalancerQueryParamsArgs:
     @delete.setter
     def delete(self, value: pulumi.Input[Optional['LoadBalancerDeleteQueryParamsArgs']]):
         pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['LoadBalancerPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['LoadBalancerPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
 
     @_builtins.property
     @pulumi.getter

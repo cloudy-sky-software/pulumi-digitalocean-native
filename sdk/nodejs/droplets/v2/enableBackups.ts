@@ -7,9 +7,6 @@ import * as outputs from "../../types/output";
 import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
-/**
- * Specifies the action that will be taken on the Droplet.
- */
 export class EnableBackups extends pulumi.CustomResource {
     /**
      * Get an existing EnableBackups resource's state with the given name, ID, and optional extra
@@ -48,6 +45,7 @@ export class EnableBackups extends pulumi.CustomResource {
     }
 
     declare public /*out*/ readonly action: pulumi.Output<outputs.droplets.v2.Action | undefined>;
+    declare public readonly backupPolicy: pulumi.Output<outputs.droplets.v2.EnableBackupsPropertiesBackupPolicy | undefined>;
     /**
      * Query params to send with the API requests for this resource.
      */
@@ -55,7 +53,7 @@ export class EnableBackups extends pulumi.CustomResource {
     /**
      * The type of action to initiate for the Droplet.
      */
-    declare public readonly type: pulumi.Output<enums.droplets.v2.Type>;
+    declare public readonly type: pulumi.Output<enums.droplets.v2.DropletActionType | undefined>;
 
     /**
      * Create a EnableBackups resource with the given unique name, arguments, and options.
@@ -71,12 +69,14 @@ export class EnableBackups extends pulumi.CustomResource {
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
+            resourceInputs["backupPolicy"] = args?.backupPolicy;
             resourceInputs["dropletId"] = args?.dropletId;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["type"] = args?.type;
             resourceInputs["action"] = undefined /*out*/;
         } else {
             resourceInputs["action"] = undefined /*out*/;
+            resourceInputs["backupPolicy"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["type"] = undefined /*out*/;
         }
@@ -89,6 +89,7 @@ export class EnableBackups extends pulumi.CustomResource {
  * The set of arguments for constructing a EnableBackups resource.
  */
 export interface EnableBackupsArgs {
+    backupPolicy?: pulumi.Input<inputs.droplets.v2.EnableBackupsPropertiesBackupPolicyArgs | undefined>;
     /**
      * A unique identifier for a Droplet instance.
      */
@@ -100,5 +101,5 @@ export interface EnableBackupsArgs {
     /**
      * The type of action to initiate for the Droplet.
      */
-    type: pulumi.Input<enums.droplets.v2.Type>;
+    type: pulumi.Input<enums.droplets.v2.DropletActionType>;
 }

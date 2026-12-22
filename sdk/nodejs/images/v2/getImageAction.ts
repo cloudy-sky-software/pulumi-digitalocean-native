@@ -41,7 +41,10 @@ export interface GetImageActionResult {
      */
     readonly id?: number;
     readonly region?: outputs.images.v2.Region;
-    readonly regionSlug?: outputs.images.v2.ActionRegionSlug;
+    /**
+     * A human-readable string that is used as a unique identifier for each region.
+     */
+    readonly regionSlug?: string;
     /**
      * A unique identifier for the resource that the action is associated with.
      */

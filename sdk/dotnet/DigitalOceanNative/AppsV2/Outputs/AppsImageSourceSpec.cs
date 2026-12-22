@@ -14,13 +14,25 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
     [OutputType]
     public sealed class AppsImageSourceSpec
     {
+        public readonly Outputs.AppsImageSourceSpecDeployOnPushProperties? DeployOnPush;
+        /// <summary>
+        /// The image digest. Cannot be specified if tag is provided.
+        /// </summary>
+        public readonly string? Digest;
         /// <summary>
         /// The registry name. Must be left empty for the `DOCR` registry type.
         /// </summary>
         public readonly string? Registry;
         /// <summary>
+        /// The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+        /// - "$username:$access_token" for registries of type `DOCKER_HUB`.
+        /// - "$username:$access_token" for registries of type `GHCR`.
+        /// </summary>
+        public readonly string? RegistryCredentials;
+        /// <summary>
         /// - DOCKER_HUB: The DockerHub container registry type.
         /// - DOCR: The DigitalOcean container registry type.
+        /// - GHCR: The Github container registry type.
         /// </summary>
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsImageSourceSpecRegistryType? RegistryType;
         /// <summary>
@@ -28,13 +40,19 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
         /// </summary>
         public readonly string? Repository;
         /// <summary>
-        /// The repository tag. Defaults to `latest` if not provided.
+        /// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
         /// </summary>
         public readonly string? Tag;
 
         [OutputConstructor]
         private AppsImageSourceSpec(
+            Outputs.AppsImageSourceSpecDeployOnPushProperties? deployOnPush,
+
+            string? digest,
+
             string? registry,
+
+            string? registryCredentials,
 
             CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.AppsImageSourceSpecRegistryType? registryType,
 
@@ -42,7 +60,10 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2.Outputs
 
             string? tag)
         {
+            DeployOnPush = deployOnPush;
+            Digest = digest;
             Registry = registry;
+            RegistryCredentials = registryCredentials;
             RegistryType = registryType;
             Repository = repository;
             Tag = tag;

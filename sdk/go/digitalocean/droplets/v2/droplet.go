@@ -15,9 +15,10 @@ import (
 type Droplet struct {
 	pulumi.CustomResourceState
 
+	BackupPolicy DropletCreateBackupPolicyPtrOutput `pulumi:"backupPolicy"`
 	// A boolean indicating whether automated backups should be enabled for the Droplet.
 	Backups pulumi.BoolPtrOutput `pulumi:"backups"`
-	// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+	// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
 	Image pulumi.AnyOutput `pulumi:"image"`
 	// A boolean indicating whether to enable IPv6 on the Droplet.
 	Ipv6 pulumi.BoolPtrOutput `pulumi:"ipv6"`
@@ -27,21 +28,25 @@ type Droplet struct {
 	Name pulumi.StringPtrOutput `pulumi:"name"`
 	// This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
 	PrivateNetworking pulumi.BoolPtrOutput `pulumi:"privateNetworking"`
+	// An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+	PublicNetworking pulumi.BoolPtrOutput `pulumi:"publicNetworking"`
 	// Query params to send with the API requests for this resource.
 	QueryParams DropletQueryParamsPtrOutput `pulumi:"queryParams"`
 	// The slug identifier for the region that you wish to deploy the Droplet in. If the specific datacenter is not not important, a slug prefix (e.g. `nyc`) can be used to deploy the Droplet in any of the that region's locations (`nyc1`, `nyc2`, or `nyc3`). If the region is omitted from the create request completely, the Droplet may deploy in any region.
 	Region pulumi.StringPtrOutput `pulumi:"region"`
 	// The slug identifier for the size that you wish to select for this Droplet.
 	Size pulumi.StringPtrOutput `pulumi:"size"`
-	// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+	// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
 	SshKeys pulumi.ArrayOutput `pulumi:"sshKeys"`
-	// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+	// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+	SubnetUuid pulumi.StringPtrOutput `pulumi:"subnetUuid"`
+	// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// A string containing 'user data' which may be used to configure the Droplet on first boot, often a 'cloud-config' file or Bash script. It must be plain text and may not exceed 64 KiB in size.
 	UserData pulumi.StringPtrOutput `pulumi:"userData"`
-	// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+	// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
 	Volumes pulumi.StringArrayOutput `pulumi:"volumes"`
-	// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
 	VpcUuid pulumi.StringPtrOutput `pulumi:"vpcUuid"`
 	// A boolean indicating whether to install the DigitalOcean agent used for providing access to the Droplet web console in the control panel. By default, the agent is installed on new Droplets but installation errors (i.e. OS not supported) are ignored. To prevent it from being installed, set to `false`. To make installation errors fatal, explicitly set it to `true`.
 	WithDropletAgent pulumi.BoolPtrOutput `pulumi:"withDropletAgent"`
@@ -74,6 +79,9 @@ func NewDroplet(ctx *pulumi.Context,
 	}
 	if args.PrivateNetworking == nil {
 		args.PrivateNetworking = pulumi.BoolPtr(false)
+	}
+	if args.PublicNetworking == nil {
+		args.PublicNetworking = pulumi.BoolPtr(true)
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Droplet
@@ -114,9 +122,10 @@ func DropletExists(ctx *pulumi.Context,
 }
 
 type dropletArgs struct {
+	BackupPolicy *DropletCreateBackupPolicy `pulumi:"backupPolicy"`
 	// A boolean indicating whether automated backups should be enabled for the Droplet.
 	Backups *bool `pulumi:"backups"`
-	// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+	// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
 	Image interface{} `pulumi:"image"`
 	// A boolean indicating whether to enable IPv6 on the Droplet.
 	Ipv6 *bool `pulumi:"ipv6"`
@@ -126,21 +135,25 @@ type dropletArgs struct {
 	Name string `pulumi:"name"`
 	// This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
 	PrivateNetworking *bool `pulumi:"privateNetworking"`
+	// An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+	PublicNetworking *bool `pulumi:"publicNetworking"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *DropletQueryParams `pulumi:"queryParams"`
 	// The slug identifier for the region that you wish to deploy the Droplet in. If the specific datacenter is not not important, a slug prefix (e.g. `nyc`) can be used to deploy the Droplet in any of the that region's locations (`nyc1`, `nyc2`, or `nyc3`). If the region is omitted from the create request completely, the Droplet may deploy in any region.
 	Region *string `pulumi:"region"`
 	// The slug identifier for the size that you wish to select for this Droplet.
 	Size string `pulumi:"size"`
-	// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+	// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
 	SshKeys []interface{} `pulumi:"sshKeys"`
-	// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+	// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+	SubnetUuid *string `pulumi:"subnetUuid"`
+	// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
 	Tags []string `pulumi:"tags"`
 	// A string containing 'user data' which may be used to configure the Droplet on first boot, often a 'cloud-config' file or Bash script. It must be plain text and may not exceed 64 KiB in size.
 	UserData *string `pulumi:"userData"`
-	// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+	// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
 	Volumes []string `pulumi:"volumes"`
-	// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
 	VpcUuid *string `pulumi:"vpcUuid"`
 	// A boolean indicating whether to install the DigitalOcean agent used for providing access to the Droplet web console in the control panel. By default, the agent is installed on new Droplets but installation errors (i.e. OS not supported) are ignored. To prevent it from being installed, set to `false`. To make installation errors fatal, explicitly set it to `true`.
 	WithDropletAgent *bool `pulumi:"withDropletAgent"`
@@ -148,9 +161,10 @@ type dropletArgs struct {
 
 // The set of arguments for constructing a Droplet resource.
 type DropletArgs struct {
+	BackupPolicy DropletCreateBackupPolicyPtrInput
 	// A boolean indicating whether automated backups should be enabled for the Droplet.
 	Backups pulumi.BoolPtrInput
-	// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+	// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
 	Image pulumi.Input
 	// A boolean indicating whether to enable IPv6 on the Droplet.
 	Ipv6 pulumi.BoolPtrInput
@@ -160,21 +174,25 @@ type DropletArgs struct {
 	Name pulumi.StringInput
 	// This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
 	PrivateNetworking pulumi.BoolPtrInput
+	// An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+	PublicNetworking pulumi.BoolPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams DropletQueryParamsPtrInput
 	// The slug identifier for the region that you wish to deploy the Droplet in. If the specific datacenter is not not important, a slug prefix (e.g. `nyc`) can be used to deploy the Droplet in any of the that region's locations (`nyc1`, `nyc2`, or `nyc3`). If the region is omitted from the create request completely, the Droplet may deploy in any region.
 	Region pulumi.StringPtrInput
 	// The slug identifier for the size that you wish to select for this Droplet.
 	Size pulumi.StringInput
-	// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+	// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
 	SshKeys pulumi.ArrayInput
-	// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+	// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+	SubnetUuid pulumi.StringPtrInput
+	// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
 	Tags pulumi.StringArrayInput
 	// A string containing 'user data' which may be used to configure the Droplet on first boot, often a 'cloud-config' file or Bash script. It must be plain text and may not exceed 64 KiB in size.
 	UserData pulumi.StringPtrInput
-	// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+	// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
 	Volumes pulumi.StringArrayInput
-	// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+	// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
 	VpcUuid pulumi.StringPtrInput
 	// A boolean indicating whether to install the DigitalOcean agent used for providing access to the Droplet web console in the control panel. By default, the agent is installed on new Droplets but installation errors (i.e. OS not supported) are ignored. To prevent it from being installed, set to `false`. To make installation errors fatal, explicitly set it to `true`.
 	WithDropletAgent pulumi.BoolPtrInput
@@ -217,12 +235,16 @@ func (o DropletOutput) ToDropletOutputWithContext(ctx context.Context) DropletOu
 	return o
 }
 
+func (o DropletOutput) BackupPolicy() DropletCreateBackupPolicyPtrOutput {
+	return o.ApplyT(func(v *Droplet) DropletCreateBackupPolicyPtrOutput { return v.BackupPolicy }).(DropletCreateBackupPolicyPtrOutput)
+}
+
 // A boolean indicating whether automated backups should be enabled for the Droplet.
 func (o DropletOutput) Backups() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.BoolPtrOutput { return v.Backups }).(pulumi.BoolPtrOutput)
 }
 
-// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.
+// The image ID of a public or private image or the slug identifier for a public image. This image will be the base image for your Droplet.<br>Requires `image:read` scope.
 func (o DropletOutput) Image() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.AnyOutput { return v.Image }).(pulumi.AnyOutput)
 }
@@ -247,6 +269,11 @@ func (o DropletOutput) PrivateNetworking() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.BoolPtrOutput { return v.PrivateNetworking }).(pulumi.BoolPtrOutput)
 }
 
+// An optional boolean indicating whether this Droplet should be created with public networking or not. By default, all Droplets are created with public networking available. If explicitly set to `false`, only private networking will be enabled, and public networking will be disabled; currently this means that it will not have any public static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must also be `false`.
+func (o DropletOutput) PublicNetworking() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Droplet) pulumi.BoolPtrOutput { return v.PublicNetworking }).(pulumi.BoolPtrOutput)
+}
+
 // Query params to send with the API requests for this resource.
 func (o DropletOutput) QueryParams() DropletQueryParamsPtrOutput {
 	return o.ApplyT(func(v *Droplet) DropletQueryParamsPtrOutput { return v.QueryParams }).(DropletQueryParamsPtrOutput)
@@ -262,12 +289,17 @@ func (o DropletOutput) Size() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.StringPtrOutput { return v.Size }).(pulumi.StringPtrOutput)
 }
 
-// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation.
+// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account upon creation. You must add the keys to your team before they can be embedded on a Droplet.<br>Requires `ssh_key:read` scope.
 func (o DropletOutput) SshKeys() pulumi.ArrayOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.ArrayOutput { return v.SshKeys }).(pulumi.ArrayOutput)
 }
 
-// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.
+// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the Droplet will be assigned to a default subnet of the VPC.<br>Requires `vpc:read` scope.
+func (o DropletOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Droplet) pulumi.StringPtrOutput { return v.SubnetUuid }).(pulumi.StringPtrOutput)
+}
+
+// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing or new tags.<br>Requires `tag:create` scope.
 func (o DropletOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.StringArrayOutput { return v.Tags }).(pulumi.StringArrayOutput)
 }
@@ -277,12 +309,12 @@ func (o DropletOutput) UserData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.StringPtrOutput { return v.UserData }).(pulumi.StringPtrOutput)
 }
 
-// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.
+// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not already be attached to an existing Droplet.<br>Requires `block_storage:read` scpoe.
 func (o DropletOutput) Volumes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.StringArrayOutput { return v.Volumes }).(pulumi.StringArrayOutput)
 }
 
-// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.
+// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be assigned to your account's default VPC for the region.<br>Requires `vpc:read` scope.
 func (o DropletOutput) VpcUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Droplet) pulumi.StringPtrOutput { return v.VpcUuid }).(pulumi.StringPtrOutput)
 }

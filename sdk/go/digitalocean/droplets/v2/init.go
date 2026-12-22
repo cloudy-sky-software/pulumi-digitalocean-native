@@ -21,6 +21,10 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "digitalocean-native:droplets/v2:Autoscalepool":
+		r = &Autoscalepool{}
+	case "digitalocean-native:droplets/v2:ChangeBackupPolicy":
+		r = &ChangeBackupPolicy{}
 	case "digitalocean-native:droplets/v2:ChangeKernel":
 		r = &ChangeKernel{}
 	case "digitalocean-native:droplets/v2:DisableBackups":

@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KubernetesNodePool{}
 	case "digitalocean-native:kubernetes/v2:KubernetesRecycleNodePool":
 		r = &KubernetesRecycleNodePool{}
+	case "digitalocean-native:kubernetes/v2:KubernetesRegistrie":
+		r = &KubernetesRegistrie{}
 	case "digitalocean-native:kubernetes/v2:KubernetesRegistry":
 		r = &KubernetesRegistry{}
 	case "digitalocean-native:kubernetes/v2:KubernetesRunClusterLint":

@@ -16,7 +16,8 @@ type ProjectsAssignResource struct {
 
 	// Query params to send with the API requests for this resource.
 	QueryParams ProjectsAssignResourceQueryParamsPtrOutput `pulumi:"queryParams"`
-	Resources   ResourceArrayOutput                        `pulumi:"resources"`
+	// All resources, including the ones added in the request, that are assigned to the project. Only resources that you are authorized to see will be returned.
+	Resources ResourceArrayOutput `pulumi:"resources"`
 }
 
 // NewProjectsAssignResource registers a new resource with the given unique name, arguments, and options.
@@ -69,7 +70,7 @@ type projectsAssignResourceArgs struct {
 	ProjectId *string `pulumi:"projectId"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *ProjectsAssignResourceQueryParams `pulumi:"queryParams"`
-	// A list of uniform resource names (URNs) to be added to a project.
+	// A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
 	Resources []string `pulumi:"resources"`
 }
 
@@ -79,7 +80,7 @@ type ProjectsAssignResourceArgs struct {
 	ProjectId pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams ProjectsAssignResourceQueryParamsPtrInput
-	// A list of uniform resource names (URNs) to be added to a project.
+	// A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see will be returned.
 	Resources pulumi.StringArrayInput
 }
 
@@ -125,6 +126,7 @@ func (o ProjectsAssignResourceOutput) QueryParams() ProjectsAssignResourceQueryP
 	return o.ApplyT(func(v *ProjectsAssignResource) ProjectsAssignResourceQueryParamsPtrOutput { return v.QueryParams }).(ProjectsAssignResourceQueryParamsPtrOutput)
 }
 
+// All resources, including the ones added in the request, that are assigned to the project. Only resources that you are authorized to see will be returned.
 func (o ProjectsAssignResourceOutput) Resources() ResourceArrayOutput {
 	return o.ApplyT(func(v *ProjectsAssignResource) ResourceArrayOutput { return v.Resources }).(ResourceArrayOutput)
 }

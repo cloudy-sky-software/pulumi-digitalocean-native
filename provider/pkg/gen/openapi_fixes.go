@@ -236,6 +236,47 @@ func fixCreateCustomDomainRequest(openAPIDoc *openapi3.T) {
 	recordsPathItem.Post.RequestBody.Value.Content.Get(jsonMimeType).Schema = openapi3.NewSchemaRef("#/components/schemas/domain_record", domainRecord.Value)
 }
 
+func fixRegistriesInfoResponseSchema(openAPIDoc *openapi3.T) {
+	respRef, ok := openAPIDoc.Components.Responses["all_registries_info"]
+	contract.Assertf(ok, "Expected to find all_registries_info type")
+
+	jsonRespType := respRef.Value.Content.Get(jsonMimeType)
+	contract.Assertf(jsonRespType != nil, "Expected to find json mime-type content in all_registries_info type")
+	registriesProp := jsonRespType.Schema.Value.Properties["registries"]
+	// If the API spec already has the ref where we want it, skip it.
+	if registriesProp.Value.Items.Ref != "" {
+		return
+	}
+
+	contract.Assertf(registriesProp.Value.Items.Value != nil, "expected a non-nil schema value")
+	contract.Assertf(len(registriesProp.Value.Items.Value.OneOf) == 1, "expected exactly one schema ref")
+	contract.Assertf(registriesProp.Value.Items.Value.OneOf[0].Ref != "", "expected a non-empty ref")
+
+	registriesProp.Value.Items.Ref = registriesProp.Value.Items.Value.OneOf[0].Ref
+	registriesProp.Value.Items.Value.OneOf = nil
+}
+
+func removeAllCodeSamples(openAPIDoc *openapi3.T) {
+	for _, p := range openAPIDoc.Paths.InMatchingOrder() {
+		pathItem := openAPIDoc.Paths.Find(p)
+		if pathItem.Delete != nil {
+			delete(pathItem.Delete.Extensions, "x-codeSamples")
+		}
+		if pathItem.Get != nil {
+			delete(pathItem.Get.Extensions, "x-codeSamples")
+		}
+		if pathItem.Patch != nil {
+			delete(pathItem.Patch.Extensions, "x-codeSamples")
+		}
+		if pathItem.Post != nil {
+			delete(pathItem.Post.Extensions, "x-codeSamples")
+		}
+		if pathItem.Put != nil {
+			delete(pathItem.Put.Extensions, "x-codeSamples")
+		}
+	}
+}
+
 func FixOpenAPIDoc(openAPIDoc *openapi3.T) {
 	regionSchema, ok := openAPIDoc.Components.Schemas["region"]
 	contract.Assertf(ok, "Expected to find a schema for region type")
@@ -262,4 +303,6 @@ func FixOpenAPIDoc(openAPIDoc *openapi3.T) {
 	fixCreateVolumeRequest(openAPIDoc)
 	fixFileSystemLabelProperty(openAPIDoc)
 	fixCreateCustomDomainRequest(openAPIDoc)
+	fixRegistriesInfoResponseSchema(openAPIDoc)
+	removeAllCodeSamples(openAPIDoc)
 }

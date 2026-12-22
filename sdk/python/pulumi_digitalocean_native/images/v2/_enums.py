@@ -80,6 +80,7 @@ class ImageRegionsItem(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:images/v2:ImageStatus")
@@ -146,6 +147,7 @@ class ImagesCustomPropertiesRegion(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:images/v2:ListImagesQueryParamsType")
@@ -183,6 +185,7 @@ class TransferPropertiesRegion(_builtins.str, Enum):
     SFO3 = "sfo3"
     SGP1 = "sgp1"
     TOR1 = "tor1"
+    SYD1 = "syd1"
 
 
 @pulumi.type_token("digitalocean-native:images/v2:Type")

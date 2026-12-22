@@ -40,6 +40,113 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
     }
 
     /// <summary>
+    /// The datacenter in which all of the Droplets will be created.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutoscalePoolDropletTemplateRegion : IEquatable<AutoscalePoolDropletTemplateRegion>
+    {
+        private readonly string _value;
+
+        private AutoscalePoolDropletTemplateRegion(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutoscalePoolDropletTemplateRegion Nyc1 { get; } = new AutoscalePoolDropletTemplateRegion("nyc1");
+        public static AutoscalePoolDropletTemplateRegion Nyc2 { get; } = new AutoscalePoolDropletTemplateRegion("nyc2");
+        public static AutoscalePoolDropletTemplateRegion Nyc3 { get; } = new AutoscalePoolDropletTemplateRegion("nyc3");
+        public static AutoscalePoolDropletTemplateRegion Ams2 { get; } = new AutoscalePoolDropletTemplateRegion("ams2");
+        public static AutoscalePoolDropletTemplateRegion Ams3 { get; } = new AutoscalePoolDropletTemplateRegion("ams3");
+        public static AutoscalePoolDropletTemplateRegion Sfo1 { get; } = new AutoscalePoolDropletTemplateRegion("sfo1");
+        public static AutoscalePoolDropletTemplateRegion Sfo2 { get; } = new AutoscalePoolDropletTemplateRegion("sfo2");
+        public static AutoscalePoolDropletTemplateRegion Sfo3 { get; } = new AutoscalePoolDropletTemplateRegion("sfo3");
+        public static AutoscalePoolDropletTemplateRegion Sgp1 { get; } = new AutoscalePoolDropletTemplateRegion("sgp1");
+        public static AutoscalePoolDropletTemplateRegion Lon1 { get; } = new AutoscalePoolDropletTemplateRegion("lon1");
+        public static AutoscalePoolDropletTemplateRegion Fra1 { get; } = new AutoscalePoolDropletTemplateRegion("fra1");
+        public static AutoscalePoolDropletTemplateRegion Tor1 { get; } = new AutoscalePoolDropletTemplateRegion("tor1");
+        public static AutoscalePoolDropletTemplateRegion Blr1 { get; } = new AutoscalePoolDropletTemplateRegion("blr1");
+        public static AutoscalePoolDropletTemplateRegion Syd1 { get; } = new AutoscalePoolDropletTemplateRegion("syd1");
+
+        public static bool operator ==(AutoscalePoolDropletTemplateRegion left, AutoscalePoolDropletTemplateRegion right) => left.Equals(right);
+        public static bool operator !=(AutoscalePoolDropletTemplateRegion left, AutoscalePoolDropletTemplateRegion right) => !left.Equals(right);
+
+        public static explicit operator string(AutoscalePoolDropletTemplateRegion value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutoscalePoolDropletTemplateRegion other && Equals(other);
+        public bool Equals(AutoscalePoolDropletTemplateRegion other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The current status of the autoscale pool.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutoscalePoolStatus : IEquatable<AutoscalePoolStatus>
+    {
+        private readonly string _value;
+
+        private AutoscalePoolStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutoscalePoolStatus Active { get; } = new AutoscalePoolStatus("active");
+        public static AutoscalePoolStatus Deleting { get; } = new AutoscalePoolStatus("deleting");
+        public static AutoscalePoolStatus Error { get; } = new AutoscalePoolStatus("error");
+
+        public static bool operator ==(AutoscalePoolStatus left, AutoscalePoolStatus right) => left.Equals(right);
+        public static bool operator !=(AutoscalePoolStatus left, AutoscalePoolStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutoscalePoolStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutoscalePoolStatus other && Equals(other);
+        public bool Equals(AutoscalePoolStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a `scratch` disk for non-persistent data.
+    /// </summary>
+    [EnumType]
+    public readonly struct DiskInfoType : IEquatable<DiskInfoType>
+    {
+        private readonly string _value;
+
+        private DiskInfoType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DiskInfoType Local { get; } = new DiskInfoType("local");
+        public static DiskInfoType Boot { get; } = new DiskInfoType("boot");
+        public static DiskInfoType Scratch { get; } = new DiskInfoType("scratch");
+
+        public static bool operator ==(DiskInfoType left, DiskInfoType right) => left.Equals(right);
+        public static bool operator !=(DiskInfoType left, DiskInfoType right) => !left.Equals(right);
+
+        public static explicit operator string(DiskInfoType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DiskInfoType other && Equals(other);
+        public bool Equals(DiskInfoType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The type of action to initiate for the Droplet.
     /// </summary>
     [EnumType]
@@ -76,6 +183,86 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is DropletActionType other && Equals(other);
         public bool Equals(DropletActionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The hour of the day that the backup window will start.
+    /// </summary>
+    public enum DropletBackupPolicyHour
+    {
+        Zero = 0,
+        Four = 4,
+        Eight = 8,
+        DropletBackupPolicyHour_12 = 12,
+        DropletBackupPolicyHour_16 = 16,
+        DropletBackupPolicyHour_20 = 20,
+    }
+
+    /// <summary>
+    /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
+    /// </summary>
+    [EnumType]
+    public readonly struct DropletBackupPolicyPlan : IEquatable<DropletBackupPolicyPlan>
+    {
+        private readonly string _value;
+
+        private DropletBackupPolicyPlan(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DropletBackupPolicyPlan Daily { get; } = new DropletBackupPolicyPlan("daily");
+        public static DropletBackupPolicyPlan Weekly { get; } = new DropletBackupPolicyPlan("weekly");
+
+        public static bool operator ==(DropletBackupPolicyPlan left, DropletBackupPolicyPlan right) => left.Equals(right);
+        public static bool operator !=(DropletBackupPolicyPlan left, DropletBackupPolicyPlan right) => !left.Equals(right);
+
+        public static explicit operator string(DropletBackupPolicyPlan value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DropletBackupPolicyPlan other && Equals(other);
+        public bool Equals(DropletBackupPolicyPlan other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The day of the week on which the backup will occur.
+    /// </summary>
+    [EnumType]
+    public readonly struct DropletBackupPolicyWeekday : IEquatable<DropletBackupPolicyWeekday>
+    {
+        private readonly string _value;
+
+        private DropletBackupPolicyWeekday(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DropletBackupPolicyWeekday Sun { get; } = new DropletBackupPolicyWeekday("SUN");
+        public static DropletBackupPolicyWeekday Mon { get; } = new DropletBackupPolicyWeekday("MON");
+        public static DropletBackupPolicyWeekday Tue { get; } = new DropletBackupPolicyWeekday("TUE");
+        public static DropletBackupPolicyWeekday Wed { get; } = new DropletBackupPolicyWeekday("WED");
+        public static DropletBackupPolicyWeekday Thu { get; } = new DropletBackupPolicyWeekday("THU");
+        public static DropletBackupPolicyWeekday Fri { get; } = new DropletBackupPolicyWeekday("FRI");
+        public static DropletBackupPolicyWeekday Sat { get; } = new DropletBackupPolicyWeekday("SAT");
+
+        public static bool operator ==(DropletBackupPolicyWeekday left, DropletBackupPolicyWeekday right) => left.Equals(right);
+        public static bool operator !=(DropletBackupPolicyWeekday left, DropletBackupPolicyWeekday right) => !left.Equals(right);
+
+        public static explicit operator string(DropletBackupPolicyWeekday value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DropletBackupPolicyWeekday other && Equals(other);
+        public bool Equals(DropletBackupPolicyWeekday other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -180,6 +367,37 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
     }
 
     /// <summary>
+    /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward compatibility, this field is optional. When not set, it defaults to `allow`.
+    /// </summary>
+    [EnumType]
+    public readonly struct FirewallRuleBaseAction : IEquatable<FirewallRuleBaseAction>
+    {
+        private readonly string _value;
+
+        private FirewallRuleBaseAction(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FirewallRuleBaseAction Allow { get; } = new FirewallRuleBaseAction("allow");
+        public static FirewallRuleBaseAction Deny { get; } = new FirewallRuleBaseAction("deny");
+
+        public static bool operator ==(FirewallRuleBaseAction left, FirewallRuleBaseAction right) => left.Equals(right);
+        public static bool operator !=(FirewallRuleBaseAction left, FirewallRuleBaseAction right) => !left.Equals(right);
+
+        public static explicit operator string(FirewallRuleBaseAction value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FirewallRuleBaseAction other && Equals(other);
+        public bool Equals(FirewallRuleBaseAction other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     /// </summary>
     [EnumType]
@@ -204,6 +422,70 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is FirewallRuleBaseProtocol other && Equals(other);
         public bool Equals(FirewallRuleBaseProtocol other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The reason for the scaling event.
+    /// </summary>
+    [EnumType]
+    public readonly struct HistoryReason : IEquatable<HistoryReason>
+    {
+        private readonly string _value;
+
+        private HistoryReason(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static HistoryReason ConfigurationChange { get; } = new HistoryReason("CONFIGURATION_CHANGE");
+        public static HistoryReason ScaleUp { get; } = new HistoryReason("SCALE_UP");
+        public static HistoryReason ScaleDown { get; } = new HistoryReason("SCALE_DOWN");
+
+        public static bool operator ==(HistoryReason left, HistoryReason right) => left.Equals(right);
+        public static bool operator !=(HistoryReason left, HistoryReason right) => !left.Equals(right);
+
+        public static explicit operator string(HistoryReason value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is HistoryReason other && Equals(other);
+        public bool Equals(HistoryReason other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The status of the scaling event.
+    /// </summary>
+    [EnumType]
+    public readonly struct HistoryStatus : IEquatable<HistoryStatus>
+    {
+        private readonly string _value;
+
+        private HistoryStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static HistoryStatus InProgress { get; } = new HistoryStatus("in_progress");
+        public static HistoryStatus Success { get; } = new HistoryStatus("success");
+        public static HistoryStatus Error { get; } = new HistoryStatus("error");
+
+        public static bool operator ==(HistoryStatus left, HistoryStatus right) => left.Equals(right);
+        public static bool operator !=(HistoryStatus left, HistoryStatus right) => !left.Equals(right);
+
+        public static explicit operator string(HistoryStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is HistoryStatus other && Equals(other);
+        public bool Equals(HistoryStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -280,6 +562,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         public static ImageRegionsItem Sfo3 { get; } = new ImageRegionsItem("sfo3");
         public static ImageRegionsItem Sgp1 { get; } = new ImageRegionsItem("sgp1");
         public static ImageRegionsItem Tor1 { get; } = new ImageRegionsItem("tor1");
+        public static ImageRegionsItem Syd1 { get; } = new ImageRegionsItem("syd1");
 
         public static bool operator ==(ImageRegionsItem left, ImageRegionsItem right) => left.Equals(right);
         public static bool operator !=(ImageRegionsItem left, ImageRegionsItem right) => !left.Equals(right);
@@ -358,6 +641,98 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ImageType other && Equals(other);
         public bool Equals(ImageType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ListDropletsQueryParamsType : IEquatable<ListDropletsQueryParamsType>
+    {
+        private readonly string _value;
+
+        private ListDropletsQueryParamsType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ListDropletsQueryParamsType Droplets { get; } = new ListDropletsQueryParamsType("droplets");
+        public static ListDropletsQueryParamsType Gpus { get; } = new ListDropletsQueryParamsType("gpus");
+
+        public static bool operator ==(ListDropletsQueryParamsType left, ListDropletsQueryParamsType right) => left.Equals(right);
+        public static bool operator !=(ListDropletsQueryParamsType left, ListDropletsQueryParamsType right) => !left.Equals(right);
+
+        public static explicit operator string(ListDropletsQueryParamsType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ListDropletsQueryParamsType other && Equals(other);
+        public bool Equals(ListDropletsQueryParamsType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The health status of the Droplet.
+    /// </summary>
+    [EnumType]
+    public readonly struct MemberHealthStatus : IEquatable<MemberHealthStatus>
+    {
+        private readonly string _value;
+
+        private MemberHealthStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static MemberHealthStatus Healthy { get; } = new MemberHealthStatus("healthy");
+        public static MemberHealthStatus Unhealthy { get; } = new MemberHealthStatus("unhealthy");
+
+        public static bool operator ==(MemberHealthStatus left, MemberHealthStatus right) => left.Equals(right);
+        public static bool operator !=(MemberHealthStatus left, MemberHealthStatus right) => !left.Equals(right);
+
+        public static explicit operator string(MemberHealthStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is MemberHealthStatus other && Equals(other);
+        public bool Equals(MemberHealthStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The power status of the Droplet.
+    /// </summary>
+    [EnumType]
+    public readonly struct MemberStatus : IEquatable<MemberStatus>
+    {
+        private readonly string _value;
+
+        private MemberStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static MemberStatus Provisioning { get; } = new MemberStatus("provisioning");
+        public static MemberStatus Active { get; } = new MemberStatus("active");
+        public static MemberStatus Deleting { get; } = new MemberStatus("deleting");
+        public static MemberStatus Off { get; } = new MemberStatus("off");
+
+        public static bool operator ==(MemberStatus left, MemberStatus right) => left.Equals(right);
+        public static bool operator !=(MemberStatus left, MemberStatus right) => !left.Equals(right);
+
+        public static explicit operator string(MemberStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is MemberStatus other && Equals(other);
+        public bool Equals(MemberStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

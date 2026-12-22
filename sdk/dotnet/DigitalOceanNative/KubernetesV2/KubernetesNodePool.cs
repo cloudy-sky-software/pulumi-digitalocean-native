@@ -26,6 +26,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         public Output<int> Count { get; private set; } = null!;
 
         /// <summary>
+        /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        /// </summary>
+        [Output("gpuPartitionMode")]
+        public Output<CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.KubernetesNodePoolGpuPartitionGpuPartitionMode?> GpuPartitionMode { get; private set; } = null!;
+
+        /// <summary>
         /// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
         /// </summary>
         [Output("labels")]
@@ -71,7 +77,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         public Output<string> Size { get; private set; } = null!;
 
         /// <summary>
-        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        /// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        /// </summary>
+        [Output("spotReclaimedAt")]
+        public Output<string?> SpotReclaimedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<string>> Tags { get; private set; } = null!;
@@ -147,6 +159,12 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         public Input<int>? Count { get; set; }
 
         /// <summary>
+        /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
+        /// </summary>
+        [Input("gpuPartitionMode")]
+        public Input<CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2.KubernetesNodePoolGpuPartitionGpuPartitionMode>? GpuPartitionMode { get; set; }
+
+        /// <summary>
         /// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is not deleted from the nodes in the pool.
         /// </summary>
         [Input("labels")]
@@ -194,11 +212,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.KubernetesV2
         [Input("size")]
         public Input<string>? Size { get; set; }
 
+        /// <summary>
+        /// A time value given in ISO8601 combined date and time format that indicates the earliest time the spot node pool may be reclaimed. The pool is guaranteed not to be reclaimed before this time; reclaim may occur at or after it. Included only when the node pool is being reclaimed.
+        /// </summary>
+        [Input("spotReclaimedAt")]
+        public Input<string>? SpotReclaimedAt { get; set; }
+
         [Input("tags")]
         private InputList<string>? _tags;
 
         /// <summary>
-        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`.
+        /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`, `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
         /// </summary>
         public InputList<string> Tags
         {

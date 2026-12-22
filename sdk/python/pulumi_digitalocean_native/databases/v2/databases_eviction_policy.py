@@ -28,7 +28,7 @@ class DatabasesEvictionPolicyArgs:
         """
         The set of arguments for constructing a DatabasesEvictionPolicy resource.
 
-        :param pulumi.Input['EvictionPolicy'] eviction_policy: A string specifying the desired eviction policy for the Redis cluster.
+        :param pulumi.Input['EvictionPolicy'] eviction_policy: A string specifying the desired eviction policy for a Caching or Valkey cluster.
                
                - `noeviction`: Don't evict any data, returns error when memory limit is reached.
                - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -49,7 +49,7 @@ class DatabasesEvictionPolicyArgs:
     @pulumi.getter(name="evictionPolicy")
     def eviction_policy(self) -> pulumi.Input['EvictionPolicy']:
         """
-        A string specifying the desired eviction policy for the Redis cluster.
+        A string specifying the desired eviction policy for a Caching or Valkey cluster.
 
         - `noeviction`: Don't evict any data, returns error when memory limit is reached.
         - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -105,7 +105,7 @@ class DatabasesEvictionPolicy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] database_cluster_uuid: A unique identifier for a database cluster.
-        :param pulumi.Input['EvictionPolicy'] eviction_policy: A string specifying the desired eviction policy for the Redis cluster.
+        :param pulumi.Input['EvictionPolicy'] eviction_policy: A string specifying the desired eviction policy for a Caching or Valkey cluster.
                
                - `noeviction`: Don't evict any data, returns error when memory limit is reached.
                - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -192,7 +192,7 @@ class DatabasesEvictionPolicy(pulumi.CustomResource):
     @pulumi.getter(name="evictionPolicy")
     def eviction_policy(self) -> pulumi.Output['EvictionPolicy']:
         """
-        A string specifying the desired eviction policy for the Redis cluster.
+        A string specifying the desired eviction policy for a Caching or Valkey cluster.
 
         - `noeviction`: Don't evict any data, returns error when memory limit is reached.
         - `allkeys_lru:` Evict any key, least recently used (LRU) first.

@@ -28,9 +28,10 @@ __all__ = [
     'Registry',
     'RegistryCreateQueryParams',
     'RegistryDeleteQueryParams',
+    'RegistryInsightsOptIn',
+    'RegistryPropertiesSubscription',
     'RegistryQueryParams',
     'RegistryReadQueryParams',
-    'RegistrySubscription',
     'RegistryUpdateSubscriptionCreateQueryParams',
     'RegistryUpdateSubscriptionQueryParams',
     'RegistryValidateNameCreateQueryParams',
@@ -413,7 +414,7 @@ class Registry(dict):
                  region: Optional[_builtins.str] = None,
                  storage_usage_bytes: Optional[_builtins.int] = None,
                  storage_usage_bytes_updated_at: Optional[_builtins.str] = None,
-                 subscription: Optional['outputs.RegistrySubscription'] = None):
+                 subscription: Optional['outputs.RegistryPropertiesSubscription'] = None):
         """
         :param _builtins.str created_at: A time value given in ISO8601 combined date and time format that represents when the registry was created.
         :param _builtins.str name: A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and `-`, up to a limit of 63 characters.
@@ -476,7 +477,7 @@ class Registry(dict):
 
     @_builtins.property
     @pulumi.getter
-    def subscription(self) -> Optional['outputs.RegistrySubscription']:
+    def subscription(self) -> Optional['outputs.RegistryPropertiesSubscription']:
         return pulumi.get(self, "subscription")
 
 
@@ -560,6 +561,88 @@ class RegistryDeleteQueryParams(dict):
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class RegistryInsightsOptIn(dict):
+    """
+    An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+    """
+    def __init__(__self__, *,
+                 logs: Optional[_builtins.bool] = None):
+        """
+        An object specifying the Insights telemetry that the customer opts in to for the container registry. This is only accepted when creating a registry and is not returned in responses. If the object is omitted, or if `logs` is not set, the registry is created with logs not enabled.
+
+        :param _builtins.bool logs: A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+        """
+        if logs is not None:
+            pulumi.set(__self__, "logs", logs)
+
+    @_builtins.property
+    @pulumi.getter
+    def logs(self) -> Optional[_builtins.bool]:
+        """
+        A boolean value indicating whether the registry's logs are sent to Insights. Set this to `true` to send the registry's logs to Insights. `false`, and omitting `insights` or `logs`, both create the registry with logs not enabled.
+        """
+        return pulumi.get(self, "logs")
+
+
+@pulumi.output_type
+class RegistryPropertiesSubscription(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "createdAt":
+            suggest = "created_at"
+        elif key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RegistryPropertiesSubscription. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RegistryPropertiesSubscription.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RegistryPropertiesSubscription.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 created_at: Optional[_builtins.str] = None,
+                 tier: Optional['outputs.SubscriptionTierBase'] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str created_at: The time at which the subscription was created.
+        :param _builtins.str updated_at: The time at which the subscription was last updated.
+        """
+        if created_at is not None:
+            pulumi.set(__self__, "created_at", created_at)
+        if tier is not None:
+            pulumi.set(__self__, "tier", tier)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> Optional[_builtins.str]:
+        """
+        The time at which the subscription was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def tier(self) -> Optional['outputs.SubscriptionTierBase']:
+        return pulumi.get(self, "tier")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        The time at which the subscription was last updated.
+        """
+        return pulumi.get(self, "updated_at")
 
 
 @pulumi.output_type
@@ -649,64 +732,6 @@ class RegistryReadQueryParams(dict):
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class RegistrySubscription(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "createdAt":
-            suggest = "created_at"
-        elif key == "updatedAt":
-            suggest = "updated_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in RegistrySubscription. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        RegistrySubscription.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        RegistrySubscription.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 created_at: Optional[_builtins.str] = None,
-                 tier: Optional['outputs.SubscriptionTierBase'] = None,
-                 updated_at: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str created_at: The time at which the subscription was created.
-        :param _builtins.str updated_at: The time at which the subscription was last updated.
-        """
-        if created_at is not None:
-            pulumi.set(__self__, "created_at", created_at)
-        if tier is not None:
-            pulumi.set(__self__, "tier", tier)
-        if updated_at is not None:
-            pulumi.set(__self__, "updated_at", updated_at)
-
-    @_builtins.property
-    @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[_builtins.str]:
-        """
-        The time at which the subscription was created.
-        """
-        return pulumi.get(self, "created_at")
-
-    @_builtins.property
-    @pulumi.getter
-    def tier(self) -> Optional['outputs.SubscriptionTierBase']:
-        return pulumi.get(self, "tier")
-
-    @_builtins.property
-    @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> Optional[_builtins.str]:
-        """
-        The time at which the subscription was last updated.
-        """
-        return pulumi.get(self, "updated_at")
 
 
 @pulumi.output_type

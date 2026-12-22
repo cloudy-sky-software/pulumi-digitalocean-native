@@ -24,11 +24,13 @@ class DatabasesConnectionPoolArgs:
                  db: pulumi.Input[_builtins.str],
                  mode: pulumi.Input[_builtins.str],
                  size: pulumi.Input[_builtins.int],
-                 connection: pulumi.Input[Optional['ConnectionArgs']] = None,
+                 connection: pulumi.Input[Optional['DatabasesConnectionPoolConnectionArgs']] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_connection: pulumi.Input[Optional['PrivateConnectionArgs']] = None,
                  query_params: pulumi.Input[Optional['DatabasesConnectionPoolQueryParamsArgs']] = None,
+                 standby_connection: pulumi.Input[Optional['StandbyConnectionArgs']] = None,
+                 standby_private_connection: pulumi.Input[Optional['StandbyPrivateConnectionArgs']] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a DatabasesConnectionPool resource.
@@ -54,6 +56,10 @@ class DatabasesConnectionPoolArgs:
             pulumi.set(__self__, "private_connection", private_connection)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
+        if standby_connection is not None:
+            pulumi.set(__self__, "standby_connection", standby_connection)
+        if standby_private_connection is not None:
+            pulumi.set(__self__, "standby_private_connection", standby_private_connection)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -95,11 +101,11 @@ class DatabasesConnectionPoolArgs:
 
     @_builtins.property
     @pulumi.getter
-    def connection(self) -> pulumi.Input[Optional['ConnectionArgs']]:
+    def connection(self) -> pulumi.Input[Optional['DatabasesConnectionPoolConnectionArgs']]:
         return pulumi.get(self, "connection")
 
     @connection.setter
-    def connection(self, value: pulumi.Input[Optional['ConnectionArgs']]):
+    def connection(self, value: pulumi.Input[Optional['DatabasesConnectionPoolConnectionArgs']]):
         pulumi.set(self, "connection", value)
 
     @_builtins.property
@@ -148,6 +154,24 @@ class DatabasesConnectionPoolArgs:
         pulumi.set(self, "query_params", value)
 
     @_builtins.property
+    @pulumi.getter(name="standbyConnection")
+    def standby_connection(self) -> pulumi.Input[Optional['StandbyConnectionArgs']]:
+        return pulumi.get(self, "standby_connection")
+
+    @standby_connection.setter
+    def standby_connection(self, value: pulumi.Input[Optional['StandbyConnectionArgs']]):
+        pulumi.set(self, "standby_connection", value)
+
+    @_builtins.property
+    @pulumi.getter(name="standbyPrivateConnection")
+    def standby_private_connection(self) -> pulumi.Input[Optional['StandbyPrivateConnectionArgs']]:
+        return pulumi.get(self, "standby_private_connection")
+
+    @standby_private_connection.setter
+    def standby_private_connection(self, value: pulumi.Input[Optional['StandbyPrivateConnectionArgs']]):
+        pulumi.set(self, "standby_private_connection", value)
+
+    @_builtins.property
     @pulumi.getter
     def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -166,7 +190,7 @@ class DatabasesConnectionPool(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 connection: pulumi.Input[Optional[Union['ConnectionArgs', 'ConnectionArgsDict', 'outputs.Connection']]] = None,
+                 connection: pulumi.Input[Optional[Union['DatabasesConnectionPoolConnectionArgs', 'DatabasesConnectionPoolConnectionArgsDict', 'outputs.DatabasesConnectionPoolConnection']]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  db: pulumi.Input[Optional[_builtins.str]] = None,
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -174,6 +198,8 @@ class DatabasesConnectionPool(pulumi.CustomResource):
                  private_connection: pulumi.Input[Optional[Union['PrivateConnectionArgs', 'PrivateConnectionArgsDict', 'outputs.PrivateConnection']]] = None,
                  query_params: pulumi.Input[Optional[Union['DatabasesConnectionPoolQueryParamsArgs', 'DatabasesConnectionPoolQueryParamsArgsDict', 'outputs.DatabasesConnectionPoolQueryParams']]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 standby_connection: pulumi.Input[Optional[Union['StandbyConnectionArgs', 'StandbyConnectionArgsDict', 'outputs.StandbyConnection']]] = None,
+                 standby_private_connection: pulumi.Input[Optional[Union['StandbyPrivateConnectionArgs', 'StandbyPrivateConnectionArgsDict', 'outputs.StandbyPrivateConnection']]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -213,7 +239,7 @@ class DatabasesConnectionPool(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 connection: pulumi.Input[Optional[Union['ConnectionArgs', 'ConnectionArgsDict', 'outputs.Connection']]] = None,
+                 connection: pulumi.Input[Optional[Union['DatabasesConnectionPoolConnectionArgs', 'DatabasesConnectionPoolConnectionArgsDict', 'outputs.DatabasesConnectionPoolConnection']]] = None,
                  database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  db: pulumi.Input[Optional[_builtins.str]] = None,
                  mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -221,6 +247,8 @@ class DatabasesConnectionPool(pulumi.CustomResource):
                  private_connection: pulumi.Input[Optional[Union['PrivateConnectionArgs', 'PrivateConnectionArgsDict', 'outputs.PrivateConnection']]] = None,
                  query_params: pulumi.Input[Optional[Union['DatabasesConnectionPoolQueryParamsArgs', 'DatabasesConnectionPoolQueryParamsArgsDict', 'outputs.DatabasesConnectionPoolQueryParams']]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
+                 standby_connection: pulumi.Input[Optional[Union['StandbyConnectionArgs', 'StandbyConnectionArgsDict', 'outputs.StandbyConnection']]] = None,
+                 standby_private_connection: pulumi.Input[Optional[Union['StandbyPrivateConnectionArgs', 'StandbyPrivateConnectionArgsDict', 'outputs.StandbyPrivateConnection']]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -245,6 +273,8 @@ class DatabasesConnectionPool(pulumi.CustomResource):
             if size is None and not opts.urn:
                 raise TypeError("Missing required property 'size'")
             __props__.__dict__["size"] = size
+            __props__.__dict__["standby_connection"] = standby_connection
+            __props__.__dict__["standby_private_connection"] = standby_private_connection
             __props__.__dict__["user"] = user
             __props__.__dict__["pool"] = None
         super(DatabasesConnectionPool, __self__).__init__(
@@ -277,6 +307,8 @@ class DatabasesConnectionPool(pulumi.CustomResource):
         __props__.__dict__["private_connection"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["size"] = None
+        __props__.__dict__["standby_connection"] = None
+        __props__.__dict__["standby_private_connection"] = None
         __props__.__dict__["user"] = None
         return DatabasesConnectionPool(resource_name, opts=opts, __props__=__props__)
 
@@ -288,7 +320,7 @@ class DatabasesConnectionPool(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def connection(self) -> pulumi.Output[Optional['outputs.Connection']]:
+    def connection(self) -> pulumi.Output[Optional['outputs.DatabasesConnectionPoolConnection']]:
         return pulumi.get(self, "connection")
 
     @_builtins.property
@@ -340,6 +372,16 @@ class DatabasesConnectionPool(pulumi.CustomResource):
         The desired size of the PGBouncer connection pool. The maximum allowed size is determined by the size of the cluster's primary node. 25 backend server connections are allowed for every 1GB of RAM. Three are reserved for maintenance. For example, a primary node with 1 GB of RAM allows for a maximum of 22 backend server connections while one with 4 GB would allow for 97. Note that these are shared across all connection pools in a cluster.
         """
         return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyConnection")
+    def standby_connection(self) -> pulumi.Output[Optional['outputs.StandbyConnection']]:
+        return pulumi.get(self, "standby_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyPrivateConnection")
+    def standby_private_connection(self) -> pulumi.Output[Optional['outputs.StandbyPrivateConnection']]:
+        return pulumi.get(self, "standby_private_connection")
 
     @_builtins.property
     @pulumi.getter

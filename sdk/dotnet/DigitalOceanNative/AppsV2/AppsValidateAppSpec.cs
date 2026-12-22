@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.AppsV2
     public partial class AppsValidateAppSpec : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The monthly cost of the proposed app in USD using the next pricing plan tier. For example, if you propose an app that uses the Basic tier, the `app_tier_upgrade_cost` field displays the monthly cost of the app if it were to use the Professional tier. If the proposed app already uses the most expensive tier, the field is empty.
+        /// The monthly cost of the proposed app in USD.
         /// </summary>
         [Output("appCost")]
         public Output<int?> AppCost { get; private set; } = null!;

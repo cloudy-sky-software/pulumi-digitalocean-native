@@ -53,10 +53,14 @@ export class DatabasesOnlineMigration extends pulumi.CustomResource {
      */
     declare public readonly disableSsl: pulumi.Output<boolean | undefined>;
     /**
+     * List of databases that should be ignored during migration.
+     */
+    declare public readonly ignoreDbs: pulumi.Output<string[] | undefined>;
+    /**
      * Query params to send with the API requests for this resource.
      */
     declare public readonly queryParams: pulumi.Output<outputs.databases.v2.DatabasesOnlineMigrationQueryParams | undefined>;
-    declare public readonly source: pulumi.Output<outputs.databases.v2.SourceProperties | undefined>;
+    declare public readonly source: pulumi.Output<outputs.databases.v2.SourceProperties>;
     /**
      * The current status of the migration.
      */
@@ -69,12 +73,16 @@ export class DatabasesOnlineMigration extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: DatabasesOnlineMigrationArgs, opts?: pulumi.CustomResourceOptions) {
+    constructor(name: string, args: DatabasesOnlineMigrationArgs, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            if (args?.source === undefined && !opts.urn) {
+                throw new Error("Missing required property 'source'");
+            }
             resourceInputs["databaseClusterUuid"] = args?.databaseClusterUuid;
             resourceInputs["disableSsl"] = args?.disableSsl;
+            resourceInputs["ignoreDbs"] = args?.ignoreDbs;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["source"] = args?.source;
             resourceInputs["createdAt"] = undefined /*out*/;
@@ -82,6 +90,7 @@ export class DatabasesOnlineMigration extends pulumi.CustomResource {
         } else {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["disableSsl"] = undefined /*out*/;
+            resourceInputs["ignoreDbs"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["source"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
@@ -104,8 +113,12 @@ export interface DatabasesOnlineMigrationArgs {
      */
     disableSsl?: pulumi.Input<boolean | undefined>;
     /**
+     * List of databases that should be ignored during migration.
+     */
+    ignoreDbs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Query params to send with the API requests for this resource.
      */
     queryParams?: pulumi.Input<inputs.databases.v2.DatabasesOnlineMigrationQueryParamsArgs | undefined>;
-    source?: pulumi.Input<inputs.databases.v2.SourcePropertiesArgs | undefined>;
+    source: pulumi.Input<inputs.databases.v2.SourcePropertiesArgs>;
 }
