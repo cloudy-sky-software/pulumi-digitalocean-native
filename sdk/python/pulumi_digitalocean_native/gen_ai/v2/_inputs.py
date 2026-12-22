@@ -244,6 +244,18 @@ __all__ = [
     'GenaiOpenaiApiKeyQueryParamsArgsDict',
     'GenaiOpenaiApiKeyReadQueryParamsArgs',
     'GenaiOpenaiApiKeyReadQueryParamsArgsDict',
+    'GenaiRegenerateAgentApiKeyCreateQueryParamsArgs',
+    'GenaiRegenerateAgentApiKeyCreateQueryParamsArgsDict',
+    'GenaiRegenerateAgentApiKeyPutQueryParamsArgs',
+    'GenaiRegenerateAgentApiKeyPutQueryParamsArgsDict',
+    'GenaiRegenerateAgentApiKeyQueryParamsArgs',
+    'GenaiRegenerateAgentApiKeyQueryParamsArgsDict',
+    'GenaiRegenerateModelApiKeyCreateQueryParamsArgs',
+    'GenaiRegenerateModelApiKeyCreateQueryParamsArgsDict',
+    'GenaiRegenerateModelApiKeyPutQueryParamsArgs',
+    'GenaiRegenerateModelApiKeyPutQueryParamsArgsDict',
+    'GenaiRegenerateModelApiKeyQueryParamsArgs',
+    'GenaiRegenerateModelApiKeyQueryParamsArgsDict',
     'GenaiRollbackToAgentVersionCreateQueryParamsArgs',
     'GenaiRollbackToAgentVersionCreateQueryParamsArgsDict',
     'GenaiRollbackToAgentVersionPutQueryParamsArgs',
@@ -6297,6 +6309,250 @@ class GenaiOpenaiApiKeyReadQueryParamsArgs:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
+
+
+class GenaiRegenerateAgentApiKeyCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GenaiRegenerateAgentApiKeyCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class GenaiRegenerateAgentApiKeyPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GenaiRegenerateAgentApiKeyPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class GenaiRegenerateAgentApiKeyQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['GenaiRegenerateAgentApiKeyCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['GenaiRegenerateAgentApiKeyPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
+
+@pulumi.input_type
+class GenaiRegenerateAgentApiKeyQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['GenaiRegenerateAgentApiKeyCreateQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['GenaiRegenerateAgentApiKeyPutQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['GenaiRegenerateAgentApiKeyCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['GenaiRegenerateAgentApiKeyPutQueryParamsArgs'] put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['GenaiRegenerateAgentApiKeyCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['GenaiRegenerateAgentApiKeyCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['GenaiRegenerateAgentApiKeyPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['GenaiRegenerateAgentApiKeyPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
+
+
+class GenaiRegenerateModelApiKeyCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GenaiRegenerateModelApiKeyCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class GenaiRegenerateModelApiKeyPutQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class GenaiRegenerateModelApiKeyPutQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class GenaiRegenerateModelApiKeyQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['GenaiRegenerateModelApiKeyCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    put: NotRequired[pulumi.Input[Optional['GenaiRegenerateModelApiKeyPutQueryParamsArgsDict']]]
+    """
+    Query params for the put operation.
+    """
+
+@pulumi.input_type
+class GenaiRegenerateModelApiKeyQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['GenaiRegenerateModelApiKeyCreateQueryParamsArgs']] = None,
+                 put: pulumi.Input[Optional['GenaiRegenerateModelApiKeyPutQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['GenaiRegenerateModelApiKeyCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['GenaiRegenerateModelApiKeyPutQueryParamsArgs'] put: Query params for the put operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if put is not None:
+            pulumi.set(__self__, "put", put)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['GenaiRegenerateModelApiKeyCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['GenaiRegenerateModelApiKeyCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def put(self) -> pulumi.Input[Optional['GenaiRegenerateModelApiKeyPutQueryParamsArgs']]:
+        """
+        Query params for the put operation.
+        """
+        return pulumi.get(self, "put")
+
+    @put.setter
+    def put(self, value: pulumi.Input[Optional['GenaiRegenerateModelApiKeyPutQueryParamsArgs']]):
+        pulumi.set(self, "put", value)
 
 
 class GenaiRollbackToAgentVersionCreateQueryParamsArgsDict(TypedDict):

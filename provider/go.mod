@@ -3,7 +3,7 @@ module github.com/cloudy-sky-software/pulumi-digitalocean-native/provider
 go 1.27
 
 require (
-	github.com/cloudy-sky-software/pulschema v0.0.0-20261222020903-2d7ecd931c2a
+	github.com/cloudy-sky-software/pulschema v0.0.0-20261222174325-8888392c57e6
 	github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/go-jose/go-jose/v4 v4.1.9

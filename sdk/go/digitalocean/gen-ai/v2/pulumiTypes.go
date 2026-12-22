@@ -11992,6 +11992,89 @@ func (o ApiModelAPIKeyInfoOutput) Uuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiModelAPIKeyInfo) *string { return v.Uuid }).(pulumi.StringPtrOutput)
 }
 
+type ApiModelAPIKeyInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (ApiModelAPIKeyInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ApiModelAPIKeyInfo)(nil)).Elem()
+}
+
+func (o ApiModelAPIKeyInfoPtrOutput) ToApiModelAPIKeyInfoPtrOutput() ApiModelAPIKeyInfoPtrOutput {
+	return o
+}
+
+func (o ApiModelAPIKeyInfoPtrOutput) ToApiModelAPIKeyInfoPtrOutputWithContext(ctx context.Context) ApiModelAPIKeyInfoPtrOutput {
+	return o
+}
+
+func (o ApiModelAPIKeyInfoPtrOutput) Elem() ApiModelAPIKeyInfoOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) ApiModelAPIKeyInfo {
+		if v != nil {
+			return *v
+		}
+		var ret ApiModelAPIKeyInfo
+		return ret
+	}).(ApiModelAPIKeyInfoOutput)
+}
+
+// Creation date
+func (o ApiModelAPIKeyInfoPtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Created by
+func (o ApiModelAPIKeyInfoPtrOutput) CreatedBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedBy
+	}).(pulumi.StringPtrOutput)
+}
+
+// Deleted date
+func (o ApiModelAPIKeyInfoPtrOutput) DeletedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DeletedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Name
+func (o ApiModelAPIKeyInfoPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o ApiModelAPIKeyInfoPtrOutput) SecretKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Uuid
+func (o ApiModelAPIKeyInfoPtrOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApiModelAPIKeyInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Uuid
+	}).(pulumi.StringPtrOutput)
+}
+
 type ApiModelAPIKeyInfoArrayOutput struct{ *pulumi.OutputState }
 
 func (ApiModelAPIKeyInfoArrayOutput) ElementType() reflect.Type {
@@ -38064,6 +38147,888 @@ func (o GenaiOpenaiApiKeyReadQueryParamsPtrOutput) AdditionalParams() pulumi.Str
 }
 
 // Query params for the API request.
+type GenaiRegenerateAgentApiKeyCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GenaiRegenerateAgentApiKeyCreateQueryParamsInput is an input type that accepts GenaiRegenerateAgentApiKeyCreateQueryParamsArgs and GenaiRegenerateAgentApiKeyCreateQueryParamsOutput values.
+// You can construct a concrete instance of `GenaiRegenerateAgentApiKeyCreateQueryParamsInput` via:
+//
+//	GenaiRegenerateAgentApiKeyCreateQueryParamsArgs{...}
+type GenaiRegenerateAgentApiKeyCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsOutput
+	ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutputWithContext(context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type GenaiRegenerateAgentApiKeyCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GenaiRegenerateAgentApiKeyCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateAgentApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (i GenaiRegenerateAgentApiKeyCreateQueryParamsArgs) ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsOutput {
+	return i.ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateAgentApiKeyCreateQueryParamsArgs) ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyCreateQueryParamsOutput)
+}
+
+func (i GenaiRegenerateAgentApiKeyCreateQueryParamsArgs) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateAgentApiKeyCreateQueryParamsArgs) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyCreateQueryParamsOutput).ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GenaiRegenerateAgentApiKeyCreateQueryParamsPtrInput is an input type that accepts GenaiRegenerateAgentApiKeyCreateQueryParamsArgs, GenaiRegenerateAgentApiKeyCreateQueryParamsPtr and GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GenaiRegenerateAgentApiKeyCreateQueryParamsPtrInput` via:
+//
+//	        GenaiRegenerateAgentApiKeyCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GenaiRegenerateAgentApiKeyCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput
+	ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput
+}
+
+type genaiRegenerateAgentApiKeyCreateQueryParamsPtrType GenaiRegenerateAgentApiKeyCreateQueryParamsArgs
+
+func GenaiRegenerateAgentApiKeyCreateQueryParamsPtr(v *GenaiRegenerateAgentApiKeyCreateQueryParamsArgs) GenaiRegenerateAgentApiKeyCreateQueryParamsPtrInput {
+	return (*genaiRegenerateAgentApiKeyCreateQueryParamsPtrType)(v)
+}
+
+func (*genaiRegenerateAgentApiKeyCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateAgentApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (i *genaiRegenerateAgentApiKeyCreateQueryParamsPtrType) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *genaiRegenerateAgentApiKeyCreateQueryParamsPtrType) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateAgentApiKeyCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateAgentApiKeyCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateAgentApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsOutput) ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsOutput) ToGenaiRegenerateAgentApiKeyCreateQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsOutput) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return o.ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsOutput) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GenaiRegenerateAgentApiKeyCreateQueryParams) *GenaiRegenerateAgentApiKeyCreateQueryParams {
+		return &v
+	}).(GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GenaiRegenerateAgentApiKeyCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateAgentApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput) ToGenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput) Elem() GenaiRegenerateAgentApiKeyCreateQueryParamsOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyCreateQueryParams) GenaiRegenerateAgentApiKeyCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GenaiRegenerateAgentApiKeyCreateQueryParams
+		return ret
+	}).(GenaiRegenerateAgentApiKeyCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateAgentApiKeyPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GenaiRegenerateAgentApiKeyPutQueryParamsInput is an input type that accepts GenaiRegenerateAgentApiKeyPutQueryParamsArgs and GenaiRegenerateAgentApiKeyPutQueryParamsOutput values.
+// You can construct a concrete instance of `GenaiRegenerateAgentApiKeyPutQueryParamsInput` via:
+//
+//	GenaiRegenerateAgentApiKeyPutQueryParamsArgs{...}
+type GenaiRegenerateAgentApiKeyPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateAgentApiKeyPutQueryParamsOutput() GenaiRegenerateAgentApiKeyPutQueryParamsOutput
+	ToGenaiRegenerateAgentApiKeyPutQueryParamsOutputWithContext(context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type GenaiRegenerateAgentApiKeyPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GenaiRegenerateAgentApiKeyPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateAgentApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i GenaiRegenerateAgentApiKeyPutQueryParamsArgs) ToGenaiRegenerateAgentApiKeyPutQueryParamsOutput() GenaiRegenerateAgentApiKeyPutQueryParamsOutput {
+	return i.ToGenaiRegenerateAgentApiKeyPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateAgentApiKeyPutQueryParamsArgs) ToGenaiRegenerateAgentApiKeyPutQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyPutQueryParamsOutput)
+}
+
+func (i GenaiRegenerateAgentApiKeyPutQueryParamsArgs) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateAgentApiKeyPutQueryParamsArgs) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyPutQueryParamsOutput).ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GenaiRegenerateAgentApiKeyPutQueryParamsPtrInput is an input type that accepts GenaiRegenerateAgentApiKeyPutQueryParamsArgs, GenaiRegenerateAgentApiKeyPutQueryParamsPtr and GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GenaiRegenerateAgentApiKeyPutQueryParamsPtrInput` via:
+//
+//	        GenaiRegenerateAgentApiKeyPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GenaiRegenerateAgentApiKeyPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput
+	ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput
+}
+
+type genaiRegenerateAgentApiKeyPutQueryParamsPtrType GenaiRegenerateAgentApiKeyPutQueryParamsArgs
+
+func GenaiRegenerateAgentApiKeyPutQueryParamsPtr(v *GenaiRegenerateAgentApiKeyPutQueryParamsArgs) GenaiRegenerateAgentApiKeyPutQueryParamsPtrInput {
+	return (*genaiRegenerateAgentApiKeyPutQueryParamsPtrType)(v)
+}
+
+func (*genaiRegenerateAgentApiKeyPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateAgentApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i *genaiRegenerateAgentApiKeyPutQueryParamsPtrType) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *genaiRegenerateAgentApiKeyPutQueryParamsPtrType) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateAgentApiKeyPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateAgentApiKeyPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateAgentApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsOutput) ToGenaiRegenerateAgentApiKeyPutQueryParamsOutput() GenaiRegenerateAgentApiKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsOutput) ToGenaiRegenerateAgentApiKeyPutQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsOutput) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return o.ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsOutput) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GenaiRegenerateAgentApiKeyPutQueryParams) *GenaiRegenerateAgentApiKeyPutQueryParams {
+		return &v
+	}).(GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GenaiRegenerateAgentApiKeyPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateAgentApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput) ToGenaiRegenerateAgentApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput) Elem() GenaiRegenerateAgentApiKeyPutQueryParamsOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyPutQueryParams) GenaiRegenerateAgentApiKeyPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GenaiRegenerateAgentApiKeyPutQueryParams
+		return ret
+	}).(GenaiRegenerateAgentApiKeyPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type GenaiRegenerateAgentApiKeyQueryParams struct {
+	// Query params for the create operation.
+	Create *GenaiRegenerateAgentApiKeyCreateQueryParams `pulumi:"create"`
+	// Query params for the put operation.
+	Put *GenaiRegenerateAgentApiKeyPutQueryParams `pulumi:"put"`
+}
+
+// GenaiRegenerateAgentApiKeyQueryParamsInput is an input type that accepts GenaiRegenerateAgentApiKeyQueryParamsArgs and GenaiRegenerateAgentApiKeyQueryParamsOutput values.
+// You can construct a concrete instance of `GenaiRegenerateAgentApiKeyQueryParamsInput` via:
+//
+//	GenaiRegenerateAgentApiKeyQueryParamsArgs{...}
+type GenaiRegenerateAgentApiKeyQueryParamsInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateAgentApiKeyQueryParamsOutput() GenaiRegenerateAgentApiKeyQueryParamsOutput
+	ToGenaiRegenerateAgentApiKeyQueryParamsOutputWithContext(context.Context) GenaiRegenerateAgentApiKeyQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type GenaiRegenerateAgentApiKeyQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create GenaiRegenerateAgentApiKeyCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the put operation.
+	Put GenaiRegenerateAgentApiKeyPutQueryParamsPtrInput `pulumi:"put"`
+}
+
+func (GenaiRegenerateAgentApiKeyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateAgentApiKeyQueryParams)(nil)).Elem()
+}
+
+func (i GenaiRegenerateAgentApiKeyQueryParamsArgs) ToGenaiRegenerateAgentApiKeyQueryParamsOutput() GenaiRegenerateAgentApiKeyQueryParamsOutput {
+	return i.ToGenaiRegenerateAgentApiKeyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateAgentApiKeyQueryParamsArgs) ToGenaiRegenerateAgentApiKeyQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyQueryParamsOutput)
+}
+
+func (i GenaiRegenerateAgentApiKeyQueryParamsArgs) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateAgentApiKeyQueryParamsArgs) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyQueryParamsOutput).ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GenaiRegenerateAgentApiKeyQueryParamsPtrInput is an input type that accepts GenaiRegenerateAgentApiKeyQueryParamsArgs, GenaiRegenerateAgentApiKeyQueryParamsPtr and GenaiRegenerateAgentApiKeyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GenaiRegenerateAgentApiKeyQueryParamsPtrInput` via:
+//
+//	        GenaiRegenerateAgentApiKeyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GenaiRegenerateAgentApiKeyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyQueryParamsPtrOutput
+	ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(context.Context) GenaiRegenerateAgentApiKeyQueryParamsPtrOutput
+}
+
+type genaiRegenerateAgentApiKeyQueryParamsPtrType GenaiRegenerateAgentApiKeyQueryParamsArgs
+
+func GenaiRegenerateAgentApiKeyQueryParamsPtr(v *GenaiRegenerateAgentApiKeyQueryParamsArgs) GenaiRegenerateAgentApiKeyQueryParamsPtrInput {
+	return (*genaiRegenerateAgentApiKeyQueryParamsPtrType)(v)
+}
+
+func (*genaiRegenerateAgentApiKeyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateAgentApiKeyQueryParams)(nil)).Elem()
+}
+
+func (i *genaiRegenerateAgentApiKeyQueryParamsPtrType) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *genaiRegenerateAgentApiKeyQueryParamsPtrType) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateAgentApiKeyQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type GenaiRegenerateAgentApiKeyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateAgentApiKeyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateAgentApiKeyQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsOutput) ToGenaiRegenerateAgentApiKeyQueryParamsOutput() GenaiRegenerateAgentApiKeyQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsOutput) ToGenaiRegenerateAgentApiKeyQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsOutput) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return o.ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsOutput) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GenaiRegenerateAgentApiKeyQueryParams) *GenaiRegenerateAgentApiKeyQueryParams {
+		return &v
+	}).(GenaiRegenerateAgentApiKeyQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o GenaiRegenerateAgentApiKeyQueryParamsOutput) Create() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v GenaiRegenerateAgentApiKeyQueryParams) *GenaiRegenerateAgentApiKeyCreateQueryParams {
+		return v.Create
+	}).(GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o GenaiRegenerateAgentApiKeyQueryParamsOutput) Put() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v GenaiRegenerateAgentApiKeyQueryParams) *GenaiRegenerateAgentApiKeyPutQueryParams { return v.Put }).(GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput)
+}
+
+type GenaiRegenerateAgentApiKeyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateAgentApiKeyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateAgentApiKeyQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsPtrOutput) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutput() GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsPtrOutput) ToGenaiRegenerateAgentApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateAgentApiKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateAgentApiKeyQueryParamsPtrOutput) Elem() GenaiRegenerateAgentApiKeyQueryParamsOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyQueryParams) GenaiRegenerateAgentApiKeyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GenaiRegenerateAgentApiKeyQueryParams
+		return ret
+	}).(GenaiRegenerateAgentApiKeyQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o GenaiRegenerateAgentApiKeyQueryParamsPtrOutput) Create() GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyQueryParams) *GenaiRegenerateAgentApiKeyCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o GenaiRegenerateAgentApiKeyQueryParamsPtrOutput) Put() GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *GenaiRegenerateAgentApiKeyQueryParams) *GenaiRegenerateAgentApiKeyPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateModelApiKeyCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GenaiRegenerateModelApiKeyCreateQueryParamsInput is an input type that accepts GenaiRegenerateModelApiKeyCreateQueryParamsArgs and GenaiRegenerateModelApiKeyCreateQueryParamsOutput values.
+// You can construct a concrete instance of `GenaiRegenerateModelApiKeyCreateQueryParamsInput` via:
+//
+//	GenaiRegenerateModelApiKeyCreateQueryParamsArgs{...}
+type GenaiRegenerateModelApiKeyCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateModelApiKeyCreateQueryParamsOutput() GenaiRegenerateModelApiKeyCreateQueryParamsOutput
+	ToGenaiRegenerateModelApiKeyCreateQueryParamsOutputWithContext(context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type GenaiRegenerateModelApiKeyCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GenaiRegenerateModelApiKeyCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateModelApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (i GenaiRegenerateModelApiKeyCreateQueryParamsArgs) ToGenaiRegenerateModelApiKeyCreateQueryParamsOutput() GenaiRegenerateModelApiKeyCreateQueryParamsOutput {
+	return i.ToGenaiRegenerateModelApiKeyCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateModelApiKeyCreateQueryParamsArgs) ToGenaiRegenerateModelApiKeyCreateQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyCreateQueryParamsOutput)
+}
+
+func (i GenaiRegenerateModelApiKeyCreateQueryParamsArgs) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateModelApiKeyCreateQueryParamsArgs) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyCreateQueryParamsOutput).ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GenaiRegenerateModelApiKeyCreateQueryParamsPtrInput is an input type that accepts GenaiRegenerateModelApiKeyCreateQueryParamsArgs, GenaiRegenerateModelApiKeyCreateQueryParamsPtr and GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GenaiRegenerateModelApiKeyCreateQueryParamsPtrInput` via:
+//
+//	        GenaiRegenerateModelApiKeyCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GenaiRegenerateModelApiKeyCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput
+	ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput
+}
+
+type genaiRegenerateModelApiKeyCreateQueryParamsPtrType GenaiRegenerateModelApiKeyCreateQueryParamsArgs
+
+func GenaiRegenerateModelApiKeyCreateQueryParamsPtr(v *GenaiRegenerateModelApiKeyCreateQueryParamsArgs) GenaiRegenerateModelApiKeyCreateQueryParamsPtrInput {
+	return (*genaiRegenerateModelApiKeyCreateQueryParamsPtrType)(v)
+}
+
+func (*genaiRegenerateModelApiKeyCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateModelApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (i *genaiRegenerateModelApiKeyCreateQueryParamsPtrType) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *genaiRegenerateModelApiKeyCreateQueryParamsPtrType) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateModelApiKeyCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateModelApiKeyCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateModelApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsOutput) ToGenaiRegenerateModelApiKeyCreateQueryParamsOutput() GenaiRegenerateModelApiKeyCreateQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsOutput) ToGenaiRegenerateModelApiKeyCreateQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsOutput) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return o.ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsOutput) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GenaiRegenerateModelApiKeyCreateQueryParams) *GenaiRegenerateModelApiKeyCreateQueryParams {
+		return &v
+	}).(GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GenaiRegenerateModelApiKeyCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateModelApiKeyCreateQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput) ToGenaiRegenerateModelApiKeyCreateQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput) Elem() GenaiRegenerateModelApiKeyCreateQueryParamsOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyCreateQueryParams) GenaiRegenerateModelApiKeyCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GenaiRegenerateModelApiKeyCreateQueryParams
+		return ret
+	}).(GenaiRegenerateModelApiKeyCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateModelApiKeyPutQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GenaiRegenerateModelApiKeyPutQueryParamsInput is an input type that accepts GenaiRegenerateModelApiKeyPutQueryParamsArgs and GenaiRegenerateModelApiKeyPutQueryParamsOutput values.
+// You can construct a concrete instance of `GenaiRegenerateModelApiKeyPutQueryParamsInput` via:
+//
+//	GenaiRegenerateModelApiKeyPutQueryParamsArgs{...}
+type GenaiRegenerateModelApiKeyPutQueryParamsInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateModelApiKeyPutQueryParamsOutput() GenaiRegenerateModelApiKeyPutQueryParamsOutput
+	ToGenaiRegenerateModelApiKeyPutQueryParamsOutputWithContext(context.Context) GenaiRegenerateModelApiKeyPutQueryParamsOutput
+}
+
+// Query params for the API request.
+type GenaiRegenerateModelApiKeyPutQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GenaiRegenerateModelApiKeyPutQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateModelApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i GenaiRegenerateModelApiKeyPutQueryParamsArgs) ToGenaiRegenerateModelApiKeyPutQueryParamsOutput() GenaiRegenerateModelApiKeyPutQueryParamsOutput {
+	return i.ToGenaiRegenerateModelApiKeyPutQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateModelApiKeyPutQueryParamsArgs) ToGenaiRegenerateModelApiKeyPutQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyPutQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyPutQueryParamsOutput)
+}
+
+func (i GenaiRegenerateModelApiKeyPutQueryParamsArgs) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutput() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateModelApiKeyPutQueryParamsArgs) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyPutQueryParamsOutput).ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GenaiRegenerateModelApiKeyPutQueryParamsPtrInput is an input type that accepts GenaiRegenerateModelApiKeyPutQueryParamsArgs, GenaiRegenerateModelApiKeyPutQueryParamsPtr and GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GenaiRegenerateModelApiKeyPutQueryParamsPtrInput` via:
+//
+//	        GenaiRegenerateModelApiKeyPutQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GenaiRegenerateModelApiKeyPutQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutput() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput
+	ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(context.Context) GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput
+}
+
+type genaiRegenerateModelApiKeyPutQueryParamsPtrType GenaiRegenerateModelApiKeyPutQueryParamsArgs
+
+func GenaiRegenerateModelApiKeyPutQueryParamsPtr(v *GenaiRegenerateModelApiKeyPutQueryParamsArgs) GenaiRegenerateModelApiKeyPutQueryParamsPtrInput {
+	return (*genaiRegenerateModelApiKeyPutQueryParamsPtrType)(v)
+}
+
+func (*genaiRegenerateModelApiKeyPutQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateModelApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (i *genaiRegenerateModelApiKeyPutQueryParamsPtrType) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutput() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *genaiRegenerateModelApiKeyPutQueryParamsPtrType) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GenaiRegenerateModelApiKeyPutQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateModelApiKeyPutQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateModelApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsOutput) ToGenaiRegenerateModelApiKeyPutQueryParamsOutput() GenaiRegenerateModelApiKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsOutput) ToGenaiRegenerateModelApiKeyPutQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyPutQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsOutput) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutput() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return o.ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsOutput) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GenaiRegenerateModelApiKeyPutQueryParams) *GenaiRegenerateModelApiKeyPutQueryParams {
+		return &v
+	}).(GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateModelApiKeyPutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GenaiRegenerateModelApiKeyPutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateModelApiKeyPutQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutput() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput) ToGenaiRegenerateModelApiKeyPutQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput) Elem() GenaiRegenerateModelApiKeyPutQueryParamsOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyPutQueryParams) GenaiRegenerateModelApiKeyPutQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GenaiRegenerateModelApiKeyPutQueryParams
+		return ret
+	}).(GenaiRegenerateModelApiKeyPutQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyPutQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type GenaiRegenerateModelApiKeyQueryParams struct {
+	// Query params for the create operation.
+	Create *GenaiRegenerateModelApiKeyCreateQueryParams `pulumi:"create"`
+	// Query params for the put operation.
+	Put *GenaiRegenerateModelApiKeyPutQueryParams `pulumi:"put"`
+}
+
+// GenaiRegenerateModelApiKeyQueryParamsInput is an input type that accepts GenaiRegenerateModelApiKeyQueryParamsArgs and GenaiRegenerateModelApiKeyQueryParamsOutput values.
+// You can construct a concrete instance of `GenaiRegenerateModelApiKeyQueryParamsInput` via:
+//
+//	GenaiRegenerateModelApiKeyQueryParamsArgs{...}
+type GenaiRegenerateModelApiKeyQueryParamsInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateModelApiKeyQueryParamsOutput() GenaiRegenerateModelApiKeyQueryParamsOutput
+	ToGenaiRegenerateModelApiKeyQueryParamsOutputWithContext(context.Context) GenaiRegenerateModelApiKeyQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type GenaiRegenerateModelApiKeyQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create GenaiRegenerateModelApiKeyCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the put operation.
+	Put GenaiRegenerateModelApiKeyPutQueryParamsPtrInput `pulumi:"put"`
+}
+
+func (GenaiRegenerateModelApiKeyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateModelApiKeyQueryParams)(nil)).Elem()
+}
+
+func (i GenaiRegenerateModelApiKeyQueryParamsArgs) ToGenaiRegenerateModelApiKeyQueryParamsOutput() GenaiRegenerateModelApiKeyQueryParamsOutput {
+	return i.ToGenaiRegenerateModelApiKeyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateModelApiKeyQueryParamsArgs) ToGenaiRegenerateModelApiKeyQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyQueryParamsOutput)
+}
+
+func (i GenaiRegenerateModelApiKeyQueryParamsArgs) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutput() GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GenaiRegenerateModelApiKeyQueryParamsArgs) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyQueryParamsOutput).ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GenaiRegenerateModelApiKeyQueryParamsPtrInput is an input type that accepts GenaiRegenerateModelApiKeyQueryParamsArgs, GenaiRegenerateModelApiKeyQueryParamsPtr and GenaiRegenerateModelApiKeyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GenaiRegenerateModelApiKeyQueryParamsPtrInput` via:
+//
+//	        GenaiRegenerateModelApiKeyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GenaiRegenerateModelApiKeyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGenaiRegenerateModelApiKeyQueryParamsPtrOutput() GenaiRegenerateModelApiKeyQueryParamsPtrOutput
+	ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(context.Context) GenaiRegenerateModelApiKeyQueryParamsPtrOutput
+}
+
+type genaiRegenerateModelApiKeyQueryParamsPtrType GenaiRegenerateModelApiKeyQueryParamsArgs
+
+func GenaiRegenerateModelApiKeyQueryParamsPtr(v *GenaiRegenerateModelApiKeyQueryParamsArgs) GenaiRegenerateModelApiKeyQueryParamsPtrInput {
+	return (*genaiRegenerateModelApiKeyQueryParamsPtrType)(v)
+}
+
+func (*genaiRegenerateModelApiKeyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateModelApiKeyQueryParams)(nil)).Elem()
+}
+
+func (i *genaiRegenerateModelApiKeyQueryParamsPtrType) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutput() GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return i.ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *genaiRegenerateModelApiKeyQueryParamsPtrType) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GenaiRegenerateModelApiKeyQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type GenaiRegenerateModelApiKeyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateModelApiKeyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GenaiRegenerateModelApiKeyQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsOutput) ToGenaiRegenerateModelApiKeyQueryParamsOutput() GenaiRegenerateModelApiKeyQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsOutput) ToGenaiRegenerateModelApiKeyQueryParamsOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyQueryParamsOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsOutput) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutput() GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return o.ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsOutput) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GenaiRegenerateModelApiKeyQueryParams) *GenaiRegenerateModelApiKeyQueryParams {
+		return &v
+	}).(GenaiRegenerateModelApiKeyQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o GenaiRegenerateModelApiKeyQueryParamsOutput) Create() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v GenaiRegenerateModelApiKeyQueryParams) *GenaiRegenerateModelApiKeyCreateQueryParams {
+		return v.Create
+	}).(GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o GenaiRegenerateModelApiKeyQueryParamsOutput) Put() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v GenaiRegenerateModelApiKeyQueryParams) *GenaiRegenerateModelApiKeyPutQueryParams { return v.Put }).(GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput)
+}
+
+type GenaiRegenerateModelApiKeyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GenaiRegenerateModelApiKeyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GenaiRegenerateModelApiKeyQueryParams)(nil)).Elem()
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsPtrOutput) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutput() GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsPtrOutput) ToGenaiRegenerateModelApiKeyQueryParamsPtrOutputWithContext(ctx context.Context) GenaiRegenerateModelApiKeyQueryParamsPtrOutput {
+	return o
+}
+
+func (o GenaiRegenerateModelApiKeyQueryParamsPtrOutput) Elem() GenaiRegenerateModelApiKeyQueryParamsOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyQueryParams) GenaiRegenerateModelApiKeyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GenaiRegenerateModelApiKeyQueryParams
+		return ret
+	}).(GenaiRegenerateModelApiKeyQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o GenaiRegenerateModelApiKeyQueryParamsPtrOutput) Create() GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyQueryParams) *GenaiRegenerateModelApiKeyCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the put operation.
+func (o GenaiRegenerateModelApiKeyQueryParamsPtrOutput) Put() GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput {
+	return o.ApplyT(func(v *GenaiRegenerateModelApiKeyQueryParams) *GenaiRegenerateModelApiKeyPutQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Put
+	}).(GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
 type GenaiRollbackToAgentVersionCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -54876,6 +55841,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GenaiOpenaiApiKeyQueryParamsPtrInput)(nil)).Elem(), GenaiOpenaiApiKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GenaiOpenaiApiKeyReadQueryParamsInput)(nil)).Elem(), GenaiOpenaiApiKeyReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GenaiOpenaiApiKeyReadQueryParamsPtrInput)(nil)).Elem(), GenaiOpenaiApiKeyReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateAgentApiKeyCreateQueryParamsInput)(nil)).Elem(), GenaiRegenerateAgentApiKeyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateAgentApiKeyCreateQueryParamsPtrInput)(nil)).Elem(), GenaiRegenerateAgentApiKeyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateAgentApiKeyPutQueryParamsInput)(nil)).Elem(), GenaiRegenerateAgentApiKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateAgentApiKeyPutQueryParamsPtrInput)(nil)).Elem(), GenaiRegenerateAgentApiKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateAgentApiKeyQueryParamsInput)(nil)).Elem(), GenaiRegenerateAgentApiKeyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateAgentApiKeyQueryParamsPtrInput)(nil)).Elem(), GenaiRegenerateAgentApiKeyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateModelApiKeyCreateQueryParamsInput)(nil)).Elem(), GenaiRegenerateModelApiKeyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateModelApiKeyCreateQueryParamsPtrInput)(nil)).Elem(), GenaiRegenerateModelApiKeyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateModelApiKeyPutQueryParamsInput)(nil)).Elem(), GenaiRegenerateModelApiKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateModelApiKeyPutQueryParamsPtrInput)(nil)).Elem(), GenaiRegenerateModelApiKeyPutQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateModelApiKeyQueryParamsInput)(nil)).Elem(), GenaiRegenerateModelApiKeyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRegenerateModelApiKeyQueryParamsPtrInput)(nil)).Elem(), GenaiRegenerateModelApiKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRollbackToAgentVersionCreateQueryParamsInput)(nil)).Elem(), GenaiRollbackToAgentVersionCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRollbackToAgentVersionCreateQueryParamsPtrInput)(nil)).Elem(), GenaiRollbackToAgentVersionCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GenaiRollbackToAgentVersionPutQueryParamsInput)(nil)).Elem(), GenaiRollbackToAgentVersionPutQueryParamsArgs{})
@@ -55193,6 +56170,7 @@ func init() {
 	pulumi.RegisterOutputType(ApiModelPtrOutput{})
 	pulumi.RegisterOutputType(ApiModelArrayOutput{})
 	pulumi.RegisterOutputType(ApiModelAPIKeyInfoOutput{})
+	pulumi.RegisterOutputType(ApiModelAPIKeyInfoPtrOutput{})
 	pulumi.RegisterOutputType(ApiModelAPIKeyInfoArrayOutput{})
 	pulumi.RegisterOutputType(ApiModelCatalogCardOutput{})
 	pulumi.RegisterOutputType(ApiModelCatalogCardPtrOutput{})
@@ -55546,6 +56524,18 @@ func init() {
 	pulumi.RegisterOutputType(GenaiOpenaiApiKeyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GenaiOpenaiApiKeyReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(GenaiOpenaiApiKeyReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateAgentApiKeyCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateAgentApiKeyCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateAgentApiKeyPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateAgentApiKeyPutQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateAgentApiKeyQueryParamsOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateAgentApiKeyQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateModelApiKeyCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateModelApiKeyCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateModelApiKeyPutQueryParamsOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateModelApiKeyPutQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateModelApiKeyQueryParamsOutput{})
+	pulumi.RegisterOutputType(GenaiRegenerateModelApiKeyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GenaiRollbackToAgentVersionCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(GenaiRollbackToAgentVersionCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GenaiRollbackToAgentVersionPutQueryParamsOutput{})

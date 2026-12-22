@@ -59,3 +59,14 @@ export const TierSlug = {
  * The slug of the subscription tier to sign up for.
  */
 export type TierSlug = (typeof TierSlug)[keyof typeof TierSlug];
+
+export const Type = {
+    UntaggedManifestsOnly: "untagged manifests only",
+    UnreferencedBlobsOnly: "unreferenced blobs only",
+    UntaggedManifestsAndUnreferencedBlobs: "untagged manifests and unreferenced blobs",
+} as const;
+
+/**
+ * Type of the garbage collection to run against this registry
+ */
+export type Type = (typeof Type)[keyof typeof Type];

@@ -208,6 +208,10 @@ __all__ = [
     'AppsBitbucketSourceSpecDict',
     'AppsBitbucketSourceSpecArgs',
     'AppsBitbucketSourceSpecArgsDict',
+    'AppsCancelDeploymentCreateQueryParams',
+    'AppsCancelDeploymentCreateQueryParamsDict',
+    'AppsCancelDeploymentQueryParams',
+    'AppsCancelDeploymentQueryParamsDict',
     'AppsCancelEventCreateQueryParams',
     'AppsCancelEventCreateQueryParamsDict',
     'AppsCancelEventQueryParams',
@@ -216,6 +220,10 @@ __all__ = [
     'AppsCancelJobInvocationCreateQueryParamsDict',
     'AppsCancelJobInvocationQueryParams',
     'AppsCancelJobInvocationQueryParamsDict',
+    'AppsCommitRollbackCreateQueryParams',
+    'AppsCommitRollbackCreateQueryParamsDict',
+    'AppsCommitRollbackQueryParams',
+    'AppsCommitRollbackQueryParamsDict',
     'AppsCorsPolicy',
     'AppsCorsPolicyDict',
     'AppsCorsPolicyArgs',
@@ -254,6 +262,10 @@ __all__ = [
     'AppsRestartCreateQueryParamsDict',
     'AppsRestartQueryParams',
     'AppsRestartQueryParamsDict',
+    'AppsRevertRollbackCreateQueryParams',
+    'AppsRevertRollbackCreateQueryParamsDict',
+    'AppsRevertRollbackQueryParams',
+    'AppsRevertRollbackQueryParamsDict',
     'AppsRollbackCreateQueryParams',
     'AppsRollbackCreateQueryParamsDict',
     'AppsRollbackQueryParams',
@@ -10175,6 +10187,74 @@ class AppsBitbucketSourceSpecArgs:
         pulumi.set(self, "repo", value)
 
 
+class AppsCancelDeploymentCreateQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AppsCancelDeploymentCreateQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class AppsCancelDeploymentQueryParamsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired['AppsCancelDeploymentCreateQueryParamsDict']
+    """
+    Query params for the create operation.
+    """
+
+@pulumi.input_type
+class AppsCancelDeploymentQueryParams:
+    def __init__(__self__, *,
+                 create: Optional['AppsCancelDeploymentCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'AppsCancelDeploymentCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['AppsCancelDeploymentCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: Optional['AppsCancelDeploymentCreateQueryParams']):
+        pulumi.set(self, "create", value)
+
+
 class AppsCancelEventCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
@@ -10328,6 +10408,74 @@ class AppsCancelJobInvocationQueryParams:
 
     @create.setter
     def create(self, value: Optional['AppsCancelJobInvocationCreateQueryParams']):
+        pulumi.set(self, "create", value)
+
+
+class AppsCommitRollbackCreateQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AppsCommitRollbackCreateQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class AppsCommitRollbackQueryParamsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired['AppsCommitRollbackCreateQueryParamsDict']
+    """
+    Query params for the create operation.
+    """
+
+@pulumi.input_type
+class AppsCommitRollbackQueryParams:
+    def __init__(__self__, *,
+                 create: Optional['AppsCommitRollbackCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'AppsCommitRollbackCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['AppsCommitRollbackCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: Optional['AppsCommitRollbackCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -11588,6 +11736,74 @@ class AppsRestartQueryParams:
 
     @create.setter
     def create(self, value: Optional['AppsRestartCreateQueryParams']):
+        pulumi.set(self, "create", value)
+
+
+class AppsRevertRollbackCreateQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class AppsRevertRollbackCreateQueryParams:
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class AppsRevertRollbackQueryParamsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired['AppsRevertRollbackCreateQueryParamsDict']
+    """
+    Query params for the create operation.
+    """
+
+@pulumi.input_type
+class AppsRevertRollbackQueryParams:
+    def __init__(__self__, *,
+                 create: Optional['AppsRevertRollbackCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'AppsRevertRollbackCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['AppsRevertRollbackCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: Optional['AppsRevertRollbackCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

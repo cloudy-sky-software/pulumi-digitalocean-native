@@ -13,6 +13,7 @@ from .execute_autoscalepools_dangerou import *
 from .execute_change_backup_policy import *
 from .execute_change_kernel import *
 from .execute_disable_backups import *
+from .execute_droplets_destroy_retry_with_associated_resource import *
 from .execute_droplets_with_associated_resources_dangerou import *
 from .execute_droplets_with_associated_resources_selective import *
 from .execute_enable_backups import *

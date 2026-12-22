@@ -11591,6 +11591,29 @@
             },
             "type": "object"
         },
+        "digitalocean-native:apps/v2:AppsCancelDeploymentCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:apps/v2:AppsCancelDeploymentQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:apps/v2:AppsCancelDeploymentCreateQueryParams",
+                    "description": "Query params for the create operation."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:apps/v2:AppsCancelEventCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -11636,6 +11659,29 @@
             "properties": {
                 "create": {
                     "$ref": "#/types/digitalocean-native:apps/v2:AppsCancelJobInvocationCreateQueryParams",
+                    "description": "Query params for the create operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:apps/v2:AppsCommitRollbackCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:apps/v2:AppsCommitRollbackQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:apps/v2:AppsCommitRollbackCreateQueryParams",
                     "description": "Query params for the create operation."
                 }
             },
@@ -12466,6 +12512,29 @@
             "properties": {
                 "create": {
                     "$ref": "#/types/digitalocean-native:apps/v2:AppsRestartCreateQueryParams",
+                    "description": "Query params for the create operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:apps/v2:AppsRevertRollbackCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:apps/v2:AppsRevertRollbackQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:apps/v2:AppsRevertRollbackCreateQueryParams",
                     "description": "Query params for the create operation."
                 }
             },
@@ -18843,6 +18912,46 @@
             },
             "type": "object"
         },
+        "digitalocean-native:databases/v2:DatabasesInstallCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:databases/v2:DatabasesInstallPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:databases/v2:DatabasesInstallQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesInstallCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesInstallPutQueryParams",
+                    "description": "Query params for the put operation."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:databases/v2:DatabasesKafkaSchemaConfigCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -19294,6 +19403,46 @@
                 },
                 "put": {
                     "$ref": "#/types/digitalocean-native:databases/v2:DatabasesOnlineMigrationPutQueryParams",
+                    "description": "Query params for the put operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:databases/v2:DatabasesPromoteReplicaCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:databases/v2:DatabasesPromoteReplicaPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:databases/v2:DatabasesPromoteReplicaQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesPromoteReplicaCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesPromoteReplicaPutQueryParams",
                     "description": "Query params for the put operation."
                 }
             },
@@ -26171,6 +26320,29 @@
                     "value": "archive"
                 }
             ]
+        },
+        "digitalocean-native:droplets/v2:DropletsDestroyRetryWithAssociatedResourceCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:droplets/v2:DropletsDestroyRetryWithAssociatedResourceQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:droplets/v2:DropletsDestroyRetryWithAssociatedResourceCreateQueryParams",
+                    "description": "Query params for the create operation."
+                }
+            },
+            "type": "object"
         },
         "digitalocean-native:droplets/v2:DropletsDropletNextBackupWindow": {
             "properties": {
@@ -40663,6 +40835,86 @@
                         "type": "string"
                     },
                     "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyPutQueryParams",
+                    "description": "Query params for the put operation."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyPutQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "put": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyPutQueryParams",
+                    "description": "Query params for the put operation."
                 }
             },
             "type": "object"
@@ -61038,6 +61290,27 @@
             },
             "type": "object"
         },
+        "digitalocean-native:registry/v2:GetRegistryGarbageCollectionProperties": {
+            "properties": {
+                "garbageCollection": {
+                    "$ref": "#/types/digitalocean-native:registry/v2:GarbageCollection"
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:registry/v2:GetRegistryGarbageCollectionQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:registry/v2:GetRegistryOptionProperties": {
             "properties": {
                 "options": {
@@ -61567,6 +61840,29 @@
             },
             "type": "object"
         },
+        "digitalocean-native:registry/v2:RegistryRunGarbageCollectionCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:registry/v2:RegistryRunGarbageCollectionQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/digitalocean-native:registry/v2:RegistryRunGarbageCollectionCreateQueryParams",
+                    "description": "Query params for the create operation."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:registry/v2:RegistryUpdateSubscriptionCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -61845,6 +62141,24 @@
                 {
                     "name": "Professional",
                     "value": "professional"
+                }
+            ]
+        },
+        "digitalocean-native:registry/v2:Type": {
+            "description": "Type of the garbage collection to run against this registry",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UntaggedManifestsOnly",
+                    "value": "untagged manifests only"
+                },
+                {
+                    "name": "UnreferencedBlobsOnly",
+                    "value": "unreferenced blobs only"
+                },
+                {
+                    "name": "UntaggedManifestsAndUnreferencedBlobs",
+                    "value": "untagged manifests and unreferenced blobs"
                 }
             ]
         },
@@ -78028,6 +78342,25 @@
                 }
             }
         },
+        "digitalocean-native:databases/v2:DatabasesInstall": {
+            "properties": {
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesInstallQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            },
+            "type": "object",
+            "inputProperties": {
+                "databaseClusterUuid": {
+                    "type": "string",
+                    "description": "A unique identifier for a database cluster."
+                },
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesInstallQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            }
+        },
         "digitalocean-native:databases/v2:DatabasesKafkaSchema": {
             "properties": {
                 "queryParams": {
@@ -78427,6 +78760,29 @@
             "requiredInputs": [
                 "source"
             ]
+        },
+        "digitalocean-native:databases/v2:DatabasesPromoteReplica": {
+            "properties": {
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesPromoteReplicaQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            },
+            "type": "object",
+            "inputProperties": {
+                "databaseClusterUuid": {
+                    "type": "string",
+                    "description": "A unique identifier for a database cluster."
+                },
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:databases/v2:DatabasesPromoteReplicaQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                },
+                "replicaName": {
+                    "type": "string",
+                    "description": "The name of the database replica."
+                }
+            }
         },
         "digitalocean-native:databases/v2:DatabasesRegion": {
             "properties": {
@@ -80579,6 +80935,56 @@
                 },
                 "queryParams": {
                     "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiOpenaiApiKeyQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            }
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKey": {
+            "properties": {
+                "apiKeyInfo": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:ApiAgentAPIKeyInfo",
+                    "description": "Agent API Key Info"
+                },
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            },
+            "type": "object",
+            "inputProperties": {
+                "agentUuid": {
+                    "type": "string",
+                    "description": "Agent id"
+                },
+                "apiKeyUuid": {
+                    "type": "string",
+                    "description": "API key ID"
+                },
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateAgentApiKeyQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            }
+        },
+        "digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKey": {
+            "properties": {
+                "apiKeyInfo": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:ApiModelAPIKeyInfo",
+                    "description": "Model API Key Info"
+                },
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                }
+            },
+            "type": "object",
+            "inputProperties": {
+                "apiKeyUuid": {
+                    "type": "string",
+                    "description": "API key ID"
+                },
+                "queryParams": {
+                    "$ref": "#/types/digitalocean-native:gen-ai/v2:GenaiRegenerateModelApiKeyQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 }
             }
@@ -86896,6 +87302,39 @@
                 }
             }
         },
+        "digitalocean-native:apps/v2:executeAppsCancelDeployment": {
+            "inputs": {
+                "properties": {
+                    "appId": {
+                        "type": "string",
+                        "description": "The app ID"
+                    },
+                    "deploymentId": {
+                        "type": "string",
+                        "description": "The deployment ID"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsCancelDeploymentQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                },
+                "required": [
+                    "appId",
+                    "deploymentId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "deployment": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsDeployment"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsCancelDeploymentQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
         "digitalocean-native:apps/v2:executeAppsCancelEvent": {
             "inputs": {
                 "properties": {
@@ -86977,6 +87416,31 @@
                     },
                     "trigger": {
                         "$ref": "#/types/digitalocean-native:apps/v2:TriggerProperties"
+                    }
+                }
+            }
+        },
+        "digitalocean-native:apps/v2:executeAppsCommitRollback": {
+            "inputs": {
+                "properties": {
+                    "appId": {
+                        "type": "string",
+                        "description": "The app ID"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsCommitRollbackQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                },
+                "required": [
+                    "appId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsCommitRollbackQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
                     }
                 }
             }
@@ -87069,6 +87533,34 @@
                     },
                     "queryParams": {
                         "$ref": "#/types/digitalocean-native:apps/v2:AppsRestartQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
+        "digitalocean-native:apps/v2:executeAppsRevertRollback": {
+            "inputs": {
+                "properties": {
+                    "appId": {
+                        "type": "string",
+                        "description": "The app ID"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsRevertRollbackQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                },
+                "required": [
+                    "appId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "deployment": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsDeployment"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:apps/v2:AppsRevertRollbackQueryParams",
                         "description": "Query params to send with the API requests for this resource."
                     }
                 }
@@ -89822,6 +90314,31 @@
                 "required": [
                     "type"
                 ]
+            }
+        },
+        "digitalocean-native:droplets/v2:executeDropletsDestroyRetryWithAssociatedResource": {
+            "inputs": {
+                "properties": {
+                    "dropletId": {
+                        "type": "string",
+                        "description": "A unique identifier for a Droplet instance."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:droplets/v2:DropletsDestroyRetryWithAssociatedResourceQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                },
+                "required": [
+                    "dropletId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:droplets/v2:DropletsDestroyRetryWithAssociatedResourceQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
             }
         },
         "digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerou": {
@@ -98599,25 +99116,6 @@
                 "$ref": "#/types/digitalocean-native:registries/v2:ListRegistriesRepositoryTagsItems"
             }
         },
-        "digitalocean-native:registry/v2:executeRegistryGarbageCollection": {
-            "inputs": {
-                "properties": {
-                    "garbageCollectionUuid": {
-                        "type": "string",
-                        "description": "The UUID of a garbage collection run."
-                    },
-                    "registryName": {
-                        "type": "string",
-                        "description": "The name of a container registry."
-                    }
-                },
-                "required": [
-                    "garbageCollectionUuid",
-                    "registryName"
-                ]
-            },
-            "outputs": {}
-        },
         "digitalocean-native:registry/v2:executeRegistryRepositoryManifest": {
             "inputs": {
                 "properties": {
@@ -98665,6 +99163,42 @@
                 ]
             },
             "outputs": {}
+        },
+        "digitalocean-native:registry/v2:executeRegistryRunGarbageCollection": {
+            "inputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:registry/v2:RegistryRunGarbageCollectionQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "registryName": {
+                        "type": "string",
+                        "description": "The name of a container registry."
+                    },
+                    "type": {
+                        "$ref": "#/types/digitalocean-native:registry/v2:Type",
+                        "description": "Type of the garbage collection to run against this registry"
+                    }
+                },
+                "required": [
+                    "registryName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "garbageCollection": {
+                        "$ref": "#/types/digitalocean-native:registry/v2:GarbageCollection"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:registry/v2:RegistryRunGarbageCollectionQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "type": {
+                        "$ref": "#/types/digitalocean-native:registry/v2:Type",
+                        "description": "Type of the garbage collection to run against this registry"
+                    }
+                }
+            }
         },
         "digitalocean-native:registry/v2:executeRegistryUpdateSubscription": {
             "inputs": {
@@ -98748,6 +99282,26 @@
             },
             "outputs": {
                 "$ref": "#/types/digitalocean-native:registry/v2:DockerCredentials"
+            }
+        },
+        "digitalocean-native:registry/v2:getRegistryGarbageCollection": {
+            "inputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:registry/v2:GetRegistryGarbageCollectionQueryParams",
+                        "description": "Query params to send with the API request."
+                    },
+                    "registryName": {
+                        "type": "string",
+                        "description": "The name of a container registry."
+                    }
+                },
+                "required": [
+                    "registryName"
+                ]
+            },
+            "outputs": {
+                "$ref": "#/types/digitalocean-native:registry/v2:GetRegistryGarbageCollectionProperties"
             }
         },
         "digitalocean-native:registry/v2:getRegistryOption": {

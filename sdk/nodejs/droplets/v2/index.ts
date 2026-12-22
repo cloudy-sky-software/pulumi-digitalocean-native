@@ -34,6 +34,11 @@ export const executeDisableBackups: typeof import("./executeDisableBackups").exe
 export const executeDisableBackupsOutput: typeof import("./executeDisableBackups").executeDisableBackupsOutput = null as any;
 utilities.lazyLoad(exports, ["executeDisableBackups","executeDisableBackupsOutput"], () => require("./executeDisableBackups"));
 
+export { ExecuteDropletsDestroyRetryWithAssociatedResourceArgs, ExecuteDropletsDestroyRetryWithAssociatedResourceResult, ExecuteDropletsDestroyRetryWithAssociatedResourceOutputArgs } from "./executeDropletsDestroyRetryWithAssociatedResource";
+export const executeDropletsDestroyRetryWithAssociatedResource: typeof import("./executeDropletsDestroyRetryWithAssociatedResource").executeDropletsDestroyRetryWithAssociatedResource = null as any;
+export const executeDropletsDestroyRetryWithAssociatedResourceOutput: typeof import("./executeDropletsDestroyRetryWithAssociatedResource").executeDropletsDestroyRetryWithAssociatedResourceOutput = null as any;
+utilities.lazyLoad(exports, ["executeDropletsDestroyRetryWithAssociatedResource","executeDropletsDestroyRetryWithAssociatedResourceOutput"], () => require("./executeDropletsDestroyRetryWithAssociatedResource"));
+
 export { ExecuteDropletsWithAssociatedResourcesDangerouArgs } from "./executeDropletsWithAssociatedResourcesDangerou";
 export const executeDropletsWithAssociatedResourcesDangerou: typeof import("./executeDropletsWithAssociatedResourcesDangerou").executeDropletsWithAssociatedResourcesDangerou = null as any;
 utilities.lazyLoad(exports, ["executeDropletsWithAssociatedResourcesDangerou"], () => require("./executeDropletsWithAssociatedResourcesDangerou"));

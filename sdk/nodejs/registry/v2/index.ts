@@ -5,10 +5,6 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
-export { ExecuteRegistryGarbageCollectionArgs } from "./executeRegistryGarbageCollection";
-export const executeRegistryGarbageCollection: typeof import("./executeRegistryGarbageCollection").executeRegistryGarbageCollection = null as any;
-utilities.lazyLoad(exports, ["executeRegistryGarbageCollection"], () => require("./executeRegistryGarbageCollection"));
-
 export { ExecuteRegistryRepositoryManifestArgs } from "./executeRegistryRepositoryManifest";
 export const executeRegistryRepositoryManifest: typeof import("./executeRegistryRepositoryManifest").executeRegistryRepositoryManifest = null as any;
 utilities.lazyLoad(exports, ["executeRegistryRepositoryManifest"], () => require("./executeRegistryRepositoryManifest"));
@@ -16,6 +12,11 @@ utilities.lazyLoad(exports, ["executeRegistryRepositoryManifest"], () => require
 export { ExecuteRegistryRepositoryTagArgs } from "./executeRegistryRepositoryTag";
 export const executeRegistryRepositoryTag: typeof import("./executeRegistryRepositoryTag").executeRegistryRepositoryTag = null as any;
 utilities.lazyLoad(exports, ["executeRegistryRepositoryTag"], () => require("./executeRegistryRepositoryTag"));
+
+export { ExecuteRegistryRunGarbageCollectionArgs, ExecuteRegistryRunGarbageCollectionResult, ExecuteRegistryRunGarbageCollectionOutputArgs } from "./executeRegistryRunGarbageCollection";
+export const executeRegistryRunGarbageCollection: typeof import("./executeRegistryRunGarbageCollection").executeRegistryRunGarbageCollection = null as any;
+export const executeRegistryRunGarbageCollectionOutput: typeof import("./executeRegistryRunGarbageCollection").executeRegistryRunGarbageCollectionOutput = null as any;
+utilities.lazyLoad(exports, ["executeRegistryRunGarbageCollection","executeRegistryRunGarbageCollectionOutput"], () => require("./executeRegistryRunGarbageCollection"));
 
 export { ExecuteRegistryUpdateSubscriptionArgs, ExecuteRegistryUpdateSubscriptionResult, ExecuteRegistryUpdateSubscriptionOutputArgs } from "./executeRegistryUpdateSubscription";
 export const executeRegistryUpdateSubscription: typeof import("./executeRegistryUpdateSubscription").executeRegistryUpdateSubscription = null as any;
@@ -36,6 +37,11 @@ export { GetRegistryDockerCredentialArgs, GetRegistryDockerCredentialResult, Get
 export const getRegistryDockerCredential: typeof import("./getRegistryDockerCredential").getRegistryDockerCredential = null as any;
 export const getRegistryDockerCredentialOutput: typeof import("./getRegistryDockerCredential").getRegistryDockerCredentialOutput = null as any;
 utilities.lazyLoad(exports, ["getRegistryDockerCredential","getRegistryDockerCredentialOutput"], () => require("./getRegistryDockerCredential"));
+
+export { GetRegistryGarbageCollectionArgs, GetRegistryGarbageCollectionResult, GetRegistryGarbageCollectionOutputArgs } from "./getRegistryGarbageCollection";
+export const getRegistryGarbageCollection: typeof import("./getRegistryGarbageCollection").getRegistryGarbageCollection = null as any;
+export const getRegistryGarbageCollectionOutput: typeof import("./getRegistryGarbageCollection").getRegistryGarbageCollectionOutput = null as any;
+utilities.lazyLoad(exports, ["getRegistryGarbageCollection","getRegistryGarbageCollectionOutput"], () => require("./getRegistryGarbageCollection"));
 
 export { GetRegistryOptionArgs, GetRegistryOptionResult, GetRegistryOptionOutputArgs } from "./getRegistryOption";
 export const getRegistryOption: typeof import("./getRegistryOption").getRegistryOption = null as any;

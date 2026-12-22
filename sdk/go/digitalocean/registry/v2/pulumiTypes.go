@@ -198,6 +198,100 @@ func (o GarbageCollectionOutput) Uuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GarbageCollection) *string { return v.Uuid }).(pulumi.StringPtrOutput)
 }
 
+type GarbageCollectionPtrOutput struct{ *pulumi.OutputState }
+
+func (GarbageCollectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GarbageCollection)(nil)).Elem()
+}
+
+func (o GarbageCollectionPtrOutput) ToGarbageCollectionPtrOutput() GarbageCollectionPtrOutput {
+	return o
+}
+
+func (o GarbageCollectionPtrOutput) ToGarbageCollectionPtrOutputWithContext(ctx context.Context) GarbageCollectionPtrOutput {
+	return o
+}
+
+func (o GarbageCollectionPtrOutput) Elem() GarbageCollectionOutput {
+	return o.ApplyT(func(v *GarbageCollection) GarbageCollection {
+		if v != nil {
+			return *v
+		}
+		var ret GarbageCollection
+		return ret
+	}).(GarbageCollectionOutput)
+}
+
+// The number of blobs deleted as a result of this garbage collection.
+func (o GarbageCollectionPtrOutput) BlobsDeleted() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.BlobsDeleted
+	}).(pulumi.IntPtrOutput)
+}
+
+// The time the garbage collection was created.
+func (o GarbageCollectionPtrOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// The number of bytes freed as a result of this garbage collection.
+func (o GarbageCollectionPtrOutput) FreedBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FreedBytes
+	}).(pulumi.IntPtrOutput)
+}
+
+// The name of the container registry.
+func (o GarbageCollectionPtrOutput) RegistryName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The current status of this garbage collection.
+func (o GarbageCollectionPtrOutput) Status() GarbageCollectionStatusPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *GarbageCollectionStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(GarbageCollectionStatusPtrOutput)
+}
+
+// The time the garbage collection was last updated.
+func (o GarbageCollectionPtrOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdatedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string specifying the UUID of the garbage collection.
+func (o GarbageCollectionPtrOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GarbageCollection) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Uuid
+	}).(pulumi.StringPtrOutput)
+}
+
 type GarbageCollectionArrayOutput struct{ *pulumi.OutputState }
 
 func (GarbageCollectionArrayOutput) ElementType() reflect.Type {
@@ -425,6 +519,150 @@ func (o GetRegistryDockerCredentialQueryParamsPtrOutput) ReadWrite() pulumi.Bool
 		}
 		return v.ReadWrite
 	}).(pulumi.BoolPtrOutput)
+}
+
+type GetRegistryGarbageCollectionProperties struct {
+	GarbageCollection *GarbageCollection `pulumi:"garbageCollection"`
+}
+
+// Query params for the API request.
+type GetRegistryGarbageCollectionQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetRegistryGarbageCollectionQueryParamsInput is an input type that accepts GetRegistryGarbageCollectionQueryParamsArgs and GetRegistryGarbageCollectionQueryParamsOutput values.
+// You can construct a concrete instance of `GetRegistryGarbageCollectionQueryParamsInput` via:
+//
+//	GetRegistryGarbageCollectionQueryParamsArgs{...}
+type GetRegistryGarbageCollectionQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetRegistryGarbageCollectionQueryParamsOutput() GetRegistryGarbageCollectionQueryParamsOutput
+	ToGetRegistryGarbageCollectionQueryParamsOutputWithContext(context.Context) GetRegistryGarbageCollectionQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetRegistryGarbageCollectionQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetRegistryGarbageCollectionQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRegistryGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (i GetRegistryGarbageCollectionQueryParamsArgs) ToGetRegistryGarbageCollectionQueryParamsOutput() GetRegistryGarbageCollectionQueryParamsOutput {
+	return i.ToGetRegistryGarbageCollectionQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetRegistryGarbageCollectionQueryParamsArgs) ToGetRegistryGarbageCollectionQueryParamsOutputWithContext(ctx context.Context) GetRegistryGarbageCollectionQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRegistryGarbageCollectionQueryParamsOutput)
+}
+
+func (i GetRegistryGarbageCollectionQueryParamsArgs) ToGetRegistryGarbageCollectionQueryParamsPtrOutput() GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return i.ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetRegistryGarbageCollectionQueryParamsArgs) ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRegistryGarbageCollectionQueryParamsOutput).ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetRegistryGarbageCollectionQueryParamsPtrInput is an input type that accepts GetRegistryGarbageCollectionQueryParamsArgs, GetRegistryGarbageCollectionQueryParamsPtr and GetRegistryGarbageCollectionQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetRegistryGarbageCollectionQueryParamsPtrInput` via:
+//
+//	        GetRegistryGarbageCollectionQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetRegistryGarbageCollectionQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetRegistryGarbageCollectionQueryParamsPtrOutput() GetRegistryGarbageCollectionQueryParamsPtrOutput
+	ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(context.Context) GetRegistryGarbageCollectionQueryParamsPtrOutput
+}
+
+type getRegistryGarbageCollectionQueryParamsPtrType GetRegistryGarbageCollectionQueryParamsArgs
+
+func GetRegistryGarbageCollectionQueryParamsPtr(v *GetRegistryGarbageCollectionQueryParamsArgs) GetRegistryGarbageCollectionQueryParamsPtrInput {
+	return (*getRegistryGarbageCollectionQueryParamsPtrType)(v)
+}
+
+func (*getRegistryGarbageCollectionQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRegistryGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (i *getRegistryGarbageCollectionQueryParamsPtrType) ToGetRegistryGarbageCollectionQueryParamsPtrOutput() GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return i.ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getRegistryGarbageCollectionQueryParamsPtrType) ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRegistryGarbageCollectionQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetRegistryGarbageCollectionQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetRegistryGarbageCollectionQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRegistryGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsOutput) ToGetRegistryGarbageCollectionQueryParamsOutput() GetRegistryGarbageCollectionQueryParamsOutput {
+	return o
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsOutput) ToGetRegistryGarbageCollectionQueryParamsOutputWithContext(ctx context.Context) GetRegistryGarbageCollectionQueryParamsOutput {
+	return o
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsOutput) ToGetRegistryGarbageCollectionQueryParamsPtrOutput() GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return o.ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsOutput) ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetRegistryGarbageCollectionQueryParams) *GetRegistryGarbageCollectionQueryParams {
+		return &v
+	}).(GetRegistryGarbageCollectionQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetRegistryGarbageCollectionQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetRegistryGarbageCollectionQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetRegistryGarbageCollectionQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetRegistryGarbageCollectionQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRegistryGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsPtrOutput) ToGetRegistryGarbageCollectionQueryParamsPtrOutput() GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsPtrOutput) ToGetRegistryGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) GetRegistryGarbageCollectionQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetRegistryGarbageCollectionQueryParamsPtrOutput) Elem() GetRegistryGarbageCollectionQueryParamsOutput {
+	return o.ApplyT(func(v *GetRegistryGarbageCollectionQueryParams) GetRegistryGarbageCollectionQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetRegistryGarbageCollectionQueryParams
+		return ret
+	}).(GetRegistryGarbageCollectionQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetRegistryGarbageCollectionQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetRegistryGarbageCollectionQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 type GetRegistryOptionProperties struct {
@@ -3287,6 +3525,288 @@ func (o RegistryReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOut
 }
 
 // Query params for the API request.
+type RegistryRunGarbageCollectionCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// RegistryRunGarbageCollectionCreateQueryParamsInput is an input type that accepts RegistryRunGarbageCollectionCreateQueryParamsArgs and RegistryRunGarbageCollectionCreateQueryParamsOutput values.
+// You can construct a concrete instance of `RegistryRunGarbageCollectionCreateQueryParamsInput` via:
+//
+//	RegistryRunGarbageCollectionCreateQueryParamsArgs{...}
+type RegistryRunGarbageCollectionCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToRegistryRunGarbageCollectionCreateQueryParamsOutput() RegistryRunGarbageCollectionCreateQueryParamsOutput
+	ToRegistryRunGarbageCollectionCreateQueryParamsOutputWithContext(context.Context) RegistryRunGarbageCollectionCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type RegistryRunGarbageCollectionCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (RegistryRunGarbageCollectionCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryRunGarbageCollectionCreateQueryParams)(nil)).Elem()
+}
+
+func (i RegistryRunGarbageCollectionCreateQueryParamsArgs) ToRegistryRunGarbageCollectionCreateQueryParamsOutput() RegistryRunGarbageCollectionCreateQueryParamsOutput {
+	return i.ToRegistryRunGarbageCollectionCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i RegistryRunGarbageCollectionCreateQueryParamsArgs) ToRegistryRunGarbageCollectionCreateQueryParamsOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryRunGarbageCollectionCreateQueryParamsOutput)
+}
+
+func (i RegistryRunGarbageCollectionCreateQueryParamsArgs) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutput() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return i.ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i RegistryRunGarbageCollectionCreateQueryParamsArgs) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryRunGarbageCollectionCreateQueryParamsOutput).ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// RegistryRunGarbageCollectionCreateQueryParamsPtrInput is an input type that accepts RegistryRunGarbageCollectionCreateQueryParamsArgs, RegistryRunGarbageCollectionCreateQueryParamsPtr and RegistryRunGarbageCollectionCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `RegistryRunGarbageCollectionCreateQueryParamsPtrInput` via:
+//
+//	        RegistryRunGarbageCollectionCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RegistryRunGarbageCollectionCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutput() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput
+	ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(context.Context) RegistryRunGarbageCollectionCreateQueryParamsPtrOutput
+}
+
+type registryRunGarbageCollectionCreateQueryParamsPtrType RegistryRunGarbageCollectionCreateQueryParamsArgs
+
+func RegistryRunGarbageCollectionCreateQueryParamsPtr(v *RegistryRunGarbageCollectionCreateQueryParamsArgs) RegistryRunGarbageCollectionCreateQueryParamsPtrInput {
+	return (*registryRunGarbageCollectionCreateQueryParamsPtrType)(v)
+}
+
+func (*registryRunGarbageCollectionCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryRunGarbageCollectionCreateQueryParams)(nil)).Elem()
+}
+
+func (i *registryRunGarbageCollectionCreateQueryParamsPtrType) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutput() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return i.ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *registryRunGarbageCollectionCreateQueryParamsPtrType) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryRunGarbageCollectionCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type RegistryRunGarbageCollectionCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (RegistryRunGarbageCollectionCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryRunGarbageCollectionCreateQueryParams)(nil)).Elem()
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsOutput) ToRegistryRunGarbageCollectionCreateQueryParamsOutput() RegistryRunGarbageCollectionCreateQueryParamsOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsOutput) ToRegistryRunGarbageCollectionCreateQueryParamsOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionCreateQueryParamsOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsOutput) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutput() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return o.ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsOutput) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RegistryRunGarbageCollectionCreateQueryParams) *RegistryRunGarbageCollectionCreateQueryParams {
+		return &v
+	}).(RegistryRunGarbageCollectionCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o RegistryRunGarbageCollectionCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v RegistryRunGarbageCollectionCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type RegistryRunGarbageCollectionCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (RegistryRunGarbageCollectionCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryRunGarbageCollectionCreateQueryParams)(nil)).Elem()
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsPtrOutput) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutput() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsPtrOutput) ToRegistryRunGarbageCollectionCreateQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionCreateQueryParamsPtrOutput) Elem() RegistryRunGarbageCollectionCreateQueryParamsOutput {
+	return o.ApplyT(func(v *RegistryRunGarbageCollectionCreateQueryParams) RegistryRunGarbageCollectionCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret RegistryRunGarbageCollectionCreateQueryParams
+		return ret
+	}).(RegistryRunGarbageCollectionCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o RegistryRunGarbageCollectionCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *RegistryRunGarbageCollectionCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type RegistryRunGarbageCollectionQueryParams struct {
+	// Query params for the create operation.
+	Create *RegistryRunGarbageCollectionCreateQueryParams `pulumi:"create"`
+}
+
+// RegistryRunGarbageCollectionQueryParamsInput is an input type that accepts RegistryRunGarbageCollectionQueryParamsArgs and RegistryRunGarbageCollectionQueryParamsOutput values.
+// You can construct a concrete instance of `RegistryRunGarbageCollectionQueryParamsInput` via:
+//
+//	RegistryRunGarbageCollectionQueryParamsArgs{...}
+type RegistryRunGarbageCollectionQueryParamsInput interface {
+	pulumi.Input
+
+	ToRegistryRunGarbageCollectionQueryParamsOutput() RegistryRunGarbageCollectionQueryParamsOutput
+	ToRegistryRunGarbageCollectionQueryParamsOutputWithContext(context.Context) RegistryRunGarbageCollectionQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type RegistryRunGarbageCollectionQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create RegistryRunGarbageCollectionCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (RegistryRunGarbageCollectionQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryRunGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (i RegistryRunGarbageCollectionQueryParamsArgs) ToRegistryRunGarbageCollectionQueryParamsOutput() RegistryRunGarbageCollectionQueryParamsOutput {
+	return i.ToRegistryRunGarbageCollectionQueryParamsOutputWithContext(context.Background())
+}
+
+func (i RegistryRunGarbageCollectionQueryParamsArgs) ToRegistryRunGarbageCollectionQueryParamsOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryRunGarbageCollectionQueryParamsOutput)
+}
+
+func (i RegistryRunGarbageCollectionQueryParamsArgs) ToRegistryRunGarbageCollectionQueryParamsPtrOutput() RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return i.ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i RegistryRunGarbageCollectionQueryParamsArgs) ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryRunGarbageCollectionQueryParamsOutput).ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(ctx)
+}
+
+// RegistryRunGarbageCollectionQueryParamsPtrInput is an input type that accepts RegistryRunGarbageCollectionQueryParamsArgs, RegistryRunGarbageCollectionQueryParamsPtr and RegistryRunGarbageCollectionQueryParamsPtrOutput values.
+// You can construct a concrete instance of `RegistryRunGarbageCollectionQueryParamsPtrInput` via:
+//
+//	        RegistryRunGarbageCollectionQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RegistryRunGarbageCollectionQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToRegistryRunGarbageCollectionQueryParamsPtrOutput() RegistryRunGarbageCollectionQueryParamsPtrOutput
+	ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(context.Context) RegistryRunGarbageCollectionQueryParamsPtrOutput
+}
+
+type registryRunGarbageCollectionQueryParamsPtrType RegistryRunGarbageCollectionQueryParamsArgs
+
+func RegistryRunGarbageCollectionQueryParamsPtr(v *RegistryRunGarbageCollectionQueryParamsArgs) RegistryRunGarbageCollectionQueryParamsPtrInput {
+	return (*registryRunGarbageCollectionQueryParamsPtrType)(v)
+}
+
+func (*registryRunGarbageCollectionQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryRunGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (i *registryRunGarbageCollectionQueryParamsPtrType) ToRegistryRunGarbageCollectionQueryParamsPtrOutput() RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return i.ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *registryRunGarbageCollectionQueryParamsPtrType) ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RegistryRunGarbageCollectionQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type RegistryRunGarbageCollectionQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (RegistryRunGarbageCollectionQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryRunGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsOutput) ToRegistryRunGarbageCollectionQueryParamsOutput() RegistryRunGarbageCollectionQueryParamsOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsOutput) ToRegistryRunGarbageCollectionQueryParamsOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionQueryParamsOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsOutput) ToRegistryRunGarbageCollectionQueryParamsPtrOutput() RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return o.ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsOutput) ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RegistryRunGarbageCollectionQueryParams) *RegistryRunGarbageCollectionQueryParams {
+		return &v
+	}).(RegistryRunGarbageCollectionQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o RegistryRunGarbageCollectionQueryParamsOutput) Create() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v RegistryRunGarbageCollectionQueryParams) *RegistryRunGarbageCollectionCreateQueryParams {
+		return v.Create
+	}).(RegistryRunGarbageCollectionCreateQueryParamsPtrOutput)
+}
+
+type RegistryRunGarbageCollectionQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (RegistryRunGarbageCollectionQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryRunGarbageCollectionQueryParams)(nil)).Elem()
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsPtrOutput) ToRegistryRunGarbageCollectionQueryParamsPtrOutput() RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsPtrOutput) ToRegistryRunGarbageCollectionQueryParamsPtrOutputWithContext(ctx context.Context) RegistryRunGarbageCollectionQueryParamsPtrOutput {
+	return o
+}
+
+func (o RegistryRunGarbageCollectionQueryParamsPtrOutput) Elem() RegistryRunGarbageCollectionQueryParamsOutput {
+	return o.ApplyT(func(v *RegistryRunGarbageCollectionQueryParams) RegistryRunGarbageCollectionQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret RegistryRunGarbageCollectionQueryParams
+		return ret
+	}).(RegistryRunGarbageCollectionQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o RegistryRunGarbageCollectionQueryParamsPtrOutput) Create() RegistryRunGarbageCollectionCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *RegistryRunGarbageCollectionQueryParams) *RegistryRunGarbageCollectionCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(RegistryRunGarbageCollectionCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
 type RegistryUpdateSubscriptionCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -4678,6 +5198,8 @@ func (o SubscriptionTierBasePtrOutput) StorageOveragePriceInCents() pulumi.IntPt
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryDockerCredentialQueryParamsInput)(nil)).Elem(), GetRegistryDockerCredentialQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryDockerCredentialQueryParamsPtrInput)(nil)).Elem(), GetRegistryDockerCredentialQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryGarbageCollectionQueryParamsInput)(nil)).Elem(), GetRegistryGarbageCollectionQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryGarbageCollectionQueryParamsPtrInput)(nil)).Elem(), GetRegistryGarbageCollectionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryOptionQueryParamsInput)(nil)).Elem(), GetRegistryOptionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryOptionQueryParamsPtrInput)(nil)).Elem(), GetRegistryOptionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegistryQueryParamsInput)(nil)).Elem(), GetRegistryQueryParamsArgs{})
@@ -4704,6 +5226,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryQueryParamsPtrInput)(nil)).Elem(), RegistryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryReadQueryParamsInput)(nil)).Elem(), RegistryReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryReadQueryParamsPtrInput)(nil)).Elem(), RegistryReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryRunGarbageCollectionCreateQueryParamsInput)(nil)).Elem(), RegistryRunGarbageCollectionCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryRunGarbageCollectionCreateQueryParamsPtrInput)(nil)).Elem(), RegistryRunGarbageCollectionCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryRunGarbageCollectionQueryParamsInput)(nil)).Elem(), RegistryRunGarbageCollectionQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RegistryRunGarbageCollectionQueryParamsPtrInput)(nil)).Elem(), RegistryRunGarbageCollectionQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryUpdateSubscriptionCreateQueryParamsInput)(nil)).Elem(), RegistryUpdateSubscriptionCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryUpdateSubscriptionCreateQueryParamsPtrInput)(nil)).Elem(), RegistryUpdateSubscriptionCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RegistryUpdateSubscriptionQueryParamsInput)(nil)).Elem(), RegistryUpdateSubscriptionQueryParamsArgs{})
@@ -4717,9 +5243,12 @@ func init() {
 	pulumi.RegisterOutputType(DockerCredentialsAuthsPropertiesRegistryDigitaloceanComPropertiesOutput{})
 	pulumi.RegisterOutputType(DockerCredentialsAuthsPropertiesRegistryDigitaloceanComPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GarbageCollectionOutput{})
+	pulumi.RegisterOutputType(GarbageCollectionPtrOutput{})
 	pulumi.RegisterOutputType(GarbageCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetRegistryDockerCredentialQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetRegistryDockerCredentialQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetRegistryGarbageCollectionQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetRegistryGarbageCollectionQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetRegistryOptionPropertiesOptionsPropertiesOutput{})
 	pulumi.RegisterOutputType(GetRegistryOptionPropertiesOptionsPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GetRegistryOptionPropertiesOptionsPropertiesSubscriptionTiersItemOutput{})
@@ -4759,6 +5288,10 @@ func init() {
 	pulumi.RegisterOutputType(RegistryQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(RegistryReadQueryParamsOutput{})
 	pulumi.RegisterOutputType(RegistryReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(RegistryRunGarbageCollectionCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(RegistryRunGarbageCollectionCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(RegistryRunGarbageCollectionQueryParamsOutput{})
+	pulumi.RegisterOutputType(RegistryRunGarbageCollectionQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(RegistryUpdateSubscriptionCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(RegistryUpdateSubscriptionCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(RegistryUpdateSubscriptionQueryParamsOutput{})

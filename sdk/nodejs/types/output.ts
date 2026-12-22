@@ -6880,6 +6880,26 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface AppsCancelDeploymentCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsCancelDeploymentQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.apps.v2.AppsCancelDeploymentCreateQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AppsCancelEventCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -6919,6 +6939,26 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: outputs.apps.v2.AppsCancelJobInvocationCreateQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsCommitRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsCommitRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.apps.v2.AppsCommitRollbackCreateQueryParams;
         }
 
         export interface AppsCorsPolicy {
@@ -7292,6 +7332,26 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: outputs.apps.v2.AppsRestartCreateQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface AppsRevertRollbackCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppsRevertRollbackQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.apps.v2.AppsRevertRollbackCreateQueryParams;
         }
 
         /**
@@ -10393,6 +10453,40 @@ export namespace databases {
         /**
          * Query params for the API request.
          */
+        export interface DatabasesInstallCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DatabasesInstallPutQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DatabasesInstallQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.databases.v2.DatabasesInstallCreateQueryParams;
+            /**
+             * Query params for the put operation.
+             */
+            put?: outputs.databases.v2.DatabasesInstallPutQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface DatabasesKafkaSchemaConfigCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -10772,6 +10866,40 @@ export namespace databases {
              * Query params for the put operation.
              */
             put?: outputs.databases.v2.DatabasesOnlineMigrationPutQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DatabasesPromoteReplicaCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DatabasesPromoteReplicaPutQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DatabasesPromoteReplicaQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.databases.v2.DatabasesPromoteReplicaCreateQueryParams;
+            /**
+             * Query params for the put operation.
+             */
+            put?: outputs.databases.v2.DatabasesPromoteReplicaPutQueryParams;
         }
 
         /**
@@ -14300,6 +14428,26 @@ export namespace droplets {
              * Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether an image is a user-generated Droplet snapshot or automatically created Droplet backup.
              */
             type: enums.droplets.v2.DropletSnapshotPropertiesType;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface DropletsDestroyRetryWithAssociatedResourceCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface DropletsDestroyRetryWithAssociatedResourceQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.droplets.v2.DropletsDestroyRetryWithAssociatedResourceCreateQueryParams;
         }
 
         export interface DropletsDropletNextBackupWindow {
@@ -22530,6 +22678,74 @@ export namespace gen_ai {
         /**
          * Query params for the API request.
          */
+        export interface GenaiRegenerateAgentApiKeyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateAgentApiKeyPutQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiRegenerateAgentApiKeyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.gen_ai.v2.GenaiRegenerateAgentApiKeyCreateQueryParams;
+            /**
+             * Query params for the put operation.
+             */
+            put?: outputs.gen_ai.v2.GenaiRegenerateAgentApiKeyPutQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateModelApiKeyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GenaiRegenerateModelApiKeyPutQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface GenaiRegenerateModelApiKeyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.gen_ai.v2.GenaiRegenerateModelApiKeyCreateQueryParams;
+            /**
+             * Query params for the put operation.
+             */
+            put?: outputs.gen_ai.v2.GenaiRegenerateModelApiKeyPutQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface GenaiRollbackToAgentVersionCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -30403,6 +30619,26 @@ export namespace registry {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface RegistryRunGarbageCollectionCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface RegistryRunGarbageCollectionQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.registry.v2.RegistryRunGarbageCollectionCreateQueryParams;
         }
 
         /**

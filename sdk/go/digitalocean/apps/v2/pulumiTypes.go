@@ -12141,6 +12141,286 @@ func (o AppsBitbucketSourceSpecPtrOutput) Repo() pulumi.StringPtrOutput {
 }
 
 // Query params for the API request.
+type AppsCancelDeploymentCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AppsCancelDeploymentCreateQueryParamsInput is an input type that accepts AppsCancelDeploymentCreateQueryParamsArgs and AppsCancelDeploymentCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCancelDeploymentCreateQueryParamsInput` via:
+//
+//	AppsCancelDeploymentCreateQueryParamsArgs{...}
+type AppsCancelDeploymentCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCancelDeploymentCreateQueryParamsOutput() AppsCancelDeploymentCreateQueryParamsOutput
+	ToAppsCancelDeploymentCreateQueryParamsOutputWithContext(context.Context) AppsCancelDeploymentCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppsCancelDeploymentCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AppsCancelDeploymentCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelDeploymentCreateQueryParams)(nil)).Elem()
+}
+
+func (i AppsCancelDeploymentCreateQueryParamsArgs) ToAppsCancelDeploymentCreateQueryParamsOutput() AppsCancelDeploymentCreateQueryParamsOutput {
+	return i.ToAppsCancelDeploymentCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCancelDeploymentCreateQueryParamsArgs) ToAppsCancelDeploymentCreateQueryParamsOutputWithContext(ctx context.Context) AppsCancelDeploymentCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelDeploymentCreateQueryParamsOutput)
+}
+
+func (i AppsCancelDeploymentCreateQueryParamsArgs) ToAppsCancelDeploymentCreateQueryParamsPtrOutput() AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return i.ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCancelDeploymentCreateQueryParamsArgs) ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelDeploymentCreateQueryParamsOutput).ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCancelDeploymentCreateQueryParamsPtrInput is an input type that accepts AppsCancelDeploymentCreateQueryParamsArgs, AppsCancelDeploymentCreateQueryParamsPtr and AppsCancelDeploymentCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCancelDeploymentCreateQueryParamsPtrInput` via:
+//
+//	        AppsCancelDeploymentCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCancelDeploymentCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCancelDeploymentCreateQueryParamsPtrOutput() AppsCancelDeploymentCreateQueryParamsPtrOutput
+	ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(context.Context) AppsCancelDeploymentCreateQueryParamsPtrOutput
+}
+
+type appsCancelDeploymentCreateQueryParamsPtrType AppsCancelDeploymentCreateQueryParamsArgs
+
+func AppsCancelDeploymentCreateQueryParamsPtr(v *AppsCancelDeploymentCreateQueryParamsArgs) AppsCancelDeploymentCreateQueryParamsPtrInput {
+	return (*appsCancelDeploymentCreateQueryParamsPtrType)(v)
+}
+
+func (*appsCancelDeploymentCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelDeploymentCreateQueryParams)(nil)).Elem()
+}
+
+func (i *appsCancelDeploymentCreateQueryParamsPtrType) ToAppsCancelDeploymentCreateQueryParamsPtrOutput() AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return i.ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCancelDeploymentCreateQueryParamsPtrType) ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelDeploymentCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCancelDeploymentCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelDeploymentCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelDeploymentCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsOutput) ToAppsCancelDeploymentCreateQueryParamsOutput() AppsCancelDeploymentCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsOutput) ToAppsCancelDeploymentCreateQueryParamsOutputWithContext(ctx context.Context) AppsCancelDeploymentCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsOutput) ToAppsCancelDeploymentCreateQueryParamsPtrOutput() AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return o.ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsOutput) ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCancelDeploymentCreateQueryParams) *AppsCancelDeploymentCreateQueryParams {
+		return &v
+	}).(AppsCancelDeploymentCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCancelDeploymentCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppsCancelDeploymentCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AppsCancelDeploymentCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelDeploymentCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelDeploymentCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsPtrOutput) ToAppsCancelDeploymentCreateQueryParamsPtrOutput() AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsPtrOutput) ToAppsCancelDeploymentCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentCreateQueryParamsPtrOutput) Elem() AppsCancelDeploymentCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCancelDeploymentCreateQueryParams) AppsCancelDeploymentCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCancelDeploymentCreateQueryParams
+		return ret
+	}).(AppsCancelDeploymentCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCancelDeploymentCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppsCancelDeploymentCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelDeploymentQueryParams struct {
+	// Query params for the create operation.
+	Create *AppsCancelDeploymentCreateQueryParams `pulumi:"create"`
+}
+
+// AppsCancelDeploymentQueryParamsInput is an input type that accepts AppsCancelDeploymentQueryParamsArgs and AppsCancelDeploymentQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCancelDeploymentQueryParamsInput` via:
+//
+//	AppsCancelDeploymentQueryParamsArgs{...}
+type AppsCancelDeploymentQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCancelDeploymentQueryParamsOutput() AppsCancelDeploymentQueryParamsOutput
+	ToAppsCancelDeploymentQueryParamsOutputWithContext(context.Context) AppsCancelDeploymentQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelDeploymentQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AppsCancelDeploymentCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (AppsCancelDeploymentQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelDeploymentQueryParams)(nil)).Elem()
+}
+
+func (i AppsCancelDeploymentQueryParamsArgs) ToAppsCancelDeploymentQueryParamsOutput() AppsCancelDeploymentQueryParamsOutput {
+	return i.ToAppsCancelDeploymentQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCancelDeploymentQueryParamsArgs) ToAppsCancelDeploymentQueryParamsOutputWithContext(ctx context.Context) AppsCancelDeploymentQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelDeploymentQueryParamsOutput)
+}
+
+func (i AppsCancelDeploymentQueryParamsArgs) ToAppsCancelDeploymentQueryParamsPtrOutput() AppsCancelDeploymentQueryParamsPtrOutput {
+	return i.ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCancelDeploymentQueryParamsArgs) ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelDeploymentQueryParamsOutput).ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCancelDeploymentQueryParamsPtrInput is an input type that accepts AppsCancelDeploymentQueryParamsArgs, AppsCancelDeploymentQueryParamsPtr and AppsCancelDeploymentQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCancelDeploymentQueryParamsPtrInput` via:
+//
+//	        AppsCancelDeploymentQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCancelDeploymentQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCancelDeploymentQueryParamsPtrOutput() AppsCancelDeploymentQueryParamsPtrOutput
+	ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(context.Context) AppsCancelDeploymentQueryParamsPtrOutput
+}
+
+type appsCancelDeploymentQueryParamsPtrType AppsCancelDeploymentQueryParamsArgs
+
+func AppsCancelDeploymentQueryParamsPtr(v *AppsCancelDeploymentQueryParamsArgs) AppsCancelDeploymentQueryParamsPtrInput {
+	return (*appsCancelDeploymentQueryParamsPtrType)(v)
+}
+
+func (*appsCancelDeploymentQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelDeploymentQueryParams)(nil)).Elem()
+}
+
+func (i *appsCancelDeploymentQueryParamsPtrType) ToAppsCancelDeploymentQueryParamsPtrOutput() AppsCancelDeploymentQueryParamsPtrOutput {
+	return i.ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCancelDeploymentQueryParamsPtrType) ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCancelDeploymentQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCancelDeploymentQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelDeploymentQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCancelDeploymentQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelDeploymentQueryParamsOutput) ToAppsCancelDeploymentQueryParamsOutput() AppsCancelDeploymentQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentQueryParamsOutput) ToAppsCancelDeploymentQueryParamsOutputWithContext(ctx context.Context) AppsCancelDeploymentQueryParamsOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentQueryParamsOutput) ToAppsCancelDeploymentQueryParamsPtrOutput() AppsCancelDeploymentQueryParamsPtrOutput {
+	return o.ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCancelDeploymentQueryParamsOutput) ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCancelDeploymentQueryParams) *AppsCancelDeploymentQueryParams {
+		return &v
+	}).(AppsCancelDeploymentQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCancelDeploymentQueryParamsOutput) Create() AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppsCancelDeploymentQueryParams) *AppsCancelDeploymentCreateQueryParams { return v.Create }).(AppsCancelDeploymentCreateQueryParamsPtrOutput)
+}
+
+type AppsCancelDeploymentQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCancelDeploymentQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCancelDeploymentQueryParams)(nil)).Elem()
+}
+
+func (o AppsCancelDeploymentQueryParamsPtrOutput) ToAppsCancelDeploymentQueryParamsPtrOutput() AppsCancelDeploymentQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentQueryParamsPtrOutput) ToAppsCancelDeploymentQueryParamsPtrOutputWithContext(ctx context.Context) AppsCancelDeploymentQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCancelDeploymentQueryParamsPtrOutput) Elem() AppsCancelDeploymentQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCancelDeploymentQueryParams) AppsCancelDeploymentQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCancelDeploymentQueryParams
+		return ret
+	}).(AppsCancelDeploymentQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCancelDeploymentQueryParamsPtrOutput) Create() AppsCancelDeploymentCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppsCancelDeploymentQueryParams) *AppsCancelDeploymentCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AppsCancelDeploymentCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
 type AppsCancelEventCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -12717,6 +12997,286 @@ func (o AppsCancelJobInvocationQueryParamsPtrOutput) Create() AppsCancelJobInvoc
 		}
 		return v.Create
 	}).(AppsCancelJobInvocationCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCommitRollbackCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AppsCommitRollbackCreateQueryParamsInput is an input type that accepts AppsCommitRollbackCreateQueryParamsArgs and AppsCommitRollbackCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCommitRollbackCreateQueryParamsInput` via:
+//
+//	AppsCommitRollbackCreateQueryParamsArgs{...}
+type AppsCommitRollbackCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCommitRollbackCreateQueryParamsOutput() AppsCommitRollbackCreateQueryParamsOutput
+	ToAppsCommitRollbackCreateQueryParamsOutputWithContext(context.Context) AppsCommitRollbackCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppsCommitRollbackCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AppsCommitRollbackCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCommitRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (i AppsCommitRollbackCreateQueryParamsArgs) ToAppsCommitRollbackCreateQueryParamsOutput() AppsCommitRollbackCreateQueryParamsOutput {
+	return i.ToAppsCommitRollbackCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCommitRollbackCreateQueryParamsArgs) ToAppsCommitRollbackCreateQueryParamsOutputWithContext(ctx context.Context) AppsCommitRollbackCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCommitRollbackCreateQueryParamsOutput)
+}
+
+func (i AppsCommitRollbackCreateQueryParamsArgs) ToAppsCommitRollbackCreateQueryParamsPtrOutput() AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return i.ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCommitRollbackCreateQueryParamsArgs) ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCommitRollbackCreateQueryParamsOutput).ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCommitRollbackCreateQueryParamsPtrInput is an input type that accepts AppsCommitRollbackCreateQueryParamsArgs, AppsCommitRollbackCreateQueryParamsPtr and AppsCommitRollbackCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCommitRollbackCreateQueryParamsPtrInput` via:
+//
+//	        AppsCommitRollbackCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCommitRollbackCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCommitRollbackCreateQueryParamsPtrOutput() AppsCommitRollbackCreateQueryParamsPtrOutput
+	ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(context.Context) AppsCommitRollbackCreateQueryParamsPtrOutput
+}
+
+type appsCommitRollbackCreateQueryParamsPtrType AppsCommitRollbackCreateQueryParamsArgs
+
+func AppsCommitRollbackCreateQueryParamsPtr(v *AppsCommitRollbackCreateQueryParamsArgs) AppsCommitRollbackCreateQueryParamsPtrInput {
+	return (*appsCommitRollbackCreateQueryParamsPtrType)(v)
+}
+
+func (*appsCommitRollbackCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCommitRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (i *appsCommitRollbackCreateQueryParamsPtrType) ToAppsCommitRollbackCreateQueryParamsPtrOutput() AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return i.ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCommitRollbackCreateQueryParamsPtrType) ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCommitRollbackCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsCommitRollbackCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCommitRollbackCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCommitRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCommitRollbackCreateQueryParamsOutput) ToAppsCommitRollbackCreateQueryParamsOutput() AppsCommitRollbackCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCommitRollbackCreateQueryParamsOutput) ToAppsCommitRollbackCreateQueryParamsOutputWithContext(ctx context.Context) AppsCommitRollbackCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsCommitRollbackCreateQueryParamsOutput) ToAppsCommitRollbackCreateQueryParamsPtrOutput() AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return o.ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCommitRollbackCreateQueryParamsOutput) ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCommitRollbackCreateQueryParams) *AppsCommitRollbackCreateQueryParams {
+		return &v
+	}).(AppsCommitRollbackCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCommitRollbackCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppsCommitRollbackCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AppsCommitRollbackCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCommitRollbackCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCommitRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsCommitRollbackCreateQueryParamsPtrOutput) ToAppsCommitRollbackCreateQueryParamsPtrOutput() AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCommitRollbackCreateQueryParamsPtrOutput) ToAppsCommitRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCommitRollbackCreateQueryParamsPtrOutput) Elem() AppsCommitRollbackCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCommitRollbackCreateQueryParams) AppsCommitRollbackCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCommitRollbackCreateQueryParams
+		return ret
+	}).(AppsCommitRollbackCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsCommitRollbackCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppsCommitRollbackCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCommitRollbackQueryParams struct {
+	// Query params for the create operation.
+	Create *AppsCommitRollbackCreateQueryParams `pulumi:"create"`
+}
+
+// AppsCommitRollbackQueryParamsInput is an input type that accepts AppsCommitRollbackQueryParamsArgs and AppsCommitRollbackQueryParamsOutput values.
+// You can construct a concrete instance of `AppsCommitRollbackQueryParamsInput` via:
+//
+//	AppsCommitRollbackQueryParamsArgs{...}
+type AppsCommitRollbackQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsCommitRollbackQueryParamsOutput() AppsCommitRollbackQueryParamsOutput
+	ToAppsCommitRollbackQueryParamsOutputWithContext(context.Context) AppsCommitRollbackQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AppsCommitRollbackQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AppsCommitRollbackCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (AppsCommitRollbackQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCommitRollbackQueryParams)(nil)).Elem()
+}
+
+func (i AppsCommitRollbackQueryParamsArgs) ToAppsCommitRollbackQueryParamsOutput() AppsCommitRollbackQueryParamsOutput {
+	return i.ToAppsCommitRollbackQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsCommitRollbackQueryParamsArgs) ToAppsCommitRollbackQueryParamsOutputWithContext(ctx context.Context) AppsCommitRollbackQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCommitRollbackQueryParamsOutput)
+}
+
+func (i AppsCommitRollbackQueryParamsArgs) ToAppsCommitRollbackQueryParamsPtrOutput() AppsCommitRollbackQueryParamsPtrOutput {
+	return i.ToAppsCommitRollbackQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsCommitRollbackQueryParamsArgs) ToAppsCommitRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCommitRollbackQueryParamsOutput).ToAppsCommitRollbackQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsCommitRollbackQueryParamsPtrInput is an input type that accepts AppsCommitRollbackQueryParamsArgs, AppsCommitRollbackQueryParamsPtr and AppsCommitRollbackQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsCommitRollbackQueryParamsPtrInput` via:
+//
+//	        AppsCommitRollbackQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsCommitRollbackQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsCommitRollbackQueryParamsPtrOutput() AppsCommitRollbackQueryParamsPtrOutput
+	ToAppsCommitRollbackQueryParamsPtrOutputWithContext(context.Context) AppsCommitRollbackQueryParamsPtrOutput
+}
+
+type appsCommitRollbackQueryParamsPtrType AppsCommitRollbackQueryParamsArgs
+
+func AppsCommitRollbackQueryParamsPtr(v *AppsCommitRollbackQueryParamsArgs) AppsCommitRollbackQueryParamsPtrInput {
+	return (*appsCommitRollbackQueryParamsPtrType)(v)
+}
+
+func (*appsCommitRollbackQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCommitRollbackQueryParams)(nil)).Elem()
+}
+
+func (i *appsCommitRollbackQueryParamsPtrType) ToAppsCommitRollbackQueryParamsPtrOutput() AppsCommitRollbackQueryParamsPtrOutput {
+	return i.ToAppsCommitRollbackQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsCommitRollbackQueryParamsPtrType) ToAppsCommitRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsCommitRollbackQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsCommitRollbackQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsCommitRollbackQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsCommitRollbackQueryParams)(nil)).Elem()
+}
+
+func (o AppsCommitRollbackQueryParamsOutput) ToAppsCommitRollbackQueryParamsOutput() AppsCommitRollbackQueryParamsOutput {
+	return o
+}
+
+func (o AppsCommitRollbackQueryParamsOutput) ToAppsCommitRollbackQueryParamsOutputWithContext(ctx context.Context) AppsCommitRollbackQueryParamsOutput {
+	return o
+}
+
+func (o AppsCommitRollbackQueryParamsOutput) ToAppsCommitRollbackQueryParamsPtrOutput() AppsCommitRollbackQueryParamsPtrOutput {
+	return o.ToAppsCommitRollbackQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsCommitRollbackQueryParamsOutput) ToAppsCommitRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsCommitRollbackQueryParams) *AppsCommitRollbackQueryParams {
+		return &v
+	}).(AppsCommitRollbackQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCommitRollbackQueryParamsOutput) Create() AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppsCommitRollbackQueryParams) *AppsCommitRollbackCreateQueryParams { return v.Create }).(AppsCommitRollbackCreateQueryParamsPtrOutput)
+}
+
+type AppsCommitRollbackQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsCommitRollbackQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsCommitRollbackQueryParams)(nil)).Elem()
+}
+
+func (o AppsCommitRollbackQueryParamsPtrOutput) ToAppsCommitRollbackQueryParamsPtrOutput() AppsCommitRollbackQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCommitRollbackQueryParamsPtrOutput) ToAppsCommitRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsCommitRollbackQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsCommitRollbackQueryParamsPtrOutput) Elem() AppsCommitRollbackQueryParamsOutput {
+	return o.ApplyT(func(v *AppsCommitRollbackQueryParams) AppsCommitRollbackQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsCommitRollbackQueryParams
+		return ret
+	}).(AppsCommitRollbackQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AppsCommitRollbackQueryParamsPtrOutput) Create() AppsCommitRollbackCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppsCommitRollbackQueryParams) *AppsCommitRollbackCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AppsCommitRollbackCreateQueryParamsPtrOutput)
 }
 
 type AppsCorsPolicy struct {
@@ -16438,6 +16998,286 @@ func (o AppsRestartQueryParamsPtrOutput) Create() AppsRestartCreateQueryParamsPt
 		}
 		return v.Create
 	}).(AppsRestartCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsRevertRollbackCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// AppsRevertRollbackCreateQueryParamsInput is an input type that accepts AppsRevertRollbackCreateQueryParamsArgs and AppsRevertRollbackCreateQueryParamsOutput values.
+// You can construct a concrete instance of `AppsRevertRollbackCreateQueryParamsInput` via:
+//
+//	AppsRevertRollbackCreateQueryParamsArgs{...}
+type AppsRevertRollbackCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsRevertRollbackCreateQueryParamsOutput() AppsRevertRollbackCreateQueryParamsOutput
+	ToAppsRevertRollbackCreateQueryParamsOutputWithContext(context.Context) AppsRevertRollbackCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type AppsRevertRollbackCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (AppsRevertRollbackCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRevertRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (i AppsRevertRollbackCreateQueryParamsArgs) ToAppsRevertRollbackCreateQueryParamsOutput() AppsRevertRollbackCreateQueryParamsOutput {
+	return i.ToAppsRevertRollbackCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsRevertRollbackCreateQueryParamsArgs) ToAppsRevertRollbackCreateQueryParamsOutputWithContext(ctx context.Context) AppsRevertRollbackCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRevertRollbackCreateQueryParamsOutput)
+}
+
+func (i AppsRevertRollbackCreateQueryParamsArgs) ToAppsRevertRollbackCreateQueryParamsPtrOutput() AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return i.ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsRevertRollbackCreateQueryParamsArgs) ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRevertRollbackCreateQueryParamsOutput).ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsRevertRollbackCreateQueryParamsPtrInput is an input type that accepts AppsRevertRollbackCreateQueryParamsArgs, AppsRevertRollbackCreateQueryParamsPtr and AppsRevertRollbackCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsRevertRollbackCreateQueryParamsPtrInput` via:
+//
+//	        AppsRevertRollbackCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsRevertRollbackCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsRevertRollbackCreateQueryParamsPtrOutput() AppsRevertRollbackCreateQueryParamsPtrOutput
+	ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(context.Context) AppsRevertRollbackCreateQueryParamsPtrOutput
+}
+
+type appsRevertRollbackCreateQueryParamsPtrType AppsRevertRollbackCreateQueryParamsArgs
+
+func AppsRevertRollbackCreateQueryParamsPtr(v *AppsRevertRollbackCreateQueryParamsArgs) AppsRevertRollbackCreateQueryParamsPtrInput {
+	return (*appsRevertRollbackCreateQueryParamsPtrType)(v)
+}
+
+func (*appsRevertRollbackCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRevertRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (i *appsRevertRollbackCreateQueryParamsPtrType) ToAppsRevertRollbackCreateQueryParamsPtrOutput() AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return i.ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsRevertRollbackCreateQueryParamsPtrType) ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRevertRollbackCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type AppsRevertRollbackCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsRevertRollbackCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRevertRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsRevertRollbackCreateQueryParamsOutput) ToAppsRevertRollbackCreateQueryParamsOutput() AppsRevertRollbackCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsRevertRollbackCreateQueryParamsOutput) ToAppsRevertRollbackCreateQueryParamsOutputWithContext(ctx context.Context) AppsRevertRollbackCreateQueryParamsOutput {
+	return o
+}
+
+func (o AppsRevertRollbackCreateQueryParamsOutput) ToAppsRevertRollbackCreateQueryParamsPtrOutput() AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return o.ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsRevertRollbackCreateQueryParamsOutput) ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsRevertRollbackCreateQueryParams) *AppsRevertRollbackCreateQueryParams {
+		return &v
+	}).(AppsRevertRollbackCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsRevertRollbackCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AppsRevertRollbackCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type AppsRevertRollbackCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsRevertRollbackCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRevertRollbackCreateQueryParams)(nil)).Elem()
+}
+
+func (o AppsRevertRollbackCreateQueryParamsPtrOutput) ToAppsRevertRollbackCreateQueryParamsPtrOutput() AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRevertRollbackCreateQueryParamsPtrOutput) ToAppsRevertRollbackCreateQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRevertRollbackCreateQueryParamsPtrOutput) Elem() AppsRevertRollbackCreateQueryParamsOutput {
+	return o.ApplyT(func(v *AppsRevertRollbackCreateQueryParams) AppsRevertRollbackCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsRevertRollbackCreateQueryParams
+		return ret
+	}).(AppsRevertRollbackCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o AppsRevertRollbackCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *AppsRevertRollbackCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsRevertRollbackQueryParams struct {
+	// Query params for the create operation.
+	Create *AppsRevertRollbackCreateQueryParams `pulumi:"create"`
+}
+
+// AppsRevertRollbackQueryParamsInput is an input type that accepts AppsRevertRollbackQueryParamsArgs and AppsRevertRollbackQueryParamsOutput values.
+// You can construct a concrete instance of `AppsRevertRollbackQueryParamsInput` via:
+//
+//	AppsRevertRollbackQueryParamsArgs{...}
+type AppsRevertRollbackQueryParamsInput interface {
+	pulumi.Input
+
+	ToAppsRevertRollbackQueryParamsOutput() AppsRevertRollbackQueryParamsOutput
+	ToAppsRevertRollbackQueryParamsOutputWithContext(context.Context) AppsRevertRollbackQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type AppsRevertRollbackQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create AppsRevertRollbackCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (AppsRevertRollbackQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRevertRollbackQueryParams)(nil)).Elem()
+}
+
+func (i AppsRevertRollbackQueryParamsArgs) ToAppsRevertRollbackQueryParamsOutput() AppsRevertRollbackQueryParamsOutput {
+	return i.ToAppsRevertRollbackQueryParamsOutputWithContext(context.Background())
+}
+
+func (i AppsRevertRollbackQueryParamsArgs) ToAppsRevertRollbackQueryParamsOutputWithContext(ctx context.Context) AppsRevertRollbackQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRevertRollbackQueryParamsOutput)
+}
+
+func (i AppsRevertRollbackQueryParamsArgs) ToAppsRevertRollbackQueryParamsPtrOutput() AppsRevertRollbackQueryParamsPtrOutput {
+	return i.ToAppsRevertRollbackQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i AppsRevertRollbackQueryParamsArgs) ToAppsRevertRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRevertRollbackQueryParamsOutput).ToAppsRevertRollbackQueryParamsPtrOutputWithContext(ctx)
+}
+
+// AppsRevertRollbackQueryParamsPtrInput is an input type that accepts AppsRevertRollbackQueryParamsArgs, AppsRevertRollbackQueryParamsPtr and AppsRevertRollbackQueryParamsPtrOutput values.
+// You can construct a concrete instance of `AppsRevertRollbackQueryParamsPtrInput` via:
+//
+//	        AppsRevertRollbackQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AppsRevertRollbackQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToAppsRevertRollbackQueryParamsPtrOutput() AppsRevertRollbackQueryParamsPtrOutput
+	ToAppsRevertRollbackQueryParamsPtrOutputWithContext(context.Context) AppsRevertRollbackQueryParamsPtrOutput
+}
+
+type appsRevertRollbackQueryParamsPtrType AppsRevertRollbackQueryParamsArgs
+
+func AppsRevertRollbackQueryParamsPtr(v *AppsRevertRollbackQueryParamsArgs) AppsRevertRollbackQueryParamsPtrInput {
+	return (*appsRevertRollbackQueryParamsPtrType)(v)
+}
+
+func (*appsRevertRollbackQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRevertRollbackQueryParams)(nil)).Elem()
+}
+
+func (i *appsRevertRollbackQueryParamsPtrType) ToAppsRevertRollbackQueryParamsPtrOutput() AppsRevertRollbackQueryParamsPtrOutput {
+	return i.ToAppsRevertRollbackQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *appsRevertRollbackQueryParamsPtrType) ToAppsRevertRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AppsRevertRollbackQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type AppsRevertRollbackQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (AppsRevertRollbackQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AppsRevertRollbackQueryParams)(nil)).Elem()
+}
+
+func (o AppsRevertRollbackQueryParamsOutput) ToAppsRevertRollbackQueryParamsOutput() AppsRevertRollbackQueryParamsOutput {
+	return o
+}
+
+func (o AppsRevertRollbackQueryParamsOutput) ToAppsRevertRollbackQueryParamsOutputWithContext(ctx context.Context) AppsRevertRollbackQueryParamsOutput {
+	return o
+}
+
+func (o AppsRevertRollbackQueryParamsOutput) ToAppsRevertRollbackQueryParamsPtrOutput() AppsRevertRollbackQueryParamsPtrOutput {
+	return o.ToAppsRevertRollbackQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o AppsRevertRollbackQueryParamsOutput) ToAppsRevertRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AppsRevertRollbackQueryParams) *AppsRevertRollbackQueryParams {
+		return &v
+	}).(AppsRevertRollbackQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o AppsRevertRollbackQueryParamsOutput) Create() AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v AppsRevertRollbackQueryParams) *AppsRevertRollbackCreateQueryParams { return v.Create }).(AppsRevertRollbackCreateQueryParamsPtrOutput)
+}
+
+type AppsRevertRollbackQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (AppsRevertRollbackQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AppsRevertRollbackQueryParams)(nil)).Elem()
+}
+
+func (o AppsRevertRollbackQueryParamsPtrOutput) ToAppsRevertRollbackQueryParamsPtrOutput() AppsRevertRollbackQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRevertRollbackQueryParamsPtrOutput) ToAppsRevertRollbackQueryParamsPtrOutputWithContext(ctx context.Context) AppsRevertRollbackQueryParamsPtrOutput {
+	return o
+}
+
+func (o AppsRevertRollbackQueryParamsPtrOutput) Elem() AppsRevertRollbackQueryParamsOutput {
+	return o.ApplyT(func(v *AppsRevertRollbackQueryParams) AppsRevertRollbackQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret AppsRevertRollbackQueryParams
+		return ret
+	}).(AppsRevertRollbackQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o AppsRevertRollbackQueryParamsPtrOutput) Create() AppsRevertRollbackCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *AppsRevertRollbackQueryParams) *AppsRevertRollbackCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(AppsRevertRollbackCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -22023,6 +22863,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsAssignAlertDestinationQueryParamsPtrInput)(nil)).Elem(), AppsAssignAlertDestinationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsBitbucketSourceSpecInput)(nil)).Elem(), AppsBitbucketSourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsBitbucketSourceSpecPtrInput)(nil)).Elem(), AppsBitbucketSourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelDeploymentCreateQueryParamsInput)(nil)).Elem(), AppsCancelDeploymentCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelDeploymentCreateQueryParamsPtrInput)(nil)).Elem(), AppsCancelDeploymentCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelDeploymentQueryParamsInput)(nil)).Elem(), AppsCancelDeploymentQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelDeploymentQueryParamsPtrInput)(nil)).Elem(), AppsCancelDeploymentQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventCreateQueryParamsInput)(nil)).Elem(), AppsCancelEventCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventCreateQueryParamsPtrInput)(nil)).Elem(), AppsCancelEventCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelEventQueryParamsInput)(nil)).Elem(), AppsCancelEventQueryParamsArgs{})
@@ -22031,6 +22875,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationCreateQueryParamsPtrInput)(nil)).Elem(), AppsCancelJobInvocationCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationQueryParamsInput)(nil)).Elem(), AppsCancelJobInvocationQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCancelJobInvocationQueryParamsPtrInput)(nil)).Elem(), AppsCancelJobInvocationQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCommitRollbackCreateQueryParamsInput)(nil)).Elem(), AppsCommitRollbackCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCommitRollbackCreateQueryParamsPtrInput)(nil)).Elem(), AppsCommitRollbackCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCommitRollbackQueryParamsInput)(nil)).Elem(), AppsCommitRollbackQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsCommitRollbackQueryParamsPtrInput)(nil)).Elem(), AppsCommitRollbackQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCorsPolicyInput)(nil)).Elem(), AppsCorsPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsCorsPolicyPtrInput)(nil)).Elem(), AppsCorsPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsDeploymentCreateQueryParamsInput)(nil)).Elem(), AppsDeploymentCreateQueryParamsArgs{})
@@ -22057,6 +22905,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartCreateQueryParamsPtrInput)(nil)).Elem(), AppsRestartCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartQueryParamsInput)(nil)).Elem(), AppsRestartQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRestartQueryParamsPtrInput)(nil)).Elem(), AppsRestartQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRevertRollbackCreateQueryParamsInput)(nil)).Elem(), AppsRevertRollbackCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRevertRollbackCreateQueryParamsPtrInput)(nil)).Elem(), AppsRevertRollbackCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRevertRollbackQueryParamsInput)(nil)).Elem(), AppsRevertRollbackQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AppsRevertRollbackQueryParamsPtrInput)(nil)).Elem(), AppsRevertRollbackQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRollbackCreateQueryParamsInput)(nil)).Elem(), AppsRollbackCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRollbackCreateQueryParamsPtrInput)(nil)).Elem(), AppsRollbackCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppsRollbackQueryParamsInput)(nil)).Elem(), AppsRollbackQueryParamsArgs{})
@@ -22272,6 +23124,10 @@ func init() {
 	pulumi.RegisterOutputType(AppsAssignAlertDestinationQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsBitbucketSourceSpecOutput{})
 	pulumi.RegisterOutputType(AppsBitbucketSourceSpecPtrOutput{})
+	pulumi.RegisterOutputType(AppsCancelDeploymentCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCancelDeploymentCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsCancelDeploymentQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCancelDeploymentQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsCancelEventCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsCancelEventCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsCancelEventQueryParamsOutput{})
@@ -22280,6 +23136,10 @@ func init() {
 	pulumi.RegisterOutputType(AppsCancelJobInvocationCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsCancelJobInvocationQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsCancelJobInvocationQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsCommitRollbackCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCommitRollbackCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsCommitRollbackQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsCommitRollbackQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsCorsPolicyOutput{})
 	pulumi.RegisterOutputType(AppsCorsPolicyPtrOutput{})
 	pulumi.RegisterOutputType(AppsDedicatedEgressIpOutput{})
@@ -22337,6 +23197,10 @@ func init() {
 	pulumi.RegisterOutputType(AppsRestartCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsRestartQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsRestartQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsRevertRollbackCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsRevertRollbackCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(AppsRevertRollbackQueryParamsOutput{})
+	pulumi.RegisterOutputType(AppsRevertRollbackQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsRollbackCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(AppsRollbackCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(AppsRollbackQueryParamsOutput{})
