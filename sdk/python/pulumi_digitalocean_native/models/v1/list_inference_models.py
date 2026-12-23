@@ -79,7 +79,7 @@ def list_inference_models(query_params: Optional[Union['ListInferenceModelsQuery
     return AwaitableListInferenceModelsResult(
         data=pulumi.get(__ret__, 'data'),
         object=pulumi.get(__ret__, 'object'))
-def list_inference_models_output(query_params: pulumi.Input[Optional[Optional[Union['ListInferenceModelsQueryParams', 'ListInferenceModelsQueryParamsDict']]]] = None,
+def list_inference_models_output(query_params: pulumi.Input[Optional[Union['ListInferenceModelsQueryParams', 'ListInferenceModelsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListInferenceModelsResult]:
     """
     Use this data source to access information about an existing resource.

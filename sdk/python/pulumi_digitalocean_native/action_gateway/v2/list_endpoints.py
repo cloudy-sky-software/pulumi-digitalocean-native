@@ -79,7 +79,7 @@ def list_endpoints(query_params: Optional[Union['ListEndpointsQueryParams', 'Lis
     return AwaitableListEndpointsResult(
         endpoints=pulumi.get(__ret__, 'endpoints'),
         next_page_token=pulumi.get(__ret__, 'next_page_token'))
-def list_endpoints_output(query_params: pulumi.Input[Optional[Optional[Union['ListEndpointsQueryParams', 'ListEndpointsQueryParamsDict']]]] = None,
+def list_endpoints_output(query_params: pulumi.Input[Optional[Union['ListEndpointsQueryParams', 'ListEndpointsQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListEndpointsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -98,7 +98,7 @@ def list_catalog_skus(query_params: Optional[Union['ListCatalogSkusQueryParams',
         skus=pulumi.get(__ret__, 'skus'),
         terms=pulumi.get(__ret__, 'terms'),
         total_count=pulumi.get(__ret__, 'total_count'))
-def list_catalog_skus_output(query_params: pulumi.Input[Optional[Optional[Union['ListCatalogSkusQueryParams', 'ListCatalogSkusQueryParamsDict']]]] = None,
+def list_catalog_skus_output(query_params: pulumi.Input[Optional[Union['ListCatalogSkusQueryParams', 'ListCatalogSkusQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListCatalogSkusResult]:
     """
     Use this data source to access information about an existing resource.

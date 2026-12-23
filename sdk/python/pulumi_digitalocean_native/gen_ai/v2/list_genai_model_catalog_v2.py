@@ -205,7 +205,7 @@ def list_genai_model_catalog_v2(query_params: Optional[Union['ListGenaiModelCata
         data=pulumi.get(__ret__, 'data'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_model_catalog_v2_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiModelCatalogV2QueryParams', 'ListGenaiModelCatalogV2QueryParamsDict']]]] = None,
+def list_genai_model_catalog_v2_output(query_params: pulumi.Input[Optional[Union['ListGenaiModelCatalogV2QueryParams', 'ListGenaiModelCatalogV2QueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiModelCatalogV2Result]:
     """
     Use this data source to access information about an existing resource.

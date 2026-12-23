@@ -80,7 +80,7 @@ def list_snapshots(query_params: Optional[Union['ListSnapshotsQueryParams', 'Lis
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         snapshots=pulumi.get(__ret__, 'snapshots'))
-def list_snapshots_output(query_params: pulumi.Input[Optional[Optional[Union['ListSnapshotsQueryParams', 'ListSnapshotsQueryParamsDict']]]] = None,
+def list_snapshots_output(query_params: pulumi.Input[Optional[Union['ListSnapshotsQueryParams', 'ListSnapshotsQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSnapshotsResult]:
     """
     Use this data source to access information about an existing resource.

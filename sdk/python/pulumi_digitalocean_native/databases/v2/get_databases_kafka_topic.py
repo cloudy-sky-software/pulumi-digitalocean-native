@@ -67,7 +67,7 @@ def get_databases_kafka_topic(database_cluster_uuid: Optional[_builtins.str] = N
     return AwaitableGetDatabasesKafkaTopicResult(
         topic=pulumi.get(__ret__, 'topic'))
 def get_databases_kafka_topic_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesKafkaTopicQueryParams', 'GetDatabasesKafkaTopicQueryParamsDict']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['GetDatabasesKafkaTopicQueryParams', 'GetDatabasesKafkaTopicQueryParamsDict']]] = None,
                                      topic_name: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesKafkaTopicResult]:
     """

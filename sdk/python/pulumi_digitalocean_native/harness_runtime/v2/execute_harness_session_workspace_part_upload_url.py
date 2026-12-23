@@ -120,8 +120,8 @@ def execute_harness_session_workspace_part_upload_url(part_numbers: Optional[Seq
         part_urls=pulumi.get(__ret__, 'part_urls'),
         query_params=pulumi.get(__ret__, 'query_params'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
-def execute_harness_session_workspace_part_upload_url_output(part_numbers: pulumi.Input[Optional[Sequence[_builtins.int]]] = None,
-                                                             query_params: pulumi.Input[Optional[Optional[Union['HarnessSessionWorkspacePartUploadUrlQueryParams', 'HarnessSessionWorkspacePartUploadUrlQueryParamsDict', 'outputs.HarnessSessionWorkspacePartUploadUrlQueryParams']]]] = None,
+def execute_harness_session_workspace_part_upload_url_output(part_numbers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                                                             query_params: pulumi.Input[Optional[Union['HarnessSessionWorkspacePartUploadUrlQueryParams', 'HarnessSessionWorkspacePartUploadUrlQueryParamsDict', 'outputs.HarnessSessionWorkspacePartUploadUrlQueryParams']]] = None,
                                                              session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                              transfer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessSessionWorkspacePartUploadUrlResult]:

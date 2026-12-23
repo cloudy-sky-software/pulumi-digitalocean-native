@@ -95,8 +95,8 @@ def execute_vector_databases_resize(id: Optional[_builtins.str] = None,
         size=pulumi.get(__ret__, 'size'),
         vector_db=pulumi.get(__ret__, 'vector_db'))
 def execute_vector_databases_resize_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['VectorDatabasesResizeQueryParams', 'VectorDatabasesResizeQueryParamsDict', 'outputs.VectorDatabasesResizeQueryParams']]]] = None,
-                                           size: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           query_params: pulumi.Input[Optional[Union['VectorDatabasesResizeQueryParams', 'VectorDatabasesResizeQueryParamsDict', 'outputs.VectorDatabasesResizeQueryParams']]] = None,
+                                           size: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteVectorDatabasesResizeResult]:
     """
     Use this data source to access information about an existing resource.

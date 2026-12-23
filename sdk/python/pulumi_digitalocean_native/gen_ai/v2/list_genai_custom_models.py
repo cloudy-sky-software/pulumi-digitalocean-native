@@ -105,7 +105,7 @@ def list_genai_custom_models(query_params: Optional[Union['ListGenaiCustomModels
         max_threshold=pulumi.get(__ret__, 'max_threshold'),
         meta=pulumi.get(__ret__, 'meta'),
         models=pulumi.get(__ret__, 'models'))
-def list_genai_custom_models_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiCustomModelsQueryParams', 'ListGenaiCustomModelsQueryParamsDict']]]] = None,
+def list_genai_custom_models_output(query_params: pulumi.Input[Optional[Union['ListGenaiCustomModelsQueryParams', 'ListGenaiCustomModelsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiCustomModelsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -83,7 +83,7 @@ def list_droplets_kernels(droplet_id: Optional[_builtins.str] = None,
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
 def list_droplets_kernels_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['ListDropletsKernelsQueryParams', 'ListDropletsKernelsQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['ListDropletsKernelsQueryParams', 'ListDropletsKernelsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsKernelsResult]:
     """
     Use this data source to access information about an existing resource.

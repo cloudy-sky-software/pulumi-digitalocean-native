@@ -80,7 +80,7 @@ def list_security_scans(query_params: Optional[Union['ListSecurityScansQueryPara
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         scans=pulumi.get(__ret__, 'scans'))
-def list_security_scans_output(query_params: pulumi.Input[Optional[Optional[Union['ListSecurityScansQueryParams', 'ListSecurityScansQueryParamsDict']]]] = None,
+def list_security_scans_output(query_params: pulumi.Input[Optional[Union['ListSecurityScansQueryParams', 'ListSecurityScansQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSecurityScansResult]:
     """
     Use this data source to access information about an existing resource.

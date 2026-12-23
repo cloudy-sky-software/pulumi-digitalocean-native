@@ -64,7 +64,7 @@ def get_action(action_id: Optional[_builtins.str] = None,
     return AwaitableGetActionResult(
         action=pulumi.get(__ret__, 'action'))
 def get_action_output(action_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      query_params: pulumi.Input[Optional[Optional[Union['GetActionQueryParams', 'GetActionQueryParamsDict']]]] = None,
+                      query_params: pulumi.Input[Optional[Union['GetActionQueryParams', 'GetActionQueryParamsDict']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetActionResult]:
     """
     Use this data source to access information about an existing resource.

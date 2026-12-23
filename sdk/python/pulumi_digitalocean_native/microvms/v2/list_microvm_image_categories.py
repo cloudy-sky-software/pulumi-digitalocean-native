@@ -59,7 +59,7 @@ def list_microvm_image_categories(query_params: Optional[Union['ListMicrovmImage
 
     return AwaitableListMicrovmImageCategoriesResult(
         categories=pulumi.get(__ret__, 'categories'))
-def list_microvm_image_categories_output(query_params: pulumi.Input[Optional[Optional[Union['ListMicrovmImageCategoriesQueryParams', 'ListMicrovmImageCategoriesQueryParamsDict']]]] = None,
+def list_microvm_image_categories_output(query_params: pulumi.Input[Optional[Union['ListMicrovmImageCategoriesQueryParams', 'ListMicrovmImageCategoriesQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMicrovmImageCategoriesResult]:
     """
     Use this data source to access information about an existing resource.

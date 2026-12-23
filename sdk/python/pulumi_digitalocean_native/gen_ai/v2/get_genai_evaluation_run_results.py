@@ -106,7 +106,7 @@ def get_genai_evaluation_run_results(evaluation_run_uuid: Optional[_builtins.str
         meta=pulumi.get(__ret__, 'meta'),
         prompts=pulumi.get(__ret__, 'prompts'))
 def get_genai_evaluation_run_results_output(evaluation_run_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['GetGenaiEvaluationRunResultsQueryParams', 'GetGenaiEvaluationRunResultsQueryParamsDict']]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['GetGenaiEvaluationRunResultsQueryParams', 'GetGenaiEvaluationRunResultsQueryParamsDict']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiEvaluationRunResultsResult]:
     """
     Use this data source to access information about an existing resource.

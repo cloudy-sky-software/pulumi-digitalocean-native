@@ -79,7 +79,7 @@ def get_genai_knowledge_base(query_params: Optional[Union['GetGenaiKnowledgeBase
     return AwaitableGetGenaiKnowledgeBaseResult(
         database_status=pulumi.get(__ret__, 'database_status'),
         knowledge_base=pulumi.get(__ret__, 'knowledge_base'))
-def get_genai_knowledge_base_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiKnowledgeBaseQueryParams', 'GetGenaiKnowledgeBaseQueryParamsDict']]]] = None,
+def get_genai_knowledge_base_output(query_params: pulumi.Input[Optional[Union['GetGenaiKnowledgeBaseQueryParams', 'GetGenaiKnowledgeBaseQueryParamsDict']]] = None,
                                     uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiKnowledgeBaseResult]:
     """

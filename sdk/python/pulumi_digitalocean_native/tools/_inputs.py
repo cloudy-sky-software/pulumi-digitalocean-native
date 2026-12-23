@@ -38,11 +38,11 @@ class CacheControlsDict(TypedDict):
     """
     Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
     """
-    max_age_seconds: NotRequired[_builtins.int]
+    max_age_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Oldest cached result this call accepts, in seconds. Zero bypasses caching. Values above 300 are clamped to 300; larger values cannot increase the session or tool lifetime. This controls accepted result age, not the lifetime of a newly stored entry.
     """
-    mode: NotRequired['CacheControlsMode']
+    mode: NotRequired[pulumi.Input[Optional['CacheControlsMode']]]
     """
     auto uses a sufficiently recent cached result or calls the provider and can store a successful result. bypass skips lookup and storage without clearing or refreshing existing entries.
     """
@@ -50,13 +50,13 @@ class CacheControlsDict(TypedDict):
 @pulumi.input_type
 class CacheControls:
     def __init__(__self__, *,
-                 max_age_seconds: Optional[_builtins.int] = None,
-                 mode: Optional['CacheControlsMode'] = None):
+                 max_age_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 mode: pulumi.Input[Optional['CacheControlsMode']] = None):
         """
         Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
 
-        :param _builtins.int max_age_seconds: Oldest cached result this call accepts, in seconds. Zero bypasses caching. Values above 300 are clamped to 300; larger values cannot increase the session or tool lifetime. This controls accepted result age, not the lifetime of a newly stored entry.
-        :param 'CacheControlsMode' mode: auto uses a sufficiently recent cached result or calls the provider and can store a successful result. bypass skips lookup and storage without clearing or refreshing existing entries.
+        :param pulumi.Input[_builtins.int] max_age_seconds: Oldest cached result this call accepts, in seconds. Zero bypasses caching. Values above 300 are clamped to 300; larger values cannot increase the session or tool lifetime. This controls accepted result age, not the lifetime of a newly stored entry.
+        :param pulumi.Input['CacheControlsMode'] mode: auto uses a sufficiently recent cached result or calls the provider and can store a successful result. bypass skips lookup and storage without clearing or refreshing existing entries.
         """
         if max_age_seconds is not None:
             pulumi.set(__self__, "max_age_seconds", max_age_seconds)
@@ -67,26 +67,26 @@ class CacheControls:
 
     @_builtins.property
     @pulumi.getter(name="maxAgeSeconds")
-    def max_age_seconds(self) -> Optional[_builtins.int]:
+    def max_age_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Oldest cached result this call accepts, in seconds. Zero bypasses caching. Values above 300 are clamped to 300; larger values cannot increase the session or tool lifetime. This controls accepted result age, not the lifetime of a newly stored entry.
         """
         return pulumi.get(self, "max_age_seconds")
 
     @max_age_seconds.setter
-    def max_age_seconds(self, value: Optional[_builtins.int]):
+    def max_age_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_age_seconds", value)
 
     @_builtins.property
     @pulumi.getter
-    def mode(self) -> Optional['CacheControlsMode']:
+    def mode(self) -> pulumi.Input[Optional['CacheControlsMode']]:
         """
         auto uses a sufficiently recent cached result or calls the provider and can store a successful result. bypass skips lookup and storage without clearing or refreshing existing entries.
         """
         return pulumi.get(self, "mode")
 
     @mode.setter
-    def mode(self, value: Optional['CacheControlsMode']):
+    def mode(self, value: pulumi.Input[Optional['CacheControlsMode']]):
         pulumi.set(self, "mode", value)
 
 
@@ -94,7 +94,7 @@ class GatewayToolsListSearchCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -102,25 +102,25 @@ class GatewayToolsListSearchCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GatewayToolsListSearchCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -128,7 +128,7 @@ class GatewayToolsListSearchQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GatewayToolsListSearchCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GatewayToolsListSearchCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -136,25 +136,25 @@ class GatewayToolsListSearchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GatewayToolsListSearchQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GatewayToolsListSearchCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GatewayToolsListSearchCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GatewayToolsListSearchCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GatewayToolsListSearchCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GatewayToolsListSearchCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GatewayToolsListSearchCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GatewayToolsListSearchCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GatewayToolsListSearchCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -162,7 +162,7 @@ class GatewayToolsRunCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -170,25 +170,25 @@ class GatewayToolsRunCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GatewayToolsRunCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -196,7 +196,7 @@ class GatewayToolsRunQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GatewayToolsRunCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GatewayToolsRunCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -204,25 +204,25 @@ class GatewayToolsRunQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GatewayToolsRunQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GatewayToolsRunCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GatewayToolsRunCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GatewayToolsRunCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GatewayToolsRunCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GatewayToolsRunCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GatewayToolsRunCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GatewayToolsRunCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GatewayToolsRunCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -230,15 +230,15 @@ class ListGatewayToolsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of tools returned per page, from 1 to 100. Defaults to 20 when omitted. Other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` from the previous response. A token is only valid for the session that received it.
     """
@@ -246,15 +246,15 @@ class ListGatewayToolsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGatewayToolsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: The number of tools returned per page, from 1 to 100. Defaults to 20 when omitted. Other values are rejected with 400.
-        :param _builtins.str page_token: The `next_page_token` from the previous response. A token is only valid for the session that received it.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: The number of tools returned per page, from 1 to 100. Defaults to 20 when omitted. Other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` from the previous response. A token is only valid for the session that received it.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -267,51 +267,51 @@ class ListGatewayToolsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of tools returned per page, from 1 to 100. Defaults to 20 when omitted. Other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` from the previous response. A token is only valid for the session that received it.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
 class SearchQueryDict(TypedDict):
-    use_case: _builtins.str
+    use_case: pulumi.Input[_builtins.str]
     """
     A normalized English description of one complete use case: the action and the intended outcome, including any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at least one letter or digit.
     """
-    connection_id: NotRequired[_builtins.str]
+    connection_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Limits the query to tools that require this connection's provider. The endpoint version must include the connection. Search can return results for a revoked connection. Check its `status` before calling a tool. Endpoints only.
     """
-    known_fields: NotRequired[_builtins.str]
+    known_fields: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as context, not for keyword matching.
     """
@@ -319,13 +319,13 @@ class SearchQueryDict(TypedDict):
 @pulumi.input_type
 class SearchQuery:
     def __init__(__self__, *,
-                 use_case: _builtins.str,
-                 connection_id: Optional[_builtins.str] = None,
-                 known_fields: Optional[_builtins.str] = None):
+                 use_case: pulumi.Input[_builtins.str],
+                 connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 known_fields: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str use_case: A normalized English description of one complete use case: the action and the intended outcome, including any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at least one letter or digit.
-        :param _builtins.str connection_id: Limits the query to tools that require this connection's provider. The endpoint version must include the connection. Search can return results for a revoked connection. Check its `status` before calling a tool. Endpoints only.
-        :param _builtins.str known_fields: Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as context, not for keyword matching.
+        :param pulumi.Input[_builtins.str] use_case: A normalized English description of one complete use case: the action and the intended outcome, including any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at least one letter or digit.
+        :param pulumi.Input[_builtins.str] connection_id: Limits the query to tools that require this connection's provider. The endpoint version must include the connection. Search can return results for a revoked connection. Check its `status` before calling a tool. Endpoints only.
+        :param pulumi.Input[_builtins.str] known_fields: Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as context, not for keyword matching.
         """
         pulumi.set(__self__, "use_case", use_case)
         if connection_id is not None:
@@ -335,59 +335,59 @@ class SearchQuery:
 
     @_builtins.property
     @pulumi.getter(name="useCase")
-    def use_case(self) -> _builtins.str:
+    def use_case(self) -> pulumi.Input[_builtins.str]:
         """
         A normalized English description of one complete use case: the action and the intended outcome, including any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at least one letter or digit.
         """
         return pulumi.get(self, "use_case")
 
     @use_case.setter
-    def use_case(self, value: _builtins.str):
+    def use_case(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "use_case", value)
 
     @_builtins.property
     @pulumi.getter(name="connectionId")
-    def connection_id(self) -> Optional[_builtins.str]:
+    def connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Limits the query to tools that require this connection's provider. The endpoint version must include the connection. Search can return results for a revoked connection. Check its `status` before calling a tool. Endpoints only.
         """
         return pulumi.get(self, "connection_id")
 
     @connection_id.setter
-    def connection_id(self, value: Optional[_builtins.str]):
+    def connection_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connection_id", value)
 
     @_builtins.property
     @pulumi.getter(name="knownFields")
-    def known_fields(self) -> Optional[_builtins.str]:
+    def known_fields(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as context, not for keyword matching.
         """
         return pulumi.get(self, "known_fields")
 
     @known_fields.setter
-    def known_fields(self, value: Optional[_builtins.str]):
+    def known_fields(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "known_fields", value)
 
 
 class ToolCallDict(TypedDict):
-    tool: _builtins.str
+    tool: pulumi.Input[_builtins.str]
     """
     The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
     """
-    arguments: NotRequired[Mapping[str, Any]]
+    arguments: NotRequired[pulumi.Input[Optional[Mapping[str, Any]]]]
     """
     The tool's arguments, matching its `inputSchema`.
     """
-    cache: NotRequired['CacheControlsDict']
+    cache: NotRequired[pulumi.Input[Optional['CacheControlsDict']]]
     """
     Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
     """
-    connection_id: NotRequired[_builtins.str]
+    connection_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Runs the call on this connection, or fails if the endpoint version cannot use it. Omit or send `null` to use the version's selection for the provider. Required when the version can use several connections for the tool's provider in `multiple` or `selected` mode. Invalid for tools that need no connection. Endpoints only.
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An immutable tool version. Omit to use the released version.
     """
@@ -395,17 +395,17 @@ class ToolCallDict(TypedDict):
 @pulumi.input_type
 class ToolCall:
     def __init__(__self__, *,
-                 tool: _builtins.str,
-                 arguments: Optional[Mapping[str, Any]] = None,
-                 cache: Optional['CacheControls'] = None,
-                 connection_id: Optional[_builtins.str] = None,
-                 version: Optional[_builtins.str] = None):
+                 tool: pulumi.Input[_builtins.str],
+                 arguments: pulumi.Input[Optional[Mapping[str, Any]]] = None,
+                 cache: pulumi.Input[Optional['CacheControls']] = None,
+                 connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str tool: The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
-        :param Mapping[str, Any] arguments: The tool's arguments, matching its `inputSchema`.
-        :param 'CacheControls' cache: Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
-        :param _builtins.str connection_id: Runs the call on this connection, or fails if the endpoint version cannot use it. Omit or send `null` to use the version's selection for the provider. Required when the version can use several connections for the tool's provider in `multiple` or `selected` mode. Invalid for tools that need no connection. Endpoints only.
-        :param _builtins.str version: An immutable tool version. Omit to use the released version.
+        :param pulumi.Input[_builtins.str] tool: The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
+        :param pulumi.Input[Mapping[str, Any]] arguments: The tool's arguments, matching its `inputSchema`.
+        :param pulumi.Input['CacheControls'] cache: Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
+        :param pulumi.Input[_builtins.str] connection_id: Runs the call on this connection, or fails if the endpoint version cannot use it. Omit or send `null` to use the version's selection for the provider. Required when the version can use several connections for the tool's provider in `multiple` or `selected` mode. Invalid for tools that need no connection. Endpoints only.
+        :param pulumi.Input[_builtins.str] version: An immutable tool version. Omit to use the released version.
         """
         pulumi.set(__self__, "tool", tool)
         if arguments is not None:
@@ -419,62 +419,62 @@ class ToolCall:
 
     @_builtins.property
     @pulumi.getter
-    def tool(self) -> _builtins.str:
+    def tool(self) -> pulumi.Input[_builtins.str]:
         """
         The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
         """
         return pulumi.get(self, "tool")
 
     @tool.setter
-    def tool(self, value: _builtins.str):
+    def tool(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tool", value)
 
     @_builtins.property
     @pulumi.getter
-    def arguments(self) -> Optional[Mapping[str, Any]]:
+    def arguments(self) -> pulumi.Input[Optional[Mapping[str, Any]]]:
         """
         The tool's arguments, matching its `inputSchema`.
         """
         return pulumi.get(self, "arguments")
 
     @arguments.setter
-    def arguments(self, value: Optional[Mapping[str, Any]]):
+    def arguments(self, value: pulumi.Input[Optional[Mapping[str, Any]]]):
         pulumi.set(self, "arguments", value)
 
     @_builtins.property
     @pulumi.getter
-    def cache(self) -> Optional['CacheControls']:
+    def cache(self) -> pulumi.Input[Optional['CacheControls']]:
         """
         Optional per-call caching controls. Send beside arguments, not inside them. Accepted only for tools opted into caching in this session; tool search advertises these tools with a cache field. Omitting controls uses the session's settings. Direct MCP tools/call requests use session settings without overrides; use action_invoke for per-call controls.
         """
         return pulumi.get(self, "cache")
 
     @cache.setter
-    def cache(self, value: Optional['CacheControls']):
+    def cache(self, value: pulumi.Input[Optional['CacheControls']]):
         pulumi.set(self, "cache", value)
 
     @_builtins.property
     @pulumi.getter(name="connectionId")
-    def connection_id(self) -> Optional[_builtins.str]:
+    def connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Runs the call on this connection, or fails if the endpoint version cannot use it. Omit or send `null` to use the version's selection for the provider. Required when the version can use several connections for the tool's provider in `multiple` or `selected` mode. Invalid for tools that need no connection. Endpoints only.
         """
         return pulumi.get(self, "connection_id")
 
     @connection_id.setter
-    def connection_id(self, value: Optional[_builtins.str]):
+    def connection_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connection_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An immutable tool version. Omit to use the released version.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 

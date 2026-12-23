@@ -66,7 +66,7 @@ def list_mcp_servers(query_params: Optional[Union['ListMcpServersQueryParams', '
 
     return AwaitableListMcpServersResult(
         mcp_servers=pulumi.get(__ret__, 'mcp_servers'))
-def list_mcp_servers_output(query_params: pulumi.Input[Optional[Optional[Union['ListMcpServersQueryParams', 'ListMcpServersQueryParamsDict']]]] = None,
+def list_mcp_servers_output(query_params: pulumi.Input[Optional[Union['ListMcpServersQueryParams', 'ListMcpServersQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMcpServersResult]:
     """
     Use this data source to access information about an existing resource.

@@ -74,7 +74,7 @@ def get_genai_model_catalog_card_v2(id: Optional[_builtins.str] = None,
     return AwaitableGetGenaiModelCatalogCardV2Result(
         data=pulumi.get(__ret__, 'data'))
 def get_genai_model_catalog_card_v2_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['GetGenaiModelCatalogCardV2QueryParams', 'GetGenaiModelCatalogCardV2QueryParamsDict']]]] = None,
+                                           query_params: pulumi.Input[Optional[Union['GetGenaiModelCatalogCardV2QueryParams', 'GetGenaiModelCatalogCardV2QueryParamsDict']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiModelCatalogCardV2Result]:
     """
     Use this data source to access information about an existing resource.

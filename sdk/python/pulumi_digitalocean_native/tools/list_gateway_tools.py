@@ -88,7 +88,7 @@ def list_gateway_tools(query_params: Optional[Union['ListGatewayToolsQueryParams
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         tools=pulumi.get(__ret__, 'tools'),
         version=pulumi.get(__ret__, 'version'))
-def list_gateway_tools_output(query_params: pulumi.Input[Optional[Optional[Union['ListGatewayToolsQueryParams', 'ListGatewayToolsQueryParamsDict']]]] = None,
+def list_gateway_tools_output(query_params: pulumi.Input[Optional[Union['ListGatewayToolsQueryParams', 'ListGatewayToolsQueryParamsDict']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGatewayToolsResult]:
     """
     Use this data source to access information about an existing resource.

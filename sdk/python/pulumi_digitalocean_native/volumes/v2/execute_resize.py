@@ -124,8 +124,8 @@ def execute_resize(query_params: Optional[Union['ResizeQueryParams', 'ResizeQuer
         region=pulumi.get(__ret__, 'region'),
         size_gigabytes=pulumi.get(__ret__, 'size_gigabytes'),
         type=pulumi.get(__ret__, 'type'))
-def execute_resize_output(query_params: pulumi.Input[Optional[Optional[Union['ResizeQueryParams', 'ResizeQueryParamsDict', 'outputs.ResizeQueryParams']]]] = None,
-                          region: pulumi.Input[Optional[Optional['VolumeActionCreateBaseRegion']]] = None,
+def execute_resize_output(query_params: pulumi.Input[Optional[Union['ResizeQueryParams', 'ResizeQueryParamsDict', 'outputs.ResizeQueryParams']]] = None,
+                          region: pulumi.Input[Optional['VolumeActionCreateBaseRegion']] = None,
                           size_gigabytes: pulumi.Input[Optional[_builtins.int]] = None,
                           type: pulumi.Input[Optional['VolumeActionCreateBaseType']] = None,
                           volume_id: pulumi.Input[Optional[_builtins.str]] = None,

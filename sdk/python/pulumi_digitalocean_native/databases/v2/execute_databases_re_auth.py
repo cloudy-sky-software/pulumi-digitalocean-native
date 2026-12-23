@@ -92,8 +92,8 @@ def execute_databases_re_auth(database_cluster_uuid: Optional[_builtins.str] = N
         query_params=pulumi.get(__ret__, 'query_params'),
         user=pulumi.get(__ret__, 'user'))
 def execute_databases_re_auth_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                     mysql_settings: pulumi.Input[Optional[Optional[Union['MysqlSettings', 'MysqlSettingsDict', 'outputs.MysqlSettings']]]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['DatabasesReAuthQueryParams', 'DatabasesReAuthQueryParamsDict', 'outputs.DatabasesReAuthQueryParams']]]] = None,
+                                     mysql_settings: pulumi.Input[Optional[Union['MysqlSettings', 'MysqlSettingsDict', 'outputs.MysqlSettings']]] = None,
+                                     query_params: pulumi.Input[Optional[Union['DatabasesReAuthQueryParams', 'DatabasesReAuthQueryParamsDict', 'outputs.DatabasesReAuthQueryParams']]] = None,
                                      username: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteDatabasesReAuthResult]:
     """

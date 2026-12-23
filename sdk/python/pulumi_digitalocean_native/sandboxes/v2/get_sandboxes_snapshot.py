@@ -66,7 +66,7 @@ def get_sandboxes_snapshot(query_params: Optional[Union['GetSandboxesSnapshotQue
 
     return AwaitableGetSandboxesSnapshotResult(
         snapshot=pulumi.get(__ret__, 'snapshot'))
-def get_sandboxes_snapshot_output(query_params: pulumi.Input[Optional[Optional[Union['GetSandboxesSnapshotQueryParams', 'GetSandboxesSnapshotQueryParamsDict']]]] = None,
+def get_sandboxes_snapshot_output(query_params: pulumi.Input[Optional[Union['GetSandboxesSnapshotQueryParams', 'GetSandboxesSnapshotQueryParamsDict']]] = None,
                                   snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesSnapshotResult]:
     """

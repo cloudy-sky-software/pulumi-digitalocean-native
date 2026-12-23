@@ -118,9 +118,9 @@ def execute_harness_commit_session_workspace_transfer(query_params: Optional[Uni
         size_bytes=pulumi.get(__ret__, 'size_bytes'),
         status=pulumi.get(__ret__, 'status'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
-def execute_harness_commit_session_workspace_transfer_output(query_params: pulumi.Input[Optional[Optional[Union['HarnessCommitSessionWorkspaceTransferQueryParams', 'HarnessCommitSessionWorkspaceTransferQueryParamsDict', 'outputs.HarnessCommitSessionWorkspaceTransferQueryParams']]]] = None,
+def execute_harness_commit_session_workspace_transfer_output(query_params: pulumi.Input[Optional[Union['HarnessCommitSessionWorkspaceTransferQueryParams', 'HarnessCommitSessionWorkspaceTransferQueryParamsDict', 'outputs.HarnessCommitSessionWorkspaceTransferQueryParams']]] = None,
                                                              session_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                             sha256: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                             sha256: pulumi.Input[Optional[_builtins.str]] = None,
                                                              transfer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessCommitSessionWorkspaceTransferResult]:
     """

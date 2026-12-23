@@ -76,7 +76,7 @@ def list_sandboxes_template_builds(query_params: Optional[Union['ListSandboxesTe
     return AwaitableListSandboxesTemplateBuildsResult(
         builds=pulumi.get(__ret__, 'builds'),
         next_page_token=pulumi.get(__ret__, 'next_page_token'))
-def list_sandboxes_template_builds_output(query_params: pulumi.Input[Optional[Optional[Union['ListSandboxesTemplateBuildsQueryParams', 'ListSandboxesTemplateBuildsQueryParamsDict']]]] = None,
+def list_sandboxes_template_builds_output(query_params: pulumi.Input[Optional[Union['ListSandboxesTemplateBuildsQueryParams', 'ListSandboxesTemplateBuildsQueryParamsDict']]] = None,
                                           template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSandboxesTemplateBuildsResult]:
     """

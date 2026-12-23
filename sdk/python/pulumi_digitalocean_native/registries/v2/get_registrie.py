@@ -62,7 +62,7 @@ def get_registrie(query_params: Optional[Union['GetRegistrieQueryParams', 'GetRe
 
     return AwaitableGetRegistrieResult(
         registry=pulumi.get(__ret__, 'registry'))
-def get_registrie_output(query_params: pulumi.Input[Optional[Optional[Union['GetRegistrieQueryParams', 'GetRegistrieQueryParamsDict']]]] = None,
+def get_registrie_output(query_params: pulumi.Input[Optional[Union['GetRegistrieQueryParams', 'GetRegistrieQueryParamsDict']]] = None,
                          registry_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistrieResult]:
     """

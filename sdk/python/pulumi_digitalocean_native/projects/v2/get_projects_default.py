@@ -60,7 +60,7 @@ def get_projects_default(query_params: Optional[Union['GetProjectsDefaultQueryPa
 
     return AwaitableGetProjectsDefaultResult(
         project=pulumi.get(__ret__, 'project'))
-def get_projects_default_output(query_params: pulumi.Input[Optional[Optional[Union['GetProjectsDefaultQueryParams', 'GetProjectsDefaultQueryParamsDict']]]] = None,
+def get_projects_default_output(query_params: pulumi.Input[Optional[Union['GetProjectsDefaultQueryParams', 'GetProjectsDefaultQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectsDefaultResult]:
     """
     Use this data source to access information about an existing resource.

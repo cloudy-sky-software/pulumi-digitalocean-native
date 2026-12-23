@@ -92,9 +92,9 @@ def execute_registry_run_garbage_collection(query_params: Optional[Union['Regist
         garbage_collection=pulumi.get(__ret__, 'garbage_collection'),
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
-def execute_registry_run_garbage_collection_output(query_params: pulumi.Input[Optional[Optional[Union['RegistryRunGarbageCollectionQueryParams', 'RegistryRunGarbageCollectionQueryParamsDict', 'outputs.RegistryRunGarbageCollectionQueryParams']]]] = None,
+def execute_registry_run_garbage_collection_output(query_params: pulumi.Input[Optional[Union['RegistryRunGarbageCollectionQueryParams', 'RegistryRunGarbageCollectionQueryParamsDict', 'outputs.RegistryRunGarbageCollectionQueryParams']]] = None,
                                                    registry_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   type: pulumi.Input[Optional[Optional['Type']]] = None,
+                                                   type: pulumi.Input[Optional['Type']] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteRegistryRunGarbageCollectionResult]:
     """
     Use this data source to access information about an existing resource.

@@ -64,7 +64,7 @@ def list_apps_alerts(app_id: Optional[_builtins.str] = None,
     return AwaitableListAppsAlertsResult(
         alerts=pulumi.get(__ret__, 'alerts'))
 def list_apps_alerts_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['ListAppsAlertsQueryParams', 'ListAppsAlertsQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['ListAppsAlertsQueryParams', 'ListAppsAlertsQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppsAlertsResult]:
     """
     Use this data source to access information about an existing resource.

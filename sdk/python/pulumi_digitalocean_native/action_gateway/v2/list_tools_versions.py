@@ -82,7 +82,7 @@ def list_tools_versions(query_params: Optional[Union['ListToolsVersionsQueryPara
     return AwaitableListToolsVersionsResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         versions=pulumi.get(__ret__, 'versions'))
-def list_tools_versions_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolsVersionsQueryParams', 'ListToolsVersionsQueryParamsDict']]]] = None,
+def list_tools_versions_output(query_params: pulumi.Input[Optional[Union['ListToolsVersionsQueryParams', 'ListToolsVersionsQueryParamsDict']]] = None,
                                tool_slug: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolsVersionsResult]:
     """

@@ -66,7 +66,7 @@ def get_databases_kafka_schema_config(database_cluster_uuid: Optional[_builtins.
     return AwaitableGetDatabasesKafkaSchemaConfigResult(
         compatibility_level=pulumi.get(__ret__, 'compatibility_level'))
 def get_databases_kafka_schema_config_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                             query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesKafkaSchemaConfigQueryParams', 'GetDatabasesKafkaSchemaConfigQueryParamsDict']]]] = None,
+                                             query_params: pulumi.Input[Optional[Union['GetDatabasesKafkaSchemaConfigQueryParams', 'GetDatabasesKafkaSchemaConfigQueryParamsDict']]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesKafkaSchemaConfigResult]:
     """
     Use this data source to access information about an existing resource.

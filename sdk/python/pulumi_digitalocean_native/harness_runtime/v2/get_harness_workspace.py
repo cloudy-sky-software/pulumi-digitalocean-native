@@ -66,7 +66,7 @@ def get_harness_workspace(query_params: Optional[Union['GetHarnessWorkspaceQuery
 
     return AwaitableGetHarnessWorkspaceResult(
         workspace=pulumi.get(__ret__, 'workspace'))
-def get_harness_workspace_output(query_params: pulumi.Input[Optional[Optional[Union['GetHarnessWorkspaceQueryParams', 'GetHarnessWorkspaceQueryParamsDict']]]] = None,
+def get_harness_workspace_output(query_params: pulumi.Input[Optional[Union['GetHarnessWorkspaceQueryParams', 'GetHarnessWorkspaceQueryParamsDict']]] = None,
                                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessWorkspaceResult]:
     """

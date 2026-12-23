@@ -73,7 +73,7 @@ def list_harness_provider_connections(provider: Optional[_builtins.str] = None,
         connections=pulumi.get(__ret__, 'connections'),
         pagination=pulumi.get(__ret__, 'pagination'))
 def list_harness_provider_connections_output(provider: pulumi.Input[Optional[_builtins.str]] = None,
-                                             query_params: pulumi.Input[Optional[Optional[Union['ListHarnessProviderConnectionsQueryParams', 'ListHarnessProviderConnectionsQueryParamsDict']]]] = None,
+                                             query_params: pulumi.Input[Optional[Union['ListHarnessProviderConnectionsQueryParams', 'ListHarnessProviderConnectionsQueryParamsDict']]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessProviderConnectionsResult]:
     """
     Use this data source to access information about an existing resource.

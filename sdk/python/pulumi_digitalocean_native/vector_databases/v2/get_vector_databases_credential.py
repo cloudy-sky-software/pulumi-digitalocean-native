@@ -78,7 +78,7 @@ def get_vector_databases_credential(id: Optional[_builtins.str] = None,
         api_token=pulumi.get(__ret__, 'api_token'),
         user_id=pulumi.get(__ret__, 'user_id'))
 def get_vector_databases_credential_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['GetVectorDatabasesCredentialQueryParams', 'GetVectorDatabasesCredentialQueryParamsDict']]]] = None,
+                                           query_params: pulumi.Input[Optional[Union['GetVectorDatabasesCredentialQueryParams', 'GetVectorDatabasesCredentialQueryParamsDict']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVectorDatabasesCredentialResult]:
     """
     Use this data source to access information about an existing resource.

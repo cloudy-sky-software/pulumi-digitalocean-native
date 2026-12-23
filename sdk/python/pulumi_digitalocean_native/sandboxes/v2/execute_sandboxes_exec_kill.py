@@ -69,7 +69,7 @@ def execute_sandboxes_exec_kill(exec_id: Optional[_builtins.str] = None,
     return AwaitableExecuteSandboxesExecKillResult(
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_sandboxes_exec_kill_output(exec_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['SandboxesExecKillQueryParams', 'SandboxesExecKillQueryParamsDict', 'outputs.SandboxesExecKillQueryParams']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['SandboxesExecKillQueryParams', 'SandboxesExecKillQueryParamsDict', 'outputs.SandboxesExecKillQueryParams']]] = None,
                                        sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesExecKillResult]:
     """

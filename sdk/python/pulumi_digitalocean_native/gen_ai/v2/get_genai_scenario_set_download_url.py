@@ -80,7 +80,7 @@ def get_genai_scenario_set_download_url(query_params: Optional[Union['GetGenaiSc
     return AwaitableGetGenaiScenarioSetDownloadUrlResult(
         download_url=pulumi.get(__ret__, 'download_url'),
         expires_at=pulumi.get(__ret__, 'expires_at'))
-def get_genai_scenario_set_download_url_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiScenarioSetDownloadUrlQueryParams', 'GetGenaiScenarioSetDownloadUrlQueryParamsDict']]]] = None,
+def get_genai_scenario_set_download_url_output(query_params: pulumi.Input[Optional[Union['GetGenaiScenarioSetDownloadUrlQueryParams', 'GetGenaiScenarioSetDownloadUrlQueryParamsDict']]] = None,
                                                scenario_set_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiScenarioSetDownloadUrlResult]:
     """

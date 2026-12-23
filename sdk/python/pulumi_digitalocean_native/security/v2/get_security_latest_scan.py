@@ -60,7 +60,7 @@ def get_security_latest_scan(query_params: Optional[Union['GetSecurityLatestScan
 
     return AwaitableGetSecurityLatestScanResult(
         scan=pulumi.get(__ret__, 'scan'))
-def get_security_latest_scan_output(query_params: pulumi.Input[Optional[Optional[Union['GetSecurityLatestScanQueryParams', 'GetSecurityLatestScanQueryParamsDict']]]] = None,
+def get_security_latest_scan_output(query_params: pulumi.Input[Optional[Union['GetSecurityLatestScanQueryParams', 'GetSecurityLatestScanQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityLatestScanResult]:
     """
     Use this data source to access information about an existing resource.

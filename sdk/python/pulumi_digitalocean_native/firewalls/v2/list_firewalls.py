@@ -80,7 +80,7 @@ def list_firewalls(query_params: Optional[Union['ListFirewallsQueryParams', 'Lis
         firewalls=pulumi.get(__ret__, 'firewalls'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_firewalls_output(query_params: pulumi.Input[Optional[Optional[Union['ListFirewallsQueryParams', 'ListFirewallsQueryParamsDict']]]] = None,
+def list_firewalls_output(query_params: pulumi.Input[Optional[Union['ListFirewallsQueryParams', 'ListFirewallsQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListFirewallsResult]:
     """
     Use this data source to access information about an existing resource.

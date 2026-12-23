@@ -95,7 +95,7 @@ def list_genai_agent_versions(query_params: Optional[Union['ListGenaiAgentVersio
         agent_versions=pulumi.get(__ret__, 'agent_versions'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_agent_versions_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiAgentVersionsQueryParams', 'ListGenaiAgentVersionsQueryParamsDict']]]] = None,
+def list_genai_agent_versions_output(query_params: pulumi.Input[Optional[Union['ListGenaiAgentVersionsQueryParams', 'ListGenaiAgentVersionsQueryParamsDict']]] = None,
                                      uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiAgentVersionsResult]:
     """

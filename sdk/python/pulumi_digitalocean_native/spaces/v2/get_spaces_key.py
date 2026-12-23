@@ -63,7 +63,7 @@ def get_spaces_key(access_key: Optional[_builtins.str] = None,
     return AwaitableGetSpacesKeyResult(
         keys=pulumi.get(__ret__, 'keys'))
 def get_spaces_key_output(access_key: pulumi.Input[Optional[_builtins.str]] = None,
-                          query_params: pulumi.Input[Optional[Optional[Union['GetSpacesKeyQueryParams', 'GetSpacesKeyQueryParamsDict']]]] = None,
+                          query_params: pulumi.Input[Optional[Union['GetSpacesKeyQueryParams', 'GetSpacesKeyQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSpacesKeyResult]:
     """
     Use this data source to access information about an existing resource.

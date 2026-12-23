@@ -63,7 +63,7 @@ def get_reserved_ip(query_params: Optional[Union['GetReservedIPQueryParams', 'Ge
 
     return AwaitableGetReservedIPResult(
         reserved_ip=pulumi.get(__ret__, 'reserved_ip'))
-def get_reserved_ip_output(query_params: pulumi.Input[Optional[Optional[Union['GetReservedIPQueryParams', 'GetReservedIPQueryParamsDict']]]] = None,
+def get_reserved_ip_output(query_params: pulumi.Input[Optional[Union['GetReservedIPQueryParams', 'GetReservedIPQueryParamsDict']]] = None,
                            reserved_ip: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReservedIPResult]:
     """

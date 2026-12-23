@@ -80,7 +80,7 @@ def list_microvm_checkpoints(query_params: Optional[Union['ListMicrovmCheckpoint
         checkpoints=pulumi.get(__ret__, 'checkpoints'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_microvm_checkpoints_output(query_params: pulumi.Input[Optional[Optional[Union['ListMicrovmCheckpointsQueryParams', 'ListMicrovmCheckpointsQueryParamsDict']]]] = None,
+def list_microvm_checkpoints_output(query_params: pulumi.Input[Optional[Union['ListMicrovmCheckpointsQueryParams', 'ListMicrovmCheckpointsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMicrovmCheckpointsResult]:
     """
     Use this data source to access information about an existing resource.

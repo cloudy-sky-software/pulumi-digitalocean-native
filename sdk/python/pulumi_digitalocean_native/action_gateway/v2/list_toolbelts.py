@@ -79,7 +79,7 @@ def list_toolbelts(query_params: Optional[Union['ListToolbeltsQueryParams', 'Lis
     return AwaitableListToolbeltsResult(
         pagination=pulumi.get(__ret__, 'pagination'),
         toolbelts=pulumi.get(__ret__, 'toolbelts'))
-def list_toolbelts_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolbeltsQueryParams', 'ListToolbeltsQueryParamsDict']]]] = None,
+def list_toolbelts_output(query_params: pulumi.Input[Optional[Union['ListToolbeltsQueryParams', 'ListToolbeltsQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolbeltsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -67,7 +67,7 @@ def get_app(id: Optional[_builtins.str] = None,
     return AwaitableGetAppResult(
         app=pulumi.get(__ret__, 'app'))
 def get_app_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                   query_params: pulumi.Input[Optional[Optional[Union['GetAppQueryParams', 'GetAppQueryParamsDict']]]] = None,
+                   query_params: pulumi.Input[Optional[Union['GetAppQueryParams', 'GetAppQueryParamsDict']]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppResult]:
     """
     Use this data source to access information about an existing resource.

@@ -70,7 +70,7 @@ def list_signals_exports(query_params: Optional[Union['ListSignalsExportsQueryPa
     return AwaitableListSignalsExportsResult(
         edges=pulumi.get(__ret__, 'edges'),
         page_info=pulumi.get(__ret__, 'page_info'))
-def list_signals_exports_output(query_params: pulumi.Input[Optional[Optional[Union['ListSignalsExportsQueryParams', 'ListSignalsExportsQueryParamsDict']]]] = None,
+def list_signals_exports_output(query_params: pulumi.Input[Optional[Union['ListSignalsExportsQueryParams', 'ListSignalsExportsQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSignalsExportsResult]:
     """
     Use this data source to access information about an existing resource.

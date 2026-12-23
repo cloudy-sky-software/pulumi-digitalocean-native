@@ -80,7 +80,7 @@ def list_sizes(query_params: Optional[Union['ListSizesQueryParams', 'ListSizesQu
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         sizes=pulumi.get(__ret__, 'sizes'))
-def list_sizes_output(query_params: pulumi.Input[Optional[Optional[Union['ListSizesQueryParams', 'ListSizesQueryParamsDict']]]] = None,
+def list_sizes_output(query_params: pulumi.Input[Optional[Union['ListSizesQueryParams', 'ListSizesQueryParamsDict']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSizesResult]:
     """
     Use this data source to access information about an existing resource.

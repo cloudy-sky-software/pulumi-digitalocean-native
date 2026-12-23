@@ -84,7 +84,7 @@ def list_droplets_firewalls(droplet_id: Optional[_builtins.str] = None,
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
 def list_droplets_firewalls_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['ListDropletsFirewallsQueryParams', 'ListDropletsFirewallsQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['ListDropletsFirewallsQueryParams', 'ListDropletsFirewallsQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsFirewallsResult]:
     """
     Use this data source to access information about an existing resource.

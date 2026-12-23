@@ -209,14 +209,14 @@ def execute_harness_session_sandbox_exec(argv: Optional[Sequence[_builtins.str]]
         stdout=pulumi.get(__ret__, 'stdout'),
         timeout_seconds=pulumi.get(__ret__, 'timeout_seconds'),
         workdir=pulumi.get(__ret__, 'workdir'))
-def execute_harness_session_sandbox_exec_output(argv: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                                                env: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                                                keep_stdin_open: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['HarnessSessionSandboxExecQueryParams', 'HarnessSessionSandboxExecQueryParamsDict', 'outputs.HarnessSessionSandboxExecQueryParams']]]] = None,
+def execute_harness_session_sandbox_exec_output(argv: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                                                keep_stdin_open: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                query_params: pulumi.Input[Optional[Union['HarnessSessionSandboxExecQueryParams', 'HarnessSessionSandboxExecQueryParamsDict', 'outputs.HarnessSessionSandboxExecQueryParams']]] = None,
                                                 session_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                stdin: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                timeout_seconds: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                workdir: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                stdin: pulumi.Input[Optional[_builtins.str]] = None,
+                                                timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                                                workdir: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessSessionSandboxExecResult]:
     """
     Use this data source to access information about an existing resource.

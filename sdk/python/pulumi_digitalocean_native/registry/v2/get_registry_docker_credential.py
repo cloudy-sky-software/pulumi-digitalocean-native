@@ -59,7 +59,7 @@ def get_registry_docker_credential(query_params: Optional[Union['GetRegistryDock
 
     return AwaitableGetRegistryDockerCredentialResult(
         auths=pulumi.get(__ret__, 'auths'))
-def get_registry_docker_credential_output(query_params: pulumi.Input[Optional[Optional[Union['GetRegistryDockerCredentialQueryParams', 'GetRegistryDockerCredentialQueryParamsDict']]]] = None,
+def get_registry_docker_credential_output(query_params: pulumi.Input[Optional[Union['GetRegistryDockerCredentialQueryParams', 'GetRegistryDockerCredentialQueryParamsDict']]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistryDockerCredentialResult]:
     """
     Use this data source to access information about an existing resource.

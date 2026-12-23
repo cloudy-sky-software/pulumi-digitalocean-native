@@ -104,7 +104,7 @@ class GetMicrovmCheckpointQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -112,25 +112,25 @@ class GetMicrovmCheckpointQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmCheckpointQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -138,11 +138,11 @@ class GetMicrovmImageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    arch: NotRequired[_builtins.str]
+    arch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The CPU architecture of the images. Only `x86_64` is available today.
     """
@@ -150,13 +150,13 @@ class GetMicrovmImageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmImageQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 arch: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 arch: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str arch: The CPU architecture of the images. Only `x86_64` is available today.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] arch: The CPU architecture of the images. Only `x86_64` is available today.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -167,26 +167,26 @@ class GetMicrovmImageQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def arch(self) -> Optional[_builtins.str]:
+    def arch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The CPU architecture of the images. Only `x86_64` is available today.
         """
         return pulumi.get(self, "arch")
 
     @arch.setter
-    def arch(self, value: Optional[_builtins.str]):
+    def arch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "arch", value)
 
 
@@ -194,7 +194,7 @@ class GetMicrovmQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -202,25 +202,25 @@ class GetMicrovmQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -359,7 +359,7 @@ class GetMicrovmsOptionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -367,25 +367,25 @@ class GetMicrovmsOptionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMicrovmsOptionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -446,7 +446,7 @@ class ListMicrovmAccessTokensQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -454,25 +454,25 @@ class ListMicrovmAccessTokensQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMicrovmAccessTokensQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -480,19 +480,19 @@ class ListMicrovmCheckpointsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    microvm_id: NotRequired[_builtins.str]
+    microvm_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return checkpoints taken from this MicroVM.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page.
     """
@@ -500,17 +500,17 @@ class ListMicrovmCheckpointsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMicrovmCheckpointsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 microvm_id: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str microvm_id: Only return checkpoints taken from this MicroVM.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] microvm_id: Only return checkpoints taken from this MicroVM.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -527,50 +527,50 @@ class ListMicrovmCheckpointsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="microvmId")
-    def microvm_id(self) -> Optional[_builtins.str]:
+    def microvm_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return checkpoints taken from this MicroVM.
         """
         return pulumi.get(self, "microvm_id")
 
     @microvm_id.setter
-    def microvm_id(self, value: Optional[_builtins.str]):
+    def microvm_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "microvm_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -578,7 +578,7 @@ class ListMicrovmImageCategoriesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -586,25 +586,25 @@ class ListMicrovmImageCategoriesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMicrovmImageCategoriesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -612,23 +612,23 @@ class ListMicrovmImagesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    arch: NotRequired[_builtins.str]
+    arch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The CPU architecture of the images. Only `x86_64` is available today.
     """
-    category: NotRequired[_builtins.str]
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return the images of this category. Use a slug from `/v2/microvms/microvm_image_categories`. Omit it to list every category.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page.
     """
@@ -636,19 +636,19 @@ class ListMicrovmImagesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMicrovmImagesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 arch: Optional[_builtins.str] = None,
-                 category: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 arch: pulumi.Input[Optional[_builtins.str]] = None,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str arch: The CPU architecture of the images. Only `x86_64` is available today.
-        :param _builtins.str category: Only return the images of this category. Use a slug from `/v2/microvms/microvm_image_categories`. Omit it to list every category.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] arch: The CPU architecture of the images. Only `x86_64` is available today.
+        :param pulumi.Input[_builtins.str] category: Only return the images of this category. Use a slug from `/v2/microvms/microvm_image_categories`. Omit it to list every category.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -669,62 +669,62 @@ class ListMicrovmImagesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def arch(self) -> Optional[_builtins.str]:
+    def arch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The CPU architecture of the images. Only `x86_64` is available today.
         """
         return pulumi.get(self, "arch")
 
     @arch.setter
-    def arch(self, value: Optional[_builtins.str]):
+    def arch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "arch", value)
 
     @_builtins.property
     @pulumi.getter
-    def category(self) -> Optional[_builtins.str]:
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return the images of this category. Use a slug from `/v2/microvms/microvm_image_categories`. Omit it to list every category.
         """
         return pulumi.get(self, "category")
 
     @category.setter
-    def category(self, value: Optional[_builtins.str]):
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "category", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -732,27 +732,27 @@ class ListMicrovmsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return MicroVMs whose name contains this substring (case-insensitive).
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page.
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return MicroVMs in this region.
     """
-    tag_name: NotRequired[_builtins.str]
+    tag_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return MicroVMs with this tag. A tag that matches no MicroVMs returns an empty list.
     """
@@ -760,21 +760,21 @@ class ListMicrovmsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMicrovmsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 name: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 region: Optional[_builtins.str] = None,
-                 tag_name: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str name: Only return MicroVMs whose name contains this substring (case-insensitive).
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page.
-        :param _builtins.str region: Only return MicroVMs in this region.
-        :param _builtins.str tag_name: Only return MicroVMs with this tag. A tag that matches no MicroVMs returns an empty list.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] name: Only return MicroVMs whose name contains this substring (case-insensitive).
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page.
+        :param pulumi.Input[_builtins.str] region: Only return MicroVMs in this region.
+        :param pulumi.Input[_builtins.str] tag_name: Only return MicroVMs with this tag. A tag that matches no MicroVMs returns an empty list.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -795,74 +795,74 @@ class ListMicrovmsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return MicroVMs whose name contains this substring (case-insensitive).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return MicroVMs in this region.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="tagName")
-    def tag_name(self) -> Optional[_builtins.str]:
+    def tag_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return MicroVMs with this tag. A tag that matches no MicroVMs returns an empty list.
         """
         return pulumi.get(self, "tag_name")
 
     @tag_name.setter
-    def tag_name(self, value: Optional[_builtins.str]):
+    def tag_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tag_name", value)
 
 
@@ -2038,7 +2038,7 @@ class MicrovmsPauseCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2046,25 +2046,25 @@ class MicrovmsPauseCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MicrovmsPauseCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2072,7 +2072,7 @@ class MicrovmsPauseQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['MicrovmsPauseCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['MicrovmsPauseCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2080,25 +2080,25 @@ class MicrovmsPauseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MicrovmsPauseQueryParams:
     def __init__(__self__, *,
-                 create: Optional['MicrovmsPauseCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['MicrovmsPauseCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'MicrovmsPauseCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['MicrovmsPauseCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['MicrovmsPauseCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['MicrovmsPauseCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['MicrovmsPauseCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['MicrovmsPauseCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2106,7 +2106,7 @@ class MicrovmsResumeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2114,25 +2114,25 @@ class MicrovmsResumeCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MicrovmsResumeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2140,7 +2140,7 @@ class MicrovmsResumeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['MicrovmsResumeCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['MicrovmsResumeCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2148,25 +2148,25 @@ class MicrovmsResumeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MicrovmsResumeQueryParams:
     def __init__(__self__, *,
-                 create: Optional['MicrovmsResumeCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['MicrovmsResumeCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'MicrovmsResumeCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['MicrovmsResumeCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['MicrovmsResumeCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['MicrovmsResumeCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['MicrovmsResumeCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['MicrovmsResumeCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2174,7 +2174,7 @@ class MicrovmsRunCommandCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2182,25 +2182,25 @@ class MicrovmsRunCommandCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MicrovmsRunCommandCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2208,7 +2208,7 @@ class MicrovmsRunCommandQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['MicrovmsRunCommandCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['MicrovmsRunCommandCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2216,25 +2216,25 @@ class MicrovmsRunCommandQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MicrovmsRunCommandQueryParams:
     def __init__(__self__, *,
-                 create: Optional['MicrovmsRunCommandCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['MicrovmsRunCommandCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'MicrovmsRunCommandCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['MicrovmsRunCommandCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['MicrovmsRunCommandCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['MicrovmsRunCommandCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['MicrovmsRunCommandCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['MicrovmsRunCommandCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

@@ -83,7 +83,7 @@ def list_vpc_subnets(query_params: Optional[Union['ListVpcSubnetsQueryParams', '
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         vpc_subnets=pulumi.get(__ret__, 'vpc_subnets'))
-def list_vpc_subnets_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcSubnetsQueryParams', 'ListVpcSubnetsQueryParamsDict']]]] = None,
+def list_vpc_subnets_output(query_params: pulumi.Input[Optional[Union['ListVpcSubnetsQueryParams', 'ListVpcSubnetsQueryParamsDict']]] = None,
                             vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcSubnetsResult]:
     """

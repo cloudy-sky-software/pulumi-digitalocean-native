@@ -62,7 +62,7 @@ def get_volume(query_params: Optional[Union['GetVolumeQueryParams', 'GetVolumeQu
 
     return AwaitableGetVolumeResult(
         volume=pulumi.get(__ret__, 'volume'))
-def get_volume_output(query_params: pulumi.Input[Optional[Optional[Union['GetVolumeQueryParams', 'GetVolumeQueryParamsDict']]]] = None,
+def get_volume_output(query_params: pulumi.Input[Optional[Union['GetVolumeQueryParams', 'GetVolumeQueryParamsDict']]] = None,
                       volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeResult]:
     """

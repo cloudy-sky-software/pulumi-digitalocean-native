@@ -64,7 +64,7 @@ def get_monitoring_alert_policy(alert_uuid: Optional[_builtins.str] = None,
     return AwaitableGetMonitoringAlertPolicyResult(
         policy=pulumi.get(__ret__, 'policy'))
 def get_monitoring_alert_policy_output(alert_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['GetMonitoringAlertPolicyQueryParams', 'GetMonitoringAlertPolicyQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['GetMonitoringAlertPolicyQueryParams', 'GetMonitoringAlertPolicyQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitoringAlertPolicyResult]:
     """
     Use this data source to access information about an existing resource.

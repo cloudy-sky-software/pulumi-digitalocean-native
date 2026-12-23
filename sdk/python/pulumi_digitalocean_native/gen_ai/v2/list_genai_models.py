@@ -92,7 +92,7 @@ def list_genai_models(query_params: Optional[Union['ListGenaiModelsQueryParams',
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         models=pulumi.get(__ret__, 'models'))
-def list_genai_models_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiModelsQueryParams', 'ListGenaiModelsQueryParamsDict']]]] = None,
+def list_genai_models_output(query_params: pulumi.Input[Optional[Union['ListGenaiModelsQueryParams', 'ListGenaiModelsQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiModelsResult]:
     """
     Use this data source to access information about an existing resource.

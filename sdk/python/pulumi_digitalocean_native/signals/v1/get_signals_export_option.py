@@ -62,7 +62,7 @@ def get_signals_export_option(query_params: Optional[Union['GetSignalsExportOpti
 
     return AwaitableGetSignalsExportOptionResult(
         filters=pulumi.get(__ret__, 'filters'))
-def get_signals_export_option_output(query_params: pulumi.Input[Optional[Optional[Union['GetSignalsExportOptionQueryParams', 'GetSignalsExportOptionQueryParamsDict']]]] = None,
+def get_signals_export_option_output(query_params: pulumi.Input[Optional[Union['GetSignalsExportOptionQueryParams', 'GetSignalsExportOptionQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSignalsExportOptionResult]:
     """
     Use this data source to access information about an existing resource.

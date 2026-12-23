@@ -67,7 +67,7 @@ def list_genai_evaluation_runs_by_test_case(evaluation_test_case_uuid: Optional[
     return AwaitableListGenaiEvaluationRunsByTestCaseResult(
         evaluation_runs=pulumi.get(__ret__, 'evaluation_runs'))
 def list_genai_evaluation_runs_by_test_case_output(evaluation_test_case_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   query_params: pulumi.Input[Optional[Optional[Union['ListGenaiEvaluationRunsByTestCaseQueryParams', 'ListGenaiEvaluationRunsByTestCaseQueryParamsDict']]]] = None,
+                                                   query_params: pulumi.Input[Optional[Union['ListGenaiEvaluationRunsByTestCaseQueryParams', 'ListGenaiEvaluationRunsByTestCaseQueryParamsDict']]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiEvaluationRunsByTestCaseResult]:
     """
     Use this data source to access information about an existing resource.

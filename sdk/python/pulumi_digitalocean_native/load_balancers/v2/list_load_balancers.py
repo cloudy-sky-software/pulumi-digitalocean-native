@@ -80,7 +80,7 @@ def list_load_balancers(query_params: Optional[Union['ListLoadBalancersQueryPara
         links=pulumi.get(__ret__, 'links'),
         load_balancers=pulumi.get(__ret__, 'load_balancers'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_load_balancers_output(query_params: pulumi.Input[Optional[Optional[Union['ListLoadBalancersQueryParams', 'ListLoadBalancersQueryParamsDict']]]] = None,
+def list_load_balancers_output(query_params: pulumi.Input[Optional[Union['ListLoadBalancersQueryParams', 'ListLoadBalancersQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListLoadBalancersResult]:
     """
     Use this data source to access information about an existing resource.

@@ -73,7 +73,7 @@ def get_genai_simulation_episode(episode_uuid: Optional[_builtins.str] = None,
     return AwaitableGetGenaiSimulationEpisodeResult(
         episode=pulumi.get(__ret__, 'episode'))
 def get_genai_simulation_episode_output(episode_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['GetGenaiSimulationEpisodeQueryParams', 'GetGenaiSimulationEpisodeQueryParamsDict']]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['GetGenaiSimulationEpisodeQueryParams', 'GetGenaiSimulationEpisodeQueryParamsDict']]] = None,
                                         run_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiSimulationEpisodeResult]:
     """

@@ -68,7 +68,7 @@ def get_kubernetes_node_pool(cluster_id: Optional[_builtins.str] = None,
         node_pool=pulumi.get(__ret__, 'node_pool'))
 def get_kubernetes_node_pool_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     node_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['GetKubernetesNodePoolQueryParams', 'GetKubernetesNodePoolQueryParamsDict']]]] = None,
+                                    query_params: pulumi.Input[Optional[Union['GetKubernetesNodePoolQueryParams', 'GetKubernetesNodePoolQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesNodePoolResult]:
     """
     Use this data source to access information about an existing resource.

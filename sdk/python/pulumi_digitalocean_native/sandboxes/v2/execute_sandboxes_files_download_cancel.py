@@ -123,8 +123,8 @@ def execute_sandboxes_files_download_cancel(query_params: Optional[Union['Sandbo
         reason=pulumi.get(__ret__, 'reason'),
         status=pulumi.get(__ret__, 'status'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
-def execute_sandboxes_files_download_cancel_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesFilesDownloadCancelQueryParams', 'SandboxesFilesDownloadCancelQueryParamsDict', 'outputs.SandboxesFilesDownloadCancelQueryParams']]]] = None,
-                                                   reason: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_sandboxes_files_download_cancel_output(query_params: pulumi.Input[Optional[Union['SandboxesFilesDownloadCancelQueryParams', 'SandboxesFilesDownloadCancelQueryParamsDict', 'outputs.SandboxesFilesDownloadCancelQueryParams']]] = None,
+                                                   reason: pulumi.Input[Optional[_builtins.str]] = None,
                                                    sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    transfer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesFilesDownloadCancelResult]:

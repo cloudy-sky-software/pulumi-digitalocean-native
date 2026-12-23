@@ -156,7 +156,7 @@ def get_inference_video(query_params: Optional[Union['GetInferenceVideoQueryPara
         output=pulumi.get(__ret__, 'output'),
         status=pulumi.get(__ret__, 'status'),
         x_request_id=pulumi.get(__ret__, 'x_request_id'))
-def get_inference_video_output(query_params: pulumi.Input[Optional[Optional[Union['GetInferenceVideoQueryParams', 'GetInferenceVideoQueryParamsDict']]]] = None,
+def get_inference_video_output(query_params: pulumi.Input[Optional[Union['GetInferenceVideoQueryParams', 'GetInferenceVideoQueryParamsDict']]] = None,
                                video_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceVideoResult]:
     """

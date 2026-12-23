@@ -147,9 +147,9 @@ def execute_mcp_servers_run_resync(query_params: Optional[Union['McpServersRunRe
         reconnect_connection_id=pulumi.get(__ret__, 'reconnect_connection_id'),
         tools=pulumi.get(__ret__, 'tools'),
         user_id=pulumi.get(__ret__, 'user_id'))
-def execute_mcp_servers_run_resync_output(query_params: pulumi.Input[Optional[Optional[Union['McpServersRunResyncQueryParams', 'McpServersRunResyncQueryParamsDict', 'outputs.McpServersRunResyncQueryParams']]]] = None,
+def execute_mcp_servers_run_resync_output(query_params: pulumi.Input[Optional[Union['McpServersRunResyncQueryParams', 'McpServersRunResyncQueryParamsDict', 'outputs.McpServersRunResyncQueryParams']]] = None,
                                           server_ref: pulumi.Input[Optional[_builtins.str]] = None,
-                                          user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          user_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteMcpServersRunResyncResult]:
     """
     Selects the server to discover.

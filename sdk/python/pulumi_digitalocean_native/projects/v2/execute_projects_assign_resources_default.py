@@ -79,8 +79,8 @@ def execute_projects_assign_resources_default(query_params: Optional[Union['Proj
     return AwaitableExecuteProjectsAssignResourcesDefaultResult(
         query_params=pulumi.get(__ret__, 'query_params'),
         resources=pulumi.get(__ret__, 'resources'))
-def execute_projects_assign_resources_default_output(query_params: pulumi.Input[Optional[Optional[Union['ProjectsAssignResourcesDefaultQueryParams', 'ProjectsAssignResourcesDefaultQueryParamsDict', 'outputs.ProjectsAssignResourcesDefaultQueryParams']]]] = None,
-                                                     resources: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def execute_projects_assign_resources_default_output(query_params: pulumi.Input[Optional[Union['ProjectsAssignResourcesDefaultQueryParams', 'ProjectsAssignResourcesDefaultQueryParamsDict', 'outputs.ProjectsAssignResourcesDefaultQueryParams']]] = None,
+                                                     resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteProjectsAssignResourcesDefaultResult]:
     """
     Use this data source to access information about an existing resource.

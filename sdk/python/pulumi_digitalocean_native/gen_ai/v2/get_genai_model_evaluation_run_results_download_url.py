@@ -81,7 +81,7 @@ def get_genai_model_evaluation_run_results_download_url(eval_run_uuid: Optional[
         download_url=pulumi.get(__ret__, 'download_url'),
         expires_at=pulumi.get(__ret__, 'expires_at'))
 def get_genai_model_evaluation_run_results_download_url_output(eval_run_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                               query_params: pulumi.Input[Optional[Optional[Union['GetGenaiModelEvaluationRunResultsDownloadUrlQueryParams', 'GetGenaiModelEvaluationRunResultsDownloadUrlQueryParamsDict']]]] = None,
+                                                               query_params: pulumi.Input[Optional[Union['GetGenaiModelEvaluationRunResultsDownloadUrlQueryParams', 'GetGenaiModelEvaluationRunResultsDownloadUrlQueryParamsDict']]] = None,
                                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiModelEvaluationRunResultsDownloadUrlResult]:
     """
     Use this data source to access information about an existing resource.

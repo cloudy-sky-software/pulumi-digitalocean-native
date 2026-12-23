@@ -107,9 +107,9 @@ def execute_apps_list_metrics_bandwidth_daily(app_ids: Optional[Sequence[_builti
         app_ids=pulumi.get(__ret__, 'app_ids'),
         date=pulumi.get(__ret__, 'date'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_apps_list_metrics_bandwidth_daily_output(app_ids: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                                                     date: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     query_params: pulumi.Input[Optional[Optional[Union['AppsListMetricsBandwidthDailyQueryParams', 'AppsListMetricsBandwidthDailyQueryParamsDict', 'outputs.AppsListMetricsBandwidthDailyQueryParams']]]] = None,
+def execute_apps_list_metrics_bandwidth_daily_output(app_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                     date: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     query_params: pulumi.Input[Optional[Union['AppsListMetricsBandwidthDailyQueryParams', 'AppsListMetricsBandwidthDailyQueryParamsDict', 'outputs.AppsListMetricsBandwidthDailyQueryParams']]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsListMetricsBandwidthDailyResult]:
     """
     Use this data source to access information about an existing resource.

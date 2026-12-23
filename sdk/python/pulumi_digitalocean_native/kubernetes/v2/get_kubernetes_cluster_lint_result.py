@@ -105,7 +105,7 @@ def get_kubernetes_cluster_lint_result(cluster_id: Optional[_builtins.str] = Non
         requested_at=pulumi.get(__ret__, 'requested_at'),
         run_id=pulumi.get(__ret__, 'run_id'))
 def get_kubernetes_cluster_lint_result_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              query_params: pulumi.Input[Optional[Optional[Union['GetKubernetesClusterLintResultQueryParams', 'GetKubernetesClusterLintResultQueryParamsDict']]]] = None,
+                                              query_params: pulumi.Input[Optional[Union['GetKubernetesClusterLintResultQueryParams', 'GetKubernetesClusterLintResultQueryParamsDict']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesClusterLintResultResult]:
     """
     Use this data source to access information about an existing resource.

@@ -131,7 +131,7 @@ def list_genai_simulation_runs(query_params: Optional[Union['ListGenaiSimulation
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         simulation_runs=pulumi.get(__ret__, 'simulation_runs'))
-def list_genai_simulation_runs_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiSimulationRunsQueryParams', 'ListGenaiSimulationRunsQueryParamsDict']]]] = None,
+def list_genai_simulation_runs_output(query_params: pulumi.Input[Optional[Union['ListGenaiSimulationRunsQueryParams', 'ListGenaiSimulationRunsQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiSimulationRunsResult]:
     """
     Use this data source to access information about an existing resource.

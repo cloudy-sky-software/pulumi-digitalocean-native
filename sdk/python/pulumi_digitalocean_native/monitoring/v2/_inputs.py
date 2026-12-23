@@ -241,7 +241,7 @@ class GetMonitoringAlertPolicyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -249,25 +249,25 @@ class GetMonitoringAlertPolicyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringAlertPolicyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -275,23 +275,23 @@ class GetMonitoringAppCPUPercentageMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    app_id: _builtins.str
+    app_id: pulumi.Input[_builtins.str]
     """
     The app UUID.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    app_component: NotRequired[_builtins.str]
+    app_component: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The app component name.
     """
@@ -299,19 +299,19 @@ class GetMonitoringAppCPUPercentageMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringAppCPUPercentageMetricQueryParams:
     def __init__(__self__, *,
-                 app_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 app_component: Optional[_builtins.str] = None):
+                 app_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 app_component: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str app_id: The app UUID.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str app_component: The app component name.
+        :param pulumi.Input[_builtins.str] app_id: The app UUID.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] app_component: The app component name.
         """
         pulumi.set(__self__, "app_id", app_id)
         pulumi.set(__self__, "end", end)
@@ -323,62 +323,62 @@ class GetMonitoringAppCPUPercentageMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="appId")
-    def app_id(self) -> _builtins.str:
+    def app_id(self) -> pulumi.Input[_builtins.str]:
         """
         The app UUID.
         """
         return pulumi.get(self, "app_id")
 
     @app_id.setter
-    def app_id(self, value: _builtins.str):
+    def app_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "app_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="appComponent")
-    def app_component(self) -> Optional[_builtins.str]:
+    def app_component(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The app component name.
         """
         return pulumi.get(self, "app_component")
 
     @app_component.setter
-    def app_component(self, value: Optional[_builtins.str]):
+    def app_component(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "app_component", value)
 
 
@@ -386,23 +386,23 @@ class GetMonitoringAppMemoryPercentageMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    app_id: _builtins.str
+    app_id: pulumi.Input[_builtins.str]
     """
     The app UUID.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    app_component: NotRequired[_builtins.str]
+    app_component: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The app component name.
     """
@@ -410,19 +410,19 @@ class GetMonitoringAppMemoryPercentageMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringAppMemoryPercentageMetricQueryParams:
     def __init__(__self__, *,
-                 app_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 app_component: Optional[_builtins.str] = None):
+                 app_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 app_component: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str app_id: The app UUID.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str app_component: The app component name.
+        :param pulumi.Input[_builtins.str] app_id: The app UUID.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] app_component: The app component name.
         """
         pulumi.set(__self__, "app_id", app_id)
         pulumi.set(__self__, "end", end)
@@ -434,62 +434,62 @@ class GetMonitoringAppMemoryPercentageMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="appId")
-    def app_id(self) -> _builtins.str:
+    def app_id(self) -> pulumi.Input[_builtins.str]:
         """
         The app UUID.
         """
         return pulumi.get(self, "app_id")
 
     @app_id.setter
-    def app_id(self, value: _builtins.str):
+    def app_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "app_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="appComponent")
-    def app_component(self) -> Optional[_builtins.str]:
+    def app_component(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The app component name.
         """
         return pulumi.get(self, "app_component")
 
     @app_component.setter
-    def app_component(self, value: Optional[_builtins.str]):
+    def app_component(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "app_component", value)
 
 
@@ -497,23 +497,23 @@ class GetMonitoringAppRestartCountMetricsYmlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    app_id: _builtins.str
+    app_id: pulumi.Input[_builtins.str]
     """
     The app UUID.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    app_component: NotRequired[_builtins.str]
+    app_component: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The app component name.
     """
@@ -521,19 +521,19 @@ class GetMonitoringAppRestartCountMetricsYmlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringAppRestartCountMetricsYmlQueryParams:
     def __init__(__self__, *,
-                 app_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 app_component: Optional[_builtins.str] = None):
+                 app_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 app_component: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str app_id: The app UUID.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str app_component: The app component name.
+        :param pulumi.Input[_builtins.str] app_id: The app UUID.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] app_component: The app component name.
         """
         pulumi.set(__self__, "app_id", app_id)
         pulumi.set(__self__, "end", end)
@@ -545,62 +545,62 @@ class GetMonitoringAppRestartCountMetricsYmlQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="appId")
-    def app_id(self) -> _builtins.str:
+    def app_id(self) -> pulumi.Input[_builtins.str]:
         """
         The app UUID.
         """
         return pulumi.get(self, "app_id")
 
     @app_id.setter
-    def app_id(self, value: _builtins.str):
+    def app_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "app_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="appComponent")
-    def app_component(self) -> Optional[_builtins.str]:
+    def app_component(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The app component name.
         """
         return pulumi.get(self, "app_component")
 
     @app_component.setter
-    def app_component(self, value: Optional[_builtins.str]):
+    def app_component(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "app_component", value)
 
 
@@ -608,23 +608,23 @@ class GetMonitoringDatabaseMysqlCpuUsageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    aggregate: 'GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate'
+    aggregate: pulumi.Input['GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate']
     """
     Aggregation over the time range (avg, max, or min).
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -632,19 +632,19 @@ class GetMonitoringDatabaseMysqlCpuUsageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlCpuUsageQueryParams:
     def __init__(__self__, *,
-                 aggregate: 'GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate',
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 aggregate: pulumi.Input['GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate'],
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param 'GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate' aggregate: Aggregation over the time range (avg, max, or min).
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate'] aggregate: Aggregation over the time range (avg, max, or min).
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "db_id", db_id)
@@ -655,62 +655,62 @@ class GetMonitoringDatabaseMysqlCpuUsageQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def aggregate(self) -> 'GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate':
+    def aggregate(self) -> pulumi.Input['GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate']:
         """
         Aggregation over the time range (avg, max, or min).
         """
         return pulumi.get(self, "aggregate")
 
     @aggregate.setter
-    def aggregate(self, value: 'GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate'):
+    def aggregate(self, value: pulumi.Input['GetMonitoringDatabaseMysqlCpuUsageQueryParamsAggregate']):
         pulumi.set(self, "aggregate", value)
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -718,23 +718,23 @@ class GetMonitoringDatabaseMysqlDiskUsageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    aggregate: 'GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate'
+    aggregate: pulumi.Input['GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate']
     """
     Aggregation over the time range (avg, max, or min).
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -742,19 +742,19 @@ class GetMonitoringDatabaseMysqlDiskUsageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlDiskUsageQueryParams:
     def __init__(__self__, *,
-                 aggregate: 'GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate',
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 aggregate: pulumi.Input['GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate'],
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param 'GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate' aggregate: Aggregation over the time range (avg, max, or min).
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate'] aggregate: Aggregation over the time range (avg, max, or min).
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "db_id", db_id)
@@ -765,62 +765,62 @@ class GetMonitoringDatabaseMysqlDiskUsageQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def aggregate(self) -> 'GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate':
+    def aggregate(self) -> pulumi.Input['GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate']:
         """
         Aggregation over the time range (avg, max, or min).
         """
         return pulumi.get(self, "aggregate")
 
     @aggregate.setter
-    def aggregate(self, value: 'GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate'):
+    def aggregate(self, value: pulumi.Input['GetMonitoringDatabaseMysqlDiskUsageQueryParamsAggregate']):
         pulumi.set(self, "aggregate", value)
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -828,19 +828,19 @@ class GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -848,17 +848,17 @@ class GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -868,50 +868,50 @@ class GetMonitoringDatabaseMysqlIndexVsSequentialReadQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -919,27 +919,27 @@ class GetMonitoringDatabaseMysqlLoadQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    aggregate: 'GetMonitoringDatabaseMysqlLoadQueryParamsAggregate'
+    aggregate: pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsAggregate']
     """
     Aggregation over the time range (avg or max).
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    metric: 'GetMonitoringDatabaseMysqlLoadQueryParamsMetric'
+    metric: pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsMetric']
     """
     Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -947,21 +947,21 @@ class GetMonitoringDatabaseMysqlLoadQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlLoadQueryParams:
     def __init__(__self__, *,
-                 aggregate: 'GetMonitoringDatabaseMysqlLoadQueryParamsAggregate',
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 metric: 'GetMonitoringDatabaseMysqlLoadQueryParamsMetric',
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 aggregate: pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsAggregate'],
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 metric: pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsMetric'],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param 'GetMonitoringDatabaseMysqlLoadQueryParamsAggregate' aggregate: Aggregation over the time range (avg or max).
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param 'GetMonitoringDatabaseMysqlLoadQueryParamsMetric' metric: Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsAggregate'] aggregate: Aggregation over the time range (avg or max).
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsMetric'] metric: Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "db_id", db_id)
@@ -973,74 +973,74 @@ class GetMonitoringDatabaseMysqlLoadQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def aggregate(self) -> 'GetMonitoringDatabaseMysqlLoadQueryParamsAggregate':
+    def aggregate(self) -> pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsAggregate']:
         """
         Aggregation over the time range (avg or max).
         """
         return pulumi.get(self, "aggregate")
 
     @aggregate.setter
-    def aggregate(self, value: 'GetMonitoringDatabaseMysqlLoadQueryParamsAggregate'):
+    def aggregate(self, value: pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsAggregate']):
         pulumi.set(self, "aggregate", value)
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def metric(self) -> 'GetMonitoringDatabaseMysqlLoadQueryParamsMetric':
+    def metric(self) -> pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsMetric']:
         """
         Load window: **load1** (1-minute), **load5** (5-minute), **load15** (15-minute). The value is either average or max over that window, depending on the **aggregate** parameter (avg or max).
         """
         return pulumi.get(self, "metric")
 
     @metric.setter
-    def metric(self, value: 'GetMonitoringDatabaseMysqlLoadQueryParamsMetric'):
+    def metric(self, value: pulumi.Input['GetMonitoringDatabaseMysqlLoadQueryParamsMetric']):
         pulumi.set(self, "metric", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1048,23 +1048,23 @@ class GetMonitoringDatabaseMysqlMemoryUsageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    aggregate: 'GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate'
+    aggregate: pulumi.Input['GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate']
     """
     Aggregation over the time range (avg, max, or min).
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1072,19 +1072,19 @@ class GetMonitoringDatabaseMysqlMemoryUsageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlMemoryUsageQueryParams:
     def __init__(__self__, *,
-                 aggregate: 'GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate',
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 aggregate: pulumi.Input['GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate'],
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param 'GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate' aggregate: Aggregation over the time range (avg, max, or min).
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate'] aggregate: Aggregation over the time range (avg, max, or min).
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "db_id", db_id)
@@ -1095,62 +1095,62 @@ class GetMonitoringDatabaseMysqlMemoryUsageQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def aggregate(self) -> 'GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate':
+    def aggregate(self) -> pulumi.Input['GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate']:
         """
         Aggregation over the time range (avg, max, or min).
         """
         return pulumi.get(self, "aggregate")
 
     @aggregate.setter
-    def aggregate(self, value: 'GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate'):
+    def aggregate(self, value: pulumi.Input['GetMonitoringDatabaseMysqlMemoryUsageQueryParamsAggregate']):
         pulumi.set(self, "aggregate", value)
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1158,23 +1158,23 @@ class GetMonitoringDatabaseMysqlOpRateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    metric: 'GetMonitoringDatabaseMysqlOpRateQueryParamsMetric'
+    metric: pulumi.Input['GetMonitoringDatabaseMysqlOpRateQueryParamsMetric']
     """
     Operation type (select, insert, update, or delete).
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1182,19 +1182,19 @@ class GetMonitoringDatabaseMysqlOpRateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlOpRateQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 metric: 'GetMonitoringDatabaseMysqlOpRateQueryParamsMetric',
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 metric: pulumi.Input['GetMonitoringDatabaseMysqlOpRateQueryParamsMetric'],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param 'GetMonitoringDatabaseMysqlOpRateQueryParamsMetric' metric: Operation type (select, insert, update, or delete).
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlOpRateQueryParamsMetric'] metric: Operation type (select, insert, update, or delete).
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -1205,62 +1205,62 @@ class GetMonitoringDatabaseMysqlOpRateQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def metric(self) -> 'GetMonitoringDatabaseMysqlOpRateQueryParamsMetric':
+    def metric(self) -> pulumi.Input['GetMonitoringDatabaseMysqlOpRateQueryParamsMetric']:
         """
         Operation type (select, insert, update, or delete).
         """
         return pulumi.get(self, "metric")
 
     @metric.setter
-    def metric(self, value: 'GetMonitoringDatabaseMysqlOpRateQueryParamsMetric'):
+    def metric(self, value: pulumi.Input['GetMonitoringDatabaseMysqlOpRateQueryParamsMetric']):
         pulumi.set(self, "metric", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1268,27 +1268,27 @@ class GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    metric: 'GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric'
+    metric: pulumi.Input['GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric']
     """
     Table I/O operation (insert, fetch, update, or delete).
     """
-    schema: _builtins.str
+    schema: pulumi.Input[_builtins.str]
     """
     The schema (database) name.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1296,21 +1296,21 @@ class GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlSchemaLatencyQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 metric: 'GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric',
-                 schema: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 metric: pulumi.Input['GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric'],
+                 schema: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param 'GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric' metric: Table I/O operation (insert, fetch, update, or delete).
-        :param _builtins.str schema: The schema (database) name.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric'] metric: Table I/O operation (insert, fetch, update, or delete).
+        :param pulumi.Input[_builtins.str] schema: The schema (database) name.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -1322,74 +1322,74 @@ class GetMonitoringDatabaseMysqlSchemaLatencyQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def metric(self) -> 'GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric':
+    def metric(self) -> pulumi.Input['GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric']:
         """
         Table I/O operation (insert, fetch, update, or delete).
         """
         return pulumi.get(self, "metric")
 
     @metric.setter
-    def metric(self, value: 'GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric'):
+    def metric(self, value: pulumi.Input['GetMonitoringDatabaseMysqlSchemaLatencyQueryParamsMetric']):
         pulumi.set(self, "metric", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> _builtins.str:
+    def schema(self) -> pulumi.Input[_builtins.str]:
         """
         The schema (database) name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: _builtins.str):
+    def schema(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "schema", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1397,27 +1397,27 @@ class GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    metric: 'GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric'
+    metric: pulumi.Input['GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric']
     """
     Table I/O operation (insert, fetch, update, or delete).
     """
-    schema: _builtins.str
+    schema: pulumi.Input[_builtins.str]
     """
     The schema (database) name.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1425,21 +1425,21 @@ class GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlSchemaThroughputQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 metric: 'GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric',
-                 schema: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 metric: pulumi.Input['GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric'],
+                 schema: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param 'GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric' metric: Table I/O operation (insert, fetch, update, or delete).
-        :param _builtins.str schema: The schema (database) name.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input['GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric'] metric: Table I/O operation (insert, fetch, update, or delete).
+        :param pulumi.Input[_builtins.str] schema: The schema (database) name.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -1451,74 +1451,74 @@ class GetMonitoringDatabaseMysqlSchemaThroughputQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def metric(self) -> 'GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric':
+    def metric(self) -> pulumi.Input['GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric']:
         """
         Table I/O operation (insert, fetch, update, or delete).
         """
         return pulumi.get(self, "metric")
 
     @metric.setter
-    def metric(self, value: 'GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric'):
+    def metric(self, value: pulumi.Input['GetMonitoringDatabaseMysqlSchemaThroughputQueryParamsMetric']):
         pulumi.set(self, "metric", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> _builtins.str:
+    def schema(self) -> pulumi.Input[_builtins.str]:
         """
         The schema (database) name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: _builtins.str):
+    def schema(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "schema", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1526,19 +1526,19 @@ class GetMonitoringDatabaseMysqlThreadsActiveQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1546,17 +1546,17 @@ class GetMonitoringDatabaseMysqlThreadsActiveQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlThreadsActiveQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -1566,50 +1566,50 @@ class GetMonitoringDatabaseMysqlThreadsActiveQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1617,19 +1617,19 @@ class GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1637,17 +1637,17 @@ class GetMonitoringDatabaseMysqlThreadsConnectedQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlThreadsConnectedQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -1657,50 +1657,50 @@ class GetMonitoringDatabaseMysqlThreadsConnectedQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1708,19 +1708,19 @@ class GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    db_id: _builtins.str
+    db_id: pulumi.Input[_builtins.str]
     """
     The DBaaS cluster UUID (database ID).
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1728,17 +1728,17 @@ class GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams:
     def __init__(__self__, *,
-                 db_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 db_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str db_id: The DBaaS cluster UUID (database ID).
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] db_id: The DBaaS cluster UUID (database ID).
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "db_id", db_id)
         pulumi.set(__self__, "end", end)
@@ -1748,50 +1748,50 @@ class GetMonitoringDatabaseMysqlThreadsCreatedRateQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="dbId")
-    def db_id(self) -> _builtins.str:
+    def db_id(self) -> pulumi.Input[_builtins.str]:
         """
         The DBaaS cluster UUID (database ID).
         """
         return pulumi.get(self, "db_id")
 
     @db_id.setter
-    def db_id(self, value: _builtins.str):
+    def db_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "db_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1799,7 +1799,7 @@ class GetMonitoringDestinationQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1807,25 +1807,25 @@ class GetMonitoringDestinationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDestinationQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1833,19 +1833,19 @@ class GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsDict(Typed
     """
     Query params for the API request.
     """
-    autoscale_pool_id: _builtins.str
+    autoscale_pool_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for an autoscale pool.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1853,17 +1853,17 @@ class GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParamsDict(Typed
 @pulumi.input_type
 class GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams:
     def __init__(__self__, *,
-                 autoscale_pool_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 autoscale_pool_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] autoscale_pool_id: A unique identifier for an autoscale pool.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "autoscale_pool_id", autoscale_pool_id)
         pulumi.set(__self__, "end", end)
@@ -1873,50 +1873,50 @@ class GetMonitoringDropletAutoscaleCurrentCpuUtilizationYmlQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="autoscalePoolId")
-    def autoscale_pool_id(self) -> _builtins.str:
+    def autoscale_pool_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for an autoscale pool.
         """
         return pulumi.get(self, "autoscale_pool_id")
 
     @autoscale_pool_id.setter
-    def autoscale_pool_id(self, value: _builtins.str):
+    def autoscale_pool_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "autoscale_pool_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1924,19 +1924,19 @@ class GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    autoscale_pool_id: _builtins.str
+    autoscale_pool_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for an autoscale pool.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1944,17 +1944,17 @@ class GetMonitoringDropletAutoscaleCurrentInstanceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletAutoscaleCurrentInstanceQueryParams:
     def __init__(__self__, *,
-                 autoscale_pool_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 autoscale_pool_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] autoscale_pool_id: A unique identifier for an autoscale pool.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "autoscale_pool_id", autoscale_pool_id)
         pulumi.set(__self__, "end", end)
@@ -1964,50 +1964,50 @@ class GetMonitoringDropletAutoscaleCurrentInstanceQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="autoscalePoolId")
-    def autoscale_pool_id(self) -> _builtins.str:
+    def autoscale_pool_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for an autoscale pool.
         """
         return pulumi.get(self, "autoscale_pool_id")
 
     @autoscale_pool_id.setter
-    def autoscale_pool_id(self, value: _builtins.str):
+    def autoscale_pool_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "autoscale_pool_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2015,19 +2015,19 @@ class GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsDict(Typed
     """
     Query params for the API request.
     """
-    autoscale_pool_id: _builtins.str
+    autoscale_pool_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for an autoscale pool.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2035,17 +2035,17 @@ class GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParamsDict(Typed
 @pulumi.input_type
 class GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams:
     def __init__(__self__, *,
-                 autoscale_pool_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 autoscale_pool_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] autoscale_pool_id: A unique identifier for an autoscale pool.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "autoscale_pool_id", autoscale_pool_id)
         pulumi.set(__self__, "end", end)
@@ -2055,50 +2055,50 @@ class GetMonitoringDropletAutoscaleCurrentMemoryUtilizationQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="autoscalePoolId")
-    def autoscale_pool_id(self) -> _builtins.str:
+    def autoscale_pool_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for an autoscale pool.
         """
         return pulumi.get(self, "autoscale_pool_id")
 
     @autoscale_pool_id.setter
-    def autoscale_pool_id(self, value: _builtins.str):
+    def autoscale_pool_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "autoscale_pool_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2106,19 +2106,19 @@ class GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    autoscale_pool_id: _builtins.str
+    autoscale_pool_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for an autoscale pool.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2126,17 +2126,17 @@ class GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams:
     def __init__(__self__, *,
-                 autoscale_pool_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 autoscale_pool_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] autoscale_pool_id: A unique identifier for an autoscale pool.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "autoscale_pool_id", autoscale_pool_id)
         pulumi.set(__self__, "end", end)
@@ -2146,50 +2146,50 @@ class GetMonitoringDropletAutoscaleTarCpuUtilizationQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="autoscalePoolId")
-    def autoscale_pool_id(self) -> _builtins.str:
+    def autoscale_pool_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for an autoscale pool.
         """
         return pulumi.get(self, "autoscale_pool_id")
 
     @autoscale_pool_id.setter
-    def autoscale_pool_id(self, value: _builtins.str):
+    def autoscale_pool_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "autoscale_pool_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2197,19 +2197,19 @@ class GetMonitoringDropletAutoscaleTarInstanceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    autoscale_pool_id: _builtins.str
+    autoscale_pool_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for an autoscale pool.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2217,17 +2217,17 @@ class GetMonitoringDropletAutoscaleTarInstanceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletAutoscaleTarInstanceQueryParams:
     def __init__(__self__, *,
-                 autoscale_pool_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 autoscale_pool_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] autoscale_pool_id: A unique identifier for an autoscale pool.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "autoscale_pool_id", autoscale_pool_id)
         pulumi.set(__self__, "end", end)
@@ -2237,50 +2237,50 @@ class GetMonitoringDropletAutoscaleTarInstanceQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="autoscalePoolId")
-    def autoscale_pool_id(self) -> _builtins.str:
+    def autoscale_pool_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for an autoscale pool.
         """
         return pulumi.get(self, "autoscale_pool_id")
 
     @autoscale_pool_id.setter
-    def autoscale_pool_id(self, value: _builtins.str):
+    def autoscale_pool_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "autoscale_pool_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2288,19 +2288,19 @@ class GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsDict(TypedDict
     """
     Query params for the API request.
     """
-    autoscale_pool_id: _builtins.str
+    autoscale_pool_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for an autoscale pool.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2308,17 +2308,17 @@ class GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParamsDict(TypedDict
 @pulumi.input_type
 class GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams:
     def __init__(__self__, *,
-                 autoscale_pool_id: _builtins.str,
-                 end: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 autoscale_pool_id: pulumi.Input[_builtins.str],
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] autoscale_pool_id: A unique identifier for an autoscale pool.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "autoscale_pool_id", autoscale_pool_id)
         pulumi.set(__self__, "end", end)
@@ -2328,50 +2328,50 @@ class GetMonitoringDropletAutoscaleTarMemoryUtilizationQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="autoscalePoolId")
-    def autoscale_pool_id(self) -> _builtins.str:
+    def autoscale_pool_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for an autoscale pool.
         """
         return pulumi.get(self, "autoscale_pool_id")
 
     @autoscale_pool_id.setter
-    def autoscale_pool_id(self, value: _builtins.str):
+    def autoscale_pool_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "autoscale_pool_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2379,27 +2379,27 @@ class GetMonitoringDropletBandwidthMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    direction: 'GetMonitoringDropletBandwidthMetricQueryParamsDirection'
+    direction: pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsDirection']
     """
     The traffic direction.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    interface: 'GetMonitoringDropletBandwidthMetricQueryParamsInterface'
+    interface: pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsInterface']
     """
     The network interface.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2407,21 +2407,21 @@ class GetMonitoringDropletBandwidthMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletBandwidthMetricQueryParams:
     def __init__(__self__, *,
-                 direction: 'GetMonitoringDropletBandwidthMetricQueryParamsDirection',
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 interface: 'GetMonitoringDropletBandwidthMetricQueryParamsInterface',
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 direction: pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsDirection'],
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 interface: pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsInterface'],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param 'GetMonitoringDropletBandwidthMetricQueryParamsDirection' direction: The traffic direction.
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param 'GetMonitoringDropletBandwidthMetricQueryParamsInterface' interface: The network interface.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsDirection'] direction: The traffic direction.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsInterface'] interface: The network interface.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "direction", direction)
         pulumi.set(__self__, "end", end)
@@ -2433,74 +2433,74 @@ class GetMonitoringDropletBandwidthMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def direction(self) -> 'GetMonitoringDropletBandwidthMetricQueryParamsDirection':
+    def direction(self) -> pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsDirection']:
         """
         The traffic direction.
         """
         return pulumi.get(self, "direction")
 
     @direction.setter
-    def direction(self, value: 'GetMonitoringDropletBandwidthMetricQueryParamsDirection'):
+    def direction(self, value: pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsDirection']):
         pulumi.set(self, "direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def interface(self) -> 'GetMonitoringDropletBandwidthMetricQueryParamsInterface':
+    def interface(self) -> pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsInterface']:
         """
         The network interface.
         """
         return pulumi.get(self, "interface")
 
     @interface.setter
-    def interface(self, value: 'GetMonitoringDropletBandwidthMetricQueryParamsInterface'):
+    def interface(self, value: pulumi.Input['GetMonitoringDropletBandwidthMetricQueryParamsInterface']):
         pulumi.set(self, "interface", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2508,19 +2508,19 @@ class GetMonitoringDropletCpuMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2528,17 +2528,17 @@ class GetMonitoringDropletCpuMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletCpuMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -2548,50 +2548,50 @@ class GetMonitoringDropletCpuMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2599,19 +2599,19 @@ class GetMonitoringDropletFilesystemFreeMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2619,17 +2619,17 @@ class GetMonitoringDropletFilesystemFreeMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletFilesystemFreeMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -2639,50 +2639,50 @@ class GetMonitoringDropletFilesystemFreeMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2690,19 +2690,19 @@ class GetMonitoringDropletFilesystemSizeMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2710,17 +2710,17 @@ class GetMonitoringDropletFilesystemSizeMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletFilesystemSizeMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -2730,50 +2730,50 @@ class GetMonitoringDropletFilesystemSizeMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2781,19 +2781,19 @@ class GetMonitoringDropletLoad15MetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2801,17 +2801,17 @@ class GetMonitoringDropletLoad15MetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletLoad15MetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -2821,50 +2821,50 @@ class GetMonitoringDropletLoad15MetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2872,19 +2872,19 @@ class GetMonitoringDropletLoad1MetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2892,17 +2892,17 @@ class GetMonitoringDropletLoad1MetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletLoad1MetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -2912,50 +2912,50 @@ class GetMonitoringDropletLoad1MetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2963,19 +2963,19 @@ class GetMonitoringDropletLoad5MetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2983,17 +2983,17 @@ class GetMonitoringDropletLoad5MetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletLoad5MetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -3003,50 +3003,50 @@ class GetMonitoringDropletLoad5MetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3054,19 +3054,19 @@ class GetMonitoringDropletMemoryAvailableMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3074,17 +3074,17 @@ class GetMonitoringDropletMemoryAvailableMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletMemoryAvailableMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -3094,50 +3094,50 @@ class GetMonitoringDropletMemoryAvailableMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3145,19 +3145,19 @@ class GetMonitoringDropletMemoryCachedMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3165,17 +3165,17 @@ class GetMonitoringDropletMemoryCachedMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletMemoryCachedMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -3185,50 +3185,50 @@ class GetMonitoringDropletMemoryCachedMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3236,19 +3236,19 @@ class GetMonitoringDropletMemoryFreeMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3256,17 +3256,17 @@ class GetMonitoringDropletMemoryFreeMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletMemoryFreeMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -3276,50 +3276,50 @@ class GetMonitoringDropletMemoryFreeMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3327,19 +3327,19 @@ class GetMonitoringDropletMemoryTotalMetricQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    host_id: _builtins.str
+    host_id: pulumi.Input[_builtins.str]
     """
     The droplet ID.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3347,17 +3347,17 @@ class GetMonitoringDropletMemoryTotalMetricQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringDropletMemoryTotalMetricQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 host_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 host_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str host_id: The droplet ID.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] host_id: The droplet ID.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "host_id", host_id)
@@ -3367,50 +3367,50 @@ class GetMonitoringDropletMemoryTotalMetricQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="hostId")
-    def host_id(self) -> _builtins.str:
+    def host_id(self) -> pulumi.Input[_builtins.str]:
         """
         The droplet ID.
         """
         return pulumi.get(self, "host_id")
 
     @host_id.setter
-    def host_id(self, value: _builtins.str):
+    def host_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "host_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3418,19 +3418,19 @@ class GetMonitoringLbDropletsConnectionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3438,17 +3438,17 @@ class GetMonitoringLbDropletsConnectionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsConnectionQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -3458,50 +3458,50 @@ class GetMonitoringLbDropletsConnectionQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3509,19 +3509,19 @@ class GetMonitoringLbDropletsDowntimeQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3529,17 +3529,17 @@ class GetMonitoringLbDropletsDowntimeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsDowntimeQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -3549,50 +3549,50 @@ class GetMonitoringLbDropletsDowntimeQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3600,19 +3600,19 @@ class GetMonitoringLbDropletsHealthCheckQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3620,17 +3620,17 @@ class GetMonitoringLbDropletsHealthCheckQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHealthCheckQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -3640,50 +3640,50 @@ class GetMonitoringLbDropletsHealthCheckQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3691,19 +3691,19 @@ class GetMonitoringLbDropletsHttpResponseQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3711,17 +3711,17 @@ class GetMonitoringLbDropletsHttpResponseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpResponseQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -3731,50 +3731,50 @@ class GetMonitoringLbDropletsHttpResponseQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3782,19 +3782,19 @@ class GetMonitoringLbDropletsHttpResponseTime50pQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3802,17 +3802,17 @@ class GetMonitoringLbDropletsHttpResponseTime50pQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpResponseTime50pQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -3822,50 +3822,50 @@ class GetMonitoringLbDropletsHttpResponseTime50pQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3873,19 +3873,19 @@ class GetMonitoringLbDropletsHttpResponseTime95pQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3893,17 +3893,17 @@ class GetMonitoringLbDropletsHttpResponseTime95pQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpResponseTime95pQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -3913,50 +3913,50 @@ class GetMonitoringLbDropletsHttpResponseTime95pQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3964,19 +3964,19 @@ class GetMonitoringLbDropletsHttpResponseTime99pQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3984,17 +3984,17 @@ class GetMonitoringLbDropletsHttpResponseTime99pQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpResponseTime99pQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4004,50 +4004,50 @@ class GetMonitoringLbDropletsHttpResponseTime99pQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4055,19 +4055,19 @@ class GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4075,17 +4075,17 @@ class GetMonitoringLbDropletsHttpResponseTimeAvgQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4095,50 +4095,50 @@ class GetMonitoringLbDropletsHttpResponseTimeAvgQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4146,19 +4146,19 @@ class GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4166,17 +4166,17 @@ class GetMonitoringLbDropletsHttpSessionDuration50pQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpSessionDuration50pQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4186,50 +4186,50 @@ class GetMonitoringLbDropletsHttpSessionDuration50pQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4237,19 +4237,19 @@ class GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4257,17 +4257,17 @@ class GetMonitoringLbDropletsHttpSessionDuration95pQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpSessionDuration95pQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4277,50 +4277,50 @@ class GetMonitoringLbDropletsHttpSessionDuration95pQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4328,19 +4328,19 @@ class GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4348,17 +4348,17 @@ class GetMonitoringLbDropletsHttpSessionDurationAvgQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4368,50 +4368,50 @@ class GetMonitoringLbDropletsHttpSessionDurationAvgQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4419,19 +4419,19 @@ class GetMonitoringLbDropletsQueueSizeQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4439,17 +4439,17 @@ class GetMonitoringLbDropletsQueueSizeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbDropletsQueueSizeQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4459,50 +4459,50 @@ class GetMonitoringLbDropletsQueueSizeQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4510,19 +4510,19 @@ class GetMonitoringLbFrontendConnectionsCurrentQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4530,17 +4530,17 @@ class GetMonitoringLbFrontendConnectionsCurrentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendConnectionsCurrentQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4550,50 +4550,50 @@ class GetMonitoringLbFrontendConnectionsCurrentQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4601,19 +4601,19 @@ class GetMonitoringLbFrontendConnectionsLimitQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4621,17 +4621,17 @@ class GetMonitoringLbFrontendConnectionsLimitQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendConnectionsLimitQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4641,50 +4641,50 @@ class GetMonitoringLbFrontendConnectionsLimitQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4692,19 +4692,19 @@ class GetMonitoringLbFrontendCpuUtilizationQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4712,17 +4712,17 @@ class GetMonitoringLbFrontendCpuUtilizationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendCpuUtilizationQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4732,50 +4732,50 @@ class GetMonitoringLbFrontendCpuUtilizationQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4783,19 +4783,19 @@ class GetMonitoringLbFrontendFirewallDroppedByteQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4803,17 +4803,17 @@ class GetMonitoringLbFrontendFirewallDroppedByteQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendFirewallDroppedByteQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4823,50 +4823,50 @@ class GetMonitoringLbFrontendFirewallDroppedByteQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4874,19 +4874,19 @@ class GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4894,17 +4894,17 @@ class GetMonitoringLbFrontendFirewallDroppedPacketQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendFirewallDroppedPacketQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -4914,50 +4914,50 @@ class GetMonitoringLbFrontendFirewallDroppedPacketQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4965,19 +4965,19 @@ class GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4985,17 +4985,17 @@ class GetMonitoringLbFrontendHttpRequestsPerSecondQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5005,50 +5005,50 @@ class GetMonitoringLbFrontendHttpRequestsPerSecondQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5056,19 +5056,19 @@ class GetMonitoringLbFrontendHttpResponseQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5076,17 +5076,17 @@ class GetMonitoringLbFrontendHttpResponseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendHttpResponseQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5096,50 +5096,50 @@ class GetMonitoringLbFrontendHttpResponseQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5147,19 +5147,19 @@ class GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5167,17 +5167,17 @@ class GetMonitoringLbFrontendNetworkThroughputHttpQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendNetworkThroughputHttpQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5187,50 +5187,50 @@ class GetMonitoringLbFrontendNetworkThroughputHttpQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5238,19 +5238,19 @@ class GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5258,17 +5258,17 @@ class GetMonitoringLbFrontendNetworkThroughputTcpQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendNetworkThroughputTcpQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5278,50 +5278,50 @@ class GetMonitoringLbFrontendNetworkThroughputTcpQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5329,19 +5329,19 @@ class GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5349,17 +5349,17 @@ class GetMonitoringLbFrontendNetworkThroughputUdpQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendNetworkThroughputUdpQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5369,50 +5369,50 @@ class GetMonitoringLbFrontendNetworkThroughputUdpQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5420,19 +5420,19 @@ class GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5440,17 +5440,17 @@ class GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5460,50 +5460,50 @@ class GetMonitoringLbFrontendNlbTcpNetworkThroughputQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5511,19 +5511,19 @@ class GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5531,17 +5531,17 @@ class GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5551,50 +5551,50 @@ class GetMonitoringLbFrontendNlbUdpNetworkThroughputQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5602,19 +5602,19 @@ class GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5622,17 +5622,17 @@ class GetMonitoringLbFrontendTlsConnectionsCurrentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5642,50 +5642,50 @@ class GetMonitoringLbFrontendTlsConnectionsCurrentQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5693,19 +5693,19 @@ class GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsDict(Typ
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5713,17 +5713,17 @@ class GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParamsDict(Typ
 @pulumi.input_type
 class GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5733,50 +5733,50 @@ class GetMonitoringLbFrontendTlsConnectionsExceedingRateLimitQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5784,19 +5784,19 @@ class GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    end: _builtins.str
+    end: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to end metric window.
     """
-    lb_id: _builtins.str
+    lb_id: pulumi.Input[_builtins.str]
     """
     A unique identifier for a load balancer.
     """
-    start: _builtins.str
+    start: pulumi.Input[_builtins.str]
     """
     UNIX timestamp to start metric window.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5804,17 +5804,17 @@ class GetMonitoringLbFrontendTlsConnectionsLimitQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringLbFrontendTlsConnectionsLimitQueryParams:
     def __init__(__self__, *,
-                 end: _builtins.str,
-                 lb_id: _builtins.str,
-                 start: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 end: pulumi.Input[_builtins.str],
+                 lb_id: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str end: UNIX timestamp to end metric window.
-        :param _builtins.str lb_id: A unique identifier for a load balancer.
-        :param _builtins.str start: UNIX timestamp to start metric window.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end: UNIX timestamp to end metric window.
+        :param pulumi.Input[_builtins.str] lb_id: A unique identifier for a load balancer.
+        :param pulumi.Input[_builtins.str] start: UNIX timestamp to start metric window.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "end", end)
         pulumi.set(__self__, "lb_id", lb_id)
@@ -5824,50 +5824,50 @@ class GetMonitoringLbFrontendTlsConnectionsLimitQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def end(self) -> _builtins.str:
+    def end(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to end metric window.
         """
         return pulumi.get(self, "end")
 
     @end.setter
-    def end(self, value: _builtins.str):
+    def end(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "end", value)
 
     @_builtins.property
     @pulumi.getter(name="lbId")
-    def lb_id(self) -> _builtins.str:
+    def lb_id(self) -> pulumi.Input[_builtins.str]:
         """
         A unique identifier for a load balancer.
         """
         return pulumi.get(self, "lb_id")
 
     @lb_id.setter
-    def lb_id(self, value: _builtins.str):
+    def lb_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "lb_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> _builtins.str:
+    def start(self) -> pulumi.Input[_builtins.str]:
         """
         UNIX timestamp to start metric window.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: _builtins.str):
+    def start(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5875,7 +5875,7 @@ class GetMonitoringSinkQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5883,25 +5883,25 @@ class GetMonitoringSinkQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMonitoringSinkQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5909,15 +5909,15 @@ class ListMonitoringAlertPolicyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -5925,15 +5925,15 @@ class ListMonitoringAlertPolicyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMonitoringAlertPolicyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -5948,38 +5948,38 @@ class ListMonitoringAlertPolicyQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -5987,7 +5987,7 @@ class ListMonitoringDestinationsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5995,25 +5995,25 @@ class ListMonitoringDestinationsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMonitoringDestinationsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6021,11 +6021,11 @@ class ListMonitoringSinksQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    resource_id: NotRequired[_builtins.str]
+    resource_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A unique URN for a resource.
     """
@@ -6033,13 +6033,13 @@ class ListMonitoringSinksQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMonitoringSinksQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 resource_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 resource_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str resource_id: A unique URN for a resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] resource_id: A unique URN for a resource.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -6048,26 +6048,26 @@ class ListMonitoringSinksQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
-    def resource_id(self) -> Optional[_builtins.str]:
+    def resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A unique URN for a resource.
         """
         return pulumi.get(self, "resource_id")
 
     @resource_id.setter
-    def resource_id(self, value: Optional[_builtins.str]):
+    def resource_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_id", value)
 
 
@@ -6657,7 +6657,7 @@ class MonitoringUpdateDestinationCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6665,25 +6665,25 @@ class MonitoringUpdateDestinationCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MonitoringUpdateDestinationCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6691,7 +6691,7 @@ class MonitoringUpdateDestinationQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['MonitoringUpdateDestinationCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6699,50 +6699,50 @@ class MonitoringUpdateDestinationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class MonitoringUpdateDestinationQueryParams:
     def __init__(__self__, *,
-                 create: Optional['MonitoringUpdateDestinationCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'MonitoringUpdateDestinationCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['MonitoringUpdateDestinationCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['MonitoringUpdateDestinationCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['MonitoringUpdateDestinationCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['MonitoringUpdateDestinationCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
 class OpensearchConfigRequestDict(TypedDict):
-    endpoint: _builtins.str
+    endpoint: pulumi.Input[_builtins.str]
     """
     host of the OpenSearch cluster
     """
-    cluster_name: NotRequired[_builtins.str]
+    cluster_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of a managed OpenSearch cluster.
     """
-    cluster_uuid: NotRequired[_builtins.str]
+    cluster_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A unique identifier for a managed OpenSearch cluster.
     """
-    credentials: NotRequired['OpensearchConfigRequestCredentialsPropertiesDict']
+    credentials: NotRequired[pulumi.Input[Optional['OpensearchConfigRequestCredentialsPropertiesDict']]]
     """
     Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
     """
-    index_name: NotRequired[_builtins.str]
+    index_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     OpenSearch index to send logs to.
     """
-    retention_days: NotRequired[_builtins.int]
+    retention_days: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of days to retain logs in an OpenSearch cluster.
     """
@@ -6750,19 +6750,19 @@ class OpensearchConfigRequestDict(TypedDict):
 @pulumi.input_type
 class OpensearchConfigRequest:
     def __init__(__self__, *,
-                 endpoint: _builtins.str,
-                 cluster_name: Optional[_builtins.str] = None,
-                 cluster_uuid: Optional[_builtins.str] = None,
-                 credentials: Optional['OpensearchConfigRequestCredentialsProperties'] = None,
-                 index_name: Optional[_builtins.str] = None,
-                 retention_days: Optional[_builtins.int] = None):
+                 endpoint: pulumi.Input[_builtins.str],
+                 cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 credentials: pulumi.Input[Optional['OpensearchConfigRequestCredentialsProperties']] = None,
+                 index_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 retention_days: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.str endpoint: host of the OpenSearch cluster
-        :param _builtins.str cluster_name: Name of a managed OpenSearch cluster.
-        :param _builtins.str cluster_uuid: A unique identifier for a managed OpenSearch cluster.
-        :param 'OpensearchConfigRequestCredentialsProperties' credentials: Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
-        :param _builtins.str index_name: OpenSearch index to send logs to.
-        :param _builtins.int retention_days: Number of days to retain logs in an OpenSearch cluster.
+        :param pulumi.Input[_builtins.str] endpoint: host of the OpenSearch cluster
+        :param pulumi.Input[_builtins.str] cluster_name: Name of a managed OpenSearch cluster.
+        :param pulumi.Input[_builtins.str] cluster_uuid: A unique identifier for a managed OpenSearch cluster.
+        :param pulumi.Input['OpensearchConfigRequestCredentialsProperties'] credentials: Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+        :param pulumi.Input[_builtins.str] index_name: OpenSearch index to send logs to.
+        :param pulumi.Input[_builtins.int] retention_days: Number of days to retain logs in an OpenSearch cluster.
         """
         pulumi.set(__self__, "endpoint", endpoint)
         if cluster_name is not None:
@@ -6780,74 +6780,74 @@ class OpensearchConfigRequest:
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> _builtins.str:
+    def endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         host of the OpenSearch cluster
         """
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: _builtins.str):
+    def endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterName")
-    def cluster_name(self) -> Optional[_builtins.str]:
+    def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of a managed OpenSearch cluster.
         """
         return pulumi.get(self, "cluster_name")
 
     @cluster_name.setter
-    def cluster_name(self, value: Optional[_builtins.str]):
+    def cluster_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_name", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterUuid")
-    def cluster_uuid(self) -> Optional[_builtins.str]:
+    def cluster_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A unique identifier for a managed OpenSearch cluster.
         """
         return pulumi.get(self, "cluster_uuid")
 
     @cluster_uuid.setter
-    def cluster_uuid(self, value: Optional[_builtins.str]):
+    def cluster_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def credentials(self) -> Optional['OpensearchConfigRequestCredentialsProperties']:
+    def credentials(self) -> pulumi.Input[Optional['OpensearchConfigRequestCredentialsProperties']]:
         """
         Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
         """
         return pulumi.get(self, "credentials")
 
     @credentials.setter
-    def credentials(self, value: Optional['OpensearchConfigRequestCredentialsProperties']):
+    def credentials(self, value: pulumi.Input[Optional['OpensearchConfigRequestCredentialsProperties']]):
         pulumi.set(self, "credentials", value)
 
     @_builtins.property
     @pulumi.getter(name="indexName")
-    def index_name(self) -> Optional[_builtins.str]:
+    def index_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         OpenSearch index to send logs to.
         """
         return pulumi.get(self, "index_name")
 
     @index_name.setter
-    def index_name(self, value: Optional[_builtins.str]):
+    def index_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "index_name", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionDays")
-    def retention_days(self) -> Optional[_builtins.int]:
+    def retention_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of days to retain logs in an OpenSearch cluster.
         """
         return pulumi.get(self, "retention_days")
 
     @retention_days.setter
-    def retention_days(self, value: Optional[_builtins.int]):
+    def retention_days(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "retention_days", value)
 
 
@@ -6985,14 +6985,14 @@ class OpensearchConfigRequestCredentialsPropertiesDict(TypedDict):
     """
     Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
     """
-    password: NotRequired[_builtins.str]
-    username: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class OpensearchConfigRequestCredentialsProperties:
     def __init__(__self__, *,
-                 password: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
         """
@@ -7003,20 +7003,20 @@ class OpensearchConfigRequestCredentialsProperties:
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 

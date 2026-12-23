@@ -250,7 +250,7 @@ class ActorLimitsDeleteCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -258,25 +258,25 @@ class ActorLimitsDeleteCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ActorLimitsDeleteCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -284,7 +284,7 @@ class ActorLimitsDeleteQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ActorLimitsDeleteCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ActorLimitsDeleteCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -292,25 +292,25 @@ class ActorLimitsDeleteQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ActorLimitsDeleteQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ActorLimitsDeleteCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ActorLimitsDeleteCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ActorLimitsDeleteCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ActorLimitsDeleteCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ActorLimitsDeleteCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ActorLimitsDeleteCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ActorLimitsDeleteCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ActorLimitsDeleteCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -318,7 +318,7 @@ class ActorLimitsUpdateCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -326,25 +326,25 @@ class ActorLimitsUpdateCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ActorLimitsUpdateCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -352,7 +352,7 @@ class ActorLimitsUpdateQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ActorLimitsUpdateCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ActorLimitsUpdateCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -360,25 +360,25 @@ class ActorLimitsUpdateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ActorLimitsUpdateQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ActorLimitsUpdateCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ActorLimitsUpdateCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ActorLimitsUpdateCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ActorLimitsUpdateCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ActorLimitsUpdateCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ActorLimitsUpdateCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ActorLimitsUpdateCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ActorLimitsUpdateCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -638,7 +638,7 @@ class ConnectionsRestartCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -646,25 +646,25 @@ class ConnectionsRestartCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConnectionsRestartCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -672,7 +672,7 @@ class ConnectionsRestartQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ConnectionsRestartCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ConnectionsRestartCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -680,25 +680,25 @@ class ConnectionsRestartQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConnectionsRestartQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ConnectionsRestartCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ConnectionsRestartCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ConnectionsRestartCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ConnectionsRestartCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ConnectionsRestartCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ConnectionsRestartCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ConnectionsRestartCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ConnectionsRestartCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -706,7 +706,7 @@ class ConnectionsRunAuthorizationCompleteCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -714,25 +714,25 @@ class ConnectionsRunAuthorizationCompleteCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConnectionsRunAuthorizationCompleteCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -740,7 +740,7 @@ class ConnectionsRunAuthorizationCompleteQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ConnectionsRunAuthorizationCompleteCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ConnectionsRunAuthorizationCompleteCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -748,25 +748,25 @@ class ConnectionsRunAuthorizationCompleteQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConnectionsRunAuthorizationCompleteQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ConnectionsRunAuthorizationCompleteCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ConnectionsRunAuthorizationCompleteCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ConnectionsRunAuthorizationCompleteCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ConnectionsRunAuthorizationCompleteCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ConnectionsRunAuthorizationCompleteCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ConnectionsRunAuthorizationCompleteCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ConnectionsRunAuthorizationCompleteCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ConnectionsRunAuthorizationCompleteCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -774,7 +774,7 @@ class ConnectionsRunAuthorizationStartCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -782,25 +782,25 @@ class ConnectionsRunAuthorizationStartCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConnectionsRunAuthorizationStartCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -808,7 +808,7 @@ class ConnectionsRunAuthorizationStartQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ConnectionsRunAuthorizationStartCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ConnectionsRunAuthorizationStartCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -816,25 +816,25 @@ class ConnectionsRunAuthorizationStartQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConnectionsRunAuthorizationStartQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ConnectionsRunAuthorizationStartCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ConnectionsRunAuthorizationStartCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ConnectionsRunAuthorizationStartCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ConnectionsRunAuthorizationStartCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ConnectionsRunAuthorizationStartCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ConnectionsRunAuthorizationStartCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ConnectionsRunAuthorizationStartCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ConnectionsRunAuthorizationStartCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1977,7 +1977,7 @@ class EndpointVersionsPromotionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1985,25 +1985,25 @@ class EndpointVersionsPromotionCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class EndpointVersionsPromotionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2011,7 +2011,7 @@ class EndpointVersionsPromotionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['EndpointVersionsPromotionCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['EndpointVersionsPromotionCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2019,25 +2019,25 @@ class EndpointVersionsPromotionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class EndpointVersionsPromotionQueryParams:
     def __init__(__self__, *,
-                 create: Optional['EndpointVersionsPromotionCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['EndpointVersionsPromotionCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'EndpointVersionsPromotionCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['EndpointVersionsPromotionCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['EndpointVersionsPromotionCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['EndpointVersionsPromotionCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['EndpointVersionsPromotionCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['EndpointVersionsPromotionCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2045,7 +2045,7 @@ class GetActorLimitQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2053,25 +2053,25 @@ class GetActorLimitQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetActorLimitQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2079,7 +2079,7 @@ class GetConnectionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2087,25 +2087,25 @@ class GetConnectionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetConnectionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2113,7 +2113,7 @@ class GetEndpointQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2121,25 +2121,25 @@ class GetEndpointQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetEndpointQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2147,7 +2147,7 @@ class GetEndpointVersionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2155,25 +2155,25 @@ class GetEndpointVersionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetEndpointVersionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2181,7 +2181,7 @@ class GetMcpServerQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2189,25 +2189,25 @@ class GetMcpServerQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetMcpServerQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2215,7 +2215,7 @@ class GetOutputViewQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2223,25 +2223,25 @@ class GetOutputViewQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetOutputViewQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2249,7 +2249,7 @@ class GetProviderCredentialQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2257,25 +2257,25 @@ class GetProviderCredentialQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetProviderCredentialQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2283,23 +2283,23 @@ class GetToolbeltQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size for `tool_details` only; toolbelt.tools always lists every member. Defaults to 20; values above 100 are capped at 100.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `next_page_token` from the previous response, to continue `tool_details`. Treat it as opaque, and send it only with the same toolbelt, version, and search.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Restricts `tool_details` to members whose tool slug, name, title, description, provider, or category contains this value, case-insensitively. It does not filter toolbelt.tools. This is a substring match, not a filter expression.
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Version number to read. Empty returns the latest version.
     """
@@ -2307,19 +2307,19 @@ class GetToolbeltQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetToolbeltQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 version: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size for `tool_details` only; toolbelt.tools always lists every member. Defaults to 20; values above 100 are capped at 100.
-        :param _builtins.str page_token: `next_page_token` from the previous response, to continue `tool_details`. Treat it as opaque, and send it only with the same toolbelt, version, and search.
-        :param _builtins.str search: Restricts `tool_details` to members whose tool slug, name, title, description, provider, or category contains this value, case-insensitively. It does not filter toolbelt.tools. This is a substring match, not a filter expression.
-        :param _builtins.str version: Version number to read. Empty returns the latest version.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size for `tool_details` only; toolbelt.tools always lists every member. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] page_token: `next_page_token` from the previous response, to continue `tool_details`. Treat it as opaque, and send it only with the same toolbelt, version, and search.
+        :param pulumi.Input[_builtins.str] search: Restricts `tool_details` to members whose tool slug, name, title, description, provider, or category contains this value, case-insensitively. It does not filter toolbelt.tools. This is a substring match, not a filter expression.
+        :param pulumi.Input[_builtins.str] version: Version number to read. Empty returns the latest version.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -2336,62 +2336,62 @@ class GetToolbeltQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size for `tool_details` only; toolbelt.tools always lists every member. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `next_page_token` from the previous response, to continue `tool_details`. Treat it as opaque, and send it only with the same toolbelt, version, and search.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Restricts `tool_details` to members whose tool slug, name, title, description, provider, or category contains this value, case-insensitively. It does not filter toolbelt.tools. This is a substring match, not a filter expression.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version number to read. Empty returns the latest version.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
@@ -2399,15 +2399,15 @@ class GetToolsHealthQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    include_history: NotRequired[_builtins.bool]
+    include_history: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Additionally returns the window split into resolution-aligned points (the history field below).
     """
-    window: NotRequired['GetToolsHealthQueryParamsWindow']
+    window: NotRequired[pulumi.Input[Optional['GetToolsHealthQueryParamsWindow']]]
     """
     Window to aggregate over. Defaults to twenty-four hours.
 
@@ -2421,15 +2421,15 @@ class GetToolsHealthQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetToolsHealthQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 include_history: Optional[_builtins.bool] = None,
-                 window: Optional['GetToolsHealthQueryParamsWindow'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 include_history: pulumi.Input[Optional[_builtins.bool]] = None,
+                 window: pulumi.Input[Optional['GetToolsHealthQueryParamsWindow']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool include_history: Additionally returns the window split into resolution-aligned points (the history field below).
-        :param 'GetToolsHealthQueryParamsWindow' window: Window to aggregate over. Defaults to twenty-four hours.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] include_history: Additionally returns the window split into resolution-aligned points (the history field below).
+        :param pulumi.Input['GetToolsHealthQueryParamsWindow'] window: Window to aggregate over. Defaults to twenty-four hours.
                
                - `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours.
                - `HEALTH_WINDOW_ONE_HOUR`: One hour; history points are 10 minutes.
@@ -2450,31 +2450,31 @@ class GetToolsHealthQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="includeHistory")
-    def include_history(self) -> Optional[_builtins.bool]:
+    def include_history(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Additionally returns the window split into resolution-aligned points (the history field below).
         """
         return pulumi.get(self, "include_history")
 
     @include_history.setter
-    def include_history(self, value: Optional[_builtins.bool]):
+    def include_history(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_history", value)
 
     @_builtins.property
     @pulumi.getter
-    def window(self) -> Optional['GetToolsHealthQueryParamsWindow']:
+    def window(self) -> pulumi.Input[Optional['GetToolsHealthQueryParamsWindow']]:
         """
         Window to aggregate over. Defaults to twenty-four hours.
 
@@ -2487,7 +2487,7 @@ class GetToolsHealthQueryParams:
         return pulumi.get(self, "window")
 
     @window.setter
-    def window(self, value: Optional['GetToolsHealthQueryParamsWindow']):
+    def window(self, value: pulumi.Input[Optional['GetToolsHealthQueryParamsWindow']]):
         pulumi.set(self, "window", value)
 
 
@@ -2495,7 +2495,7 @@ class GetUserQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2503,25 +2503,25 @@ class GetUserQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetUserQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2603,11 +2603,11 @@ class LimitOverrideDict(TypedDict):
     """
     Actor's limit for one category.
     """
-    category: 'LimitOverrideCategoryDict'
+    category: pulumi.Input['LimitOverrideCategoryDict']
     """
     The category the limit applies to.
     """
-    requests_per_minute: _builtins.str
+    requests_per_minute: pulumi.Input[_builtins.str]
     """
     Calls allowed per minute. 0 blocks every call in the category.
     """
@@ -2615,39 +2615,39 @@ class LimitOverrideDict(TypedDict):
 @pulumi.input_type
 class LimitOverride:
     def __init__(__self__, *,
-                 category: 'LimitOverrideCategory',
-                 requests_per_minute: _builtins.str):
+                 category: pulumi.Input['LimitOverrideCategory'],
+                 requests_per_minute: pulumi.Input[_builtins.str]):
         """
         Actor's limit for one category.
 
-        :param 'LimitOverrideCategory' category: The category the limit applies to.
-        :param _builtins.str requests_per_minute: Calls allowed per minute. 0 blocks every call in the category.
+        :param pulumi.Input['LimitOverrideCategory'] category: The category the limit applies to.
+        :param pulumi.Input[_builtins.str] requests_per_minute: Calls allowed per minute. 0 blocks every call in the category.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "requests_per_minute", requests_per_minute)
 
     @_builtins.property
     @pulumi.getter
-    def category(self) -> 'LimitOverrideCategory':
+    def category(self) -> pulumi.Input['LimitOverrideCategory']:
         """
         The category the limit applies to.
         """
         return pulumi.get(self, "category")
 
     @category.setter
-    def category(self, value: 'LimitOverrideCategory'):
+    def category(self, value: pulumi.Input['LimitOverrideCategory']):
         pulumi.set(self, "category", value)
 
     @_builtins.property
     @pulumi.getter(name="requestsPerMinute")
-    def requests_per_minute(self) -> _builtins.str:
+    def requests_per_minute(self) -> pulumi.Input[_builtins.str]:
         """
         Calls allowed per minute. 0 blocks every call in the category.
         """
         return pulumi.get(self, "requests_per_minute")
 
     @requests_per_minute.setter
-    def requests_per_minute(self, value: _builtins.str):
+    def requests_per_minute(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "requests_per_minute", value)
 
 
@@ -2670,39 +2670,39 @@ class ListConnectionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    addable_for_actor_id: NotRequired[_builtins.str]
+    addable_for_actor_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     When set, returns connections that can be added to an endpoint version's `additional_connection_ids` for the named actor.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional provider slug, matched exactly.
     """
-    sort: NotRequired['ListConnectionsQueryParamsSort']
+    sort: NotRequired[pulumi.Input[Optional['ListConnectionsQueryParamsSort']]]
     """
     `created_at`, provider, `user_id`, or status. Defaults to provider, then `user_id`.
     """
-    sort_direction: NotRequired['ListConnectionsQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListConnectionsQueryParamsSortDirection']]]
     """
     asc (the default) or desc.
     """
-    status: NotRequired['ListConnectionsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListConnectionsQueryParamsStatus']]]
     """
     `pending`, `active`, `revoked`, or `expired`. List results always omit revoked connections, including when this filter is `revoked`.
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional substring of `user_id`. It must use the `user_id` alphabet, `[A-Za-z0-9._-]`.
     """
@@ -2710,27 +2710,27 @@ class ListConnectionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListConnectionsQueryParams:
     def __init__(__self__, *,
-                 addable_for_actor_id: Optional[_builtins.str] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 provider: Optional[_builtins.str] = None,
-                 sort: Optional['ListConnectionsQueryParamsSort'] = None,
-                 sort_direction: Optional['ListConnectionsQueryParamsSortDirection'] = None,
-                 status: Optional['ListConnectionsQueryParamsStatus'] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 addable_for_actor_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort: pulumi.Input[Optional['ListConnectionsQueryParamsSort']] = None,
+                 sort_direction: pulumi.Input[Optional['ListConnectionsQueryParamsSortDirection']] = None,
+                 status: pulumi.Input[Optional['ListConnectionsQueryParamsStatus']] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str addable_for_actor_id: When set, returns connections that can be added to an endpoint version's `additional_connection_ids` for the named actor.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param _builtins.str provider: Optional provider slug, matched exactly.
-        :param 'ListConnectionsQueryParamsSort' sort: `created_at`, provider, `user_id`, or status. Defaults to provider, then `user_id`.
-        :param 'ListConnectionsQueryParamsSortDirection' sort_direction: asc (the default) or desc.
-        :param 'ListConnectionsQueryParamsStatus' status: `pending`, `active`, `revoked`, or `expired`. List results always omit revoked connections, including when this filter is `revoked`.
-        :param _builtins.str user_id: Optional substring of `user_id`. It must use the `user_id` alphabet, `[A-Za-z0-9._-]`.
+        :param pulumi.Input[_builtins.str] addable_for_actor_id: When set, returns connections that can be added to an endpoint version's `additional_connection_ids` for the named actor.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] provider: Optional provider slug, matched exactly.
+        :param pulumi.Input['ListConnectionsQueryParamsSort'] sort: `created_at`, provider, `user_id`, or status. Defaults to provider, then `user_id`.
+        :param pulumi.Input['ListConnectionsQueryParamsSortDirection'] sort_direction: asc (the default) or desc.
+        :param pulumi.Input['ListConnectionsQueryParamsStatus'] status: `pending`, `active`, `revoked`, or `expired`. List results always omit revoked connections, including when this filter is `revoked`.
+        :param pulumi.Input[_builtins.str] user_id: Optional substring of `user_id`. It must use the `user_id` alphabet, `[A-Za-z0-9._-]`.
         """
         if addable_for_actor_id is not None:
             pulumi.set(__self__, "addable_for_actor_id", addable_for_actor_id)
@@ -2757,110 +2757,110 @@ class ListConnectionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="addableForActorId")
-    def addable_for_actor_id(self) -> Optional[_builtins.str]:
+    def addable_for_actor_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When set, returns connections that can be added to an endpoint version's `additional_connection_ids` for the named actor.
         """
         return pulumi.get(self, "addable_for_actor_id")
 
     @addable_for_actor_id.setter
-    def addable_for_actor_id(self, value: Optional[_builtins.str]):
+    def addable_for_actor_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "addable_for_actor_id", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional provider slug, matched exactly.
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter
-    def sort(self) -> Optional['ListConnectionsQueryParamsSort']:
+    def sort(self) -> pulumi.Input[Optional['ListConnectionsQueryParamsSort']]:
         """
         `created_at`, provider, `user_id`, or status. Defaults to provider, then `user_id`.
         """
         return pulumi.get(self, "sort")
 
     @sort.setter
-    def sort(self, value: Optional['ListConnectionsQueryParamsSort']):
+    def sort(self, value: pulumi.Input[Optional['ListConnectionsQueryParamsSort']]):
         pulumi.set(self, "sort", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListConnectionsQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListConnectionsQueryParamsSortDirection']]:
         """
         asc (the default) or desc.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListConnectionsQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListConnectionsQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListConnectionsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListConnectionsQueryParamsStatus']]:
         """
         `pending`, `active`, `revoked`, or `expired`. List results always omit revoked connections, including when this filter is `revoked`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListConnectionsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListConnectionsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional substring of `user_id`. It must use the `user_id` alphabet, `[A-Za-z0-9._-]`.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
@@ -2868,15 +2868,15 @@ class ListEndpointVersionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
     """
@@ -2884,15 +2884,15 @@ class ListEndpointVersionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListEndpointVersionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
-        :param _builtins.str page_token: Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
+        :param pulumi.Input[_builtins.str] page_token: Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -2905,38 +2905,38 @@ class ListEndpointVersionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -2944,27 +2944,27 @@ class ListEndpointsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    actor_id: NotRequired[_builtins.str]
+    actor_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by the endpoint's actor binding.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    default_only: NotRequired[_builtins.bool]
+    default_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, returns only your own default endpoint (the one with `is_default: true`), at most one entry. Combines with other filters.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by endpoint name.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
     """
@@ -2972,21 +2972,21 @@ class ListEndpointsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListEndpointsQueryParams:
     def __init__(__self__, *,
-                 actor_id: Optional[_builtins.str] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 default_only: Optional[_builtins.bool] = None,
-                 name: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 actor_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 default_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str actor_id: Filter by the endpoint's actor binding.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool default_only: When true, returns only your own default endpoint (the one with `is_default: true`), at most one entry. Combines with other filters.
-        :param _builtins.str name: Filter by endpoint name.
-        :param _builtins.int page_size: Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
-        :param _builtins.str page_token: Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
+        :param pulumi.Input[_builtins.str] actor_id: Filter by the endpoint's actor binding.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] default_only: When true, returns only your own default endpoint (the one with `is_default: true`), at most one entry. Combines with other filters.
+        :param pulumi.Input[_builtins.str] name: Filter by endpoint name.
+        :param pulumi.Input[_builtins.int] page_size: Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
+        :param pulumi.Input[_builtins.str] page_token: Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
         """
         if actor_id is not None:
             pulumi.set(__self__, "actor_id", actor_id)
@@ -3007,74 +3007,74 @@ class ListEndpointsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="actorId")
-    def actor_id(self) -> Optional[_builtins.str]:
+    def actor_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by the endpoint's actor binding.
         """
         return pulumi.get(self, "actor_id")
 
     @actor_id.setter
-    def actor_id(self, value: Optional[_builtins.str]):
+    def actor_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "actor_id", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultOnly")
-    def default_only(self) -> Optional[_builtins.bool]:
+    def default_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, returns only your own default endpoint (the one with `is_default: true`), at most one entry. Combines with other filters.
         """
         return pulumi.get(self, "default_only")
 
     @default_only.setter
-    def default_only(self, value: Optional[_builtins.bool]):
+    def default_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "default_only", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by endpoint name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -3082,23 +3082,23 @@ class ListEndpointsSearchQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    query: _builtins.str
+    query: pulumi.Input[_builtins.str]
     """
     Text matched case-insensitively as a substring of the endpoint name, endpoint ID, actor_id, or agent name. Leading and trailing whitespace is trimmed; an empty query returns 400 invalid_search_query.
     """
-    actor_id: NotRequired[_builtins.str]
+    actor_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact actor_id filter, combined with query. Omitted or empty means all actors.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
     """
@@ -3106,19 +3106,19 @@ class ListEndpointsSearchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListEndpointsSearchQueryParams:
     def __init__(__self__, *,
-                 query: _builtins.str,
-                 actor_id: Optional[_builtins.str] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 query: pulumi.Input[_builtins.str],
+                 actor_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str query: Text matched case-insensitively as a substring of the endpoint name, endpoint ID, actor_id, or agent name. Leading and trailing whitespace is trimmed; an empty query returns 400 invalid_search_query.
-        :param _builtins.str actor_id: Exact actor_id filter, combined with query. Omitted or empty means all actors.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
-        :param _builtins.str page_token: Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
+        :param pulumi.Input[_builtins.str] query: Text matched case-insensitively as a substring of the endpoint name, endpoint ID, actor_id, or agent name. Leading and trailing whitespace is trimmed; an empty query returns 400 invalid_search_query.
+        :param pulumi.Input[_builtins.str] actor_id: Exact actor_id filter, combined with query. Omitted or empty means all actors.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
+        :param pulumi.Input[_builtins.str] page_token: Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
         """
         pulumi.set(__self__, "query", query)
         if actor_id is not None:
@@ -3134,62 +3134,62 @@ class ListEndpointsSearchQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> _builtins.str:
+    def query(self) -> pulumi.Input[_builtins.str]:
         """
         Text matched case-insensitively as a substring of the endpoint name, endpoint ID, actor_id, or agent name. Leading and trailing whitespace is trimmed; an empty query returns 400 invalid_search_query.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: _builtins.str):
+    def query(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="actorId")
-    def actor_id(self) -> Optional[_builtins.str]:
+    def actor_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact actor_id filter, combined with query. Omitted or empty means all actors.
         """
         return pulumi.get(self, "actor_id")
 
     @actor_id.setter
-    def actor_id(self, value: Optional[_builtins.str]):
+    def actor_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "actor_id", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size; defaults to 20 when omitted. Supplied values outside 1 through 100 return 400. Sizes are not clamped.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque next_page_token from the previous response. Omit for the first page. Malformed tokens or replay with a different team, caller visibility, normalized filters, resource kind, or parent endpoint return 400. Tokens contain no full URNs or database row IDs.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -3197,7 +3197,7 @@ class ListMcpServersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3205,25 +3205,25 @@ class ListMcpServersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMcpServersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3231,7 +3231,7 @@ class ListMcpServersToolsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3239,25 +3239,25 @@ class ListMcpServersToolsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMcpServersToolsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3265,23 +3265,23 @@ class ListOutputViewsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
     """
-    tool: NotRequired[_builtins.str]
+    tool: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     At most one of tool or `tool_id`, as on create. With one set, the list is the published views plus your team's own on that tool version. With neither, it is every live view your team owns plus every published view on a tool version your catalog exposes, across tools.
     """
-    tool_id: NotRequired[_builtins.str]
+    tool_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque ID of the tool version; see tool.
     """
@@ -3289,19 +3289,19 @@ class ListOutputViewsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListOutputViewsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 tool: Optional[_builtins.str] = None,
-                 tool_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 tool: pulumi.Input[Optional[_builtins.str]] = None,
+                 tool_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
-        :param _builtins.str page_token: `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
-        :param _builtins.str tool: At most one of tool or `tool_id`, as on create. With one set, the list is the published views plus your team's own on that tool version. With neither, it is every live view your team owns plus every published view on a tool version your catalog exposes, across tools.
-        :param _builtins.str tool_id: Opaque ID of the tool version; see tool.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
+        :param pulumi.Input[_builtins.str] tool: At most one of tool or `tool_id`, as on create. With one set, the list is the published views plus your team's own on that tool version. With neither, it is every live view your team owns plus every published view on a tool version your catalog exposes, across tools.
+        :param pulumi.Input[_builtins.str] tool_id: Opaque ID of the tool version; see tool.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3318,62 +3318,62 @@ class ListOutputViewsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def tool(self) -> Optional[_builtins.str]:
+    def tool(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         At most one of tool or `tool_id`, as on create. With one set, the list is the published views plus your team's own on that tool version. With neither, it is every live view your team owns plus every published view on a tool version your catalog exposes, across tools.
         """
         return pulumi.get(self, "tool")
 
     @tool.setter
-    def tool(self, value: Optional[_builtins.str]):
+    def tool(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tool", value)
 
     @_builtins.property
     @pulumi.getter(name="toolId")
-    def tool_id(self) -> Optional[_builtins.str]:
+    def tool_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque ID of the tool version; see tool.
         """
         return pulumi.get(self, "tool_id")
 
     @tool_id.setter
-    def tool_id(self, value: Optional[_builtins.str]):
+    def tool_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tool_id", value)
 
 
@@ -3381,11 +3381,11 @@ class ListProviderCredentialsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional provider slug, matched case-insensitively. Omit to list credentials for all providers.
     """
@@ -3393,13 +3393,13 @@ class ListProviderCredentialsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListProviderCredentialsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 provider: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str provider: Optional provider slug, matched case-insensitively. Omit to list credentials for all providers.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] provider: Optional provider slug, matched case-insensitively. Omit to list credentials for all providers.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3408,26 +3408,26 @@ class ListProviderCredentialsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional provider slug, matched case-insensitively. Omit to list credentials for all providers.
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
 
@@ -3435,19 +3435,19 @@ class ListSessionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    end_user_id: NotRequired[_builtins.str]
+    end_user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional `actor_id`, matched exactly.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
@@ -3455,17 +3455,17 @@ class ListSessionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSessionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 end_user_id: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str end_user_id: Optional `actor_id`, matched exactly.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end_user_id: Optional `actor_id`, matched exactly.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3482,50 +3482,50 @@ class ListSessionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="endUserId")
-    def end_user_id(self) -> Optional[_builtins.str]:
+    def end_user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional `actor_id`, matched exactly.
         """
         return pulumi.get(self, "end_user_id")
 
     @end_user_id.setter
-    def end_user_id(self, value: Optional[_builtins.str]):
+    def end_user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "end_user_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -3533,23 +3533,23 @@ class ListSessionsSearchQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    end_user_id: NotRequired[_builtins.str]
+    end_user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `end_user_id`, when set, is an exact filter on `actor_id` (the same filter as on the session list) and combines with query as AND.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `next_page_token` from the previous response. Valid only with the same query and `end_user_id`; otherwise the request is rejected with 400.
     """
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Matched case-insensitively as a substring of name, `actor_id`, `session_urn`, or `agentName`. Empty matches every session you can see. Results are ordered by match quality (an exact name, `session_urn`, or `actor_id` match, then a prefix, then a substring), then by name, across the whole result set, so a client must not re-sort a page to rank it.
     """
@@ -3557,19 +3557,19 @@ class ListSessionsSearchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSessionsSearchQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 end_user_id: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 query: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 end_user_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 query: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str end_user_id: `end_user_id`, when set, is an exact filter on `actor_id` (the same filter as on the session list) and combines with query as AND.
-        :param _builtins.int page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
-        :param _builtins.str page_token: `next_page_token` from the previous response. Valid only with the same query and `end_user_id`; otherwise the request is rejected with 400.
-        :param _builtins.str query: Matched case-insensitively as a substring of name, `actor_id`, `session_urn`, or `agentName`. Empty matches every session you can see. Results are ordered by match quality (an exact name, `session_urn`, or `actor_id` match, then a prefix, then a substring), then by name, across the whole result set, so a client must not re-sort a page to rank it.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] end_user_id: `end_user_id`, when set, is an exact filter on `actor_id` (the same filter as on the session list) and combines with query as AND.
+        :param pulumi.Input[_builtins.int] page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: `next_page_token` from the previous response. Valid only with the same query and `end_user_id`; otherwise the request is rejected with 400.
+        :param pulumi.Input[_builtins.str] query: Matched case-insensitively as a substring of name, `actor_id`, `session_urn`, or `agentName`. Empty matches every session you can see. Results are ordered by match quality (an exact name, `session_urn`, or `actor_id` match, then a prefix, then a substring), then by name, across the whole result set, so a client must not re-sort a page to rank it.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3586,62 +3586,62 @@ class ListSessionsSearchQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="endUserId")
-    def end_user_id(self) -> Optional[_builtins.str]:
+    def end_user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `end_user_id`, when set, is an exact filter on `actor_id` (the same filter as on the session list) and combines with query as AND.
         """
         return pulumi.get(self, "end_user_id")
 
     @end_user_id.setter
-    def end_user_id(self, value: Optional[_builtins.str]):
+    def end_user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "end_user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `next_page_token` from the previous response. Valid only with the same query and `end_user_id`; otherwise the request is rejected with 400.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Matched case-insensitively as a substring of name, `actor_id`, `session_urn`, or `agentName`. Empty matches every session you can see. Results are ordered by match quality (an exact name, `session_urn`, or `actor_id` match, then a prefix, then a substring), then by name, across the whole result set, so a client must not re-sort a page to rank it.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
 
@@ -3649,23 +3649,23 @@ class ListToolbeltsProviderToolsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Restricts tools whose slug, name, title, description, provider, or category contains this value, case-insensitively, within the provider only.
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Version number to read. Empty reads the latest version.
     """
@@ -3673,19 +3673,19 @@ class ListToolbeltsProviderToolsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolbeltsProviderToolsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 version: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param _builtins.str search: Restricts tools whose slug, name, title, description, provider, or category contains this value, case-insensitively, within the provider only.
-        :param _builtins.str version: Version number to read. Empty reads the latest version.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] search: Restricts tools whose slug, name, title, description, provider, or category contains this value, case-insensitively, within the provider only.
+        :param pulumi.Input[_builtins.str] version: Version number to read. Empty reads the latest version.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3704,62 +3704,62 @@ class ListToolbeltsProviderToolsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Restricts tools whose slug, name, title, description, provider, or category contains this value, case-insensitively, within the provider only.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version number to read. Empty reads the latest version.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
@@ -3767,23 +3767,23 @@ class ListToolbeltsProvidersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Restricts providers whose ID, name, or description contains this value, case-insensitively.
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Version number to read. Empty reads the latest version.
     """
@@ -3791,19 +3791,19 @@ class ListToolbeltsProvidersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolbeltsProvidersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 version: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param _builtins.str search: Restricts providers whose ID, name, or description contains this value, case-insensitively.
-        :param _builtins.str version: Version number to read. Empty reads the latest version.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] search: Restricts providers whose ID, name, or description contains this value, case-insensitively.
+        :param pulumi.Input[_builtins.str] version: Version number to read. Empty reads the latest version.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3822,62 +3822,62 @@ class ListToolbeltsProvidersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Restricts providers whose ID, name, or description contains this value, case-insensitively.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version number to read. Empty reads the latest version.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
@@ -3885,19 +3885,19 @@ class ListToolbeltsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    status: NotRequired['ListToolbeltsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListToolbeltsQueryParamsStatus']]]
     """
     active (default), deprecated, or all. Case-insensitive.
     """
@@ -3905,17 +3905,17 @@ class ListToolbeltsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolbeltsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 status: Optional['ListToolbeltsQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional['ListToolbeltsQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param 'ListToolbeltsQueryParamsStatus' status: active (default), deprecated, or all. Case-insensitive.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input['ListToolbeltsQueryParamsStatus'] status: active (default), deprecated, or all. Case-insensitive.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3934,50 +3934,50 @@ class ListToolbeltsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListToolbeltsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListToolbeltsQueryParamsStatus']]:
         """
         active (default), deprecated, or all. Case-insensitive.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListToolbeltsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListToolbeltsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -3985,23 +3985,23 @@ class ListToolbeltsSearchQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `next_page_token` from the previous response. Valid only with the same query and status; otherwise the request is rejected with 400.
     """
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Matched case-insensitively as a substring of name, `display_name`, or description. Empty matches every toolbelt of your team.
     """
-    status: NotRequired['ListToolbeltsSearchQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListToolbeltsSearchQueryParamsStatus']]]
     """
     active (default), deprecated, or all. Case-insensitive.
     """
@@ -4009,19 +4009,19 @@ class ListToolbeltsSearchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolbeltsSearchQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 query: Optional[_builtins.str] = None,
-                 status: Optional['ListToolbeltsSearchQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 query: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional['ListToolbeltsSearchQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
-        :param _builtins.str page_token: `next_page_token` from the previous response. Valid only with the same query and status; otherwise the request is rejected with 400.
-        :param _builtins.str query: Matched case-insensitively as a substring of name, `display_name`, or description. Empty matches every toolbelt of your team.
-        :param 'ListToolbeltsSearchQueryParamsStatus' status: active (default), deprecated, or all. Case-insensitive.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: `next_page_token` from the previous response. Valid only with the same query and status; otherwise the request is rejected with 400.
+        :param pulumi.Input[_builtins.str] query: Matched case-insensitively as a substring of name, `display_name`, or description. Empty matches every toolbelt of your team.
+        :param pulumi.Input['ListToolbeltsSearchQueryParamsStatus'] status: active (default), deprecated, or all. Case-insensitive.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4040,62 +4040,62 @@ class ListToolbeltsSearchQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `next_page_token` from the previous response. Valid only with the same query and status; otherwise the request is rejected with 400.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Matched case-insensitively as a substring of name, `display_name`, or description. Empty matches every toolbelt of your team.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListToolbeltsSearchQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListToolbeltsSearchQueryParamsStatus']]:
         """
         active (default), deprecated, or all. Case-insensitive.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListToolbeltsSearchQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListToolbeltsSearchQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -4103,23 +4103,23 @@ class ListToolsHealthProvidersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional provider ID, matched exactly, to return only that provider.
     """
-    window: NotRequired['ListToolsHealthProvidersQueryParamsWindow']
+    window: NotRequired[pulumi.Input[Optional['ListToolsHealthProvidersQueryParamsWindow']]]
     """
     Window to aggregate over. Defaults to twenty-four hours.
 
@@ -4133,19 +4133,19 @@ class ListToolsHealthProvidersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsHealthProvidersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 provider: Optional[_builtins.str] = None,
-                 window: Optional['ListToolsHealthProvidersQueryParamsWindow'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 window: pulumi.Input[Optional['ListToolsHealthProvidersQueryParamsWindow']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param _builtins.str provider: Optional provider ID, matched exactly, to return only that provider.
-        :param 'ListToolsHealthProvidersQueryParamsWindow' window: Window to aggregate over. Defaults to twenty-four hours.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] provider: Optional provider ID, matched exactly, to return only that provider.
+        :param pulumi.Input['ListToolsHealthProvidersQueryParamsWindow'] window: Window to aggregate over. Defaults to twenty-four hours.
                
                - `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours.
                - `HEALTH_WINDOW_ONE_HOUR`: One hour; history points are 10 minutes.
@@ -4172,55 +4172,55 @@ class ListToolsHealthProvidersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional provider ID, matched exactly, to return only that provider.
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter
-    def window(self) -> Optional['ListToolsHealthProvidersQueryParamsWindow']:
+    def window(self) -> pulumi.Input[Optional['ListToolsHealthProvidersQueryParamsWindow']]:
         """
         Window to aggregate over. Defaults to twenty-four hours.
 
@@ -4233,7 +4233,7 @@ class ListToolsHealthProvidersQueryParams:
         return pulumi.get(self, "window")
 
     @window.setter
-    def window(self, value: Optional['ListToolsHealthProvidersQueryParamsWindow']):
+    def window(self, value: pulumi.Input[Optional['ListToolsHealthProvidersQueryParamsWindow']]):
         pulumi.set(self, "window", value)
 
 
@@ -4241,23 +4241,23 @@ class ListToolsHealthQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    provider: NotRequired[_builtins.str]
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional provider ID, matched exactly, to return only that provider's tools.
     """
-    window: NotRequired['ListToolsHealthQueryParamsWindow']
+    window: NotRequired[pulumi.Input[Optional['ListToolsHealthQueryParamsWindow']]]
     """
     Window to aggregate over. Defaults to twenty-four hours.
 
@@ -4271,19 +4271,19 @@ class ListToolsHealthQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsHealthQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 provider: Optional[_builtins.str] = None,
-                 window: Optional['ListToolsHealthQueryParamsWindow'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 window: pulumi.Input[Optional['ListToolsHealthQueryParamsWindow']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param _builtins.str provider: Optional provider ID, matched exactly, to return only that provider's tools.
-        :param 'ListToolsHealthQueryParamsWindow' window: Window to aggregate over. Defaults to twenty-four hours.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] provider: Optional provider ID, matched exactly, to return only that provider's tools.
+        :param pulumi.Input['ListToolsHealthQueryParamsWindow'] window: Window to aggregate over. Defaults to twenty-four hours.
                
                - `HEALTH_WINDOW_UNSPECIFIED`: Twenty-four hours.
                - `HEALTH_WINDOW_ONE_HOUR`: One hour; history points are 10 minutes.
@@ -4310,55 +4310,55 @@ class ListToolsHealthQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[_builtins.str]:
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional provider ID, matched exactly, to return only that provider's tools.
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[_builtins.str]):
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter
-    def window(self) -> Optional['ListToolsHealthQueryParamsWindow']:
+    def window(self) -> pulumi.Input[Optional['ListToolsHealthQueryParamsWindow']]:
         """
         Window to aggregate over. Defaults to twenty-four hours.
 
@@ -4371,7 +4371,7 @@ class ListToolsHealthQueryParams:
         return pulumi.get(self, "window")
 
     @window.setter
-    def window(self, value: Optional['ListToolsHealthQueryParamsWindow']):
+    def window(self, value: pulumi.Input[Optional['ListToolsHealthQueryParamsWindow']]):
         pulumi.set(self, "window", value)
 
 
@@ -4379,11 +4379,11 @@ class ListToolsProvidersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    sort: NotRequired['ListToolsProvidersQueryParamsSort']
+    sort: NotRequired[pulumi.Input[Optional['ListToolsProvidersQueryParamsSort']]]
     """
     Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
     """
@@ -4391,13 +4391,13 @@ class ListToolsProvidersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsProvidersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 sort: Optional['ListToolsProvidersQueryParamsSort'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 sort: pulumi.Input[Optional['ListToolsProvidersQueryParamsSort']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListToolsProvidersQueryParamsSort' sort: Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListToolsProvidersQueryParamsSort'] sort: Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4406,26 +4406,26 @@ class ListToolsProvidersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def sort(self) -> Optional['ListToolsProvidersQueryParamsSort']:
+    def sort(self) -> pulumi.Input[Optional['ListToolsProvidersQueryParamsSort']]:
         """
         Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
         """
         return pulumi.get(self, "sort")
 
     @sort.setter
-    def sort(self, value: Optional['ListToolsProvidersQueryParamsSort']):
+    def sort(self, value: pulumi.Input[Optional['ListToolsProvidersQueryParamsSort']]):
         pulumi.set(self, "sort", value)
 
 
@@ -4433,19 +4433,19 @@ class ListToolsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page index; values below 1 are treated as 1. A page past the end returns an empty tools list with the real total.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 100 when omitted or 0; values above 100 are capped at 100.
     """
-    toolkit_id: NotRequired[_builtins.str]
+    toolkit_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Restricts the page to one provider. It accepts the provider ID the catalog returns, including the `serverRef` of one of your team's MCP servers.
     """
@@ -4453,17 +4453,17 @@ class ListToolsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 toolkit_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 toolkit_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page index; values below 1 are treated as 1. A page past the end returns an empty tools list with the real total.
-        :param _builtins.int per_page: Page size. Defaults to 100 when omitted or 0; values above 100 are capped at 100.
-        :param _builtins.str toolkit_id: Restricts the page to one provider. It accepts the provider ID the catalog returns, including the `serverRef` of one of your team's MCP servers.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page index; values below 1 are treated as 1. A page past the end returns an empty tools list with the real total.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 100 when omitted or 0; values above 100 are capped at 100.
+        :param pulumi.Input[_builtins.str] toolkit_id: Restricts the page to one provider. It accepts the provider ID the catalog returns, including the `serverRef` of one of your team's MCP servers.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4480,50 +4480,50 @@ class ListToolsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page index; values below 1 are treated as 1. A page past the end returns an empty tools list with the real total.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 100 when omitted or 0; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="toolkitId")
-    def toolkit_id(self) -> Optional[_builtins.str]:
+    def toolkit_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Restricts the page to one provider. It accepts the provider ID the catalog returns, including the `serverRef` of one of your team's MCP servers.
         """
         return pulumi.get(self, "toolkit_id")
 
     @toolkit_id.setter
-    def toolkit_id(self, value: Optional[_builtins.str]):
+    def toolkit_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "toolkit_id", value)
 
 
@@ -4531,19 +4531,19 @@ class ListToolsSearchProvidersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `next_page_token` from the previous response. Valid only with the same query; otherwise the request is rejected with 400.
     """
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Matched case-insensitively as a substring of name, `display_name`, or description. It does not match the titles of the tools a provider owns: "providers owning a tool that matches" is a tool search grouped by the provider field of each result.
     """
@@ -4551,17 +4551,17 @@ class ListToolsSearchProvidersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsSearchProvidersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 query: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 query: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
-        :param _builtins.str page_token: `next_page_token` from the previous response. Valid only with the same query; otherwise the request is rejected with 400.
-        :param _builtins.str query: Matched case-insensitively as a substring of name, `display_name`, or description. It does not match the titles of the tools a provider owns: "providers owning a tool that matches" is a tool search grouped by the provider field of each result.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: `next_page_token` from the previous response. Valid only with the same query; otherwise the request is rejected with 400.
+        :param pulumi.Input[_builtins.str] query: Matched case-insensitively as a substring of name, `display_name`, or description. It does not match the titles of the tools a provider owns: "providers owning a tool that matches" is a tool search grouped by the provider field of each result.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4576,50 +4576,50 @@ class ListToolsSearchProvidersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `next_page_token` from the previous response. Valid only with the same query; otherwise the request is rejected with 400.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Matched case-insensitively as a substring of name, `display_name`, or description. It does not match the titles of the tools a provider owns: "providers owning a tool that matches" is a tool search grouped by the provider field of each result.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
 
@@ -4627,27 +4627,27 @@ class ListToolsSearchQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A `next_page_token` from the preceding response. It is pinned to the query and filters that produced it: replaying one against a different search is rejected with 400, not a silent restart from the top.
     """
-    provider: NotRequired[Sequence[_builtins.str]]
+    provider: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Restricts results to these provider IDs, OR'd together. Repeat the parameter to select several. An unknown ID matches nothing.
     """
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Matched case- and accent-insensitively as a substring of the tool's name, title, description, category, provider ID, or tool slug. Empty matches every tool your team can use.
     """
-    toolbelt: NotRequired[_builtins.str]
+    toolbelt: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Restricts results to the members of that toolbelt of your team at its latest version, combined with query and provider as AND. Members are matched at the version the toolbelt pins, which is the same set and the same versions `GET /v2/action-gateway/toolbelts/{name}` reports. An unknown or deleted toolbelt returns 404 rather than an empty page.
     """
@@ -4655,21 +4655,21 @@ class ListToolsSearchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsSearchQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 provider: Optional[Sequence[_builtins.str]] = None,
-                 query: Optional[_builtins.str] = None,
-                 toolbelt: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 query: pulumi.Input[Optional[_builtins.str]] = None,
+                 toolbelt: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
-        :param _builtins.str page_token: A `next_page_token` from the preceding response. It is pinned to the query and filters that produced it: replaying one against a different search is rejected with 400, not a silent restart from the top.
-        :param Sequence[_builtins.str] provider: Restricts results to these provider IDs, OR'd together. Repeat the parameter to select several. An unknown ID matches nothing.
-        :param _builtins.str query: Matched case- and accent-insensitively as a substring of the tool's name, title, description, category, provider ID, or tool slug. Empty matches every tool your team can use.
-        :param _builtins.str toolbelt: Restricts results to the members of that toolbelt of your team at its latest version, combined with query and provider as AND. Members are matched at the version the toolbelt pins, which is the same set and the same versions `GET /v2/action-gateway/toolbelts/{name}` reports. An unknown or deleted toolbelt returns 404 rather than an empty page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: A `next_page_token` from the preceding response. It is pinned to the query and filters that produced it: replaying one against a different search is rejected with 400, not a silent restart from the top.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] provider: Restricts results to these provider IDs, OR'd together. Repeat the parameter to select several. An unknown ID matches nothing.
+        :param pulumi.Input[_builtins.str] query: Matched case- and accent-insensitively as a substring of the tool's name, title, description, category, provider ID, or tool slug. Empty matches every tool your team can use.
+        :param pulumi.Input[_builtins.str] toolbelt: Restricts results to the members of that toolbelt of your team at its latest version, combined with query and provider as AND. Members are matched at the version the toolbelt pins, which is the same set and the same versions `GET /v2/action-gateway/toolbelts/{name}` reports. An unknown or deleted toolbelt returns 404 rather than an empty page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4688,74 +4688,74 @@ class ListToolsSearchQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A `next_page_token` from the preceding response. It is pinned to the query and filters that produced it: replaying one against a different search is rejected with 400, not a silent restart from the top.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[Sequence[_builtins.str]]:
+    def provider(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Restricts results to these provider IDs, OR'd together. Repeat the parameter to select several. An unknown ID matches nothing.
         """
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[Sequence[_builtins.str]]):
+    def provider(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Matched case- and accent-insensitively as a substring of the tool's name, title, description, category, provider ID, or tool slug. Empty matches every tool your team can use.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter
-    def toolbelt(self) -> Optional[_builtins.str]:
+    def toolbelt(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Restricts results to the members of that toolbelt of your team at its latest version, combined with query and provider as AND. Members are matched at the version the toolbelt pins, which is the same set and the same versions `GET /v2/action-gateway/toolbelts/{name}` reports. An unknown or deleted toolbelt returns 404 rather than an empty page.
         """
         return pulumi.get(self, "toolbelt")
 
     @toolbelt.setter
-    def toolbelt(self, value: Optional[_builtins.str]):
+    def toolbelt(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "toolbelt", value)
 
 
@@ -4763,11 +4763,11 @@ class ListToolsToolkitsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    sort: NotRequired['ListToolsToolkitsQueryParamsSort']
+    sort: NotRequired[pulumi.Input[Optional['ListToolsToolkitsQueryParamsSort']]]
     """
     Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
     """
@@ -4775,13 +4775,13 @@ class ListToolsToolkitsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsToolkitsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 sort: Optional['ListToolsToolkitsQueryParamsSort'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 sort: pulumi.Input[Optional['ListToolsToolkitsQueryParamsSort']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListToolsToolkitsQueryParamsSort' sort: Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListToolsToolkitsQueryParamsSort'] sort: Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4790,26 +4790,26 @@ class ListToolsToolkitsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def sort(self) -> Optional['ListToolsToolkitsQueryParamsSort']:
+    def sort(self) -> pulumi.Input[Optional['ListToolsToolkitsQueryParamsSort']]:
         """
         Sort order. Omit to sort by display name, or set `featured` to list featured catalog providers first.
         """
         return pulumi.get(self, "sort")
 
     @sort.setter
-    def sort(self, value: Optional['ListToolsToolkitsQueryParamsSort']):
+    def sort(self, value: pulumi.Input[Optional['ListToolsToolkitsQueryParamsSort']]):
         pulumi.set(self, "sort", value)
 
 
@@ -4817,15 +4817,15 @@ class ListToolsVersionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
     """
@@ -4833,15 +4833,15 @@ class ListToolsVersionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListToolsVersionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
-        :param _builtins.str page_token: `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
+        :param pulumi.Input[_builtins.str] page_token: `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4854,38 +4854,38 @@ class ListToolsVersionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size, 1 to 100. Defaults to 20 when omitted or 0; other values are rejected with 400.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         `next_page_token` from the previous response. Valid only with the same tool selection; otherwise the request is rejected with 400.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -4893,27 +4893,27 @@ class ListUsersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     1-based page number. Values below 1 are treated as 1.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 20; values above 100 are capped at 100.
     """
-    sort: NotRequired['ListUsersQueryParamsSort']
+    sort: NotRequired[pulumi.Input[Optional['ListUsersQueryParamsSort']]]
     """
     `user_id`|`created_at`|`session_count`|`connection_count`. `created_at` is the earliest creation time among the user's sessions, connections, and limit overrides. Defaults to `created_at`.
     """
-    sort_direction: NotRequired['ListUsersQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListUsersQueryParamsSortDirection']]]
     """
     asc|desc. Defaults to desc.
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User ID prefix to return. An empty value returns all users.
     """
@@ -4921,21 +4921,21 @@ class ListUsersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListUsersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 sort: Optional['ListUsersQueryParamsSort'] = None,
-                 sort_direction: Optional['ListUsersQueryParamsSortDirection'] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 sort: pulumi.Input[Optional['ListUsersQueryParamsSort']] = None,
+                 sort_direction: pulumi.Input[Optional['ListUsersQueryParamsSortDirection']] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: 1-based page number. Values below 1 are treated as 1.
-        :param _builtins.int per_page: Page size. Defaults to 20; values above 100 are capped at 100.
-        :param 'ListUsersQueryParamsSort' sort: `user_id`|`created_at`|`session_count`|`connection_count`. `created_at` is the earliest creation time among the user's sessions, connections, and limit overrides. Defaults to `created_at`.
-        :param 'ListUsersQueryParamsSortDirection' sort_direction: asc|desc. Defaults to desc.
-        :param _builtins.str user_id: User ID prefix to return. An empty value returns all users.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: 1-based page number. Values below 1 are treated as 1.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Defaults to 20; values above 100 are capped at 100.
+        :param pulumi.Input['ListUsersQueryParamsSort'] sort: `user_id`|`created_at`|`session_count`|`connection_count`. `created_at` is the earliest creation time among the user's sessions, connections, and limit overrides. Defaults to `created_at`.
+        :param pulumi.Input['ListUsersQueryParamsSortDirection'] sort_direction: asc|desc. Defaults to desc.
+        :param pulumi.Input[_builtins.str] user_id: User ID prefix to return. An empty value returns all users.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4958,74 +4958,74 @@ class ListUsersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         1-based page number. Values below 1 are treated as 1.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 20; values above 100 are capped at 100.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def sort(self) -> Optional['ListUsersQueryParamsSort']:
+    def sort(self) -> pulumi.Input[Optional['ListUsersQueryParamsSort']]:
         """
         `user_id`|`created_at`|`session_count`|`connection_count`. `created_at` is the earliest creation time among the user's sessions, connections, and limit overrides. Defaults to `created_at`.
         """
         return pulumi.get(self, "sort")
 
     @sort.setter
-    def sort(self, value: Optional['ListUsersQueryParamsSort']):
+    def sort(self, value: pulumi.Input[Optional['ListUsersQueryParamsSort']]):
         pulumi.set(self, "sort", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListUsersQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListUsersQueryParamsSortDirection']]:
         """
         asc|desc. Defaults to desc.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListUsersQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListUsersQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User ID prefix to return. An empty value returns all users.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
@@ -5473,7 +5473,7 @@ class McpServersRunResyncCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5481,25 +5481,25 @@ class McpServersRunResyncCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class McpServersRunResyncCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5507,7 +5507,7 @@ class McpServersRunResyncQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['McpServersRunResyncCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['McpServersRunResyncCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -5515,25 +5515,25 @@ class McpServersRunResyncQueryParamsDict(TypedDict):
 @pulumi.input_type
 class McpServersRunResyncQueryParams:
     def __init__(__self__, *,
-                 create: Optional['McpServersRunResyncCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['McpServersRunResyncCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'McpServersRunResyncCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['McpServersRunResyncCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['McpServersRunResyncCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['McpServersRunResyncCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['McpServersRunResyncCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['McpServersRunResyncCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -5854,7 +5854,7 @@ class OutViewCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5862,25 +5862,25 @@ class OutViewCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OutViewCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5888,7 +5888,7 @@ class OutViewQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['OutViewCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['OutViewCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -5896,25 +5896,25 @@ class OutViewQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OutViewQueryParams:
     def __init__(__self__, *,
-                 create: Optional['OutViewCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['OutViewCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'OutViewCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['OutViewCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['OutViewCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['OutViewCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['OutViewCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['OutViewCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -5922,7 +5922,7 @@ class OutViewsValidateCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5930,25 +5930,25 @@ class OutViewsValidateCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OutViewsValidateCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5956,7 +5956,7 @@ class OutViewsValidateQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['OutViewsValidateCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['OutViewsValidateCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -5964,25 +5964,25 @@ class OutViewsValidateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OutViewsValidateQueryParams:
     def __init__(__self__, *,
-                 create: Optional['OutViewsValidateCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['OutViewsValidateCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'OutViewsValidateCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['OutViewsValidateCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['OutViewsValidateCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['OutViewsValidateCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['OutViewsValidateCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['OutViewsValidateCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -6723,7 +6723,7 @@ class ToolbeltsDeleteToolCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6731,25 +6731,25 @@ class ToolbeltsDeleteToolCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ToolbeltsDeleteToolCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6757,7 +6757,7 @@ class ToolbeltsDeleteToolQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ToolbeltsDeleteToolCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ToolbeltsDeleteToolCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6765,25 +6765,25 @@ class ToolbeltsDeleteToolQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ToolbeltsDeleteToolQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ToolbeltsDeleteToolCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ToolbeltsDeleteToolCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ToolbeltsDeleteToolCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ToolbeltsDeleteToolCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ToolbeltsDeleteToolCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ToolbeltsDeleteToolCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ToolbeltsDeleteToolCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ToolbeltsDeleteToolCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -6791,7 +6791,7 @@ class ToolbeltsToolCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6799,25 +6799,25 @@ class ToolbeltsToolCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ToolbeltsToolCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6825,7 +6825,7 @@ class ToolbeltsToolQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ToolbeltsToolCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ToolbeltsToolCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6833,25 +6833,25 @@ class ToolbeltsToolQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ToolbeltsToolQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ToolbeltsToolCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ToolbeltsToolCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ToolbeltsToolCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ToolbeltsToolCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ToolbeltsToolCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ToolbeltsToolCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ToolbeltsToolCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ToolbeltsToolCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

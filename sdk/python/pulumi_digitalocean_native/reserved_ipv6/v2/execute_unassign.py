@@ -92,7 +92,7 @@ def execute_unassign(query_params: Optional[Union['UnassignQueryParams', 'Unassi
         action=pulumi.get(__ret__, 'action'),
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
-def execute_unassign_output(query_params: pulumi.Input[Optional[Optional[Union['UnassignQueryParams', 'UnassignQueryParamsDict', 'outputs.UnassignQueryParams']]]] = None,
+def execute_unassign_output(query_params: pulumi.Input[Optional[Union['UnassignQueryParams', 'UnassignQueryParamsDict', 'outputs.UnassignQueryParams']]] = None,
                             reserved_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                             type: pulumi.Input[Optional['ReservedIpv6ActionTypeType']] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteUnassignResult]:

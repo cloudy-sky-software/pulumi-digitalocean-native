@@ -79,7 +79,7 @@ def list_security_settings(query_params: Optional[Union['ListSecuritySettingsQue
         plan_downgrades=pulumi.get(__ret__, 'plan_downgrades'),
         settings=pulumi.get(__ret__, 'settings'),
         tier_coverage=pulumi.get(__ret__, 'tier_coverage'))
-def list_security_settings_output(query_params: pulumi.Input[Optional[Optional[Union['ListSecuritySettingsQueryParams', 'ListSecuritySettingsQueryParamsDict']]]] = None,
+def list_security_settings_output(query_params: pulumi.Input[Optional[Union['ListSecuritySettingsQueryParams', 'ListSecuritySettingsQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSecuritySettingsResult]:
     """
     Use this data source to access information about an existing resource.

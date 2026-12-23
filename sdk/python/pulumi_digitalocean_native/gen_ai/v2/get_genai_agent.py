@@ -69,7 +69,7 @@ def get_genai_agent(query_params: Optional[Union['GetGenaiAgentQueryParams', 'Ge
 
     return AwaitableGetGenaiAgentResult(
         agent=pulumi.get(__ret__, 'agent'))
-def get_genai_agent_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiAgentQueryParams', 'GetGenaiAgentQueryParamsDict']]]] = None,
+def get_genai_agent_output(query_params: pulumi.Input[Optional[Union['GetGenaiAgentQueryParams', 'GetGenaiAgentQueryParamsDict']]] = None,
                            uuid: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiAgentResult]:
     """

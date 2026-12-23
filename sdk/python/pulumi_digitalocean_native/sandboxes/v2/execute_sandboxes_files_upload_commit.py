@@ -123,9 +123,9 @@ def execute_sandboxes_files_upload_commit(query_params: Optional[Union['Sandboxe
         size_bytes=pulumi.get(__ret__, 'size_bytes'),
         status=pulumi.get(__ret__, 'status'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
-def execute_sandboxes_files_upload_commit_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesFilesUploadCommitQueryParams', 'SandboxesFilesUploadCommitQueryParamsDict', 'outputs.SandboxesFilesUploadCommitQueryParams']]]] = None,
+def execute_sandboxes_files_upload_commit_output(query_params: pulumi.Input[Optional[Union['SandboxesFilesUploadCommitQueryParams', 'SandboxesFilesUploadCommitQueryParamsDict', 'outputs.SandboxesFilesUploadCommitQueryParams']]] = None,
                                                  sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 sha256: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 sha256: pulumi.Input[Optional[_builtins.str]] = None,
                                                  transfer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesFilesUploadCommitResult]:
     """

@@ -550,11 +550,11 @@ class ApiAWSDataSourceArgs:
 
 
 class ApiAgentGuardrailInputDict(TypedDict):
-    guardrail_uuid: NotRequired[_builtins.str]
+    guardrail_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Guardrail uuid
     """
-    priority: NotRequired[_builtins.int]
+    priority: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Priority of the guardrail
     """
@@ -562,11 +562,11 @@ class ApiAgentGuardrailInputDict(TypedDict):
 @pulumi.input_type
 class ApiAgentGuardrailInput:
     def __init__(__self__, *,
-                 guardrail_uuid: Optional[_builtins.str] = None,
-                 priority: Optional[_builtins.int] = None):
+                 guardrail_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.str guardrail_uuid: Guardrail uuid
-        :param _builtins.int priority: Priority of the guardrail
+        :param pulumi.Input[_builtins.str] guardrail_uuid: Guardrail uuid
+        :param pulumi.Input[_builtins.int] priority: Priority of the guardrail
         """
         if guardrail_uuid is not None:
             pulumi.set(__self__, "guardrail_uuid", guardrail_uuid)
@@ -575,26 +575,26 @@ class ApiAgentGuardrailInput:
 
     @_builtins.property
     @pulumi.getter(name="guardrailUuid")
-    def guardrail_uuid(self) -> Optional[_builtins.str]:
+    def guardrail_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Guardrail uuid
         """
         return pulumi.get(self, "guardrail_uuid")
 
     @guardrail_uuid.setter
-    def guardrail_uuid(self, value: Optional[_builtins.str]):
+    def guardrail_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "guardrail_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[_builtins.int]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Priority of the guardrail
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[_builtins.int]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
 
@@ -1013,15 +1013,15 @@ class ApiFileUploadDataSourceDict(TypedDict):
     """
     File to upload as data source for knowledge base.
     """
-    original_file_name: NotRequired[_builtins.str]
+    original_file_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The original file name
     """
-    size_in_bytes: NotRequired[_builtins.str]
+    size_in_bytes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The size of the file in bytes
     """
-    stored_object_key: NotRequired[_builtins.str]
+    stored_object_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The object key the file was stored as
     """
@@ -1029,15 +1029,15 @@ class ApiFileUploadDataSourceDict(TypedDict):
 @pulumi.input_type
 class ApiFileUploadDataSource:
     def __init__(__self__, *,
-                 original_file_name: Optional[_builtins.str] = None,
-                 size_in_bytes: Optional[_builtins.str] = None,
-                 stored_object_key: Optional[_builtins.str] = None):
+                 original_file_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 size_in_bytes: pulumi.Input[Optional[_builtins.str]] = None,
+                 stored_object_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
         File to upload as data source for knowledge base.
 
-        :param _builtins.str original_file_name: The original file name
-        :param _builtins.str size_in_bytes: The size of the file in bytes
-        :param _builtins.str stored_object_key: The object key the file was stored as
+        :param pulumi.Input[_builtins.str] original_file_name: The original file name
+        :param pulumi.Input[_builtins.str] size_in_bytes: The size of the file in bytes
+        :param pulumi.Input[_builtins.str] stored_object_key: The object key the file was stored as
         """
         if original_file_name is not None:
             pulumi.set(__self__, "original_file_name", original_file_name)
@@ -1048,38 +1048,38 @@ class ApiFileUploadDataSource:
 
     @_builtins.property
     @pulumi.getter(name="originalFileName")
-    def original_file_name(self) -> Optional[_builtins.str]:
+    def original_file_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The original file name
         """
         return pulumi.get(self, "original_file_name")
 
     @original_file_name.setter
-    def original_file_name(self, value: Optional[_builtins.str]):
+    def original_file_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "original_file_name", value)
 
     @_builtins.property
     @pulumi.getter(name="sizeInBytes")
-    def size_in_bytes(self) -> Optional[_builtins.str]:
+    def size_in_bytes(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The size of the file in bytes
         """
         return pulumi.get(self, "size_in_bytes")
 
     @size_in_bytes.setter
-    def size_in_bytes(self, value: Optional[_builtins.str]):
+    def size_in_bytes(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "size_in_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="storedObjectKey")
-    def stored_object_key(self) -> Optional[_builtins.str]:
+    def stored_object_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The object key the file was stored as
         """
         return pulumi.get(self, "stored_object_key")
 
     @stored_object_key.setter
-    def stored_object_key(self, value: Optional[_builtins.str]):
+    def stored_object_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stored_object_key", value)
 
 
@@ -1714,11 +1714,11 @@ class ApiPresignedUrlFileDict(TypedDict):
     """
     A single file’s metadata in the request.
     """
-    file_name: NotRequired[_builtins.str]
+    file_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Local filename
     """
-    file_size: NotRequired[_builtins.str]
+    file_size: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The size of the file in bytes.
     """
@@ -1726,13 +1726,13 @@ class ApiPresignedUrlFileDict(TypedDict):
 @pulumi.input_type
 class ApiPresignedUrlFile:
     def __init__(__self__, *,
-                 file_name: Optional[_builtins.str] = None,
-                 file_size: Optional[_builtins.str] = None):
+                 file_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 file_size: pulumi.Input[Optional[_builtins.str]] = None):
         """
         A single file’s metadata in the request.
 
-        :param _builtins.str file_name: Local filename
-        :param _builtins.str file_size: The size of the file in bytes.
+        :param pulumi.Input[_builtins.str] file_name: Local filename
+        :param pulumi.Input[_builtins.str] file_size: The size of the file in bytes.
         """
         if file_name is not None:
             pulumi.set(__self__, "file_name", file_name)
@@ -1741,26 +1741,26 @@ class ApiPresignedUrlFile:
 
     @_builtins.property
     @pulumi.getter(name="fileName")
-    def file_name(self) -> Optional[_builtins.str]:
+    def file_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Local filename
         """
         return pulumi.get(self, "file_name")
 
     @file_name.setter
-    def file_name(self, value: Optional[_builtins.str]):
+    def file_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "file_name", value)
 
     @_builtins.property
     @pulumi.getter(name="fileSize")
-    def file_size(self) -> Optional[_builtins.str]:
+    def file_size(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The size of the file in bytes.
         """
         return pulumi.get(self, "file_size")
 
     @file_size.setter
-    def file_size(self, value: Optional[_builtins.str]):
+    def file_size(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "file_size", value)
 
 
@@ -2305,31 +2305,31 @@ class CustomModelSourceRefDict(TypedDict):
     """
     Reference to the original source of the model
     """
-    access_type: NotRequired['CustomModelSourceRefAccessType']
+    access_type: NotRequired[pulumi.Input[Optional['CustomModelSourceRefAccessType']]]
     """
     Access level required for the model repository
     """
-    bucket: NotRequired[_builtins.str]
+    bucket: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Spaces bucket name
     """
-    commit_sha: NotRequired[_builtins.str]
+    commit_sha: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Git commit SHA of the model version
     """
-    hf_token: NotRequired[_builtins.str]
+    hf_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User-provided HuggingFace token for gated/private models (not persisted in source_ref)
     """
-    prefix: NotRequired[_builtins.str]
+    prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Object prefix path in the bucket
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Spaces bucket region
     """
-    repo_id: NotRequired[_builtins.str]
+    repo_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Huggingface repository identifier
     """
@@ -2337,23 +2337,23 @@ class CustomModelSourceRefDict(TypedDict):
 @pulumi.input_type
 class CustomModelSourceRef:
     def __init__(__self__, *,
-                 access_type: Optional['CustomModelSourceRefAccessType'] = None,
-                 bucket: Optional[_builtins.str] = None,
-                 commit_sha: Optional[_builtins.str] = None,
-                 hf_token: Optional[_builtins.str] = None,
-                 prefix: Optional[_builtins.str] = None,
-                 region: Optional[_builtins.str] = None,
-                 repo_id: Optional[_builtins.str] = None):
+                 access_type: pulumi.Input[Optional['CustomModelSourceRefAccessType']] = None,
+                 bucket: pulumi.Input[Optional[_builtins.str]] = None,
+                 commit_sha: pulumi.Input[Optional[_builtins.str]] = None,
+                 hf_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Reference to the original source of the model
 
-        :param 'CustomModelSourceRefAccessType' access_type: Access level required for the model repository
-        :param _builtins.str bucket: Spaces bucket name
-        :param _builtins.str commit_sha: Git commit SHA of the model version
-        :param _builtins.str hf_token: User-provided HuggingFace token for gated/private models (not persisted in source_ref)
-        :param _builtins.str prefix: Object prefix path in the bucket
-        :param _builtins.str region: Spaces bucket region
-        :param _builtins.str repo_id: Huggingface repository identifier
+        :param pulumi.Input['CustomModelSourceRefAccessType'] access_type: Access level required for the model repository
+        :param pulumi.Input[_builtins.str] bucket: Spaces bucket name
+        :param pulumi.Input[_builtins.str] commit_sha: Git commit SHA of the model version
+        :param pulumi.Input[_builtins.str] hf_token: User-provided HuggingFace token for gated/private models (not persisted in source_ref)
+        :param pulumi.Input[_builtins.str] prefix: Object prefix path in the bucket
+        :param pulumi.Input[_builtins.str] region: Spaces bucket region
+        :param pulumi.Input[_builtins.str] repo_id: Huggingface repository identifier
         """
         if access_type is None:
             access_type = 'ACCESS_TYPE_UNSPECIFIED'
@@ -2374,86 +2374,86 @@ class CustomModelSourceRef:
 
     @_builtins.property
     @pulumi.getter(name="accessType")
-    def access_type(self) -> Optional['CustomModelSourceRefAccessType']:
+    def access_type(self) -> pulumi.Input[Optional['CustomModelSourceRefAccessType']]:
         """
         Access level required for the model repository
         """
         return pulumi.get(self, "access_type")
 
     @access_type.setter
-    def access_type(self, value: Optional['CustomModelSourceRefAccessType']):
+    def access_type(self, value: pulumi.Input[Optional['CustomModelSourceRefAccessType']]):
         pulumi.set(self, "access_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def bucket(self) -> Optional[_builtins.str]:
+    def bucket(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Spaces bucket name
         """
         return pulumi.get(self, "bucket")
 
     @bucket.setter
-    def bucket(self, value: Optional[_builtins.str]):
+    def bucket(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "bucket", value)
 
     @_builtins.property
     @pulumi.getter(name="commitSha")
-    def commit_sha(self) -> Optional[_builtins.str]:
+    def commit_sha(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Git commit SHA of the model version
         """
         return pulumi.get(self, "commit_sha")
 
     @commit_sha.setter
-    def commit_sha(self, value: Optional[_builtins.str]):
+    def commit_sha(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "commit_sha", value)
 
     @_builtins.property
     @pulumi.getter(name="hfToken")
-    def hf_token(self) -> Optional[_builtins.str]:
+    def hf_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User-provided HuggingFace token for gated/private models (not persisted in source_ref)
         """
         return pulumi.get(self, "hf_token")
 
     @hf_token.setter
-    def hf_token(self, value: Optional[_builtins.str]):
+    def hf_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hf_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def prefix(self) -> Optional[_builtins.str]:
+    def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Object prefix path in the bucket
         """
         return pulumi.get(self, "prefix")
 
     @prefix.setter
-    def prefix(self, value: Optional[_builtins.str]):
+    def prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prefix", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Spaces bucket region
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="repoId")
-    def repo_id(self) -> Optional[_builtins.str]:
+    def repo_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Huggingface repository identifier
         """
         return pulumi.get(self, "repo_id")
 
     @repo_id.setter
-    def repo_id(self, value: Optional[_builtins.str]):
+    def repo_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_id", value)
 
 
@@ -2461,7 +2461,7 @@ class CustomModelTagsDict(TypedDict):
     """
     User-defined tags for organizing models
     """
-    tags: NotRequired[Sequence[_builtins.str]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of tag strings
     """
@@ -2469,25 +2469,25 @@ class CustomModelTagsDict(TypedDict):
 @pulumi.input_type
 class CustomModelTags:
     def __init__(__self__, *,
-                 tags: Optional[Sequence[_builtins.str]] = None):
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         User-defined tags for organizing models
 
-        :param Sequence[_builtins.str] tags: List of tag strings
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tag strings
         """
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence[_builtins.str]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of tag strings
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence[_builtins.str]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
 
@@ -3449,7 +3449,7 @@ class GenaiAttachAgentCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3457,25 +3457,25 @@ class GenaiAttachAgentCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachAgentCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3483,7 +3483,7 @@ class GenaiAttachAgentFunctionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3491,25 +3491,25 @@ class GenaiAttachAgentFunctionCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachAgentFunctionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3517,7 +3517,7 @@ class GenaiAttachAgentFunctionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiAttachAgentFunctionCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiAttachAgentFunctionCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3525,25 +3525,25 @@ class GenaiAttachAgentFunctionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachAgentFunctionQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiAttachAgentFunctionCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiAttachAgentFunctionCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiAttachAgentFunctionCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiAttachAgentFunctionCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiAttachAgentFunctionCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiAttachAgentFunctionCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiAttachAgentFunctionCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiAttachAgentFunctionCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3551,7 +3551,7 @@ class GenaiAttachAgentGuardrailCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3559,25 +3559,25 @@ class GenaiAttachAgentGuardrailCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachAgentGuardrailCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3585,7 +3585,7 @@ class GenaiAttachAgentGuardrailQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiAttachAgentGuardrailCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiAttachAgentGuardrailCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3593,25 +3593,25 @@ class GenaiAttachAgentGuardrailQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachAgentGuardrailQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiAttachAgentGuardrailCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiAttachAgentGuardrailCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiAttachAgentGuardrailCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiAttachAgentGuardrailCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiAttachAgentGuardrailCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiAttachAgentGuardrailCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiAttachAgentGuardrailCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiAttachAgentGuardrailCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3619,7 +3619,7 @@ class GenaiAttachAgentQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiAttachAgentCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiAttachAgentCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3627,25 +3627,25 @@ class GenaiAttachAgentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachAgentQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiAttachAgentCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiAttachAgentCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiAttachAgentCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiAttachAgentCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiAttachAgentCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiAttachAgentCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiAttachAgentCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiAttachAgentCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3653,7 +3653,7 @@ class GenaiAttachKnowledgeBaseCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3661,25 +3661,25 @@ class GenaiAttachKnowledgeBaseCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachKnowledgeBaseCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3687,7 +3687,7 @@ class GenaiAttachKnowledgeBaseQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiAttachKnowledgeBaseCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiAttachKnowledgeBaseCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3695,25 +3695,25 @@ class GenaiAttachKnowledgeBaseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiAttachKnowledgeBaseQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiAttachKnowledgeBaseCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiAttachKnowledgeBaseCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiAttachKnowledgeBaseCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiAttachKnowledgeBaseCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiAttachKnowledgeBaseCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiAttachKnowledgeBaseCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiAttachKnowledgeBaseCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiAttachKnowledgeBaseCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4141,7 +4141,7 @@ class GenaiDataSourceFileUploadPresignedUrlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4149,25 +4149,25 @@ class GenaiDataSourceFileUploadPresignedUrlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiDataSourceFileUploadPresignedUrlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4175,7 +4175,7 @@ class GenaiDataSourceFileUploadPresignedUrlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiDataSourceFileUploadPresignedUrlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4183,25 +4183,25 @@ class GenaiDataSourceFileUploadPresignedUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiDataSourceFileUploadPresignedUrlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiDataSourceFileUploadPresignedUrlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiDataSourceFileUploadPresignedUrlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4209,7 +4209,7 @@ class GenaiDuplicateScenarioCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4217,25 +4217,25 @@ class GenaiDuplicateScenarioCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiDuplicateScenarioCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4243,7 +4243,7 @@ class GenaiDuplicateScenarioQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiDuplicateScenarioCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiDuplicateScenarioCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4251,25 +4251,25 @@ class GenaiDuplicateScenarioQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiDuplicateScenarioQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiDuplicateScenarioCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiDuplicateScenarioCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiDuplicateScenarioCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiDuplicateScenarioCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiDuplicateScenarioCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiDuplicateScenarioCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiDuplicateScenarioCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiDuplicateScenarioCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4277,7 +4277,7 @@ class GenaiEvaluationDataCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4285,25 +4285,25 @@ class GenaiEvaluationDataCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiEvaluationDataCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4311,7 +4311,7 @@ class GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4319,25 +4319,25 @@ class GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4345,7 +4345,7 @@ class GenaiEvaluationDataFileUploadPresignedUrlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4353,25 +4353,25 @@ class GenaiEvaluationDataFileUploadPresignedUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiEvaluationDataFileUploadPresignedUrlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiEvaluationDataFileUploadPresignedUrlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4379,7 +4379,7 @@ class GenaiEvaluationDataQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiEvaluationDataCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiEvaluationDataCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4387,25 +4387,25 @@ class GenaiEvaluationDataQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiEvaluationDataQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiEvaluationDataCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiEvaluationDataCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiEvaluationDataCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiEvaluationDataCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiEvaluationDataCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiEvaluationDataCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiEvaluationDataCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiEvaluationDataCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4609,7 +4609,7 @@ class GenaiGeneratedScenarioCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4617,25 +4617,25 @@ class GenaiGeneratedScenarioCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiGeneratedScenarioCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4643,7 +4643,7 @@ class GenaiGeneratedScenarioQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiGeneratedScenarioCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiGeneratedScenarioCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4651,25 +4651,25 @@ class GenaiGeneratedScenarioQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiGeneratedScenarioQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiGeneratedScenarioCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiGeneratedScenarioCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiGeneratedScenarioCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiGeneratedScenarioCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiGeneratedScenarioCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiGeneratedScenarioCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiGeneratedScenarioCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiGeneratedScenarioCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4677,7 +4677,7 @@ class GenaiImportCustomModelCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4685,25 +4685,25 @@ class GenaiImportCustomModelCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiImportCustomModelCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4711,7 +4711,7 @@ class GenaiImportCustomModelQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiImportCustomModelCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiImportCustomModelCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4719,25 +4719,25 @@ class GenaiImportCustomModelQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiImportCustomModelQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiImportCustomModelCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiImportCustomModelCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiImportCustomModelCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiImportCustomModelCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiImportCustomModelCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiImportCustomModelCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiImportCustomModelCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiImportCustomModelCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -5449,7 +5449,7 @@ class GenaiModelEvalDataUploadPresignedUrlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5457,25 +5457,25 @@ class GenaiModelEvalDataUploadPresignedUrlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiModelEvalDataUploadPresignedUrlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5483,7 +5483,7 @@ class GenaiModelEvalDataUploadPresignedUrlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiModelEvalDataUploadPresignedUrlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -5491,25 +5491,25 @@ class GenaiModelEvalDataUploadPresignedUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiModelEvalDataUploadPresignedUrlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiModelEvalDataUploadPresignedUrlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiModelEvalDataUploadPresignedUrlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -6017,7 +6017,7 @@ class GenaiOauth2DropboxTokenCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6025,25 +6025,25 @@ class GenaiOauth2DropboxTokenCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiOauth2DropboxTokenCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6051,7 +6051,7 @@ class GenaiOauth2DropboxTokenQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiOauth2DropboxTokenCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiOauth2DropboxTokenCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6059,25 +6059,25 @@ class GenaiOauth2DropboxTokenQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiOauth2DropboxTokenQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiOauth2DropboxTokenCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiOauth2DropboxTokenCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiOauth2DropboxTokenCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiOauth2DropboxTokenCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiOauth2DropboxTokenCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiOauth2DropboxTokenCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiOauth2DropboxTokenCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiOauth2DropboxTokenCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -6681,7 +6681,7 @@ class GenaiRunEvaluationTestCaseCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6689,25 +6689,25 @@ class GenaiRunEvaluationTestCaseCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiRunEvaluationTestCaseCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6715,7 +6715,7 @@ class GenaiRunEvaluationTestCaseQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiRunEvaluationTestCaseCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiRunEvaluationTestCaseCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6723,25 +6723,25 @@ class GenaiRunEvaluationTestCaseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiRunEvaluationTestCaseQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiRunEvaluationTestCaseCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiRunEvaluationTestCaseCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiRunEvaluationTestCaseCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiRunEvaluationTestCaseCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiRunEvaluationTestCaseCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiRunEvaluationTestCaseCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiRunEvaluationTestCaseCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiRunEvaluationTestCaseCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -6783,7 +6783,7 @@ class GenaiScenarioFromLibraryCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6791,25 +6791,25 @@ class GenaiScenarioFromLibraryCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiScenarioFromLibraryCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6817,7 +6817,7 @@ class GenaiScenarioFromLibraryQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiScenarioFromLibraryCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiScenarioFromLibraryCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6825,25 +6825,25 @@ class GenaiScenarioFromLibraryQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiScenarioFromLibraryQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiScenarioFromLibraryCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiScenarioFromLibraryCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiScenarioFromLibraryCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiScenarioFromLibraryCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiScenarioFromLibraryCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiScenarioFromLibraryCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiScenarioFromLibraryCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiScenarioFromLibraryCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -6939,7 +6939,7 @@ class GenaiScenarioUploadPresignedUrlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -6947,25 +6947,25 @@ class GenaiScenarioUploadPresignedUrlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiScenarioUploadPresignedUrlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -6973,7 +6973,7 @@ class GenaiScenarioUploadPresignedUrlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['GenaiScenarioUploadPresignedUrlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['GenaiScenarioUploadPresignedUrlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -6981,25 +6981,25 @@ class GenaiScenarioUploadPresignedUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GenaiScenarioUploadPresignedUrlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['GenaiScenarioUploadPresignedUrlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['GenaiScenarioUploadPresignedUrlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'GenaiScenarioUploadPresignedUrlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['GenaiScenarioUploadPresignedUrlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['GenaiScenarioUploadPresignedUrlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['GenaiScenarioUploadPresignedUrlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['GenaiScenarioUploadPresignedUrlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['GenaiScenarioUploadPresignedUrlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -7643,7 +7643,7 @@ class GetGenaiAgentChildrenQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7651,25 +7651,25 @@ class GetGenaiAgentChildrenQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiAgentChildrenQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7677,7 +7677,7 @@ class GetGenaiAgentQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7685,25 +7685,25 @@ class GetGenaiAgentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiAgentQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7711,15 +7711,15 @@ class GetGenaiAgentUsageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    start: NotRequired[_builtins.str]
+    start: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return all usage data from this date.
     """
-    stop: NotRequired[_builtins.str]
+    stop: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return all usage data up to this date, if omitted, will return up to the current date.
     """
@@ -7727,15 +7727,15 @@ class GetGenaiAgentUsageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiAgentUsageQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 start: Optional[_builtins.str] = None,
-                 stop: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 start: pulumi.Input[Optional[_builtins.str]] = None,
+                 stop: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str start: Return all usage data from this date.
-        :param _builtins.str stop: Return all usage data up to this date, if omitted, will return up to the current date.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] start: Return all usage data from this date.
+        :param pulumi.Input[_builtins.str] stop: Return all usage data up to this date, if omitted, will return up to the current date.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -7746,38 +7746,38 @@ class GetGenaiAgentUsageQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> Optional[_builtins.str]:
+    def start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return all usage data from this date.
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: Optional[_builtins.str]):
+    def start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter
-    def stop(self) -> Optional[_builtins.str]:
+    def stop(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return all usage data up to this date, if omitted, will return up to the current date.
         """
         return pulumi.get(self, "stop")
 
     @stop.setter
-    def stop(self, value: Optional[_builtins.str]):
+    def stop(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stop", value)
 
 
@@ -7785,7 +7785,7 @@ class GetGenaiAnthropicApiKeyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7793,25 +7793,25 @@ class GetGenaiAnthropicApiKeyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiAnthropicApiKeyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7819,7 +7819,7 @@ class GetGenaiCustomModelQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7827,25 +7827,25 @@ class GetGenaiCustomModelQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiCustomModelQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7853,7 +7853,7 @@ class GetGenaiEvaluationDatasetDownloadUrlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7861,25 +7861,25 @@ class GetGenaiEvaluationDatasetDownloadUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiEvaluationDatasetDownloadUrlQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7887,7 +7887,7 @@ class GetGenaiEvaluationRunPromptResultQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7895,25 +7895,25 @@ class GetGenaiEvaluationRunPromptResultQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiEvaluationRunPromptResultQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7921,7 +7921,7 @@ class GetGenaiEvaluationRunQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -7929,25 +7929,25 @@ class GetGenaiEvaluationRunQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiEvaluationRunQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -7955,15 +7955,15 @@ class GetGenaiEvaluationRunResultsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -7971,15 +7971,15 @@ class GetGenaiEvaluationRunResultsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiEvaluationRunResultsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -7990,38 +7990,38 @@ class GetGenaiEvaluationRunResultsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -8029,11 +8029,11 @@ class GetGenaiEvaluationTestCaseQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    evaluation_test_case_version: NotRequired[_builtins.int]
+    evaluation_test_case_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Version of the test case.
     """
@@ -8041,13 +8041,13 @@ class GetGenaiEvaluationTestCaseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiEvaluationTestCaseQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 evaluation_test_case_version: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 evaluation_test_case_version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int evaluation_test_case_version: Version of the test case.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] evaluation_test_case_version: Version of the test case.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8056,26 +8056,26 @@ class GetGenaiEvaluationTestCaseQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluationTestCaseVersion")
-    def evaluation_test_case_version(self) -> Optional[_builtins.int]:
+    def evaluation_test_case_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Version of the test case.
         """
         return pulumi.get(self, "evaluation_test_case_version")
 
     @evaluation_test_case_version.setter
-    def evaluation_test_case_version(self, value: Optional[_builtins.int]):
+    def evaluation_test_case_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "evaluation_test_case_version", value)
 
 
@@ -8083,7 +8083,7 @@ class GetGenaiIndexingJobDetailsSignedUrlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8091,25 +8091,25 @@ class GetGenaiIndexingJobDetailsSignedUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiIndexingJobDetailsSignedUrlQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8117,7 +8117,7 @@ class GetGenaiIndexingJobQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8125,25 +8125,25 @@ class GetGenaiIndexingJobQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiIndexingJobQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8151,7 +8151,7 @@ class GetGenaiKnowledgeBaseQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8159,25 +8159,25 @@ class GetGenaiKnowledgeBaseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiKnowledgeBaseQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8185,11 +8185,11 @@ class GetGenaiModelCatalogCardQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    model_id: NotRequired[_builtins.str]
+    model_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Model identifier used for API calls (e.g., "llama3.1-70b-instruct"). Alternative to UUID lookup.
     """
@@ -8197,13 +8197,13 @@ class GetGenaiModelCatalogCardQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiModelCatalogCardQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 model_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 model_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str model_id: Model identifier used for API calls (e.g., "llama3.1-70b-instruct"). Alternative to UUID lookup.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] model_id: Model identifier used for API calls (e.g., "llama3.1-70b-instruct"). Alternative to UUID lookup.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8212,26 +8212,26 @@ class GetGenaiModelCatalogCardQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="modelId")
-    def model_id(self) -> Optional[_builtins.str]:
+    def model_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Model identifier used for API calls (e.g., "llama3.1-70b-instruct"). Alternative to UUID lookup.
         """
         return pulumi.get(self, "model_id")
 
     @model_id.setter
-    def model_id(self, value: Optional[_builtins.str]):
+    def model_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "model_id", value)
 
 
@@ -8239,11 +8239,11 @@ class GetGenaiModelCatalogCardV2QueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    model_id: NotRequired[_builtins.str]
+    model_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Inference model ID, such as `llama3.1-70b-instruct`. Alternative to the catalog ID in the path.
     """
@@ -8251,13 +8251,13 @@ class GetGenaiModelCatalogCardV2QueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiModelCatalogCardV2QueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 model_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 model_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str model_id: Inference model ID, such as `llama3.1-70b-instruct`. Alternative to the catalog ID in the path.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] model_id: Inference model ID, such as `llama3.1-70b-instruct`. Alternative to the catalog ID in the path.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8266,26 +8266,26 @@ class GetGenaiModelCatalogCardV2QueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="modelId")
-    def model_id(self) -> Optional[_builtins.str]:
+    def model_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inference model ID, such as `llama3.1-70b-instruct`. Alternative to the catalog ID in the path.
         """
         return pulumi.get(self, "model_id")
 
     @model_id.setter
-    def model_id(self, value: Optional[_builtins.str]):
+    def model_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "model_id", value)
 
 
@@ -8293,7 +8293,7 @@ class GetGenaiModelEvaluationPresetQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8301,25 +8301,25 @@ class GetGenaiModelEvaluationPresetQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiModelEvaluationPresetQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8327,15 +8327,15 @@ class GetGenaiModelEvaluationRunQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number for per-prompt results (defaults to 1).
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of per-prompt results per page (defaults to 50).
     """
@@ -8343,15 +8343,15 @@ class GetGenaiModelEvaluationRunQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiModelEvaluationRunQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number for per-prompt results (defaults to 1).
-        :param _builtins.int per_page: Number of per-prompt results per page (defaults to 50).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number for per-prompt results (defaults to 1).
+        :param pulumi.Input[_builtins.int] per_page: Number of per-prompt results per page (defaults to 50).
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8362,38 +8362,38 @@ class GetGenaiModelEvaluationRunQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number for per-prompt results (defaults to 1).
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of per-prompt results per page (defaults to 50).
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -8401,7 +8401,7 @@ class GetGenaiModelEvaluationRunResultsDownloadUrlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8409,25 +8409,25 @@ class GetGenaiModelEvaluationRunResultsDownloadUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiModelEvaluationRunResultsDownloadUrlQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8435,7 +8435,7 @@ class GetGenaiModelRouterQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8443,25 +8443,25 @@ class GetGenaiModelRouterQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiModelRouterQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8469,15 +8469,15 @@ class GetGenaiOauth2UrlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    redirect_url: NotRequired[_builtins.str]
+    redirect_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The redirect url.
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type "google" / "dropbox".
     """
@@ -8485,15 +8485,15 @@ class GetGenaiOauth2UrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiOauth2UrlQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 redirect_url: Optional[_builtins.str] = None,
-                 type: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str redirect_url: The redirect url.
-        :param _builtins.str type: Type "google" / "dropbox".
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] redirect_url: The redirect url.
+        :param pulumi.Input[_builtins.str] type: Type "google" / "dropbox".
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8504,38 +8504,38 @@ class GetGenaiOauth2UrlQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="redirectUrl")
-    def redirect_url(self) -> Optional[_builtins.str]:
+    def redirect_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The redirect url.
         """
         return pulumi.get(self, "redirect_url")
 
     @redirect_url.setter
-    def redirect_url(self, value: Optional[_builtins.str]):
+    def redirect_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "redirect_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type "google" / "dropbox".
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
@@ -8543,7 +8543,7 @@ class GetGenaiOpenaiApiKeyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8551,25 +8551,25 @@ class GetGenaiOpenaiApiKeyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiOpenaiApiKeyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8577,7 +8577,7 @@ class GetGenaiScenarioSetDownloadUrlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8585,25 +8585,25 @@ class GetGenaiScenarioSetDownloadUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiScenarioSetDownloadUrlQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8611,7 +8611,7 @@ class GetGenaiScenarioSetQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8619,25 +8619,25 @@ class GetGenaiScenarioSetQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiScenarioSetQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8645,7 +8645,7 @@ class GetGenaiScheduledIndexingQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8653,25 +8653,25 @@ class GetGenaiScheduledIndexingQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiScheduledIndexingQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8679,7 +8679,7 @@ class GetGenaiSimulationEpisodeQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8687,25 +8687,25 @@ class GetGenaiSimulationEpisodeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiSimulationEpisodeQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8713,7 +8713,7 @@ class GetGenaiSimulationEpisodeTrajectoryQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8721,25 +8721,25 @@ class GetGenaiSimulationEpisodeTrajectoryQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiSimulationEpisodeTrajectoryQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8747,7 +8747,7 @@ class GetGenaiSimulationEpisodeTrajectoryUrlQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8755,25 +8755,25 @@ class GetGenaiSimulationEpisodeTrajectoryUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiSimulationEpisodeTrajectoryUrlQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8781,7 +8781,7 @@ class GetGenaiSimulationRunQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8789,25 +8789,25 @@ class GetGenaiSimulationRunQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiSimulationRunQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8815,7 +8815,7 @@ class GetGenaiWorkspaceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -8823,25 +8823,25 @@ class GetGenaiWorkspaceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetGenaiWorkspaceQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -8849,15 +8849,15 @@ class ListGenaiAgentApiKeysQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -8865,15 +8865,15 @@ class ListGenaiAgentApiKeysQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAgentApiKeysQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8884,38 +8884,38 @@ class ListGenaiAgentApiKeysQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -8923,15 +8923,15 @@ class ListGenaiAgentVersionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -8939,15 +8939,15 @@ class ListGenaiAgentVersionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAgentVersionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -8958,38 +8958,38 @@ class ListGenaiAgentVersionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -8997,15 +8997,15 @@ class ListGenaiAgentsByAnthropicKeyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9013,15 +9013,15 @@ class ListGenaiAgentsByAnthropicKeyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAgentsByAnthropicKeyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9032,38 +9032,38 @@ class ListGenaiAgentsByAnthropicKeyQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -9071,15 +9071,15 @@ class ListGenaiAgentsByOpenaiKeyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9087,15 +9087,15 @@ class ListGenaiAgentsByOpenaiKeyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAgentsByOpenaiKeyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9106,38 +9106,38 @@ class ListGenaiAgentsByOpenaiKeyQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -9145,19 +9145,19 @@ class ListGenaiAgentsByWorkspaceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    only_deployed: NotRequired[_builtins.bool]
+    only_deployed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Only list agents that are deployed.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9165,17 +9165,17 @@ class ListGenaiAgentsByWorkspaceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAgentsByWorkspaceQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 only_deployed: Optional[_builtins.bool] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 only_deployed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool only_deployed: Only list agents that are deployed.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] only_deployed: Only list agents that are deployed.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9188,50 +9188,50 @@ class ListGenaiAgentsByWorkspaceQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="onlyDeployed")
-    def only_deployed(self) -> Optional[_builtins.bool]:
+    def only_deployed(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Only list agents that are deployed.
         """
         return pulumi.get(self, "only_deployed")
 
     @only_deployed.setter
-    def only_deployed(self, value: Optional[_builtins.bool]):
+    def only_deployed(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "only_deployed", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -9239,19 +9239,19 @@ class ListGenaiAgentsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    only_deployed: NotRequired[_builtins.bool]
+    only_deployed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Only list agents that are deployed.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9259,17 +9259,17 @@ class ListGenaiAgentsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAgentsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 only_deployed: Optional[_builtins.bool] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 only_deployed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool only_deployed: Only list agents that are deployed.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] only_deployed: Only list agents that are deployed.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9282,50 +9282,50 @@ class ListGenaiAgentsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="onlyDeployed")
-    def only_deployed(self) -> Optional[_builtins.bool]:
+    def only_deployed(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Only list agents that are deployed.
         """
         return pulumi.get(self, "only_deployed")
 
     @only_deployed.setter
-    def only_deployed(self, value: Optional[_builtins.bool]):
+    def only_deployed(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "only_deployed", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -9333,15 +9333,15 @@ class ListGenaiAnthropicApiKeysQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9349,15 +9349,15 @@ class ListGenaiAnthropicApiKeysQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiAnthropicApiKeysQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9368,38 +9368,38 @@ class ListGenaiAnthropicApiKeysQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -9407,19 +9407,19 @@ class ListGenaiCustomModelsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number for pagination.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items per page.
     """
-    status: NotRequired['ListGenaiCustomModelsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListGenaiCustomModelsQueryParamsStatus']]]
     """
     Filter by model status.
     """
@@ -9427,17 +9427,17 @@ class ListGenaiCustomModelsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiCustomModelsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 status: Optional['ListGenaiCustomModelsQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional['ListGenaiCustomModelsQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number for pagination.
-        :param _builtins.int per_page: Number of items per page.
-        :param 'ListGenaiCustomModelsQueryParamsStatus' status: Filter by model status.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number for pagination.
+        :param pulumi.Input[_builtins.int] per_page: Number of items per page.
+        :param pulumi.Input['ListGenaiCustomModelsQueryParamsStatus'] status: Filter by model status.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9452,50 +9452,50 @@ class ListGenaiCustomModelsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number for pagination.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListGenaiCustomModelsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListGenaiCustomModelsQueryParamsStatus']]:
         """
         Filter by model status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListGenaiCustomModelsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListGenaiCustomModelsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -9503,15 +9503,15 @@ class ListGenaiDatacenterRegionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    serves_batch: NotRequired[_builtins.bool]
+    serves_batch: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Include datacenters that are capable of running batch jobs.
     """
-    serves_inference: NotRequired[_builtins.bool]
+    serves_inference: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Include datacenters that serve inference.
     """
@@ -9519,15 +9519,15 @@ class ListGenaiDatacenterRegionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiDatacenterRegionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 serves_batch: Optional[_builtins.bool] = None,
-                 serves_inference: Optional[_builtins.bool] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 serves_batch: pulumi.Input[Optional[_builtins.bool]] = None,
+                 serves_inference: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool serves_batch: Include datacenters that are capable of running batch jobs.
-        :param _builtins.bool serves_inference: Include datacenters that serve inference.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] serves_batch: Include datacenters that are capable of running batch jobs.
+        :param pulumi.Input[_builtins.bool] serves_inference: Include datacenters that serve inference.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9538,38 +9538,38 @@ class ListGenaiDatacenterRegionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="servesBatch")
-    def serves_batch(self) -> Optional[_builtins.bool]:
+    def serves_batch(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Include datacenters that are capable of running batch jobs.
         """
         return pulumi.get(self, "serves_batch")
 
     @serves_batch.setter
-    def serves_batch(self, value: Optional[_builtins.bool]):
+    def serves_batch(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "serves_batch", value)
 
     @_builtins.property
     @pulumi.getter(name="servesInference")
-    def serves_inference(self) -> Optional[_builtins.bool]:
+    def serves_inference(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Include datacenters that serve inference.
         """
         return pulumi.get(self, "serves_inference")
 
     @serves_inference.setter
-    def serves_inference(self, value: Optional[_builtins.bool]):
+    def serves_inference(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "serves_inference", value)
 
 
@@ -9577,19 +9577,19 @@ class ListGenaiEvaluationDatasetsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    dataset_paradigm: NotRequired['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']
+    dataset_paradigm: NotRequired[pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']]]
     """
     Filter by evaluation dataset paradigm (row/content shape).
     """
-    dataset_type: NotRequired['ListGenaiEvaluationDatasetsQueryParamsDatasetType']
+    dataset_type: NotRequired[pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType']]]
     """
     Filter by evaluation dataset type.
     """
-    has_ground_truth: NotRequired[_builtins.bool]
+    has_ground_truth: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Filter by whether the dataset includes ground-truth values.
     """
@@ -9597,17 +9597,17 @@ class ListGenaiEvaluationDatasetsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiEvaluationDatasetsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 dataset_paradigm: Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm'] = None,
-                 dataset_type: Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType'] = None,
-                 has_ground_truth: Optional[_builtins.bool] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 dataset_paradigm: pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']] = None,
+                 dataset_type: pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType']] = None,
+                 has_ground_truth: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm' dataset_paradigm: Filter by evaluation dataset paradigm (row/content shape).
-        :param 'ListGenaiEvaluationDatasetsQueryParamsDatasetType' dataset_type: Filter by evaluation dataset type.
-        :param _builtins.bool has_ground_truth: Filter by whether the dataset includes ground-truth values.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm'] dataset_paradigm: Filter by evaluation dataset paradigm (row/content shape).
+        :param pulumi.Input['ListGenaiEvaluationDatasetsQueryParamsDatasetType'] dataset_type: Filter by evaluation dataset type.
+        :param pulumi.Input[_builtins.bool] has_ground_truth: Filter by whether the dataset includes ground-truth values.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9624,50 +9624,50 @@ class ListGenaiEvaluationDatasetsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="datasetParadigm")
-    def dataset_paradigm(self) -> Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']:
+    def dataset_paradigm(self) -> pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']]:
         """
         Filter by evaluation dataset paradigm (row/content shape).
         """
         return pulumi.get(self, "dataset_paradigm")
 
     @dataset_paradigm.setter
-    def dataset_paradigm(self, value: Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']):
+    def dataset_paradigm(self, value: pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetParadigm']]):
         pulumi.set(self, "dataset_paradigm", value)
 
     @_builtins.property
     @pulumi.getter(name="datasetType")
-    def dataset_type(self) -> Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType']:
+    def dataset_type(self) -> pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType']]:
         """
         Filter by evaluation dataset type.
         """
         return pulumi.get(self, "dataset_type")
 
     @dataset_type.setter
-    def dataset_type(self, value: Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType']):
+    def dataset_type(self, value: pulumi.Input[Optional['ListGenaiEvaluationDatasetsQueryParamsDatasetType']]):
         pulumi.set(self, "dataset_type", value)
 
     @_builtins.property
     @pulumi.getter(name="hasGroundTruth")
-    def has_ground_truth(self) -> Optional[_builtins.bool]:
+    def has_ground_truth(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter by whether the dataset includes ground-truth values.
         """
         return pulumi.get(self, "has_ground_truth")
 
     @has_ground_truth.setter
-    def has_ground_truth(self, value: Optional[_builtins.bool]):
+    def has_ground_truth(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "has_ground_truth", value)
 
 
@@ -9675,7 +9675,7 @@ class ListGenaiEvaluationMetricsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -9683,25 +9683,25 @@ class ListGenaiEvaluationMetricsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiEvaluationMetricsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -9709,11 +9709,11 @@ class ListGenaiEvaluationRunsByTestCaseQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    evaluation_test_case_version: NotRequired[_builtins.int]
+    evaluation_test_case_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Version of the test case.
     """
@@ -9721,13 +9721,13 @@ class ListGenaiEvaluationRunsByTestCaseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiEvaluationRunsByTestCaseQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 evaluation_test_case_version: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 evaluation_test_case_version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int evaluation_test_case_version: Version of the test case.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] evaluation_test_case_version: Version of the test case.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9736,26 +9736,26 @@ class ListGenaiEvaluationRunsByTestCaseQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluationTestCaseVersion")
-    def evaluation_test_case_version(self) -> Optional[_builtins.int]:
+    def evaluation_test_case_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Version of the test case.
         """
         return pulumi.get(self, "evaluation_test_case_version")
 
     @evaluation_test_case_version.setter
-    def evaluation_test_case_version(self, value: Optional[_builtins.int]):
+    def evaluation_test_case_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "evaluation_test_case_version", value)
 
 
@@ -9763,7 +9763,7 @@ class ListGenaiEvaluationTestCasesByWorkspaceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -9771,25 +9771,25 @@ class ListGenaiEvaluationTestCasesByWorkspaceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiEvaluationTestCasesByWorkspaceQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -9797,7 +9797,7 @@ class ListGenaiEvaluationTestCasesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -9805,25 +9805,25 @@ class ListGenaiEvaluationTestCasesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiEvaluationTestCasesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -9831,7 +9831,7 @@ class ListGenaiIndexingJobDataSourcesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -9839,25 +9839,25 @@ class ListGenaiIndexingJobDataSourcesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiIndexingJobDataSourcesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -9865,7 +9865,7 @@ class ListGenaiIndexingJobsByKnowledgeBaseQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -9873,25 +9873,25 @@ class ListGenaiIndexingJobsByKnowledgeBaseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiIndexingJobsByKnowledgeBaseQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -9899,15 +9899,15 @@ class ListGenaiIndexingJobsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9915,15 +9915,15 @@ class ListGenaiIndexingJobsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiIndexingJobsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9934,38 +9934,38 @@ class ListGenaiIndexingJobsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -9973,15 +9973,15 @@ class ListGenaiKnowledgeBaseDataSourcesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -9989,15 +9989,15 @@ class ListGenaiKnowledgeBaseDataSourcesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiKnowledgeBaseDataSourcesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -10008,38 +10008,38 @@ class ListGenaiKnowledgeBaseDataSourcesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -10047,15 +10047,15 @@ class ListGenaiKnowledgeBasesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -10063,15 +10063,15 @@ class ListGenaiKnowledgeBasesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiKnowledgeBasesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -10082,38 +10082,38 @@ class ListGenaiKnowledgeBasesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -10121,15 +10121,15 @@ class ListGenaiModelApiKeysQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -10137,15 +10137,15 @@ class ListGenaiModelApiKeysQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelApiKeysQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -10156,38 +10156,38 @@ class ListGenaiModelApiKeysQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -10195,47 +10195,47 @@ class ListGenaiModelCatalogQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    availability: NotRequired[Sequence[_builtins.str]]
+    availability: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter by deployment availability. Multiple values use OR semantics.
     Accepted values: `serverless`, `dedicated`.
     """
-    badges: NotRequired[Sequence[_builtins.str]]
+    badges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter by badge. Multiple values use OR semantics.
     Accepted values: `featured`, `new`, `preview`.
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Deprecated. Use `per_page` instead.
     """
-    model_type: NotRequired[Sequence[_builtins.str]]
+    model_type: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter by model type. Multiple values use OR semantics.
     Accepted values: `chat`, `embedding`, `image`, `reasoning`, `coding`, `audio`, `reranking`.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number for pagination.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items per page. Replaces the deprecated `limit` field.
     """
-    provider: NotRequired[Sequence[_builtins.str]]
+    provider: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter by model creator/developer. Multiple values use OR semantics.
     Values are data-driven; use `available_providers` from the response to discover valid options.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Partial, case-insensitive match on the model's display name.
     """
-    sort_by: NotRequired['ListGenaiModelCatalogQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortBy']]]
     """
     Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
 
@@ -10243,11 +10243,11 @@ class ListGenaiModelCatalogQueryParamsDict(TypedDict):
      - MODEL_CATALOG_SORT_BY_NAME: Sort by the model's display name (case-insensitive).
      - MODEL_CATALOG_SORT_BY_PRICE: Sort by input token price.
     """
-    sort_direction: NotRequired['ListGenaiModelCatalogQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to descending when unspecified.
     """
-    use_case: NotRequired['ListGenaiModelCatalogQueryParamsUseCase']
+    use_case: NotRequired[pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsUseCase']]]
     """
     Filter by pre-defined use case. When unspecified, no use-case filter is applied.
     Accepted values: `MODEL_CATALOG_USE_CASE_CODING`, `MODEL_CATALOG_USE_CASE_AGENTS`,
@@ -10272,41 +10272,41 @@ class ListGenaiModelCatalogQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelCatalogQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 availability: Optional[Sequence[_builtins.str]] = None,
-                 badges: Optional[Sequence[_builtins.str]] = None,
-                 limit: Optional[_builtins.int] = None,
-                 model_type: Optional[Sequence[_builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 provider: Optional[Sequence[_builtins.str]] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiModelCatalogQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiModelCatalogQueryParamsSortDirection'] = None,
-                 use_case: Optional['ListGenaiModelCatalogQueryParamsUseCase'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 availability: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 badges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 model_type: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 provider: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortDirection']] = None,
+                 use_case: pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsUseCase']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence[_builtins.str] availability: Filter by deployment availability. Multiple values use OR semantics.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] availability: Filter by deployment availability. Multiple values use OR semantics.
                Accepted values: `serverless`, `dedicated`.
-        :param Sequence[_builtins.str] badges: Filter by badge. Multiple values use OR semantics.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] badges: Filter by badge. Multiple values use OR semantics.
                Accepted values: `featured`, `new`, `preview`.
-        :param _builtins.int limit: Deprecated. Use `per_page` instead.
-        :param Sequence[_builtins.str] model_type: Filter by model type. Multiple values use OR semantics.
+        :param pulumi.Input[_builtins.int] limit: Deprecated. Use `per_page` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] model_type: Filter by model type. Multiple values use OR semantics.
                Accepted values: `chat`, `embedding`, `image`, `reasoning`, `coding`, `audio`, `reranking`.
-        :param _builtins.int page: Page number for pagination.
-        :param _builtins.int per_page: Number of items per page. Replaces the deprecated `limit` field.
-        :param Sequence[_builtins.str] provider: Filter by model creator/developer. Multiple values use OR semantics.
+        :param pulumi.Input[_builtins.int] page: Page number for pagination.
+        :param pulumi.Input[_builtins.int] per_page: Number of items per page. Replaces the deprecated `limit` field.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] provider: Filter by model creator/developer. Multiple values use OR semantics.
                Values are data-driven; use `available_providers` from the response to discover valid options.
-        :param _builtins.str search: Partial, case-insensitive match on the model's display name.
-        :param 'ListGenaiModelCatalogQueryParamsSortBy' sort_by: Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
+        :param pulumi.Input[_builtins.str] search: Partial, case-insensitive match on the model's display name.
+        :param pulumi.Input['ListGenaiModelCatalogQueryParamsSortBy'] sort_by: Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
                
                 - MODEL_CATALOG_SORT_BY_CREATED_AT: Default: sort by creation date.
                 - MODEL_CATALOG_SORT_BY_NAME: Sort by the model's display name (case-insensitive).
                 - MODEL_CATALOG_SORT_BY_PRICE: Sort by input token price.
-        :param 'ListGenaiModelCatalogQueryParamsSortDirection' sort_direction: Sort direction. Defaults to descending when unspecified.
-        :param 'ListGenaiModelCatalogQueryParamsUseCase' use_case: Filter by pre-defined use case. When unspecified, no use-case filter is applied.
+        :param pulumi.Input['ListGenaiModelCatalogQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to descending when unspecified.
+        :param pulumi.Input['ListGenaiModelCatalogQueryParamsUseCase'] use_case: Filter by pre-defined use case. When unspecified, no use-case filter is applied.
                Accepted values: `MODEL_CATALOG_USE_CASE_CODING`, `MODEL_CATALOG_USE_CASE_AGENTS`,
                `MODEL_CATALOG_USE_CASE_AUDIO`, `MODEL_CATALOG_USE_CASE_IMAGE`,
                `MODEL_CATALOG_USE_CASE_EMBEDDING`, `MODEL_CATALOG_USE_CASE_VIDEO`.
@@ -10358,19 +10358,19 @@ class ListGenaiModelCatalogQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def availability(self) -> Optional[Sequence[_builtins.str]]:
+    def availability(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter by deployment availability. Multiple values use OR semantics.
         Accepted values: `serverless`, `dedicated`.
@@ -10378,12 +10378,12 @@ class ListGenaiModelCatalogQueryParams:
         return pulumi.get(self, "availability")
 
     @availability.setter
-    def availability(self, value: Optional[Sequence[_builtins.str]]):
+    def availability(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "availability", value)
 
     @_builtins.property
     @pulumi.getter
-    def badges(self) -> Optional[Sequence[_builtins.str]]:
+    def badges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter by badge. Multiple values use OR semantics.
         Accepted values: `featured`, `new`, `preview`.
@@ -10391,24 +10391,24 @@ class ListGenaiModelCatalogQueryParams:
         return pulumi.get(self, "badges")
 
     @badges.setter
-    def badges(self, value: Optional[Sequence[_builtins.str]]):
+    def badges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "badges", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Deprecated. Use `per_page` instead.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter(name="modelType")
-    def model_type(self) -> Optional[Sequence[_builtins.str]]:
+    def model_type(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter by model type. Multiple values use OR semantics.
         Accepted values: `chat`, `embedding`, `image`, `reasoning`, `coding`, `audio`, `reranking`.
@@ -10416,36 +10416,36 @@ class ListGenaiModelCatalogQueryParams:
         return pulumi.get(self, "model_type")
 
     @model_type.setter
-    def model_type(self, value: Optional[Sequence[_builtins.str]]):
+    def model_type(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "model_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number for pagination.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items per page. Replaces the deprecated `limit` field.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def provider(self) -> Optional[Sequence[_builtins.str]]:
+    def provider(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter by model creator/developer. Multiple values use OR semantics.
         Values are data-driven; use `available_providers` from the response to discover valid options.
@@ -10453,24 +10453,24 @@ class ListGenaiModelCatalogQueryParams:
         return pulumi.get(self, "provider")
 
     @provider.setter
-    def provider(self, value: Optional[Sequence[_builtins.str]]):
+    def provider(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "provider", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Partial, case-insensitive match on the model's display name.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiModelCatalogQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortBy']]:
         """
         Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
 
@@ -10481,24 +10481,24 @@ class ListGenaiModelCatalogQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiModelCatalogQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiModelCatalogQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to descending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiModelCatalogQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter(name="useCase")
-    def use_case(self) -> Optional['ListGenaiModelCatalogQueryParamsUseCase']:
+    def use_case(self) -> pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsUseCase']]:
         """
         Filter by pre-defined use case. When unspecified, no use-case filter is applied.
         Accepted values: `MODEL_CATALOG_USE_CASE_CODING`, `MODEL_CATALOG_USE_CASE_AGENTS`,
@@ -10522,7 +10522,7 @@ class ListGenaiModelCatalogQueryParams:
         return pulumi.get(self, "use_case")
 
     @use_case.setter
-    def use_case(self, value: Optional['ListGenaiModelCatalogQueryParamsUseCase']):
+    def use_case(self, value: pulumi.Input[Optional['ListGenaiModelCatalogQueryParamsUseCase']]):
         pulumi.set(self, "use_case", value)
 
 
@@ -10530,11 +10530,11 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    badges: NotRequired[Sequence['ListGenaiModelCatalogV2QueryParamsBadgesItem']]
+    badges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsBadgesItem']]]]]
     """
     Filter by badge. Multiple values use OR semantics.
 
@@ -10544,17 +10544,17 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
      - MODEL_CATALOG_BADGE_DEPRECATING: Scheduled for deprecation.
      - MODEL_CATALOG_BADGE_INFERENCE_ROUTER: Inference Router preset.
     """
-    capabilities: NotRequired[Sequence[_builtins.str]]
+    capabilities: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Require every listed capability. Multiple values use AND semantics.
     `coding` matches a coding specialisation, not only models whose type is coding.
     """
-    creator: NotRequired[Sequence[_builtins.str]]
+    creator: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter by model creator or developer, such as Meta or Google. Multiple values use OR semantics
     and match case-insensitively. Use `available_creators` in the response to discover valid options.
     """
-    input_modality: NotRequired[Sequence['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]
+    input_modality: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]]]]
     """
     Require every listed modality as a model input. Multiple values use AND semantics.
 
@@ -10566,14 +10566,14 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
      - MODEL_MODALITY_RANKING: document ranking scores produced by reranking models
      - MODEL_MODALITY_DECISIONS: structured decisions produced by classification models
     """
-    item_type: NotRequired[Sequence['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]
+    item_type: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]]]]
     """
     Include foundation models, Inference Router presets, or both. Omit to return both.
 
      - MODEL_CATALOG_ITEM_TYPE_MODEL: A foundation or inference model.
      - MODEL_CATALOG_ITEM_TYPE_INFERENCE_ROUTER: An Inference Router preset.
     """
-    output_modality: NotRequired[Sequence['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]
+    output_modality: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]]]]
     """
     Require every listed modality as a model output. Multiple values use AND semantics.
 
@@ -10585,15 +10585,15 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
      - MODEL_MODALITY_RANKING: document ranking scores produced by reranking models
      - MODEL_MODALITY_DECISIONS: structured decisions produced by classification models
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number for pagination.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items per page.
     """
-    product: NotRequired[Sequence['ListGenaiModelCatalogV2QueryParamsProductItem']]
+    product: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsProductItem']]]]]
     """
     Filter by product enrollment.
 
@@ -10601,19 +10601,19 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
      - MODEL_CATALOG_PRODUCT_HARNESS_RUNTIME: Model is enrolled for the harness runtime.
      - MODEL_CATALOG_PRODUCT_EVALUATION_CANDIDATE: Model can be an evaluation or simulation candidate. It serves a text endpoint and accepts and returns text.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional partial, case-insensitive match on the display name or model ID.
     Omit this when filtering only by modality, serving, or product.
     """
-    serving: NotRequired[Sequence['ListGenaiModelCatalogV2QueryParamsServingItem']]
+    serving: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsServingItem']]]]]
     """
     Filter by where the model is served. Multiple values use OR semantics.
 
      - MODEL_SERVING_SERVERLESS: Serverless inference.
      - MODEL_SERVING_DEDICATED: Dedicated inference.
     """
-    sort_by: NotRequired['ListGenaiModelCatalogV2QueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortBy']]]
     """
     Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
 
@@ -10624,7 +10624,7 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
      - MODEL_CATALOG_SORT_BY_THROUGHPUT_P50: Sort by canary throughput p50, in tokens per second. Higher is better. Rows without performance data sort after rows with data.
      - MODEL_CATALOG_SORT_BY_TTFT_P50: Sort by canary time to first token p50, in seconds. Lower is better. Rows without performance data sort after rows with data.
     """
-    sort_direction: NotRequired['ListGenaiModelCatalogV2QueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortDirection']]]
     """
     Sort direction. Defaults to descending when unspecified.
     """
@@ -10632,36 +10632,36 @@ class ListGenaiModelCatalogV2QueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelCatalogV2QueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 badges: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsBadgesItem']] = None,
-                 capabilities: Optional[Sequence[_builtins.str]] = None,
-                 creator: Optional[Sequence[_builtins.str]] = None,
-                 input_modality: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsInputModalityItem']] = None,
-                 item_type: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsItemTypeItem']] = None,
-                 output_modality: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 product: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsProductItem']] = None,
-                 search: Optional[_builtins.str] = None,
-                 serving: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsServingItem']] = None,
-                 sort_by: Optional['ListGenaiModelCatalogV2QueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiModelCatalogV2QueryParamsSortDirection'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 badges: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsBadgesItem']]]] = None,
+                 capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 creator: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 input_modality: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]]] = None,
+                 item_type: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]]] = None,
+                 output_modality: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 product: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsProductItem']]]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 serving: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsServingItem']]]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortDirection']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence['ListGenaiModelCatalogV2QueryParamsBadgesItem'] badges: Filter by badge. Multiple values use OR semantics.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsBadgesItem']]] badges: Filter by badge. Multiple values use OR semantics.
                
                 - MODEL_CATALOG_BADGE_FEATURED: Featured in the catalog.
                 - MODEL_CATALOG_BADGE_NEW: Newly added.
                 - MODEL_CATALOG_BADGE_PREVIEW: Preview.
                 - MODEL_CATALOG_BADGE_DEPRECATING: Scheduled for deprecation.
                 - MODEL_CATALOG_BADGE_INFERENCE_ROUTER: Inference Router preset.
-        :param Sequence[_builtins.str] capabilities: Require every listed capability. Multiple values use AND semantics.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] capabilities: Require every listed capability. Multiple values use AND semantics.
                `coding` matches a coding specialisation, not only models whose type is coding.
-        :param Sequence[_builtins.str] creator: Filter by model creator or developer, such as Meta or Google. Multiple values use OR semantics
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] creator: Filter by model creator or developer, such as Meta or Google. Multiple values use OR semantics
                and match case-insensitively. Use `available_creators` in the response to discover valid options.
-        :param Sequence['ListGenaiModelCatalogV2QueryParamsInputModalityItem'] input_modality: Require every listed modality as a model input. Multiple values use AND semantics.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]] input_modality: Require every listed modality as a model input. Multiple values use AND semantics.
                
                 - MODEL_MODALITY_TEXT: plain text
                 - MODEL_MODALITY_IMAGE: still images
@@ -10670,11 +10670,11 @@ class ListGenaiModelCatalogV2QueryParams:
                 - MODEL_MODALITY_EMBEDDING: embedding vectors
                 - MODEL_MODALITY_RANKING: document ranking scores produced by reranking models
                 - MODEL_MODALITY_DECISIONS: structured decisions produced by classification models
-        :param Sequence['ListGenaiModelCatalogV2QueryParamsItemTypeItem'] item_type: Include foundation models, Inference Router presets, or both. Omit to return both.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]] item_type: Include foundation models, Inference Router presets, or both. Omit to return both.
                
                 - MODEL_CATALOG_ITEM_TYPE_MODEL: A foundation or inference model.
                 - MODEL_CATALOG_ITEM_TYPE_INFERENCE_ROUTER: An Inference Router preset.
-        :param Sequence['ListGenaiModelCatalogV2QueryParamsOutputModalityItem'] output_modality: Require every listed modality as a model output. Multiple values use AND semantics.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]] output_modality: Require every listed modality as a model output. Multiple values use AND semantics.
                
                 - MODEL_MODALITY_TEXT: plain text
                 - MODEL_MODALITY_IMAGE: still images
@@ -10683,20 +10683,20 @@ class ListGenaiModelCatalogV2QueryParams:
                 - MODEL_MODALITY_EMBEDDING: embedding vectors
                 - MODEL_MODALITY_RANKING: document ranking scores produced by reranking models
                 - MODEL_MODALITY_DECISIONS: structured decisions produced by classification models
-        :param _builtins.int page: Page number for pagination.
-        :param _builtins.int per_page: Number of items per page.
-        :param Sequence['ListGenaiModelCatalogV2QueryParamsProductItem'] product: Filter by product enrollment.
+        :param pulumi.Input[_builtins.int] page: Page number for pagination.
+        :param pulumi.Input[_builtins.int] per_page: Number of items per page.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsProductItem']]] product: Filter by product enrollment.
                
                 - MODEL_CATALOG_PRODUCT_EVALUATIONS_JUDGE: Model can judge evaluations.
                 - MODEL_CATALOG_PRODUCT_HARNESS_RUNTIME: Model is enrolled for the harness runtime.
                 - MODEL_CATALOG_PRODUCT_EVALUATION_CANDIDATE: Model can be an evaluation or simulation candidate. It serves a text endpoint and accepts and returns text.
-        :param _builtins.str search: Optional partial, case-insensitive match on the display name or model ID.
+        :param pulumi.Input[_builtins.str] search: Optional partial, case-insensitive match on the display name or model ID.
                Omit this when filtering only by modality, serving, or product.
-        :param Sequence['ListGenaiModelCatalogV2QueryParamsServingItem'] serving: Filter by where the model is served. Multiple values use OR semantics.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsServingItem']]] serving: Filter by where the model is served. Multiple values use OR semantics.
                
                 - MODEL_SERVING_SERVERLESS: Serverless inference.
                 - MODEL_SERVING_DEDICATED: Dedicated inference.
-        :param 'ListGenaiModelCatalogV2QueryParamsSortBy' sort_by: Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
+        :param pulumi.Input['ListGenaiModelCatalogV2QueryParamsSortBy'] sort_by: Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
                
                 - MODEL_CATALOG_SORT_BY_CREATED_AT: Sort by creation date.
                 - MODEL_CATALOG_SORT_BY_NAME: Sort by display name, case-insensitive.
@@ -10704,7 +10704,7 @@ class ListGenaiModelCatalogV2QueryParams:
                 - MODEL_CATALOG_SORT_BY_E2E_LATENCY_P50: Sort by canary end-to-end latency p50, in seconds. Lower is better. Rows without performance data sort after rows with data.
                 - MODEL_CATALOG_SORT_BY_THROUGHPUT_P50: Sort by canary throughput p50, in tokens per second. Higher is better. Rows without performance data sort after rows with data.
                 - MODEL_CATALOG_SORT_BY_TTFT_P50: Sort by canary time to first token p50, in seconds. Lower is better. Rows without performance data sort after rows with data.
-        :param 'ListGenaiModelCatalogV2QueryParamsSortDirection' sort_direction: Sort direction. Defaults to descending when unspecified.
+        :param pulumi.Input['ListGenaiModelCatalogV2QueryParamsSortDirection'] sort_direction: Sort direction. Defaults to descending when unspecified.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -10741,19 +10741,19 @@ class ListGenaiModelCatalogV2QueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def badges(self) -> Optional[Sequence['ListGenaiModelCatalogV2QueryParamsBadgesItem']]:
+    def badges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsBadgesItem']]]]:
         """
         Filter by badge. Multiple values use OR semantics.
 
@@ -10766,12 +10766,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "badges")
 
     @badges.setter
-    def badges(self, value: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsBadgesItem']]):
+    def badges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsBadgesItem']]]]):
         pulumi.set(self, "badges", value)
 
     @_builtins.property
     @pulumi.getter
-    def capabilities(self) -> Optional[Sequence[_builtins.str]]:
+    def capabilities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Require every listed capability. Multiple values use AND semantics.
         `coding` matches a coding specialisation, not only models whose type is coding.
@@ -10779,12 +10779,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "capabilities")
 
     @capabilities.setter
-    def capabilities(self, value: Optional[Sequence[_builtins.str]]):
+    def capabilities(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "capabilities", value)
 
     @_builtins.property
     @pulumi.getter
-    def creator(self) -> Optional[Sequence[_builtins.str]]:
+    def creator(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter by model creator or developer, such as Meta or Google. Multiple values use OR semantics
         and match case-insensitively. Use `available_creators` in the response to discover valid options.
@@ -10792,12 +10792,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "creator")
 
     @creator.setter
-    def creator(self, value: Optional[Sequence[_builtins.str]]):
+    def creator(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "creator", value)
 
     @_builtins.property
     @pulumi.getter(name="inputModality")
-    def input_modality(self) -> Optional[Sequence['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]:
+    def input_modality(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]]]:
         """
         Require every listed modality as a model input. Multiple values use AND semantics.
 
@@ -10812,12 +10812,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "input_modality")
 
     @input_modality.setter
-    def input_modality(self, value: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]):
+    def input_modality(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsInputModalityItem']]]]):
         pulumi.set(self, "input_modality", value)
 
     @_builtins.property
     @pulumi.getter(name="itemType")
-    def item_type(self) -> Optional[Sequence['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]:
+    def item_type(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]]]:
         """
         Include foundation models, Inference Router presets, or both. Omit to return both.
 
@@ -10827,12 +10827,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "item_type")
 
     @item_type.setter
-    def item_type(self, value: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]):
+    def item_type(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsItemTypeItem']]]]):
         pulumi.set(self, "item_type", value)
 
     @_builtins.property
     @pulumi.getter(name="outputModality")
-    def output_modality(self) -> Optional[Sequence['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]:
+    def output_modality(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]]]:
         """
         Require every listed modality as a model output. Multiple values use AND semantics.
 
@@ -10847,36 +10847,36 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "output_modality")
 
     @output_modality.setter
-    def output_modality(self, value: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]):
+    def output_modality(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsOutputModalityItem']]]]):
         pulumi.set(self, "output_modality", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number for pagination.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def product(self) -> Optional[Sequence['ListGenaiModelCatalogV2QueryParamsProductItem']]:
+    def product(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsProductItem']]]]:
         """
         Filter by product enrollment.
 
@@ -10887,12 +10887,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "product")
 
     @product.setter
-    def product(self, value: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsProductItem']]):
+    def product(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsProductItem']]]]):
         pulumi.set(self, "product", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional partial, case-insensitive match on the display name or model ID.
         Omit this when filtering only by modality, serving, or product.
@@ -10900,12 +10900,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def serving(self) -> Optional[Sequence['ListGenaiModelCatalogV2QueryParamsServingItem']]:
+    def serving(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsServingItem']]]]:
         """
         Filter by where the model is served. Multiple values use OR semantics.
 
@@ -10915,12 +10915,12 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "serving")
 
     @serving.setter
-    def serving(self, value: Optional[Sequence['ListGenaiModelCatalogV2QueryParamsServingItem']]):
+    def serving(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelCatalogV2QueryParamsServingItem']]]]):
         pulumi.set(self, "serving", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiModelCatalogV2QueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortBy']]:
         """
         Field to sort results by. Default is `MODEL_CATALOG_SORT_BY_CREATED_AT`.
 
@@ -10934,19 +10934,19 @@ class ListGenaiModelCatalogV2QueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiModelCatalogV2QueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiModelCatalogV2QueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortDirection']]:
         """
         Sort direction. Defaults to descending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiModelCatalogV2QueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiModelCatalogV2QueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
 
@@ -10954,11 +10954,11 @@ class ListGenaiModelEvaluationMetricsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    turn_type: NotRequired['ListGenaiModelEvaluationMetricsQueryParamsTurnType']
+    turn_type: NotRequired[pulumi.Input[Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType']]]
     """
     When set, only return metrics compatible with this turn type.
     """
@@ -10966,13 +10966,13 @@ class ListGenaiModelEvaluationMetricsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelEvaluationMetricsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 turn_type: Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 turn_type: pulumi.Input[Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListGenaiModelEvaluationMetricsQueryParamsTurnType' turn_type: When set, only return metrics compatible with this turn type.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListGenaiModelEvaluationMetricsQueryParamsTurnType'] turn_type: When set, only return metrics compatible with this turn type.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -10983,26 +10983,26 @@ class ListGenaiModelEvaluationMetricsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="turnType")
-    def turn_type(self) -> Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType']:
+    def turn_type(self) -> pulumi.Input[Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType']]:
         """
         When set, only return metrics compatible with this turn type.
         """
         return pulumi.get(self, "turn_type")
 
     @turn_type.setter
-    def turn_type(self, value: Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType']):
+    def turn_type(self, value: pulumi.Input[Optional['ListGenaiModelEvaluationMetricsQueryParamsTurnType']]):
         pulumi.set(self, "turn_type", value)
 
 
@@ -11010,7 +11010,7 @@ class ListGenaiModelEvaluationPresetsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -11018,25 +11018,25 @@ class ListGenaiModelEvaluationPresetsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelEvaluationPresetsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -11044,45 +11044,45 @@ class ListGenaiModelEvaluationRunsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    candidate_types: NotRequired[Sequence['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]
+    candidate_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]]]]
     """
     Filter by one or more candidate model source types
     (serverless, dedicated, router). Empty means no candidate-type filter.
     """
-    eval_preset_uuid: NotRequired[_builtins.str]
+    eval_preset_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     UUID of the evaluation preset to filter by.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across the eval run name, candidate model name and
     dataset name (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiModelEvaluationRunsQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to creation date when unspecified.
     """
-    sort_direction: NotRequired['ListGenaiModelEvaluationRunsQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to descending when unspecified.
     """
-    status: NotRequired['ListGenaiModelEvaluationRunsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsStatus']]]
     """
     Filter by evaluation run status.
     """
-    statuses: NotRequired[Sequence['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]
+    statuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]]]]
     """
     Filter by one or more statuses. Empty means no status filter.
     """
@@ -11090,31 +11090,31 @@ class ListGenaiModelEvaluationRunsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelEvaluationRunsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 candidate_types: Optional[Sequence['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']] = None,
-                 eval_preset_uuid: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection'] = None,
-                 status: Optional['ListGenaiModelEvaluationRunsQueryParamsStatus'] = None,
-                 statuses: Optional[Sequence['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 candidate_types: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]]] = None,
+                 eval_preset_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection']] = None,
+                 status: pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsStatus']] = None,
+                 statuses: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem'] candidate_types: Filter by one or more candidate model source types
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]] candidate_types: Filter by one or more candidate model source types
                (serverless, dedicated, router). Empty means no candidate-type filter.
-        :param _builtins.str eval_preset_uuid: UUID of the evaluation preset to filter by.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str search: Free-text search across the eval run name, candidate model name and
+        :param pulumi.Input[_builtins.str] eval_preset_uuid: UUID of the evaluation preset to filter by.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] search: Free-text search across the eval run name, candidate model name and
                dataset name (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiModelEvaluationRunsQueryParamsSortBy' sort_by: Field to sort by. Defaults to creation date when unspecified.
-        :param 'ListGenaiModelEvaluationRunsQueryParamsSortDirection' sort_direction: Sort direction. Defaults to descending when unspecified.
-        :param 'ListGenaiModelEvaluationRunsQueryParamsStatus' status: Filter by evaluation run status.
-        :param Sequence['ListGenaiModelEvaluationRunsQueryParamsStatusesItem'] statuses: Filter by one or more statuses. Empty means no status filter.
+        :param pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsSortBy'] sort_by: Field to sort by. Defaults to creation date when unspecified.
+        :param pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to descending when unspecified.
+        :param pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsStatus'] status: Filter by evaluation run status.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]] statuses: Filter by one or more statuses. Empty means no status filter.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11145,19 +11145,19 @@ class ListGenaiModelEvaluationRunsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="candidateTypes")
-    def candidate_types(self) -> Optional[Sequence['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]:
+    def candidate_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]]]:
         """
         Filter by one or more candidate model source types
         (serverless, dedicated, router). Empty means no candidate-type filter.
@@ -11165,48 +11165,48 @@ class ListGenaiModelEvaluationRunsQueryParams:
         return pulumi.get(self, "candidate_types")
 
     @candidate_types.setter
-    def candidate_types(self, value: Optional[Sequence['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]):
+    def candidate_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsCandidateTypesItem']]]]):
         pulumi.set(self, "candidate_types", value)
 
     @_builtins.property
     @pulumi.getter(name="evalPresetUuid")
-    def eval_preset_uuid(self) -> Optional[_builtins.str]:
+    def eval_preset_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UUID of the evaluation preset to filter by.
         """
         return pulumi.get(self, "eval_preset_uuid")
 
     @eval_preset_uuid.setter
-    def eval_preset_uuid(self, value: Optional[_builtins.str]):
+    def eval_preset_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "eval_preset_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across the eval run name, candidate model name and
         dataset name (case-insensitive substring match). Empty means no search.
@@ -11214,55 +11214,55 @@ class ListGenaiModelEvaluationRunsQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to creation date when unspecified.
         """
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to descending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListGenaiModelEvaluationRunsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsStatus']]:
         """
         Filter by evaluation run status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListGenaiModelEvaluationRunsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListGenaiModelEvaluationRunsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def statuses(self) -> Optional[Sequence['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]:
+    def statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]]]:
         """
         Filter by one or more statuses. Empty means no status filter.
         """
         return pulumi.get(self, "statuses")
 
     @statuses.setter
-    def statuses(self, value: Optional[Sequence['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]):
+    def statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelEvaluationRunsQueryParamsStatusesItem']]]]):
         pulumi.set(self, "statuses", value)
 
 
@@ -11270,15 +11270,15 @@ class ListGenaiModelRouterPresetsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -11286,15 +11286,15 @@ class ListGenaiModelRouterPresetsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelRouterPresetsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11305,38 +11305,38 @@ class ListGenaiModelRouterPresetsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -11344,15 +11344,15 @@ class ListGenaiModelRouterTaskPresetsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -11360,15 +11360,15 @@ class ListGenaiModelRouterTaskPresetsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelRouterTaskPresetsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11379,38 +11379,38 @@ class ListGenaiModelRouterTaskPresetsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -11418,15 +11418,15 @@ class ListGenaiModelRoutersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -11434,15 +11434,15 @@ class ListGenaiModelRoutersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelRoutersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11453,38 +11453,38 @@ class ListGenaiModelRoutersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -11492,23 +11492,23 @@ class ListGenaiModelsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    public_only: NotRequired[_builtins.bool]
+    public_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Only include models that are publicly available.
     """
-    usecases: NotRequired[Sequence['ListGenaiModelsQueryParamsUsecasesItem']]
+    usecases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelsQueryParamsUsecasesItem']]]]]
     """
     Include only models defined for the listed usecases.
 
@@ -11524,19 +11524,19 @@ class ListGenaiModelsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiModelsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 public_only: Optional[_builtins.bool] = None,
-                 usecases: Optional[Sequence['ListGenaiModelsQueryParamsUsecasesItem']] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 public_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 usecases: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelsQueryParamsUsecasesItem']]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.bool public_only: Only include models that are publicly available.
-        :param Sequence['ListGenaiModelsQueryParamsUsecasesItem'] usecases: Include only models defined for the listed usecases.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.bool] public_only: Only include models that are publicly available.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiModelsQueryParamsUsecasesItem']]] usecases: Include only models defined for the listed usecases.
                
                 - MODEL_USECASE_UNKNOWN: The use case of the model is unknown
                 - MODEL_USECASE_AGENT: The model maybe used in an agent
@@ -11559,55 +11559,55 @@ class ListGenaiModelsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="publicOnly")
-    def public_only(self) -> Optional[_builtins.bool]:
+    def public_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Only include models that are publicly available.
         """
         return pulumi.get(self, "public_only")
 
     @public_only.setter
-    def public_only(self, value: Optional[_builtins.bool]):
+    def public_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "public_only", value)
 
     @_builtins.property
     @pulumi.getter
-    def usecases(self) -> Optional[Sequence['ListGenaiModelsQueryParamsUsecasesItem']]:
+    def usecases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelsQueryParamsUsecasesItem']]]]:
         """
         Include only models defined for the listed usecases.
 
@@ -11622,7 +11622,7 @@ class ListGenaiModelsQueryParams:
         return pulumi.get(self, "usecases")
 
     @usecases.setter
-    def usecases(self, value: Optional[Sequence['ListGenaiModelsQueryParamsUsecasesItem']]):
+    def usecases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiModelsQueryParamsUsecasesItem']]]]):
         pulumi.set(self, "usecases", value)
 
 
@@ -11630,15 +11630,15 @@ class ListGenaiOpenaiApiKeysQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
@@ -11646,15 +11646,15 @@ class ListGenaiOpenaiApiKeysQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiOpenaiApiKeysQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11665,38 +11665,38 @@ class ListGenaiOpenaiApiKeysQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -11704,35 +11704,35 @@ class ListGenaiScenarioLibraryQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    category: NotRequired[_builtins.str]
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by category (exact match). Empty means no category filter.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across name, description, and goal_description
     (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiScenarioLibraryQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to name when unspecified.
 
      - SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name (case-insensitive). Default.
      - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by creation date.
     """
-    sort_direction: NotRequired['ListGenaiScenarioLibraryQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to ascending when unspecified.
     """
@@ -11740,27 +11740,27 @@ class ListGenaiScenarioLibraryQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiScenarioLibraryQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 category: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiScenarioLibraryQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiScenarioLibraryQueryParamsSortDirection'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortDirection']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str category: Filter by category (exact match). Empty means no category filter.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str search: Free-text search across name, description, and goal_description
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] category: Filter by category (exact match). Empty means no category filter.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] search: Free-text search across name, description, and goal_description
                (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiScenarioLibraryQueryParamsSortBy' sort_by: Field to sort by. Defaults to name when unspecified.
+        :param pulumi.Input['ListGenaiScenarioLibraryQueryParamsSortBy'] sort_by: Field to sort by. Defaults to name when unspecified.
                
                 - SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name (case-insensitive). Default.
                 - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by creation date.
-        :param 'ListGenaiScenarioLibraryQueryParamsSortDirection' sort_direction: Sort direction. Defaults to ascending when unspecified.
+        :param pulumi.Input['ListGenaiScenarioLibraryQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to ascending when unspecified.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11783,55 +11783,55 @@ class ListGenaiScenarioLibraryQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def category(self) -> Optional[_builtins.str]:
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by category (exact match). Empty means no category filter.
         """
         return pulumi.get(self, "category")
 
     @category.setter
-    def category(self, value: Optional[_builtins.str]):
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "category", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across name, description, and goal_description
         (case-insensitive substring match). Empty means no search.
@@ -11839,12 +11839,12 @@ class ListGenaiScenarioLibraryQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiScenarioLibraryQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to name when unspecified.
 
@@ -11854,19 +11854,19 @@ class ListGenaiScenarioLibraryQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiScenarioLibraryQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiScenarioLibraryQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to ascending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiScenarioLibraryQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiScenarioLibraryQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
 
@@ -11874,24 +11874,24 @@ class ListGenaiScenarioLibraryScenariosQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across name, description, and user_persona
     (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to original file order when unspecified.
 
@@ -11899,7 +11899,7 @@ class ListGenaiScenarioLibraryScenariosQueryParamsDict(TypedDict):
      - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort last.
      - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
     """
-    sort_direction: NotRequired['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to ascending when unspecified.
     """
@@ -11907,26 +11907,26 @@ class ListGenaiScenarioLibraryScenariosQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiScenarioLibraryScenariosQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str search: Free-text search across name, description, and user_persona
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] search: Free-text search across name, description, and user_persona
                (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiScenarioLibraryScenariosQueryParamsSortBy' sort_by: Field to sort by. Defaults to original file order when unspecified.
+        :param pulumi.Input['ListGenaiScenarioLibraryScenariosQueryParamsSortBy'] sort_by: Field to sort by. Defaults to original file order when unspecified.
                
                 - SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order. Default.
                 - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort last.
                 - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
-        :param 'ListGenaiScenarioLibraryScenariosQueryParamsSortDirection' sort_direction: Sort direction. Defaults to ascending when unspecified.
+        :param pulumi.Input['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to ascending when unspecified.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -11947,43 +11947,43 @@ class ListGenaiScenarioLibraryScenariosQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across name, description, and user_persona
         (case-insensitive substring match). Empty means no search.
@@ -11991,12 +11991,12 @@ class ListGenaiScenarioLibraryScenariosQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to original file order when unspecified.
 
@@ -12007,19 +12007,19 @@ class ListGenaiScenarioLibraryScenariosQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to ascending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiScenarioLibraryScenariosQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
 
@@ -12027,24 +12027,24 @@ class ListGenaiScenarioSetsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across name and description
     (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiScenarioSetsQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to creation date when unspecified.
 
@@ -12054,11 +12054,11 @@ class ListGenaiScenarioSetsQueryParamsDict(TypedDict):
      - SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count.
      - SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
     """
-    sort_direction: NotRequired['ListGenaiScenarioSetsQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to descending when unspecified.
     """
-    source_kinds: NotRequired[Sequence['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]
+    source_kinds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]]]]
     """
     Filter by one or more source kinds. Empty means no source-kind filter.
 
@@ -12067,7 +12067,7 @@ class ListGenaiScenarioSetsQueryParamsDict(TypedDict):
      - SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied from a platform-curated library entry.
      - SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals export.
     """
-    statuses: NotRequired[Sequence['ListGenaiScenarioSetsQueryParamsStatusesItem']]
+    statuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsStatusesItem']]]]]
     """
     Filter by one or more statuses. Empty means no status filter.
 
@@ -12080,37 +12080,37 @@ class ListGenaiScenarioSetsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiScenarioSetsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiScenarioSetsQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiScenarioSetsQueryParamsSortDirection'] = None,
-                 source_kinds: Optional[Sequence['ListGenaiScenarioSetsQueryParamsSourceKindsItem']] = None,
-                 statuses: Optional[Sequence['ListGenaiScenarioSetsQueryParamsStatusesItem']] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortDirection']] = None,
+                 source_kinds: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]]] = None,
+                 statuses: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsStatusesItem']]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str search: Free-text search across name and description
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] search: Free-text search across name and description
                (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiScenarioSetsQueryParamsSortBy' sort_by: Field to sort by. Defaults to creation date when unspecified.
+        :param pulumi.Input['ListGenaiScenarioSetsQueryParamsSortBy'] sort_by: Field to sort by. Defaults to creation date when unspecified.
                
                 - SCENARIO_SET_SORT_FIELD_CREATED_AT: Sort by creation date. Default.
                 - SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name (case-insensitive).
                 - SCENARIO_SET_SORT_FIELD_STATUS: Sort by status using lifecycle order (generating → ready → terminal).
                 - SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count.
                 - SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
-        :param 'ListGenaiScenarioSetsQueryParamsSortDirection' sort_direction: Sort direction. Defaults to descending when unspecified.
-        :param Sequence['ListGenaiScenarioSetsQueryParamsSourceKindsItem'] source_kinds: Filter by one or more source kinds. Empty means no source-kind filter.
+        :param pulumi.Input['ListGenaiScenarioSetsQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to descending when unspecified.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]] source_kinds: Filter by one or more source kinds. Empty means no source-kind filter.
                
                 - SCENARIO_SET_SOURCE_KIND_USER_UPLOAD: Created from uploaded or inline scenarios.
                 - SCENARIO_SET_SOURCE_KIND_GOAL_GENERATED: Produced by goal-driven generation.
                 - SCENARIO_SET_SOURCE_KIND_LIBRARY: Copied from a platform-curated library entry.
                 - SCENARIO_SET_SOURCE_KIND_SIGNAL_GENERATED: Produced from a completed Signals export.
-        :param Sequence['ListGenaiScenarioSetsQueryParamsStatusesItem'] statuses: Filter by one or more statuses. Empty means no status filter.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsStatusesItem']]] statuses: Filter by one or more statuses. Empty means no status filter.
                
                 - SCENARIO_SET_STATUS_GENERATING: Generation is in progress. The scenarios are not ready yet.
                 - SCENARIO_SET_STATUS_READY: The scenario set is ready to use.
@@ -12140,43 +12140,43 @@ class ListGenaiScenarioSetsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across name and description
         (case-insensitive substring match). Empty means no search.
@@ -12184,12 +12184,12 @@ class ListGenaiScenarioSetsQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiScenarioSetsQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to creation date when unspecified.
 
@@ -12202,24 +12202,24 @@ class ListGenaiScenarioSetsQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiScenarioSetsQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiScenarioSetsQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to descending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiScenarioSetsQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiScenarioSetsQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceKinds")
-    def source_kinds(self) -> Optional[Sequence['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]:
+    def source_kinds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]]]:
         """
         Filter by one or more source kinds. Empty means no source-kind filter.
 
@@ -12231,12 +12231,12 @@ class ListGenaiScenarioSetsQueryParams:
         return pulumi.get(self, "source_kinds")
 
     @source_kinds.setter
-    def source_kinds(self, value: Optional[Sequence['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]):
+    def source_kinds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsSourceKindsItem']]]]):
         pulumi.set(self, "source_kinds", value)
 
     @_builtins.property
     @pulumi.getter
-    def statuses(self) -> Optional[Sequence['ListGenaiScenarioSetsQueryParamsStatusesItem']]:
+    def statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsStatusesItem']]]]:
         """
         Filter by one or more statuses. Empty means no status filter.
 
@@ -12248,7 +12248,7 @@ class ListGenaiScenarioSetsQueryParams:
         return pulumi.get(self, "statuses")
 
     @statuses.setter
-    def statuses(self, value: Optional[Sequence['ListGenaiScenarioSetsQueryParamsStatusesItem']]):
+    def statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiScenarioSetsQueryParamsStatusesItem']]]]):
         pulumi.set(self, "statuses", value)
 
 
@@ -12256,24 +12256,24 @@ class ListGenaiScenariosQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across name, description, and user_persona
     (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiScenariosQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to original file order when unspecified.
 
@@ -12281,7 +12281,7 @@ class ListGenaiScenariosQueryParamsDict(TypedDict):
      - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort last.
      - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
     """
-    sort_direction: NotRequired['ListGenaiScenariosQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to ascending when unspecified.
     """
@@ -12289,26 +12289,26 @@ class ListGenaiScenariosQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiScenariosQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiScenariosQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiScenariosQueryParamsSortDirection'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortDirection']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str search: Free-text search across name, description, and user_persona
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] search: Free-text search across name, description, and user_persona
                (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiScenariosQueryParamsSortBy' sort_by: Field to sort by. Defaults to original file order when unspecified.
+        :param pulumi.Input['ListGenaiScenariosQueryParamsSortBy'] sort_by: Field to sort by. Defaults to original file order when unspecified.
                
                 - SCENARIO_SORT_FIELD_FILE_ORDER: Preserve original file order. Default.
                 - SCENARIO_SORT_FIELD_NAME: Sort by scenario name (case-insensitive). Empty names sort last.
                 - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description (case-insensitive).
-        :param 'ListGenaiScenariosQueryParamsSortDirection' sort_direction: Sort direction. Defaults to ascending when unspecified.
+        :param pulumi.Input['ListGenaiScenariosQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to ascending when unspecified.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -12329,43 +12329,43 @@ class ListGenaiScenariosQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across name, description, and user_persona
         (case-insensitive substring match). Empty means no search.
@@ -12373,12 +12373,12 @@ class ListGenaiScenariosQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiScenariosQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to original file order when unspecified.
 
@@ -12389,19 +12389,19 @@ class ListGenaiScenariosQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiScenariosQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiScenariosQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to ascending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiScenariosQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiScenariosQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
 
@@ -12409,28 +12409,28 @@ class ListGenaiSimulationEpisodesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    scenario_uuid: NotRequired[_builtins.str]
+    scenario_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional filter by scenario.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across scenario_uuid and session_id
     (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiSimulationEpisodesQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to scenario ordering when unspecified.
 
@@ -12439,11 +12439,11 @@ class ListGenaiSimulationEpisodesQueryParamsDict(TypedDict):
      - SIMULATION_EPISODE_SORT_FIELD_STATUS: Sort by episode status using lifecycle order.
      - SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort by verdict (nulls last).
     """
-    sort_direction: NotRequired['ListGenaiSimulationEpisodesQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to ascending when unspecified.
     """
-    statuses: NotRequired[Sequence['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]
+    statuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]]]]
     """
     Filter by one or more statuses. Empty means no status filter.
 
@@ -12452,7 +12452,7 @@ class ListGenaiSimulationEpisodesQueryParamsDict(TypedDict):
      - SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel, timeout, or error.
      - SIMULATION_EPISODE_STATUS_PREPARING: The episode is allocated but its trajectory is not available yet.
     """
-    verdicts: NotRequired[Sequence['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]
+    verdicts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]]]]
     """
     Filter by one or more verdicts. Empty means no verdict filter.
 
@@ -12464,38 +12464,38 @@ class ListGenaiSimulationEpisodesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiSimulationEpisodesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 scenario_uuid: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiSimulationEpisodesQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection'] = None,
-                 statuses: Optional[Sequence['ListGenaiSimulationEpisodesQueryParamsStatusesItem']] = None,
-                 verdicts: Optional[Sequence['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 scenario_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection']] = None,
+                 statuses: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]]] = None,
+                 verdicts: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str scenario_uuid: Optional filter by scenario.
-        :param _builtins.str search: Free-text search across scenario_uuid and session_id
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] scenario_uuid: Optional filter by scenario.
+        :param pulumi.Input[_builtins.str] search: Free-text search across scenario_uuid and session_id
                (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiSimulationEpisodesQueryParamsSortBy' sort_by: Field to sort by. Defaults to scenario ordering when unspecified.
+        :param pulumi.Input['ListGenaiSimulationEpisodesQueryParamsSortBy'] sort_by: Field to sort by. Defaults to scenario ordering when unspecified.
                
                 - SIMULATION_EPISODE_SORT_FIELD_SCENARIO: Sort by scenario_uuid then episode_index. Default.
                 - SIMULATION_EPISODE_SORT_FIELD_CREATED_AT: Sort by creation date.
                 - SIMULATION_EPISODE_SORT_FIELD_STATUS: Sort by episode status using lifecycle order.
                 - SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort by verdict (nulls last).
-        :param 'ListGenaiSimulationEpisodesQueryParamsSortDirection' sort_direction: Sort direction. Defaults to ascending when unspecified.
-        :param Sequence['ListGenaiSimulationEpisodesQueryParamsStatusesItem'] statuses: Filter by one or more statuses. Empty means no status filter.
+        :param pulumi.Input['ListGenaiSimulationEpisodesQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to ascending when unspecified.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]] statuses: Filter by one or more statuses. Empty means no status filter.
                
                 - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory is available to retrieve.
                 - SIMULATION_EPISODE_STATUS_FINISHED: The episode reached a stop condition and produced a verdict.
                 - SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel, timeout, or error.
                 - SIMULATION_EPISODE_STATUS_PREPARING: The episode is allocated but its trajectory is not available yet.
-        :param Sequence['ListGenaiSimulationEpisodesQueryParamsVerdictsItem'] verdicts: Filter by one or more verdicts. Empty means no verdict filter.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]] verdicts: Filter by one or more verdicts. Empty means no verdict filter.
                
                 - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's stopping criteria.
                 - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the stopping criteria.
@@ -12526,55 +12526,55 @@ class ListGenaiSimulationEpisodesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="scenarioUuid")
-    def scenario_uuid(self) -> Optional[_builtins.str]:
+    def scenario_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional filter by scenario.
         """
         return pulumi.get(self, "scenario_uuid")
 
     @scenario_uuid.setter
-    def scenario_uuid(self, value: Optional[_builtins.str]):
+    def scenario_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scenario_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across scenario_uuid and session_id
         (case-insensitive substring match). Empty means no search.
@@ -12582,12 +12582,12 @@ class ListGenaiSimulationEpisodesQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiSimulationEpisodesQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to scenario ordering when unspecified.
 
@@ -12599,24 +12599,24 @@ class ListGenaiSimulationEpisodesQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiSimulationEpisodesQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to ascending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiSimulationEpisodesQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def statuses(self) -> Optional[Sequence['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]:
+    def statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]]]:
         """
         Filter by one or more statuses. Empty means no status filter.
 
@@ -12628,12 +12628,12 @@ class ListGenaiSimulationEpisodesQueryParams:
         return pulumi.get(self, "statuses")
 
     @statuses.setter
-    def statuses(self, value: Optional[Sequence['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]):
+    def statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsStatusesItem']]]]):
         pulumi.set(self, "statuses", value)
 
     @_builtins.property
     @pulumi.getter
-    def verdicts(self) -> Optional[Sequence['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]:
+    def verdicts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]]]:
         """
         Filter by one or more verdicts. Empty means no verdict filter.
 
@@ -12644,7 +12644,7 @@ class ListGenaiSimulationEpisodesQueryParams:
         return pulumi.get(self, "verdicts")
 
     @verdicts.setter
-    def verdicts(self, value: Optional[Sequence['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]):
+    def verdicts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationEpisodesQueryParamsVerdictsItem']]]]):
         pulumi.set(self, "verdicts", value)
 
 
@@ -12652,28 +12652,28 @@ class ListGenaiSimulationRunsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Items per page.
     """
-    scenario_set_uuid: NotRequired[_builtins.str]
+    scenario_set_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional filter by scenario set.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Free-text search across the run name and scenario set name
     (case-insensitive substring match). Empty means no search.
     """
-    sort_by: NotRequired['ListGenaiSimulationRunsQueryParamsSortBy']
+    sort_by: NotRequired[pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortBy']]]
     """
     Field to sort by. Defaults to creation date when unspecified.
 
@@ -12682,11 +12682,11 @@ class ListGenaiSimulationRunsQueryParamsDict(TypedDict):
      - SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order (pending → running → terminal).
      - SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
     """
-    sort_direction: NotRequired['ListGenaiSimulationRunsQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortDirection']]]
     """
     Sort direction. Defaults to descending when unspecified.
     """
-    statuses: NotRequired[Sequence['ListGenaiSimulationRunsQueryParamsStatusesItem']]
+    statuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationRunsQueryParamsStatusesItem']]]]]
     """
     Filter by one or more statuses. Empty means no status filter.
 
@@ -12706,31 +12706,31 @@ class ListGenaiSimulationRunsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiSimulationRunsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 scenario_set_uuid: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 sort_by: Optional['ListGenaiSimulationRunsQueryParamsSortBy'] = None,
-                 sort_direction: Optional['ListGenaiSimulationRunsQueryParamsSortDirection'] = None,
-                 statuses: Optional[Sequence['ListGenaiSimulationRunsQueryParamsStatusesItem']] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 scenario_set_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 sort_by: pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortBy']] = None,
+                 sort_direction: pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortDirection']] = None,
+                 statuses: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationRunsQueryParamsStatusesItem']]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number.
-        :param _builtins.int per_page: Items per page.
-        :param _builtins.str scenario_set_uuid: Optional filter by scenario set.
-        :param _builtins.str search: Free-text search across the run name and scenario set name
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number.
+        :param pulumi.Input[_builtins.int] per_page: Items per page.
+        :param pulumi.Input[_builtins.str] scenario_set_uuid: Optional filter by scenario set.
+        :param pulumi.Input[_builtins.str] search: Free-text search across the run name and scenario set name
                (case-insensitive substring match). Empty means no search.
-        :param 'ListGenaiSimulationRunsQueryParamsSortBy' sort_by: Field to sort by. Defaults to creation date when unspecified.
+        :param pulumi.Input['ListGenaiSimulationRunsQueryParamsSortBy'] sort_by: Field to sort by. Defaults to creation date when unspecified.
                
                 - SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by creation date. Default.
                 - SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name (case-insensitive).
                 - SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order (pending → running → terminal).
                 - SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
-        :param 'ListGenaiSimulationRunsQueryParamsSortDirection' sort_direction: Sort direction. Defaults to descending when unspecified.
-        :param Sequence['ListGenaiSimulationRunsQueryParamsStatusesItem'] statuses: Filter by one or more statuses. Empty means no status filter.
+        :param pulumi.Input['ListGenaiSimulationRunsQueryParamsSortDirection'] sort_direction: Sort direction. Defaults to descending when unspecified.
+        :param pulumi.Input[Sequence[pulumi.Input['ListGenaiSimulationRunsQueryParamsStatusesItem']]] statuses: Filter by one or more statuses. Empty means no status filter.
                
                 - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing.
                 - SIMULATION_RUN_STATUS_RUNNING: Episodes are executing.
@@ -12767,55 +12767,55 @@ class ListGenaiSimulationRunsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Items per page.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="scenarioSetUuid")
-    def scenario_set_uuid(self) -> Optional[_builtins.str]:
+    def scenario_set_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional filter by scenario set.
         """
         return pulumi.get(self, "scenario_set_uuid")
 
     @scenario_set_uuid.setter
-    def scenario_set_uuid(self, value: Optional[_builtins.str]):
+    def scenario_set_uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scenario_set_uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Free-text search across the run name and scenario set name
         (case-insensitive substring match). Empty means no search.
@@ -12823,12 +12823,12 @@ class ListGenaiSimulationRunsQueryParams:
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter(name="sortBy")
-    def sort_by(self) -> Optional['ListGenaiSimulationRunsQueryParamsSortBy']:
+    def sort_by(self) -> pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortBy']]:
         """
         Field to sort by. Defaults to creation date when unspecified.
 
@@ -12840,24 +12840,24 @@ class ListGenaiSimulationRunsQueryParams:
         return pulumi.get(self, "sort_by")
 
     @sort_by.setter
-    def sort_by(self, value: Optional['ListGenaiSimulationRunsQueryParamsSortBy']):
+    def sort_by(self, value: pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortBy']]):
         pulumi.set(self, "sort_by", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListGenaiSimulationRunsQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortDirection']]:
         """
         Sort direction. Defaults to descending when unspecified.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListGenaiSimulationRunsQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListGenaiSimulationRunsQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
     @_builtins.property
     @pulumi.getter
-    def statuses(self) -> Optional[Sequence['ListGenaiSimulationRunsQueryParamsStatusesItem']]:
+    def statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationRunsQueryParamsStatusesItem']]]]:
         """
         Filter by one or more statuses. Empty means no status filter.
 
@@ -12876,7 +12876,7 @@ class ListGenaiSimulationRunsQueryParams:
         return pulumi.get(self, "statuses")
 
     @statuses.setter
-    def statuses(self, value: Optional[Sequence['ListGenaiSimulationRunsQueryParamsStatusesItem']]):
+    def statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListGenaiSimulationRunsQueryParamsStatusesItem']]]]):
         pulumi.set(self, "statuses", value)
 
 
@@ -12884,7 +12884,7 @@ class ListGenaiWorkspacesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12892,25 +12892,25 @@ class ListGenaiWorkspacesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListGenaiWorkspacesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 

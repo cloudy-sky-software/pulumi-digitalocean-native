@@ -81,7 +81,7 @@ def get_genai_evaluation_dataset_download_url(dataset_uuid: Optional[_builtins.s
         download_url=pulumi.get(__ret__, 'download_url'),
         expires_at=pulumi.get(__ret__, 'expires_at'))
 def get_genai_evaluation_dataset_download_url_output(dataset_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     query_params: pulumi.Input[Optional[Optional[Union['GetGenaiEvaluationDatasetDownloadUrlQueryParams', 'GetGenaiEvaluationDatasetDownloadUrlQueryParamsDict']]]] = None,
+                                                     query_params: pulumi.Input[Optional[Union['GetGenaiEvaluationDatasetDownloadUrlQueryParams', 'GetGenaiEvaluationDatasetDownloadUrlQueryParamsDict']]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiEvaluationDatasetDownloadUrlResult]:
     """
     Use this data source to access information about an existing resource.

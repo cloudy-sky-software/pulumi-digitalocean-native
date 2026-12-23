@@ -95,7 +95,7 @@ def execute_sandboxes_rollback(query_params: Optional[Union['SandboxesRollbackQu
         query_params=pulumi.get(__ret__, 'query_params'),
         sandbox=pulumi.get(__ret__, 'sandbox'),
         snapshot_id=pulumi.get(__ret__, 'snapshot_id'))
-def execute_sandboxes_rollback_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesRollbackQueryParams', 'SandboxesRollbackQueryParamsDict', 'outputs.SandboxesRollbackQueryParams']]]] = None,
+def execute_sandboxes_rollback_output(query_params: pulumi.Input[Optional[Union['SandboxesRollbackQueryParams', 'SandboxesRollbackQueryParamsDict', 'outputs.SandboxesRollbackQueryParams']]] = None,
                                       sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesRollbackResult]:

@@ -63,7 +63,7 @@ def list_genai_model_evaluation_presets(query_params: Optional[Union['ListGenaiM
 
     return AwaitableListGenaiModelEvaluationPresetsResult(
         presets=pulumi.get(__ret__, 'presets'))
-def list_genai_model_evaluation_presets_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiModelEvaluationPresetsQueryParams', 'ListGenaiModelEvaluationPresetsQueryParamsDict']]]] = None,
+def list_genai_model_evaluation_presets_output(query_params: pulumi.Input[Optional[Union['ListGenaiModelEvaluationPresetsQueryParams', 'ListGenaiModelEvaluationPresetsQueryParamsDict']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiModelEvaluationPresetsResult]:
     """
     Use this data source to access information about an existing resource.

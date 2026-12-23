@@ -66,7 +66,7 @@ def get_genai_anthropic_api_key(api_key_uuid: Optional[_builtins.str] = None,
     return AwaitableGetGenaiAnthropicApiKeyResult(
         api_key_info=pulumi.get(__ret__, 'api_key_info'))
 def get_genai_anthropic_api_key_output(api_key_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['GetGenaiAnthropicApiKeyQueryParams', 'GetGenaiAnthropicApiKeyQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['GetGenaiAnthropicApiKeyQueryParams', 'GetGenaiAnthropicApiKeyQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiAnthropicApiKeyResult]:
     """
     Use this data source to access information about an existing resource.

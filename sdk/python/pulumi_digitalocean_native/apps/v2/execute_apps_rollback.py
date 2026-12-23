@@ -109,9 +109,9 @@ def execute_apps_rollback(app_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         skip_pin=pulumi.get(__ret__, 'skip_pin'))
 def execute_apps_rollback_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['AppsRollbackQueryParams', 'AppsRollbackQueryParamsDict', 'outputs.AppsRollbackQueryParams']]]] = None,
-                                 skip_pin: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                 deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 query_params: pulumi.Input[Optional[Union['AppsRollbackQueryParams', 'AppsRollbackQueryParamsDict', 'outputs.AppsRollbackQueryParams']]] = None,
+                                 skip_pin: pulumi.Input[Optional[_builtins.bool]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsRollbackResult]:
     """
     Use this data source to access information about an existing resource.

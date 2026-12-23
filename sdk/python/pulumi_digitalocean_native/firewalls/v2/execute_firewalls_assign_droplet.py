@@ -81,9 +81,9 @@ def execute_firewalls_assign_droplet(droplet_ids: Optional[Sequence[_builtins.in
     return AwaitableExecuteFirewallsAssignDropletResult(
         droplet_ids=pulumi.get(__ret__, 'droplet_ids'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_firewalls_assign_droplet_output(droplet_ids: pulumi.Input[Optional[Sequence[_builtins.int]]] = None,
+def execute_firewalls_assign_droplet_output(droplet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                                             firewall_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['FirewallsAssignDropletQueryParams', 'FirewallsAssignDropletQueryParamsDict', 'outputs.FirewallsAssignDropletQueryParams']]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['FirewallsAssignDropletQueryParams', 'FirewallsAssignDropletQueryParamsDict', 'outputs.FirewallsAssignDropletQueryParams']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteFirewallsAssignDropletResult]:
     """
     Use this data source to access information about an existing resource.

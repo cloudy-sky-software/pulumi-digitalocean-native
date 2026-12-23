@@ -80,7 +80,7 @@ def execute_microvms_resume(microvm_id: Optional[_builtins.str] = None,
         microvm=pulumi.get(__ret__, 'microvm'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_microvms_resume_output(microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['MicrovmsResumeQueryParams', 'MicrovmsResumeQueryParamsDict', 'outputs.MicrovmsResumeQueryParams']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['MicrovmsResumeQueryParams', 'MicrovmsResumeQueryParamsDict', 'outputs.MicrovmsResumeQueryParams']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteMicrovmsResumeResult]:
     """
     Use this data source to access information about an existing resource.

@@ -79,7 +79,7 @@ def get_apps_metrics_bandwidth_daily(app_id: Optional[_builtins.str] = None,
         app_bandwidth_usage=pulumi.get(__ret__, 'app_bandwidth_usage'),
         date=pulumi.get(__ret__, 'date'))
 def get_apps_metrics_bandwidth_daily_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['GetAppsMetricsBandwidthDailyQueryParams', 'GetAppsMetricsBandwidthDailyQueryParamsDict']]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['GetAppsMetricsBandwidthDailyQueryParams', 'GetAppsMetricsBandwidthDailyQueryParamsDict']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsMetricsBandwidthDailyResult]:
     """
     Use this data source to access information about an existing resource.

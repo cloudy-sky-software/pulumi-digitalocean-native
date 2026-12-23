@@ -124,10 +124,10 @@ def execute_resize(disk: Optional[_builtins.bool] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         size=pulumi.get(__ret__, 'size'),
         type=pulumi.get(__ret__, 'type'))
-def execute_resize_output(disk: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def execute_resize_output(disk: pulumi.Input[Optional[_builtins.bool]] = None,
                           droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          query_params: pulumi.Input[Optional[Optional[Union['ResizeQueryParams', 'ResizeQueryParamsDict', 'outputs.ResizeQueryParams']]]] = None,
-                          size: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          query_params: pulumi.Input[Optional[Union['ResizeQueryParams', 'ResizeQueryParamsDict', 'outputs.ResizeQueryParams']]] = None,
+                          size: pulumi.Input[Optional[_builtins.str]] = None,
                           type: pulumi.Input[Optional['DropletActionType']] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteResizeResult]:
     """

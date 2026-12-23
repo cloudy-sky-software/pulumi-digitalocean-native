@@ -64,7 +64,7 @@ def get_autoscalepool(autoscale_pool_id: Optional[_builtins.str] = None,
     return AwaitableGetAutoscalepoolResult(
         autoscale_pool=pulumi.get(__ret__, 'autoscale_pool'))
 def get_autoscalepool_output(autoscale_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['GetAutoscalepoolQueryParams', 'GetAutoscalepoolQueryParamsDict']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['GetAutoscalepoolQueryParams', 'GetAutoscalepoolQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutoscalepoolResult]:
     """
     Use this data source to access information about an existing resource.

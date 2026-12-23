@@ -84,7 +84,7 @@ def list_apps_deployments(app_id: Optional[_builtins.str] = None,
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
 def list_apps_deployments_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['ListAppsDeploymentsQueryParams', 'ListAppsDeploymentsQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['ListAppsDeploymentsQueryParams', 'ListAppsDeploymentsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppsDeploymentsResult]:
     """
     Use this data source to access information about an existing resource.

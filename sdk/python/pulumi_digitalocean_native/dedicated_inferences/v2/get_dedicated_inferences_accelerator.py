@@ -134,7 +134,7 @@ def get_dedicated_inferences_accelerator(accelerator_id: Optional[_builtins.str]
         status=pulumi.get(__ret__, 'status'))
 def get_dedicated_inferences_accelerator_output(accelerator_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 dedicated_inference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['GetDedicatedInferencesAcceleratorQueryParams', 'GetDedicatedInferencesAcceleratorQueryParamsDict']]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['GetDedicatedInferencesAcceleratorQueryParams', 'GetDedicatedInferencesAcceleratorQueryParamsDict']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedInferencesAcceleratorResult]:
     """
     Use this data source to access information about an existing resource.

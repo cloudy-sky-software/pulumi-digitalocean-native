@@ -114,8 +114,8 @@ def execute_monitoring_update_destination(config: Optional[Union['OpensearchConf
         type=pulumi.get(__ret__, 'type'))
 def execute_monitoring_update_destination_output(config: pulumi.Input[Optional[Union['OpensearchConfigRequest', 'OpensearchConfigRequestDict', 'outputs.OpensearchConfigRequest']]] = None,
                                                  destination_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 query_params: pulumi.Input[Optional[Optional[Union['MonitoringUpdateDestinationQueryParams', 'MonitoringUpdateDestinationQueryParamsDict', 'outputs.MonitoringUpdateDestinationQueryParams']]]] = None,
+                                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 query_params: pulumi.Input[Optional[Union['MonitoringUpdateDestinationQueryParams', 'MonitoringUpdateDestinationQueryParamsDict', 'outputs.MonitoringUpdateDestinationQueryParams']]] = None,
                                                  type: pulumi.Input[Optional['Type']] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteMonitoringUpdateDestinationResult]:
     """

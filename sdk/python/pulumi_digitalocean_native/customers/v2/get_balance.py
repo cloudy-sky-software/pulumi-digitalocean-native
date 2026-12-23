@@ -100,7 +100,7 @@ def get_balance(query_params: Optional[Union['GetBalanceQueryParams', 'GetBalanc
         generated_at=pulumi.get(__ret__, 'generated_at'),
         month_to_date_balance=pulumi.get(__ret__, 'month_to_date_balance'),
         month_to_date_usage=pulumi.get(__ret__, 'month_to_date_usage'))
-def get_balance_output(query_params: pulumi.Input[Optional[Optional[Union['GetBalanceQueryParams', 'GetBalanceQueryParamsDict']]]] = None,
+def get_balance_output(query_params: pulumi.Input[Optional[Union['GetBalanceQueryParams', 'GetBalanceQueryParamsDict']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBalanceResult]:
     """
     Use this data source to access information about an existing resource.

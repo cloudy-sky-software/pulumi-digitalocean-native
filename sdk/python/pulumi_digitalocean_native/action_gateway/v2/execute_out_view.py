@@ -156,12 +156,12 @@ def execute_out_view(description: Optional[_builtins.str] = None,
         tool=pulumi.get(__ret__, 'tool'),
         tool_id=pulumi.get(__ret__, 'tool_id'),
         view=pulumi.get(__ret__, 'view'))
-def execute_out_view_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            fields: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['OutViewQueryParams', 'OutViewQueryParamsDict', 'outputs.OutViewQueryParams']]]] = None,
-                            tool: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            tool_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_out_view_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                            fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            query_params: pulumi.Input[Optional[Union['OutViewQueryParams', 'OutViewQueryParamsDict', 'outputs.OutViewQueryParams']]] = None,
+                            tool: pulumi.Input[Optional[_builtins.str]] = None,
+                            tool_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteOutViewResult]:
     """
     Describes a projection of one tool version's output.

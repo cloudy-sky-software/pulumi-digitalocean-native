@@ -76,7 +76,7 @@ def list_harness_trigger_executions(query_params: Optional[Union['ListHarnessTri
     return AwaitableListHarnessTriggerExecutionsResult(
         executions=pulumi.get(__ret__, 'executions'),
         next_page_token=pulumi.get(__ret__, 'next_page_token'))
-def list_harness_trigger_executions_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessTriggerExecutionsQueryParams', 'ListHarnessTriggerExecutionsQueryParamsDict']]]] = None,
+def list_harness_trigger_executions_output(query_params: pulumi.Input[Optional[Union['ListHarnessTriggerExecutionsQueryParams', 'ListHarnessTriggerExecutionsQueryParamsDict']]] = None,
                                            trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessTriggerExecutionsResult]:
     """

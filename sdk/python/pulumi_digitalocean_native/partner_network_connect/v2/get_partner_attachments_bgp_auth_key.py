@@ -62,7 +62,7 @@ def get_partner_attachments_bgp_auth_key(pa_id: Optional[_builtins.str] = None,
     return AwaitableGetPartnerAttachmentsBgpAuthKeyResult(
         bgp_auth_key=pulumi.get(__ret__, 'bgp_auth_key'))
 def get_partner_attachments_bgp_auth_key_output(pa_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['GetPartnerAttachmentsBgpAuthKeyQueryParams', 'GetPartnerAttachmentsBgpAuthKeyQueryParamsDict']]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['GetPartnerAttachmentsBgpAuthKeyQueryParams', 'GetPartnerAttachmentsBgpAuthKeyQueryParamsDict']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPartnerAttachmentsBgpAuthKeyResult]:
     """
     Use this data source to access information about an existing resource.

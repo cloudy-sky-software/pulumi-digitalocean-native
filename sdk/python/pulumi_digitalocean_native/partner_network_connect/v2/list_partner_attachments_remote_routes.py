@@ -83,7 +83,7 @@ def list_partner_attachments_remote_routes(pa_id: Optional[_builtins.str] = None
         meta=pulumi.get(__ret__, 'meta'),
         remote_routes=pulumi.get(__ret__, 'remote_routes'))
 def list_partner_attachments_remote_routes_output(pa_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  query_params: pulumi.Input[Optional[Optional[Union['ListPartnerAttachmentsRemoteRoutesQueryParams', 'ListPartnerAttachmentsRemoteRoutesQueryParamsDict']]]] = None,
+                                                  query_params: pulumi.Input[Optional[Union['ListPartnerAttachmentsRemoteRoutesQueryParams', 'ListPartnerAttachmentsRemoteRoutesQueryParamsDict']]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListPartnerAttachmentsRemoteRoutesResult]:
     """
     Use this data source to access information about an existing resource.

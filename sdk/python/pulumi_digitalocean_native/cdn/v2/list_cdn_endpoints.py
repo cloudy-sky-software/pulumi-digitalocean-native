@@ -80,7 +80,7 @@ def list_cdn_endpoints(query_params: Optional[Union['ListCdnEndpointsQueryParams
         endpoints=pulumi.get(__ret__, 'endpoints'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_cdn_endpoints_output(query_params: pulumi.Input[Optional[Optional[Union['ListCdnEndpointsQueryParams', 'ListCdnEndpointsQueryParamsDict']]]] = None,
+def list_cdn_endpoints_output(query_params: pulumi.Input[Optional[Union['ListCdnEndpointsQueryParams', 'ListCdnEndpointsQueryParamsDict']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListCdnEndpointsResult]:
     """
     Use this data source to access information about an existing resource.

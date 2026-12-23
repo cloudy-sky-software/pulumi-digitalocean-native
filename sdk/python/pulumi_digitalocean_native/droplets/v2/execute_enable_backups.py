@@ -104,9 +104,9 @@ def execute_enable_backups(backup_policy: Optional[Union['EnableBackupsPropertie
         backup_policy=pulumi.get(__ret__, 'backup_policy'),
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
-def execute_enable_backups_output(backup_policy: pulumi.Input[Optional[Optional[Union['EnableBackupsPropertiesBackupPolicy', 'EnableBackupsPropertiesBackupPolicyDict', 'outputs.EnableBackupsPropertiesBackupPolicy']]]] = None,
+def execute_enable_backups_output(backup_policy: pulumi.Input[Optional[Union['EnableBackupsPropertiesBackupPolicy', 'EnableBackupsPropertiesBackupPolicyDict', 'outputs.EnableBackupsPropertiesBackupPolicy']]] = None,
                                   droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['EnableBackupsQueryParams', 'EnableBackupsQueryParamsDict', 'outputs.EnableBackupsQueryParams']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['EnableBackupsQueryParams', 'EnableBackupsQueryParamsDict', 'outputs.EnableBackupsQueryParams']]] = None,
                                   type: pulumi.Input[Optional['DropletActionType']] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteEnableBackupsResult]:
     """

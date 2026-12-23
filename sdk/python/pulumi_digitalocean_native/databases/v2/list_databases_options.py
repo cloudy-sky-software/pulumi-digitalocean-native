@@ -69,7 +69,7 @@ def list_databases_options(query_params: Optional[Union['ListDatabasesOptionsQue
     return AwaitableListDatabasesOptionsResult(
         options=pulumi.get(__ret__, 'options'),
         version_availability=pulumi.get(__ret__, 'version_availability'))
-def list_databases_options_output(query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesOptionsQueryParams', 'ListDatabasesOptionsQueryParamsDict']]]] = None,
+def list_databases_options_output(query_params: pulumi.Input[Optional[Union['ListDatabasesOptionsQueryParams', 'ListDatabasesOptionsQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesOptionsResult]:
     """
     Use this data source to access information about an existing resource.

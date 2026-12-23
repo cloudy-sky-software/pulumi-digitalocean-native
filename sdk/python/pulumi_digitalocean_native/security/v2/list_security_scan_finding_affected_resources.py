@@ -66,7 +66,7 @@ def list_security_scan_finding_affected_resources(finding_uuid: Optional[_builti
     return AwaitableListSecurityScanFindingAffectedResourcesResult(
         affected_resources=pulumi.get(__ret__, 'affected_resources'))
 def list_security_scan_finding_affected_resources_output(finding_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         query_params: pulumi.Input[Optional[Optional[Union['ListSecurityScanFindingAffectedResourcesQueryParams', 'ListSecurityScanFindingAffectedResourcesQueryParamsDict']]]] = None,
+                                                         query_params: pulumi.Input[Optional[Union['ListSecurityScanFindingAffectedResourcesQueryParams', 'ListSecurityScanFindingAffectedResourcesQueryParamsDict']]] = None,
                                                          scan_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSecurityScanFindingAffectedResourcesResult]:
     """

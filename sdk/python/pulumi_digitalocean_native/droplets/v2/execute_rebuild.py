@@ -109,8 +109,8 @@ def execute_rebuild(droplet_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
 def execute_rebuild_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           image: pulumi.Input[Optional[Optional[Union[_builtins.str, _builtins.int]]]] = None,
-                           query_params: pulumi.Input[Optional[Optional[Union['RebuildQueryParams', 'RebuildQueryParamsDict', 'outputs.RebuildQueryParams']]]] = None,
+                           image: pulumi.Input[Optional[Union[_builtins.str, _builtins.int]]] = None,
+                           query_params: pulumi.Input[Optional[Union['RebuildQueryParams', 'RebuildQueryParamsDict', 'outputs.RebuildQueryParams']]] = None,
                            type: pulumi.Input[Optional['DropletActionType']] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteRebuildResult]:
     """

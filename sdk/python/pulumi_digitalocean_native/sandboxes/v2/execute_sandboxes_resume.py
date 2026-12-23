@@ -79,7 +79,7 @@ def execute_sandboxes_resume(query_params: Optional[Union['SandboxesResumeQueryP
     return AwaitableExecuteSandboxesResumeResult(
         query_params=pulumi.get(__ret__, 'query_params'),
         sandbox=pulumi.get(__ret__, 'sandbox'))
-def execute_sandboxes_resume_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesResumeQueryParams', 'SandboxesResumeQueryParamsDict', 'outputs.SandboxesResumeQueryParams']]]] = None,
+def execute_sandboxes_resume_output(query_params: pulumi.Input[Optional[Union['SandboxesResumeQueryParams', 'SandboxesResumeQueryParamsDict', 'outputs.SandboxesResumeQueryParams']]] = None,
                                     sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesResumeResult]:
     """

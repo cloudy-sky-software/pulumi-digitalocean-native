@@ -66,7 +66,7 @@ def get_functions_trigger(namespace_id: Optional[_builtins.str] = None,
     return AwaitableGetFunctionsTriggerResult(
         trigger=pulumi.get(__ret__, 'trigger'))
 def get_functions_trigger_output(namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['GetFunctionsTriggerQueryParams', 'GetFunctionsTriggerQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['GetFunctionsTriggerQueryParams', 'GetFunctionsTriggerQueryParamsDict']]] = None,
                                  trigger_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionsTriggerResult]:
     """

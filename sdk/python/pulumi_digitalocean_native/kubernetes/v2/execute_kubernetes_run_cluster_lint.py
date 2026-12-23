@@ -143,11 +143,11 @@ def execute_kubernetes_run_cluster_lint(cluster_id: Optional[_builtins.str] = No
         query_params=pulumi.get(__ret__, 'query_params'),
         run_id=pulumi.get(__ret__, 'run_id'))
 def execute_kubernetes_run_cluster_lint_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               exclude_checks: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               exclude_groups: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               include_checks: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               include_groups: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               query_params: pulumi.Input[Optional[Optional[Union['KubernetesRunClusterLintQueryParams', 'KubernetesRunClusterLintQueryParamsDict', 'outputs.KubernetesRunClusterLintQueryParams']]]] = None,
+                                               exclude_checks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               exclude_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               include_checks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               include_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               query_params: pulumi.Input[Optional[Union['KubernetesRunClusterLintQueryParams', 'KubernetesRunClusterLintQueryParamsDict', 'outputs.KubernetesRunClusterLintQueryParams']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteKubernetesRunClusterLintResult]:
     """
     Use this data source to access information about an existing resource.

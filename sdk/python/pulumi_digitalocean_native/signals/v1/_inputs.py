@@ -50,7 +50,7 @@ class GetSignalsDeletionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -58,25 +58,25 @@ class GetSignalsDeletionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSignalsDeletionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -84,7 +84,7 @@ class GetSignalsExportDownloadQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -92,25 +92,25 @@ class GetSignalsExportDownloadQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSignalsExportDownloadQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -118,7 +118,7 @@ class GetSignalsExportOptionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -126,25 +126,25 @@ class GetSignalsExportOptionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSignalsExportOptionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -152,7 +152,7 @@ class GetSignalsExportQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -160,25 +160,25 @@ class GetSignalsExportQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSignalsExportQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -186,27 +186,27 @@ class ListSignalsAgentSessionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    after: NotRequired[_builtins.str]
+    after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
     """
-    end_time: NotRequired[_builtins.str]
+    end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results to those occurring at or before this timestamp (RFC 3339).
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum number of items to return per page.
     """
-    signal_type: NotRequired[_builtins.str]
+    signal_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results by signal type. Use the export options endpoint to list available signal types.
     """
-    start_time: NotRequired[_builtins.str]
+    start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results to those occurring at or after this timestamp (RFC 3339).
     """
@@ -214,21 +214,21 @@ class ListSignalsAgentSessionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSignalsAgentSessionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 after: Optional[_builtins.str] = None,
-                 end_time: Optional[_builtins.str] = None,
-                 limit: Optional[_builtins.int] = None,
-                 signal_type: Optional[_builtins.str] = None,
-                 start_time: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 after: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 signal_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
-        :param _builtins.str end_time: Filter results to those occurring at or before this timestamp (RFC 3339).
-        :param _builtins.int limit: Maximum number of items to return per page.
-        :param _builtins.str signal_type: Filter results by signal type. Use the export options endpoint to list available signal types.
-        :param _builtins.str start_time: Filter results to those occurring at or after this timestamp (RFC 3339).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
+        :param pulumi.Input[_builtins.str] end_time: Filter results to those occurring at or before this timestamp (RFC 3339).
+        :param pulumi.Input[_builtins.int] limit: Maximum number of items to return per page.
+        :param pulumi.Input[_builtins.str] signal_type: Filter results by signal type. Use the export options endpoint to list available signal types.
+        :param pulumi.Input[_builtins.str] start_time: Filter results to those occurring at or after this timestamp (RFC 3339).
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -247,74 +247,74 @@ class ListSignalsAgentSessionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def after(self) -> Optional[_builtins.str]:
+    def after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
         """
         return pulumi.get(self, "after")
 
     @after.setter
-    def after(self, value: Optional[_builtins.str]):
+    def after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "after", value)
 
     @_builtins.property
     @pulumi.getter(name="endTime")
-    def end_time(self) -> Optional[_builtins.str]:
+    def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results to those occurring at or before this timestamp (RFC 3339).
         """
         return pulumi.get(self, "end_time")
 
     @end_time.setter
-    def end_time(self, value: Optional[_builtins.str]):
+    def end_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "end_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of items to return per page.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter(name="signalType")
-    def signal_type(self) -> Optional[_builtins.str]:
+    def signal_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results by signal type. Use the export options endpoint to list available signal types.
         """
         return pulumi.get(self, "signal_type")
 
     @signal_type.setter
-    def signal_type(self, value: Optional[_builtins.str]):
+    def signal_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "signal_type", value)
 
     @_builtins.property
     @pulumi.getter(name="startTime")
-    def start_time(self) -> Optional[_builtins.str]:
+    def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results to those occurring at or after this timestamp (RFC 3339).
         """
         return pulumi.get(self, "start_time")
 
     @start_time.setter
-    def start_time(self, value: Optional[_builtins.str]):
+    def start_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "start_time", value)
 
 
@@ -322,15 +322,15 @@ class ListSignalsDeletionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    after: NotRequired[_builtins.str]
+    after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum number of items to return per page.
     """
@@ -338,15 +338,15 @@ class ListSignalsDeletionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSignalsDeletionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 after: Optional[_builtins.str] = None,
-                 limit: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 after: pulumi.Input[Optional[_builtins.str]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
-        :param _builtins.int limit: Maximum number of items to return per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
+        :param pulumi.Input[_builtins.int] limit: Maximum number of items to return per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -359,38 +359,38 @@ class ListSignalsDeletionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def after(self) -> Optional[_builtins.str]:
+    def after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
         """
         return pulumi.get(self, "after")
 
     @after.setter
-    def after(self, value: Optional[_builtins.str]):
+    def after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "after", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of items to return per page.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
 
@@ -398,23 +398,23 @@ class ListSignalsExportsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    after: NotRequired[_builtins.str]
+    after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
     """
-    agent_id: NotRequired[_builtins.str]
+    agent_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Deprecated alias for environment_id. Accepted for backward compatibility; must equal environment_id when both are set. Both set and different returns 400.
     """
-    environment_id: NotRequired[_builtins.str]
+    environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional filter by environment ID.
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum number of items to return per page.
     """
@@ -422,19 +422,19 @@ class ListSignalsExportsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSignalsExportsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 after: Optional[_builtins.str] = None,
-                 agent_id: Optional[_builtins.str] = None,
-                 environment_id: Optional[_builtins.str] = None,
-                 limit: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 after: pulumi.Input[Optional[_builtins.str]] = None,
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
-        :param _builtins.str agent_id: Deprecated alias for environment_id. Accepted for backward compatibility; must equal environment_id when both are set. Both set and different returns 400.
-        :param _builtins.str environment_id: Optional filter by environment ID.
-        :param _builtins.int limit: Maximum number of items to return per page.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
+        :param pulumi.Input[_builtins.str] agent_id: Deprecated alias for environment_id. Accepted for backward compatibility; must equal environment_id when both are set. Both set and different returns 400.
+        :param pulumi.Input[_builtins.str] environment_id: Optional filter by environment ID.
+        :param pulumi.Input[_builtins.int] limit: Maximum number of items to return per page.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -451,62 +451,62 @@ class ListSignalsExportsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def after(self) -> Optional[_builtins.str]:
+    def after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
         """
         return pulumi.get(self, "after")
 
     @after.setter
-    def after(self, value: Optional[_builtins.str]):
+    def after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "after", value)
 
     @_builtins.property
     @pulumi.getter(name="agentId")
-    def agent_id(self) -> Optional[_builtins.str]:
+    def agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated alias for environment_id. Accepted for backward compatibility; must equal environment_id when both are set. Both set and different returns 400.
         """
         return pulumi.get(self, "agent_id")
 
     @agent_id.setter
-    def agent_id(self, value: Optional[_builtins.str]):
+    def agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "agent_id", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentId")
-    def environment_id(self) -> Optional[_builtins.str]:
+    def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional filter by environment ID.
         """
         return pulumi.get(self, "environment_id")
 
     @environment_id.setter
-    def environment_id(self, value: Optional[_builtins.str]):
+    def environment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of items to return per page.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
 
@@ -514,27 +514,27 @@ class ListSignalsSessionDialoguesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    after: NotRequired[_builtins.str]
+    after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
     """
-    end_time: NotRequired[_builtins.str]
+    end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results to those occurring at or before this timestamp (RFC 3339).
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum number of items to return per page.
     """
-    signal_type: NotRequired[_builtins.str]
+    signal_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results by signal type. Use the export options endpoint to list available signal types.
     """
-    start_time: NotRequired[_builtins.str]
+    start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter results to those occurring at or after this timestamp (RFC 3339).
     """
@@ -542,21 +542,21 @@ class ListSignalsSessionDialoguesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSignalsSessionDialoguesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 after: Optional[_builtins.str] = None,
-                 end_time: Optional[_builtins.str] = None,
-                 limit: Optional[_builtins.int] = None,
-                 signal_type: Optional[_builtins.str] = None,
-                 start_time: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 after: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 signal_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
-        :param _builtins.str end_time: Filter results to those occurring at or before this timestamp (RFC 3339).
-        :param _builtins.int limit: Maximum number of items to return per page.
-        :param _builtins.str signal_type: Filter results by signal type. Use the export options endpoint to list available signal types.
-        :param _builtins.str start_time: Filter results to those occurring at or after this timestamp (RFC 3339).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] after: An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
+        :param pulumi.Input[_builtins.str] end_time: Filter results to those occurring at or before this timestamp (RFC 3339).
+        :param pulumi.Input[_builtins.int] limit: Maximum number of items to return per page.
+        :param pulumi.Input[_builtins.str] signal_type: Filter results by signal type. Use the export options endpoint to list available signal types.
+        :param pulumi.Input[_builtins.str] start_time: Filter results to those occurring at or after this timestamp (RFC 3339).
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -575,74 +575,74 @@ class ListSignalsSessionDialoguesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def after(self) -> Optional[_builtins.str]:
+    def after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An opaque cursor string returned from a previous page. Pass this value to retrieve the next page of results.
         """
         return pulumi.get(self, "after")
 
     @after.setter
-    def after(self, value: Optional[_builtins.str]):
+    def after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "after", value)
 
     @_builtins.property
     @pulumi.getter(name="endTime")
-    def end_time(self) -> Optional[_builtins.str]:
+    def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results to those occurring at or before this timestamp (RFC 3339).
         """
         return pulumi.get(self, "end_time")
 
     @end_time.setter
-    def end_time(self, value: Optional[_builtins.str]):
+    def end_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "end_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of items to return per page.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter(name="signalType")
-    def signal_type(self) -> Optional[_builtins.str]:
+    def signal_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results by signal type. Use the export options endpoint to list available signal types.
         """
         return pulumi.get(self, "signal_type")
 
     @signal_type.setter
-    def signal_type(self, value: Optional[_builtins.str]):
+    def signal_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "signal_type", value)
 
     @_builtins.property
     @pulumi.getter(name="startTime")
-    def start_time(self) -> Optional[_builtins.str]:
+    def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter results to those occurring at or after this timestamp (RFC 3339).
         """
         return pulumi.get(self, "start_time")
 
     @start_time.setter
-    def start_time(self, value: Optional[_builtins.str]):
+    def start_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "start_time", value)
 
 

@@ -79,7 +79,7 @@ def list_signals_consents(query_params: Optional[Union['ListSignalsConsentsQuery
     return AwaitableListSignalsConsentsResult(
         consents=pulumi.get(__ret__, 'consents'),
         source=pulumi.get(__ret__, 'source'))
-def list_signals_consents_output(query_params: pulumi.Input[Optional[Optional[Union['ListSignalsConsentsQueryParams', 'ListSignalsConsentsQueryParamsDict']]]] = None,
+def list_signals_consents_output(query_params: pulumi.Input[Optional[Union['ListSignalsConsentsQueryParams', 'ListSignalsConsentsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSignalsConsentsResult]:
     """
     Use this data source to access information about an existing resource.

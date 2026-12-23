@@ -70,7 +70,7 @@ def list_signals_deletions(query_params: Optional[Union['ListSignalsDeletionsQue
     return AwaitableListSignalsDeletionsResult(
         edges=pulumi.get(__ret__, 'edges'),
         page_info=pulumi.get(__ret__, 'page_info'))
-def list_signals_deletions_output(query_params: pulumi.Input[Optional[Optional[Union['ListSignalsDeletionsQueryParams', 'ListSignalsDeletionsQueryParamsDict']]]] = None,
+def list_signals_deletions_output(query_params: pulumi.Input[Optional[Union['ListSignalsDeletionsQueryParams', 'ListSignalsDeletionsQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSignalsDeletionsResult]:
     """
     Use this data source to access information about an existing resource.

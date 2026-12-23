@@ -63,7 +63,7 @@ def get_partner_attachments(pa_id: Optional[_builtins.str] = None,
     return AwaitableGetPartnerAttachmentsResult(
         partner_attachment=pulumi.get(__ret__, 'partner_attachment'))
 def get_partner_attachments_output(pa_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetPartnerAttachmentsQueryParams', 'GetPartnerAttachmentsQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetPartnerAttachmentsQueryParams', 'GetPartnerAttachmentsQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPartnerAttachmentsResult]:
     """
     Use this data source to access information about an existing resource.

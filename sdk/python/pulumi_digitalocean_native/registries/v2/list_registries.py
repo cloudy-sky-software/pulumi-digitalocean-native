@@ -59,7 +59,7 @@ def list_registries(query_params: Optional[Union['ListRegistriesQueryParams', 'L
 
     return AwaitableListRegistriesResult(
         registries=pulumi.get(__ret__, 'registries'))
-def list_registries_output(query_params: pulumi.Input[Optional[Optional[Union['ListRegistriesQueryParams', 'ListRegistriesQueryParamsDict']]]] = None,
+def list_registries_output(query_params: pulumi.Input[Optional[Union['ListRegistriesQueryParams', 'ListRegistriesQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListRegistriesResult]:
     """
     Use this data source to access information about an existing resource.

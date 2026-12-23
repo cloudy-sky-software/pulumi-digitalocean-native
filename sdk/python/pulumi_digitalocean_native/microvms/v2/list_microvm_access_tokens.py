@@ -63,7 +63,7 @@ def list_microvm_access_tokens(microvm_id: Optional[_builtins.str] = None,
     return AwaitableListMicrovmAccessTokensResult(
         access_tokens=pulumi.get(__ret__, 'access_tokens'))
 def list_microvm_access_tokens_output(microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['ListMicrovmAccessTokensQueryParams', 'ListMicrovmAccessTokensQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['ListMicrovmAccessTokensQueryParams', 'ListMicrovmAccessTokensQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMicrovmAccessTokensResult]:
     """
     Use this data source to access information about an existing resource.

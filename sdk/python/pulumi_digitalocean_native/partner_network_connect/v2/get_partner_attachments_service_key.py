@@ -62,7 +62,7 @@ def get_partner_attachments_service_key(pa_id: Optional[_builtins.str] = None,
     return AwaitableGetPartnerAttachmentsServiceKeyResult(
         service_key=pulumi.get(__ret__, 'service_key'))
 def get_partner_attachments_service_key_output(pa_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               query_params: pulumi.Input[Optional[Optional[Union['GetPartnerAttachmentsServiceKeyQueryParams', 'GetPartnerAttachmentsServiceKeyQueryParamsDict']]]] = None,
+                                               query_params: pulumi.Input[Optional[Union['GetPartnerAttachmentsServiceKeyQueryParams', 'GetPartnerAttachmentsServiceKeyQueryParamsDict']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPartnerAttachmentsServiceKeyResult]:
     """
     Use this data source to access information about an existing resource.

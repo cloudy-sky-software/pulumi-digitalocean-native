@@ -66,7 +66,7 @@ def get_databases_do_setting(database_cluster_uuid: Optional[_builtins.str] = No
     return AwaitableGetDatabasesDoSettingResult(
         do_settings=pulumi.get(__ret__, 'do_settings'))
 def get_databases_do_setting_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesDoSettingQueryParams', 'GetDatabasesDoSettingQueryParamsDict']]]] = None,
+                                    query_params: pulumi.Input[Optional[Union['GetDatabasesDoSettingQueryParams', 'GetDatabasesDoSettingQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesDoSettingResult]:
     """
     Use this data source to access information about an existing resource.

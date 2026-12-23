@@ -64,7 +64,7 @@ def list_genai_indexing_job_data_sources(indexing_job_uuid: Optional[_builtins.s
     return AwaitableListGenaiIndexingJobDataSourcesResult(
         indexed_data_sources=pulumi.get(__ret__, 'indexed_data_sources'))
 def list_genai_indexing_job_data_sources_output(indexing_job_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['ListGenaiIndexingJobDataSourcesQueryParams', 'ListGenaiIndexingJobDataSourcesQueryParamsDict']]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['ListGenaiIndexingJobDataSourcesQueryParams', 'ListGenaiIndexingJobDataSourcesQueryParamsDict']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiIndexingJobDataSourcesResult]:
     """
     Use this data source to access information about an existing resource.

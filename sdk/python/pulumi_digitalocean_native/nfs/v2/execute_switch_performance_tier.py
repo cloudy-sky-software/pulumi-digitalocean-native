@@ -124,9 +124,9 @@ def execute_switch_performance_tier(nfs_id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         type=pulumi.get(__ret__, 'type'))
 def execute_switch_performance_tier_output(nfs_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           params: pulumi.Input[Optional[Optional[Union['SwitchPerformanceTierPropertiesParamsProperties', 'SwitchPerformanceTierPropertiesParamsPropertiesDict', 'outputs.SwitchPerformanceTierPropertiesParamsProperties']]]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['SwitchPerformanceTierQueryParams', 'SwitchPerformanceTierQueryParamsDict', 'outputs.SwitchPerformanceTierQueryParams']]]] = None,
-                                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           params: pulumi.Input[Optional[Union['SwitchPerformanceTierPropertiesParamsProperties', 'SwitchPerformanceTierPropertiesParamsPropertiesDict', 'outputs.SwitchPerformanceTierPropertiesParamsProperties']]] = None,
+                                           query_params: pulumi.Input[Optional[Union['SwitchPerformanceTierQueryParams', 'SwitchPerformanceTierQueryParamsDict', 'outputs.SwitchPerformanceTierQueryParams']]] = None,
+                                           region: pulumi.Input[Optional[_builtins.str]] = None,
                                            type: pulumi.Input[Optional['NfsActionType']] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSwitchPerformanceTierResult]:
     """

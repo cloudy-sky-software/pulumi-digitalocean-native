@@ -92,7 +92,7 @@ def list_genai_knowledge_bases(query_params: Optional[Union['ListGenaiKnowledgeB
         knowledge_bases=pulumi.get(__ret__, 'knowledge_bases'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_knowledge_bases_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiKnowledgeBasesQueryParams', 'ListGenaiKnowledgeBasesQueryParamsDict']]]] = None,
+def list_genai_knowledge_bases_output(query_params: pulumi.Input[Optional[Union['ListGenaiKnowledgeBasesQueryParams', 'ListGenaiKnowledgeBasesQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiKnowledgeBasesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -168,11 +168,11 @@ def execute_inference_embedding(encoding_format: Optional['EncodingFormat'] = No
         query_params=pulumi.get(__ret__, 'query_params'),
         usage=pulumi.get(__ret__, 'usage'),
         user=pulumi.get(__ret__, 'user'))
-def execute_inference_embedding_output(encoding_format: pulumi.Input[Optional[Optional['EncodingFormat']]] = None,
-                                       input: pulumi.Input[Optional[Union[_builtins.str, Sequence[_builtins.str]]]] = None,
+def execute_inference_embedding_output(encoding_format: pulumi.Input[Optional['EncodingFormat']] = None,
+                                       input: pulumi.Input[Optional[Union[_builtins.str, Sequence[pulumi.Input[_builtins.str]]]]] = None,
                                        model: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['InferenceEmbeddingQueryParams', 'InferenceEmbeddingQueryParamsDict', 'outputs.InferenceEmbeddingQueryParams']]]] = None,
-                                       user: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['InferenceEmbeddingQueryParams', 'InferenceEmbeddingQueryParamsDict', 'outputs.InferenceEmbeddingQueryParams']]] = None,
+                                       user: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteInferenceEmbeddingResult]:
     """
     Request body for `POST /v1/embeddings` (OpenAI-compatible). Extra fields are rejected.

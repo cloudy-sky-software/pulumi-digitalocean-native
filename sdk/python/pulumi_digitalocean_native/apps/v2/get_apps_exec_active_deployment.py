@@ -69,7 +69,7 @@ def get_apps_exec_active_deployment(app_id: Optional[_builtins.str] = None,
         url=pulumi.get(__ret__, 'url'))
 def get_apps_exec_active_deployment_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            component_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['GetAppsExecActiveDeploymentQueryParams', 'GetAppsExecActiveDeploymentQueryParamsDict']]]] = None,
+                                           query_params: pulumi.Input[Optional[Union['GetAppsExecActiveDeploymentQueryParams', 'GetAppsExecActiveDeploymentQueryParamsDict']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsExecActiveDeploymentResult]:
     """
     Use this data source to access information about an existing resource.

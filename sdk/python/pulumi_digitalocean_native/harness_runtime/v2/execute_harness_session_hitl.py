@@ -122,11 +122,11 @@ def execute_harness_session_hitl(outcome: Optional['HarnessSessionHitlOutcome'] 
         reason=pulumi.get(__ret__, 'reason'),
         source=pulumi.get(__ret__, 'source'))
 def execute_harness_session_hitl_output(outcome: pulumi.Input[Optional['HarnessSessionHitlOutcome']] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['HarnessSessionHitlQueryParams', 'HarnessSessionHitlQueryParamsDict', 'outputs.HarnessSessionHitlQueryParams']]]] = None,
-                                        reason: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['HarnessSessionHitlQueryParams', 'HarnessSessionHitlQueryParamsDict', 'outputs.HarnessSessionHitlQueryParams']]] = None,
+                                        reason: pulumi.Input[Optional[_builtins.str]] = None,
                                         request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         session_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        source: pulumi.Input[Optional[Optional['Source']]] = None,
+                                        source: pulumi.Input[Optional['Source']] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessSessionHitlResult]:
     """
     Use this data source to access information about an existing resource.

@@ -63,7 +63,7 @@ def get_apps_instance_size(query_params: Optional[Union['GetAppsInstanceSizeQuer
 
     return AwaitableGetAppsInstanceSizeResult(
         instance_size=pulumi.get(__ret__, 'instance_size'))
-def get_apps_instance_size_output(query_params: pulumi.Input[Optional[Optional[Union['GetAppsInstanceSizeQueryParams', 'GetAppsInstanceSizeQueryParamsDict']]]] = None,
+def get_apps_instance_size_output(query_params: pulumi.Input[Optional[Union['GetAppsInstanceSizeQueryParams', 'GetAppsInstanceSizeQueryParamsDict']]] = None,
                                   slug: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsInstanceSizeResult]:
     """

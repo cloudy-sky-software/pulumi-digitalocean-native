@@ -463,7 +463,7 @@ class GetSandboxeQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -471,25 +471,25 @@ class GetSandboxeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxeQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -613,7 +613,7 @@ class GetSandboxesCommandsStreamQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -621,25 +621,25 @@ class GetSandboxesCommandsStreamQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesCommandsStreamQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -647,7 +647,7 @@ class GetSandboxesExecQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -655,25 +655,25 @@ class GetSandboxesExecQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesExecQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -681,7 +681,7 @@ class GetSandboxesExecStreamQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -689,25 +689,25 @@ class GetSandboxesExecStreamQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesExecStreamQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -715,11 +715,11 @@ class GetSandboxesFileInfoQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -727,13 +727,13 @@ class GetSandboxesFileInfoQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesFileInfoQueryParams:
     def __init__(__self__, *,
-                 path: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 path: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str path: A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] path: A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "path", path)
         if additional_params is not None:
@@ -741,26 +741,26 @@ class GetSandboxesFileInfoQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -768,7 +768,7 @@ class GetSandboxesFilesDownloadQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -776,25 +776,25 @@ class GetSandboxesFilesDownloadQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesFilesDownloadQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -802,11 +802,11 @@ class GetSandboxesFilesExistQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -814,13 +814,13 @@ class GetSandboxesFilesExistQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesFilesExistQueryParams:
     def __init__(__self__, *,
-                 path: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 path: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str path: A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] path: A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "path", path)
         if additional_params is not None:
@@ -828,26 +828,26 @@ class GetSandboxesFilesExistQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -855,7 +855,7 @@ class GetSandboxesFilesUploadQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -863,25 +863,25 @@ class GetSandboxesFilesUploadQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesFilesUploadQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -889,15 +889,15 @@ class GetSandboxesFilesWatchQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     The directory to watch, relative to the workspace or absolute inside it.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    recursive: NotRequired[_builtins.bool]
+    recursive: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Also watch the directories below `path`, including ones created later.
     """
@@ -905,15 +905,15 @@ class GetSandboxesFilesWatchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesFilesWatchQueryParams:
     def __init__(__self__, *,
-                 path: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 recursive: Optional[_builtins.bool] = None):
+                 path: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 recursive: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str path: The directory to watch, relative to the workspace or absolute inside it.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool recursive: Also watch the directories below `path`, including ones created later.
+        :param pulumi.Input[_builtins.str] path: The directory to watch, relative to the workspace or absolute inside it.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] recursive: Also watch the directories below `path`, including ones created later.
         """
         pulumi.set(__self__, "path", path)
         if additional_params is not None:
@@ -923,38 +923,38 @@ class GetSandboxesFilesWatchQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         The directory to watch, relative to the workspace or absolute inside it.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def recursive(self) -> Optional[_builtins.bool]:
+    def recursive(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Also watch the directories below `path`, including ones created later.
         """
         return pulumi.get(self, "recursive")
 
     @recursive.setter
-    def recursive(self, value: Optional[_builtins.bool]):
+    def recursive(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "recursive", value)
 
 
@@ -962,11 +962,11 @@ class GetSandboxesIngresQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    port: _builtins.int
+    port: pulumi.Input[_builtins.int]
     """
     The sandbox port to publish. Must be one of the sandbox's `ingress_ports`.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -974,13 +974,13 @@ class GetSandboxesIngresQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesIngresQueryParams:
     def __init__(__self__, *,
-                 port: _builtins.int,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 port: pulumi.Input[_builtins.int],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.int port: The sandbox port to publish. Must be one of the sandbox's `ingress_ports`.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] port: The sandbox port to publish. Must be one of the sandbox's `ingress_ports`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "port", port)
         if additional_params is not None:
@@ -988,26 +988,26 @@ class GetSandboxesIngresQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> _builtins.int:
+    def port(self) -> pulumi.Input[_builtins.int]:
         """
         The sandbox port to publish. Must be one of the sandbox's `ingress_ports`.
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: _builtins.int):
+    def port(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1015,7 +1015,7 @@ class GetSandboxesSnapshotQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1023,25 +1023,25 @@ class GetSandboxesSnapshotQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesSnapshotQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1049,7 +1049,7 @@ class GetSandboxesTemplateBuildQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1057,25 +1057,25 @@ class GetSandboxesTemplateBuildQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesTemplateBuildQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1083,7 +1083,7 @@ class GetSandboxesTemplateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1091,25 +1091,25 @@ class GetSandboxesTemplateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesTemplateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1117,7 +1117,7 @@ class GetSandboxesWorkspaceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1125,25 +1125,25 @@ class GetSandboxesWorkspaceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetSandboxesWorkspaceQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1151,7 +1151,7 @@ class ListSandboxesCommandsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1159,25 +1159,25 @@ class ListSandboxesCommandsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesCommandsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1185,7 +1185,7 @@ class ListSandboxesExecsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1193,25 +1193,25 @@ class ListSandboxesExecsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesExecsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1219,15 +1219,15 @@ class ListSandboxesFilesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    depth: NotRequired[_builtins.int]
+    depth: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     How many levels to list. `0` or `1` lists the directory's own entries; `2` also lists the entries of its subdirectories, and so on.
     """
@@ -1235,15 +1235,15 @@ class ListSandboxesFilesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesFilesQueryParams:
     def __init__(__self__, *,
-                 path: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 depth: Optional[_builtins.int] = None):
+                 path: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 depth: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str path: A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int depth: How many levels to list. `0` or `1` lists the directory's own entries; `2` also lists the entries of its subdirectories, and so on.
+        :param pulumi.Input[_builtins.str] path: A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] depth: How many levels to list. `0` or `1` lists the directory's own entries; `2` also lists the entries of its subdirectories, and so on.
         """
         pulumi.set(__self__, "path", path)
         if additional_params is not None:
@@ -1253,38 +1253,38 @@ class ListSandboxesFilesQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def depth(self) -> Optional[_builtins.int]:
+    def depth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How many levels to list. `0` or `1` lists the directory's own entries; `2` also lists the entries of its subdirectories, and so on.
         """
         return pulumi.get(self, "depth")
 
     @depth.setter
-    def depth(self, value: Optional[_builtins.int]):
+    def depth(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "depth", value)
 
 
@@ -1292,19 +1292,19 @@ class ListSandboxesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum number of sandboxes to return.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` of the previous page. Empty starts from the beginning.
     """
-    state: NotRequired['ListSandboxesQueryParamsState']
+    state: NotRequired[pulumi.Input[Optional['ListSandboxesQueryParamsState']]]
     """
     Return only sandboxes in this state. When unset, return sandboxes in any state.
     """
@@ -1312,17 +1312,17 @@ class ListSandboxesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 state: Optional['ListSandboxesQueryParamsState'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional['ListSandboxesQueryParamsState']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: The maximum number of sandboxes to return.
-        :param _builtins.str page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
-        :param 'ListSandboxesQueryParamsState' state: Return only sandboxes in this state. When unset, return sandboxes in any state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: The maximum number of sandboxes to return.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
+        :param pulumi.Input['ListSandboxesQueryParamsState'] state: Return only sandboxes in this state. When unset, return sandboxes in any state.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1337,50 +1337,50 @@ class ListSandboxesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum number of sandboxes to return.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> Optional['ListSandboxesQueryParamsState']:
+    def state(self) -> pulumi.Input[Optional['ListSandboxesQueryParamsState']]:
         """
         Return only sandboxes in this state. When unset, return sandboxes in any state.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: Optional['ListSandboxesQueryParamsState']):
+    def state(self, value: pulumi.Input[Optional['ListSandboxesQueryParamsState']]):
         pulumi.set(self, "state", value)
 
 
@@ -1388,19 +1388,19 @@ class ListSandboxesSnapshotsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum number of sandboxes to return.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` of the previous page. Empty starts from the beginning.
     """
-    sandbox_id: NotRequired[_builtins.str]
+    sandbox_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only the snapshots of this sandbox. When unset, return every snapshot of your team.
     """
@@ -1408,17 +1408,17 @@ class ListSandboxesSnapshotsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesSnapshotsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 sandbox_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 sandbox_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: The maximum number of sandboxes to return.
-        :param _builtins.str page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
-        :param _builtins.str sandbox_id: Return only the snapshots of this sandbox. When unset, return every snapshot of your team.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: The maximum number of sandboxes to return.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
+        :param pulumi.Input[_builtins.str] sandbox_id: Return only the snapshots of this sandbox. When unset, return every snapshot of your team.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1431,50 +1431,50 @@ class ListSandboxesSnapshotsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum number of sandboxes to return.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter(name="sandboxId")
-    def sandbox_id(self) -> Optional[_builtins.str]:
+    def sandbox_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only the snapshots of this sandbox. When unset, return every snapshot of your team.
         """
         return pulumi.get(self, "sandbox_id")
 
     @sandbox_id.setter
-    def sandbox_id(self, value: Optional[_builtins.str]):
+    def sandbox_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sandbox_id", value)
 
 
@@ -1482,15 +1482,15 @@ class ListSandboxesTemplateBuildsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum number of sandboxes to return.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` of the previous page. Empty starts from the beginning.
     """
@@ -1498,15 +1498,15 @@ class ListSandboxesTemplateBuildsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesTemplateBuildsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: The maximum number of sandboxes to return.
-        :param _builtins.str page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: The maximum number of sandboxes to return.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1517,38 +1517,38 @@ class ListSandboxesTemplateBuildsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum number of sandboxes to return.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -1556,15 +1556,15 @@ class ListSandboxesTemplatesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum number of sandboxes to return.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` of the previous page. Empty starts from the beginning.
     """
@@ -1572,15 +1572,15 @@ class ListSandboxesTemplatesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesTemplatesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: The maximum number of sandboxes to return.
-        :param _builtins.str page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: The maximum number of sandboxes to return.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1591,38 +1591,38 @@ class ListSandboxesTemplatesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum number of sandboxes to return.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -1630,19 +1630,19 @@ class ListSandboxesWorkspacesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum number of sandboxes to return.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` of the previous page. Empty starts from the beginning.
     """
-    state: NotRequired['ListSandboxesWorkspacesQueryParamsState']
+    state: NotRequired[pulumi.Input[Optional['ListSandboxesWorkspacesQueryParamsState']]]
     """
     Return only workspaces in this state. When unset, return workspaces in any state.
     """
@@ -1650,17 +1650,17 @@ class ListSandboxesWorkspacesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListSandboxesWorkspacesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 state: Optional['ListSandboxesWorkspacesQueryParamsState'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional['ListSandboxesWorkspacesQueryParamsState']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: The maximum number of sandboxes to return.
-        :param _builtins.str page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
-        :param 'ListSandboxesWorkspacesQueryParamsState' state: Return only workspaces in this state. When unset, return workspaces in any state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: The maximum number of sandboxes to return.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` of the previous page. Empty starts from the beginning.
+        :param pulumi.Input['ListSandboxesWorkspacesQueryParamsState'] state: Return only workspaces in this state. When unset, return workspaces in any state.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1675,50 +1675,50 @@ class ListSandboxesWorkspacesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum number of sandboxes to return.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` of the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> Optional['ListSandboxesWorkspacesQueryParamsState']:
+    def state(self) -> pulumi.Input[Optional['ListSandboxesWorkspacesQueryParamsState']]:
         """
         Return only workspaces in this state. When unset, return workspaces in any state.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: Optional['ListSandboxesWorkspacesQueryParamsState']):
+    def state(self, value: pulumi.Input[Optional['ListSandboxesWorkspacesQueryParamsState']]):
         pulumi.set(self, "state", value)
 
 
@@ -2981,7 +2981,7 @@ class SandboxesAgentApprovalCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2989,25 +2989,25 @@ class SandboxesAgentApprovalCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesAgentApprovalCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3015,7 +3015,7 @@ class SandboxesAgentApprovalQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesAgentApprovalCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesAgentApprovalCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3023,25 +3023,25 @@ class SandboxesAgentApprovalQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesAgentApprovalQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesAgentApprovalCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesAgentApprovalCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesAgentApprovalCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesAgentApprovalCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesAgentApprovalCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesAgentApprovalCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesAgentApprovalCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesAgentApprovalCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3049,7 +3049,7 @@ class SandboxesAgentCancelCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3057,25 +3057,25 @@ class SandboxesAgentCancelCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesAgentCancelCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3083,7 +3083,7 @@ class SandboxesAgentCancelQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesAgentCancelCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesAgentCancelCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3091,25 +3091,25 @@ class SandboxesAgentCancelQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesAgentCancelQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesAgentCancelCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesAgentCancelCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesAgentCancelCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesAgentCancelCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesAgentCancelCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesAgentCancelCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesAgentCancelCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesAgentCancelCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3117,7 +3117,7 @@ class SandboxesAgentRunCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3125,25 +3125,25 @@ class SandboxesAgentRunCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesAgentRunCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3151,7 +3151,7 @@ class SandboxesAgentRunQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesAgentRunCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesAgentRunCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3159,25 +3159,25 @@ class SandboxesAgentRunQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesAgentRunQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesAgentRunCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesAgentRunCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesAgentRunCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesAgentRunCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesAgentRunCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesAgentRunCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesAgentRunCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesAgentRunCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3185,11 +3185,11 @@ class SandboxesCommandCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    wait: NotRequired[_builtins.bool]
+    wait: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, block until the process exits and fill `stdout`, `stderr`, and `exit_code` in the response. Example: `POST /v2/sandboxes/{id}/commands?wait=true`.
     """
@@ -3197,13 +3197,13 @@ class SandboxesCommandCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesCommandCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 wait: Optional[_builtins.bool] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 wait: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool wait: When true, block until the process exits and fill `stdout`, `stderr`, and `exit_code` in the response. Example: `POST /v2/sandboxes/{id}/commands?wait=true`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] wait: When true, block until the process exits and fill `stdout`, `stderr`, and `exit_code` in the response. Example: `POST /v2/sandboxes/{id}/commands?wait=true`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3212,26 +3212,26 @@ class SandboxesCommandCreateQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def wait(self) -> Optional[_builtins.bool]:
+    def wait(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, block until the process exits and fill `stdout`, `stderr`, and `exit_code` in the response. Example: `POST /v2/sandboxes/{id}/commands?wait=true`.
         """
         return pulumi.get(self, "wait")
 
     @wait.setter
-    def wait(self, value: Optional[_builtins.bool]):
+    def wait(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wait", value)
 
 
@@ -3239,7 +3239,7 @@ class SandboxesCommandQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesCommandCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesCommandCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3247,25 +3247,25 @@ class SandboxesCommandQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesCommandQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesCommandCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesCommandCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesCommandCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesCommandCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesCommandCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesCommandCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesCommandCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesCommandCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3273,7 +3273,7 @@ class SandboxesCommandsSignalCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3281,25 +3281,25 @@ class SandboxesCommandsSignalCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesCommandsSignalCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3307,7 +3307,7 @@ class SandboxesCommandsSignalQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesCommandsSignalCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesCommandsSignalCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3315,25 +3315,25 @@ class SandboxesCommandsSignalQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesCommandsSignalQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesCommandsSignalCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesCommandsSignalCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesCommandsSignalCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesCommandsSignalCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesCommandsSignalCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesCommandsSignalCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesCommandsSignalCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesCommandsSignalCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3341,7 +3341,7 @@ class SandboxesCommandsStdinCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3349,25 +3349,25 @@ class SandboxesCommandsStdinCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesCommandsStdinCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3375,7 +3375,7 @@ class SandboxesCommandsStdinQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesCommandsStdinCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesCommandsStdinCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3383,25 +3383,25 @@ class SandboxesCommandsStdinQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesCommandsStdinQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesCommandsStdinCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesCommandsStdinCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesCommandsStdinCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesCommandsStdinCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesCommandsStdinCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesCommandsStdinCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesCommandsStdinCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesCommandsStdinCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3443,7 +3443,7 @@ class SandboxesExecKillCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3451,25 +3451,25 @@ class SandboxesExecKillCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesExecKillCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3477,7 +3477,7 @@ class SandboxesExecKillQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesExecKillCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesExecKillCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3485,25 +3485,25 @@ class SandboxesExecKillQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesExecKillQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesExecKillCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesExecKillCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesExecKillCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesExecKillCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesExecKillCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesExecKillCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesExecKillCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesExecKillCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3599,7 +3599,7 @@ class SandboxesExecResizeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3607,25 +3607,25 @@ class SandboxesExecResizeCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesExecResizeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3633,7 +3633,7 @@ class SandboxesExecResizeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesExecResizeCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesExecResizeCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3641,25 +3641,25 @@ class SandboxesExecResizeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesExecResizeQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesExecResizeCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesExecResizeCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesExecResizeCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesExecResizeCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesExecResizeCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesExecResizeCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesExecResizeCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesExecResizeCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3667,7 +3667,7 @@ class SandboxesExecStdinCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3675,25 +3675,25 @@ class SandboxesExecStdinCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesExecStdinCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3701,7 +3701,7 @@ class SandboxesExecStdinQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesExecStdinCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesExecStdinCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3709,25 +3709,25 @@ class SandboxesExecStdinQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesExecStdinQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesExecStdinCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesExecStdinCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesExecStdinCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesExecStdinCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesExecStdinCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesExecStdinCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesExecStdinCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesExecStdinCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3735,7 +3735,7 @@ class SandboxesFilesDownloadCancelCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3743,25 +3743,25 @@ class SandboxesFilesDownloadCancelCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesDownloadCancelCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3769,7 +3769,7 @@ class SandboxesFilesDownloadCancelQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesDownloadCancelCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesDownloadCancelCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3777,25 +3777,25 @@ class SandboxesFilesDownloadCancelQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesDownloadCancelQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesDownloadCancelCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesDownloadCancelCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesDownloadCancelCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesDownloadCancelCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesDownloadCancelCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesDownloadCancelCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesDownloadCancelCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesDownloadCancelCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3925,7 +3925,7 @@ class SandboxesFilesMakeDirectoryCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3933,25 +3933,25 @@ class SandboxesFilesMakeDirectoryCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesMakeDirectoryCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3959,7 +3959,7 @@ class SandboxesFilesMakeDirectoryQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesMakeDirectoryCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesMakeDirectoryCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3967,25 +3967,25 @@ class SandboxesFilesMakeDirectoryQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesMakeDirectoryQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesMakeDirectoryCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesMakeDirectoryCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesMakeDirectoryCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesMakeDirectoryCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesMakeDirectoryCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesMakeDirectoryCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesMakeDirectoryCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesMakeDirectoryCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3993,7 +3993,7 @@ class SandboxesFilesMoveCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4001,25 +4001,25 @@ class SandboxesFilesMoveCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesMoveCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4027,7 +4027,7 @@ class SandboxesFilesMoveQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesMoveCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesMoveCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4035,25 +4035,25 @@ class SandboxesFilesMoveQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesMoveQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesMoveCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesMoveCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesMoveCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesMoveCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesMoveCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesMoveCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesMoveCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesMoveCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4061,7 +4061,7 @@ class SandboxesFilesRemoveCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4069,25 +4069,25 @@ class SandboxesFilesRemoveCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesRemoveCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4095,7 +4095,7 @@ class SandboxesFilesRemoveQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesRemoveCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesRemoveCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4103,25 +4103,25 @@ class SandboxesFilesRemoveQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesRemoveQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesRemoveCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesRemoveCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesRemoveCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesRemoveCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesRemoveCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesRemoveCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesRemoveCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesRemoveCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4129,7 +4129,7 @@ class SandboxesFilesUploadCancelCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4137,25 +4137,25 @@ class SandboxesFilesUploadCancelCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesUploadCancelCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4163,7 +4163,7 @@ class SandboxesFilesUploadCancelQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesUploadCancelCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesUploadCancelCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4171,25 +4171,25 @@ class SandboxesFilesUploadCancelQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesUploadCancelQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesUploadCancelCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesUploadCancelCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesUploadCancelCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesUploadCancelCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesUploadCancelCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesUploadCancelCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesUploadCancelCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesUploadCancelCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4197,7 +4197,7 @@ class SandboxesFilesUploadCommitCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4205,25 +4205,25 @@ class SandboxesFilesUploadCommitCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesUploadCommitCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4231,7 +4231,7 @@ class SandboxesFilesUploadCommitQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesUploadCommitCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesUploadCommitCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4239,25 +4239,25 @@ class SandboxesFilesUploadCommitQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesUploadCommitQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesUploadCommitCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesUploadCommitCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesUploadCommitCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesUploadCommitCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesUploadCommitCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesUploadCommitCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesUploadCommitCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesUploadCommitCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4299,7 +4299,7 @@ class SandboxesFilesUploadPartUploadUrlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4307,25 +4307,25 @@ class SandboxesFilesUploadPartUploadUrlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesUploadPartUploadUrlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4333,7 +4333,7 @@ class SandboxesFilesUploadPartUploadUrlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesFilesUploadPartUploadUrlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4341,25 +4341,25 @@ class SandboxesFilesUploadPartUploadUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesFilesUploadPartUploadUrlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesFilesUploadPartUploadUrlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesFilesUploadPartUploadUrlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesFilesUploadPartUploadUrlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4455,7 +4455,7 @@ class SandboxesForkCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4463,25 +4463,25 @@ class SandboxesForkCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesForkCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4489,7 +4489,7 @@ class SandboxesForkQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesForkCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesForkCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4497,25 +4497,25 @@ class SandboxesForkQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesForkQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesForkCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesForkCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesForkCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesForkCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesForkCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesForkCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesForkCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesForkCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4523,7 +4523,7 @@ class SandboxesPauseCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4531,25 +4531,25 @@ class SandboxesPauseCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesPauseCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4557,7 +4557,7 @@ class SandboxesPauseQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesPauseCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesPauseCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4565,25 +4565,25 @@ class SandboxesPauseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesPauseQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesPauseCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesPauseCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesPauseCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesPauseCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesPauseCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesPauseCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesPauseCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesPauseCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4591,7 +4591,7 @@ class SandboxesResumeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4599,25 +4599,25 @@ class SandboxesResumeCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesResumeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4625,7 +4625,7 @@ class SandboxesResumeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesResumeCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesResumeCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4633,25 +4633,25 @@ class SandboxesResumeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesResumeQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesResumeCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesResumeCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesResumeCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesResumeCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesResumeCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesResumeCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesResumeCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesResumeCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4659,7 +4659,7 @@ class SandboxesRollbackCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4667,25 +4667,25 @@ class SandboxesRollbackCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesRollbackCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4693,7 +4693,7 @@ class SandboxesRollbackQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SandboxesRollbackCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SandboxesRollbackCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -4701,25 +4701,25 @@ class SandboxesRollbackQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SandboxesRollbackQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SandboxesRollbackCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SandboxesRollbackCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SandboxesRollbackCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SandboxesRollbackCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SandboxesRollbackCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SandboxesRollbackCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SandboxesRollbackCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SandboxesRollbackCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

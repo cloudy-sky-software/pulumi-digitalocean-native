@@ -171,7 +171,7 @@ def execute_convert(image_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         type=pulumi.get(__ret__, 'type'))
 def execute_convert_output(image_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           query_params: pulumi.Input[Optional[Optional[Union['ConvertQueryParams', 'ConvertQueryParamsDict', 'outputs.ConvertQueryParams']]]] = None,
+                           query_params: pulumi.Input[Optional[Union['ConvertQueryParams', 'ConvertQueryParamsDict', 'outputs.ConvertQueryParams']]] = None,
                            type: pulumi.Input[Optional['Type']] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteConvertResult]:
     """

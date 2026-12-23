@@ -60,7 +60,7 @@ def list_nfs_snapshot(query_params: Optional[Union['ListNfsSnapshotQueryParams',
 
     return AwaitableListNfsSnapshotResult(
         snapshots=pulumi.get(__ret__, 'snapshots'))
-def list_nfs_snapshot_output(query_params: pulumi.Input[Optional[Optional[Union['ListNfsSnapshotQueryParams', 'ListNfsSnapshotQueryParamsDict']]]] = None,
+def list_nfs_snapshot_output(query_params: pulumi.Input[Optional[Union['ListNfsSnapshotQueryParams', 'ListNfsSnapshotQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListNfsSnapshotResult]:
     """
     Use this data source to access information about an existing resource.

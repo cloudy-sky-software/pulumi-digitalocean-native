@@ -73,7 +73,7 @@ def list_harness_sessions(query_params: Optional[Union['ListHarnessSessionsQuery
     return AwaitableListHarnessSessionsResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         sessions=pulumi.get(__ret__, 'sessions'))
-def list_harness_sessions_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessSessionsQueryParams', 'ListHarnessSessionsQueryParamsDict']]]] = None,
+def list_harness_sessions_output(query_params: pulumi.Input[Optional[Union['ListHarnessSessionsQueryParams', 'ListHarnessSessionsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessSessionsResult]:
     """
     Use this data source to access information about an existing resource.

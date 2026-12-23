@@ -104,7 +104,7 @@ def get_databases_logsink(database_cluster_uuid: Optional[_builtins.str] = None,
         sink_type=pulumi.get(__ret__, 'sink_type'))
 def get_databases_logsink_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                  logsink_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesLogsinkQueryParams', 'GetDatabasesLogsinkQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['GetDatabasesLogsinkQueryParams', 'GetDatabasesLogsinkQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesLogsinkResult]:
     """
     Use this data source to access information about an existing resource.

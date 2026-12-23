@@ -63,7 +63,7 @@ def list_functions_triggers(namespace_id: Optional[_builtins.str] = None,
     return AwaitableListFunctionsTriggersResult(
         triggers=pulumi.get(__ret__, 'triggers'))
 def list_functions_triggers_output(namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['ListFunctionsTriggersQueryParams', 'ListFunctionsTriggersQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['ListFunctionsTriggersQueryParams', 'ListFunctionsTriggersQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListFunctionsTriggersResult]:
     """
     Use this data source to access information about an existing resource.

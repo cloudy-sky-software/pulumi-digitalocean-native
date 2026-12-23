@@ -73,7 +73,7 @@ def get_genai_simulation_episode_trajectory(episode_uuid: Optional[_builtins.str
     return AwaitableGetGenaiSimulationEpisodeTrajectoryResult(
         trajectory=pulumi.get(__ret__, 'trajectory'))
 def get_genai_simulation_episode_trajectory_output(episode_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   query_params: pulumi.Input[Optional[Optional[Union['GetGenaiSimulationEpisodeTrajectoryQueryParams', 'GetGenaiSimulationEpisodeTrajectoryQueryParamsDict']]]] = None,
+                                                   query_params: pulumi.Input[Optional[Union['GetGenaiSimulationEpisodeTrajectoryQueryParams', 'GetGenaiSimulationEpisodeTrajectoryQueryParamsDict']]] = None,
                                                    run_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiSimulationEpisodeTrajectoryResult]:
     """

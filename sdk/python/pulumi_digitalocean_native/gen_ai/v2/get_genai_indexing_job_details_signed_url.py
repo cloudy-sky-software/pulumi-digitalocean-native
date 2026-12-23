@@ -65,7 +65,7 @@ def get_genai_indexing_job_details_signed_url(indexing_job_uuid: Optional[_built
     return AwaitableGetGenaiIndexingJobDetailsSignedUrlResult(
         signed_url=pulumi.get(__ret__, 'signed_url'))
 def get_genai_indexing_job_details_signed_url_output(indexing_job_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     query_params: pulumi.Input[Optional[Optional[Union['GetGenaiIndexingJobDetailsSignedUrlQueryParams', 'GetGenaiIndexingJobDetailsSignedUrlQueryParamsDict']]]] = None,
+                                                     query_params: pulumi.Input[Optional[Union['GetGenaiIndexingJobDetailsSignedUrlQueryParams', 'GetGenaiIndexingJobDetailsSignedUrlQueryParamsDict']]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiIndexingJobDetailsSignedUrlResult]:
     """
     Use this data source to access information about an existing resource.

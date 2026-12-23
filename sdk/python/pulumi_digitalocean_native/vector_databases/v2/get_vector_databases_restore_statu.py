@@ -95,7 +95,7 @@ def get_vector_databases_restore_statu(backup_id: Optional[_builtins.str] = None
         status=pulumi.get(__ret__, 'status'))
 def get_vector_databases_restore_statu_output(backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              query_params: pulumi.Input[Optional[Optional[Union['GetVectorDatabasesRestoreStatuQueryParams', 'GetVectorDatabasesRestoreStatuQueryParamsDict']]]] = None,
+                                              query_params: pulumi.Input[Optional[Union['GetVectorDatabasesRestoreStatuQueryParams', 'GetVectorDatabasesRestoreStatuQueryParamsDict']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVectorDatabasesRestoreStatuResult]:
     """
     Use this data source to access information about an existing resource.

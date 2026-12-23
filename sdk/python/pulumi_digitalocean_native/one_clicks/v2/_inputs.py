@@ -28,11 +28,11 @@ class ListOneClicksQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    type: NotRequired['ListOneClicksQueryParamsType']
+    type: NotRequired[pulumi.Input[Optional['ListOneClicksQueryParamsType']]]
     """
     Restrict results to a certain type of 1-Click.
     """
@@ -40,13 +40,13 @@ class ListOneClicksQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListOneClicksQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 type: Optional['ListOneClicksQueryParamsType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 type: pulumi.Input[Optional['ListOneClicksQueryParamsType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListOneClicksQueryParamsType' type: Restrict results to a certain type of 1-Click.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListOneClicksQueryParamsType'] type: Restrict results to a certain type of 1-Click.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -55,26 +55,26 @@ class ListOneClicksQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['ListOneClicksQueryParamsType']:
+    def type(self) -> pulumi.Input[Optional['ListOneClicksQueryParamsType']]:
         """
         Restrict results to a certain type of 1-Click.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['ListOneClicksQueryParamsType']):
+    def type(self, value: pulumi.Input[Optional['ListOneClicksQueryParamsType']]):
         pulumi.set(self, "type", value)
 
 
@@ -82,7 +82,7 @@ class OneClicksInstallKubernetesCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -90,25 +90,25 @@ class OneClicksInstallKubernetesCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OneClicksInstallKubernetesCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -116,7 +116,7 @@ class OneClicksInstallKubernetesQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['OneClicksInstallKubernetesCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['OneClicksInstallKubernetesCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -124,25 +124,25 @@ class OneClicksInstallKubernetesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OneClicksInstallKubernetesQueryParams:
     def __init__(__self__, *,
-                 create: Optional['OneClicksInstallKubernetesCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['OneClicksInstallKubernetesCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'OneClicksInstallKubernetesCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['OneClicksInstallKubernetesCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['OneClicksInstallKubernetesCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['OneClicksInstallKubernetesCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['OneClicksInstallKubernetesCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['OneClicksInstallKubernetesCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

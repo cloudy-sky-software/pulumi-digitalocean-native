@@ -67,7 +67,7 @@ def get_harness_config(config_id: Optional[_builtins.str] = None,
     return AwaitableGetHarnessConfigResult(
         config=pulumi.get(__ret__, 'config'))
 def get_harness_config_output(config_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              query_params: pulumi.Input[Optional[Optional[Union['GetHarnessConfigQueryParams', 'GetHarnessConfigQueryParamsDict']]]] = None,
+                              query_params: pulumi.Input[Optional[Union['GetHarnessConfigQueryParams', 'GetHarnessConfigQueryParamsDict']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessConfigResult]:
     """
     Use this data source to access information about an existing resource.

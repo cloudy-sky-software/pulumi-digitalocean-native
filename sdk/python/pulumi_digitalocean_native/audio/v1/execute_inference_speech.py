@@ -169,11 +169,11 @@ def execute_inference_speech(input: Optional[_builtins.str] = None,
         response_format=pulumi.get(__ret__, 'response_format'),
         voice=pulumi.get(__ret__, 'voice'))
 def execute_inference_speech_output(input: pulumi.Input[Optional[_builtins.str]] = None,
-                                    instructions: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    instructions: pulumi.Input[Optional[_builtins.str]] = None,
                                     model: pulumi.Input[Optional[_builtins.str]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['InferenceSpeechQueryParams', 'InferenceSpeechQueryParamsDict', 'outputs.InferenceSpeechQueryParams']]]] = None,
-                                    response_format: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    voice: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    query_params: pulumi.Input[Optional[Union['InferenceSpeechQueryParams', 'InferenceSpeechQueryParamsDict', 'outputs.InferenceSpeechQueryParams']]] = None,
+                                    response_format: pulumi.Input[Optional[_builtins.str]] = None,
+                                    voice: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteInferenceSpeechResult]:
     """
     Request body for text-to-speech generation.

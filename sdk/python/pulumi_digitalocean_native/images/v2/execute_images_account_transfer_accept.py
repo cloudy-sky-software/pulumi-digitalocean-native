@@ -82,7 +82,7 @@ def execute_images_account_transfer_accept(image_id: Optional[_builtins.str] = N
         query_params=pulumi.get(__ret__, 'query_params'),
         recipient_uuid=pulumi.get(__ret__, 'recipient_uuid'))
 def execute_images_account_transfer_accept_output(image_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  query_params: pulumi.Input[Optional[Optional[Union['ImagesAccountTransferAcceptQueryParams', 'ImagesAccountTransferAcceptQueryParamsDict', 'outputs.ImagesAccountTransferAcceptQueryParams']]]] = None,
+                                                  query_params: pulumi.Input[Optional[Union['ImagesAccountTransferAcceptQueryParams', 'ImagesAccountTransferAcceptQueryParamsDict', 'outputs.ImagesAccountTransferAcceptQueryParams']]] = None,
                                                   recipient_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteImagesAccountTransferAcceptResult]:
     """

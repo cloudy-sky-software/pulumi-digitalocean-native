@@ -74,7 +74,7 @@ def list_apps_events(app_id: Optional[_builtins.str] = None,
         events=pulumi.get(__ret__, 'events'),
         links=pulumi.get(__ret__, 'links'))
 def list_apps_events_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['ListAppsEventsQueryParams', 'ListAppsEventsQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['ListAppsEventsQueryParams', 'ListAppsEventsQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppsEventsResult]:
     """
     Use this data source to access information about an existing resource.

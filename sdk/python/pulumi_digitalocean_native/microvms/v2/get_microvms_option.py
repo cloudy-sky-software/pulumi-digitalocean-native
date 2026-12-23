@@ -117,7 +117,7 @@ def get_microvms_option(query_params: Optional[Union['GetMicrovmsOptionQueryPara
         features=pulumi.get(__ret__, 'features'),
         resource_pricing=pulumi.get(__ret__, 'resource_pricing'),
         sizes=pulumi.get(__ret__, 'sizes'))
-def get_microvms_option_output(query_params: pulumi.Input[Optional[Optional[Union['GetMicrovmsOptionQueryParams', 'GetMicrovmsOptionQueryParamsDict']]]] = None,
+def get_microvms_option_output(query_params: pulumi.Input[Optional[Union['GetMicrovmsOptionQueryParams', 'GetMicrovmsOptionQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmsOptionResult]:
     """
     Use this data source to access information about an existing resource.

@@ -60,7 +60,7 @@ def get_addons_app(query_params: Optional[Union['GetAddonsAppQueryParams', 'GetA
 
     return AwaitableGetAddonsAppResult(
         apps=pulumi.get(__ret__, 'apps'))
-def get_addons_app_output(query_params: pulumi.Input[Optional[Optional[Union['GetAddonsAppQueryParams', 'GetAddonsAppQueryParamsDict']]]] = None,
+def get_addons_app_output(query_params: pulumi.Input[Optional[Union['GetAddonsAppQueryParams', 'GetAddonsAppQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAddonsAppResult]:
     """
     Use this data source to access information about an existing resource.

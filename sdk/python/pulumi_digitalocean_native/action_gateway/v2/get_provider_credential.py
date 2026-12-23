@@ -96,7 +96,7 @@ def get_provider_credential(id: Optional[_builtins.str] = None,
         revoked_connections=pulumi.get(__ret__, 'revoked_connections'),
         scopes=pulumi.get(__ret__, 'scopes'))
 def get_provider_credential_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetProviderCredentialQueryParams', 'GetProviderCredentialQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetProviderCredentialQueryParams', 'GetProviderCredentialQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProviderCredentialResult]:
     """
     Use this data source to access information about an existing resource.

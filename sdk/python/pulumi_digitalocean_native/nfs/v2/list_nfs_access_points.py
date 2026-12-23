@@ -69,7 +69,7 @@ def list_nfs_access_points(query_params: Optional[Union['ListNfsAccessPointsQuer
 
     return AwaitableListNfsAccessPointsResult(
         access_points=pulumi.get(__ret__, 'access_points'))
-def list_nfs_access_points_output(query_params: pulumi.Input[Optional[Optional[Union['ListNfsAccessPointsQueryParams', 'ListNfsAccessPointsQueryParamsDict']]]] = None,
+def list_nfs_access_points_output(query_params: pulumi.Input[Optional[Union['ListNfsAccessPointsQueryParams', 'ListNfsAccessPointsQueryParamsDict']]] = None,
                                   share_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListNfsAccessPointsResult]:
     """

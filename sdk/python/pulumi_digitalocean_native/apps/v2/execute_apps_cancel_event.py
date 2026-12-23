@@ -81,7 +81,7 @@ def execute_apps_cancel_event(app_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_apps_cancel_event_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      event_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['AppsCancelEventQueryParams', 'AppsCancelEventQueryParamsDict', 'outputs.AppsCancelEventQueryParams']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['AppsCancelEventQueryParams', 'AppsCancelEventQueryParamsDict', 'outputs.AppsCancelEventQueryParams']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsCancelEventResult]:
     """
     Use this data source to access information about an existing resource.

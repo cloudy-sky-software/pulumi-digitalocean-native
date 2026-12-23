@@ -82,7 +82,7 @@ def get_genai_simulation_run(query_params: Optional[Union['GetGenaiSimulationRun
     return AwaitableGetGenaiSimulationRunResult(
         scenario_results=pulumi.get(__ret__, 'scenario_results'),
         simulation_run=pulumi.get(__ret__, 'simulation_run'))
-def get_genai_simulation_run_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiSimulationRunQueryParams', 'GetGenaiSimulationRunQueryParamsDict']]]] = None,
+def get_genai_simulation_run_output(query_params: pulumi.Input[Optional[Union['GetGenaiSimulationRunQueryParams', 'GetGenaiSimulationRunQueryParamsDict']]] = None,
                                     run_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiSimulationRunResult]:
     """

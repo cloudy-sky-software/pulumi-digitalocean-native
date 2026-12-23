@@ -130,7 +130,7 @@ class GetVpcnatgatewayQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -138,25 +138,25 @@ class GetVpcnatgatewayQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetVpcnatgatewayQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -164,31 +164,31 @@ class ListVpcnatgatewaysQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the VPC NAT gateway.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
-    region: NotRequired['ListVpcnatgatewaysQueryParamsRegion']
+    region: NotRequired[pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsRegion']]]
     """
     The region where the VPC NAT gateway is located.
     """
-    state: NotRequired['ListVpcnatgatewaysQueryParamsState']
+    state: NotRequired[pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsState']]]
     """
     The current state of the VPC NAT gateway.
     """
-    type: NotRequired['ListVpcnatgatewaysQueryParamsType']
+    type: NotRequired[pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsType']]]
     """
     The type of the VPC NAT gateway.
     """
@@ -196,23 +196,23 @@ class ListVpcnatgatewaysQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListVpcnatgatewaysQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 name: Optional[_builtins.str] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 region: Optional['ListVpcnatgatewaysQueryParamsRegion'] = None,
-                 state: Optional['ListVpcnatgatewaysQueryParamsState'] = None,
-                 type: Optional['ListVpcnatgatewaysQueryParamsType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 region: pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsRegion']] = None,
+                 state: pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsState']] = None,
+                 type: pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str name: The name of the VPC NAT gateway.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
-        :param 'ListVpcnatgatewaysQueryParamsRegion' region: The region where the VPC NAT gateway is located.
-        :param 'ListVpcnatgatewaysQueryParamsState' state: The current state of the VPC NAT gateway.
-        :param 'ListVpcnatgatewaysQueryParamsType' type: The type of the VPC NAT gateway.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] name: The name of the VPC NAT gateway.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
+        :param pulumi.Input['ListVpcnatgatewaysQueryParamsRegion'] region: The region where the VPC NAT gateway is located.
+        :param pulumi.Input['ListVpcnatgatewaysQueryParamsState'] state: The current state of the VPC NAT gateway.
+        :param pulumi.Input['ListVpcnatgatewaysQueryParamsType'] type: The type of the VPC NAT gateway.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -235,86 +235,86 @@ class ListVpcnatgatewaysQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the VPC NAT gateway.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional['ListVpcnatgatewaysQueryParamsRegion']:
+    def region(self) -> pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsRegion']]:
         """
         The region where the VPC NAT gateway is located.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional['ListVpcnatgatewaysQueryParamsRegion']):
+    def region(self, value: pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsRegion']]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> Optional['ListVpcnatgatewaysQueryParamsState']:
+    def state(self) -> pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsState']]:
         """
         The current state of the VPC NAT gateway.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: Optional['ListVpcnatgatewaysQueryParamsState']):
+    def state(self, value: pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsState']]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['ListVpcnatgatewaysQueryParamsType']:
+    def type(self) -> pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsType']]:
         """
         The type of the VPC NAT gateway.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['ListVpcnatgatewaysQueryParamsType']):
+    def type(self, value: pulumi.Input[Optional['ListVpcnatgatewaysQueryParamsType']]):
         pulumi.set(self, "type", value)
 
 

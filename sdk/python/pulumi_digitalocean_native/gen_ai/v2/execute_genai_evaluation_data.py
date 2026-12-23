@@ -142,11 +142,11 @@ def execute_genai_evaluation_data(dataset_paradigm: Optional['DatasetParadigm'] 
         file_upload_dataset=pulumi.get(__ret__, 'file_upload_dataset'),
         name=pulumi.get(__ret__, 'name'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_genai_evaluation_data_output(dataset_paradigm: pulumi.Input[Optional[Optional['DatasetParadigm']]] = None,
-                                         dataset_type: pulumi.Input[Optional[Optional['DatasetType']]] = None,
-                                         file_upload_dataset: pulumi.Input[Optional[Optional[Union['ApiFileUploadDataSource', 'ApiFileUploadDataSourceDict', 'outputs.ApiFileUploadDataSource']]]] = None,
-                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GenaiEvaluationDataQueryParams', 'GenaiEvaluationDataQueryParamsDict', 'outputs.GenaiEvaluationDataQueryParams']]]] = None,
+def execute_genai_evaluation_data_output(dataset_paradigm: pulumi.Input[Optional['DatasetParadigm']] = None,
+                                         dataset_type: pulumi.Input[Optional['DatasetType']] = None,
+                                         file_upload_dataset: pulumi.Input[Optional[Union['ApiFileUploadDataSource', 'ApiFileUploadDataSourceDict', 'outputs.ApiFileUploadDataSource']]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GenaiEvaluationDataQueryParams', 'GenaiEvaluationDataQueryParamsDict', 'outputs.GenaiEvaluationDataQueryParams']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiEvaluationDataResult]:
     """
     Creates an evaluation dataset for an agent

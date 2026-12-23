@@ -65,7 +65,7 @@ def get_databases_sql_mode(database_cluster_uuid: Optional[_builtins.str] = None
     return AwaitableGetDatabasesSqlModeResult(
         sql_mode=pulumi.get(__ret__, 'sql_mode'))
 def get_databases_sql_mode_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesSqlModeQueryParams', 'GetDatabasesSqlModeQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['GetDatabasesSqlModeQueryParams', 'GetDatabasesSqlModeQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesSqlModeResult]:
     """
     Use this data source to access information about an existing resource.

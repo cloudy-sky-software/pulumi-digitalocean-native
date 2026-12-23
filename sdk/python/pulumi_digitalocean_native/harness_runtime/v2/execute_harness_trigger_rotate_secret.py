@@ -104,7 +104,7 @@ def execute_harness_trigger_rotate_secret(query_params: Optional[Union['HarnessT
         previous_secret_revoked=pulumi.get(__ret__, 'previous_secret_revoked'),
         query_params=pulumi.get(__ret__, 'query_params'),
         webhook_secret=pulumi.get(__ret__, 'webhook_secret'))
-def execute_harness_trigger_rotate_secret_output(query_params: pulumi.Input[Optional[Optional[Union['HarnessTriggerRotateSecretQueryParams', 'HarnessTriggerRotateSecretQueryParamsDict', 'outputs.HarnessTriggerRotateSecretQueryParams']]]] = None,
+def execute_harness_trigger_rotate_secret_output(query_params: pulumi.Input[Optional[Union['HarnessTriggerRotateSecretQueryParams', 'HarnessTriggerRotateSecretQueryParamsDict', 'outputs.HarnessTriggerRotateSecretQueryParams']]] = None,
                                                  trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessTriggerRotateSecretResult]:
     """

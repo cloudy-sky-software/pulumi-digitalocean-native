@@ -63,7 +63,7 @@ def get_harness_template(query_params: Optional[Union['GetHarnessTemplateQueryPa
 
     return AwaitableGetHarnessTemplateResult(
         template=pulumi.get(__ret__, 'template'))
-def get_harness_template_output(query_params: pulumi.Input[Optional[Optional[Union['GetHarnessTemplateQueryParams', 'GetHarnessTemplateQueryParamsDict']]]] = None,
+def get_harness_template_output(query_params: pulumi.Input[Optional[Union['GetHarnessTemplateQueryParams', 'GetHarnessTemplateQueryParamsDict']]] = None,
                                 template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessTemplateResult]:
     """

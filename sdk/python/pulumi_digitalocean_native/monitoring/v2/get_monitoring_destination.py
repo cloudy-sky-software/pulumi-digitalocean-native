@@ -64,7 +64,7 @@ def get_monitoring_destination(destination_uuid: Optional[_builtins.str] = None,
     return AwaitableGetMonitoringDestinationResult(
         destination=pulumi.get(__ret__, 'destination'))
 def get_monitoring_destination_output(destination_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['GetMonitoringDestinationQueryParams', 'GetMonitoringDestinationQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['GetMonitoringDestinationQueryParams', 'GetMonitoringDestinationQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitoringDestinationResult]:
     """
     Use this data source to access information about an existing resource.

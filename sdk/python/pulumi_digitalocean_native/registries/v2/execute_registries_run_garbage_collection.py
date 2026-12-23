@@ -76,7 +76,7 @@ def execute_registries_run_garbage_collection(query_params: Optional[Union['Regi
     return AwaitableExecuteRegistriesRunGarbageCollectionResult(
         garbage_collection=pulumi.get(__ret__, 'garbage_collection'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_registries_run_garbage_collection_output(query_params: pulumi.Input[Optional[Optional[Union['RegistriesRunGarbageCollectionQueryParams', 'RegistriesRunGarbageCollectionQueryParamsDict', 'outputs.RegistriesRunGarbageCollectionQueryParams']]]] = None,
+def execute_registries_run_garbage_collection_output(query_params: pulumi.Input[Optional[Union['RegistriesRunGarbageCollectionQueryParams', 'RegistriesRunGarbageCollectionQueryParamsDict', 'outputs.RegistriesRunGarbageCollectionQueryParams']]] = None,
                                                      registry_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteRegistriesRunGarbageCollectionResult]:
     """

@@ -73,7 +73,7 @@ def get_apps_exec(app_id: Optional[_builtins.str] = None,
 def get_apps_exec_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
                          component_name: pulumi.Input[Optional[_builtins.str]] = None,
                          deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         query_params: pulumi.Input[Optional[Optional[Union['GetAppsExecQueryParams', 'GetAppsExecQueryParamsDict']]]] = None,
+                         query_params: pulumi.Input[Optional[Union['GetAppsExecQueryParams', 'GetAppsExecQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsExecResult]:
     """
     Use this data source to access information about an existing resource.

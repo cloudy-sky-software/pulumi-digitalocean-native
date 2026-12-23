@@ -96,7 +96,7 @@ def execute_harness_provider_connection_reconnect(connection_id: Optional[_built
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_harness_provider_connection_reconnect_output(connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                          provider: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         query_params: pulumi.Input[Optional[Optional[Union['HarnessProviderConnectionReconnectQueryParams', 'HarnessProviderConnectionReconnectQueryParamsDict', 'outputs.HarnessProviderConnectionReconnectQueryParams']]]] = None,
+                                                         query_params: pulumi.Input[Optional[Union['HarnessProviderConnectionReconnectQueryParams', 'HarnessProviderConnectionReconnectQueryParamsDict', 'outputs.HarnessProviderConnectionReconnectQueryParams']]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessProviderConnectionReconnectResult]:
     """
     Use this data source to access information about an existing resource.

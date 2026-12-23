@@ -89,8 +89,8 @@ def execute_registry_update_subscription(query_params: Optional[Union['RegistryU
         query_params=pulumi.get(__ret__, 'query_params'),
         subscription=pulumi.get(__ret__, 'subscription'),
         tier_slug=pulumi.get(__ret__, 'tier_slug'))
-def execute_registry_update_subscription_output(query_params: pulumi.Input[Optional[Optional[Union['RegistryUpdateSubscriptionQueryParams', 'RegistryUpdateSubscriptionQueryParamsDict', 'outputs.RegistryUpdateSubscriptionQueryParams']]]] = None,
-                                                tier_slug: pulumi.Input[Optional[Optional['TierSlug']]] = None,
+def execute_registry_update_subscription_output(query_params: pulumi.Input[Optional[Union['RegistryUpdateSubscriptionQueryParams', 'RegistryUpdateSubscriptionQueryParamsDict', 'outputs.RegistryUpdateSubscriptionQueryParams']]] = None,
+                                                tier_slug: pulumi.Input[Optional['TierSlug']] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteRegistryUpdateSubscriptionResult]:
     """
     Use this data source to access information about an existing resource.

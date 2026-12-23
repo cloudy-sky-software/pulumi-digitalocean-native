@@ -59,7 +59,7 @@ def get_registries_subscription(query_params: Optional[Union['GetRegistriesSubsc
 
     return AwaitableGetRegistriesSubscriptionResult(
         subscription=pulumi.get(__ret__, 'subscription'))
-def get_registries_subscription_output(query_params: pulumi.Input[Optional[Optional[Union['GetRegistriesSubscriptionQueryParams', 'GetRegistriesSubscriptionQueryParamsDict']]]] = None,
+def get_registries_subscription_output(query_params: pulumi.Input[Optional[Union['GetRegistriesSubscriptionQueryParams', 'GetRegistriesSubscriptionQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistriesSubscriptionResult]:
     """
     Use this data source to access information about an existing resource.

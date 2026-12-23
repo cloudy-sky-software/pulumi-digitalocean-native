@@ -145,7 +145,7 @@ def get_sandboxes_files_download(query_params: Optional[Union['GetSandboxesFiles
         sha256=pulumi.get(__ret__, 'sha256'),
         status=pulumi.get(__ret__, 'status'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
-def get_sandboxes_files_download_output(query_params: pulumi.Input[Optional[Optional[Union['GetSandboxesFilesDownloadQueryParams', 'GetSandboxesFilesDownloadQueryParamsDict']]]] = None,
+def get_sandboxes_files_download_output(query_params: pulumi.Input[Optional[Union['GetSandboxesFilesDownloadQueryParams', 'GetSandboxesFilesDownloadQueryParamsDict']]] = None,
                                         sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         transfer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesFilesDownloadResult]:

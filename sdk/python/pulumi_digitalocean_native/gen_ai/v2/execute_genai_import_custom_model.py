@@ -242,15 +242,15 @@ def execute_genai_import_custom_model(accept_hf_token_storage: Optional[_builtin
         source_type=pulumi.get(__ret__, 'source_type'),
         tags=pulumi.get(__ret__, 'tags'),
         validation_steps=pulumi.get(__ret__, 'validation_steps'))
-def execute_genai_import_custom_model_output(accept_hf_token_storage: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             accept_terms_and_conditions: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             preferred_gpu_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             query_params: pulumi.Input[Optional[Optional[Union['GenaiImportCustomModelQueryParams', 'GenaiImportCustomModelQueryParamsDict', 'outputs.GenaiImportCustomModelQueryParams']]]] = None,
-                                             source_ref: pulumi.Input[Optional[Optional[Union['CustomModelSourceRef', 'CustomModelSourceRefDict', 'outputs.CustomModelSourceRef']]]] = None,
-                                             source_type: pulumi.Input[Optional[Optional['SourceType']]] = None,
-                                             tags: pulumi.Input[Optional[Optional[Union['CustomModelTags', 'CustomModelTagsDict', 'outputs.CustomModelTags']]]] = None,
+def execute_genai_import_custom_model_output(accept_hf_token_storage: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             accept_terms_and_conditions: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             description: pulumi.Input[Optional[_builtins.str]] = None,
+                                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             preferred_gpu_region: pulumi.Input[Optional[_builtins.str]] = None,
+                                             query_params: pulumi.Input[Optional[Union['GenaiImportCustomModelQueryParams', 'GenaiImportCustomModelQueryParamsDict', 'outputs.GenaiImportCustomModelQueryParams']]] = None,
+                                             source_ref: pulumi.Input[Optional[Union['CustomModelSourceRef', 'CustomModelSourceRefDict', 'outputs.CustomModelSourceRef']]] = None,
+                                             source_type: pulumi.Input[Optional['SourceType']] = None,
+                                             tags: pulumi.Input[Optional[Union['CustomModelTags', 'CustomModelTagsDict', 'outputs.CustomModelTags']]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiImportCustomModelResult]:
     """
     Request to import a custom model (public)

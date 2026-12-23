@@ -91,7 +91,7 @@ def list_genai_anthropic_api_keys(query_params: Optional[Union['ListGenaiAnthrop
         api_key_infos=pulumi.get(__ret__, 'api_key_infos'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_anthropic_api_keys_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiAnthropicApiKeysQueryParams', 'ListGenaiAnthropicApiKeysQueryParamsDict']]]] = None,
+def list_genai_anthropic_api_keys_output(query_params: pulumi.Input[Optional[Union['ListGenaiAnthropicApiKeysQueryParams', 'ListGenaiAnthropicApiKeysQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiAnthropicApiKeysResult]:
     """
     Use this data source to access information about an existing resource.

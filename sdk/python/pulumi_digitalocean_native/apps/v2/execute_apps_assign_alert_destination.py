@@ -105,9 +105,9 @@ def execute_apps_assign_alert_destination(alert_id: Optional[_builtins.str] = No
         slack_webhooks=pulumi.get(__ret__, 'slack_webhooks'))
 def execute_apps_assign_alert_destination_output(alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 emails: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                 query_params: pulumi.Input[Optional[Optional[Union['AppsAssignAlertDestinationQueryParams', 'AppsAssignAlertDestinationQueryParamsDict', 'outputs.AppsAssignAlertDestinationQueryParams']]]] = None,
-                                                 slack_webhooks: pulumi.Input[Optional[Optional[Sequence[Union['AppAlertSlackWebhook', 'AppAlertSlackWebhookDict', 'outputs.AppAlertSlackWebhook']]]]] = None,
+                                                 emails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 query_params: pulumi.Input[Optional[Union['AppsAssignAlertDestinationQueryParams', 'AppsAssignAlertDestinationQueryParamsDict', 'outputs.AppsAssignAlertDestinationQueryParams']]] = None,
+                                                 slack_webhooks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AppAlertSlackWebhook', 'AppAlertSlackWebhookDict', 'outputs.AppAlertSlackWebhook']]]]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsAssignAlertDestinationResult]:
     """
     Use this data source to access information about an existing resource.

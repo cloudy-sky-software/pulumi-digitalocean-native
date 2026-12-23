@@ -67,7 +67,7 @@ def get_volume_action(action_id: Optional[_builtins.str] = None,
     return AwaitableGetVolumeActionResult(
         action=pulumi.get(__ret__, 'action'))
 def get_volume_action_output(action_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['GetVolumeActionQueryParams', 'GetVolumeActionQueryParamsDict']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['GetVolumeActionQueryParams', 'GetVolumeActionQueryParamsDict']]] = None,
                              volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeActionResult]:
     """

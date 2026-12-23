@@ -67,7 +67,7 @@ def get_dedicated_inference(dedicated_inference_id: Optional[_builtins.str] = No
     return AwaitableGetDedicatedInferenceResult(
         dedicated_inference=pulumi.get(__ret__, 'dedicated_inference'))
 def get_dedicated_inference_output(dedicated_inference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetDedicatedInferenceQueryParams', 'GetDedicatedInferenceQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetDedicatedInferenceQueryParams', 'GetDedicatedInferenceQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedInferenceResult]:
     """
     Use this data source to access information about an existing resource.

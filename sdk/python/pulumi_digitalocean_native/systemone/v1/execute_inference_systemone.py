@@ -131,8 +131,8 @@ def execute_inference_systemone(model: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         usage=pulumi.get(__ret__, 'usage'))
 def execute_inference_systemone_output(model: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['InferenceSystemoneQueryParams', 'InferenceSystemoneQueryParamsDict', 'outputs.InferenceSystemoneQueryParams']]]] = None,
-                                       questions: pulumi.Input[Optional[Mapping[str, Union['QuestionsProperties', 'QuestionsPropertiesDict', 'outputs.QuestionsProperties']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['InferenceSystemoneQueryParams', 'InferenceSystemoneQueryParamsDict', 'outputs.InferenceSystemoneQueryParams']]] = None,
+                                       questions: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['QuestionsProperties', 'QuestionsPropertiesDict', 'outputs.QuestionsProperties']]]]] = None,
                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteInferenceSystemoneResult]:
     """

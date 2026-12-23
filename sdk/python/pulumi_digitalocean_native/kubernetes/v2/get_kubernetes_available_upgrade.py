@@ -63,7 +63,7 @@ def get_kubernetes_available_upgrade(cluster_id: Optional[_builtins.str] = None,
     return AwaitableGetKubernetesAvailableUpgradeResult(
         available_upgrade_versions=pulumi.get(__ret__, 'available_upgrade_versions'))
 def get_kubernetes_available_upgrade_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['GetKubernetesAvailableUpgradeQueryParams', 'GetKubernetesAvailableUpgradeQueryParamsDict']]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['GetKubernetesAvailableUpgradeQueryParams', 'GetKubernetesAvailableUpgradeQueryParamsDict']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesAvailableUpgradeResult]:
     """
     Use this data source to access information about an existing resource.

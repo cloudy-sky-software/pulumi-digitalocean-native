@@ -26,7 +26,7 @@ class InferenceEmbeddingCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -34,25 +34,25 @@ class InferenceEmbeddingCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceEmbeddingCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -60,7 +60,7 @@ class InferenceEmbeddingQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['InferenceEmbeddingCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['InferenceEmbeddingCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -68,25 +68,25 @@ class InferenceEmbeddingQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceEmbeddingQueryParams:
     def __init__(__self__, *,
-                 create: Optional['InferenceEmbeddingCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['InferenceEmbeddingCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'InferenceEmbeddingCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['InferenceEmbeddingCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['InferenceEmbeddingCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['InferenceEmbeddingCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['InferenceEmbeddingCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['InferenceEmbeddingCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

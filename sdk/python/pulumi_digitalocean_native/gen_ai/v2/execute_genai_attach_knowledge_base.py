@@ -84,7 +84,7 @@ def execute_genai_attach_knowledge_base(agent_uuid: Optional[_builtins.str] = No
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_genai_attach_knowledge_base_output(agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                                knowledge_base_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                               query_params: pulumi.Input[Optional[Optional[Union['GenaiAttachKnowledgeBaseQueryParams', 'GenaiAttachKnowledgeBaseQueryParamsDict', 'outputs.GenaiAttachKnowledgeBaseQueryParams']]]] = None,
+                                               query_params: pulumi.Input[Optional[Union['GenaiAttachKnowledgeBaseQueryParams', 'GenaiAttachKnowledgeBaseQueryParamsDict', 'outputs.GenaiAttachKnowledgeBaseQueryParams']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiAttachKnowledgeBaseResult]:
     """
     Use this data source to access information about an existing resource.

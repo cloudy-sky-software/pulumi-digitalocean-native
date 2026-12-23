@@ -66,7 +66,7 @@ def get_harness_session_image_message(query_params: Optional[Union['GetHarnessSe
 
     return AwaitableGetHarnessSessionImageMessageResult(
         resource=pulumi.get(__ret__, 'resource'))
-def get_harness_session_image_message_output(query_params: pulumi.Input[Optional[Optional[Union['GetHarnessSessionImageMessageQueryParams', 'GetHarnessSessionImageMessageQueryParamsDict']]]] = None,
+def get_harness_session_image_message_output(query_params: pulumi.Input[Optional[Union['GetHarnessSessionImageMessageQueryParams', 'GetHarnessSessionImageMessageQueryParamsDict']]] = None,
                                              session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessSessionImageMessageResult]:
     """

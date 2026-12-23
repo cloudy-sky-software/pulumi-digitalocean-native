@@ -63,7 +63,7 @@ def get_domain(domain_name: Optional[_builtins.str] = None,
     return AwaitableGetDomainResult(
         domain=pulumi.get(__ret__, 'domain'))
 def get_domain_output(domain_name: pulumi.Input[Optional[_builtins.str]] = None,
-                      query_params: pulumi.Input[Optional[Optional[Union['GetDomainQueryParams', 'GetDomainQueryParamsDict']]]] = None,
+                      query_params: pulumi.Input[Optional[Union['GetDomainQueryParams', 'GetDomainQueryParamsDict']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainResult]:
     """
     Use this data source to access information about an existing resource.

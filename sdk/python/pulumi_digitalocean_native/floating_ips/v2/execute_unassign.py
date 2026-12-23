@@ -93,7 +93,7 @@ def execute_unassign(floating_ip: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
 def execute_unassign_output(floating_ip: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['UnassignQueryParams', 'UnassignQueryParamsDict', 'outputs.UnassignQueryParams']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['UnassignQueryParams', 'UnassignQueryParamsDict', 'outputs.UnassignQueryParams']]] = None,
                             type: pulumi.Input[Optional['FloatingIPsActionType']] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteUnassignResult]:
     """

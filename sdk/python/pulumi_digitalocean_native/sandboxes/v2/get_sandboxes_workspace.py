@@ -66,7 +66,7 @@ def get_sandboxes_workspace(query_params: Optional[Union['GetSandboxesWorkspaceQ
 
     return AwaitableGetSandboxesWorkspaceResult(
         workspace=pulumi.get(__ret__, 'workspace'))
-def get_sandboxes_workspace_output(query_params: pulumi.Input[Optional[Optional[Union['GetSandboxesWorkspaceQueryParams', 'GetSandboxesWorkspaceQueryParamsDict']]]] = None,
+def get_sandboxes_workspace_output(query_params: pulumi.Input[Optional[Union['GetSandboxesWorkspaceQueryParams', 'GetSandboxesWorkspaceQueryParamsDict']]] = None,
                                    workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesWorkspaceResult]:
     """

@@ -66,7 +66,7 @@ def get_vpc_subnet(query_params: Optional[Union['GetVpcSubnetQueryParams', 'GetV
 
     return AwaitableGetVpcSubnetResult(
         vpc_subnet=pulumi.get(__ret__, 'vpc_subnet'))
-def get_vpc_subnet_output(query_params: pulumi.Input[Optional[Optional[Union['GetVpcSubnetQueryParams', 'GetVpcSubnetQueryParamsDict']]]] = None,
+def get_vpc_subnet_output(query_params: pulumi.Input[Optional[Union['GetVpcSubnetQueryParams', 'GetVpcSubnetQueryParamsDict']]] = None,
                           subnet_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                           vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcSubnetResult]:

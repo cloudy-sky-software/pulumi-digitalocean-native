@@ -82,8 +82,8 @@ def execute_actor_limits_update(actor_id: Optional[_builtins.str] = None,
         overrides=pulumi.get(__ret__, 'overrides'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_actor_limits_update_output(actor_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       overrides: pulumi.Input[Optional[Sequence[Union['LimitOverride', 'LimitOverrideDict', 'outputs.LimitOverride']]]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['ActorLimitsUpdateQueryParams', 'ActorLimitsUpdateQueryParamsDict', 'outputs.ActorLimitsUpdateQueryParams']]]] = None,
+                                       overrides: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LimitOverride', 'LimitOverrideDict', 'outputs.LimitOverride']]]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['ActorLimitsUpdateQueryParams', 'ActorLimitsUpdateQueryParamsDict', 'outputs.ActorLimitsUpdateQueryParams']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteActorLimitsUpdateResult]:
     """
     Sets an actor's overrides.

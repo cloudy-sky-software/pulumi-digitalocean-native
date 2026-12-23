@@ -96,7 +96,7 @@ def list_toolbelts_providers(name: Optional[_builtins.str] = None,
         providers=pulumi.get(__ret__, 'providers'),
         toolbelt=pulumi.get(__ret__, 'toolbelt'))
 def list_toolbelts_providers_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['ListToolbeltsProvidersQueryParams', 'ListToolbeltsProvidersQueryParamsDict']]]] = None,
+                                    query_params: pulumi.Input[Optional[Union['ListToolbeltsProvidersQueryParams', 'ListToolbeltsProvidersQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolbeltsProvidersResult]:
     """
     Use this data source to access information about an existing resource.

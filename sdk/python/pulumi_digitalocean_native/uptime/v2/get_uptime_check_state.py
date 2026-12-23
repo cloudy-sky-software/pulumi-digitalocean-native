@@ -64,7 +64,7 @@ def get_uptime_check_state(check_id: Optional[_builtins.str] = None,
     return AwaitableGetUptimeCheckStateResult(
         state=pulumi.get(__ret__, 'state'))
 def get_uptime_check_state_output(check_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['GetUptimeCheckStateQueryParams', 'GetUptimeCheckStateQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['GetUptimeCheckStateQueryParams', 'GetUptimeCheckStateQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUptimeCheckStateResult]:
     """
     Use this data source to access information about an existing resource.

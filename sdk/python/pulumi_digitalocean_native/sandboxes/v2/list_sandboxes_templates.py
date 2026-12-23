@@ -73,7 +73,7 @@ def list_sandboxes_templates(query_params: Optional[Union['ListSandboxesTemplate
     return AwaitableListSandboxesTemplatesResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         templates=pulumi.get(__ret__, 'templates'))
-def list_sandboxes_templates_output(query_params: pulumi.Input[Optional[Optional[Union['ListSandboxesTemplatesQueryParams', 'ListSandboxesTemplatesQueryParamsDict']]]] = None,
+def list_sandboxes_templates_output(query_params: pulumi.Input[Optional[Union['ListSandboxesTemplatesQueryParams', 'ListSandboxesTemplatesQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSandboxesTemplatesResult]:
     """
     Use this data source to access information about an existing resource.

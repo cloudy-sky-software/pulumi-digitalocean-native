@@ -92,7 +92,7 @@ def get_databases_migration_statu(database_cluster_uuid: Optional[_builtins.str]
         id=pulumi.get(__ret__, 'id'),
         status=pulumi.get(__ret__, 'status'))
 def get_databases_migration_statu_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesMigrationStatuQueryParams', 'GetDatabasesMigrationStatuQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GetDatabasesMigrationStatuQueryParams', 'GetDatabasesMigrationStatuQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesMigrationStatuResult]:
     """
     Use this data source to access information about an existing resource.

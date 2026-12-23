@@ -59,7 +59,7 @@ def list_apps_regions(query_params: Optional[Union['ListAppsRegionsQueryParams',
 
     return AwaitableListAppsRegionsResult(
         regions=pulumi.get(__ret__, 'regions'))
-def list_apps_regions_output(query_params: pulumi.Input[Optional[Optional[Union['ListAppsRegionsQueryParams', 'ListAppsRegionsQueryParamsDict']]]] = None,
+def list_apps_regions_output(query_params: pulumi.Input[Optional[Union['ListAppsRegionsQueryParams', 'ListAppsRegionsQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppsRegionsResult]:
     """
     Use this data source to access information about an existing resource.

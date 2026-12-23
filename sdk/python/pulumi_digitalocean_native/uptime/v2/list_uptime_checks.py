@@ -80,7 +80,7 @@ def list_uptime_checks(query_params: Optional[Union['ListUptimeChecksQueryParams
         checks=pulumi.get(__ret__, 'checks'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_uptime_checks_output(query_params: pulumi.Input[Optional[Optional[Union['ListUptimeChecksQueryParams', 'ListUptimeChecksQueryParamsDict']]]] = None,
+def list_uptime_checks_output(query_params: pulumi.Input[Optional[Union['ListUptimeChecksQueryParams', 'ListUptimeChecksQueryParamsDict']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListUptimeChecksResult]:
     """
     Use this data source to access information about an existing resource.

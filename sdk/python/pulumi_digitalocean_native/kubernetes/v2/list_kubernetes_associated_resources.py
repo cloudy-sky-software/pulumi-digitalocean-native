@@ -95,7 +95,7 @@ def list_kubernetes_associated_resources(cluster_id: Optional[_builtins.str] = N
         volume_snapshots=pulumi.get(__ret__, 'volume_snapshots'),
         volumes=pulumi.get(__ret__, 'volumes'))
 def list_kubernetes_associated_resources_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['ListKubernetesAssociatedResourcesQueryParams', 'ListKubernetesAssociatedResourcesQueryParamsDict']]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['ListKubernetesAssociatedResourcesQueryParams', 'ListKubernetesAssociatedResourcesQueryParamsDict']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListKubernetesAssociatedResourcesResult]:
     """
     Use this data source to access information about an existing resource.

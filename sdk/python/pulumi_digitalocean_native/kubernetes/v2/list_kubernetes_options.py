@@ -59,7 +59,7 @@ def list_kubernetes_options(query_params: Optional[Union['ListKubernetesOptionsQ
 
     return AwaitableListKubernetesOptionsResult(
         options=pulumi.get(__ret__, 'options'))
-def list_kubernetes_options_output(query_params: pulumi.Input[Optional[Optional[Union['ListKubernetesOptionsQueryParams', 'ListKubernetesOptionsQueryParamsDict']]]] = None,
+def list_kubernetes_options_output(query_params: pulumi.Input[Optional[Union['ListKubernetesOptionsQueryParams', 'ListKubernetesOptionsQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListKubernetesOptionsResult]:
     """
     Use this data source to access information about an existing resource.

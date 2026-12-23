@@ -78,8 +78,8 @@ def execute_security_scan_rule(query_params: Optional[Union['SecurityScanRuleQue
     return AwaitableExecuteSecurityScanRuleResult(
         query_params=pulumi.get(__ret__, 'query_params'),
         resource=pulumi.get(__ret__, 'resource'))
-def execute_security_scan_rule_output(query_params: pulumi.Input[Optional[Optional[Union['SecurityScanRuleQueryParams', 'SecurityScanRuleQueryParamsDict', 'outputs.SecurityScanRuleQueryParams']]]] = None,
-                                      resource: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_security_scan_rule_output(query_params: pulumi.Input[Optional[Union['SecurityScanRuleQueryParams', 'SecurityScanRuleQueryParamsDict', 'outputs.SecurityScanRuleQueryParams']]] = None,
+                                      resource: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSecurityScanRuleResult]:
     """
     Use this data source to access information about an existing resource.

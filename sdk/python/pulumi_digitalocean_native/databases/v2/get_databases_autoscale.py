@@ -66,7 +66,7 @@ def get_databases_autoscale(database_cluster_uuid: Optional[_builtins.str] = Non
     return AwaitableGetDatabasesAutoscaleResult(
         storage=pulumi.get(__ret__, 'storage'))
 def get_databases_autoscale_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesAutoscaleQueryParams', 'GetDatabasesAutoscaleQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetDatabasesAutoscaleQueryParams', 'GetDatabasesAutoscaleQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesAutoscaleResult]:
     """
     Use this data source to access information about an existing resource.

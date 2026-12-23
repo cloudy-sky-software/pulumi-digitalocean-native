@@ -111,8 +111,8 @@ def execute_connections_run_authorization_start(id: Optional[_builtins.str] = No
         query_params=pulumi.get(__ret__, 'query_params'),
         trigger_onepick=pulumi.get(__ret__, 'trigger_onepick'))
 def execute_connections_run_authorization_start_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       query_params: pulumi.Input[Optional[Optional[Union['ConnectionsRunAuthorizationStartQueryParams', 'ConnectionsRunAuthorizationStartQueryParamsDict', 'outputs.ConnectionsRunAuthorizationStartQueryParams']]]] = None,
-                                                       trigger_onepick: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                                       query_params: pulumi.Input[Optional[Union['ConnectionsRunAuthorizationStartQueryParams', 'ConnectionsRunAuthorizationStartQueryParamsDict', 'outputs.ConnectionsRunAuthorizationStartQueryParams']]] = None,
+                                                       trigger_onepick: pulumi.Input[Optional[_builtins.bool]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteConnectionsRunAuthorizationStartResult]:
     """
     Use this data source to access information about an existing resource.

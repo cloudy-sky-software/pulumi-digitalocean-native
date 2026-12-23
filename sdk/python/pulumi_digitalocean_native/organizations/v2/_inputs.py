@@ -30,7 +30,7 @@ class ListOrganizationsTeamsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -38,25 +38,25 @@ class ListOrganizationsTeamsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListOrganizationsTeamsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -64,7 +64,7 @@ class OrganizationsTeamCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -72,25 +72,25 @@ class OrganizationsTeamCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OrganizationsTeamCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -98,7 +98,7 @@ class OrganizationsTeamQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['OrganizationsTeamCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['OrganizationsTeamCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -106,25 +106,25 @@ class OrganizationsTeamQueryParamsDict(TypedDict):
 @pulumi.input_type
 class OrganizationsTeamQueryParams:
     def __init__(__self__, *,
-                 create: Optional['OrganizationsTeamCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['OrganizationsTeamCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'OrganizationsTeamCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['OrganizationsTeamCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['OrganizationsTeamCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['OrganizationsTeamCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['OrganizationsTeamCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['OrganizationsTeamCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -132,11 +132,11 @@ class TeamInvitationDict(TypedDict):
     """
     An invitation to join a newly created team.
     """
-    email: _builtins.str
+    email: pulumi.Input[_builtins.str]
     """
     The email address of the user to invite.
     """
-    role: 'TeamInvitationRole'
+    role: pulumi.Input['TeamInvitationRole']
     """
     The role to assign to the invited user. The `owner` role cannot be assigned via invitation.
     """
@@ -144,39 +144,39 @@ class TeamInvitationDict(TypedDict):
 @pulumi.input_type
 class TeamInvitation:
     def __init__(__self__, *,
-                 email: _builtins.str,
-                 role: 'TeamInvitationRole'):
+                 email: pulumi.Input[_builtins.str],
+                 role: pulumi.Input['TeamInvitationRole']):
         """
         An invitation to join a newly created team.
 
-        :param _builtins.str email: The email address of the user to invite.
-        :param 'TeamInvitationRole' role: The role to assign to the invited user. The `owner` role cannot be assigned via invitation.
+        :param pulumi.Input[_builtins.str] email: The email address of the user to invite.
+        :param pulumi.Input['TeamInvitationRole'] role: The role to assign to the invited user. The `owner` role cannot be assigned via invitation.
         """
         pulumi.set(__self__, "email", email)
         pulumi.set(__self__, "role", role)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> _builtins.str:
+    def email(self) -> pulumi.Input[_builtins.str]:
         """
         The email address of the user to invite.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: _builtins.str):
+    def email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> 'TeamInvitationRole':
+    def role(self) -> pulumi.Input['TeamInvitationRole']:
         """
         The role to assign to the invited user. The `owner` role cannot be assigned via invitation.
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: 'TeamInvitationRole'):
+    def role(self, value: pulumi.Input['TeamInvitationRole']):
         pulumi.set(self, "role", value)
 
 

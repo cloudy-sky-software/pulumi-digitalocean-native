@@ -72,7 +72,7 @@ def list_signals_session_dialogues(query_params: Optional[Union['ListSignalsSess
     return AwaitableListSignalsSessionDialoguesResult(
         edges=pulumi.get(__ret__, 'edges'),
         page_info=pulumi.get(__ret__, 'page_info'))
-def list_signals_session_dialogues_output(query_params: pulumi.Input[Optional[Optional[Union['ListSignalsSessionDialoguesQueryParams', 'ListSignalsSessionDialoguesQueryParamsDict']]]] = None,
+def list_signals_session_dialogues_output(query_params: pulumi.Input[Optional[Union['ListSignalsSessionDialoguesQueryParams', 'ListSignalsSessionDialoguesQueryParamsDict']]] = None,
                                           session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSignalsSessionDialoguesResult]:
     """

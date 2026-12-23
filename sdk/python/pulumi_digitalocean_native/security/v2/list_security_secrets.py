@@ -92,7 +92,7 @@ def list_security_secrets(query_params: Optional[Union['ListSecuritySecretsQuery
         meta=pulumi.get(__ret__, 'meta'),
         secrets=pulumi.get(__ret__, 'secrets'),
         unavailable_regions=pulumi.get(__ret__, 'unavailable_regions'))
-def list_security_secrets_output(query_params: pulumi.Input[Optional[Optional[Union['ListSecuritySecretsQueryParams', 'ListSecuritySecretsQueryParamsDict']]]] = None,
+def list_security_secrets_output(query_params: pulumi.Input[Optional[Union['ListSecuritySecretsQueryParams', 'ListSecuritySecretsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSecuritySecretsResult]:
     """
     Use this data source to access information about an existing resource.

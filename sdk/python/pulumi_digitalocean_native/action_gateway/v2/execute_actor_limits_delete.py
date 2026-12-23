@@ -83,8 +83,8 @@ def execute_actor_limits_delete(actor_id: Optional[_builtins.str] = None,
         categories=pulumi.get(__ret__, 'categories'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_actor_limits_delete_output(actor_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       categories: pulumi.Input[Optional[Sequence['CategoriesItem']]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['ActorLimitsDeleteQueryParams', 'ActorLimitsDeleteQueryParamsDict', 'outputs.ActorLimitsDeleteQueryParams']]]] = None,
+                                       categories: pulumi.Input[Optional[Sequence[pulumi.Input['CategoriesItem']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['ActorLimitsDeleteQueryParams', 'ActorLimitsDeleteQueryParamsDict', 'outputs.ActorLimitsDeleteQueryParams']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteActorLimitsDeleteResult]:
     """
     Removes an actor's overrides.

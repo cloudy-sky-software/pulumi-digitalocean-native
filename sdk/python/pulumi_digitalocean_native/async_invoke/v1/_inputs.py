@@ -28,7 +28,7 @@ class InferenceAsyncInvokeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -36,25 +36,25 @@ class InferenceAsyncInvokeCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceAsyncInvokeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -62,7 +62,7 @@ class InferenceAsyncInvokeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['InferenceAsyncInvokeCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['InferenceAsyncInvokeCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -70,34 +70,34 @@ class InferenceAsyncInvokeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceAsyncInvokeQueryParams:
     def __init__(__self__, *,
-                 create: Optional['InferenceAsyncInvokeCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['InferenceAsyncInvokeCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'InferenceAsyncInvokeCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['InferenceAsyncInvokeCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['InferenceAsyncInvokeCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['InferenceAsyncInvokeCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['InferenceAsyncInvokeCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['InferenceAsyncInvokeCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
 class TagsItemPropertiesDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The tag key.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The tag value.
     """
@@ -105,37 +105,37 @@ class TagsItemPropertiesDict(TypedDict):
 @pulumi.input_type
 class TagsItemProperties:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: The tag key.
-        :param _builtins.str value: The tag value.
+        :param pulumi.Input[_builtins.str] key: The tag key.
+        :param pulumi.Input[_builtins.str] value: The tag value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The tag value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 

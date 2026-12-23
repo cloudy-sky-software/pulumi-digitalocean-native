@@ -323,11 +323,11 @@ class GetHarnessCheckpointImageMessageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    type: NotRequired['GetHarnessCheckpointImageMessageQueryParamsType']
+    type: NotRequired[pulumi.Input[Optional['GetHarnessCheckpointImageMessageQueryParamsType']]]
     """
     Notice type. Omit it to return every type. The only documented value is `vulnerability`.
     """
@@ -335,13 +335,13 @@ class GetHarnessCheckpointImageMessageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessCheckpointImageMessageQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 type: Optional['GetHarnessCheckpointImageMessageQueryParamsType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 type: pulumi.Input[Optional['GetHarnessCheckpointImageMessageQueryParamsType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'GetHarnessCheckpointImageMessageQueryParamsType' type: Notice type. Omit it to return every type. The only documented value is `vulnerability`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetHarnessCheckpointImageMessageQueryParamsType'] type: Notice type. Omit it to return every type. The only documented value is `vulnerability`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -350,26 +350,26 @@ class GetHarnessCheckpointImageMessageQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['GetHarnessCheckpointImageMessageQueryParamsType']:
+    def type(self) -> pulumi.Input[Optional['GetHarnessCheckpointImageMessageQueryParamsType']]:
         """
         Notice type. Omit it to return every type. The only documented value is `vulnerability`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['GetHarnessCheckpointImageMessageQueryParamsType']):
+    def type(self, value: pulumi.Input[Optional['GetHarnessCheckpointImageMessageQueryParamsType']]):
         pulumi.set(self, "type", value)
 
 
@@ -377,7 +377,7 @@ class GetHarnessConfigQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -385,25 +385,25 @@ class GetHarnessConfigQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessConfigQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -411,11 +411,11 @@ class GetHarnessProviderConnectQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    poll_url: _builtins.str
+    poll_url: pulumi.Input[_builtins.str]
     """
     The `poll_url` returned by the start call.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -423,13 +423,13 @@ class GetHarnessProviderConnectQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessProviderConnectQueryParams:
     def __init__(__self__, *,
-                 poll_url: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 poll_url: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str poll_url: The `poll_url` returned by the start call.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] poll_url: The `poll_url` returned by the start call.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "poll_url", poll_url)
         if additional_params is not None:
@@ -437,26 +437,26 @@ class GetHarnessProviderConnectQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="pollUrl")
-    def poll_url(self) -> _builtins.str:
+    def poll_url(self) -> pulumi.Input[_builtins.str]:
         """
         The `poll_url` returned by the start call.
         """
         return pulumi.get(self, "poll_url")
 
     @poll_url.setter
-    def poll_url(self, value: _builtins.str):
+    def poll_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "poll_url", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -464,7 +464,7 @@ class GetHarnessProviderConnectionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -472,25 +472,25 @@ class GetHarnessProviderConnectionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessProviderConnectionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -498,7 +498,7 @@ class GetHarnessSessionCheckpointQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -506,25 +506,25 @@ class GetHarnessSessionCheckpointQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessSessionCheckpointQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -648,11 +648,11 @@ class GetHarnessSessionImageMessageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    type: NotRequired['GetHarnessSessionImageMessageQueryParamsType']
+    type: NotRequired[pulumi.Input[Optional['GetHarnessSessionImageMessageQueryParamsType']]]
     """
     Notice type. Omit it to return every type. The only documented value is `vulnerability`.
     """
@@ -660,13 +660,13 @@ class GetHarnessSessionImageMessageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessSessionImageMessageQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 type: Optional['GetHarnessSessionImageMessageQueryParamsType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 type: pulumi.Input[Optional['GetHarnessSessionImageMessageQueryParamsType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'GetHarnessSessionImageMessageQueryParamsType' type: Notice type. Omit it to return every type. The only documented value is `vulnerability`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['GetHarnessSessionImageMessageQueryParamsType'] type: Notice type. Omit it to return every type. The only documented value is `vulnerability`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -675,26 +675,26 @@ class GetHarnessSessionImageMessageQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['GetHarnessSessionImageMessageQueryParamsType']:
+    def type(self) -> pulumi.Input[Optional['GetHarnessSessionImageMessageQueryParamsType']]:
         """
         Notice type. Omit it to return every type. The only documented value is `vulnerability`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['GetHarnessSessionImageMessageQueryParamsType']):
+    def type(self, value: pulumi.Input[Optional['GetHarnessSessionImageMessageQueryParamsType']]):
         pulumi.set(self, "type", value)
 
 
@@ -702,7 +702,7 @@ class GetHarnessSessionIngresQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -710,25 +710,25 @@ class GetHarnessSessionIngresQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessSessionIngresQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -770,7 +770,7 @@ class GetHarnessSessionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -778,25 +778,25 @@ class GetHarnessSessionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessSessionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -804,7 +804,7 @@ class GetHarnessSessionUpgradeQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -812,25 +812,25 @@ class GetHarnessSessionUpgradeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessSessionUpgradeQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -911,7 +911,7 @@ class GetHarnessSessionWorkspaceTransferQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -919,25 +919,25 @@ class GetHarnessSessionWorkspaceTransferQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessSessionWorkspaceTransferQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -945,7 +945,7 @@ class GetHarnessTemplateBuildQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -953,25 +953,25 @@ class GetHarnessTemplateBuildQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessTemplateBuildQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -979,7 +979,7 @@ class GetHarnessTemplateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -987,25 +987,25 @@ class GetHarnessTemplateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessTemplateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1013,7 +1013,7 @@ class GetHarnessTriggerBySessionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1021,25 +1021,25 @@ class GetHarnessTriggerBySessionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessTriggerBySessionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1047,7 +1047,7 @@ class GetHarnessTriggerExecutionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1055,25 +1055,25 @@ class GetHarnessTriggerExecutionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessTriggerExecutionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1081,7 +1081,7 @@ class GetHarnessTriggerQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1089,25 +1089,25 @@ class GetHarnessTriggerQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessTriggerQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1115,7 +1115,7 @@ class GetHarnessWorkspaceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1123,25 +1123,25 @@ class GetHarnessWorkspaceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetHarnessWorkspaceQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1149,7 +1149,7 @@ class HarnessCancelSessionTurnCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1157,25 +1157,25 @@ class HarnessCancelSessionTurnCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCancelSessionTurnCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1183,7 +1183,7 @@ class HarnessCancelSessionTurnQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessCancelSessionTurnCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessCancelSessionTurnCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1191,25 +1191,25 @@ class HarnessCancelSessionTurnQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCancelSessionTurnQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessCancelSessionTurnCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessCancelSessionTurnCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessCancelSessionTurnCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessCancelSessionTurnCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessCancelSessionTurnCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessCancelSessionTurnCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessCancelSessionTurnCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessCancelSessionTurnCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1217,7 +1217,7 @@ class HarnessCancelSessionWorkspaceTransferCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1225,25 +1225,25 @@ class HarnessCancelSessionWorkspaceTransferCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCancelSessionWorkspaceTransferCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1251,7 +1251,7 @@ class HarnessCancelSessionWorkspaceTransferQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessCancelSessionWorkspaceTransferCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1259,25 +1259,25 @@ class HarnessCancelSessionWorkspaceTransferQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCancelSessionWorkspaceTransferQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessCancelSessionWorkspaceTransferCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessCancelSessionWorkspaceTransferCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessCancelSessionWorkspaceTransferCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1285,11 +1285,11 @@ class HarnessCancelTriggerExecutionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    force: NotRequired[_builtins.bool]
+    force: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Cancel even if the execution has not started a run yet (the worker's own dispatch may still be in flight). Without this, that case returns 409; reclaim clears it automatically within 15m regardless.
     """
@@ -1297,13 +1297,13 @@ class HarnessCancelTriggerExecutionCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCancelTriggerExecutionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 force: Optional[_builtins.bool] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 force: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool force: Cancel even if the execution has not started a run yet (the worker's own dispatch may still be in flight). Without this, that case returns 409; reclaim clears it automatically within 15m regardless.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] force: Cancel even if the execution has not started a run yet (the worker's own dispatch may still be in flight). Without this, that case returns 409; reclaim clears it automatically within 15m regardless.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -1312,26 +1312,26 @@ class HarnessCancelTriggerExecutionCreateQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def force(self) -> Optional[_builtins.bool]:
+    def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Cancel even if the execution has not started a run yet (the worker's own dispatch may still be in flight). Without this, that case returns 409; reclaim clears it automatically within 15m regardless.
         """
         return pulumi.get(self, "force")
 
     @force.setter
-    def force(self, value: Optional[_builtins.bool]):
+    def force(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "force", value)
 
 
@@ -1339,7 +1339,7 @@ class HarnessCancelTriggerExecutionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessCancelTriggerExecutionCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessCancelTriggerExecutionCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1347,25 +1347,25 @@ class HarnessCancelTriggerExecutionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCancelTriggerExecutionQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessCancelTriggerExecutionCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessCancelTriggerExecutionCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessCancelTriggerExecutionCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessCancelTriggerExecutionCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessCancelTriggerExecutionCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessCancelTriggerExecutionCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessCancelTriggerExecutionCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessCancelTriggerExecutionCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1373,7 +1373,7 @@ class HarnessCommitSessionWorkspaceTransferCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1381,25 +1381,25 @@ class HarnessCommitSessionWorkspaceTransferCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCommitSessionWorkspaceTransferCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1407,7 +1407,7 @@ class HarnessCommitSessionWorkspaceTransferQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessCommitSessionWorkspaceTransferCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1415,25 +1415,25 @@ class HarnessCommitSessionWorkspaceTransferQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessCommitSessionWorkspaceTransferQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessCommitSessionWorkspaceTransferCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessCommitSessionWorkspaceTransferCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessCommitSessionWorkspaceTransferCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1441,7 +1441,7 @@ class HarnessConfigCloneCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1449,25 +1449,25 @@ class HarnessConfigCloneCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessConfigCloneCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1475,7 +1475,7 @@ class HarnessConfigCloneQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessConfigCloneCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessConfigCloneCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1483,25 +1483,25 @@ class HarnessConfigCloneQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessConfigCloneQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessConfigCloneCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessConfigCloneCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessConfigCloneCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessConfigCloneCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessConfigCloneCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessConfigCloneCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessConfigCloneCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessConfigCloneCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2001,7 +2001,7 @@ class HarnessProviderConnectionReconnectCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2009,25 +2009,25 @@ class HarnessProviderConnectionReconnectCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessProviderConnectionReconnectCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2035,7 +2035,7 @@ class HarnessProviderConnectionReconnectQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessProviderConnectionReconnectCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessProviderConnectionReconnectCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2043,25 +2043,25 @@ class HarnessProviderConnectionReconnectQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessProviderConnectionReconnectQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessProviderConnectionReconnectCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessProviderConnectionReconnectCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessProviderConnectionReconnectCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessProviderConnectionReconnectCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessProviderConnectionReconnectCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessProviderConnectionReconnectCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessProviderConnectionReconnectCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessProviderConnectionReconnectCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2069,7 +2069,7 @@ class HarnessRevertSessionCheckpointCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2077,25 +2077,25 @@ class HarnessRevertSessionCheckpointCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessRevertSessionCheckpointCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2103,7 +2103,7 @@ class HarnessRevertSessionCheckpointQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessRevertSessionCheckpointCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessRevertSessionCheckpointCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2111,25 +2111,25 @@ class HarnessRevertSessionCheckpointQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessRevertSessionCheckpointQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessRevertSessionCheckpointCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessRevertSessionCheckpointCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessRevertSessionCheckpointCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessRevertSessionCheckpointCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessRevertSessionCheckpointCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessRevertSessionCheckpointCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessRevertSessionCheckpointCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessRevertSessionCheckpointCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2421,7 +2421,7 @@ class HarnessSessionForkCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2429,25 +2429,25 @@ class HarnessSessionForkCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionForkCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2455,7 +2455,7 @@ class HarnessSessionForkQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionForkCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionForkCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2463,25 +2463,25 @@ class HarnessSessionForkQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionForkQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionForkCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionForkCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionForkCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionForkCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionForkCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionForkCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionForkCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionForkCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2489,7 +2489,7 @@ class HarnessSessionHitlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2497,25 +2497,25 @@ class HarnessSessionHitlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionHitlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2523,7 +2523,7 @@ class HarnessSessionHitlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionHitlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionHitlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2531,25 +2531,25 @@ class HarnessSessionHitlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionHitlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionHitlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionHitlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionHitlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionHitlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionHitlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionHitlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionHitlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionHitlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2557,7 +2557,7 @@ class HarnessSessionInCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2565,25 +2565,25 @@ class HarnessSessionInCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionInCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2591,7 +2591,7 @@ class HarnessSessionInQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionInCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionInCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2599,25 +2599,25 @@ class HarnessSessionInQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionInQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionInCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionInCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionInCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionInCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionInCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionInCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionInCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionInCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2625,7 +2625,7 @@ class HarnessSessionPauseCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2633,25 +2633,25 @@ class HarnessSessionPauseCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionPauseCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2659,7 +2659,7 @@ class HarnessSessionPauseQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionPauseCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionPauseCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2667,25 +2667,25 @@ class HarnessSessionPauseQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionPauseQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionPauseCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionPauseCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionPauseCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionPauseCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionPauseCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionPauseCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionPauseCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionPauseCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2821,7 +2821,7 @@ class HarnessSessionResumeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2829,25 +2829,25 @@ class HarnessSessionResumeCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionResumeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2855,7 +2855,7 @@ class HarnessSessionResumeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionResumeCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionResumeCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2863,25 +2863,25 @@ class HarnessSessionResumeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionResumeQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionResumeCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionResumeCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionResumeCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionResumeCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionResumeCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionResumeCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionResumeCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionResumeCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2889,7 +2889,7 @@ class HarnessSessionSandboxExecCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2897,25 +2897,25 @@ class HarnessSessionSandboxExecCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionSandboxExecCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2923,7 +2923,7 @@ class HarnessSessionSandboxExecQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionSandboxExecCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionSandboxExecCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2931,25 +2931,25 @@ class HarnessSessionSandboxExecQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionSandboxExecQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionSandboxExecCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionSandboxExecCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionSandboxExecCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionSandboxExecCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionSandboxExecCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionSandboxExecCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionSandboxExecCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionSandboxExecCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -2957,7 +2957,7 @@ class HarnessSessionSandboxExecStdinCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -2965,25 +2965,25 @@ class HarnessSessionSandboxExecStdinCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionSandboxExecStdinCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -2991,7 +2991,7 @@ class HarnessSessionSandboxExecStdinQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionSandboxExecStdinCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionSandboxExecStdinCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -2999,25 +2999,25 @@ class HarnessSessionSandboxExecStdinQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionSandboxExecStdinQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionSandboxExecStdinCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionSandboxExecStdinCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionSandboxExecStdinCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionSandboxExecStdinCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionSandboxExecStdinCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionSandboxExecStdinCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionSandboxExecStdinCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionSandboxExecStdinCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3181,7 +3181,7 @@ class HarnessSessionWorkspacePartUploadUrlCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -3189,25 +3189,25 @@ class HarnessSessionWorkspacePartUploadUrlCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionWorkspacePartUploadUrlCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -3215,7 +3215,7 @@ class HarnessSessionWorkspacePartUploadUrlQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessSessionWorkspacePartUploadUrlCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3223,25 +3223,25 @@ class HarnessSessionWorkspacePartUploadUrlQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessSessionWorkspacePartUploadUrlQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessSessionWorkspacePartUploadUrlCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessSessionWorkspacePartUploadUrlCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessSessionWorkspacePartUploadUrlCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -3797,11 +3797,11 @@ class HarnessTriggerRotateSecretCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    grace_period_seconds: NotRequired[_builtins.int]
+    grace_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     How long the outgoing secret keeps verifying deliveries. Omit for the default (5 minutes). 0 retires the old secret immediately (compromised-secret path). Positive values set a custom window up to the server max (default 1 hour); above the max is 400. Send at most once with an explicit non-negative integer - bare keys, empty values, non-integers, negatives, and duplicates are 400.
     """
@@ -3809,13 +3809,13 @@ class HarnessTriggerRotateSecretCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessTriggerRotateSecretCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 grace_period_seconds: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 grace_period_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int grace_period_seconds: How long the outgoing secret keeps verifying deliveries. Omit for the default (5 minutes). 0 retires the old secret immediately (compromised-secret path). Positive values set a custom window up to the server max (default 1 hour); above the max is 400. Send at most once with an explicit non-negative integer - bare keys, empty values, non-integers, negatives, and duplicates are 400.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] grace_period_seconds: How long the outgoing secret keeps verifying deliveries. Omit for the default (5 minutes). 0 retires the old secret immediately (compromised-secret path). Positive values set a custom window up to the server max (default 1 hour); above the max is 400. Send at most once with an explicit non-negative integer - bare keys, empty values, non-integers, negatives, and duplicates are 400.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -3824,26 +3824,26 @@ class HarnessTriggerRotateSecretCreateQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="gracePeriodSeconds")
-    def grace_period_seconds(self) -> Optional[_builtins.int]:
+    def grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How long the outgoing secret keeps verifying deliveries. Omit for the default (5 minutes). 0 retires the old secret immediately (compromised-secret path). Positive values set a custom window up to the server max (default 1 hour); above the max is 400. Send at most once with an explicit non-negative integer - bare keys, empty values, non-integers, negatives, and duplicates are 400.
         """
         return pulumi.get(self, "grace_period_seconds")
 
     @grace_period_seconds.setter
-    def grace_period_seconds(self, value: Optional[_builtins.int]):
+    def grace_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "grace_period_seconds", value)
 
 
@@ -3851,7 +3851,7 @@ class HarnessTriggerRotateSecretQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['HarnessTriggerRotateSecretCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['HarnessTriggerRotateSecretCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -3859,25 +3859,25 @@ class HarnessTriggerRotateSecretQueryParamsDict(TypedDict):
 @pulumi.input_type
 class HarnessTriggerRotateSecretQueryParams:
     def __init__(__self__, *,
-                 create: Optional['HarnessTriggerRotateSecretCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['HarnessTriggerRotateSecretCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'HarnessTriggerRotateSecretCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['HarnessTriggerRotateSecretCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['HarnessTriggerRotateSecretCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['HarnessTriggerRotateSecretCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['HarnessTriggerRotateSecretCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['HarnessTriggerRotateSecretCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -4164,19 +4164,19 @@ class ListHarnessConfigSessionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
     """
-    status: NotRequired['ListHarnessConfigSessionsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListHarnessConfigSessionsQueryParamsStatus']]]
     """
     Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status.
     """
@@ -4184,17 +4184,17 @@ class ListHarnessConfigSessionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessConfigSessionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 status: Optional['ListHarnessConfigSessionsQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional['ListHarnessConfigSessionsQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200.
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
-        :param 'ListHarnessConfigSessionsQueryParamsStatus' status: Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200.
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input['ListHarnessConfigSessionsQueryParamsStatus'] status: Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4209,50 +4209,50 @@ class ListHarnessConfigSessionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListHarnessConfigSessionsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListHarnessConfigSessionsQueryParamsStatus']]:
         """
         Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListHarnessConfigSessionsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListHarnessConfigSessionsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -4260,19 +4260,19 @@ class ListHarnessConfigsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted. Values above 200 are rejected.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional case-insensitive substring filter on config name (contains). Empty or omitted returns the unfiltered page. At most 64 characters.
     """
@@ -4280,17 +4280,17 @@ class ListHarnessConfigsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessConfigsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted. Values above 200 are rejected.
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page.
-        :param _builtins.str search: Optional case-insensitive substring filter on config name (contains). Empty or omitted returns the unfiltered page. At most 64 characters.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted. Values above 200 are rejected.
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page.
+        :param pulumi.Input[_builtins.str] search: Optional case-insensitive substring filter on config name (contains). Empty or omitted returns the unfiltered page. At most 64 characters.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4305,50 +4305,50 @@ class ListHarnessConfigsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted. Values above 200 are rejected.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional case-insensitive substring filter on config name (contains). Empty or omitted returns the unfiltered page. At most 64 characters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
 
@@ -4356,27 +4356,27 @@ class ListHarnessImageMessagesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    checkpoint_name: NotRequired[_builtins.str]
+    checkpoint_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact checkpoint name. Returns one resource for that checkpoint. Cannot be combined with `session_name`.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size when listing. Defaults to 50 when omitted or not positive; values above 200 are clamped to 200. A non-integer is rejected. Ignored when `session_name` or `checkpoint_name` is set.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque cursor from the previous page. Empty starts at the beginning. A value that did not come from a previous page is rejected. Ignored when `session_name` or `checkpoint_name` is set.
     """
-    session_name: NotRequired[_builtins.str]
+    session_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact session name. Returns one resource for that session. Cannot be combined with `checkpoint_name`.
     """
-    type: NotRequired['ListHarnessImageMessagesQueryParamsType']
+    type: NotRequired[pulumi.Input[Optional['ListHarnessImageMessagesQueryParamsType']]]
     """
     Notice type. Omit it to return every type. The only documented value is `vulnerability`.
     """
@@ -4384,21 +4384,21 @@ class ListHarnessImageMessagesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessImageMessagesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 checkpoint_name: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 session_name: Optional[_builtins.str] = None,
-                 type: Optional['ListHarnessImageMessagesQueryParamsType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 checkpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 session_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional['ListHarnessImageMessagesQueryParamsType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str checkpoint_name: Exact checkpoint name. Returns one resource for that checkpoint. Cannot be combined with `session_name`.
-        :param _builtins.int page_size: Page size when listing. Defaults to 50 when omitted or not positive; values above 200 are clamped to 200. A non-integer is rejected. Ignored when `session_name` or `checkpoint_name` is set.
-        :param _builtins.str page_token: Opaque cursor from the previous page. Empty starts at the beginning. A value that did not come from a previous page is rejected. Ignored when `session_name` or `checkpoint_name` is set.
-        :param _builtins.str session_name: Exact session name. Returns one resource for that session. Cannot be combined with `checkpoint_name`.
-        :param 'ListHarnessImageMessagesQueryParamsType' type: Notice type. Omit it to return every type. The only documented value is `vulnerability`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] checkpoint_name: Exact checkpoint name. Returns one resource for that checkpoint. Cannot be combined with `session_name`.
+        :param pulumi.Input[_builtins.int] page_size: Page size when listing. Defaults to 50 when omitted or not positive; values above 200 are clamped to 200. A non-integer is rejected. Ignored when `session_name` or `checkpoint_name` is set.
+        :param pulumi.Input[_builtins.str] page_token: Opaque cursor from the previous page. Empty starts at the beginning. A value that did not come from a previous page is rejected. Ignored when `session_name` or `checkpoint_name` is set.
+        :param pulumi.Input[_builtins.str] session_name: Exact session name. Returns one resource for that session. Cannot be combined with `checkpoint_name`.
+        :param pulumi.Input['ListHarnessImageMessagesQueryParamsType'] type: Notice type. Omit it to return every type. The only documented value is `vulnerability`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4417,74 +4417,74 @@ class ListHarnessImageMessagesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="checkpointName")
-    def checkpoint_name(self) -> Optional[_builtins.str]:
+    def checkpoint_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact checkpoint name. Returns one resource for that checkpoint. Cannot be combined with `session_name`.
         """
         return pulumi.get(self, "checkpoint_name")
 
     @checkpoint_name.setter
-    def checkpoint_name(self, value: Optional[_builtins.str]):
+    def checkpoint_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "checkpoint_name", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size when listing. Defaults to 50 when omitted or not positive; values above 200 are clamped to 200. A non-integer is rejected. Ignored when `session_name` or `checkpoint_name` is set.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque cursor from the previous page. Empty starts at the beginning. A value that did not come from a previous page is rejected. Ignored when `session_name` or `checkpoint_name` is set.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter(name="sessionName")
-    def session_name(self) -> Optional[_builtins.str]:
+    def session_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact session name. Returns one resource for that session. Cannot be combined with `checkpoint_name`.
         """
         return pulumi.get(self, "session_name")
 
     @session_name.setter
-    def session_name(self, value: Optional[_builtins.str]):
+    def session_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "session_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['ListHarnessImageMessagesQueryParamsType']:
+    def type(self) -> pulumi.Input[Optional['ListHarnessImageMessagesQueryParamsType']]:
         """
         Notice type. Omit it to return every type. The only documented value is `vulnerability`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['ListHarnessImageMessagesQueryParamsType']):
+    def type(self, value: pulumi.Input[Optional['ListHarnessImageMessagesQueryParamsType']]):
         pulumi.set(self, "type", value)
 
 
@@ -4492,23 +4492,23 @@ class ListHarnessProviderConnectionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page number. Omit it or pass `0` to use the upstream default. A negative value is rejected.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Omit it or pass `0` to use the upstream default of 20. Values above 100 are capped. A negative value is rejected.
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by connection status. Known values are `pending`, `active`, and `expired`.
     """
-    user_id: NotRequired[_builtins.str]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only the connection for this actor identifier.
     """
@@ -4516,19 +4516,19 @@ class ListHarnessProviderConnectionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessProviderConnectionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 status: Optional[_builtins.str] = None,
-                 user_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Page number. Omit it or pass `0` to use the upstream default. A negative value is rejected.
-        :param _builtins.int per_page: Page size. Omit it or pass `0` to use the upstream default of 20. Values above 100 are capped. A negative value is rejected.
-        :param _builtins.str status: Filter by connection status. Known values are `pending`, `active`, and `expired`.
-        :param _builtins.str user_id: Return only the connection for this actor identifier.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Page number. Omit it or pass `0` to use the upstream default. A negative value is rejected.
+        :param pulumi.Input[_builtins.int] per_page: Page size. Omit it or pass `0` to use the upstream default of 20. Values above 100 are capped. A negative value is rejected.
+        :param pulumi.Input[_builtins.str] status: Filter by connection status. Known values are `pending`, `active`, and `expired`.
+        :param pulumi.Input[_builtins.str] user_id: Return only the connection for this actor identifier.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4543,62 +4543,62 @@ class ListHarnessProviderConnectionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page number. Omit it or pass `0` to use the upstream default. A negative value is rejected.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Omit it or pass `0` to use the upstream default of 20. Values above 100 are capped. A negative value is rejected.
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by connection status. Known values are `pending`, `active`, and `expired`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[_builtins.str]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only the connection for this actor identifier.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[_builtins.str]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
@@ -4606,7 +4606,7 @@ class ListHarnessRegionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4614,25 +4614,25 @@ class ListHarnessRegionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessRegionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4640,15 +4640,15 @@ class ListHarnessReusableSessionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive; server-clamped.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
     """
@@ -4656,15 +4656,15 @@ class ListHarnessReusableSessionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessReusableSessionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive; server-clamped.
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4675,38 +4675,38 @@ class ListHarnessReusableSessionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive; server-clamped.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -4714,15 +4714,15 @@ class ListHarnessSessionCheckpointsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
     """
@@ -4730,15 +4730,15 @@ class ListHarnessSessionCheckpointsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessSessionCheckpointsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive.
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive.
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4749,38 +4749,38 @@ class ListHarnessSessionCheckpointsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -4788,7 +4788,7 @@ class ListHarnessSessionSandboxSizesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -4796,25 +4796,25 @@ class ListHarnessSessionSandboxSizesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessSessionSandboxSizesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -4822,27 +4822,27 @@ class ListHarnessSessionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional exact-name filter (case-insensitive). Returns the single live (non-terminal) session that currently holds this name for the caller's team, or an empty list if none does. Matches the live holder only, so historical terminal rows and reused names never make it ambiguous (per-team live-name uniqueness bounds it to at most one). This is how clients (doctl / Console) resolve a session name to its id; the {session_id} path stays UUID-only.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200 (not rejected).
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
     """
-    search: NotRequired[_builtins.str]
+    search: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional case-insensitive substring filter on session name (contains), for callers that don't know the exact name (e.g. a UI search box). Unlike `name`, this may return zero, one, or many sessions, including terminal ones. Independent of `name`; at most 64 characters.
     """
-    status: NotRequired['ListHarnessSessionsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListHarnessSessionsQueryParamsStatus']]]
     """
     Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED means no explicit filter, which still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status (no session is ever actually in this status; it only means something as a filter value here); any other explicit status overrides the default.
     """
@@ -4850,21 +4850,21 @@ class ListHarnessSessionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessSessionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 name: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 search: Optional[_builtins.str] = None,
-                 status: Optional['ListHarnessSessionsQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 search: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional['ListHarnessSessionsQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str name: Optional exact-name filter (case-insensitive). Returns the single live (non-terminal) session that currently holds this name for the caller's team, or an empty list if none does. Matches the live holder only, so historical terminal rows and reused names never make it ambiguous (per-team live-name uniqueness bounds it to at most one). This is how clients (doctl / Console) resolve a session name to its id; the {session_id} path stays UUID-only.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200 (not rejected).
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
-        :param _builtins.str search: Optional case-insensitive substring filter on session name (contains), for callers that don't know the exact name (e.g. a UI search box). Unlike `name`, this may return zero, one, or many sessions, including terminal ones. Independent of `name`; at most 64 characters.
-        :param 'ListHarnessSessionsQueryParamsStatus' status: Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED means no explicit filter, which still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status (no session is ever actually in this status; it only means something as a filter value here); any other explicit status overrides the default.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] name: Optional exact-name filter (case-insensitive). Returns the single live (non-terminal) session that currently holds this name for the caller's team, or an empty list if none does. Matches the live holder only, so historical terminal rows and reused names never make it ambiguous (per-team live-name uniqueness bounds it to at most one). This is how clients (doctl / Console) resolve a session name to its id; the {session_id} path stays UUID-only.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200 (not rejected).
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input[_builtins.str] search: Optional case-insensitive substring filter on session name (contains), for callers that don't know the exact name (e.g. a UI search box). Unlike `name`, this may return zero, one, or many sessions, including terminal ones. Independent of `name`; at most 64 characters.
+        :param pulumi.Input['ListHarnessSessionsQueryParamsStatus'] status: Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED means no explicit filter, which still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status (no session is ever actually in this status; it only means something as a filter value here); any other explicit status overrides the default.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4885,74 +4885,74 @@ class ListHarnessSessionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional exact-name filter (case-insensitive). Returns the single live (non-terminal) session that currently holds this name for the caller's team, or an empty list if none does. Matches the live holder only, so historical terminal rows and reused names never make it ambiguous (per-team live-name uniqueness bounds it to at most one). This is how clients (doctl / Console) resolve a session name to its id; the {session_id} path stays UUID-only.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive; values above 200 are clamped to 200 (not rejected).
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def search(self) -> Optional[_builtins.str]:
+    def search(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional case-insensitive substring filter on session name (contains), for callers that don't know the exact name (e.g. a UI search box). Unlike `name`, this may return zero, one, or many sessions, including terminal ones. Independent of `name`; at most 64 characters.
         """
         return pulumi.get(self, "search")
 
     @search.setter
-    def search(self, value: Optional[_builtins.str]):
+    def search(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "search", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListHarnessSessionsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListHarnessSessionsQueryParamsStatus']]:
         """
         Optional filter on session status. Empty / SESSION_STATUS_UNSPECIFIED means no explicit filter, which still hides destroyed and failed sessions by default; SESSION_STATUS_ALL opts out and returns every session regardless of status (no session is ever actually in this status; it only means something as a filter value here); any other explicit status overrides the default.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListHarnessSessionsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListHarnessSessionsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -4960,15 +4960,15 @@ class ListHarnessTemplateBuildsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional pagination cursor (opaque). Empty starts from the beginning.
     """
@@ -4976,15 +4976,15 @@ class ListHarnessTemplateBuildsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessTemplateBuildsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive.
-        :param _builtins.str page_token: Optional pagination cursor (opaque). Empty starts from the beginning.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive.
+        :param pulumi.Input[_builtins.str] page_token: Optional pagination cursor (opaque). Empty starts from the beginning.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -4995,38 +4995,38 @@ class ListHarnessTemplateBuildsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional pagination cursor (opaque). Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -5034,15 +5034,15 @@ class ListHarnessTemplatesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional pagination cursor (opaque). Empty starts from the beginning.
     """
@@ -5050,15 +5050,15 @@ class ListHarnessTemplatesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessTemplatesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive.
-        :param _builtins.str page_token: Optional pagination cursor (opaque). Empty starts from the beginning.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive.
+        :param pulumi.Input[_builtins.str] page_token: Optional pagination cursor (opaque). Empty starts from the beginning.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -5069,38 +5069,38 @@ class ListHarnessTemplatesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional pagination cursor (opaque). Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
 
@@ -5108,19 +5108,19 @@ class ListHarnessTriggerExecutionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive; server-clamped.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
     """
-    status: NotRequired['ListHarnessTriggerExecutionsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListHarnessTriggerExecutionsQueryParamsStatus']]]
     """
     Optional filter by execution status.
     """
@@ -5128,17 +5128,17 @@ class ListHarnessTriggerExecutionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessTriggerExecutionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 status: Optional['ListHarnessTriggerExecutionsQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional['ListHarnessTriggerExecutionsQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive; server-clamped.
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
-        :param 'ListHarnessTriggerExecutionsQueryParamsStatus' status: Optional filter by execution status.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input['ListHarnessTriggerExecutionsQueryParamsStatus'] status: Optional filter by execution status.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -5151,50 +5151,50 @@ class ListHarnessTriggerExecutionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive; server-clamped.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListHarnessTriggerExecutionsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListHarnessTriggerExecutionsQueryParamsStatus']]:
         """
         Optional filter by execution status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListHarnessTriggerExecutionsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListHarnessTriggerExecutionsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -5202,23 +5202,23 @@ class ListHarnessTriggersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    kind: NotRequired['ListHarnessTriggersQueryParamsKind']
+    kind: NotRequired[pulumi.Input[Optional['ListHarnessTriggersQueryParamsKind']]]
     """
     Optional filter by trigger kind.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. Defaults to 50 when omitted or non-positive; server-clamped.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
     """
-    status: NotRequired['ListHarnessTriggersQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListHarnessTriggersQueryParamsStatus']]]
     """
     Optional filter by trigger status.
     """
@@ -5226,19 +5226,19 @@ class ListHarnessTriggersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessTriggersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 kind: Optional['ListHarnessTriggersQueryParamsKind'] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 status: Optional['ListHarnessTriggersQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 kind: pulumi.Input[Optional['ListHarnessTriggersQueryParamsKind']] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional['ListHarnessTriggersQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListHarnessTriggersQueryParamsKind' kind: Optional filter by trigger kind.
-        :param _builtins.int page_size: Page size. Defaults to 50 when omitted or non-positive; server-clamped.
-        :param _builtins.str page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
-        :param 'ListHarnessTriggersQueryParamsStatus' status: Optional filter by trigger status.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListHarnessTriggersQueryParamsKind'] kind: Optional filter by trigger kind.
+        :param pulumi.Input[_builtins.int] page_size: Page size. Defaults to 50 when omitted or non-positive; server-clamped.
+        :param pulumi.Input[_builtins.str] page_token: Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input['ListHarnessTriggersQueryParamsStatus'] status: Optional filter by trigger status.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -5253,62 +5253,62 @@ class ListHarnessTriggersQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def kind(self) -> Optional['ListHarnessTriggersQueryParamsKind']:
+    def kind(self) -> pulumi.Input[Optional['ListHarnessTriggersQueryParamsKind']]:
         """
         Optional filter by trigger kind.
         """
         return pulumi.get(self, "kind")
 
     @kind.setter
-    def kind(self, value: Optional['ListHarnessTriggersQueryParamsKind']):
+    def kind(self, value: pulumi.Input[Optional['ListHarnessTriggersQueryParamsKind']]):
         pulumi.set(self, "kind", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. Defaults to 50 when omitted or non-positive; server-clamped.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque keyset cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListHarnessTriggersQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListHarnessTriggersQueryParamsStatus']]:
         """
         Optional filter by trigger status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListHarnessTriggersQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListHarnessTriggersQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -5316,7 +5316,7 @@ class ListHarnessWebhookProvidersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -5324,25 +5324,25 @@ class ListHarnessWebhookProvidersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessWebhookProvidersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -5350,19 +5350,19 @@ class ListHarnessWorkspacesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Page size. The server applies a default when omitted and clamps large values.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Opaque cursor returned by the previous page. Empty starts from the beginning.
     """
-    state: NotRequired['ListHarnessWorkspacesQueryParamsState']
+    state: NotRequired[pulumi.Input[Optional['ListHarnessWorkspacesQueryParamsState']]]
     """
     Only list workspaces in this state.
     """
@@ -5370,17 +5370,17 @@ class ListHarnessWorkspacesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListHarnessWorkspacesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 state: Optional['ListHarnessWorkspacesQueryParamsState'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional['ListHarnessWorkspacesQueryParamsState']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page_size: Page size. The server applies a default when omitted and clamps large values.
-        :param _builtins.str page_token: Opaque cursor returned by the previous page. Empty starts from the beginning.
-        :param 'ListHarnessWorkspacesQueryParamsState' state: Only list workspaces in this state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page_size: Page size. The server applies a default when omitted and clamps large values.
+        :param pulumi.Input[_builtins.str] page_token: Opaque cursor returned by the previous page. Empty starts from the beginning.
+        :param pulumi.Input['ListHarnessWorkspacesQueryParamsState'] state: Only list workspaces in this state.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -5393,50 +5393,50 @@ class ListHarnessWorkspacesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Page size. The server applies a default when omitted and clamps large values.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Opaque cursor returned by the previous page. Empty starts from the beginning.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> Optional['ListHarnessWorkspacesQueryParamsState']:
+    def state(self) -> pulumi.Input[Optional['ListHarnessWorkspacesQueryParamsState']]:
         """
         Only list workspaces in this state.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: Optional['ListHarnessWorkspacesQueryParamsState']):
+    def state(self, value: pulumi.Input[Optional['ListHarnessWorkspacesQueryParamsState']]):
         pulumi.set(self, "state", value)
 
 

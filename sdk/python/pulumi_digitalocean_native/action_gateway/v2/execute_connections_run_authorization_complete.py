@@ -159,12 +159,12 @@ def execute_connections_run_authorization_complete(code: Optional[_builtins.str]
         picked_file_ids=pulumi.get(__ret__, 'picked_file_ids'),
         query_params=pulumi.get(__ret__, 'query_params'),
         state=pulumi.get(__ret__, 'state'))
-def execute_connections_run_authorization_complete_output(code: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          error: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          error_description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_connections_run_authorization_complete_output(code: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          error: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          error_description: pulumi.Input[Optional[_builtins.str]] = None,
                                                           id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                          picked_file_ids: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          query_params: pulumi.Input[Optional[Optional[Union['ConnectionsRunAuthorizationCompleteQueryParams', 'ConnectionsRunAuthorizationCompleteQueryParamsDict', 'outputs.ConnectionsRunAuthorizationCompleteQueryParams']]]] = None,
+                                                          picked_file_ids: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          query_params: pulumi.Input[Optional[Union['ConnectionsRunAuthorizationCompleteQueryParams', 'ConnectionsRunAuthorizationCompleteQueryParamsDict', 'outputs.ConnectionsRunAuthorizationCompleteQueryParams']]] = None,
                                                           state: pulumi.Input[Optional[_builtins.str]] = None,
                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteConnectionsRunAuthorizationCompleteResult]:
     """

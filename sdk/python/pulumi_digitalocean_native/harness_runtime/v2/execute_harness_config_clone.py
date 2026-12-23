@@ -120,10 +120,10 @@ def execute_harness_config_clone(config_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         secrets=pulumi.get(__ret__, 'secrets'))
 def execute_harness_config_clone_output(config_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        oauth_assignments: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['HarnessConfigCloneQueryParams', 'HarnessConfigCloneQueryParamsDict', 'outputs.HarnessConfigCloneQueryParams']]]] = None,
-                                        secrets: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        oauth_assignments: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['HarnessConfigCloneQueryParams', 'HarnessConfigCloneQueryParamsDict', 'outputs.HarnessConfigCloneQueryParams']]] = None,
+                                        secrets: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessConfigCloneResult]:
     """
     Clone body: required new name plus write-only credentials for any declared slots. No lineage field.

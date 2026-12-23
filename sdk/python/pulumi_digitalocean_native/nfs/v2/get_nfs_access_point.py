@@ -70,7 +70,7 @@ def get_nfs_access_point(access_point_id: Optional[_builtins.str] = None,
     return AwaitableGetNfsAccessPointResult(
         access_point=pulumi.get(__ret__, 'access_point'))
 def get_nfs_access_point_output(access_point_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                query_params: pulumi.Input[Optional[Optional[Union['GetNfsAccessPointQueryParams', 'GetNfsAccessPointQueryParamsDict']]]] = None,
+                                query_params: pulumi.Input[Optional[Union['GetNfsAccessPointQueryParams', 'GetNfsAccessPointQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNfsAccessPointResult]:
     """
     Use this data source to access information about an existing resource.

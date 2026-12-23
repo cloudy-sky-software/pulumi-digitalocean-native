@@ -108,9 +108,9 @@ def execute_volume_snapshot(name: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         snapshot=pulumi.get(__ret__, 'snapshot'),
         tags=pulumi.get(__ret__, 'tags'))
-def execute_volume_snapshot_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['VolumeSnapshotQueryParams', 'VolumeSnapshotQueryParamsDict', 'outputs.VolumeSnapshotQueryParams']]]] = None,
-                                   tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def execute_volume_snapshot_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   query_params: pulumi.Input[Optional[Union['VolumeSnapshotQueryParams', 'VolumeSnapshotQueryParamsDict', 'outputs.VolumeSnapshotQueryParams']]] = None,
+                                   tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                    volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteVolumeSnapshotResult]:
     """

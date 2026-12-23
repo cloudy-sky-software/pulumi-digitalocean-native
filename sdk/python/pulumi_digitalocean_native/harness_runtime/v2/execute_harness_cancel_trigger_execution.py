@@ -83,7 +83,7 @@ def execute_harness_cancel_trigger_execution(execution_id: Optional[_builtins.st
         execution=pulumi.get(__ret__, 'execution'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_harness_cancel_trigger_execution_output(execution_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    query_params: pulumi.Input[Optional[Optional[Union['HarnessCancelTriggerExecutionQueryParams', 'HarnessCancelTriggerExecutionQueryParamsDict', 'outputs.HarnessCancelTriggerExecutionQueryParams']]]] = None,
+                                                    query_params: pulumi.Input[Optional[Union['HarnessCancelTriggerExecutionQueryParams', 'HarnessCancelTriggerExecutionQueryParamsDict', 'outputs.HarnessCancelTriggerExecutionQueryParams']]] = None,
                                                     trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessCancelTriggerExecutionResult]:
     """

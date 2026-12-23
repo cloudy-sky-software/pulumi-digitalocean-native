@@ -96,8 +96,8 @@ def execute_toolbelts_delete_tool(name: Optional[_builtins.str] = None,
         toolbelt=pulumi.get(__ret__, 'toolbelt'),
         tools=pulumi.get(__ret__, 'tools'))
 def execute_toolbelts_delete_tool_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['ToolbeltsDeleteToolQueryParams', 'ToolbeltsDeleteToolQueryParamsDict', 'outputs.ToolbeltsDeleteToolQueryParams']]]] = None,
-                                         tools: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['ToolbeltsDeleteToolQueryParams', 'ToolbeltsDeleteToolQueryParamsDict', 'outputs.ToolbeltsDeleteToolQueryParams']]] = None,
+                                         tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteToolbeltsDeleteToolResult]:
     """
     Lists the tools to add to or remove from a toolbelt.

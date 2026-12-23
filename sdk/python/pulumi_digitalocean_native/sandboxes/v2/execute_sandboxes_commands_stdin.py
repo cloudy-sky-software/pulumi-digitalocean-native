@@ -100,10 +100,10 @@ def execute_sandboxes_commands_stdin(data: Optional[_builtins.str] = None,
         data=pulumi.get(__ret__, 'data'),
         eof=pulumi.get(__ret__, 'eof'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_sandboxes_commands_stdin_output(data: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            eof: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def execute_sandboxes_commands_stdin_output(data: pulumi.Input[Optional[_builtins.str]] = None,
+                                            eof: pulumi.Input[Optional[_builtins.bool]] = None,
                                             pid: pulumi.Input[Optional[_builtins.str]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['SandboxesCommandsStdinQueryParams', 'SandboxesCommandsStdinQueryParamsDict', 'outputs.SandboxesCommandsStdinQueryParams']]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['SandboxesCommandsStdinQueryParams', 'SandboxesCommandsStdinQueryParamsDict', 'outputs.SandboxesCommandsStdinQueryParams']]] = None,
                                             sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesCommandsStdinResult]:
     """

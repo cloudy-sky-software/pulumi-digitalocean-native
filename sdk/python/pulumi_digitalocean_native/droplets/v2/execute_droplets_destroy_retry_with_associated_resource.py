@@ -66,7 +66,7 @@ def execute_droplets_destroy_retry_with_associated_resource(droplet_id: Optional
     return AwaitableExecuteDropletsDestroyRetryWithAssociatedResourceResult(
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_droplets_destroy_retry_with_associated_resource_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                   query_params: pulumi.Input[Optional[Optional[Union['DropletsDestroyRetryWithAssociatedResourceQueryParams', 'DropletsDestroyRetryWithAssociatedResourceQueryParamsDict', 'outputs.DropletsDestroyRetryWithAssociatedResourceQueryParams']]]] = None,
+                                                                   query_params: pulumi.Input[Optional[Union['DropletsDestroyRetryWithAssociatedResourceQueryParams', 'DropletsDestroyRetryWithAssociatedResourceQueryParamsDict', 'outputs.DropletsDestroyRetryWithAssociatedResourceQueryParams']]] = None,
                                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteDropletsDestroyRetryWithAssociatedResourceResult]:
     """
     Use this data source to access information about an existing resource.

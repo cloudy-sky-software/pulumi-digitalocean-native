@@ -95,7 +95,7 @@ def get_tools_health(query_params: Optional[Union['GetToolsHealthQueryParams', '
         history=pulumi.get(__ret__, 'history'),
         snapshot=pulumi.get(__ret__, 'snapshot'),
         tool=pulumi.get(__ret__, 'tool'))
-def get_tools_health_output(query_params: pulumi.Input[Optional[Optional[Union['GetToolsHealthQueryParams', 'GetToolsHealthQueryParamsDict']]]] = None,
+def get_tools_health_output(query_params: pulumi.Input[Optional[Union['GetToolsHealthQueryParams', 'GetToolsHealthQueryParamsDict']]] = None,
                             tool_slug: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetToolsHealthResult]:
     """

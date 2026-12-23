@@ -91,7 +91,7 @@ def list_genai_model_routers(query_params: Optional[Union['ListGenaiModelRouters
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         model_routers=pulumi.get(__ret__, 'model_routers'))
-def list_genai_model_routers_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiModelRoutersQueryParams', 'ListGenaiModelRoutersQueryParamsDict']]]] = None,
+def list_genai_model_routers_output(query_params: pulumi.Input[Optional[Union['ListGenaiModelRoutersQueryParams', 'ListGenaiModelRoutersQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiModelRoutersResult]:
     """
     Use this data source to access information about an existing resource.

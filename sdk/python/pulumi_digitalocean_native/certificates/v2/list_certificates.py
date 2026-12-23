@@ -80,7 +80,7 @@ def list_certificates(query_params: Optional[Union['ListCertificatesQueryParams'
         certificates=pulumi.get(__ret__, 'certificates'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_certificates_output(query_params: pulumi.Input[Optional[Optional[Union['ListCertificatesQueryParams', 'ListCertificatesQueryParamsDict']]]] = None,
+def list_certificates_output(query_params: pulumi.Input[Optional[Union['ListCertificatesQueryParams', 'ListCertificatesQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListCertificatesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -80,7 +80,7 @@ def list_vpcnatgateways(query_params: Optional[Union['ListVpcnatgatewaysQueryPar
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         vpc_nat_gateways=pulumi.get(__ret__, 'vpc_nat_gateways'))
-def list_vpcnatgateways_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcnatgatewaysQueryParams', 'ListVpcnatgatewaysQueryParamsDict']]]] = None,
+def list_vpcnatgateways_output(query_params: pulumi.Input[Optional[Union['ListVpcnatgatewaysQueryParams', 'ListVpcnatgatewaysQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcnatgatewaysResult]:
     """
     Use this data source to access information about an existing resource.

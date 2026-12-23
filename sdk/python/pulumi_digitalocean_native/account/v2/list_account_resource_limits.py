@@ -82,7 +82,7 @@ def list_account_resource_limits(query_params: Optional[Union['ListAccountResour
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         resource_limits=pulumi.get(__ret__, 'resource_limits'))
-def list_account_resource_limits_output(query_params: pulumi.Input[Optional[Optional[Union['ListAccountResourceLimitsQueryParams', 'ListAccountResourceLimitsQueryParamsDict']]]] = None,
+def list_account_resource_limits_output(query_params: pulumi.Input[Optional[Union['ListAccountResourceLimitsQueryParams', 'ListAccountResourceLimitsQueryParamsDict']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAccountResourceLimitsResult]:
     """
     Use this data source to access information about an existing resource.

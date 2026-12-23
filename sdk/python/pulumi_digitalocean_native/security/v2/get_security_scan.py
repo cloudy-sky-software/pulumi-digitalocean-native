@@ -63,7 +63,7 @@ def get_security_scan(query_params: Optional[Union['GetSecurityScanQueryParams',
 
     return AwaitableGetSecurityScanResult(
         scan=pulumi.get(__ret__, 'scan'))
-def get_security_scan_output(query_params: pulumi.Input[Optional[Optional[Union['GetSecurityScanQueryParams', 'GetSecurityScanQueryParamsDict']]]] = None,
+def get_security_scan_output(query_params: pulumi.Input[Optional[Union['GetSecurityScanQueryParams', 'GetSecurityScanQueryParamsDict']]] = None,
                              scan_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityScanResult]:
     """

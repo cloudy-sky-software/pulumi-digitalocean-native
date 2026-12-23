@@ -79,7 +79,7 @@ def list_byoip_prefixes(query_params: Optional[Union['ListByoipPrefixesQueryPara
         byoip_prefixes=pulumi.get(__ret__, 'byoip_prefixes'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_byoip_prefixes_output(query_params: pulumi.Input[Optional[Optional[Union['ListByoipPrefixesQueryParams', 'ListByoipPrefixesQueryParamsDict']]]] = None,
+def list_byoip_prefixes_output(query_params: pulumi.Input[Optional[Union['ListByoipPrefixesQueryParams', 'ListByoipPrefixesQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListByoipPrefixesResult]:
     """
     Use this data source to access information about an existing resource.

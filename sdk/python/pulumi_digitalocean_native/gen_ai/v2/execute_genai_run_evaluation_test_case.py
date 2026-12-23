@@ -136,11 +136,11 @@ def execute_genai_run_evaluation_test_case(agent_deployment_names: Optional[Sequ
         query_params=pulumi.get(__ret__, 'query_params'),
         run_name=pulumi.get(__ret__, 'run_name'),
         test_case_uuid=pulumi.get(__ret__, 'test_case_uuid'))
-def execute_genai_run_evaluation_test_case_output(agent_deployment_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                  agent_uuids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                  query_params: pulumi.Input[Optional[Optional[Union['GenaiRunEvaluationTestCaseQueryParams', 'GenaiRunEvaluationTestCaseQueryParamsDict', 'outputs.GenaiRunEvaluationTestCaseQueryParams']]]] = None,
-                                                  run_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  test_case_uuid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_genai_run_evaluation_test_case_output(agent_deployment_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                  agent_uuids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                  query_params: pulumi.Input[Optional[Union['GenaiRunEvaluationTestCaseQueryParams', 'GenaiRunEvaluationTestCaseQueryParamsDict', 'outputs.GenaiRunEvaluationTestCaseQueryParams']]] = None,
+                                                  run_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  test_case_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiRunEvaluationTestCaseResult]:
     """
     Run an evaluation test case.

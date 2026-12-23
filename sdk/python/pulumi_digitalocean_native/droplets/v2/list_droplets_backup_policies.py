@@ -84,7 +84,7 @@ def list_droplets_backup_policies(query_params: Optional[Union['ListDropletsBack
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         policies=pulumi.get(__ret__, 'policies'))
-def list_droplets_backup_policies_output(query_params: pulumi.Input[Optional[Optional[Union['ListDropletsBackupPoliciesQueryParams', 'ListDropletsBackupPoliciesQueryParamsDict']]]] = None,
+def list_droplets_backup_policies_output(query_params: pulumi.Input[Optional[Union['ListDropletsBackupPoliciesQueryParams', 'ListDropletsBackupPoliciesQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsBackupPoliciesResult]:
     """
     Use this data source to access information about an existing resource.

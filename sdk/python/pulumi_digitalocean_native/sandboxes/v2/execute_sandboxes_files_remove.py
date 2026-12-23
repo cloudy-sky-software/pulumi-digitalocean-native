@@ -82,7 +82,7 @@ def execute_sandboxes_files_remove(path: Optional[_builtins.str] = None,
         path=pulumi.get(__ret__, 'path'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_sandboxes_files_remove_output(path: pulumi.Input[Optional[_builtins.str]] = None,
-                                          query_params: pulumi.Input[Optional[Optional[Union['SandboxesFilesRemoveQueryParams', 'SandboxesFilesRemoveQueryParamsDict', 'outputs.SandboxesFilesRemoveQueryParams']]]] = None,
+                                          query_params: pulumi.Input[Optional[Union['SandboxesFilesRemoveQueryParams', 'SandboxesFilesRemoveQueryParamsDict', 'outputs.SandboxesFilesRemoveQueryParams']]] = None,
                                           sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesFilesRemoveResult]:
     """
