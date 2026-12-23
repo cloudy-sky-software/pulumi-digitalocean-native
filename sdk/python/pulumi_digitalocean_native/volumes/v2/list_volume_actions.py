@@ -83,7 +83,7 @@ def list_volume_actions(query_params: Optional[Union['ListVolumeActionsQueryPara
         actions=pulumi.get(__ret__, 'actions'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_volume_actions_output(query_params: pulumi.Input[Optional[Optional[Union['ListVolumeActionsQueryParams', 'ListVolumeActionsQueryParamsDict']]]] = None,
+def list_volume_actions_output(query_params: pulumi.Input[Optional[Union['ListVolumeActionsQueryParams', 'ListVolumeActionsQueryParamsDict']]] = None,
                                volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVolumeActionsResult]:
     """

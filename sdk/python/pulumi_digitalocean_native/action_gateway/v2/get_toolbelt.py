@@ -96,7 +96,7 @@ def get_toolbelt(name: Optional[_builtins.str] = None,
         tool_details=pulumi.get(__ret__, 'tool_details'),
         toolbelt=pulumi.get(__ret__, 'toolbelt'))
 def get_toolbelt_output(name: pulumi.Input[Optional[_builtins.str]] = None,
-                        query_params: pulumi.Input[Optional[Optional[Union['GetToolbeltQueryParams', 'GetToolbeltQueryParamsDict']]]] = None,
+                        query_params: pulumi.Input[Optional[Union['GetToolbeltQueryParams', 'GetToolbeltQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetToolbeltResult]:
     """
     Use this data source to access information about an existing resource.

@@ -79,7 +79,7 @@ def list_users(query_params: Optional[Union['ListUsersQueryParams', 'ListUsersQu
     return AwaitableListUsersResult(
         pagination=pulumi.get(__ret__, 'pagination'),
         user_ids=pulumi.get(__ret__, 'user_ids'))
-def list_users_output(query_params: pulumi.Input[Optional[Optional[Union['ListUsersQueryParams', 'ListUsersQueryParamsDict']]]] = None,
+def list_users_output(query_params: pulumi.Input[Optional[Union['ListUsersQueryParams', 'ListUsersQueryParamsDict']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListUsersResult]:
     """
     Use this data source to access information about an existing resource.

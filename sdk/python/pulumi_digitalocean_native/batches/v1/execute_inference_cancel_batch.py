@@ -287,7 +287,7 @@ def execute_inference_cancel_batch(batch_id: Optional[_builtins.str] = None,
         request_id=pulumi.get(__ret__, 'request_id'),
         status=pulumi.get(__ret__, 'status'))
 def execute_inference_cancel_batch_output(batch_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          query_params: pulumi.Input[Optional[Optional[Union['InferenceCancelBatchQueryParams', 'InferenceCancelBatchQueryParamsDict', 'outputs.InferenceCancelBatchQueryParams']]]] = None,
+                                          query_params: pulumi.Input[Optional[Union['InferenceCancelBatchQueryParams', 'InferenceCancelBatchQueryParamsDict', 'outputs.InferenceCancelBatchQueryParams']]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteInferenceCancelBatchResult]:
     """
     Use this data source to access information about an existing resource.

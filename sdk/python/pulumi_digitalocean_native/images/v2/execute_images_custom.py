@@ -169,13 +169,13 @@ def execute_images_custom(description: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'),
         url=pulumi.get(__ret__, 'url'))
-def execute_images_custom_output(description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 distribution: pulumi.Input[Optional[Optional['ImageUpdateDistribution']]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['ImagesCustomQueryParams', 'ImagesCustomQueryParamsDict', 'outputs.ImagesCustomQueryParams']]]] = None,
-                                 region: pulumi.Input[Optional[Optional['ImagesCustomPropertiesRegion']]] = None,
-                                 tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                 url: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_images_custom_output(description: pulumi.Input[Optional[_builtins.str]] = None,
+                                 distribution: pulumi.Input[Optional['ImageUpdateDistribution']] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 query_params: pulumi.Input[Optional[Union['ImagesCustomQueryParams', 'ImagesCustomQueryParamsDict', 'outputs.ImagesCustomQueryParams']]] = None,
+                                 region: pulumi.Input[Optional['ImagesCustomPropertiesRegion']] = None,
+                                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                 url: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteImagesCustomResult]:
     """
     Use this data source to access information about an existing resource.

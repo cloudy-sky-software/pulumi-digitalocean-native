@@ -64,7 +64,7 @@ def get_microvm(microvm_id: Optional[_builtins.str] = None,
     return AwaitableGetMicrovmResult(
         microvm=pulumi.get(__ret__, 'microvm'))
 def get_microvm_output(microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       query_params: pulumi.Input[Optional[Optional[Union['GetMicrovmQueryParams', 'GetMicrovmQueryParamsDict']]]] = None,
+                       query_params: pulumi.Input[Optional[Union['GetMicrovmQueryParams', 'GetMicrovmQueryParamsDict']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmResult]:
     """
     Use this data source to access information about an existing resource.

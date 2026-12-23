@@ -73,7 +73,7 @@ def list_harness_workspaces(query_params: Optional[Union['ListHarnessWorkspacesQ
     return AwaitableListHarnessWorkspacesResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         workspaces=pulumi.get(__ret__, 'workspaces'))
-def list_harness_workspaces_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessWorkspacesQueryParams', 'ListHarnessWorkspacesQueryParamsDict']]]] = None,
+def list_harness_workspaces_output(query_params: pulumi.Input[Optional[Union['ListHarnessWorkspacesQueryParams', 'ListHarnessWorkspacesQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessWorkspacesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -92,7 +92,7 @@ def execute_genai_duplicate_scenario(query_params: Optional[Union['GenaiDuplicat
         query_params=pulumi.get(__ret__, 'query_params'),
         scenario_set=pulumi.get(__ret__, 'scenario_set'),
         scenario_set_uuid=pulumi.get(__ret__, 'scenario_set_uuid'))
-def execute_genai_duplicate_scenario_output(query_params: pulumi.Input[Optional[Optional[Union['GenaiDuplicateScenarioQueryParams', 'GenaiDuplicateScenarioQueryParamsDict', 'outputs.GenaiDuplicateScenarioQueryParams']]]] = None,
+def execute_genai_duplicate_scenario_output(query_params: pulumi.Input[Optional[Union['GenaiDuplicateScenarioQueryParams', 'GenaiDuplicateScenarioQueryParamsDict', 'outputs.GenaiDuplicateScenarioQueryParams']]] = None,
                                             scenario_set_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiDuplicateScenarioResult]:
     """

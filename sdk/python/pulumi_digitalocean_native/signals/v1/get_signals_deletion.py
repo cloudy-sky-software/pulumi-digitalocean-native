@@ -186,7 +186,7 @@ def get_signals_deletion(deletion_id: Optional[_builtins.str] = None,
         team_id=pulumi.get(__ret__, 'team_id'),
         type=pulumi.get(__ret__, 'type'))
 def get_signals_deletion_output(deletion_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                query_params: pulumi.Input[Optional[Optional[Union['GetSignalsDeletionQueryParams', 'GetSignalsDeletionQueryParamsDict']]]] = None,
+                                query_params: pulumi.Input[Optional[Union['GetSignalsDeletionQueryParams', 'GetSignalsDeletionQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSignalsDeletionResult]:
     """
     Use this data source to access information about an existing resource.

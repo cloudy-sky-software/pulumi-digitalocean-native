@@ -66,7 +66,7 @@ def get_microvm_image(query_params: Optional[Union['GetMicrovmImageQueryParams',
 
     return AwaitableGetMicrovmImageResult(
         microvm_image=pulumi.get(__ret__, 'microvm_image'))
-def get_microvm_image_output(query_params: pulumi.Input[Optional[Optional[Union['GetMicrovmImageQueryParams', 'GetMicrovmImageQueryParamsDict']]]] = None,
+def get_microvm_image_output(query_params: pulumi.Input[Optional[Union['GetMicrovmImageQueryParams', 'GetMicrovmImageQueryParamsDict']]] = None,
                              slug: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmImageResult]:
     """

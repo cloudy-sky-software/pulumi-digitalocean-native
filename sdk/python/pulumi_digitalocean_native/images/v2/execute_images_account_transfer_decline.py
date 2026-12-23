@@ -82,7 +82,7 @@ def execute_images_account_transfer_decline(image_id: Optional[_builtins.str] = 
         query_params=pulumi.get(__ret__, 'query_params'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
 def execute_images_account_transfer_decline_output(image_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   query_params: pulumi.Input[Optional[Optional[Union['ImagesAccountTransferDeclineQueryParams', 'ImagesAccountTransferDeclineQueryParamsDict', 'outputs.ImagesAccountTransferDeclineQueryParams']]]] = None,
+                                                   query_params: pulumi.Input[Optional[Union['ImagesAccountTransferDeclineQueryParams', 'ImagesAccountTransferDeclineQueryParamsDict', 'outputs.ImagesAccountTransferDeclineQueryParams']]] = None,
                                                    transfer_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteImagesAccountTransferDeclineResult]:
     """

@@ -69,7 +69,7 @@ def get_genai_custom_model(query_params: Optional[Union['GetGenaiCustomModelQuer
 
     return AwaitableGetGenaiCustomModelResult(
         model=pulumi.get(__ret__, 'model'))
-def get_genai_custom_model_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiCustomModelQueryParams', 'GetGenaiCustomModelQueryParamsDict']]]] = None,
+def get_genai_custom_model_output(query_params: pulumi.Input[Optional[Union['GetGenaiCustomModelQueryParams', 'GetGenaiCustomModelQueryParamsDict']]] = None,
                                   uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiCustomModelResult]:
     """

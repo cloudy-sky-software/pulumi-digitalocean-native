@@ -67,7 +67,7 @@ def get_harness_template_build(build_id: Optional[_builtins.str] = None,
     return AwaitableGetHarnessTemplateBuildResult(
         build=pulumi.get(__ret__, 'build'))
 def get_harness_template_build_output(build_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['GetHarnessTemplateBuildQueryParams', 'GetHarnessTemplateBuildQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['GetHarnessTemplateBuildQueryParams', 'GetHarnessTemplateBuildQueryParamsDict']]] = None,
                                       template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessTemplateBuildResult]:
     """

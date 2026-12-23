@@ -111,8 +111,8 @@ def execute_genai_scenario_from_library(library_scenario_uuid: Optional[_builtin
         query_params=pulumi.get(__ret__, 'query_params'),
         scenario_set=pulumi.get(__ret__, 'scenario_set'))
 def execute_genai_scenario_from_library_output(library_scenario_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               query_params: pulumi.Input[Optional[Optional[Union['GenaiScenarioFromLibraryQueryParams', 'GenaiScenarioFromLibraryQueryParamsDict', 'outputs.GenaiScenarioFromLibraryQueryParams']]]] = None,
+                                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               query_params: pulumi.Input[Optional[Union['GenaiScenarioFromLibraryQueryParams', 'GenaiScenarioFromLibraryQueryParamsDict', 'outputs.GenaiScenarioFromLibraryQueryParams']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiScenarioFromLibraryResult]:
     """
     Public parameters for creating a scenario set from a Common Scenario & Goal Library entry.

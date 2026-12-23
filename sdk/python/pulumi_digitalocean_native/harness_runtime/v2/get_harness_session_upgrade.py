@@ -69,7 +69,7 @@ def get_harness_session_upgrade(query_params: Optional[Union['GetHarnessSessionU
 
     return AwaitableGetHarnessSessionUpgradeResult(
         upgrade=pulumi.get(__ret__, 'upgrade'))
-def get_harness_session_upgrade_output(query_params: pulumi.Input[Optional[Optional[Union['GetHarnessSessionUpgradeQueryParams', 'GetHarnessSessionUpgradeQueryParamsDict']]]] = None,
+def get_harness_session_upgrade_output(query_params: pulumi.Input[Optional[Union['GetHarnessSessionUpgradeQueryParams', 'GetHarnessSessionUpgradeQueryParamsDict']]] = None,
                                        session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        upgrade_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessSessionUpgradeResult]:

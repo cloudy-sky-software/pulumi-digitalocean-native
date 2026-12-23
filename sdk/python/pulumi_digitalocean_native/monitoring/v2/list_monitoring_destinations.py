@@ -60,7 +60,7 @@ def list_monitoring_destinations(query_params: Optional[Union['ListMonitoringDes
 
     return AwaitableListMonitoringDestinationsResult(
         destinations=pulumi.get(__ret__, 'destinations'))
-def list_monitoring_destinations_output(query_params: pulumi.Input[Optional[Optional[Union['ListMonitoringDestinationsQueryParams', 'ListMonitoringDestinationsQueryParamsDict']]]] = None,
+def list_monitoring_destinations_output(query_params: pulumi.Input[Optional[Union['ListMonitoringDestinationsQueryParams', 'ListMonitoringDestinationsQueryParamsDict']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMonitoringDestinationsResult]:
     """
     Use this data source to access information about an existing resource.

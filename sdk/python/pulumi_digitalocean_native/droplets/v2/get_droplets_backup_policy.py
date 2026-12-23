@@ -64,7 +64,7 @@ def get_droplets_backup_policy(droplet_id: Optional[_builtins.str] = None,
     return AwaitableGetDropletsBackupPolicyResult(
         policy=pulumi.get(__ret__, 'policy'))
 def get_droplets_backup_policy_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['GetDropletsBackupPolicyQueryParams', 'GetDropletsBackupPolicyQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['GetDropletsBackupPolicyQueryParams', 'GetDropletsBackupPolicyQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDropletsBackupPolicyResult]:
     """
     Use this data source to access information about an existing resource.

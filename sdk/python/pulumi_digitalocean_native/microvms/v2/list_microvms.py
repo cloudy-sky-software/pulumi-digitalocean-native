@@ -80,7 +80,7 @@ def list_microvms(query_params: Optional[Union['ListMicrovmsQueryParams', 'ListM
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         microvms=pulumi.get(__ret__, 'microvms'))
-def list_microvms_output(query_params: pulumi.Input[Optional[Optional[Union['ListMicrovmsQueryParams', 'ListMicrovmsQueryParamsDict']]]] = None,
+def list_microvms_output(query_params: pulumi.Input[Optional[Union['ListMicrovmsQueryParams', 'ListMicrovmsQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMicrovmsResult]:
     """
     Use this data source to access information about an existing resource.

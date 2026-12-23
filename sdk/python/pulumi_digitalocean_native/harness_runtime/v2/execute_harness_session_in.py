@@ -94,7 +94,7 @@ def execute_harness_session_in(query_params: Optional[Union['HarnessSessionInQue
         query_params=pulumi.get(__ret__, 'query_params'),
         run_id=pulumi.get(__ret__, 'run_id'),
         text=pulumi.get(__ret__, 'text'))
-def execute_harness_session_in_output(query_params: pulumi.Input[Optional[Optional[Union['HarnessSessionInQueryParams', 'HarnessSessionInQueryParamsDict', 'outputs.HarnessSessionInQueryParams']]]] = None,
+def execute_harness_session_in_output(query_params: pulumi.Input[Optional[Union['HarnessSessionInQueryParams', 'HarnessSessionInQueryParamsDict', 'outputs.HarnessSessionInQueryParams']]] = None,
                                       session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       text: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessSessionInResult]:

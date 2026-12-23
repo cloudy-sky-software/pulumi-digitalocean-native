@@ -93,7 +93,7 @@ def execute_power_off(droplet_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
 def execute_power_off_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['PowerOffQueryParams', 'PowerOffQueryParamsDict', 'outputs.PowerOffQueryParams']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['PowerOffQueryParams', 'PowerOffQueryParamsDict', 'outputs.PowerOffQueryParams']]] = None,
                              type: pulumi.Input[Optional['Type']] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecutePowerOffResult]:
     """

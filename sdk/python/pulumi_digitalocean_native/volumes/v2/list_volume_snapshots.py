@@ -83,7 +83,7 @@ def list_volume_snapshots(query_params: Optional[Union['ListVolumeSnapshotsQuery
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         snapshots=pulumi.get(__ret__, 'snapshots'))
-def list_volume_snapshots_output(query_params: pulumi.Input[Optional[Optional[Union['ListVolumeSnapshotsQueryParams', 'ListVolumeSnapshotsQueryParamsDict']]]] = None,
+def list_volume_snapshots_output(query_params: pulumi.Input[Optional[Union['ListVolumeSnapshotsQueryParams', 'ListVolumeSnapshotsQueryParamsDict']]] = None,
                                  volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVolumeSnapshotsResult]:
     """

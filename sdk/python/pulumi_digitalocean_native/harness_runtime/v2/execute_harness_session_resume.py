@@ -65,7 +65,7 @@ def execute_harness_session_resume(query_params: Optional[Union['HarnessSessionR
 
     return AwaitableExecuteHarnessSessionResumeResult(
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_harness_session_resume_output(query_params: pulumi.Input[Optional[Optional[Union['HarnessSessionResumeQueryParams', 'HarnessSessionResumeQueryParamsDict', 'outputs.HarnessSessionResumeQueryParams']]]] = None,
+def execute_harness_session_resume_output(query_params: pulumi.Input[Optional[Union['HarnessSessionResumeQueryParams', 'HarnessSessionResumeQueryParamsDict', 'outputs.HarnessSessionResumeQueryParams']]] = None,
                                           session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessSessionResumeResult]:
     """

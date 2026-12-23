@@ -63,7 +63,7 @@ def get_functions_namespace(namespace_id: Optional[_builtins.str] = None,
     return AwaitableGetFunctionsNamespaceResult(
         namespace=pulumi.get(__ret__, 'namespace'))
 def get_functions_namespace_output(namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetFunctionsNamespaceQueryParams', 'GetFunctionsNamespaceQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetFunctionsNamespaceQueryParams', 'GetFunctionsNamespaceQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionsNamespaceResult]:
     """
     Use this data source to access information about an existing resource.

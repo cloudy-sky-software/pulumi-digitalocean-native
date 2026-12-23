@@ -123,10 +123,10 @@ def execute_genai_attach_agent(child_agent_uuid: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         route_name=pulumi.get(__ret__, 'route_name'))
 def execute_genai_attach_agent_output(child_agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                      if_case: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      if_case: pulumi.Input[Optional[_builtins.str]] = None,
                                       parent_agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['GenaiAttachAgentQueryParams', 'GenaiAttachAgentQueryParamsDict', 'outputs.GenaiAttachAgentQueryParams']]]] = None,
-                                      route_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['GenaiAttachAgentQueryParams', 'GenaiAttachAgentQueryParamsDict', 'outputs.GenaiAttachAgentQueryParams']]] = None,
+                                      route_name: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiAttachAgentResult]:
     """
     Information for linking an agent

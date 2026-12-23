@@ -206,11 +206,11 @@ def execute_gateway_tools_list_search(limit: Optional[_builtins.int] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'))
-def execute_gateway_tools_list_search_output(limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                             providers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             queries: pulumi.Input[Optional[Sequence[Union['SearchQuery', 'SearchQueryDict', 'outputs.SearchQuery']]]] = None,
-                                             query_params: pulumi.Input[Optional[Optional[Union['GatewayToolsListSearchQueryParams', 'GatewayToolsListSearchQueryParamsDict', 'outputs.GatewayToolsListSearchQueryParams']]]] = None,
-                                             tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def execute_gateway_tools_list_search_output(limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                             providers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             queries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SearchQuery', 'SearchQueryDict', 'outputs.SearchQuery']]]]] = None,
+                                             query_params: pulumi.Input[Optional[Union['GatewayToolsListSearchQueryParams', 'GatewayToolsListSearchQueryParamsDict', 'outputs.GatewayToolsListSearchQueryParams']]] = None,
+                                             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGatewayToolsListSearchResult]:
     """
     Use this data source to access information about an existing resource.

@@ -66,7 +66,7 @@ def list_tools_providers(query_params: Optional[Union['ListToolsProvidersQueryPa
 
     return AwaitableListToolsProvidersResult(
         providers=pulumi.get(__ret__, 'providers'))
-def list_tools_providers_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolsProvidersQueryParams', 'ListToolsProvidersQueryParamsDict']]]] = None,
+def list_tools_providers_output(query_params: pulumi.Input[Optional[Union['ListToolsProvidersQueryParams', 'ListToolsProvidersQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolsProvidersResult]:
     """
     Use this data source to access information about an existing resource.

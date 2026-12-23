@@ -117,7 +117,7 @@ def list_genai_model_evaluation_runs(query_params: Optional[Union['ListGenaiMode
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         runs=pulumi.get(__ret__, 'runs'))
-def list_genai_model_evaluation_runs_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiModelEvaluationRunsQueryParams', 'ListGenaiModelEvaluationRunsQueryParamsDict']]]] = None,
+def list_genai_model_evaluation_runs_output(query_params: pulumi.Input[Optional[Union['ListGenaiModelEvaluationRunsQueryParams', 'ListGenaiModelEvaluationRunsQueryParamsDict']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiModelEvaluationRunsResult]:
     """
     Use this data source to access information about an existing resource.

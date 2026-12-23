@@ -63,7 +63,7 @@ def get_genai_evaluation_test_case(query_params: Optional[Union['GetGenaiEvaluat
 
     return AwaitableGetGenaiEvaluationTestCaseResult(
         evaluation_test_case=pulumi.get(__ret__, 'evaluation_test_case'))
-def get_genai_evaluation_test_case_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiEvaluationTestCaseQueryParams', 'GetGenaiEvaluationTestCaseQueryParamsDict']]]] = None,
+def get_genai_evaluation_test_case_output(query_params: pulumi.Input[Optional[Union['GetGenaiEvaluationTestCaseQueryParams', 'GetGenaiEvaluationTestCaseQueryParamsDict']]] = None,
                                           test_case_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiEvaluationTestCaseResult]:
     """

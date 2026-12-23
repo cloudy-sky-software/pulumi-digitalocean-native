@@ -95,8 +95,8 @@ def execute_sandboxes_agent_cancel(query_params: Optional[Union['SandboxesAgentC
         outcome=pulumi.get(__ret__, 'outcome'),
         query_params=pulumi.get(__ret__, 'query_params'),
         run_id=pulumi.get(__ret__, 'run_id'))
-def execute_sandboxes_agent_cancel_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesAgentCancelQueryParams', 'SandboxesAgentCancelQueryParamsDict', 'outputs.SandboxesAgentCancelQueryParams']]]] = None,
-                                          run_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_sandboxes_agent_cancel_output(query_params: pulumi.Input[Optional[Union['SandboxesAgentCancelQueryParams', 'SandboxesAgentCancelQueryParamsDict', 'outputs.SandboxesAgentCancelQueryParams']]] = None,
+                                          run_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesAgentCancelResult]:
     """

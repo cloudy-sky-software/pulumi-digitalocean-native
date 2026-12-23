@@ -66,7 +66,7 @@ def get_genai_scheduled_indexing(knowledge_base_uuid: Optional[_builtins.str] = 
     return AwaitableGetGenaiScheduledIndexingResult(
         indexing_info=pulumi.get(__ret__, 'indexing_info'))
 def get_genai_scheduled_indexing_output(knowledge_base_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['GetGenaiScheduledIndexingQueryParams', 'GetGenaiScheduledIndexingQueryParamsDict']]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['GetGenaiScheduledIndexingQueryParams', 'GetGenaiScheduledIndexingQueryParamsDict']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiScheduledIndexingResult]:
     """
     Use this data source to access information about an existing resource.

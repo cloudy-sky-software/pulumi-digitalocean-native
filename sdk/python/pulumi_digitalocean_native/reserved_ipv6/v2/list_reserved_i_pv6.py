@@ -80,7 +80,7 @@ def list_reserved_i_pv6(query_params: Optional[Union['ListReservedIPv6QueryParam
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         reserved_ipv6s=pulumi.get(__ret__, 'reserved_ipv6s'))
-def list_reserved_i_pv6_output(query_params: pulumi.Input[Optional[Optional[Union['ListReservedIPv6QueryParams', 'ListReservedIPv6QueryParamsDict']]]] = None,
+def list_reserved_i_pv6_output(query_params: pulumi.Input[Optional[Union['ListReservedIPv6QueryParams', 'ListReservedIPv6QueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListReservedIPv6Result]:
     """
     Use this data source to access information about an existing resource.

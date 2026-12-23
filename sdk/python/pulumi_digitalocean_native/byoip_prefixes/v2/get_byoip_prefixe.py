@@ -63,7 +63,7 @@ def get_byoip_prefixe(byoip_prefix_uuid: Optional[_builtins.str] = None,
     return AwaitableGetByoipPrefixeResult(
         byoip_prefix=pulumi.get(__ret__, 'byoip_prefix'))
 def get_byoip_prefixe_output(byoip_prefix_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['GetByoipPrefixeQueryParams', 'GetByoipPrefixeQueryParamsDict']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['GetByoipPrefixeQueryParams', 'GetByoipPrefixeQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetByoipPrefixeResult]:
     """
     Use this data source to access information about an existing resource.

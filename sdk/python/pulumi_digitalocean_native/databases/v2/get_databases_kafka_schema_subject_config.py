@@ -82,7 +82,7 @@ def get_databases_kafka_schema_subject_config(database_cluster_uuid: Optional[_b
         compatibility_level=pulumi.get(__ret__, 'compatibility_level'),
         subject_name=pulumi.get(__ret__, 'subject_name'))
 def get_databases_kafka_schema_subject_config_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesKafkaSchemaSubjectConfigQueryParams', 'GetDatabasesKafkaSchemaSubjectConfigQueryParamsDict']]]] = None,
+                                                     query_params: pulumi.Input[Optional[Union['GetDatabasesKafkaSchemaSubjectConfigQueryParams', 'GetDatabasesKafkaSchemaSubjectConfigQueryParamsDict']]] = None,
                                                      subject_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesKafkaSchemaSubjectConfigResult]:
     """

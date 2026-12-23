@@ -79,7 +79,7 @@ def list_harness_session_checkpoints(query_params: Optional[Union['ListHarnessSe
     return AwaitableListHarnessSessionCheckpointsResult(
         checkpoints=pulumi.get(__ret__, 'checkpoints'),
         next_page_token=pulumi.get(__ret__, 'next_page_token'))
-def list_harness_session_checkpoints_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessSessionCheckpointsQueryParams', 'ListHarnessSessionCheckpointsQueryParamsDict']]]] = None,
+def list_harness_session_checkpoints_output(query_params: pulumi.Input[Optional[Union['ListHarnessSessionCheckpointsQueryParams', 'ListHarnessSessionCheckpointsQueryParamsDict']]] = None,
                                             session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessSessionCheckpointsResult]:
     """

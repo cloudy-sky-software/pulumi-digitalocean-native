@@ -82,7 +82,7 @@ def get_sandboxes_exec_stream(exec_id: Optional[_builtins.str] = None,
         error=pulumi.get(__ret__, 'error'),
         result=pulumi.get(__ret__, 'result'))
 def get_sandboxes_exec_stream_output(exec_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['GetSandboxesExecStreamQueryParams', 'GetSandboxesExecStreamQueryParamsDict']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['GetSandboxesExecStreamQueryParams', 'GetSandboxesExecStreamQueryParamsDict']]] = None,
                                      sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesExecStreamResult]:
     """

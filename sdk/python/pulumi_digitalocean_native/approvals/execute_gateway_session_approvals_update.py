@@ -110,7 +110,7 @@ def execute_gateway_session_approvals_update(approval_id: Optional[_builtins.str
         status=pulumi.get(__ret__, 'status'))
 def execute_gateway_session_approvals_update_output(approval_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     decision: pulumi.Input[Optional['Decision']] = None,
-                                                    query_params: pulumi.Input[Optional[Optional[Union['GatewaySessionApprovalsUpdateQueryParams', 'GatewaySessionApprovalsUpdateQueryParamsDict', 'outputs.GatewaySessionApprovalsUpdateQueryParams']]]] = None,
+                                                    query_params: pulumi.Input[Optional[Union['GatewaySessionApprovalsUpdateQueryParams', 'GatewaySessionApprovalsUpdateQueryParamsDict', 'outputs.GatewaySessionApprovalsUpdateQueryParams']]] = None,
                                                     session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGatewaySessionApprovalsUpdateResult]:
     """

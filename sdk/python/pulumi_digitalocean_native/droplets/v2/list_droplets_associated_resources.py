@@ -118,7 +118,7 @@ def list_droplets_associated_resources(droplet_id: Optional[_builtins.str] = Non
         volume_snapshots=pulumi.get(__ret__, 'volume_snapshots'),
         volumes=pulumi.get(__ret__, 'volumes'))
 def list_droplets_associated_resources_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              query_params: pulumi.Input[Optional[Optional[Union['ListDropletsAssociatedResourcesQueryParams', 'ListDropletsAssociatedResourcesQueryParamsDict']]]] = None,
+                                              query_params: pulumi.Input[Optional[Union['ListDropletsAssociatedResourcesQueryParams', 'ListDropletsAssociatedResourcesQueryParamsDict']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsAssociatedResourcesResult]:
     """
     Use this data source to access information about an existing resource.

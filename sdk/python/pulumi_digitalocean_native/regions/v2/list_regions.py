@@ -79,7 +79,7 @@ def list_regions(query_params: Optional[Union['ListRegionsQueryParams', 'ListReg
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         regions=pulumi.get(__ret__, 'regions'))
-def list_regions_output(query_params: pulumi.Input[Optional[Optional[Union['ListRegionsQueryParams', 'ListRegionsQueryParamsDict']]]] = None,
+def list_regions_output(query_params: pulumi.Input[Optional[Union['ListRegionsQueryParams', 'ListRegionsQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListRegionsResult]:
     """
     Use this data source to access information about an existing resource.

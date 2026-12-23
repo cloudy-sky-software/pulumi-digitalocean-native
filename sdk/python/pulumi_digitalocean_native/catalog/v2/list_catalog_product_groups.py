@@ -72,7 +72,7 @@ def list_catalog_product_groups(query_params: Optional[Union['ListCatalogProduct
     return AwaitableListCatalogProductGroupsResult(
         groups=pulumi.get(__ret__, 'groups'),
         terms=pulumi.get(__ret__, 'terms'))
-def list_catalog_product_groups_output(query_params: pulumi.Input[Optional[Optional[Union['ListCatalogProductGroupsQueryParams', 'ListCatalogProductGroupsQueryParamsDict']]]] = None,
+def list_catalog_product_groups_output(query_params: pulumi.Input[Optional[Union['ListCatalogProductGroupsQueryParams', 'ListCatalogProductGroupsQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListCatalogProductGroupsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -64,7 +64,7 @@ def get_apps_health(app_id: Optional[_builtins.str] = None,
     return AwaitableGetAppsHealthResult(
         app_health=pulumi.get(__ret__, 'app_health'))
 def get_apps_health_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           query_params: pulumi.Input[Optional[Optional[Union['GetAppsHealthQueryParams', 'GetAppsHealthQueryParamsDict']]]] = None,
+                           query_params: pulumi.Input[Optional[Union['GetAppsHealthQueryParams', 'GetAppsHealthQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsHealthResult]:
     """
     Use this data source to access information about an existing resource.

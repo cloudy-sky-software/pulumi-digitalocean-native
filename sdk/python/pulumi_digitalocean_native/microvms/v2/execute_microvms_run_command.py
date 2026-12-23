@@ -168,11 +168,11 @@ def execute_microvms_run_command(argv: Optional[Sequence[_builtins.str]] = None,
         stderr=pulumi.get(__ret__, 'stderr'),
         stdout=pulumi.get(__ret__, 'stdout'),
         truncated=pulumi.get(__ret__, 'truncated'))
-def execute_microvms_run_command_output(argv: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                                        cwd: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_microvms_run_command_output(argv: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                        cwd: pulumi.Input[Optional[_builtins.str]] = None,
                                         microvm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        output_encoding: pulumi.Input[Optional[Optional['OutputEncoding']]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['MicrovmsRunCommandQueryParams', 'MicrovmsRunCommandQueryParamsDict', 'outputs.MicrovmsRunCommandQueryParams']]]] = None,
+                                        output_encoding: pulumi.Input[Optional['OutputEncoding']] = None,
+                                        query_params: pulumi.Input[Optional[Union['MicrovmsRunCommandQueryParams', 'MicrovmsRunCommandQueryParamsDict', 'outputs.MicrovmsRunCommandQueryParams']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteMicrovmsRunCommandResult]:
     """
     A command to run in the MicroVM's workload container. The command runs directly, not through a shell. To use pipes, redirects, or environment variables, run it with `sh -c`. The request body can be up to 1 MiB.

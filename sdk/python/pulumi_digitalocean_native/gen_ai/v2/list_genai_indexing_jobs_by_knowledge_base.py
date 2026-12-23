@@ -96,7 +96,7 @@ def list_genai_indexing_jobs_by_knowledge_base(knowledge_base_uuid: Optional[_bu
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
 def list_genai_indexing_jobs_by_knowledge_base_output(knowledge_base_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      query_params: pulumi.Input[Optional[Optional[Union['ListGenaiIndexingJobsByKnowledgeBaseQueryParams', 'ListGenaiIndexingJobsByKnowledgeBaseQueryParamsDict']]]] = None,
+                                                      query_params: pulumi.Input[Optional[Union['ListGenaiIndexingJobsByKnowledgeBaseQueryParams', 'ListGenaiIndexingJobsByKnowledgeBaseQueryParamsDict']]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiIndexingJobsByKnowledgeBaseResult]:
     """
     Use this data source to access information about an existing resource.

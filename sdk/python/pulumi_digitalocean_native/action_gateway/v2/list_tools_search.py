@@ -78,7 +78,7 @@ def list_tools_search(query_params: Optional[Union['ListToolsSearchQueryParams',
     return AwaitableListToolsSearchResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         tools=pulumi.get(__ret__, 'tools'))
-def list_tools_search_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolsSearchQueryParams', 'ListToolsSearchQueryParamsDict']]]] = None,
+def list_tools_search_output(query_params: pulumi.Input[Optional[Union['ListToolsSearchQueryParams', 'ListToolsSearchQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolsSearchResult]:
     """
     Use this data source to access information about an existing resource.

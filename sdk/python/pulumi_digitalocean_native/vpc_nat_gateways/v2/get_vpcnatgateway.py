@@ -64,7 +64,7 @@ def get_vpcnatgateway(id: Optional[_builtins.str] = None,
     return AwaitableGetVpcnatgatewayResult(
         vpc_nat_gateway=pulumi.get(__ret__, 'vpc_nat_gateway'))
 def get_vpcnatgateway_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['GetVpcnatgatewayQueryParams', 'GetVpcnatgatewayQueryParamsDict']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['GetVpcnatgatewayQueryParams', 'GetVpcnatgatewayQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcnatgatewayResult]:
     """
     Use this data source to access information about an existing resource.

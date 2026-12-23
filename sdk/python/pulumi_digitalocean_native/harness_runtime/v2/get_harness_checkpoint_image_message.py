@@ -70,7 +70,7 @@ def get_harness_checkpoint_image_message(checkpoint_id: Optional[_builtins.str] 
     return AwaitableGetHarnessCheckpointImageMessageResult(
         resource=pulumi.get(__ret__, 'resource'))
 def get_harness_checkpoint_image_message_output(checkpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['GetHarnessCheckpointImageMessageQueryParams', 'GetHarnessCheckpointImageMessageQueryParamsDict']]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['GetHarnessCheckpointImageMessageQueryParams', 'GetHarnessCheckpointImageMessageQueryParamsDict']]] = None,
                                                 session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessCheckpointImageMessageResult]:
     """

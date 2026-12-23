@@ -80,7 +80,7 @@ def list_actions(query_params: Optional[Union['ListActionsQueryParams', 'ListAct
         actions=pulumi.get(__ret__, 'actions'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_actions_output(query_params: pulumi.Input[Optional[Optional[Union['ListActionsQueryParams', 'ListActionsQueryParamsDict']]]] = None,
+def list_actions_output(query_params: pulumi.Input[Optional[Union['ListActionsQueryParams', 'ListActionsQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListActionsResult]:
     """
     Use this data source to access information about an existing resource.

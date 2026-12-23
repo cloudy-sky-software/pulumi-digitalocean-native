@@ -69,7 +69,7 @@ def get_output_view(query_params: Optional[Union['GetOutputViewQueryParams', 'Ge
 
     return AwaitableGetOutputViewResult(
         view=pulumi.get(__ret__, 'view'))
-def get_output_view_output(query_params: pulumi.Input[Optional[Optional[Union['GetOutputViewQueryParams', 'GetOutputViewQueryParamsDict']]]] = None,
+def get_output_view_output(query_params: pulumi.Input[Optional[Union['GetOutputViewQueryParams', 'GetOutputViewQueryParamsDict']]] = None,
                            view_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOutputViewResult]:
     """

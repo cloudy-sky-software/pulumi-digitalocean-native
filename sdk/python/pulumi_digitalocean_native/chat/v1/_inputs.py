@@ -39,8 +39,8 @@ __all__ = [
 ]
 
 class ChatCompletionToolDict(TypedDict):
-    function: 'FunctionObjectDict'
-    type: 'ChatCompletionToolType'
+    function: pulumi.Input['FunctionObjectDict']
+    type: pulumi.Input['ChatCompletionToolType']
     """
     The type of the tool. Currently, only function is supported.
     """
@@ -48,43 +48,43 @@ class ChatCompletionToolDict(TypedDict):
 @pulumi.input_type
 class ChatCompletionTool:
     def __init__(__self__, *,
-                 function: 'FunctionObject',
-                 type: 'ChatCompletionToolType'):
+                 function: pulumi.Input['FunctionObject'],
+                 type: pulumi.Input['ChatCompletionToolType']):
         """
-        :param 'ChatCompletionToolType' type: The type of the tool. Currently, only function is supported.
+        :param pulumi.Input['ChatCompletionToolType'] type: The type of the tool. Currently, only function is supported.
         """
         pulumi.set(__self__, "function", function)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def function(self) -> 'FunctionObject':
+    def function(self) -> pulumi.Input['FunctionObject']:
         return pulumi.get(self, "function")
 
     @function.setter
-    def function(self, value: 'FunctionObject'):
+    def function(self, value: pulumi.Input['FunctionObject']):
         pulumi.set(self, "function", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'ChatCompletionToolType':
+    def type(self) -> pulumi.Input['ChatCompletionToolType']:
         """
         The type of the tool. Currently, only function is supported.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'ChatCompletionToolType'):
+    def type(self, value: pulumi.Input['ChatCompletionToolType']):
         pulumi.set(self, "type", value)
 
 
 class ChatCompletionToolCallDict(TypedDict):
-    function: 'ChatCompletionToolCallFunctionPropertiesDict'
-    id: _builtins.str
+    function: pulumi.Input['ChatCompletionToolCallFunctionPropertiesDict']
+    id: pulumi.Input[_builtins.str]
     """
     The ID of the tool call.
     """
-    type: 'ChatCompletionToolCallType'
+    type: pulumi.Input['ChatCompletionToolCallType']
     """
     The type of the tool. Currently, only function is supported.
     """
@@ -92,12 +92,12 @@ class ChatCompletionToolCallDict(TypedDict):
 @pulumi.input_type
 class ChatCompletionToolCall:
     def __init__(__self__, *,
-                 function: 'ChatCompletionToolCallFunctionProperties',
-                 id: _builtins.str,
-                 type: 'ChatCompletionToolCallType'):
+                 function: pulumi.Input['ChatCompletionToolCallFunctionProperties'],
+                 id: pulumi.Input[_builtins.str],
+                 type: pulumi.Input['ChatCompletionToolCallType']):
         """
-        :param _builtins.str id: The ID of the tool call.
-        :param 'ChatCompletionToolCallType' type: The type of the tool. Currently, only function is supported.
+        :param pulumi.Input[_builtins.str] id: The ID of the tool call.
+        :param pulumi.Input['ChatCompletionToolCallType'] type: The type of the tool. Currently, only function is supported.
         """
         pulumi.set(__self__, "function", function)
         pulumi.set(__self__, "id", id)
@@ -105,44 +105,44 @@ class ChatCompletionToolCall:
 
     @_builtins.property
     @pulumi.getter
-    def function(self) -> 'ChatCompletionToolCallFunctionProperties':
+    def function(self) -> pulumi.Input['ChatCompletionToolCallFunctionProperties']:
         return pulumi.get(self, "function")
 
     @function.setter
-    def function(self, value: 'ChatCompletionToolCallFunctionProperties'):
+    def function(self, value: pulumi.Input['ChatCompletionToolCallFunctionProperties']):
         pulumi.set(self, "function", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the tool call.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'ChatCompletionToolCallType':
+    def type(self) -> pulumi.Input['ChatCompletionToolCallType']:
         """
         The type of the tool. Currently, only function is supported.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'ChatCompletionToolCallType'):
+    def type(self, value: pulumi.Input['ChatCompletionToolCallType']):
         pulumi.set(self, "type", value)
 
 
 class ChatCompletionToolCallFunctionPropertiesDict(TypedDict):
-    arguments: _builtins.str
+    arguments: pulumi.Input[_builtins.str]
     """
     The arguments to call the function with, as generated by the model in JSON format.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the function to call.
     """
@@ -150,37 +150,37 @@ class ChatCompletionToolCallFunctionPropertiesDict(TypedDict):
 @pulumi.input_type
 class ChatCompletionToolCallFunctionProperties:
     def __init__(__self__, *,
-                 arguments: _builtins.str,
-                 name: _builtins.str):
+                 arguments: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str arguments: The arguments to call the function with, as generated by the model in JSON format.
-        :param _builtins.str name: The name of the function to call.
+        :param pulumi.Input[_builtins.str] arguments: The arguments to call the function with, as generated by the model in JSON format.
+        :param pulumi.Input[_builtins.str] name: The name of the function to call.
         """
         pulumi.set(__self__, "arguments", arguments)
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
-    def arguments(self) -> _builtins.str:
+    def arguments(self) -> pulumi.Input[_builtins.str]:
         """
         The arguments to call the function with, as generated by the model in JSON format.
         """
         return pulumi.get(self, "arguments")
 
     @arguments.setter
-    def arguments(self, value: _builtins.str):
+    def arguments(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "arguments", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the function to call.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 
@@ -188,27 +188,27 @@ class ChatMessageDict(TypedDict):
     """
     A message in the chat conversation.
     """
-    role: 'ChatMessageRole'
+    role: pulumi.Input['ChatMessageRole']
     """
     The role of the message author.
     """
-    content: NotRequired[_builtins.str]
+    content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The contents of the message.
     """
-    reasoning_content: NotRequired[_builtins.str]
+    reasoning_content: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The reasoning content generated by the model (assistant messages only).
     """
-    refusal: NotRequired[_builtins.str]
+    refusal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The refusal message generated by the model (assistant messages only).
     """
-    tool_call_id: NotRequired[_builtins.str]
+    tool_call_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Tool call that this message is responding to (tool messages only).
     """
-    tool_calls: NotRequired[Sequence['ChatCompletionToolCallDict']]
+    tool_calls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ChatCompletionToolCallDict']]]]]
     """
     The tool calls generated by the model (assistant messages only).
     """
@@ -216,21 +216,21 @@ class ChatMessageDict(TypedDict):
 @pulumi.input_type
 class ChatMessage:
     def __init__(__self__, *,
-                 role: 'ChatMessageRole',
-                 content: Optional[_builtins.str] = None,
-                 reasoning_content: Optional[_builtins.str] = None,
-                 refusal: Optional[_builtins.str] = None,
-                 tool_call_id: Optional[_builtins.str] = None,
-                 tool_calls: Optional[Sequence['ChatCompletionToolCall']] = None):
+                 role: pulumi.Input['ChatMessageRole'],
+                 content: pulumi.Input[Optional[_builtins.str]] = None,
+                 reasoning_content: pulumi.Input[Optional[_builtins.str]] = None,
+                 refusal: pulumi.Input[Optional[_builtins.str]] = None,
+                 tool_call_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tool_calls: pulumi.Input[Optional[Sequence[pulumi.Input['ChatCompletionToolCall']]]] = None):
         """
         A message in the chat conversation.
 
-        :param 'ChatMessageRole' role: The role of the message author.
-        :param _builtins.str content: The contents of the message.
-        :param _builtins.str reasoning_content: The reasoning content generated by the model (assistant messages only).
-        :param _builtins.str refusal: The refusal message generated by the model (assistant messages only).
-        :param _builtins.str tool_call_id: Tool call that this message is responding to (tool messages only).
-        :param Sequence['ChatCompletionToolCall'] tool_calls: The tool calls generated by the model (assistant messages only).
+        :param pulumi.Input['ChatMessageRole'] role: The role of the message author.
+        :param pulumi.Input[_builtins.str] content: The contents of the message.
+        :param pulumi.Input[_builtins.str] reasoning_content: The reasoning content generated by the model (assistant messages only).
+        :param pulumi.Input[_builtins.str] refusal: The refusal message generated by the model (assistant messages only).
+        :param pulumi.Input[_builtins.str] tool_call_id: Tool call that this message is responding to (tool messages only).
+        :param pulumi.Input[Sequence[pulumi.Input['ChatCompletionToolCall']]] tool_calls: The tool calls generated by the model (assistant messages only).
         """
         pulumi.set(__self__, "role", role)
         if content is not None:
@@ -246,87 +246,87 @@ class ChatMessage:
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> 'ChatMessageRole':
+    def role(self) -> pulumi.Input['ChatMessageRole']:
         """
         The role of the message author.
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: 'ChatMessageRole'):
+    def role(self, value: pulumi.Input['ChatMessageRole']):
         pulumi.set(self, "role", value)
 
     @_builtins.property
     @pulumi.getter
-    def content(self) -> Optional[_builtins.str]:
+    def content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The contents of the message.
         """
         return pulumi.get(self, "content")
 
     @content.setter
-    def content(self, value: Optional[_builtins.str]):
+    def content(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "content", value)
 
     @_builtins.property
     @pulumi.getter(name="reasoningContent")
-    def reasoning_content(self) -> Optional[_builtins.str]:
+    def reasoning_content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The reasoning content generated by the model (assistant messages only).
         """
         return pulumi.get(self, "reasoning_content")
 
     @reasoning_content.setter
-    def reasoning_content(self, value: Optional[_builtins.str]):
+    def reasoning_content(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reasoning_content", value)
 
     @_builtins.property
     @pulumi.getter
-    def refusal(self) -> Optional[_builtins.str]:
+    def refusal(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The refusal message generated by the model (assistant messages only).
         """
         return pulumi.get(self, "refusal")
 
     @refusal.setter
-    def refusal(self, value: Optional[_builtins.str]):
+    def refusal(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "refusal", value)
 
     @_builtins.property
     @pulumi.getter(name="toolCallId")
-    def tool_call_id(self) -> Optional[_builtins.str]:
+    def tool_call_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Tool call that this message is responding to (tool messages only).
         """
         return pulumi.get(self, "tool_call_id")
 
     @tool_call_id.setter
-    def tool_call_id(self, value: Optional[_builtins.str]):
+    def tool_call_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tool_call_id", value)
 
     @_builtins.property
     @pulumi.getter(name="toolCalls")
-    def tool_calls(self) -> Optional[Sequence['ChatCompletionToolCall']]:
+    def tool_calls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ChatCompletionToolCall']]]]:
         """
         The tool calls generated by the model (assistant messages only).
         """
         return pulumi.get(self, "tool_calls")
 
     @tool_calls.setter
-    def tool_calls(self, value: Optional[Sequence['ChatCompletionToolCall']]):
+    def tool_calls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ChatCompletionToolCall']]]]):
         pulumi.set(self, "tool_calls", value)
 
 
 class FunctionObjectDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A description of what the function does, used by the model to choose when and how to call the function.
     """
-    parameters: NotRequired[Mapping[str, Any]]
+    parameters: NotRequired[pulumi.Input[Optional[Mapping[str, Any]]]]
     """
     The parameters the function accepts, described as a JSON Schema object.
     """
@@ -334,13 +334,13 @@ class FunctionObjectDict(TypedDict):
 @pulumi.input_type
 class FunctionObject:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 description: Optional[_builtins.str] = None,
-                 parameters: Optional[Mapping[str, Any]] = None):
+                 name: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameters: pulumi.Input[Optional[Mapping[str, Any]]] = None):
         """
-        :param _builtins.str name: The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
-        :param _builtins.str description: A description of what the function does, used by the model to choose when and how to call the function.
-        :param Mapping[str, Any] parameters: The parameters the function accepts, described as a JSON Schema object.
+        :param pulumi.Input[_builtins.str] name: The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
+        :param pulumi.Input[_builtins.str] description: A description of what the function does, used by the model to choose when and how to call the function.
+        :param pulumi.Input[Mapping[str, Any]] parameters: The parameters the function accepts, described as a JSON Schema object.
         """
         pulumi.set(__self__, "name", name)
         if description is not None:
@@ -350,38 +350,38 @@ class FunctionObject:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of what the function does, used by the model to choose when and how to call the function.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def parameters(self) -> Optional[Mapping[str, Any]]:
+    def parameters(self) -> pulumi.Input[Optional[Mapping[str, Any]]]:
         """
         The parameters the function accepts, described as a JSON Schema object.
         """
         return pulumi.get(self, "parameters")
 
     @parameters.setter
-    def parameters(self, value: Optional[Mapping[str, Any]]):
+    def parameters(self, value: pulumi.Input[Optional[Mapping[str, Any]]]):
         pulumi.set(self, "parameters", value)
 
 
@@ -389,7 +389,7 @@ class InferenceChatCompletionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -397,25 +397,25 @@ class InferenceChatCompletionCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceChatCompletionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -423,7 +423,7 @@ class InferenceChatCompletionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['InferenceChatCompletionCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['InferenceChatCompletionCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -431,25 +431,25 @@ class InferenceChatCompletionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceChatCompletionQueryParams:
     def __init__(__self__, *,
-                 create: Optional['InferenceChatCompletionCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['InferenceChatCompletionCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'InferenceChatCompletionCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['InferenceChatCompletionCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['InferenceChatCompletionCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['InferenceChatCompletionCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['InferenceChatCompletionCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['InferenceChatCompletionCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -457,7 +457,7 @@ class StreamOptionsPropertiesDict(TypedDict):
     """
     Options for streaming response. Only set this when you set stream to true.
     """
-    include_usage: NotRequired[_builtins.bool]
+    include_usage: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
     """
@@ -465,25 +465,25 @@ class StreamOptionsPropertiesDict(TypedDict):
 @pulumi.input_type
 class StreamOptionsProperties:
     def __init__(__self__, *,
-                 include_usage: Optional[_builtins.bool] = None):
+                 include_usage: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Options for streaming response. Only set this when you set stream to true.
 
-        :param _builtins.bool include_usage: If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
+        :param pulumi.Input[_builtins.bool] include_usage: If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
         """
         if include_usage is not None:
             pulumi.set(__self__, "include_usage", include_usage)
 
     @_builtins.property
     @pulumi.getter(name="includeUsage")
-    def include_usage(self) -> Optional[_builtins.bool]:
+    def include_usage(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array.
         """
         return pulumi.get(self, "include_usage")
 
     @include_usage.setter
-    def include_usage(self, value: Optional[_builtins.bool]):
+    def include_usage(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_usage", value)
 
 
@@ -491,14 +491,14 @@ class ToolChoicePropertiesDict(TypedDict):
     """
     Force a specific tool to be called.
     """
-    function: 'ToolChoicePropertiesFunctionPropertiesDict'
-    type: 'ToolChoicePropertiesType'
+    function: pulumi.Input['ToolChoicePropertiesFunctionPropertiesDict']
+    type: pulumi.Input['ToolChoicePropertiesType']
 
 @pulumi.input_type
 class ToolChoiceProperties:
     def __init__(__self__, *,
-                 function: 'ToolChoicePropertiesFunctionProperties',
-                 type: 'ToolChoicePropertiesType'):
+                 function: pulumi.Input['ToolChoicePropertiesFunctionProperties'],
+                 type: pulumi.Input['ToolChoicePropertiesType']):
         """
         Force a specific tool to be called.
         """
@@ -507,25 +507,25 @@ class ToolChoiceProperties:
 
     @_builtins.property
     @pulumi.getter
-    def function(self) -> 'ToolChoicePropertiesFunctionProperties':
+    def function(self) -> pulumi.Input['ToolChoicePropertiesFunctionProperties']:
         return pulumi.get(self, "function")
 
     @function.setter
-    def function(self, value: 'ToolChoicePropertiesFunctionProperties'):
+    def function(self, value: pulumi.Input['ToolChoicePropertiesFunctionProperties']):
         pulumi.set(self, "function", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'ToolChoicePropertiesType':
+    def type(self) -> pulumi.Input['ToolChoicePropertiesType']:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'ToolChoicePropertiesType'):
+    def type(self, value: pulumi.Input['ToolChoicePropertiesType']):
         pulumi.set(self, "type", value)
 
 
 class ToolChoicePropertiesFunctionPropertiesDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the function to call.
     """
@@ -533,22 +533,22 @@ class ToolChoicePropertiesFunctionPropertiesDict(TypedDict):
 @pulumi.input_type
 class ToolChoicePropertiesFunctionProperties:
     def __init__(__self__, *,
-                 name: _builtins.str):
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: The name of the function to call.
+        :param pulumi.Input[_builtins.str] name: The name of the function to call.
         """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the function to call.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 

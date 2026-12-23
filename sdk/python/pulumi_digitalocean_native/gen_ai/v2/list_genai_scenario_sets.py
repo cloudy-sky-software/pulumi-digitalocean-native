@@ -144,7 +144,7 @@ def list_genai_scenario_sets(query_params: Optional[Union['ListGenaiScenarioSets
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         scenario_sets=pulumi.get(__ret__, 'scenario_sets'))
-def list_genai_scenario_sets_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiScenarioSetsQueryParams', 'ListGenaiScenarioSetsQueryParamsDict']]]] = None,
+def list_genai_scenario_sets_output(query_params: pulumi.Input[Optional[Union['ListGenaiScenarioSetsQueryParams', 'ListGenaiScenarioSetsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiScenarioSetsResult]:
     """
     Use this data source to access information about an existing resource.

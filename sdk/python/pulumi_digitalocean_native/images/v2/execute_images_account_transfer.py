@@ -95,8 +95,8 @@ def execute_images_account_transfer(image_id: Optional[_builtins.str] = None,
         recipient_uuid=pulumi.get(__ret__, 'recipient_uuid'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
 def execute_images_account_transfer_output(image_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['ImagesAccountTransferQueryParams', 'ImagesAccountTransferQueryParamsDict', 'outputs.ImagesAccountTransferQueryParams']]]] = None,
-                                           recipient_uuid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           query_params: pulumi.Input[Optional[Union['ImagesAccountTransferQueryParams', 'ImagesAccountTransferQueryParamsDict', 'outputs.ImagesAccountTransferQueryParams']]] = None,
+                                           recipient_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteImagesAccountTransferResult]:
     """
     Use this data source to access information about an existing resource.

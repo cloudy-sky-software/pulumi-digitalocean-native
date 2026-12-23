@@ -63,7 +63,7 @@ def get_reserved_i_pv6(query_params: Optional[Union['GetReservedIPv6QueryParams'
 
     return AwaitableGetReservedIPv6Result(
         reserved_ipv6=pulumi.get(__ret__, 'reserved_ipv6'))
-def get_reserved_i_pv6_output(query_params: pulumi.Input[Optional[Optional[Union['GetReservedIPv6QueryParams', 'GetReservedIPv6QueryParamsDict']]]] = None,
+def get_reserved_i_pv6_output(query_params: pulumi.Input[Optional[Union['GetReservedIPv6QueryParams', 'GetReservedIPv6QueryParamsDict']]] = None,
                               reserved_ipv6: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReservedIPv6Result]:
     """

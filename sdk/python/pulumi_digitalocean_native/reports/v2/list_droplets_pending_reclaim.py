@@ -82,7 +82,7 @@ def list_droplets_pending_reclaim(query_params: Optional[Union['ListDropletsPend
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         pending_reclaim=pulumi.get(__ret__, 'pending_reclaim'))
-def list_droplets_pending_reclaim_output(query_params: pulumi.Input[Optional[Optional[Union['ListDropletsPendingReclaimQueryParams', 'ListDropletsPendingReclaimQueryParamsDict']]]] = None,
+def list_droplets_pending_reclaim_output(query_params: pulumi.Input[Optional[Union['ListDropletsPendingReclaimQueryParams', 'ListDropletsPendingReclaimQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsPendingReclaimResult]:
     """
     Use this data source to access information about an existing resource.

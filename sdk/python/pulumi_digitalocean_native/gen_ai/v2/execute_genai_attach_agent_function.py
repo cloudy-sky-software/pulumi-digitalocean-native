@@ -189,13 +189,13 @@ def execute_genai_attach_agent_function(agent_uuid: Optional[_builtins.str] = No
         output_schema=pulumi.get(__ret__, 'output_schema'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_genai_attach_agent_function_output(agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                               description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               faas_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               faas_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               function_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               input_schema: pulumi.Input[Optional[Optional[Any]]] = None,
-                                               output_schema: pulumi.Input[Optional[Optional[Any]]] = None,
-                                               query_params: pulumi.Input[Optional[Optional[Union['GenaiAttachAgentFunctionQueryParams', 'GenaiAttachAgentFunctionQueryParamsDict', 'outputs.GenaiAttachAgentFunctionQueryParams']]]] = None,
+                                               description: pulumi.Input[Optional[_builtins.str]] = None,
+                                               faas_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               faas_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                               function_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               input_schema: Optional[Any] = None,
+                                               output_schema: Optional[Any] = None,
+                                               query_params: pulumi.Input[Optional[Union['GenaiAttachAgentFunctionQueryParams', 'GenaiAttachAgentFunctionQueryParamsDict', 'outputs.GenaiAttachAgentFunctionQueryParams']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiAttachAgentFunctionResult]:
     """
     Information for a agent function link

@@ -69,7 +69,7 @@ def get_user(query_params: Optional[Union['GetUserQueryParams', 'GetUserQueryPar
 
     return AwaitableGetUserResult(
         user=pulumi.get(__ret__, 'user'))
-def get_user_output(query_params: pulumi.Input[Optional[Optional[Union['GetUserQueryParams', 'GetUserQueryParamsDict']]]] = None,
+def get_user_output(query_params: pulumi.Input[Optional[Union['GetUserQueryParams', 'GetUserQueryParamsDict']]] = None,
                     user_id: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """

@@ -64,15 +64,15 @@ class GetRegistryDockerCredentialQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    expiry_seconds: NotRequired[_builtins.int]
+    expiry_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The duration in seconds that the returned registry credentials will be valid. If not set or 0, the credentials will not expire.
     """
-    read_write: NotRequired[_builtins.bool]
+    read_write: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     By default, the registry credentials allow for read-only access. Set this query parameter to `true` to obtain read-write credentials.
     """
@@ -80,15 +80,15 @@ class GetRegistryDockerCredentialQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetRegistryDockerCredentialQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 expiry_seconds: Optional[_builtins.int] = None,
-                 read_write: Optional[_builtins.bool] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 expiry_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 read_write: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int expiry_seconds: The duration in seconds that the returned registry credentials will be valid. If not set or 0, the credentials will not expire.
-        :param _builtins.bool read_write: By default, the registry credentials allow for read-only access. Set this query parameter to `true` to obtain read-write credentials.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] expiry_seconds: The duration in seconds that the returned registry credentials will be valid. If not set or 0, the credentials will not expire.
+        :param pulumi.Input[_builtins.bool] read_write: By default, the registry credentials allow for read-only access. Set this query parameter to `true` to obtain read-write credentials.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -103,38 +103,38 @@ class GetRegistryDockerCredentialQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="expirySeconds")
-    def expiry_seconds(self) -> Optional[_builtins.int]:
+    def expiry_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The duration in seconds that the returned registry credentials will be valid. If not set or 0, the credentials will not expire.
         """
         return pulumi.get(self, "expiry_seconds")
 
     @expiry_seconds.setter
-    def expiry_seconds(self, value: Optional[_builtins.int]):
+    def expiry_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "expiry_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="readWrite")
-    def read_write(self) -> Optional[_builtins.bool]:
+    def read_write(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         By default, the registry credentials allow for read-only access. Set this query parameter to `true` to obtain read-write credentials.
         """
         return pulumi.get(self, "read_write")
 
     @read_write.setter
-    def read_write(self, value: Optional[_builtins.bool]):
+    def read_write(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "read_write", value)
 
 
@@ -142,7 +142,7 @@ class GetRegistryGarbageCollectionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -150,25 +150,25 @@ class GetRegistryGarbageCollectionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetRegistryGarbageCollectionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -176,7 +176,7 @@ class GetRegistryOptionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -184,25 +184,25 @@ class GetRegistryOptionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetRegistryOptionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -210,7 +210,7 @@ class GetRegistryQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -218,25 +218,25 @@ class GetRegistryQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetRegistryQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -244,7 +244,7 @@ class GetRegistrySubscriptionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -252,25 +252,25 @@ class GetRegistrySubscriptionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetRegistrySubscriptionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -278,15 +278,15 @@ class ListRegistryGarbageCollectionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -294,15 +294,15 @@ class ListRegistryGarbageCollectionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListRegistryGarbageCollectionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -317,38 +317,38 @@ class ListRegistryGarbageCollectionsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -356,15 +356,15 @@ class ListRegistryRepositoriesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -372,15 +372,15 @@ class ListRegistryRepositoriesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListRegistryRepositoriesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -395,38 +395,38 @@ class ListRegistryRepositoriesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -434,19 +434,19 @@ class ListRegistryRepositoriesV2QueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return. Ignored when 'page_token' is provided.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Token to retrieve of the next or previous set of results more quickly than using 'page'.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -454,17 +454,17 @@ class ListRegistryRepositoriesV2QueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListRegistryRepositoriesV2QueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return. Ignored when 'page_token' is provided.
-        :param _builtins.str page_token: Token to retrieve of the next or previous set of results more quickly than using 'page'.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return. Ignored when 'page_token' is provided.
+        :param pulumi.Input[_builtins.str] page_token: Token to retrieve of the next or previous set of results more quickly than using 'page'.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -481,50 +481,50 @@ class ListRegistryRepositoriesV2QueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return. Ignored when 'page_token' is provided.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Token to retrieve of the next or previous set of results more quickly than using 'page'.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -532,15 +532,15 @@ class ListRegistryRepositoryManifestsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -548,15 +548,15 @@ class ListRegistryRepositoryManifestsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListRegistryRepositoryManifestsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -571,38 +571,38 @@ class ListRegistryRepositoryManifestsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -610,15 +610,15 @@ class ListRegistryRepositoryTagsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -626,15 +626,15 @@ class ListRegistryRepositoryTagsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListRegistryRepositoryTagsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -649,38 +649,38 @@ class ListRegistryRepositoryTagsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -898,7 +898,7 @@ class RegistryRunGarbageCollectionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -906,25 +906,25 @@ class RegistryRunGarbageCollectionCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class RegistryRunGarbageCollectionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -932,7 +932,7 @@ class RegistryRunGarbageCollectionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['RegistryRunGarbageCollectionCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['RegistryRunGarbageCollectionCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -940,25 +940,25 @@ class RegistryRunGarbageCollectionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class RegistryRunGarbageCollectionQueryParams:
     def __init__(__self__, *,
-                 create: Optional['RegistryRunGarbageCollectionCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['RegistryRunGarbageCollectionCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'RegistryRunGarbageCollectionCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['RegistryRunGarbageCollectionCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['RegistryRunGarbageCollectionCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['RegistryRunGarbageCollectionCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['RegistryRunGarbageCollectionCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['RegistryRunGarbageCollectionCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -966,7 +966,7 @@ class RegistryUpdateSubscriptionCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -974,25 +974,25 @@ class RegistryUpdateSubscriptionCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class RegistryUpdateSubscriptionCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1000,7 +1000,7 @@ class RegistryUpdateSubscriptionQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['RegistryUpdateSubscriptionCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['RegistryUpdateSubscriptionCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1008,25 +1008,25 @@ class RegistryUpdateSubscriptionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class RegistryUpdateSubscriptionQueryParams:
     def __init__(__self__, *,
-                 create: Optional['RegistryUpdateSubscriptionCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['RegistryUpdateSubscriptionCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'RegistryUpdateSubscriptionCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['RegistryUpdateSubscriptionCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['RegistryUpdateSubscriptionCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['RegistryUpdateSubscriptionCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['RegistryUpdateSubscriptionCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['RegistryUpdateSubscriptionCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1034,7 +1034,7 @@ class RegistryValidateNameCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1042,25 +1042,25 @@ class RegistryValidateNameCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class RegistryValidateNameCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -1068,7 +1068,7 @@ class RegistryValidateNameQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['RegistryValidateNameCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['RegistryValidateNameCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1076,25 +1076,25 @@ class RegistryValidateNameQueryParamsDict(TypedDict):
 @pulumi.input_type
 class RegistryValidateNameQueryParams:
     def __init__(__self__, *,
-                 create: Optional['RegistryValidateNameCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['RegistryValidateNameCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'RegistryValidateNameCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['RegistryValidateNameCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['RegistryValidateNameCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['RegistryValidateNameCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['RegistryValidateNameCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['RegistryValidateNameCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

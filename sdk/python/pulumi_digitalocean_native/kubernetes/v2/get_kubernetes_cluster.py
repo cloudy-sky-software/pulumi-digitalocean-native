@@ -64,7 +64,7 @@ def get_kubernetes_cluster(cluster_id: Optional[_builtins.str] = None,
     return AwaitableGetKubernetesClusterResult(
         kubernetes_cluster=pulumi.get(__ret__, 'kubernetes_cluster'))
 def get_kubernetes_cluster_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['GetKubernetesClusterQueryParams', 'GetKubernetesClusterQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['GetKubernetesClusterQueryParams', 'GetKubernetesClusterQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesClusterResult]:
     """
     Use this data source to access information about an existing resource.

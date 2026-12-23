@@ -64,7 +64,7 @@ def list_kubernetes_node_pools(cluster_id: Optional[_builtins.str] = None,
     return AwaitableListKubernetesNodePoolsResult(
         node_pools=pulumi.get(__ret__, 'node_pools'))
 def list_kubernetes_node_pools_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['ListKubernetesNodePoolsQueryParams', 'ListKubernetesNodePoolsQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['ListKubernetesNodePoolsQueryParams', 'ListKubernetesNodePoolsQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListKubernetesNodePoolsResult]:
     """
     Use this data source to access information about an existing resource.

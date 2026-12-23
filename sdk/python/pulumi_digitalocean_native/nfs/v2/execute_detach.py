@@ -124,9 +124,9 @@ def execute_detach(nfs_id: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         type=pulumi.get(__ret__, 'type'))
 def execute_detach_output(nfs_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          params: pulumi.Input[Optional[Optional[Union['DetachPropertiesParamsProperties', 'DetachPropertiesParamsPropertiesDict', 'outputs.DetachPropertiesParamsProperties']]]] = None,
-                          query_params: pulumi.Input[Optional[Optional[Union['DetachQueryParams', 'DetachQueryParamsDict', 'outputs.DetachQueryParams']]]] = None,
-                          region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          params: pulumi.Input[Optional[Union['DetachPropertiesParamsProperties', 'DetachPropertiesParamsPropertiesDict', 'outputs.DetachPropertiesParamsProperties']]] = None,
+                          query_params: pulumi.Input[Optional[Union['DetachQueryParams', 'DetachQueryParamsDict', 'outputs.DetachQueryParams']]] = None,
+                          region: pulumi.Input[Optional[_builtins.str]] = None,
                           type: pulumi.Input[Optional['NfsActionType']] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteDetachResult]:
     """

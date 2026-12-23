@@ -118,7 +118,7 @@ def list_inference_batches(query_params: Optional[Union['ListInferenceBatchesQue
         has_more=pulumi.get(__ret__, 'has_more'),
         last_id=pulumi.get(__ret__, 'last_id'),
         object=pulumi.get(__ret__, 'object'))
-def list_inference_batches_output(query_params: pulumi.Input[Optional[Optional[Union['ListInferenceBatchesQueryParams', 'ListInferenceBatchesQueryParamsDict']]]] = None,
+def list_inference_batches_output(query_params: pulumi.Input[Optional[Union['ListInferenceBatchesQueryParams', 'ListInferenceBatchesQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListInferenceBatchesResult]:
     """
     Use this data source to access information about an existing resource.

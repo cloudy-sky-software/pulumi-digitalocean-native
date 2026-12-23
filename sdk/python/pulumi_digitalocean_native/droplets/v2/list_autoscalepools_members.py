@@ -84,7 +84,7 @@ def list_autoscalepools_members(autoscale_pool_id: Optional[_builtins.str] = Non
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
 def list_autoscalepools_members_output(autoscale_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['ListAutoscalepoolsMembersQueryParams', 'ListAutoscalepoolsMembersQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['ListAutoscalepoolsMembersQueryParams', 'ListAutoscalepoolsMembersQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAutoscalepoolsMembersResult]:
     """
     Use this data source to access information about an existing resource.

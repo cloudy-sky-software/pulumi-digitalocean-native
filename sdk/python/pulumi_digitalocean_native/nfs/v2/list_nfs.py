@@ -60,7 +60,7 @@ def list_nfs(query_params: Optional[Union['ListNfsQueryParams', 'ListNfsQueryPar
 
     return AwaitableListNfsResult(
         shares=pulumi.get(__ret__, 'shares'))
-def list_nfs_output(query_params: pulumi.Input[Optional[Optional[Union['ListNfsQueryParams', 'ListNfsQueryParamsDict']]]] = None,
+def list_nfs_output(query_params: pulumi.Input[Optional[Union['ListNfsQueryParams', 'ListNfsQueryParamsDict']]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListNfsResult]:
     """
     Use this data source to access information about an existing resource.

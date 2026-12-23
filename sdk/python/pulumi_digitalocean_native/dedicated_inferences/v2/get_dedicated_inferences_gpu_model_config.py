@@ -62,7 +62,7 @@ def get_dedicated_inferences_gpu_model_config(query_params: Optional[Union['GetD
 
     return AwaitableGetDedicatedInferencesGpuModelConfigResult(
         gpu_model_configs=pulumi.get(__ret__, 'gpu_model_configs'))
-def get_dedicated_inferences_gpu_model_config_output(query_params: pulumi.Input[Optional[Optional[Union['GetDedicatedInferencesGpuModelConfigQueryParams', 'GetDedicatedInferencesGpuModelConfigQueryParamsDict']]]] = None,
+def get_dedicated_inferences_gpu_model_config_output(query_params: pulumi.Input[Optional[Union['GetDedicatedInferencesGpuModelConfigQueryParams', 'GetDedicatedInferencesGpuModelConfigQueryParamsDict']]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedInferencesGpuModelConfigResult]:
     """
     Use this data source to access information about an existing resource.

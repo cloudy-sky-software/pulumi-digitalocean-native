@@ -83,7 +83,7 @@ def list_vpcs_members(query_params: Optional[Union['ListVpcsMembersQueryParams',
         links=pulumi.get(__ret__, 'links'),
         members=pulumi.get(__ret__, 'members'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_vpcs_members_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcsMembersQueryParams', 'ListVpcsMembersQueryParamsDict']]]] = None,
+def list_vpcs_members_output(query_params: pulumi.Input[Optional[Union['ListVpcsMembersQueryParams', 'ListVpcsMembersQueryParamsDict']]] = None,
                              vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcsMembersResult]:
     """

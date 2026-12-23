@@ -69,7 +69,7 @@ def list_vector_databases(query_params: Optional[Union['ListVectorDatabasesQuery
     return AwaitableListVectorDatabasesResult(
         total=pulumi.get(__ret__, 'total'),
         vector_dbs=pulumi.get(__ret__, 'vector_dbs'))
-def list_vector_databases_output(query_params: pulumi.Input[Optional[Optional[Union['ListVectorDatabasesQueryParams', 'ListVectorDatabasesQueryParamsDict']]]] = None,
+def list_vector_databases_output(query_params: pulumi.Input[Optional[Union['ListVectorDatabasesQueryParams', 'ListVectorDatabasesQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVectorDatabasesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -70,7 +70,7 @@ def list_apps_instance_sizes(query_params: Optional[Union['ListAppsInstanceSizes
     return AwaitableListAppsInstanceSizesResult(
         discount_percent=pulumi.get(__ret__, 'discount_percent'),
         instance_sizes=pulumi.get(__ret__, 'instance_sizes'))
-def list_apps_instance_sizes_output(query_params: pulumi.Input[Optional[Optional[Union['ListAppsInstanceSizesQueryParams', 'ListAppsInstanceSizesQueryParamsDict']]]] = None,
+def list_apps_instance_sizes_output(query_params: pulumi.Input[Optional[Union['ListAppsInstanceSizesQueryParams', 'ListAppsInstanceSizesQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppsInstanceSizesResult]:
     """
     Use this data source to access information about an existing resource.

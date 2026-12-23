@@ -94,7 +94,7 @@ def execute_sandboxes_agent_run(query_params: Optional[Union['SandboxesAgentRunQ
         query_params=pulumi.get(__ret__, 'query_params'),
         run_id=pulumi.get(__ret__, 'run_id'),
         text=pulumi.get(__ret__, 'text'))
-def execute_sandboxes_agent_run_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesAgentRunQueryParams', 'SandboxesAgentRunQueryParamsDict', 'outputs.SandboxesAgentRunQueryParams']]]] = None,
+def execute_sandboxes_agent_run_output(query_params: pulumi.Input[Optional[Union['SandboxesAgentRunQueryParams', 'SandboxesAgentRunQueryParamsDict', 'outputs.SandboxesAgentRunQueryParams']]] = None,
                                        sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        text: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesAgentRunResult]:

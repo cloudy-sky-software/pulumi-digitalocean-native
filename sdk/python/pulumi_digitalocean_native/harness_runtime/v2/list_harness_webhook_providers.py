@@ -60,7 +60,7 @@ def list_harness_webhook_providers(query_params: Optional[Union['ListHarnessWebh
 
     return AwaitableListHarnessWebhookProvidersResult(
         providers=pulumi.get(__ret__, 'providers'))
-def list_harness_webhook_providers_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessWebhookProvidersQueryParams', 'ListHarnessWebhookProvidersQueryParamsDict']]]] = None,
+def list_harness_webhook_providers_output(query_params: pulumi.Input[Optional[Union['ListHarnessWebhookProvidersQueryParams', 'ListHarnessWebhookProvidersQueryParamsDict']]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessWebhookProvidersResult]:
     """
     Use this data source to access information about an existing resource.

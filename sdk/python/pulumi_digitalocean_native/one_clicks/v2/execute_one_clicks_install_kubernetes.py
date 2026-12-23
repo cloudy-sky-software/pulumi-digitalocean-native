@@ -107,9 +107,9 @@ def execute_one_clicks_install_kubernetes(addon_slugs: Optional[Sequence[_builti
         cluster_uuid=pulumi.get(__ret__, 'cluster_uuid'),
         message=pulumi.get(__ret__, 'message'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_one_clicks_install_kubernetes_output(addon_slugs: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+def execute_one_clicks_install_kubernetes_output(addon_slugs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                  cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 query_params: pulumi.Input[Optional[Optional[Union['OneClicksInstallKubernetesQueryParams', 'OneClicksInstallKubernetesQueryParamsDict', 'outputs.OneClicksInstallKubernetesQueryParams']]]] = None,
+                                                 query_params: pulumi.Input[Optional[Union['OneClicksInstallKubernetesQueryParams', 'OneClicksInstallKubernetesQueryParamsDict', 'outputs.OneClicksInstallKubernetesQueryParams']]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteOneClicksInstallKubernetesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -119,7 +119,7 @@ def get_sandboxes_files_upload(query_params: Optional[Union['GetSandboxesFilesUp
         sha256=pulumi.get(__ret__, 'sha256'),
         status=pulumi.get(__ret__, 'status'),
         transfer_id=pulumi.get(__ret__, 'transfer_id'))
-def get_sandboxes_files_upload_output(query_params: pulumi.Input[Optional[Optional[Union['GetSandboxesFilesUploadQueryParams', 'GetSandboxesFilesUploadQueryParamsDict']]]] = None,
+def get_sandboxes_files_upload_output(query_params: pulumi.Input[Optional[Union['GetSandboxesFilesUploadQueryParams', 'GetSandboxesFilesUploadQueryParamsDict']]] = None,
                                       sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       transfer_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesFilesUploadResult]:

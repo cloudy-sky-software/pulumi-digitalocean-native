@@ -113,9 +113,9 @@ def execute_harness_session_fork(count: Optional[_builtins.int] = None,
         from_checkpoint_id=pulumi.get(__ret__, 'from_checkpoint_id'),
         query_params=pulumi.get(__ret__, 'query_params'),
         sessions=pulumi.get(__ret__, 'sessions'))
-def execute_harness_session_fork_output(count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                        from_checkpoint_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['HarnessSessionForkQueryParams', 'HarnessSessionForkQueryParamsDict', 'outputs.HarnessSessionForkQueryParams']]]] = None,
+def execute_harness_session_fork_output(count: pulumi.Input[Optional[_builtins.int]] = None,
+                                        from_checkpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        query_params: pulumi.Input[Optional[Union['HarnessSessionForkQueryParams', 'HarnessSessionForkQueryParamsDict', 'outputs.HarnessSessionForkQueryParams']]] = None,
                                         session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessSessionForkResult]:
     """

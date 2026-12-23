@@ -65,7 +65,7 @@ def list_genai_datacenter_regions(query_params: Optional[Union['ListGenaiDatacen
 
     return AwaitableListGenaiDatacenterRegionsResult(
         regions=pulumi.get(__ret__, 'regions'))
-def list_genai_datacenter_regions_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiDatacenterRegionsQueryParams', 'ListGenaiDatacenterRegionsQueryParamsDict']]]] = None,
+def list_genai_datacenter_regions_output(query_params: pulumi.Input[Optional[Union['ListGenaiDatacenterRegionsQueryParams', 'ListGenaiDatacenterRegionsQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiDatacenterRegionsResult]:
     """
     Use this data source to access information about an existing resource.

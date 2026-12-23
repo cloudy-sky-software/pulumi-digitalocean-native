@@ -92,7 +92,7 @@ def list_genai_openai_api_keys(query_params: Optional[Union['ListGenaiOpenaiApiK
         api_key_infos=pulumi.get(__ret__, 'api_key_infos'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_openai_api_keys_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiOpenaiApiKeysQueryParams', 'ListGenaiOpenaiApiKeysQueryParamsDict']]]] = None,
+def list_genai_openai_api_keys_output(query_params: pulumi.Input[Optional[Union['ListGenaiOpenaiApiKeysQueryParams', 'ListGenaiOpenaiApiKeysQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiOpenaiApiKeysResult]:
     """
     Use this data source to access information about an existing resource.

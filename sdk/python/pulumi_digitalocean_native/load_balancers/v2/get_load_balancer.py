@@ -64,7 +64,7 @@ def get_load_balancer(lb_id: Optional[_builtins.str] = None,
     return AwaitableGetLoadBalancerResult(
         load_balancer=pulumi.get(__ret__, 'load_balancer'))
 def get_load_balancer_output(lb_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['GetLoadBalancerQueryParams', 'GetLoadBalancerQueryParamsDict']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['GetLoadBalancerQueryParams', 'GetLoadBalancerQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadBalancerResult]:
     """
     Use this data source to access information about an existing resource.

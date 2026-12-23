@@ -141,7 +141,7 @@ def get_apps_job_invocation(app_id: Optional[_builtins.str] = None,
         trigger=pulumi.get(__ret__, 'trigger'))
 def get_apps_job_invocation_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    job_invocation_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetAppsJobInvocationQueryParams', 'GetAppsJobInvocationQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetAppsJobInvocationQueryParams', 'GetAppsJobInvocationQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsJobInvocationResult]:
     """
     Use this data source to access information about an existing resource.

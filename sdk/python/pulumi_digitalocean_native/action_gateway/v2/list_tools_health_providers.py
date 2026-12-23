@@ -92,7 +92,7 @@ def list_tools_health_providers(query_params: Optional[Union['ListToolsHealthPro
         pagination=pulumi.get(__ret__, 'pagination'),
         providers=pulumi.get(__ret__, 'providers'),
         snapshot=pulumi.get(__ret__, 'snapshot'))
-def list_tools_health_providers_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolsHealthProvidersQueryParams', 'ListToolsHealthProvidersQueryParamsDict']]]] = None,
+def list_tools_health_providers_output(query_params: pulumi.Input[Optional[Union['ListToolsHealthProvidersQueryParams', 'ListToolsHealthProvidersQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolsHealthProvidersResult]:
     """
     Use this data source to access information about an existing resource.

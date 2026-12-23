@@ -92,7 +92,7 @@ def list_genai_agents_by_openai_key(query_params: Optional[Union['ListGenaiAgent
         agents=pulumi.get(__ret__, 'agents'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_agents_by_openai_key_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiAgentsByOpenaiKeyQueryParams', 'ListGenaiAgentsByOpenaiKeyQueryParamsDict']]]] = None,
+def list_genai_agents_by_openai_key_output(query_params: pulumi.Input[Optional[Union['ListGenaiAgentsByOpenaiKeyQueryParams', 'ListGenaiAgentsByOpenaiKeyQueryParamsDict']]] = None,
                                            uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiAgentsByOpenaiKeyResult]:
     """

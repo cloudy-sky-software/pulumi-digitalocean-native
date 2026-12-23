@@ -104,9 +104,9 @@ def execute_change_backup_policy(backup_policy: Optional[Union['ChangeBackupPoli
         backup_policy=pulumi.get(__ret__, 'backup_policy'),
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
-def execute_change_backup_policy_output(backup_policy: pulumi.Input[Optional[Optional[Union['ChangeBackupPolicyPropertiesBackupPolicy', 'ChangeBackupPolicyPropertiesBackupPolicyDict', 'outputs.ChangeBackupPolicyPropertiesBackupPolicy']]]] = None,
+def execute_change_backup_policy_output(backup_policy: pulumi.Input[Optional[Union['ChangeBackupPolicyPropertiesBackupPolicy', 'ChangeBackupPolicyPropertiesBackupPolicyDict', 'outputs.ChangeBackupPolicyPropertiesBackupPolicy']]] = None,
                                         droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['ChangeBackupPolicyQueryParams', 'ChangeBackupPolicyQueryParamsDict', 'outputs.ChangeBackupPolicyQueryParams']]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['ChangeBackupPolicyQueryParams', 'ChangeBackupPolicyQueryParamsDict', 'outputs.ChangeBackupPolicyQueryParams']]] = None,
                                         type: pulumi.Input[Optional['DropletActionType']] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteChangeBackupPolicyResult]:
     """

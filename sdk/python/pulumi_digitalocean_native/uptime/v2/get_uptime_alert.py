@@ -68,7 +68,7 @@ def get_uptime_alert(alert_id: Optional[_builtins.str] = None,
         alert=pulumi.get(__ret__, 'alert'))
 def get_uptime_alert_output(alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                             check_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['GetUptimeAlertQueryParams', 'GetUptimeAlertQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['GetUptimeAlertQueryParams', 'GetUptimeAlertQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUptimeAlertResult]:
     """
     Use this data source to access information about an existing resource.

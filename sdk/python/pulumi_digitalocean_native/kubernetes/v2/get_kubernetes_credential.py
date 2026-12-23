@@ -142,7 +142,7 @@ def get_kubernetes_credential(cluster_id: Optional[_builtins.str] = None,
         server=pulumi.get(__ret__, 'server'),
         token=pulumi.get(__ret__, 'token'))
 def get_kubernetes_credential_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['GetKubernetesCredentialQueryParams', 'GetKubernetesCredentialQueryParamsDict']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['GetKubernetesCredentialQueryParams', 'GetKubernetesCredentialQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesCredentialResult]:
     """
     Use this data source to access information about an existing resource.

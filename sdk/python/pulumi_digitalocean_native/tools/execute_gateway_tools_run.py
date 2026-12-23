@@ -138,9 +138,9 @@ def execute_gateway_tools_run(query_params: Optional[Union['GatewayToolsRunQuery
         success_count=pulumi.get(__ret__, 'success_count'),
         tools=pulumi.get(__ret__, 'tools'),
         total_count=pulumi.get(__ret__, 'total_count'))
-def execute_gateway_tools_run_output(query_params: pulumi.Input[Optional[Optional[Union['GatewayToolsRunQueryParams', 'GatewayToolsRunQueryParamsDict', 'outputs.GatewayToolsRunQueryParams']]]] = None,
-                                     rationale: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     tools: pulumi.Input[Optional[Sequence[Union['ToolCall', 'ToolCallDict', 'outputs.ToolCall']]]] = None,
+def execute_gateway_tools_run_output(query_params: pulumi.Input[Optional[Union['GatewayToolsRunQueryParams', 'GatewayToolsRunQueryParamsDict', 'outputs.GatewayToolsRunQueryParams']]] = None,
+                                     rationale: pulumi.Input[Optional[_builtins.str]] = None,
+                                     tools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ToolCall', 'ToolCallDict', 'outputs.ToolCall']]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGatewayToolsRunResult]:
     """
     Use this data source to access information about an existing resource.

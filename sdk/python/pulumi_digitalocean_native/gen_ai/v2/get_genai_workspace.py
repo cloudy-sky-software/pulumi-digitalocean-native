@@ -63,7 +63,7 @@ def get_genai_workspace(query_params: Optional[Union['GetGenaiWorkspaceQueryPara
 
     return AwaitableGetGenaiWorkspaceResult(
         workspace=pulumi.get(__ret__, 'workspace'))
-def get_genai_workspace_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiWorkspaceQueryParams', 'GetGenaiWorkspaceQueryParamsDict']]]] = None,
+def get_genai_workspace_output(query_params: pulumi.Input[Optional[Union['GetGenaiWorkspaceQueryParams', 'GetGenaiWorkspaceQueryParamsDict']]] = None,
                                workspace_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiWorkspaceResult]:
     """

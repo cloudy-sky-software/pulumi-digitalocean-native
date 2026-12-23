@@ -85,7 +85,7 @@ def list_registries_repository_tags(query_params: Optional[Union['ListRegistries
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         tags=pulumi.get(__ret__, 'tags'))
-def list_registries_repository_tags_output(query_params: pulumi.Input[Optional[Optional[Union['ListRegistriesRepositoryTagsQueryParams', 'ListRegistriesRepositoryTagsQueryParamsDict']]]] = None,
+def list_registries_repository_tags_output(query_params: pulumi.Input[Optional[Union['ListRegistriesRepositoryTagsQueryParams', 'ListRegistriesRepositoryTagsQueryParamsDict']]] = None,
                                            registry_name: pulumi.Input[Optional[_builtins.str]] = None,
                                            repository_name: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListRegistriesRepositoryTagsResult]:

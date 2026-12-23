@@ -79,7 +79,7 @@ def list_partner_attachments(query_params: Optional[Union['ListPartnerAttachment
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         partner_attachments=pulumi.get(__ret__, 'partner_attachments'))
-def list_partner_attachments_output(query_params: pulumi.Input[Optional[Optional[Union['ListPartnerAttachmentsQueryParams', 'ListPartnerAttachmentsQueryParamsDict']]]] = None,
+def list_partner_attachments_output(query_params: pulumi.Input[Optional[Union['ListPartnerAttachmentsQueryParams', 'ListPartnerAttachmentsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListPartnerAttachmentsResult]:
     """
     Use this data source to access information about an existing resource.

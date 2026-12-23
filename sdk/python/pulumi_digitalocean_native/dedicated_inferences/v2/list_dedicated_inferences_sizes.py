@@ -75,7 +75,7 @@ def list_dedicated_inferences_sizes(query_params: Optional[Union['ListDedicatedI
     return AwaitableListDedicatedInferencesSizesResult(
         enabled_regions=pulumi.get(__ret__, 'enabled_regions'),
         sizes=pulumi.get(__ret__, 'sizes'))
-def list_dedicated_inferences_sizes_output(query_params: pulumi.Input[Optional[Optional[Union['ListDedicatedInferencesSizesQueryParams', 'ListDedicatedInferencesSizesQueryParamsDict']]]] = None,
+def list_dedicated_inferences_sizes_output(query_params: pulumi.Input[Optional[Union['ListDedicatedInferencesSizesQueryParams', 'ListDedicatedInferencesSizesQueryParamsDict']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDedicatedInferencesSizesResult]:
     """
     Use this data source to access information about an existing resource.

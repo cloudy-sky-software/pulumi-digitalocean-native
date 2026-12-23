@@ -72,7 +72,7 @@ def get_genai_model_evaluation_preset(eval_preset_uuid: Optional[_builtins.str] 
     return AwaitableGetGenaiModelEvaluationPresetResult(
         preset=pulumi.get(__ret__, 'preset'))
 def get_genai_model_evaluation_preset_output(eval_preset_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                             query_params: pulumi.Input[Optional[Optional[Union['GetGenaiModelEvaluationPresetQueryParams', 'GetGenaiModelEvaluationPresetQueryParamsDict']]]] = None,
+                                             query_params: pulumi.Input[Optional[Union['GetGenaiModelEvaluationPresetQueryParams', 'GetGenaiModelEvaluationPresetQueryParamsDict']]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiModelEvaluationPresetResult]:
     """
     Use this data source to access information about an existing resource.

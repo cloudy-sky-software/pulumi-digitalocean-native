@@ -60,7 +60,7 @@ def list_one_clicks(query_params: Optional[Union['ListOneClicksQueryParams', 'Li
 
     return AwaitableListOneClicksResult(
         _1_clicks=pulumi.get(__ret__, '_1_clicks'))
-def list_one_clicks_output(query_params: pulumi.Input[Optional[Optional[Union['ListOneClicksQueryParams', 'ListOneClicksQueryParamsDict']]]] = None,
+def list_one_clicks_output(query_params: pulumi.Input[Optional[Union['ListOneClicksQueryParams', 'ListOneClicksQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListOneClicksResult]:
     """
     Use this data source to access information about an existing resource.

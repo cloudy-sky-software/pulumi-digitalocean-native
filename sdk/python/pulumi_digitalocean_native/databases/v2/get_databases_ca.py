@@ -63,7 +63,7 @@ def get_databases_ca(database_cluster_uuid: Optional[_builtins.str] = None,
     return AwaitableGetDatabasesCaResult(
         ca=pulumi.get(__ret__, 'ca'))
 def get_databases_ca_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesCaQueryParams', 'GetDatabasesCaQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['GetDatabasesCaQueryParams', 'GetDatabasesCaQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesCaResult]:
     """
     Use this data source to access information about an existing resource.

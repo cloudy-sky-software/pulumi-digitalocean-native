@@ -95,8 +95,8 @@ def execute_harness_cancel_session_turn(query_params: Optional[Union['HarnessCan
         outcome=pulumi.get(__ret__, 'outcome'),
         query_params=pulumi.get(__ret__, 'query_params'),
         run_id=pulumi.get(__ret__, 'run_id'))
-def execute_harness_cancel_session_turn_output(query_params: pulumi.Input[Optional[Optional[Union['HarnessCancelSessionTurnQueryParams', 'HarnessCancelSessionTurnQueryParamsDict', 'outputs.HarnessCancelSessionTurnQueryParams']]]] = None,
-                                               run_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_harness_cancel_session_turn_output(query_params: pulumi.Input[Optional[Union['HarnessCancelSessionTurnQueryParams', 'HarnessCancelSessionTurnQueryParamsDict', 'outputs.HarnessCancelSessionTurnQueryParams']]] = None,
+                                               run_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteHarnessCancelSessionTurnResult]:
     """

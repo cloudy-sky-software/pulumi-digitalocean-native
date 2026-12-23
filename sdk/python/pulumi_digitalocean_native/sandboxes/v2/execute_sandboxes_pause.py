@@ -79,7 +79,7 @@ def execute_sandboxes_pause(query_params: Optional[Union['SandboxesPauseQueryPar
     return AwaitableExecuteSandboxesPauseResult(
         query_params=pulumi.get(__ret__, 'query_params'),
         sandbox=pulumi.get(__ret__, 'sandbox'))
-def execute_sandboxes_pause_output(query_params: pulumi.Input[Optional[Optional[Union['SandboxesPauseQueryParams', 'SandboxesPauseQueryParamsDict', 'outputs.SandboxesPauseQueryParams']]]] = None,
+def execute_sandboxes_pause_output(query_params: pulumi.Input[Optional[Union['SandboxesPauseQueryParams', 'SandboxesPauseQueryParamsDict', 'outputs.SandboxesPauseQueryParams']]] = None,
                                    sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesPauseResult]:
     """

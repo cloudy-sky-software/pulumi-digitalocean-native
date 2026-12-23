@@ -67,7 +67,7 @@ def get_microvm_checkpoint(checkpoint_id: Optional[_builtins.str] = None,
     return AwaitableGetMicrovmCheckpointResult(
         checkpoint=pulumi.get(__ret__, 'checkpoint'))
 def get_microvm_checkpoint_output(checkpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['GetMicrovmCheckpointQueryParams', 'GetMicrovmCheckpointQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['GetMicrovmCheckpointQueryParams', 'GetMicrovmCheckpointQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMicrovmCheckpointResult]:
     """
     Use this data source to access information about an existing resource.

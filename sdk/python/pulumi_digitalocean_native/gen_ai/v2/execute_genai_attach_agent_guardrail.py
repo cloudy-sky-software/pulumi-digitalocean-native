@@ -109,8 +109,8 @@ def execute_genai_attach_agent_guardrail(agent_uuid: Optional[_builtins.str] = N
         guardrails=pulumi.get(__ret__, 'guardrails'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_genai_attach_agent_guardrail_output(agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                                guardrails: pulumi.Input[Optional[Optional[Sequence[Union['ApiAgentGuardrailInput', 'ApiAgentGuardrailInputDict', 'outputs.ApiAgentGuardrailInput']]]]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['GenaiAttachAgentGuardrailQueryParams', 'GenaiAttachAgentGuardrailQueryParamsDict', 'outputs.GenaiAttachAgentGuardrailQueryParams']]]] = None,
+                                                guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiAgentGuardrailInput', 'ApiAgentGuardrailInputDict', 'outputs.ApiAgentGuardrailInput']]]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['GenaiAttachAgentGuardrailQueryParams', 'GenaiAttachAgentGuardrailQueryParamsDict', 'outputs.GenaiAttachAgentGuardrailQueryParams']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiAttachAgentGuardrailResult]:
     """
     Information about linking an agent to a guardrail

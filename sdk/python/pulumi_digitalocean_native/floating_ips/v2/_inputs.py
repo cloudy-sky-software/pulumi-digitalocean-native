@@ -46,7 +46,7 @@ class AssignCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -54,25 +54,25 @@ class AssignCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AssignCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -80,7 +80,7 @@ class AssignQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AssignCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AssignCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -88,25 +88,25 @@ class AssignQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AssignQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AssignCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AssignCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AssignCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AssignCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AssignCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AssignCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AssignCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AssignCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -290,7 +290,7 @@ class GetFloatingIPQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -298,25 +298,25 @@ class GetFloatingIPQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetFloatingIPQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -324,7 +324,7 @@ class GetFloatingIPsActionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -332,25 +332,25 @@ class GetFloatingIPsActionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetFloatingIPsActionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -358,7 +358,7 @@ class ListFloatingIPsActionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -366,25 +366,25 @@ class ListFloatingIPsActionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListFloatingIPsActionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -392,19 +392,19 @@ class ListFloatingIPsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
-    sort: NotRequired['ListFloatingIPsQueryParamsSort']
+    sort: NotRequired[pulumi.Input[Optional['ListFloatingIPsQueryParamsSort']]]
     """
     Field to sort results by. Possible values are `created_at`, `updated_at`,
     `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
@@ -415,7 +415,7 @@ class ListFloatingIPsQueryParamsDict(TypedDict):
     lowest value, so they are returned first when `sort_direction` is `asc`
     and last when it is `desc`.
     """
-    sort_direction: NotRequired['ListFloatingIPsQueryParamsSortDirection']
+    sort_direction: NotRequired[pulumi.Input[Optional['ListFloatingIPsQueryParamsSortDirection']]]
     """
     Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
     """
@@ -423,18 +423,18 @@ class ListFloatingIPsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListFloatingIPsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 sort: Optional['ListFloatingIPsQueryParamsSort'] = None,
-                 sort_direction: Optional['ListFloatingIPsQueryParamsSortDirection'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 sort: pulumi.Input[Optional['ListFloatingIPsQueryParamsSort']] = None,
+                 sort_direction: pulumi.Input[Optional['ListFloatingIPsQueryParamsSortDirection']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
-        :param 'ListFloatingIPsQueryParamsSort' sort: Field to sort results by. Possible values are `created_at`, `updated_at`,
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
+        :param pulumi.Input['ListFloatingIPsQueryParamsSort'] sort: Field to sort results by. Possible values are `created_at`, `updated_at`,
                `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
                as `id`.
                
@@ -442,7 +442,7 @@ class ListFloatingIPsQueryParams:
                assigned to. Unassigned floating IPs (`droplet` is null) sort as the
                lowest value, so they are returned first when `sort_direction` is `asc`
                and last when it is `desc`.
-        :param 'ListFloatingIPsQueryParamsSortDirection' sort_direction: Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
+        :param pulumi.Input['ListFloatingIPsQueryParamsSortDirection'] sort_direction: Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -461,43 +461,43 @@ class ListFloatingIPsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def sort(self) -> Optional['ListFloatingIPsQueryParamsSort']:
+    def sort(self) -> pulumi.Input[Optional['ListFloatingIPsQueryParamsSort']]:
         """
         Field to sort results by. Possible values are `created_at`, `updated_at`,
         `ip`, `id`, and `droplet_id`. Defaults to `id`. Any other value is treated
@@ -511,19 +511,19 @@ class ListFloatingIPsQueryParams:
         return pulumi.get(self, "sort")
 
     @sort.setter
-    def sort(self, value: Optional['ListFloatingIPsQueryParamsSort']):
+    def sort(self, value: pulumi.Input[Optional['ListFloatingIPsQueryParamsSort']]):
         pulumi.set(self, "sort", value)
 
     @_builtins.property
     @pulumi.getter(name="sortDirection")
-    def sort_direction(self) -> Optional['ListFloatingIPsQueryParamsSortDirection']:
+    def sort_direction(self) -> pulumi.Input[Optional['ListFloatingIPsQueryParamsSortDirection']]:
         """
         Direction to sort results. Possible values are `asc` and `desc`. Defaults to `asc`.
         """
         return pulumi.get(self, "sort_direction")
 
     @sort_direction.setter
-    def sort_direction(self, value: Optional['ListFloatingIPsQueryParamsSortDirection']):
+    def sort_direction(self, value: pulumi.Input[Optional['ListFloatingIPsQueryParamsSortDirection']]):
         pulumi.set(self, "sort_direction", value)
 
 
@@ -531,7 +531,7 @@ class UnassignCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -539,25 +539,25 @@ class UnassignCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class UnassignCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -565,7 +565,7 @@ class UnassignQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['UnassignCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['UnassignCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -573,25 +573,25 @@ class UnassignQueryParamsDict(TypedDict):
 @pulumi.input_type
 class UnassignQueryParams:
     def __init__(__self__, *,
-                 create: Optional['UnassignCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['UnassignCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'UnassignCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['UnassignCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['UnassignCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['UnassignCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['UnassignCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['UnassignCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

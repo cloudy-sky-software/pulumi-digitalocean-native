@@ -82,7 +82,7 @@ def get_actor_limit(actor_id: Optional[_builtins.str] = None,
         configured_limits=pulumi.get(__ret__, 'configured_limits'),
         effective_limits=pulumi.get(__ret__, 'effective_limits'))
 def get_actor_limit_output(actor_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           query_params: pulumi.Input[Optional[Optional[Union['GetActorLimitQueryParams', 'GetActorLimitQueryParamsDict']]]] = None,
+                           query_params: pulumi.Input[Optional[Union['GetActorLimitQueryParams', 'GetActorLimitQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetActorLimitResult]:
     """
     Use this data source to access information about an existing resource.

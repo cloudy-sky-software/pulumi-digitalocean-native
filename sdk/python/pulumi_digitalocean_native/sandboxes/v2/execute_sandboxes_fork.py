@@ -96,7 +96,7 @@ def execute_sandboxes_fork(count: Optional[_builtins.int] = None,
         forks=pulumi.get(__ret__, 'forks'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_sandboxes_fork_output(count: pulumi.Input[Optional[_builtins.int]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['SandboxesForkQueryParams', 'SandboxesForkQueryParamsDict', 'outputs.SandboxesForkQueryParams']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['SandboxesForkQueryParams', 'SandboxesForkQueryParamsDict', 'outputs.SandboxesForkQueryParams']]] = None,
                                   sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesForkResult]:
     """

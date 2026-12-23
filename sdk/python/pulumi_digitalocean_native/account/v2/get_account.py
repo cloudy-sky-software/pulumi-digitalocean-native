@@ -60,7 +60,7 @@ def get_account(query_params: Optional[Union['GetAccountQueryParams', 'GetAccoun
 
     return AwaitableGetAccountResult(
         account=pulumi.get(__ret__, 'account'))
-def get_account_output(query_params: pulumi.Input[Optional[Optional[Union['GetAccountQueryParams', 'GetAccountQueryParamsDict']]]] = None,
+def get_account_output(query_params: pulumi.Input[Optional[Union['GetAccountQueryParams', 'GetAccountQueryParamsDict']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountResult]:
     """
     Use this data source to access information about an existing resource.

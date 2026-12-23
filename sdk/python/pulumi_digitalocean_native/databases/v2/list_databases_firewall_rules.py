@@ -64,7 +64,7 @@ def list_databases_firewall_rules(database_cluster_uuid: Optional[_builtins.str]
     return AwaitableListDatabasesFirewallRulesResult(
         rules=pulumi.get(__ret__, 'rules'))
 def list_databases_firewall_rules_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesFirewallRulesQueryParams', 'ListDatabasesFirewallRulesQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['ListDatabasesFirewallRulesQueryParams', 'ListDatabasesFirewallRulesQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesFirewallRulesResult]:
     """
     Use this data source to access information about an existing resource.

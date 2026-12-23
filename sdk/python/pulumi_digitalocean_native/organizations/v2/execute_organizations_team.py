@@ -105,9 +105,9 @@ def execute_organizations_team(invitations: Optional[Sequence[Union['TeamInvitat
         name=pulumi.get(__ret__, 'name'),
         query_params=pulumi.get(__ret__, 'query_params'),
         team=pulumi.get(__ret__, 'team'))
-def execute_organizations_team_output(invitations: pulumi.Input[Optional[Optional[Sequence[Union['TeamInvitation', 'TeamInvitationDict']]]]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['OrganizationsTeamQueryParams', 'OrganizationsTeamQueryParamsDict', 'outputs.OrganizationsTeamQueryParams']]]] = None,
+def execute_organizations_team_output(invitations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamInvitation', 'TeamInvitationDict']]]]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      query_params: pulumi.Input[Optional[Union['OrganizationsTeamQueryParams', 'OrganizationsTeamQueryParamsDict', 'outputs.OrganizationsTeamQueryParams']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteOrganizationsTeamResult]:
     """
     Use this data source to access information about an existing resource.

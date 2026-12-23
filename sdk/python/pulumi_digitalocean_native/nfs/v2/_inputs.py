@@ -202,7 +202,7 @@ class AttachCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -210,30 +210,30 @@ class AttachCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AttachCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
 class AttachPropertiesParamsPropertiesDict(TypedDict):
-    vpc_id: _builtins.str
+    vpc_id: pulumi.Input[_builtins.str]
     """
     The ID of the VPC to which the NFS share will be attached
     """
@@ -241,22 +241,22 @@ class AttachPropertiesParamsPropertiesDict(TypedDict):
 @pulumi.input_type
 class AttachPropertiesParamsProperties:
     def __init__(__self__, *,
-                 vpc_id: _builtins.str):
+                 vpc_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str vpc_id: The ID of the VPC to which the NFS share will be attached
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the NFS share will be attached
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> _builtins.str:
+    def vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the VPC to which the NFS share will be attached
         """
         return pulumi.get(self, "vpc_id")
 
     @vpc_id.setter
-    def vpc_id(self, value: _builtins.str):
+    def vpc_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "vpc_id", value)
 
 
@@ -264,7 +264,7 @@ class AttachQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AttachCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AttachCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -272,25 +272,25 @@ class AttachQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AttachQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AttachCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AttachCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AttachCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AttachCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AttachCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AttachCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AttachCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AttachCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -298,7 +298,7 @@ class DetachCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -306,30 +306,30 @@ class DetachCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class DetachCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
 class DetachPropertiesParamsPropertiesDict(TypedDict):
-    vpc_id: _builtins.str
+    vpc_id: pulumi.Input[_builtins.str]
     """
     The ID of the VPC from which the NFS share will be detached
     """
@@ -337,22 +337,22 @@ class DetachPropertiesParamsPropertiesDict(TypedDict):
 @pulumi.input_type
 class DetachPropertiesParamsProperties:
     def __init__(__self__, *,
-                 vpc_id: _builtins.str):
+                 vpc_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str vpc_id: The ID of the VPC from which the NFS share will be detached
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC from which the NFS share will be detached
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> _builtins.str:
+    def vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the VPC from which the NFS share will be detached
         """
         return pulumi.get(self, "vpc_id")
 
     @vpc_id.setter
-    def vpc_id(self, value: _builtins.str):
+    def vpc_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "vpc_id", value)
 
 
@@ -360,7 +360,7 @@ class DetachQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['DetachCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['DetachCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -368,25 +368,25 @@ class DetachQueryParamsDict(TypedDict):
 @pulumi.input_type
 class DetachQueryParams:
     def __init__(__self__, *,
-                 create: Optional['DetachCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['DetachCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'DetachCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['DetachCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['DetachCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['DetachCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['DetachCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['DetachCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -394,11 +394,11 @@ class GetNfQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
     """
@@ -406,13 +406,13 @@ class GetNfQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetNfQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 region: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -421,26 +421,26 @@ class GetNfQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
 
@@ -448,7 +448,7 @@ class GetNfsAccessPointQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -456,25 +456,25 @@ class GetNfsAccessPointQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetNfsAccessPointQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -482,11 +482,11 @@ class GetNfsSnapshotQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
     """
@@ -494,13 +494,13 @@ class GetNfsSnapshotQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetNfsSnapshotQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 region: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -509,26 +509,26 @@ class GetNfsSnapshotQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
 
@@ -536,11 +536,11 @@ class ListNfsAccessPointsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    status: NotRequired['ListNfsAccessPointsQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListNfsAccessPointsQueryParamsStatus']]]
     """
     Filter access points by status.
     """
@@ -548,13 +548,13 @@ class ListNfsAccessPointsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListNfsAccessPointsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 status: Optional['ListNfsAccessPointsQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 status: pulumi.Input[Optional['ListNfsAccessPointsQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param 'ListNfsAccessPointsQueryParamsStatus' status: Filter access points by status.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input['ListNfsAccessPointsQueryParamsStatus'] status: Filter access points by status.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -563,26 +563,26 @@ class ListNfsAccessPointsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListNfsAccessPointsQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListNfsAccessPointsQueryParamsStatus']]:
         """
         Filter access points by status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListNfsAccessPointsQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListNfsAccessPointsQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 
@@ -590,11 +590,11 @@ class ListNfsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
     """
@@ -602,13 +602,13 @@ class ListNfsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListNfsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 region: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -617,26 +617,26 @@ class ListNfsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
 
@@ -644,15 +644,15 @@ class ListNfsSnapshotQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
     """
-    share_id: NotRequired[_builtins.str]
+    share_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The unique ID of an NFS share. If provided, only snapshots of this specific share will be returned.
     """
@@ -660,15 +660,15 @@ class ListNfsSnapshotQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListNfsSnapshotQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 region: Optional[_builtins.str] = None,
-                 share_id: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 share_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
-        :param _builtins.str share_id: The unique ID of an NFS share. If provided, only snapshots of this specific share will be returned.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
+        :param pulumi.Input[_builtins.str] share_id: The unique ID of an NFS share. If provided, only snapshots of this specific share will be returned.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -679,38 +679,38 @@ class ListNfsSnapshotQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="shareId")
-    def share_id(self) -> Optional[_builtins.str]:
+    def share_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The unique ID of an NFS share. If provided, only snapshots of this specific share will be returned.
         """
         return pulumi.get(self, "share_id")
 
     @share_id.setter
-    def share_id(self, value: Optional[_builtins.str]):
+    def share_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "share_id", value)
 
 
@@ -1110,7 +1110,7 @@ class ReassignCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1118,34 +1118,34 @@ class ReassignCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ReassignCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
 class ReassignPropertiesParamsPropertiesDict(TypedDict):
-    new_vpc_id: _builtins.str
+    new_vpc_id: pulumi.Input[_builtins.str]
     """
     The ID of the VPC to which the NFS share will be reassigned
     """
-    old_vpc_id: _builtins.str
+    old_vpc_id: pulumi.Input[_builtins.str]
     """
     The ID of the VPC from which the NFS share will be reassigned
     """
@@ -1153,37 +1153,37 @@ class ReassignPropertiesParamsPropertiesDict(TypedDict):
 @pulumi.input_type
 class ReassignPropertiesParamsProperties:
     def __init__(__self__, *,
-                 new_vpc_id: _builtins.str,
-                 old_vpc_id: _builtins.str):
+                 new_vpc_id: pulumi.Input[_builtins.str],
+                 old_vpc_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str new_vpc_id: The ID of the VPC to which the NFS share will be reassigned
-        :param _builtins.str old_vpc_id: The ID of the VPC from which the NFS share will be reassigned
+        :param pulumi.Input[_builtins.str] new_vpc_id: The ID of the VPC to which the NFS share will be reassigned
+        :param pulumi.Input[_builtins.str] old_vpc_id: The ID of the VPC from which the NFS share will be reassigned
         """
         pulumi.set(__self__, "new_vpc_id", new_vpc_id)
         pulumi.set(__self__, "old_vpc_id", old_vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="newVpcId")
-    def new_vpc_id(self) -> _builtins.str:
+    def new_vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the VPC to which the NFS share will be reassigned
         """
         return pulumi.get(self, "new_vpc_id")
 
     @new_vpc_id.setter
-    def new_vpc_id(self, value: _builtins.str):
+    def new_vpc_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "new_vpc_id", value)
 
     @_builtins.property
     @pulumi.getter(name="oldVpcId")
-    def old_vpc_id(self) -> _builtins.str:
+    def old_vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the VPC from which the NFS share will be reassigned
         """
         return pulumi.get(self, "old_vpc_id")
 
     @old_vpc_id.setter
-    def old_vpc_id(self, value: _builtins.str):
+    def old_vpc_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "old_vpc_id", value)
 
 
@@ -1191,7 +1191,7 @@ class ReassignQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ReassignCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ReassignCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1199,25 +1199,25 @@ class ReassignQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ReassignQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ReassignCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ReassignCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ReassignCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ReassignCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ReassignCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ReassignCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ReassignCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ReassignCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1225,7 +1225,7 @@ class ResizeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1233,30 +1233,30 @@ class ResizeCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ResizeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
 class ResizePropertiesParamsPropertiesDict(TypedDict):
-    size_gib: _builtins.int
+    size_gib: pulumi.Input[_builtins.int]
     """
     The new size for the NFS share.
     """
@@ -1264,22 +1264,22 @@ class ResizePropertiesParamsPropertiesDict(TypedDict):
 @pulumi.input_type
 class ResizePropertiesParamsProperties:
     def __init__(__self__, *,
-                 size_gib: _builtins.int):
+                 size_gib: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.int size_gib: The new size for the NFS share.
+        :param pulumi.Input[_builtins.int] size_gib: The new size for the NFS share.
         """
         pulumi.set(__self__, "size_gib", size_gib)
 
     @_builtins.property
     @pulumi.getter(name="sizeGib")
-    def size_gib(self) -> _builtins.int:
+    def size_gib(self) -> pulumi.Input[_builtins.int]:
         """
         The new size for the NFS share.
         """
         return pulumi.get(self, "size_gib")
 
     @size_gib.setter
-    def size_gib(self, value: _builtins.int):
+    def size_gib(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "size_gib", value)
 
 
@@ -1287,7 +1287,7 @@ class ResizeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ResizeCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ResizeCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1295,25 +1295,25 @@ class ResizeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ResizeQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ResizeCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ResizeCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ResizeCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ResizeCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ResizeCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ResizeCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ResizeCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ResizeCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1321,7 +1321,7 @@ class SnapshotCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1329,30 +1329,30 @@ class SnapshotCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SnapshotCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
 class SnapshotPropertiesParamsPropertiesDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Snapshot name of the NFS share
     """
@@ -1360,22 +1360,22 @@ class SnapshotPropertiesParamsPropertiesDict(TypedDict):
 @pulumi.input_type
 class SnapshotPropertiesParamsProperties:
     def __init__(__self__, *,
-                 name: _builtins.str):
+                 name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: Snapshot name of the NFS share
+        :param pulumi.Input[_builtins.str] name: Snapshot name of the NFS share
         """
         pulumi.set(__self__, "name", name)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Snapshot name of the NFS share
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
 
@@ -1383,7 +1383,7 @@ class SnapshotQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SnapshotCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SnapshotCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1391,25 +1391,25 @@ class SnapshotQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SnapshotQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SnapshotCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SnapshotCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SnapshotCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SnapshotCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SnapshotCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SnapshotCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SnapshotCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SnapshotCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -1417,7 +1417,7 @@ class SwitchPerformanceTierCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -1425,30 +1425,30 @@ class SwitchPerformanceTierCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SwitchPerformanceTierCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
 class SwitchPerformanceTierPropertiesParamsPropertiesDict(TypedDict):
-    performance_tier: _builtins.str
+    performance_tier: pulumi.Input[_builtins.str]
     """
     The performance tier to which the NFS share will be switched (e.g., standard, high).
     """
@@ -1456,22 +1456,22 @@ class SwitchPerformanceTierPropertiesParamsPropertiesDict(TypedDict):
 @pulumi.input_type
 class SwitchPerformanceTierPropertiesParamsProperties:
     def __init__(__self__, *,
-                 performance_tier: _builtins.str):
+                 performance_tier: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str performance_tier: The performance tier to which the NFS share will be switched (e.g., standard, high).
+        :param pulumi.Input[_builtins.str] performance_tier: The performance tier to which the NFS share will be switched (e.g., standard, high).
         """
         pulumi.set(__self__, "performance_tier", performance_tier)
 
     @_builtins.property
     @pulumi.getter(name="performanceTier")
-    def performance_tier(self) -> _builtins.str:
+    def performance_tier(self) -> pulumi.Input[_builtins.str]:
         """
         The performance tier to which the NFS share will be switched (e.g., standard, high).
         """
         return pulumi.get(self, "performance_tier")
 
     @performance_tier.setter
-    def performance_tier(self, value: _builtins.str):
+    def performance_tier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "performance_tier", value)
 
 
@@ -1479,7 +1479,7 @@ class SwitchPerformanceTierQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['SwitchPerformanceTierCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['SwitchPerformanceTierCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -1487,25 +1487,25 @@ class SwitchPerformanceTierQueryParamsDict(TypedDict):
 @pulumi.input_type
 class SwitchPerformanceTierQueryParams:
     def __init__(__self__, *,
-                 create: Optional['SwitchPerformanceTierCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['SwitchPerformanceTierCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'SwitchPerformanceTierCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['SwitchPerformanceTierCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['SwitchPerformanceTierCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['SwitchPerformanceTierCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['SwitchPerformanceTierCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['SwitchPerformanceTierCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

@@ -172,7 +172,7 @@ def get_image_action(action_id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'))
 def get_image_action_output(action_id: pulumi.Input[Optional[_builtins.str]] = None,
                             image_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['GetImageActionQueryParams', 'GetImageActionQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['GetImageActionQueryParams', 'GetImageActionQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageActionResult]:
     """
     Use this data source to access information about an existing resource.

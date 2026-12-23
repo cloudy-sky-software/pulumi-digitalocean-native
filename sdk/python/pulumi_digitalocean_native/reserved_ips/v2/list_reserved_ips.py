@@ -80,7 +80,7 @@ def list_reserved_ips(query_params: Optional[Union['ListReservedIPsQueryParams',
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         reserved_ips=pulumi.get(__ret__, 'reserved_ips'))
-def list_reserved_ips_output(query_params: pulumi.Input[Optional[Optional[Union['ListReservedIPsQueryParams', 'ListReservedIPsQueryParamsDict']]]] = None,
+def list_reserved_ips_output(query_params: pulumi.Input[Optional[Union['ListReservedIPsQueryParams', 'ListReservedIPsQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListReservedIPsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -42,7 +42,7 @@ class GetInferenceBatchQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -50,25 +50,25 @@ class GetInferenceBatchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetInferenceBatchQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -76,7 +76,7 @@ class GetInferenceBatchResultsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -84,25 +84,25 @@ class GetInferenceBatchResultsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetInferenceBatchResultsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -144,7 +144,7 @@ class InferenceBatchFileCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -152,25 +152,25 @@ class InferenceBatchFileCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceBatchFileCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -178,7 +178,7 @@ class InferenceBatchFileQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['InferenceBatchFileCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['InferenceBatchFileCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -186,25 +186,25 @@ class InferenceBatchFileQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceBatchFileQueryParams:
     def __init__(__self__, *,
-                 create: Optional['InferenceBatchFileCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['InferenceBatchFileCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'InferenceBatchFileCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['InferenceBatchFileCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['InferenceBatchFileCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['InferenceBatchFileCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['InferenceBatchFileCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['InferenceBatchFileCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -300,7 +300,7 @@ class InferenceCancelBatchCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -308,25 +308,25 @@ class InferenceCancelBatchCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceCancelBatchCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -334,7 +334,7 @@ class InferenceCancelBatchQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['InferenceCancelBatchCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['InferenceCancelBatchCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -342,25 +342,25 @@ class InferenceCancelBatchQueryParamsDict(TypedDict):
 @pulumi.input_type
 class InferenceCancelBatchQueryParams:
     def __init__(__self__, *,
-                 create: Optional['InferenceCancelBatchCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['InferenceCancelBatchCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'InferenceCancelBatchCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['InferenceCancelBatchCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['InferenceCancelBatchCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['InferenceCancelBatchCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['InferenceCancelBatchCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['InferenceCancelBatchCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -368,19 +368,19 @@ class ListInferenceBatchesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    after: NotRequired[_builtins.str]
+    after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Cursor for pagination. Pass the `last_id` value from the previous response to fetch the next page. Omit for the first page.
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum number of batches to return per page.
     """
-    status: NotRequired['ListInferenceBatchesQueryParamsStatus']
+    status: NotRequired[pulumi.Input[Optional['ListInferenceBatchesQueryParamsStatus']]]
     """
     Optional filter restricting results to batches in the given lifecycle state.
     """
@@ -388,17 +388,17 @@ class ListInferenceBatchesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListInferenceBatchesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 after: Optional[_builtins.str] = None,
-                 limit: Optional[_builtins.int] = None,
-                 status: Optional['ListInferenceBatchesQueryParamsStatus'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 after: pulumi.Input[Optional[_builtins.str]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional['ListInferenceBatchesQueryParamsStatus']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str after: Cursor for pagination. Pass the `last_id` value from the previous response to fetch the next page. Omit for the first page.
-        :param _builtins.int limit: Maximum number of batches to return per page.
-        :param 'ListInferenceBatchesQueryParamsStatus' status: Optional filter restricting results to batches in the given lifecycle state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] after: Cursor for pagination. Pass the `last_id` value from the previous response to fetch the next page. Omit for the first page.
+        :param pulumi.Input[_builtins.int] limit: Maximum number of batches to return per page.
+        :param pulumi.Input['ListInferenceBatchesQueryParamsStatus'] status: Optional filter restricting results to batches in the given lifecycle state.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -413,50 +413,50 @@ class ListInferenceBatchesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def after(self) -> Optional[_builtins.str]:
+    def after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Cursor for pagination. Pass the `last_id` value from the previous response to fetch the next page. Omit for the first page.
         """
         return pulumi.get(self, "after")
 
     @after.setter
-    def after(self, value: Optional[_builtins.str]):
+    def after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "after", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of batches to return per page.
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional['ListInferenceBatchesQueryParamsStatus']:
+    def status(self) -> pulumi.Input[Optional['ListInferenceBatchesQueryParamsStatus']]:
         """
         Optional filter restricting results to batches in the given lifecycle state.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional['ListInferenceBatchesQueryParamsStatus']):
+    def status(self, value: pulumi.Input[Optional['ListInferenceBatchesQueryParamsStatus']]):
         pulumi.set(self, "status", value)
 
 

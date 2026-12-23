@@ -82,7 +82,7 @@ def list_registries_repositories_v2(query_params: Optional[Union['ListRegistries
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         repositories=pulumi.get(__ret__, 'repositories'))
-def list_registries_repositories_v2_output(query_params: pulumi.Input[Optional[Optional[Union['ListRegistriesRepositoriesV2QueryParams', 'ListRegistriesRepositoriesV2QueryParamsDict']]]] = None,
+def list_registries_repositories_v2_output(query_params: pulumi.Input[Optional[Union['ListRegistriesRepositoriesV2QueryParams', 'ListRegistriesRepositoriesV2QueryParamsDict']]] = None,
                                            registry_name: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListRegistriesRepositoriesV2Result]:
     """

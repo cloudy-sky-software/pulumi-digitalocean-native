@@ -92,7 +92,7 @@ def list_genai_agent_api_keys(agent_uuid: Optional[_builtins.str] = None,
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
 def list_genai_agent_api_keys_output(agent_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['ListGenaiAgentApiKeysQueryParams', 'ListGenaiAgentApiKeysQueryParamsDict']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['ListGenaiAgentApiKeysQueryParams', 'ListGenaiAgentApiKeysQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiAgentApiKeysResult]:
     """
     Use this data source to access information about an existing resource.

@@ -66,7 +66,7 @@ def list_vector_databases_backups(id: Optional[_builtins.str] = None,
     return AwaitableListVectorDatabasesBackupsResult(
         backups=pulumi.get(__ret__, 'backups'))
 def list_vector_databases_backups_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['ListVectorDatabasesBackupsQueryParams', 'ListVectorDatabasesBackupsQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['ListVectorDatabasesBackupsQueryParams', 'ListVectorDatabasesBackupsQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVectorDatabasesBackupsResult]:
     """
     Use this data source to access information about an existing resource.

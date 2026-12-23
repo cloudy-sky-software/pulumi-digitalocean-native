@@ -80,7 +80,7 @@ def list_vpc_peerings(query_params: Optional[Union['ListVpcPeeringsQueryParams',
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         vpc_peerings=pulumi.get(__ret__, 'vpc_peerings'))
-def list_vpc_peerings_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcPeeringsQueryParams', 'ListVpcPeeringsQueryParamsDict']]]] = None,
+def list_vpc_peerings_output(query_params: pulumi.Input[Optional[Union['ListVpcPeeringsQueryParams', 'ListVpcPeeringsQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcPeeringsResult]:
     """
     Use this data source to access information about an existing resource.

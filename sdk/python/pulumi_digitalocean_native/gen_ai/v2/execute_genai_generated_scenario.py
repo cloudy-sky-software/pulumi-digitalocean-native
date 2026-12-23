@@ -140,11 +140,11 @@ def execute_genai_generated_scenario(generator_model_uuid: Optional[_builtins.st
         num_scenarios=pulumi.get(__ret__, 'num_scenarios'),
         query_params=pulumi.get(__ret__, 'query_params'),
         scenario_set=pulumi.get(__ret__, 'scenario_set'))
-def execute_genai_generated_scenario_output(generator_model_uuid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            goal_description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            num_scenarios: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['GenaiGeneratedScenarioQueryParams', 'GenaiGeneratedScenarioQueryParamsDict', 'outputs.GenaiGeneratedScenarioQueryParams']]]] = None,
+def execute_genai_generated_scenario_output(generator_model_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                                            goal_description: pulumi.Input[Optional[_builtins.str]] = None,
+                                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            num_scenarios: pulumi.Input[Optional[_builtins.int]] = None,
+                                            query_params: pulumi.Input[Optional[Union['GenaiGeneratedScenarioQueryParams', 'GenaiGeneratedScenarioQueryParamsDict', 'outputs.GenaiGeneratedScenarioQueryParams']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiGeneratedScenarioResult]:
     """
     Public parameters for dispatching goal-driven scenario generation.

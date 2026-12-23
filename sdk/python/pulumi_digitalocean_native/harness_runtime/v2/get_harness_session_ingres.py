@@ -66,7 +66,7 @@ def get_harness_session_ingres(query_params: Optional[Union['GetHarnessSessionIn
 
     return AwaitableGetHarnessSessionIngresResult(
         ingress_url=pulumi.get(__ret__, 'ingress_url'))
-def get_harness_session_ingres_output(query_params: pulumi.Input[Optional[Optional[Union['GetHarnessSessionIngresQueryParams', 'GetHarnessSessionIngresQueryParamsDict']]]] = None,
+def get_harness_session_ingres_output(query_params: pulumi.Input[Optional[Union['GetHarnessSessionIngresQueryParams', 'GetHarnessSessionIngresQueryParamsDict']]] = None,
                                       session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessSessionIngresResult]:
     """

@@ -83,7 +83,7 @@ def list_vpc_routes(query_params: Optional[Union['ListVpcRoutesQueryParams', 'Li
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         routes=pulumi.get(__ret__, 'routes'))
-def list_vpc_routes_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcRoutesQueryParams', 'ListVpcRoutesQueryParamsDict']]]] = None,
+def list_vpc_routes_output(query_params: pulumi.Input[Optional[Union['ListVpcRoutesQueryParams', 'ListVpcRoutesQueryParamsDict']]] = None,
                            vpc_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcRoutesResult]:
     """

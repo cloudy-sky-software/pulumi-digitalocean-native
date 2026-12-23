@@ -63,7 +63,7 @@ def list_genai_workspaces(query_params: Optional[Union['ListGenaiWorkspacesQuery
 
     return AwaitableListGenaiWorkspacesResult(
         workspaces=pulumi.get(__ret__, 'workspaces'))
-def list_genai_workspaces_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiWorkspacesQueryParams', 'ListGenaiWorkspacesQueryParamsDict']]]] = None,
+def list_genai_workspaces_output(query_params: pulumi.Input[Optional[Union['ListGenaiWorkspacesQueryParams', 'ListGenaiWorkspacesQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiWorkspacesResult]:
     """
     Use this data source to access information about an existing resource.

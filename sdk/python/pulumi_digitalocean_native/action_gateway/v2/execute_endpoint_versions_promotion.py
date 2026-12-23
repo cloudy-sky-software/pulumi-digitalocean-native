@@ -135,7 +135,7 @@ def execute_endpoint_versions_promotion(endpoint_id: Optional[_builtins.str] = N
         version_id=pulumi.get(__ret__, 'version_id'),
         version_mcp_url=pulumi.get(__ret__, 'version_mcp_url'))
 def execute_endpoint_versions_promotion_output(endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               query_params: pulumi.Input[Optional[Optional[Union['EndpointVersionsPromotionQueryParams', 'EndpointVersionsPromotionQueryParamsDict', 'outputs.EndpointVersionsPromotionQueryParams']]]] = None,
+                                               query_params: pulumi.Input[Optional[Union['EndpointVersionsPromotionQueryParams', 'EndpointVersionsPromotionQueryParamsDict', 'outputs.EndpointVersionsPromotionQueryParams']]] = None,
                                                version_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteEndpointVersionsPromotionResult]:
     """

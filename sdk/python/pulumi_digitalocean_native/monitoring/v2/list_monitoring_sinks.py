@@ -63,7 +63,7 @@ def list_monitoring_sinks(query_params: Optional[Union['ListMonitoringSinksQuery
 
     return AwaitableListMonitoringSinksResult(
         sinks=pulumi.get(__ret__, 'sinks'))
-def list_monitoring_sinks_output(query_params: pulumi.Input[Optional[Optional[Union['ListMonitoringSinksQueryParams', 'ListMonitoringSinksQueryParamsDict']]]] = None,
+def list_monitoring_sinks_output(query_params: pulumi.Input[Optional[Union['ListMonitoringSinksQueryParams', 'ListMonitoringSinksQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMonitoringSinksResult]:
     """
     Use this data source to access information about an existing resource.

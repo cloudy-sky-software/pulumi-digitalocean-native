@@ -61,7 +61,7 @@ def list_droplets_neighbors_ids(query_params: Optional[Union['ListDropletsNeighb
 
     return AwaitableListDropletsNeighborsIdsResult(
         neighbor_ids=pulumi.get(__ret__, 'neighbor_ids'))
-def list_droplets_neighbors_ids_output(query_params: pulumi.Input[Optional[Optional[Union['ListDropletsNeighborsIdsQueryParams', 'ListDropletsNeighborsIdsQueryParamsDict']]]] = None,
+def list_droplets_neighbors_ids_output(query_params: pulumi.Input[Optional[Union['ListDropletsNeighborsIdsQueryParams', 'ListDropletsNeighborsIdsQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsNeighborsIdsResult]:
     """
     Use this data source to access information about an existing resource.

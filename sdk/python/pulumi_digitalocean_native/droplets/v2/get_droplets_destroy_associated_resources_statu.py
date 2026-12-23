@@ -108,7 +108,7 @@ def get_droplets_destroy_associated_resources_statu(droplet_id: Optional[_builti
         failures=pulumi.get(__ret__, 'failures'),
         resources=pulumi.get(__ret__, 'resources'))
 def get_droplets_destroy_associated_resources_statu_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           query_params: pulumi.Input[Optional[Optional[Union['GetDropletsDestroyAssociatedResourcesStatuQueryParams', 'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict']]]] = None,
+                                                           query_params: pulumi.Input[Optional[Union['GetDropletsDestroyAssociatedResourcesStatuQueryParams', 'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict']]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDropletsDestroyAssociatedResourcesStatuResult]:
     """
     Use this data source to access information about an existing resource.

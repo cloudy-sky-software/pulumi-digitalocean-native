@@ -69,7 +69,7 @@ def get_genai_scenario_set(query_params: Optional[Union['GetGenaiScenarioSetQuer
 
     return AwaitableGetGenaiScenarioSetResult(
         scenario_set=pulumi.get(__ret__, 'scenario_set'))
-def get_genai_scenario_set_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiScenarioSetQueryParams', 'GetGenaiScenarioSetQueryParamsDict']]]] = None,
+def get_genai_scenario_set_output(query_params: pulumi.Input[Optional[Union['GetGenaiScenarioSetQueryParams', 'GetGenaiScenarioSetQueryParamsDict']]] = None,
                                   scenario_set_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiScenarioSetResult]:
     """

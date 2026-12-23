@@ -76,7 +76,7 @@ def list_functions_access_key(namespace_id: Optional[_builtins.str] = None,
         access_keys=pulumi.get(__ret__, 'access_keys'),
         count=pulumi.get(__ret__, 'count'))
 def list_functions_access_key_output(namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['ListFunctionsAccessKeyQueryParams', 'ListFunctionsAccessKeyQueryParamsDict']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['ListFunctionsAccessKeyQueryParams', 'ListFunctionsAccessKeyQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListFunctionsAccessKeyResult]:
     """
     Use this data source to access information about an existing resource.

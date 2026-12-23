@@ -67,7 +67,7 @@ def get_databases_replica(database_cluster_uuid: Optional[_builtins.str] = None,
     return AwaitableGetDatabasesReplicaResult(
         replica=pulumi.get(__ret__, 'replica'))
 def get_databases_replica_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesReplicaQueryParams', 'GetDatabasesReplicaQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['GetDatabasesReplicaQueryParams', 'GetDatabasesReplicaQueryParamsDict']]] = None,
                                  replica_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesReplicaResult]:
     """

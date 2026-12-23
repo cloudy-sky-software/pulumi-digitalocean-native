@@ -88,9 +88,9 @@ def execute_sandboxes_commands_signal(pid: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         signal=pulumi.get(__ret__, 'signal'))
 def execute_sandboxes_commands_signal_output(pid: pulumi.Input[Optional[_builtins.str]] = None,
-                                             query_params: pulumi.Input[Optional[Optional[Union['SandboxesCommandsSignalQueryParams', 'SandboxesCommandsSignalQueryParamsDict', 'outputs.SandboxesCommandsSignalQueryParams']]]] = None,
+                                             query_params: pulumi.Input[Optional[Union['SandboxesCommandsSignalQueryParams', 'SandboxesCommandsSignalQueryParamsDict', 'outputs.SandboxesCommandsSignalQueryParams']]] = None,
                                              sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             signal: pulumi.Input[Optional[Optional['Signal']]] = None,
+                                             signal: pulumi.Input[Optional['Signal']] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesCommandsSignalResult]:
     """
     The body of a signal-sandbox-command request.

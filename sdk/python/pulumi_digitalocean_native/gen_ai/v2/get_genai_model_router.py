@@ -68,7 +68,7 @@ def get_genai_model_router(query_params: Optional[Union['GetGenaiModelRouterQuer
 
     return AwaitableGetGenaiModelRouterResult(
         model_router=pulumi.get(__ret__, 'model_router'))
-def get_genai_model_router_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiModelRouterQueryParams', 'GetGenaiModelRouterQueryParamsDict']]]] = None,
+def get_genai_model_router_output(query_params: pulumi.Input[Optional[Union['GetGenaiModelRouterQueryParams', 'GetGenaiModelRouterQueryParamsDict']]] = None,
                                   uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiModelRouterResult]:
     """

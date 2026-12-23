@@ -58,7 +58,7 @@ class ConvertCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -66,25 +66,25 @@ class ConvertCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConvertCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -92,7 +92,7 @@ class ConvertQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ConvertCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ConvertCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -100,25 +100,25 @@ class ConvertQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ConvertQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ConvertCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ConvertCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ConvertCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ConvertCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ConvertCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ConvertCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ConvertCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ConvertCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -126,7 +126,7 @@ class GetImageActionQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -134,25 +134,25 @@ class GetImageActionQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetImageActionQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -160,7 +160,7 @@ class GetImageQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -168,25 +168,25 @@ class GetImageQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetImageQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -194,7 +194,7 @@ class ImagesAccountTransferAcceptCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -202,25 +202,25 @@ class ImagesAccountTransferAcceptCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferAcceptCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -228,7 +228,7 @@ class ImagesAccountTransferAcceptQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ImagesAccountTransferAcceptCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ImagesAccountTransferAcceptCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -236,25 +236,25 @@ class ImagesAccountTransferAcceptQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferAcceptQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ImagesAccountTransferAcceptCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ImagesAccountTransferAcceptCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ImagesAccountTransferAcceptCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ImagesAccountTransferAcceptCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ImagesAccountTransferAcceptCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ImagesAccountTransferAcceptCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ImagesAccountTransferAcceptCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ImagesAccountTransferAcceptCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -262,7 +262,7 @@ class ImagesAccountTransferCancelCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -270,25 +270,25 @@ class ImagesAccountTransferCancelCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferCancelCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -296,7 +296,7 @@ class ImagesAccountTransferCancelQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ImagesAccountTransferCancelCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ImagesAccountTransferCancelCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -304,25 +304,25 @@ class ImagesAccountTransferCancelQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferCancelQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ImagesAccountTransferCancelCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ImagesAccountTransferCancelCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ImagesAccountTransferCancelCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ImagesAccountTransferCancelCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ImagesAccountTransferCancelCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ImagesAccountTransferCancelCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ImagesAccountTransferCancelCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ImagesAccountTransferCancelCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -330,7 +330,7 @@ class ImagesAccountTransferCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -338,25 +338,25 @@ class ImagesAccountTransferCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -364,7 +364,7 @@ class ImagesAccountTransferDeclineCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -372,25 +372,25 @@ class ImagesAccountTransferDeclineCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferDeclineCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -398,7 +398,7 @@ class ImagesAccountTransferDeclineQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ImagesAccountTransferDeclineCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ImagesAccountTransferDeclineCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -406,25 +406,25 @@ class ImagesAccountTransferDeclineQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferDeclineQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ImagesAccountTransferDeclineCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ImagesAccountTransferDeclineCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ImagesAccountTransferDeclineCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ImagesAccountTransferDeclineCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ImagesAccountTransferDeclineCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ImagesAccountTransferDeclineCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ImagesAccountTransferDeclineCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ImagesAccountTransferDeclineCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -432,7 +432,7 @@ class ImagesAccountTransferQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ImagesAccountTransferCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ImagesAccountTransferCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -440,25 +440,25 @@ class ImagesAccountTransferQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesAccountTransferQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ImagesAccountTransferCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ImagesAccountTransferCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ImagesAccountTransferCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ImagesAccountTransferCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ImagesAccountTransferCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ImagesAccountTransferCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ImagesAccountTransferCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ImagesAccountTransferCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -466,7 +466,7 @@ class ImagesCustomCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -474,25 +474,25 @@ class ImagesCustomCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesCustomCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -500,7 +500,7 @@ class ImagesCustomQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['ImagesCustomCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['ImagesCustomCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -508,25 +508,25 @@ class ImagesCustomQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ImagesCustomQueryParams:
     def __init__(__self__, *,
-                 create: Optional['ImagesCustomCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['ImagesCustomCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'ImagesCustomCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['ImagesCustomCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['ImagesCustomCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['ImagesCustomCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['ImagesCustomCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['ImagesCustomCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -534,7 +534,7 @@ class ListImageActionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -542,25 +542,25 @@ class ListImageActionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListImageActionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -568,27 +568,27 @@ class ListImagesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
-    private: NotRequired[_builtins.bool]
+    private: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Used to filter only user images.
     """
-    tag_name: NotRequired[_builtins.str]
+    tag_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Used to filter images by a specific tag.
     """
-    type: NotRequired['ListImagesQueryParamsType']
+    type: NotRequired[pulumi.Input[Optional['ListImagesQueryParamsType']]]
     """
     Filters results based on image type which can be either `application` or `distribution`.
     """
@@ -596,21 +596,21 @@ class ListImagesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListImagesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 private: Optional[_builtins.bool] = None,
-                 tag_name: Optional[_builtins.str] = None,
-                 type: Optional['ListImagesQueryParamsType'] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 private: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tag_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional['ListImagesQueryParamsType']] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
-        :param _builtins.bool private: Used to filter only user images.
-        :param _builtins.str tag_name: Used to filter images by a specific tag.
-        :param 'ListImagesQueryParamsType' type: Filters results based on image type which can be either `application` or `distribution`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
+        :param pulumi.Input[_builtins.bool] private: Used to filter only user images.
+        :param pulumi.Input[_builtins.str] tag_name: Used to filter images by a specific tag.
+        :param pulumi.Input['ListImagesQueryParamsType'] type: Filters results based on image type which can be either `application` or `distribution`.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -631,74 +631,74 @@ class ListImagesQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter
-    def private(self) -> Optional[_builtins.bool]:
+    def private(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Used to filter only user images.
         """
         return pulumi.get(self, "private")
 
     @private.setter
-    def private(self, value: Optional[_builtins.bool]):
+    def private(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "private", value)
 
     @_builtins.property
     @pulumi.getter(name="tagName")
-    def tag_name(self) -> Optional[_builtins.str]:
+    def tag_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Used to filter images by a specific tag.
         """
         return pulumi.get(self, "tag_name")
 
     @tag_name.setter
-    def tag_name(self, value: Optional[_builtins.str]):
+    def tag_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tag_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['ListImagesQueryParamsType']:
+    def type(self) -> pulumi.Input[Optional['ListImagesQueryParamsType']]:
         """
         Filters results based on image type which can be either `application` or `distribution`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['ListImagesQueryParamsType']):
+    def type(self, value: pulumi.Input[Optional['ListImagesQueryParamsType']]):
         pulumi.set(self, "type", value)
 
 
@@ -706,7 +706,7 @@ class TransferCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -714,25 +714,25 @@ class TransferCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class TransferCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -740,7 +740,7 @@ class TransferQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['TransferCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['TransferCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -748,25 +748,25 @@ class TransferQueryParamsDict(TypedDict):
 @pulumi.input_type
 class TransferQueryParams:
     def __init__(__self__, *,
-                 create: Optional['TransferCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['TransferCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'TransferCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['TransferCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['TransferCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['TransferCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['TransferCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['TransferCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 

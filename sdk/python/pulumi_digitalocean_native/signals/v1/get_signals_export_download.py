@@ -81,7 +81,7 @@ def get_signals_export_download(export_id: Optional[_builtins.str] = None,
         download_url=pulumi.get(__ret__, 'download_url'),
         expires_at=pulumi.get(__ret__, 'expires_at'))
 def get_signals_export_download_output(export_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['GetSignalsExportDownloadQueryParams', 'GetSignalsExportDownloadQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['GetSignalsExportDownloadQueryParams', 'GetSignalsExportDownloadQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSignalsExportDownloadResult]:
     """
     Use this data source to access information about an existing resource.

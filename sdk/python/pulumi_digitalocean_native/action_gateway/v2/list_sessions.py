@@ -79,7 +79,7 @@ def list_sessions(query_params: Optional[Union['ListSessionsQueryParams', 'ListS
     return AwaitableListSessionsResult(
         pagination=pulumi.get(__ret__, 'pagination'),
         sessions=pulumi.get(__ret__, 'sessions'))
-def list_sessions_output(query_params: pulumi.Input[Optional[Optional[Union['ListSessionsQueryParams', 'ListSessionsQueryParamsDict']]]] = None,
+def list_sessions_output(query_params: pulumi.Input[Optional[Union['ListSessionsQueryParams', 'ListSessionsQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSessionsResult]:
     """
     Use this data source to access information about an existing resource.

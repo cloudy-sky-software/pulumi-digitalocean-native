@@ -64,7 +64,7 @@ def list_databases_replicas(database_cluster_uuid: Optional[_builtins.str] = Non
     return AwaitableListDatabasesReplicasResult(
         replicas=pulumi.get(__ret__, 'replicas'))
 def list_databases_replicas_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesReplicasQueryParams', 'ListDatabasesReplicasQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['ListDatabasesReplicasQueryParams', 'ListDatabasesReplicasQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesReplicasResult]:
     """
     Use this data source to access information about an existing resource.

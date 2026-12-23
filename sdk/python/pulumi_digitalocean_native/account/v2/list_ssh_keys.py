@@ -79,7 +79,7 @@ def list_ssh_keys(query_params: Optional[Union['ListSshKeysQueryParams', 'ListSs
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         ssh_keys=pulumi.get(__ret__, 'ssh_keys'))
-def list_ssh_keys_output(query_params: pulumi.Input[Optional[Optional[Union['ListSshKeysQueryParams', 'ListSshKeysQueryParamsDict']]]] = None,
+def list_ssh_keys_output(query_params: pulumi.Input[Optional[Union['ListSshKeysQueryParams', 'ListSshKeysQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSshKeysResult]:
     """
     Use this data source to access information about an existing resource.

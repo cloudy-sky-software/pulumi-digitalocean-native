@@ -117,7 +117,7 @@ def get_inference_batch_results(batch_id: Optional[_builtins.str] = None,
         output_file_url=pulumi.get(__ret__, 'output_file_url'),
         result_available=pulumi.get(__ret__, 'result_available'))
 def get_inference_batch_results_output(batch_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['GetInferenceBatchResultsQueryParams', 'GetInferenceBatchResultsQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['GetInferenceBatchResultsQueryParams', 'GetInferenceBatchResultsQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInferenceBatchResultsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -80,7 +80,7 @@ def list_images(query_params: Optional[Union['ListImagesQueryParams', 'ListImage
         images=pulumi.get(__ret__, 'images'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_images_output(query_params: pulumi.Input[Optional[Optional[Union['ListImagesQueryParams', 'ListImagesQueryParamsDict']]]] = None,
+def list_images_output(query_params: pulumi.Input[Optional[Union['ListImagesQueryParams', 'ListImagesQueryParamsDict']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListImagesResult]:
     """
     Use this data source to access information about an existing resource.

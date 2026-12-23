@@ -63,7 +63,7 @@ def get_kubernetes_status_message(cluster_id: Optional[_builtins.str] = None,
     return AwaitableGetKubernetesStatusMessageResult(
         messages=pulumi.get(__ret__, 'messages'))
 def get_kubernetes_status_message_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GetKubernetesStatusMessageQueryParams', 'GetKubernetesStatusMessageQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GetKubernetesStatusMessageQueryParams', 'GetKubernetesStatusMessageQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKubernetesStatusMessageResult]:
     """
     Use this data source to access information about an existing resource.

@@ -109,8 +109,8 @@ def execute_snapshot(droplet_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
 def execute_snapshot_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['SnapshotQueryParams', 'SnapshotQueryParamsDict', 'outputs.SnapshotQueryParams']]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            query_params: pulumi.Input[Optional[Union['SnapshotQueryParams', 'SnapshotQueryParamsDict', 'outputs.SnapshotQueryParams']]] = None,
                             type: pulumi.Input[Optional['DropletActionType']] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSnapshotResult]:
     """

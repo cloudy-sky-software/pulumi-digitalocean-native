@@ -110,7 +110,7 @@ def execute_assign(droplet_id: Optional[_builtins.int] = None,
         type=pulumi.get(__ret__, 'type'))
 def execute_assign_output(droplet_id: pulumi.Input[Optional[_builtins.int]] = None,
                           floating_ip: pulumi.Input[Optional[_builtins.str]] = None,
-                          query_params: pulumi.Input[Optional[Optional[Union['AssignQueryParams', 'AssignQueryParamsDict', 'outputs.AssignQueryParams']]]] = None,
+                          query_params: pulumi.Input[Optional[Union['AssignQueryParams', 'AssignQueryParamsDict', 'outputs.AssignQueryParams']]] = None,
                           type: pulumi.Input[Optional['FloatingIPsActionType']] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAssignResult]:
     """

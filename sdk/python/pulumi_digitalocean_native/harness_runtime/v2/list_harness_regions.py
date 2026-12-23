@@ -65,7 +65,7 @@ def list_harness_regions(query_params: Optional[Union['ListHarnessRegionsQueryPa
 
     return AwaitableListHarnessRegionsResult(
         regions=pulumi.get(__ret__, 'regions'))
-def list_harness_regions_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessRegionsQueryParams', 'ListHarnessRegionsQueryParamsDict']]]] = None,
+def list_harness_regions_output(query_params: pulumi.Input[Optional[Union['ListHarnessRegionsQueryParams', 'ListHarnessRegionsQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessRegionsResult]:
     """
     Use this data source to access information about an existing resource.

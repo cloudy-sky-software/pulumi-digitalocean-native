@@ -78,8 +78,8 @@ def execute_registries_validate_name(name: Optional[_builtins.str] = None,
     return AwaitableExecuteRegistriesValidateNameResult(
         name=pulumi.get(__ret__, 'name'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_registries_validate_name_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['RegistriesValidateNameQueryParams', 'RegistriesValidateNameQueryParamsDict', 'outputs.RegistriesValidateNameQueryParams']]]] = None,
+def execute_registries_validate_name_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            query_params: pulumi.Input[Optional[Union['RegistriesValidateNameQueryParams', 'RegistriesValidateNameQueryParamsDict', 'outputs.RegistriesValidateNameQueryParams']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteRegistriesValidateNameResult]:
     """
     Use this data source to access information about an existing resource.

@@ -62,7 +62,7 @@ def get_registries_docker_credential(query_params: Optional[Union['GetRegistries
 
     return AwaitableGetRegistriesDockerCredentialResult(
         auths=pulumi.get(__ret__, 'auths'))
-def get_registries_docker_credential_output(query_params: pulumi.Input[Optional[Optional[Union['GetRegistriesDockerCredentialQueryParams', 'GetRegistriesDockerCredentialQueryParamsDict']]]] = None,
+def get_registries_docker_credential_output(query_params: pulumi.Input[Optional[Union['GetRegistriesDockerCredentialQueryParams', 'GetRegistriesDockerCredentialQueryParamsDict']]] = None,
                                             registry_name: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistriesDockerCredentialResult]:
     """

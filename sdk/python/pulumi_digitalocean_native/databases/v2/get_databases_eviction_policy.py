@@ -73,7 +73,7 @@ def get_databases_eviction_policy(database_cluster_uuid: Optional[_builtins.str]
     return AwaitableGetDatabasesEvictionPolicyResult(
         eviction_policy=pulumi.get(__ret__, 'eviction_policy'))
 def get_databases_eviction_policy_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesEvictionPolicyQueryParams', 'GetDatabasesEvictionPolicyQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GetDatabasesEvictionPolicyQueryParams', 'GetDatabasesEvictionPolicyQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesEvictionPolicyResult]:
     """
     Use this data source to access information about an existing resource.

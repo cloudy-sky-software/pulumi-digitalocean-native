@@ -59,7 +59,7 @@ def list_functions_namespaces(query_params: Optional[Union['ListFunctionsNamespa
 
     return AwaitableListFunctionsNamespacesResult(
         namespaces=pulumi.get(__ret__, 'namespaces'))
-def list_functions_namespaces_output(query_params: pulumi.Input[Optional[Optional[Union['ListFunctionsNamespacesQueryParams', 'ListFunctionsNamespacesQueryParamsDict']]]] = None,
+def list_functions_namespaces_output(query_params: pulumi.Input[Optional[Union['ListFunctionsNamespacesQueryParams', 'ListFunctionsNamespacesQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListFunctionsNamespacesResult]:
     """
     Use this data source to access information about an existing resource.

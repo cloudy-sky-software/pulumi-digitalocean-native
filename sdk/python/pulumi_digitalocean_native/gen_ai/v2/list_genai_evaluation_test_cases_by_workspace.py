@@ -63,7 +63,7 @@ def list_genai_evaluation_test_cases_by_workspace(query_params: Optional[Union['
 
     return AwaitableListGenaiEvaluationTestCasesByWorkspaceResult(
         evaluation_test_cases=pulumi.get(__ret__, 'evaluation_test_cases'))
-def list_genai_evaluation_test_cases_by_workspace_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiEvaluationTestCasesByWorkspaceQueryParams', 'ListGenaiEvaluationTestCasesByWorkspaceQueryParamsDict']]]] = None,
+def list_genai_evaluation_test_cases_by_workspace_output(query_params: pulumi.Input[Optional[Union['ListGenaiEvaluationTestCasesByWorkspaceQueryParams', 'ListGenaiEvaluationTestCasesByWorkspaceQueryParamsDict']]] = None,
                                                          workspace_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiEvaluationTestCasesByWorkspaceResult]:
     """

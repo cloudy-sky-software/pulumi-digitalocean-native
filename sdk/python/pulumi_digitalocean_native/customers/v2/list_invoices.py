@@ -92,7 +92,7 @@ def list_invoices(query_params: Optional[Union['ListInvoicesQueryParams', 'ListI
         invoices=pulumi.get(__ret__, 'invoices'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_invoices_output(query_params: pulumi.Input[Optional[Optional[Union['ListInvoicesQueryParams', 'ListInvoicesQueryParamsDict']]]] = None,
+def list_invoices_output(query_params: pulumi.Input[Optional[Union['ListInvoicesQueryParams', 'ListInvoicesQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListInvoicesResult]:
     """
     Use this data source to access information about an existing resource.

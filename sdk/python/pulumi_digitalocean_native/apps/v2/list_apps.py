@@ -80,7 +80,7 @@ def list_apps(query_params: Optional[Union['ListAppsQueryParams', 'ListAppsQuery
         apps=pulumi.get(__ret__, 'apps'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_apps_output(query_params: pulumi.Input[Optional[Optional[Union['ListAppsQueryParams', 'ListAppsQueryParamsDict']]]] = None,
+def list_apps_output(query_params: pulumi.Input[Optional[Union['ListAppsQueryParams', 'ListAppsQueryParamsDict']]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppsResult]:
     """
     Use this data source to access information about an existing resource.

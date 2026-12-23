@@ -67,7 +67,7 @@ def get_domains_record(domain_name: Optional[_builtins.str] = None,
         domain_record=pulumi.get(__ret__, 'domain_record'))
 def get_domains_record_output(domain_name: pulumi.Input[Optional[_builtins.str]] = None,
                               domain_record_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              query_params: pulumi.Input[Optional[Optional[Union['GetDomainsRecordQueryParams', 'GetDomainsRecordQueryParamsDict']]]] = None,
+                              query_params: pulumi.Input[Optional[Union['GetDomainsRecordQueryParams', 'GetDomainsRecordQueryParamsDict']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsRecordResult]:
     """
     Use this data source to access information about an existing resource.

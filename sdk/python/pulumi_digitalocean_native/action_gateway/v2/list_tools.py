@@ -104,7 +104,7 @@ def list_tools(query_params: Optional[Union['ListToolsQueryParams', 'ListToolsQu
         pagination=pulumi.get(__ret__, 'pagination'),
         tools=pulumi.get(__ret__, 'tools'),
         version=pulumi.get(__ret__, 'version'))
-def list_tools_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolsQueryParams', 'ListToolsQueryParamsDict']]]] = None,
+def list_tools_output(query_params: pulumi.Input[Optional[Union['ListToolsQueryParams', 'ListToolsQueryParamsDict']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolsResult]:
     """
     Use this data source to access information about an existing resource.

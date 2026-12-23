@@ -65,7 +65,7 @@ def list_harness_session_sandbox_sizes(query_params: Optional[Union['ListHarness
 
     return AwaitableListHarnessSessionSandboxSizesResult(
         sizes=pulumi.get(__ret__, 'sizes'))
-def list_harness_session_sandbox_sizes_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessSessionSandboxSizesQueryParams', 'ListHarnessSessionSandboxSizesQueryParamsDict']]]] = None,
+def list_harness_session_sandbox_sizes_output(query_params: pulumi.Input[Optional[Union['ListHarnessSessionSandboxSizesQueryParams', 'ListHarnessSessionSandboxSizesQueryParamsDict']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessSessionSandboxSizesResult]:
     """
     Use this data source to access information about an existing resource.

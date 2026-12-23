@@ -64,7 +64,7 @@ def get_firewall(firewall_id: Optional[_builtins.str] = None,
     return AwaitableGetFirewallResult(
         firewall=pulumi.get(__ret__, 'firewall'))
 def get_firewall_output(firewall_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        query_params: pulumi.Input[Optional[Optional[Union['GetFirewallQueryParams', 'GetFirewallQueryParamsDict']]]] = None,
+                        query_params: pulumi.Input[Optional[Union['GetFirewallQueryParams', 'GetFirewallQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFirewallResult]:
     """
     Use this data source to access information about an existing resource.

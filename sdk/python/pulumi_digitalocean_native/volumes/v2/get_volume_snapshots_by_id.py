@@ -63,7 +63,7 @@ def get_volume_snapshots_by_id(query_params: Optional[Union['GetVolumeSnapshotsB
 
     return AwaitableGetVolumeSnapshotsByIdResult(
         snapshot=pulumi.get(__ret__, 'snapshot'))
-def get_volume_snapshots_by_id_output(query_params: pulumi.Input[Optional[Optional[Union['GetVolumeSnapshotsByIdQueryParams', 'GetVolumeSnapshotsByIdQueryParamsDict']]]] = None,
+def get_volume_snapshots_by_id_output(query_params: pulumi.Input[Optional[Union['GetVolumeSnapshotsByIdQueryParams', 'GetVolumeSnapshotsByIdQueryParamsDict']]] = None,
                                       snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeSnapshotsByIdResult]:
     """

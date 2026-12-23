@@ -66,7 +66,7 @@ def get_sandboxes_template(query_params: Optional[Union['GetSandboxesTemplateQue
 
     return AwaitableGetSandboxesTemplateResult(
         template=pulumi.get(__ret__, 'template'))
-def get_sandboxes_template_output(query_params: pulumi.Input[Optional[Optional[Union['GetSandboxesTemplateQueryParams', 'GetSandboxesTemplateQueryParamsDict']]]] = None,
+def get_sandboxes_template_output(query_params: pulumi.Input[Optional[Union['GetSandboxesTemplateQueryParams', 'GetSandboxesTemplateQueryParamsDict']]] = None,
                                   template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSandboxesTemplateResult]:
     """

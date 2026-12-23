@@ -68,7 +68,7 @@ def list_mcp_servers_tools(query_params: Optional[Union['ListMcpServersToolsQuer
 
     return AwaitableListMcpServersToolsResult(
         tools=pulumi.get(__ret__, 'tools'))
-def list_mcp_servers_tools_output(query_params: pulumi.Input[Optional[Optional[Union['ListMcpServersToolsQueryParams', 'ListMcpServersToolsQueryParamsDict']]]] = None,
+def list_mcp_servers_tools_output(query_params: pulumi.Input[Optional[Union['ListMcpServersToolsQueryParams', 'ListMcpServersToolsQueryParamsDict']]] = None,
                                   server_ref: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMcpServersToolsResult]:
     """

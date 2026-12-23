@@ -79,7 +79,7 @@ def list_vpcs(query_params: Optional[Union['ListVpcsQueryParams', 'ListVpcsQuery
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         vpcs=pulumi.get(__ret__, 'vpcs'))
-def list_vpcs_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcsQueryParams', 'ListVpcsQueryParamsDict']]]] = None,
+def list_vpcs_output(query_params: pulumi.Input[Optional[Union['ListVpcsQueryParams', 'ListVpcsQueryParamsDict']]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcsResult]:
     """
     Use this data source to access information about an existing resource.

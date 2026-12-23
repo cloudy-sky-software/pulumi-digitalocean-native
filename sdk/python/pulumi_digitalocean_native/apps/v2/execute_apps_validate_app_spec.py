@@ -173,8 +173,8 @@ def execute_apps_validate_app_spec(app_id: Optional[_builtins.str] = None,
         existing_static_apps=pulumi.get(__ret__, 'existing_static_apps'),
         query_params=pulumi.get(__ret__, 'query_params'),
         spec=pulumi.get(__ret__, 'spec'))
-def execute_apps_validate_app_spec_output(app_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          query_params: pulumi.Input[Optional[Optional[Union['AppsValidateAppSpecQueryParams', 'AppsValidateAppSpecQueryParamsDict', 'outputs.AppsValidateAppSpecQueryParams']]]] = None,
+def execute_apps_validate_app_spec_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          query_params: pulumi.Input[Optional[Union['AppsValidateAppSpecQueryParams', 'AppsValidateAppSpecQueryParamsDict', 'outputs.AppsValidateAppSpecQueryParams']]] = None,
                                           spec: pulumi.Input[Optional[Union['AppSpec', 'AppSpecDict', 'outputs.AppSpec']]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsValidateAppSpecResult]:
     """

@@ -80,7 +80,7 @@ def list_kubernetes_clusters(query_params: Optional[Union['ListKubernetesCluster
         kubernetes_clusters=pulumi.get(__ret__, 'kubernetes_clusters'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_kubernetes_clusters_output(query_params: pulumi.Input[Optional[Optional[Union['ListKubernetesClustersQueryParams', 'ListKubernetesClustersQueryParamsDict']]]] = None,
+def list_kubernetes_clusters_output(query_params: pulumi.Input[Optional[Union['ListKubernetesClustersQueryParams', 'ListKubernetesClustersQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListKubernetesClustersResult]:
     """
     Use this data source to access information about an existing resource.

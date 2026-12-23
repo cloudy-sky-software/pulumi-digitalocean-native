@@ -69,7 +69,7 @@ def get_mcp_server(query_params: Optional[Union['GetMcpServerQueryParams', 'GetM
 
     return AwaitableGetMcpServerResult(
         mcp_server=pulumi.get(__ret__, 'mcp_server'))
-def get_mcp_server_output(query_params: pulumi.Input[Optional[Optional[Union['GetMcpServerQueryParams', 'GetMcpServerQueryParamsDict']]]] = None,
+def get_mcp_server_output(query_params: pulumi.Input[Optional[Union['GetMcpServerQueryParams', 'GetMcpServerQueryParamsDict']]] = None,
                           server_ref: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMcpServerResult]:
     """

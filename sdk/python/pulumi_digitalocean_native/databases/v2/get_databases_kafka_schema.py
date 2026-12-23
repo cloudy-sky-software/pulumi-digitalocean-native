@@ -121,7 +121,7 @@ def get_databases_kafka_schema(database_cluster_uuid: Optional[_builtins.str] = 
         subject_name=pulumi.get(__ret__, 'subject_name'),
         version=pulumi.get(__ret__, 'version'))
 def get_databases_kafka_schema_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesKafkaSchemaQueryParams', 'GetDatabasesKafkaSchemaQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['GetDatabasesKafkaSchemaQueryParams', 'GetDatabasesKafkaSchemaQueryParamsDict']]] = None,
                                       subject_name: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesKafkaSchemaResult]:
     """

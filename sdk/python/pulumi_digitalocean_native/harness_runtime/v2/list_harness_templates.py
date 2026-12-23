@@ -70,7 +70,7 @@ def list_harness_templates(query_params: Optional[Union['ListHarnessTemplatesQue
     return AwaitableListHarnessTemplatesResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         templates=pulumi.get(__ret__, 'templates'))
-def list_harness_templates_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessTemplatesQueryParams', 'ListHarnessTemplatesQueryParamsDict']]]] = None,
+def list_harness_templates_output(query_params: pulumi.Input[Optional[Union['ListHarnessTemplatesQueryParams', 'ListHarnessTemplatesQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessTemplatesResult]:
     """
     Use this data source to access information about an existing resource.

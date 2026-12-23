@@ -147,7 +147,7 @@ def list_genai_simulation_episodes(query_params: Optional[Union['ListGenaiSimula
         episodes=pulumi.get(__ret__, 'episodes'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_simulation_episodes_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiSimulationEpisodesQueryParams', 'ListGenaiSimulationEpisodesQueryParamsDict']]]] = None,
+def list_genai_simulation_episodes_output(query_params: pulumi.Input[Optional[Union['ListGenaiSimulationEpisodesQueryParams', 'ListGenaiSimulationEpisodesQueryParamsDict']]] = None,
                                           run_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiSimulationEpisodesResult]:
     """

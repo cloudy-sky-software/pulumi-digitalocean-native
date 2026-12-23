@@ -339,14 +339,14 @@ __all__ = [
 ]
 
 class AppAlertSlackWebhookDict(TypedDict):
-    channel: NotRequired[_builtins.str]
-    url: NotRequired[_builtins.str]
+    channel: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class AppAlertSlackWebhook:
     def __init__(__self__, *,
-                 channel: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None):
+                 channel: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
         if url is not None:
@@ -354,47 +354,47 @@ class AppAlertSlackWebhook:
 
     @_builtins.property
     @pulumi.getter
-    def channel(self) -> Optional[_builtins.str]:
+    def channel(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "channel")
 
     @channel.setter
-    def channel(self, value: Optional[_builtins.str]):
+    def channel(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class AppAlertSpecDict(TypedDict):
-    disabled: NotRequired[_builtins.bool]
+    disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Is the alert disabled?
     """
-    operator: NotRequired['AppAlertSpecOperator']
-    rule: NotRequired['AppAlertSpecRule']
-    value: NotRequired[_builtins.float]
+    operator: NotRequired[pulumi.Input[Optional['AppAlertSpecOperator']]]
+    rule: NotRequired[pulumi.Input[Optional['AppAlertSpecRule']]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
     Threshold value for alert
     """
-    window: NotRequired['AppAlertSpecWindow']
+    window: NotRequired[pulumi.Input[Optional['AppAlertSpecWindow']]]
 
 @pulumi.input_type
 class AppAlertSpec:
     def __init__(__self__, *,
-                 disabled: Optional[_builtins.bool] = None,
-                 operator: Optional['AppAlertSpecOperator'] = None,
-                 rule: Optional['AppAlertSpecRule'] = None,
-                 value: Optional[_builtins.float] = None,
-                 window: Optional['AppAlertSpecWindow'] = None):
+                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 operator: pulumi.Input[Optional['AppAlertSpecOperator']] = None,
+                 rule: pulumi.Input[Optional['AppAlertSpecRule']] = None,
+                 value: pulumi.Input[Optional[_builtins.float]] = None,
+                 window: pulumi.Input[Optional['AppAlertSpecWindow']] = None):
         """
-        :param _builtins.bool disabled: Is the alert disabled?
-        :param _builtins.float value: Threshold value for alert
+        :param pulumi.Input[_builtins.bool] disabled: Is the alert disabled?
+        :param pulumi.Input[_builtins.float] value: Threshold value for alert
         """
         if disabled is not None:
             pulumi.set(__self__, "disabled", disabled)
@@ -415,53 +415,53 @@ class AppAlertSpec:
 
     @_builtins.property
     @pulumi.getter
-    def disabled(self) -> Optional[_builtins.bool]:
+    def disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Is the alert disabled?
         """
         return pulumi.get(self, "disabled")
 
     @disabled.setter
-    def disabled(self, value: Optional[_builtins.bool]):
+    def disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> Optional['AppAlertSpecOperator']:
+    def operator(self) -> pulumi.Input[Optional['AppAlertSpecOperator']]:
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: Optional['AppAlertSpecOperator']):
+    def operator(self, value: pulumi.Input[Optional['AppAlertSpecOperator']]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter
-    def rule(self) -> Optional['AppAlertSpecRule']:
+    def rule(self) -> pulumi.Input[Optional['AppAlertSpecRule']]:
         return pulumi.get(self, "rule")
 
     @rule.setter
-    def rule(self, value: Optional['AppAlertSpecRule']):
+    def rule(self, value: pulumi.Input[Optional['AppAlertSpecRule']]):
         pulumi.set(self, "rule", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.float]:
+    def value(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Threshold value for alert
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.float]):
+    def value(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def window(self) -> Optional['AppAlertSpecWindow']:
+    def window(self) -> pulumi.Input[Optional['AppAlertSpecWindow']]:
         return pulumi.get(self, "window")
 
     @window.setter
-    def window(self, value: Optional['AppAlertSpecWindow']):
+    def window(self, value: pulumi.Input[Optional['AppAlertSpecWindow']]):
         pulumi.set(self, "window", value)
 
 
@@ -563,15 +563,15 @@ class AppAutoscalingSpecDict(TypedDict):
     """
     Configuration for automatically scaling this component based on metrics.
     """
-    max_instance_count: NotRequired[_builtins.int]
+    max_instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
     """
-    metrics: NotRequired['AppAutoscalingSpecMetricsPropertiesDict']
+    metrics: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecMetricsPropertiesDict']]]
     """
     The metrics that the component is scaled on.
     """
-    min_instance_count: NotRequired[_builtins.int]
+    min_instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The minimum amount of instances for this component.
     """
@@ -579,15 +579,15 @@ class AppAutoscalingSpecDict(TypedDict):
 @pulumi.input_type
 class AppAutoscalingSpec:
     def __init__(__self__, *,
-                 max_instance_count: Optional[_builtins.int] = None,
-                 metrics: Optional['AppAutoscalingSpecMetricsProperties'] = None,
-                 min_instance_count: Optional[_builtins.int] = None):
+                 max_instance_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 metrics: pulumi.Input[Optional['AppAutoscalingSpecMetricsProperties']] = None,
+                 min_instance_count: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Configuration for automatically scaling this component based on metrics.
 
-        :param _builtins.int max_instance_count: The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
-        :param 'AppAutoscalingSpecMetricsProperties' metrics: The metrics that the component is scaled on.
-        :param _builtins.int min_instance_count: The minimum amount of instances for this component.
+        :param pulumi.Input[_builtins.int] max_instance_count: The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+        :param pulumi.Input['AppAutoscalingSpecMetricsProperties'] metrics: The metrics that the component is scaled on.
+        :param pulumi.Input[_builtins.int] min_instance_count: The minimum amount of instances for this component.
         """
         if max_instance_count is not None:
             pulumi.set(__self__, "max_instance_count", max_instance_count)
@@ -598,38 +598,38 @@ class AppAutoscalingSpec:
 
     @_builtins.property
     @pulumi.getter(name="maxInstanceCount")
-    def max_instance_count(self) -> Optional[_builtins.int]:
+    def max_instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
         """
         return pulumi.get(self, "max_instance_count")
 
     @max_instance_count.setter
-    def max_instance_count(self, value: Optional[_builtins.int]):
+    def max_instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_instance_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def metrics(self) -> Optional['AppAutoscalingSpecMetricsProperties']:
+    def metrics(self) -> pulumi.Input[Optional['AppAutoscalingSpecMetricsProperties']]:
         """
         The metrics that the component is scaled on.
         """
         return pulumi.get(self, "metrics")
 
     @metrics.setter
-    def metrics(self, value: Optional['AppAutoscalingSpecMetricsProperties']):
+    def metrics(self, value: pulumi.Input[Optional['AppAutoscalingSpecMetricsProperties']]):
         pulumi.set(self, "metrics", value)
 
     @_builtins.property
     @pulumi.getter(name="minInstanceCount")
-    def min_instance_count(self) -> Optional[_builtins.int]:
+    def min_instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The minimum amount of instances for this component.
         """
         return pulumi.get(self, "min_instance_count")
 
     @min_instance_count.setter
-    def min_instance_count(self, value: Optional[_builtins.int]):
+    def min_instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "min_instance_count", value)
 
 
@@ -711,7 +711,7 @@ class AppAutoscalingSpecMetricsPropertiesDict(TypedDict):
     """
     The metrics that the component is scaled on.
     """
-    cpu: NotRequired['AppAutoscalingSpecMetricsPropertiesCpuPropertiesDict']
+    cpu: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecMetricsPropertiesCpuPropertiesDict']]]
     """
     Settings for scaling the component based on CPU utilization.
     """
@@ -719,25 +719,25 @@ class AppAutoscalingSpecMetricsPropertiesDict(TypedDict):
 @pulumi.input_type
 class AppAutoscalingSpecMetricsProperties:
     def __init__(__self__, *,
-                 cpu: Optional['AppAutoscalingSpecMetricsPropertiesCpuProperties'] = None):
+                 cpu: pulumi.Input[Optional['AppAutoscalingSpecMetricsPropertiesCpuProperties']] = None):
         """
         The metrics that the component is scaled on.
 
-        :param 'AppAutoscalingSpecMetricsPropertiesCpuProperties' cpu: Settings for scaling the component based on CPU utilization.
+        :param pulumi.Input['AppAutoscalingSpecMetricsPropertiesCpuProperties'] cpu: Settings for scaling the component based on CPU utilization.
         """
         if cpu is not None:
             pulumi.set(__self__, "cpu", cpu)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional['AppAutoscalingSpecMetricsPropertiesCpuProperties']:
+    def cpu(self) -> pulumi.Input[Optional['AppAutoscalingSpecMetricsPropertiesCpuProperties']]:
         """
         Settings for scaling the component based on CPU utilization.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: Optional['AppAutoscalingSpecMetricsPropertiesCpuProperties']):
+    def cpu(self, value: pulumi.Input[Optional['AppAutoscalingSpecMetricsPropertiesCpuProperties']]):
         pulumi.set(self, "cpu", value)
 
 
@@ -779,7 +779,7 @@ class AppAutoscalingSpecMetricsPropertiesCpuPropertiesDict(TypedDict):
     """
     Settings for scaling the component based on CPU utilization.
     """
-    percent: NotRequired[_builtins.int]
+    percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The average target CPU utilization for the component.
     """
@@ -787,11 +787,11 @@ class AppAutoscalingSpecMetricsPropertiesCpuPropertiesDict(TypedDict):
 @pulumi.input_type
 class AppAutoscalingSpecMetricsPropertiesCpuProperties:
     def __init__(__self__, *,
-                 percent: Optional[_builtins.int] = None):
+                 percent: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Settings for scaling the component based on CPU utilization.
 
-        :param _builtins.int percent: The average target CPU utilization for the component.
+        :param pulumi.Input[_builtins.int] percent: The average target CPU utilization for the component.
         """
         if percent is None:
             percent = 80
@@ -800,14 +800,14 @@ class AppAutoscalingSpecMetricsPropertiesCpuProperties:
 
     @_builtins.property
     @pulumi.getter
-    def percent(self) -> Optional[_builtins.int]:
+    def percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The average target CPU utilization for the component.
         """
         return pulumi.get(self, "percent")
 
     @percent.setter
-    def percent(self, value: Optional[_builtins.int]):
+    def percent(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "percent", value)
 
 
@@ -848,12 +848,12 @@ class AppAutoscalingSpecMetricsPropertiesCpuPropertiesArgs:
 
 
 class AppAutoscalingSpecServiceDict(TypedDict):
-    max_instance_count: NotRequired[_builtins.int]
+    max_instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
     """
-    metrics: NotRequired['AppAutoscalingSpecServicePropertiesMetricsPropertiesDict']
-    min_instance_count: NotRequired[_builtins.int]
+    metrics: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesDict']]]
+    min_instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The minimum amount of instances for this component.
     """
@@ -861,12 +861,12 @@ class AppAutoscalingSpecServiceDict(TypedDict):
 @pulumi.input_type
 class AppAutoscalingSpecService:
     def __init__(__self__, *,
-                 max_instance_count: Optional[_builtins.int] = None,
-                 metrics: Optional['AppAutoscalingSpecServicePropertiesMetricsProperties'] = None,
-                 min_instance_count: Optional[_builtins.int] = None):
+                 max_instance_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 metrics: pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsProperties']] = None,
+                 min_instance_count: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int max_instance_count: The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
-        :param _builtins.int min_instance_count: The minimum amount of instances for this component.
+        :param pulumi.Input[_builtins.int] max_instance_count: The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
+        :param pulumi.Input[_builtins.int] min_instance_count: The minimum amount of instances for this component.
         """
         if max_instance_count is not None:
             pulumi.set(__self__, "max_instance_count", max_instance_count)
@@ -877,35 +877,35 @@ class AppAutoscalingSpecService:
 
     @_builtins.property
     @pulumi.getter(name="maxInstanceCount")
-    def max_instance_count(self) -> Optional[_builtins.int]:
+    def max_instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your application requires more than 250 instances.
         """
         return pulumi.get(self, "max_instance_count")
 
     @max_instance_count.setter
-    def max_instance_count(self, value: Optional[_builtins.int]):
+    def max_instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_instance_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def metrics(self) -> Optional['AppAutoscalingSpecServicePropertiesMetricsProperties']:
+    def metrics(self) -> pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsProperties']]:
         return pulumi.get(self, "metrics")
 
     @metrics.setter
-    def metrics(self, value: Optional['AppAutoscalingSpecServicePropertiesMetricsProperties']):
+    def metrics(self, value: pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsProperties']]):
         pulumi.set(self, "metrics", value)
 
     @_builtins.property
     @pulumi.getter(name="minInstanceCount")
-    def min_instance_count(self) -> Optional[_builtins.int]:
+    def min_instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The minimum amount of instances for this component.
         """
         return pulumi.get(self, "min_instance_count")
 
     @min_instance_count.setter
-    def min_instance_count(self, value: Optional[_builtins.int]):
+    def min_instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "min_instance_count", value)
 
 
@@ -972,11 +972,11 @@ class AppAutoscalingSpecServiceArgs:
 
 
 class AppAutoscalingSpecServicePropertiesMetricsPropertiesDict(TypedDict):
-    request_duration: NotRequired['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesDict']
+    request_duration: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropertiesDict']]]
     """
     Settings for scaling the component based on request duration.
     """
-    requests_per_second: NotRequired['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesDict']
+    requests_per_second: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPropertiesDict']]]
     """
     Settings for scaling the component based on requests per second.
     """
@@ -984,11 +984,11 @@ class AppAutoscalingSpecServicePropertiesMetricsPropertiesDict(TypedDict):
 @pulumi.input_type
 class AppAutoscalingSpecServicePropertiesMetricsProperties:
     def __init__(__self__, *,
-                 request_duration: Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties'] = None,
-                 requests_per_second: Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties'] = None):
+                 request_duration: pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties']] = None,
+                 requests_per_second: pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties']] = None):
         """
-        :param 'AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties' request_duration: Settings for scaling the component based on request duration.
-        :param 'AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties' requests_per_second: Settings for scaling the component based on requests per second.
+        :param pulumi.Input['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties'] request_duration: Settings for scaling the component based on request duration.
+        :param pulumi.Input['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties'] requests_per_second: Settings for scaling the component based on requests per second.
         """
         if request_duration is not None:
             pulumi.set(__self__, "request_duration", request_duration)
@@ -997,26 +997,26 @@ class AppAutoscalingSpecServicePropertiesMetricsProperties:
 
     @_builtins.property
     @pulumi.getter(name="requestDuration")
-    def request_duration(self) -> Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties']:
+    def request_duration(self) -> pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties']]:
         """
         Settings for scaling the component based on request duration.
         """
         return pulumi.get(self, "request_duration")
 
     @request_duration.setter
-    def request_duration(self, value: Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties']):
+    def request_duration(self, value: pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties']]):
         pulumi.set(self, "request_duration", value)
 
     @_builtins.property
     @pulumi.getter(name="requestsPerSecond")
-    def requests_per_second(self) -> Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties']:
+    def requests_per_second(self) -> pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties']]:
         """
         Settings for scaling the component based on requests per second.
         """
         return pulumi.get(self, "requests_per_second")
 
     @requests_per_second.setter
-    def requests_per_second(self, value: Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties']):
+    def requests_per_second(self, value: pulumi.Input[Optional['AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties']]):
         pulumi.set(self, "requests_per_second", value)
 
 
@@ -1073,7 +1073,7 @@ class AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropert
     """
     Settings for scaling the component based on request duration.
     """
-    p95_milliseconds: NotRequired[_builtins.int]
+    p95_milliseconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The p95 target request duration in milliseconds for the component.
     """
@@ -1081,25 +1081,25 @@ class AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationPropert
 @pulumi.input_type
 class AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestDurationProperties:
     def __init__(__self__, *,
-                 p95_milliseconds: Optional[_builtins.int] = None):
+                 p95_milliseconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Settings for scaling the component based on request duration.
 
-        :param _builtins.int p95_milliseconds: The p95 target request duration in milliseconds for the component.
+        :param pulumi.Input[_builtins.int] p95_milliseconds: The p95 target request duration in milliseconds for the component.
         """
         if p95_milliseconds is not None:
             pulumi.set(__self__, "p95_milliseconds", p95_milliseconds)
 
     @_builtins.property
     @pulumi.getter(name="p95Milliseconds")
-    def p95_milliseconds(self) -> Optional[_builtins.int]:
+    def p95_milliseconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The p95 target request duration in milliseconds for the component.
         """
         return pulumi.get(self, "p95_milliseconds")
 
     @p95_milliseconds.setter
-    def p95_milliseconds(self, value: Optional[_builtins.int]):
+    def p95_milliseconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "p95_milliseconds", value)
 
 
@@ -1141,7 +1141,7 @@ class AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPrope
     """
     Settings for scaling the component based on requests per second.
     """
-    per_instance: NotRequired[_builtins.int]
+    per_instance: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The target number of requests per second per instance for the component.
     """
@@ -1149,25 +1149,25 @@ class AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondPrope
 @pulumi.input_type
 class AppAutoscalingSpecServicePropertiesMetricsPropertiesRequestsPerSecondProperties:
     def __init__(__self__, *,
-                 per_instance: Optional[_builtins.int] = None):
+                 per_instance: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Settings for scaling the component based on requests per second.
 
-        :param _builtins.int per_instance: The target number of requests per second per instance for the component.
+        :param pulumi.Input[_builtins.int] per_instance: The target number of requests per second per instance for the component.
         """
         if per_instance is not None:
             pulumi.set(__self__, "per_instance", per_instance)
 
     @_builtins.property
     @pulumi.getter(name="perInstance")
-    def per_instance(self) -> Optional[_builtins.int]:
+    def per_instance(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The target number of requests per second per instance for the component.
         """
         return pulumi.get(self, "per_instance")
 
     @per_instance.setter
-    def per_instance(self, value: Optional[_builtins.int]):
+    def per_instance(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_instance", value)
 
 
@@ -1240,23 +1240,23 @@ class AppCreateQueryParamsArgs:
 
 
 class AppDatabaseSpecDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The database's name. The name must be unique across all components within the same app and cannot use capital letters.
     """
-    cluster_name: NotRequired[_builtins.str]
+    cluster_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
     """
-    db_name: NotRequired[_builtins.str]
+    db_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the MySQL or PostgreSQL database to configure.
     """
-    db_user: NotRequired[_builtins.str]
+    db_user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the MySQL or PostgreSQL user to configure.
     """
-    engine: NotRequired['AppDatabaseSpecEngine']
+    engine: NotRequired[pulumi.Input[Optional['AppDatabaseSpecEngine']]]
     """
     - MYSQL: MySQL
     - PG: PostgreSQL
@@ -1266,11 +1266,11 @@ class AppDatabaseSpecDict(TypedDict):
     - OPENSEARCH: OpenSearch
     - VALKEY: ValKey
     """
-    production: NotRequired[_builtins.bool]
+    production: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether this is a production or dev database.
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the database engine
     """
@@ -1278,27 +1278,27 @@ class AppDatabaseSpecDict(TypedDict):
 @pulumi.input_type
 class AppDatabaseSpec:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 cluster_name: Optional[_builtins.str] = None,
-                 db_name: Optional[_builtins.str] = None,
-                 db_user: Optional[_builtins.str] = None,
-                 engine: Optional['AppDatabaseSpecEngine'] = None,
-                 production: Optional[_builtins.bool] = None,
-                 version: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 db_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 db_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 engine: pulumi.Input[Optional['AppDatabaseSpecEngine']] = None,
+                 production: pulumi.Input[Optional[_builtins.bool]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The database's name. The name must be unique across all components within the same app and cannot use capital letters.
-        :param _builtins.str cluster_name: The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
-        :param _builtins.str db_name: The name of the MySQL or PostgreSQL database to configure.
-        :param _builtins.str db_user: The name of the MySQL or PostgreSQL user to configure.
-        :param 'AppDatabaseSpecEngine' engine: - MYSQL: MySQL
+        :param pulumi.Input[_builtins.str] name: The database's name. The name must be unique across all components within the same app and cannot use capital letters.
+        :param pulumi.Input[_builtins.str] cluster_name: The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
+        :param pulumi.Input[_builtins.str] db_name: The name of the MySQL or PostgreSQL database to configure.
+        :param pulumi.Input[_builtins.str] db_user: The name of the MySQL or PostgreSQL user to configure.
+        :param pulumi.Input['AppDatabaseSpecEngine'] engine: - MYSQL: MySQL
                - PG: PostgreSQL
                - REDIS: Caching
                - MONGODB: MongoDB
                - KAFKA: Kafka
                - OPENSEARCH: OpenSearch
                - VALKEY: ValKey
-        :param _builtins.bool production: Whether this is a production or dev database.
-        :param _builtins.str version: The version of the database engine
+        :param pulumi.Input[_builtins.bool] production: Whether this is a production or dev database.
+        :param pulumi.Input[_builtins.str] version: The version of the database engine
         """
         pulumi.set(__self__, "name", name)
         if cluster_name is not None:
@@ -1318,55 +1318,55 @@ class AppDatabaseSpec:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The database's name. The name must be unique across all components within the same app and cannot use capital letters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterName")
-    def cluster_name(self) -> Optional[_builtins.str]:
+    def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev databases, if cluster_name is not set, a new cluster will be provisioned.
         """
         return pulumi.get(self, "cluster_name")
 
     @cluster_name.setter
-    def cluster_name(self, value: Optional[_builtins.str]):
+    def cluster_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_name", value)
 
     @_builtins.property
     @pulumi.getter(name="dbName")
-    def db_name(self) -> Optional[_builtins.str]:
+    def db_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the MySQL or PostgreSQL database to configure.
         """
         return pulumi.get(self, "db_name")
 
     @db_name.setter
-    def db_name(self, value: Optional[_builtins.str]):
+    def db_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "db_name", value)
 
     @_builtins.property
     @pulumi.getter(name="dbUser")
-    def db_user(self) -> Optional[_builtins.str]:
+    def db_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the MySQL or PostgreSQL user to configure.
         """
         return pulumi.get(self, "db_user")
 
     @db_user.setter
-    def db_user(self, value: Optional[_builtins.str]):
+    def db_user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "db_user", value)
 
     @_builtins.property
     @pulumi.getter
-    def engine(self) -> Optional['AppDatabaseSpecEngine']:
+    def engine(self) -> pulumi.Input[Optional['AppDatabaseSpecEngine']]:
         """
         - MYSQL: MySQL
         - PG: PostgreSQL
@@ -1379,31 +1379,31 @@ class AppDatabaseSpec:
         return pulumi.get(self, "engine")
 
     @engine.setter
-    def engine(self, value: Optional['AppDatabaseSpecEngine']):
+    def engine(self, value: pulumi.Input[Optional['AppDatabaseSpecEngine']]):
         pulumi.set(self, "engine", value)
 
     @_builtins.property
     @pulumi.getter
-    def production(self) -> Optional[_builtins.bool]:
+    def production(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether this is a production or dev database.
         """
         return pulumi.get(self, "production")
 
     @production.setter
-    def production(self, value: Optional[_builtins.bool]):
+    def production(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "production", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the database engine
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
@@ -1610,25 +1610,25 @@ class AppDeleteQueryParamsArgs:
 
 
 class AppDomainSpecDict(TypedDict):
-    domain: _builtins.str
+    domain: pulumi.Input[_builtins.str]
     """
     The hostname for the domain
     """
-    minimum_tls_version: NotRequired['AppDomainSpecMinimumTlsVersion']
+    minimum_tls_version: NotRequired[pulumi.Input[Optional['AppDomainSpecMinimumTlsVersion']]]
     """
     The minimum version of TLS a client application can use to access resources for the domain.  Must be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
     """
-    type: NotRequired['AppDomainSpecType']
+    type: NotRequired[pulumi.Input[Optional['AppDomainSpecType']]]
     """
     - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
     - PRIMARY: The primary domain for this app that is displayed as the default in the control panel, used in bindable environment variables, and any other places that reference an app's live URL. Only one domain may be set as primary.
     - ALIAS: A non-primary domain
     """
-    wildcard: NotRequired[_builtins.bool]
+    wildcard: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates whether the domain includes all sub-domains, in addition to the given domain
     """
-    zone: NotRequired[_builtins.str]
+    zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional. If the domain uses DigitalOcean DNS and you would like App
     Platform to automatically manage it for you, set this to the name of the
@@ -1641,19 +1641,19 @@ class AppDomainSpecDict(TypedDict):
 @pulumi.input_type
 class AppDomainSpec:
     def __init__(__self__, *,
-                 domain: _builtins.str,
-                 minimum_tls_version: Optional['AppDomainSpecMinimumTlsVersion'] = None,
-                 type: Optional['AppDomainSpecType'] = None,
-                 wildcard: Optional[_builtins.bool] = None,
-                 zone: Optional[_builtins.str] = None):
+                 domain: pulumi.Input[_builtins.str],
+                 minimum_tls_version: pulumi.Input[Optional['AppDomainSpecMinimumTlsVersion']] = None,
+                 type: pulumi.Input[Optional['AppDomainSpecType']] = None,
+                 wildcard: pulumi.Input[Optional[_builtins.bool]] = None,
+                 zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str domain: The hostname for the domain
-        :param 'AppDomainSpecMinimumTlsVersion' minimum_tls_version: The minimum version of TLS a client application can use to access resources for the domain.  Must be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
-        :param 'AppDomainSpecType' type: - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
+        :param pulumi.Input[_builtins.str] domain: The hostname for the domain
+        :param pulumi.Input['AppDomainSpecMinimumTlsVersion'] minimum_tls_version: The minimum version of TLS a client application can use to access resources for the domain.  Must be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
+        :param pulumi.Input['AppDomainSpecType'] type: - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
                - PRIMARY: The primary domain for this app that is displayed as the default in the control panel, used in bindable environment variables, and any other places that reference an app's live URL. Only one domain may be set as primary.
                - ALIAS: A non-primary domain
-        :param _builtins.bool wildcard: Indicates whether the domain includes all sub-domains, in addition to the given domain
-        :param _builtins.str zone: Optional. If the domain uses DigitalOcean DNS and you would like App
+        :param pulumi.Input[_builtins.bool] wildcard: Indicates whether the domain includes all sub-domains, in addition to the given domain
+        :param pulumi.Input[_builtins.str] zone: Optional. If the domain uses DigitalOcean DNS and you would like App
                Platform to automatically manage it for you, set this to the name of the
                domain on your account.
                
@@ -1674,31 +1674,31 @@ class AppDomainSpec:
 
     @_builtins.property
     @pulumi.getter
-    def domain(self) -> _builtins.str:
+    def domain(self) -> pulumi.Input[_builtins.str]:
         """
         The hostname for the domain
         """
         return pulumi.get(self, "domain")
 
     @domain.setter
-    def domain(self, value: _builtins.str):
+    def domain(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "domain", value)
 
     @_builtins.property
     @pulumi.getter(name="minimumTlsVersion")
-    def minimum_tls_version(self) -> Optional['AppDomainSpecMinimumTlsVersion']:
+    def minimum_tls_version(self) -> pulumi.Input[Optional['AppDomainSpecMinimumTlsVersion']]:
         """
         The minimum version of TLS a client application can use to access resources for the domain.  Must be one of the following values wrapped within quotations: `"1.2"` or `"1.3"`.
         """
         return pulumi.get(self, "minimum_tls_version")
 
     @minimum_tls_version.setter
-    def minimum_tls_version(self, value: Optional['AppDomainSpecMinimumTlsVersion']):
+    def minimum_tls_version(self, value: pulumi.Input[Optional['AppDomainSpecMinimumTlsVersion']]):
         pulumi.set(self, "minimum_tls_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['AppDomainSpecType']:
+    def type(self) -> pulumi.Input[Optional['AppDomainSpecType']]:
         """
         - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
         - PRIMARY: The primary domain for this app that is displayed as the default in the control panel, used in bindable environment variables, and any other places that reference an app's live URL. Only one domain may be set as primary.
@@ -1707,24 +1707,24 @@ class AppDomainSpec:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['AppDomainSpecType']):
+    def type(self, value: pulumi.Input[Optional['AppDomainSpecType']]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def wildcard(self) -> Optional[_builtins.bool]:
+    def wildcard(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates whether the domain includes all sub-domains, in addition to the given domain
         """
         return pulumi.get(self, "wildcard")
 
     @wildcard.setter
-    def wildcard(self, value: Optional[_builtins.bool]):
+    def wildcard(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wildcard", value)
 
     @_builtins.property
     @pulumi.getter
-    def zone(self) -> Optional[_builtins.str]:
+    def zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional. If the domain uses DigitalOcean DNS and you would like App
         Platform to automatically manage it for you, set this to the name of the
@@ -1736,7 +1736,7 @@ class AppDomainSpec:
         return pulumi.get(self, "zone")
 
     @zone.setter
-    def zone(self, value: Optional[_builtins.str]):
+    def zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "zone", value)
 
 
@@ -1875,12 +1875,12 @@ class AppEgressSpecDict(TypedDict):
     """
     Specification for app egress configurations.
     """
-    type: NotRequired['AppEgressSpecType']
+    type: NotRequired[pulumi.Input[Optional['AppEgressSpecType']]]
 
 @pulumi.input_type
 class AppEgressSpec:
     def __init__(__self__, *,
-                 type: Optional['AppEgressSpecType'] = None):
+                 type: pulumi.Input[Optional['AppEgressSpecType']] = None):
         """
         Specification for app egress configurations.
         """
@@ -1891,11 +1891,11 @@ class AppEgressSpec:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['AppEgressSpecType']:
+    def type(self) -> pulumi.Input[Optional['AppEgressSpecType']]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['AppEgressSpecType']):
+    def type(self, value: pulumi.Input[Optional['AppEgressSpecType']]):
         pulumi.set(self, "type", value)
 
 
@@ -1928,29 +1928,29 @@ class AppEgressSpecArgs:
 
 
 class AppFunctionsSpecDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name. Must be unique across all components within the same app.
     """
-    alerts: NotRequired[Sequence['AppAlertSpecDict']]
-    bitbucket: NotRequired['AppsBitbucketSourceSpecDict']
-    cors: NotRequired['AppFunctionsSpecCorsDict']
-    envs: NotRequired[Sequence['AppVariableDefinitionDict']]
+    alerts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppAlertSpecDict']]]]]
+    bitbucket: NotRequired[pulumi.Input[Optional['AppsBitbucketSourceSpecDict']]]
+    cors: NotRequired[pulumi.Input[Optional['AppFunctionsSpecCorsDict']]]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinitionDict']]]]]
     """
     A list of environment variables made available to the component.
     """
-    git: NotRequired['AppsGitSourceSpecDict']
-    github: NotRequired['AppsGithubSourceSpecDict']
-    gitlab: NotRequired['AppsGitlabSourceSpecDict']
-    log_destinations: NotRequired[Sequence['AppLogDestinationDefinitionDict']]
+    git: NotRequired[pulumi.Input[Optional['AppsGitSourceSpecDict']]]
+    github: NotRequired[pulumi.Input[Optional['AppsGithubSourceSpecDict']]]
+    gitlab: NotRequired[pulumi.Input[Optional['AppsGitlabSourceSpecDict']]]
+    log_destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinitionDict']]]]]
     """
     A list of configured log forwarding destinations.
     """
-    routes: NotRequired[Sequence['AppRouteSpecDict']]
+    routes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpecDict']]]]]
     """
     (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
     """
-    source_dir: NotRequired[_builtins.str]
+    source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
     """
@@ -1958,23 +1958,23 @@ class AppFunctionsSpecDict(TypedDict):
 @pulumi.input_type
 class AppFunctionsSpec:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 alerts: Optional[Sequence['AppAlertSpec']] = None,
-                 bitbucket: Optional['AppsBitbucketSourceSpec'] = None,
-                 cors: Optional['AppFunctionsSpecCors'] = None,
-                 envs: Optional[Sequence['AppVariableDefinition']] = None,
-                 git: Optional['AppsGitSourceSpec'] = None,
-                 github: Optional['AppsGithubSourceSpec'] = None,
-                 gitlab: Optional['AppsGitlabSourceSpec'] = None,
-                 log_destinations: Optional[Sequence['AppLogDestinationDefinition']] = None,
-                 routes: Optional[Sequence['AppRouteSpec']] = None,
-                 source_dir: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 alerts: pulumi.Input[Optional[Sequence[pulumi.Input['AppAlertSpec']]]] = None,
+                 bitbucket: pulumi.Input[Optional['AppsBitbucketSourceSpec']] = None,
+                 cors: pulumi.Input[Optional['AppFunctionsSpecCors']] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]] = None,
+                 git: pulumi.Input[Optional['AppsGitSourceSpec']] = None,
+                 github: pulumi.Input[Optional['AppsGithubSourceSpec']] = None,
+                 gitlab: pulumi.Input[Optional['AppsGitlabSourceSpec']] = None,
+                 log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]] = None,
+                 routes: pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]] = None,
+                 source_dir: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: The name. Must be unique across all components within the same app.
-        :param Sequence['AppVariableDefinition'] envs: A list of environment variables made available to the component.
-        :param Sequence['AppLogDestinationDefinition'] log_destinations: A list of configured log forwarding destinations.
-        :param Sequence['AppRouteSpec'] routes: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
-        :param _builtins.str source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+        :param pulumi.Input[_builtins.str] name: The name. Must be unique across all components within the same app.
+        :param pulumi.Input[Sequence[pulumi.Input['AppVariableDefinition']]] envs: A list of environment variables made available to the component.
+        :param pulumi.Input[Sequence[pulumi.Input['AppLogDestinationDefinition']]] log_destinations: A list of configured log forwarding destinations.
+        :param pulumi.Input[Sequence[pulumi.Input['AppRouteSpec']]] routes: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+        :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         pulumi.set(__self__, "name", name)
         if alerts is not None:
@@ -2000,116 +2000,116 @@ class AppFunctionsSpec:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name. Must be unique across all components within the same app.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def alerts(self) -> Optional[Sequence['AppAlertSpec']]:
+    def alerts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppAlertSpec']]]]:
         return pulumi.get(self, "alerts")
 
     @alerts.setter
-    def alerts(self, value: Optional[Sequence['AppAlertSpec']]):
+    def alerts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppAlertSpec']]]]):
         pulumi.set(self, "alerts", value)
 
     @_builtins.property
     @pulumi.getter
-    def bitbucket(self) -> Optional['AppsBitbucketSourceSpec']:
+    def bitbucket(self) -> pulumi.Input[Optional['AppsBitbucketSourceSpec']]:
         return pulumi.get(self, "bitbucket")
 
     @bitbucket.setter
-    def bitbucket(self, value: Optional['AppsBitbucketSourceSpec']):
+    def bitbucket(self, value: pulumi.Input[Optional['AppsBitbucketSourceSpec']]):
         pulumi.set(self, "bitbucket", value)
 
     @_builtins.property
     @pulumi.getter
-    def cors(self) -> Optional['AppFunctionsSpecCors']:
+    def cors(self) -> pulumi.Input[Optional['AppFunctionsSpecCors']]:
         return pulumi.get(self, "cors")
 
     @cors.setter
-    def cors(self, value: Optional['AppFunctionsSpecCors']):
+    def cors(self, value: pulumi.Input[Optional['AppFunctionsSpecCors']]):
         pulumi.set(self, "cors", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['AppVariableDefinition']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]:
         """
         A list of environment variables made available to the component.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['AppVariableDefinition']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter
-    def git(self) -> Optional['AppsGitSourceSpec']:
+    def git(self) -> pulumi.Input[Optional['AppsGitSourceSpec']]:
         return pulumi.get(self, "git")
 
     @git.setter
-    def git(self, value: Optional['AppsGitSourceSpec']):
+    def git(self, value: pulumi.Input[Optional['AppsGitSourceSpec']]):
         pulumi.set(self, "git", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional['AppsGithubSourceSpec']:
+    def github(self) -> pulumi.Input[Optional['AppsGithubSourceSpec']]:
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional['AppsGithubSourceSpec']):
+    def github(self, value: pulumi.Input[Optional['AppsGithubSourceSpec']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter
-    def gitlab(self) -> Optional['AppsGitlabSourceSpec']:
+    def gitlab(self) -> pulumi.Input[Optional['AppsGitlabSourceSpec']]:
         return pulumi.get(self, "gitlab")
 
     @gitlab.setter
-    def gitlab(self, value: Optional['AppsGitlabSourceSpec']):
+    def gitlab(self, value: pulumi.Input[Optional['AppsGitlabSourceSpec']]):
         pulumi.set(self, "gitlab", value)
 
     @_builtins.property
     @pulumi.getter(name="logDestinations")
-    def log_destinations(self) -> Optional[Sequence['AppLogDestinationDefinition']]:
+    def log_destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]:
         """
         A list of configured log forwarding destinations.
         """
         return pulumi.get(self, "log_destinations")
 
     @log_destinations.setter
-    def log_destinations(self, value: Optional[Sequence['AppLogDestinationDefinition']]):
+    def log_destinations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]):
         pulumi.set(self, "log_destinations", value)
 
     @_builtins.property
     @pulumi.getter
-    def routes(self) -> Optional[Sequence['AppRouteSpec']]:
+    def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]]:
         """
         (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         """
         return pulumi.get(self, "routes")
 
     @routes.setter
-    def routes(self, value: Optional[Sequence['AppRouteSpec']]):
+    def routes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]]):
         pulumi.set(self, "routes", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
-    def source_dir(self) -> Optional[_builtins.str]:
+    def source_dir(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         return pulumi.get(self, "source_dir")
 
     @source_dir.setter
-    def source_dir(self, value: Optional[_builtins.str]):
+    def source_dir(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_dir", value)
 
 
@@ -2300,27 +2300,27 @@ class AppFunctionsSpecArgs:
 
 
 class AppFunctionsSpecCorsDict(TypedDict):
-    allow_credentials: NotRequired[_builtins.bool]
+    allow_credentials: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
     """
-    allow_headers: NotRequired[Sequence[_builtins.str]]
+    allow_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
     """
-    allow_methods: NotRequired[Sequence[_builtins.str]]
+    allow_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
     """
-    allow_origins: NotRequired[Sequence['AppsStringMatchDict']]
+    allow_origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatchDict']]]]]
     """
     The set of allowed CORS origins.
     """
-    expose_headers: NotRequired[Sequence[_builtins.str]]
+    expose_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
     """
-    max_age: NotRequired[_builtins.str]
+    max_age: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
     """
@@ -2328,19 +2328,19 @@ class AppFunctionsSpecCorsDict(TypedDict):
 @pulumi.input_type
 class AppFunctionsSpecCors:
     def __init__(__self__, *,
-                 allow_credentials: Optional[_builtins.bool] = None,
-                 allow_headers: Optional[Sequence[_builtins.str]] = None,
-                 allow_methods: Optional[Sequence[_builtins.str]] = None,
-                 allow_origins: Optional[Sequence['AppsStringMatch']] = None,
-                 expose_headers: Optional[Sequence[_builtins.str]] = None,
-                 max_age: Optional[_builtins.str] = None):
+                 allow_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_origins: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]] = None,
+                 expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_age: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
-        :param Sequence[_builtins.str] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
-        :param Sequence[_builtins.str] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
-        :param Sequence['AppsStringMatch'] allow_origins: The set of allowed CORS origins.
-        :param Sequence[_builtins.str] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
-        :param _builtins.str max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+        :param pulumi.Input[_builtins.bool] allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+        :param pulumi.Input[Sequence[pulumi.Input['AppsStringMatch']]] allow_origins: The set of allowed CORS origins.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+        :param pulumi.Input[_builtins.str] max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         if allow_credentials is not None:
             pulumi.set(__self__, "allow_credentials", allow_credentials)
@@ -2357,74 +2357,74 @@ class AppFunctionsSpecCors:
 
     @_builtins.property
     @pulumi.getter(name="allowCredentials")
-    def allow_credentials(self) -> Optional[_builtins.bool]:
+    def allow_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
         """
         return pulumi.get(self, "allow_credentials")
 
     @allow_credentials.setter
-    def allow_credentials(self, value: Optional[_builtins.bool]):
+    def allow_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_credentials", value)
 
     @_builtins.property
     @pulumi.getter(name="allowHeaders")
-    def allow_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
         """
         return pulumi.get(self, "allow_headers")
 
     @allow_headers.setter
-    def allow_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="allowMethods")
-    def allow_methods(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
         """
         return pulumi.get(self, "allow_methods")
 
     @allow_methods.setter
-    def allow_methods(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="allowOrigins")
-    def allow_origins(self) -> Optional[Sequence['AppsStringMatch']]:
+    def allow_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]:
         """
         The set of allowed CORS origins.
         """
         return pulumi.get(self, "allow_origins")
 
     @allow_origins.setter
-    def allow_origins(self, value: Optional[Sequence['AppsStringMatch']]):
+    def allow_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]):
         pulumi.set(self, "allow_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="exposeHeaders")
-    def expose_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def expose_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
         """
         return pulumi.get(self, "expose_headers")
 
     @expose_headers.setter
-    def expose_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def expose_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "expose_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="maxAge")
-    def max_age(self) -> Optional[_builtins.str]:
+    def max_age(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         return pulumi.get(self, "max_age")
 
     @max_age.setter
-    def max_age(self, value: Optional[_builtins.str]):
+    def max_age(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_age", value)
 
 
@@ -2558,31 +2558,31 @@ class AppFunctionsSpecCorsArgs:
 
 
 class AppHealthCheckSpecDict(TypedDict):
-    failure_threshold: NotRequired[_builtins.int]
+    failure_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of failed health checks before considered unhealthy.
     """
-    http_path: NotRequired[_builtins.str]
+    http_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
     """
-    initial_delay_seconds: NotRequired[_builtins.int]
+    initial_delay_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait before beginning health checks.
     """
-    period_seconds: NotRequired[_builtins.int]
+    period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait between health checks.
     """
-    port: NotRequired[_builtins.int]
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The port on which the health check will be performed.
     """
-    success_threshold: NotRequired[_builtins.int]
+    success_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of successful health checks before considered healthy.
     """
-    timeout_seconds: NotRequired[_builtins.int]
+    timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds after which the check times out.
     """
@@ -2590,21 +2590,21 @@ class AppHealthCheckSpecDict(TypedDict):
 @pulumi.input_type
 class AppHealthCheckSpec:
     def __init__(__self__, *,
-                 failure_threshold: Optional[_builtins.int] = None,
-                 http_path: Optional[_builtins.str] = None,
-                 initial_delay_seconds: Optional[_builtins.int] = None,
-                 period_seconds: Optional[_builtins.int] = None,
-                 port: Optional[_builtins.int] = None,
-                 success_threshold: Optional[_builtins.int] = None,
-                 timeout_seconds: Optional[_builtins.int] = None):
+                 failure_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 http_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 initial_delay_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 success_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int failure_threshold: The number of failed health checks before considered unhealthy.
-        :param _builtins.str http_path: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
-        :param _builtins.int initial_delay_seconds: The number of seconds to wait before beginning health checks.
-        :param _builtins.int period_seconds: The number of seconds to wait between health checks.
-        :param _builtins.int port: The port on which the health check will be performed.
-        :param _builtins.int success_threshold: The number of successful health checks before considered healthy.
-        :param _builtins.int timeout_seconds: The number of seconds after which the check times out.
+        :param pulumi.Input[_builtins.int] failure_threshold: The number of failed health checks before considered unhealthy.
+        :param pulumi.Input[_builtins.str] http_path: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+        :param pulumi.Input[_builtins.int] initial_delay_seconds: The number of seconds to wait before beginning health checks.
+        :param pulumi.Input[_builtins.int] period_seconds: The number of seconds to wait between health checks.
+        :param pulumi.Input[_builtins.int] port: The port on which the health check will be performed.
+        :param pulumi.Input[_builtins.int] success_threshold: The number of successful health checks before considered healthy.
+        :param pulumi.Input[_builtins.int] timeout_seconds: The number of seconds after which the check times out.
         """
         if failure_threshold is not None:
             pulumi.set(__self__, "failure_threshold", failure_threshold)
@@ -2623,86 +2623,86 @@ class AppHealthCheckSpec:
 
     @_builtins.property
     @pulumi.getter(name="failureThreshold")
-    def failure_threshold(self) -> Optional[_builtins.int]:
+    def failure_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of failed health checks before considered unhealthy.
         """
         return pulumi.get(self, "failure_threshold")
 
     @failure_threshold.setter
-    def failure_threshold(self, value: Optional[_builtins.int]):
+    def failure_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "failure_threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="httpPath")
-    def http_path(self) -> Optional[_builtins.str]:
+    def http_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
         """
         return pulumi.get(self, "http_path")
 
     @http_path.setter
-    def http_path(self, value: Optional[_builtins.str]):
+    def http_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http_path", value)
 
     @_builtins.property
     @pulumi.getter(name="initialDelaySeconds")
-    def initial_delay_seconds(self) -> Optional[_builtins.int]:
+    def initial_delay_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait before beginning health checks.
         """
         return pulumi.get(self, "initial_delay_seconds")
 
     @initial_delay_seconds.setter
-    def initial_delay_seconds(self, value: Optional[_builtins.int]):
+    def initial_delay_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "initial_delay_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="periodSeconds")
-    def period_seconds(self) -> Optional[_builtins.int]:
+    def period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait between health checks.
         """
         return pulumi.get(self, "period_seconds")
 
     @period_seconds.setter
-    def period_seconds(self, value: Optional[_builtins.int]):
+    def period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "period_seconds", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> Optional[_builtins.int]:
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The port on which the health check will be performed.
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: Optional[_builtins.int]):
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter(name="successThreshold")
-    def success_threshold(self) -> Optional[_builtins.int]:
+    def success_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of successful health checks before considered healthy.
         """
         return pulumi.get(self, "success_threshold")
 
     @success_threshold.setter
-    def success_threshold(self, value: Optional[_builtins.int]):
+    def success_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "success_threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> Optional[_builtins.int]:
+    def timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds after which the check times out.
         """
         return pulumi.get(self, "timeout_seconds")
 
     @timeout_seconds.setter
-    def timeout_seconds(self, value: Optional[_builtins.int]):
+    def timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "timeout_seconds", value)
 
 
@@ -2859,14 +2859,14 @@ class AppIngressSpecDict(TypedDict):
     """
     Specification for app ingress configurations.
     """
-    custom_error_page_url: NotRequired[_builtins.str]
+    custom_error_page_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional HTTPS URL of a custom error page to display when the app is unreachable. The
     page is shown in a full-viewport iframe. The target must allow framing: avoid
     `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
     that blocks the platform. If omitted, the default platform error page is used.
     """
-    rules: NotRequired[Sequence['AppIngressSpecRuleDict']]
+    rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppIngressSpecRuleDict']]]]]
     """
     Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
     """
@@ -2874,16 +2874,16 @@ class AppIngressSpecDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpec:
     def __init__(__self__, *,
-                 custom_error_page_url: Optional[_builtins.str] = None,
-                 rules: Optional[Sequence['AppIngressSpecRule']] = None):
+                 custom_error_page_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional[Sequence[pulumi.Input['AppIngressSpecRule']]]] = None):
         """
         Specification for app ingress configurations.
 
-        :param _builtins.str custom_error_page_url: Optional HTTPS URL of a custom error page to display when the app is unreachable. The
+        :param pulumi.Input[_builtins.str] custom_error_page_url: Optional HTTPS URL of a custom error page to display when the app is unreachable. The
                page is shown in a full-viewport iframe. The target must allow framing: avoid
                `X-Frame-Options: DENY` and a restrictive `Content-Security-Policy` `frame-ancestors`
                that blocks the platform. If omitted, the default platform error page is used.
-        :param Sequence['AppIngressSpecRule'] rules: Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
+        :param pulumi.Input[Sequence[pulumi.Input['AppIngressSpecRule']]] rules: Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
         """
         if custom_error_page_url is not None:
             pulumi.set(__self__, "custom_error_page_url", custom_error_page_url)
@@ -2892,7 +2892,7 @@ class AppIngressSpec:
 
     @_builtins.property
     @pulumi.getter(name="customErrorPageUrl")
-    def custom_error_page_url(self) -> Optional[_builtins.str]:
+    def custom_error_page_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional HTTPS URL of a custom error page to display when the app is unreachable. The
         page is shown in a full-viewport iframe. The target must allow framing: avoid
@@ -2902,19 +2902,19 @@ class AppIngressSpec:
         return pulumi.get(self, "custom_error_page_url")
 
     @custom_error_page_url.setter
-    def custom_error_page_url(self, value: Optional[_builtins.str]):
+    def custom_error_page_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "custom_error_page_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> Optional[Sequence['AppIngressSpecRule']]:
+    def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppIngressSpecRule']]]]:
         """
         Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
         """
         return pulumi.get(self, "rules")
 
     @rules.setter
-    def rules(self, value: Optional[Sequence['AppIngressSpecRule']]):
+    def rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppIngressSpecRule']]]]):
         pulumi.set(self, "rules", value)
 
 
@@ -2982,16 +2982,16 @@ class AppIngressSpecArgs:
 
 
 class AppIngressSpecRuleDict(TypedDict):
-    component: NotRequired['AppIngressSpecRuleRoutingComponentDict']
+    component: NotRequired[pulumi.Input[Optional['AppIngressSpecRuleRoutingComponentDict']]]
     """
     The component to route to. Only one of `component` or `redirect` may be set.
     """
-    cors: NotRequired['AppsCorsPolicyDict']
-    match: NotRequired['AppIngressSpecRuleMatchDict']
+    cors: NotRequired[pulumi.Input[Optional['AppsCorsPolicyDict']]]
+    match: NotRequired[pulumi.Input[Optional['AppIngressSpecRuleMatchDict']]]
     """
     The match configuration for the rule.
     """
-    redirect: NotRequired['AppIngressSpecRuleRoutingRedirectDict']
+    redirect: NotRequired[pulumi.Input[Optional['AppIngressSpecRuleRoutingRedirectDict']]]
     """
     The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
     """
@@ -2999,14 +2999,14 @@ class AppIngressSpecRuleDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpecRule:
     def __init__(__self__, *,
-                 component: Optional['AppIngressSpecRuleRoutingComponent'] = None,
-                 cors: Optional['AppsCorsPolicy'] = None,
-                 match: Optional['AppIngressSpecRuleMatch'] = None,
-                 redirect: Optional['AppIngressSpecRuleRoutingRedirect'] = None):
+                 component: pulumi.Input[Optional['AppIngressSpecRuleRoutingComponent']] = None,
+                 cors: pulumi.Input[Optional['AppsCorsPolicy']] = None,
+                 match: pulumi.Input[Optional['AppIngressSpecRuleMatch']] = None,
+                 redirect: pulumi.Input[Optional['AppIngressSpecRuleRoutingRedirect']] = None):
         """
-        :param 'AppIngressSpecRuleRoutingComponent' component: The component to route to. Only one of `component` or `redirect` may be set.
-        :param 'AppIngressSpecRuleMatch' match: The match configuration for the rule.
-        :param 'AppIngressSpecRuleRoutingRedirect' redirect: The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
+        :param pulumi.Input['AppIngressSpecRuleRoutingComponent'] component: The component to route to. Only one of `component` or `redirect` may be set.
+        :param pulumi.Input['AppIngressSpecRuleMatch'] match: The match configuration for the rule.
+        :param pulumi.Input['AppIngressSpecRuleRoutingRedirect'] redirect: The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
         """
         if component is not None:
             pulumi.set(__self__, "component", component)
@@ -3019,47 +3019,47 @@ class AppIngressSpecRule:
 
     @_builtins.property
     @pulumi.getter
-    def component(self) -> Optional['AppIngressSpecRuleRoutingComponent']:
+    def component(self) -> pulumi.Input[Optional['AppIngressSpecRuleRoutingComponent']]:
         """
         The component to route to. Only one of `component` or `redirect` may be set.
         """
         return pulumi.get(self, "component")
 
     @component.setter
-    def component(self, value: Optional['AppIngressSpecRuleRoutingComponent']):
+    def component(self, value: pulumi.Input[Optional['AppIngressSpecRuleRoutingComponent']]):
         pulumi.set(self, "component", value)
 
     @_builtins.property
     @pulumi.getter
-    def cors(self) -> Optional['AppsCorsPolicy']:
+    def cors(self) -> pulumi.Input[Optional['AppsCorsPolicy']]:
         return pulumi.get(self, "cors")
 
     @cors.setter
-    def cors(self, value: Optional['AppsCorsPolicy']):
+    def cors(self, value: pulumi.Input[Optional['AppsCorsPolicy']]):
         pulumi.set(self, "cors", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> Optional['AppIngressSpecRuleMatch']:
+    def match(self) -> pulumi.Input[Optional['AppIngressSpecRuleMatch']]:
         """
         The match configuration for the rule.
         """
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: Optional['AppIngressSpecRuleMatch']):
+    def match(self, value: pulumi.Input[Optional['AppIngressSpecRuleMatch']]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def redirect(self) -> Optional['AppIngressSpecRuleRoutingRedirect']:
+    def redirect(self) -> pulumi.Input[Optional['AppIngressSpecRuleRoutingRedirect']]:
         """
         The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
         """
         return pulumi.get(self, "redirect")
 
     @redirect.setter
-    def redirect(self, value: Optional['AppIngressSpecRuleRoutingRedirect']):
+    def redirect(self, value: pulumi.Input[Optional['AppIngressSpecRuleRoutingRedirect']]):
         pulumi.set(self, "redirect", value)
 
 
@@ -3149,11 +3149,11 @@ class AppIngressSpecRuleMatchDict(TypedDict):
     """
     The match configuration for the rule.
     """
-    authority: NotRequired['AppIngressSpecRuleStringMatchExactDict']
+    authority: NotRequired[pulumi.Input[Optional['AppIngressSpecRuleStringMatchExactDict']]]
     """
     The authority to match on.
     """
-    path: NotRequired['AppIngressSpecRuleStringMatchPrefixDict']
+    path: NotRequired[pulumi.Input[Optional['AppIngressSpecRuleStringMatchPrefixDict']]]
     """
     The path to match on.
     """
@@ -3161,13 +3161,13 @@ class AppIngressSpecRuleMatchDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpecRuleMatch:
     def __init__(__self__, *,
-                 authority: Optional['AppIngressSpecRuleStringMatchExact'] = None,
-                 path: Optional['AppIngressSpecRuleStringMatchPrefix'] = None):
+                 authority: pulumi.Input[Optional['AppIngressSpecRuleStringMatchExact']] = None,
+                 path: pulumi.Input[Optional['AppIngressSpecRuleStringMatchPrefix']] = None):
         """
         The match configuration for the rule.
 
-        :param 'AppIngressSpecRuleStringMatchExact' authority: The authority to match on.
-        :param 'AppIngressSpecRuleStringMatchPrefix' path: The path to match on.
+        :param pulumi.Input['AppIngressSpecRuleStringMatchExact'] authority: The authority to match on.
+        :param pulumi.Input['AppIngressSpecRuleStringMatchPrefix'] path: The path to match on.
         """
         if authority is not None:
             pulumi.set(__self__, "authority", authority)
@@ -3176,26 +3176,26 @@ class AppIngressSpecRuleMatch:
 
     @_builtins.property
     @pulumi.getter
-    def authority(self) -> Optional['AppIngressSpecRuleStringMatchExact']:
+    def authority(self) -> pulumi.Input[Optional['AppIngressSpecRuleStringMatchExact']]:
         """
         The authority to match on.
         """
         return pulumi.get(self, "authority")
 
     @authority.setter
-    def authority(self, value: Optional['AppIngressSpecRuleStringMatchExact']):
+    def authority(self, value: pulumi.Input[Optional['AppIngressSpecRuleStringMatchExact']]):
         pulumi.set(self, "authority", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional['AppIngressSpecRuleStringMatchPrefix']:
+    def path(self) -> pulumi.Input[Optional['AppIngressSpecRuleStringMatchPrefix']]:
         """
         The path to match on.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional['AppIngressSpecRuleStringMatchPrefix']):
+    def path(self, value: pulumi.Input[Optional['AppIngressSpecRuleStringMatchPrefix']]):
         pulumi.set(self, "path", value)
 
 
@@ -3257,15 +3257,15 @@ class AppIngressSpecRuleRoutingComponentDict(TypedDict):
     """
     The component to route to. Only one of `component` or `redirect` may be set.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the component to route to.
     """
-    preserve_path_prefix: NotRequired[_builtins.str]
+    preserve_path_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for Functions Components and is mutually exclusive with `rewrite`.
     """
-    rewrite: NotRequired[_builtins.str]
+    rewrite: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
     """
@@ -3273,15 +3273,15 @@ class AppIngressSpecRuleRoutingComponentDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpecRuleRoutingComponent:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 preserve_path_prefix: Optional[_builtins.str] = None,
-                 rewrite: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 preserve_path_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 rewrite: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The component to route to. Only one of `component` or `redirect` may be set.
 
-        :param _builtins.str name: The name of the component to route to.
-        :param _builtins.str preserve_path_prefix: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for Functions Components and is mutually exclusive with `rewrite`.
-        :param _builtins.str rewrite: An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
+        :param pulumi.Input[_builtins.str] name: The name of the component to route to.
+        :param pulumi.Input[_builtins.str] preserve_path_prefix: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for Functions Components and is mutually exclusive with `rewrite`.
+        :param pulumi.Input[_builtins.str] rewrite: An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
         """
         pulumi.set(__self__, "name", name)
         if preserve_path_prefix is not None:
@@ -3291,38 +3291,38 @@ class AppIngressSpecRuleRoutingComponent:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the component to route to.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="preservePathPrefix")
-    def preserve_path_prefix(self) -> Optional[_builtins.str]:
+    def preserve_path_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`. Note: this is not applicable for Functions Components and is mutually exclusive with `rewrite`.
         """
         return pulumi.get(self, "preserve_path_prefix")
 
     @preserve_path_prefix.setter
-    def preserve_path_prefix(self, value: Optional[_builtins.str]):
+    def preserve_path_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "preserve_path_prefix", value)
 
     @_builtins.property
     @pulumi.getter
-    def rewrite(self) -> Optional[_builtins.str]:
+    def rewrite(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional field that will rewrite the path of the component to be what is specified here. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If you specified the rewrite to be `/v1/`, requests to `/api/list` would be rewritten to `/v1/list`. Note: this is mutually exclusive with `preserve_path_prefix`.
         """
         return pulumi.get(self, "rewrite")
 
     @rewrite.setter
-    def rewrite(self, value: Optional[_builtins.str]):
+    def rewrite(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "rewrite", value)
 
 
@@ -3403,23 +3403,23 @@ class AppIngressSpecRuleRoutingRedirectDict(TypedDict):
     """
     The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
     """
-    authority: NotRequired[_builtins.str]
+    authority: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port.
     """
-    port: NotRequired[_builtins.int]
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The port to redirect to.
     """
-    redirect_code: NotRequired[_builtins.int]
+    redirect_code: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
     """
-    scheme: NotRequired[_builtins.str]
+    scheme: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The scheme to redirect to. Supported values are `http` or `https`. Default: `https`.
     """
-    uri: NotRequired[_builtins.str]
+    uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be overwritten to this value, irrespective of the original request URI being matched.
     """
@@ -3427,19 +3427,19 @@ class AppIngressSpecRuleRoutingRedirectDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpecRuleRoutingRedirect:
     def __init__(__self__, *,
-                 authority: Optional[_builtins.str] = None,
-                 port: Optional[_builtins.int] = None,
-                 redirect_code: Optional[_builtins.int] = None,
-                 scheme: Optional[_builtins.str] = None,
-                 uri: Optional[_builtins.str] = None):
+                 authority: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 redirect_code: pulumi.Input[Optional[_builtins.int]] = None,
+                 scheme: pulumi.Input[Optional[_builtins.str]] = None,
+                 uri: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
 
-        :param _builtins.str authority: The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port.
-        :param _builtins.int port: The port to redirect to.
-        :param _builtins.int redirect_code: The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
-        :param _builtins.str scheme: The scheme to redirect to. Supported values are `http` or `https`. Default: `https`.
-        :param _builtins.str uri: An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be overwritten to this value, irrespective of the original request URI being matched.
+        :param pulumi.Input[_builtins.str] authority: The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port.
+        :param pulumi.Input[_builtins.int] port: The port to redirect to.
+        :param pulumi.Input[_builtins.int] redirect_code: The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
+        :param pulumi.Input[_builtins.str] scheme: The scheme to redirect to. Supported values are `http` or `https`. Default: `https`.
+        :param pulumi.Input[_builtins.str] uri: An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be overwritten to this value, irrespective of the original request URI being matched.
         """
         if authority is not None:
             pulumi.set(__self__, "authority", authority)
@@ -3454,62 +3454,62 @@ class AppIngressSpecRuleRoutingRedirect:
 
     @_builtins.property
     @pulumi.getter
-    def authority(self) -> Optional[_builtins.str]:
+    def authority(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The authority/host to redirect to. This can be a hostname or IP address. Note: use `port` to set the port.
         """
         return pulumi.get(self, "authority")
 
     @authority.setter
-    def authority(self, value: Optional[_builtins.str]):
+    def authority(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authority", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> Optional[_builtins.int]:
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The port to redirect to.
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: Optional[_builtins.int]):
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter(name="redirectCode")
-    def redirect_code(self) -> Optional[_builtins.int]:
+    def redirect_code(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The redirect code to use. Defaults to `302`. Supported values are 300, 301, 302, 303, 304, 307, 308.
         """
         return pulumi.get(self, "redirect_code")
 
     @redirect_code.setter
-    def redirect_code(self, value: Optional[_builtins.int]):
+    def redirect_code(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "redirect_code", value)
 
     @_builtins.property
     @pulumi.getter
-    def scheme(self) -> Optional[_builtins.str]:
+    def scheme(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The scheme to redirect to. Supported values are `http` or `https`. Default: `https`.
         """
         return pulumi.get(self, "scheme")
 
     @scheme.setter
-    def scheme(self, value: Optional[_builtins.str]):
+    def scheme(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scheme", value)
 
     @_builtins.property
     @pulumi.getter
-    def uri(self) -> Optional[_builtins.str]:
+    def uri(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will be overwritten to this value, irrespective of the original request URI being matched.
         """
         return pulumi.get(self, "uri")
 
     @uri.setter
-    def uri(self, value: Optional[_builtins.str]):
+    def uri(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uri", value)
 
 
@@ -3631,7 +3631,7 @@ class AppIngressSpecRuleStringMatchExactDict(TypedDict):
     """
     The authority to match on.
     """
-    exact: _builtins.str
+    exact: pulumi.Input[_builtins.str]
     """
     Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
     """
@@ -3639,24 +3639,24 @@ class AppIngressSpecRuleStringMatchExactDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpecRuleStringMatchExact:
     def __init__(__self__, *,
-                 exact: _builtins.str):
+                 exact: pulumi.Input[_builtins.str]):
         """
         The authority to match on.
 
-        :param _builtins.str exact: Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+        :param pulumi.Input[_builtins.str] exact: Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
         """
         pulumi.set(__self__, "exact", exact)
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> _builtins.str:
+    def exact(self) -> pulumi.Input[_builtins.str]:
         """
         Exact string match. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: _builtins.str):
+    def exact(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "exact", value)
 
 
@@ -3697,7 +3697,7 @@ class AppIngressSpecRuleStringMatchPrefixDict(TypedDict):
     """
     The path to match on.
     """
-    prefix: _builtins.str
+    prefix: pulumi.Input[_builtins.str]
     """
     Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
     """
@@ -3705,24 +3705,24 @@ class AppIngressSpecRuleStringMatchPrefixDict(TypedDict):
 @pulumi.input_type
 class AppIngressSpecRuleStringMatchPrefix:
     def __init__(__self__, *,
-                 prefix: _builtins.str):
+                 prefix: pulumi.Input[_builtins.str]):
         """
         The path to match on.
 
-        :param _builtins.str prefix: Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
+        :param pulumi.Input[_builtins.str] prefix: Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
         """
         pulumi.set(__self__, "prefix", prefix)
 
     @_builtins.property
     @pulumi.getter
-    def prefix(self) -> _builtins.str:
+    def prefix(self) -> pulumi.Input[_builtins.str]:
         """
         Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as `/api/v1/endpoint`.
         """
         return pulumi.get(self, "prefix")
 
     @prefix.setter
-    def prefix(self, value: _builtins.str):
+    def prefix(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "prefix", value)
 
 
@@ -3763,7 +3763,7 @@ class AppInsightsSpecDict(TypedDict):
     """
     Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
     """
-    logs: NotRequired['AppInsightsSpecLogsPropertiesDict']
+    logs: NotRequired[pulumi.Input[Optional['AppInsightsSpecLogsPropertiesDict']]]
     """
     Runtime logs shipped to Insights.
     """
@@ -3771,26 +3771,26 @@ class AppInsightsSpecDict(TypedDict):
 @pulumi.input_type
 class AppInsightsSpec:
     def __init__(__self__, *,
-                 logs: Optional['AppInsightsSpecLogsProperties'] = None):
+                 logs: pulumi.Input[Optional['AppInsightsSpecLogsProperties']] = None):
         """
         Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
 
 
-        :param 'AppInsightsSpecLogsProperties' logs: Runtime logs shipped to Insights.
+        :param pulumi.Input['AppInsightsSpecLogsProperties'] logs: Runtime logs shipped to Insights.
         """
         if logs is not None:
             pulumi.set(__self__, "logs", logs)
 
     @_builtins.property
     @pulumi.getter
-    def logs(self) -> Optional['AppInsightsSpecLogsProperties']:
+    def logs(self) -> pulumi.Input[Optional['AppInsightsSpecLogsProperties']]:
         """
         Runtime logs shipped to Insights.
         """
         return pulumi.get(self, "logs")
 
     @logs.setter
-    def logs(self, value: Optional['AppInsightsSpecLogsProperties']):
+    def logs(self, value: pulumi.Input[Optional['AppInsightsSpecLogsProperties']]):
         pulumi.set(self, "logs", value)
 
 
@@ -3833,7 +3833,7 @@ class AppInsightsSpecLogsPropertiesDict(TypedDict):
     """
     Runtime logs shipped to Insights.
     """
-    enabled: NotRequired[_builtins.bool]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether these logs are collected for the component.
     """
@@ -3841,25 +3841,25 @@ class AppInsightsSpecLogsPropertiesDict(TypedDict):
 @pulumi.input_type
 class AppInsightsSpecLogsProperties:
     def __init__(__self__, *,
-                 enabled: Optional[_builtins.bool] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Runtime logs shipped to Insights.
 
-        :param _builtins.bool enabled: Whether these logs are collected for the component.
+        :param pulumi.Input[_builtins.bool] enabled: Whether these logs are collected for the component.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether these logs are collected for the component.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[_builtins.bool]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
 
@@ -3898,101 +3898,101 @@ class AppInsightsSpecLogsPropertiesArgs:
 
 
 class AppJobSpecDict(TypedDict):
-    bitbucket: NotRequired['AppsBitbucketSourceSpecDict']
-    build_command: NotRequired[_builtins.str]
+    bitbucket: NotRequired[pulumi.Input[Optional['AppsBitbucketSourceSpecDict']]]
+    build_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional build command to run while building this component from source.
     """
-    dockerfile_path: NotRequired[_builtins.str]
+    dockerfile_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
     """
-    environment_slug: NotRequired[_builtins.str]
+    environment_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
     """
-    envs: NotRequired[Sequence['AppVariableDefinitionDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinitionDict']]]]]
     """
     A list of environment variables made available to the component.
     """
-    git: NotRequired['AppsGitSourceSpecDict']
-    github: NotRequired['AppsGithubSourceSpecDict']
-    gitlab: NotRequired['AppsGitlabSourceSpecDict']
-    image: NotRequired['AppsImageSourceSpecDict']
-    insights: NotRequired['AppInsightsSpecDict']
+    git: NotRequired[pulumi.Input[Optional['AppsGitSourceSpecDict']]]
+    github: NotRequired[pulumi.Input[Optional['AppsGithubSourceSpecDict']]]
+    gitlab: NotRequired[pulumi.Input[Optional['AppsGitlabSourceSpecDict']]]
+    image: NotRequired[pulumi.Input[Optional['AppsImageSourceSpecDict']]]
+    insights: NotRequired[pulumi.Input[Optional['AppInsightsSpecDict']]]
     """
     Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
     """
-    instance_count: NotRequired[_builtins.int]
+    instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
     """
-    instance_size_slug: NotRequired[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]
+    instance_size_slug: NotRequired[pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]]
     """
     The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
     """
-    kind: NotRequired['AppJobSpecPropertiesKind']
+    kind: NotRequired[pulumi.Input[Optional['AppJobSpecPropertiesKind']]]
     """
     - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
     - PRE_DEPLOY: Indicates a job that runs before an app deployment.
     - POST_DEPLOY: Indicates a job that runs after an app deployment.
     - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
     """
-    log_destinations: NotRequired[Sequence['AppLogDestinationDefinitionDict']]
+    log_destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinitionDict']]]]]
     """
     A list of configured log forwarding destinations.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name. Must be unique across all components within the same app.
     """
-    run_command: NotRequired[_builtins.str]
+    run_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional run command to override the component's default.
     """
-    source_dir: NotRequired[_builtins.str]
+    source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
     """
-    termination: NotRequired['AppJobSpecTerminationDict']
+    termination: NotRequired[pulumi.Input[Optional['AppJobSpecTerminationDict']]]
 
 @pulumi.input_type
 class AppJobSpec:
     def __init__(__self__, *,
-                 bitbucket: Optional['AppsBitbucketSourceSpec'] = None,
-                 build_command: Optional[_builtins.str] = None,
-                 dockerfile_path: Optional[_builtins.str] = None,
-                 environment_slug: Optional[_builtins.str] = None,
-                 envs: Optional[Sequence['AppVariableDefinition']] = None,
-                 git: Optional['AppsGitSourceSpec'] = None,
-                 github: Optional['AppsGithubSourceSpec'] = None,
-                 gitlab: Optional['AppsGitlabSourceSpec'] = None,
-                 image: Optional['AppsImageSourceSpec'] = None,
-                 insights: Optional['AppInsightsSpec'] = None,
-                 instance_count: Optional[_builtins.int] = None,
-                 instance_size_slug: Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']] = None,
-                 kind: Optional['AppJobSpecPropertiesKind'] = None,
-                 log_destinations: Optional[Sequence['AppLogDestinationDefinition']] = None,
-                 name: Optional[_builtins.str] = None,
-                 run_command: Optional[_builtins.str] = None,
-                 source_dir: Optional[_builtins.str] = None,
-                 termination: Optional['AppJobSpecTermination'] = None):
+                 bitbucket: pulumi.Input[Optional['AppsBitbucketSourceSpec']] = None,
+                 build_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 dockerfile_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]] = None,
+                 git: pulumi.Input[Optional['AppsGitSourceSpec']] = None,
+                 github: pulumi.Input[Optional['AppsGithubSourceSpec']] = None,
+                 gitlab: pulumi.Input[Optional['AppsGitlabSourceSpec']] = None,
+                 image: pulumi.Input[Optional['AppsImageSourceSpec']] = None,
+                 insights: pulumi.Input[Optional['AppInsightsSpec']] = None,
+                 instance_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 instance_size_slug: pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]] = None,
+                 kind: pulumi.Input[Optional['AppJobSpecPropertiesKind']] = None,
+                 log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_dir: pulumi.Input[Optional[_builtins.str]] = None,
+                 termination: pulumi.Input[Optional['AppJobSpecTermination']] = None):
         """
-        :param _builtins.str build_command: An optional build command to run while building this component from source.
-        :param _builtins.str dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
-        :param _builtins.str environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
-        :param Sequence['AppVariableDefinition'] envs: A list of environment variables made available to the component.
-        :param 'AppInsightsSpec' insights: Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
-        :param _builtins.int instance_count: The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
-        :param Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug'] instance_size_slug: The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
-        :param 'AppJobSpecPropertiesKind' kind: - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
+        :param pulumi.Input[_builtins.str] build_command: An optional build command to run while building this component from source.
+        :param pulumi.Input[_builtins.str] dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+        :param pulumi.Input[_builtins.str] environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+        :param pulumi.Input[Sequence[pulumi.Input['AppVariableDefinition']]] envs: A list of environment variables made available to the component.
+        :param pulumi.Input['AppInsightsSpec'] insights: Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        :param pulumi.Input[_builtins.int] instance_count: The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
+        :param pulumi.Input[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']] instance_size_slug: The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+        :param pulumi.Input['AppJobSpecPropertiesKind'] kind: - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
                - PRE_DEPLOY: Indicates a job that runs before an app deployment.
                - POST_DEPLOY: Indicates a job that runs after an app deployment.
                - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
-        :param Sequence['AppLogDestinationDefinition'] log_destinations: A list of configured log forwarding destinations.
-        :param _builtins.str name: The name. Must be unique across all components within the same app.
-        :param _builtins.str run_command: An optional run command to override the component's default.
-        :param _builtins.str source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+        :param pulumi.Input[Sequence[pulumi.Input['AppLogDestinationDefinition']]] log_destinations: A list of configured log forwarding destinations.
+        :param pulumi.Input[_builtins.str] name: The name. Must be unique across all components within the same app.
+        :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         if bitbucket is not None:
             pulumi.set(__self__, "bitbucket", bitbucket)
@@ -4037,136 +4037,136 @@ class AppJobSpec:
 
     @_builtins.property
     @pulumi.getter
-    def bitbucket(self) -> Optional['AppsBitbucketSourceSpec']:
+    def bitbucket(self) -> pulumi.Input[Optional['AppsBitbucketSourceSpec']]:
         return pulumi.get(self, "bitbucket")
 
     @bitbucket.setter
-    def bitbucket(self, value: Optional['AppsBitbucketSourceSpec']):
+    def bitbucket(self, value: pulumi.Input[Optional['AppsBitbucketSourceSpec']]):
         pulumi.set(self, "bitbucket", value)
 
     @_builtins.property
     @pulumi.getter(name="buildCommand")
-    def build_command(self) -> Optional[_builtins.str]:
+    def build_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional build command to run while building this component from source.
         """
         return pulumi.get(self, "build_command")
 
     @build_command.setter
-    def build_command(self, value: Optional[_builtins.str]):
+    def build_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "build_command", value)
 
     @_builtins.property
     @pulumi.getter(name="dockerfilePath")
-    def dockerfile_path(self) -> Optional[_builtins.str]:
+    def dockerfile_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
         """
         return pulumi.get(self, "dockerfile_path")
 
     @dockerfile_path.setter
-    def dockerfile_path(self, value: Optional[_builtins.str]):
+    def dockerfile_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dockerfile_path", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentSlug")
-    def environment_slug(self) -> Optional[_builtins.str]:
+    def environment_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         """
         return pulumi.get(self, "environment_slug")
 
     @environment_slug.setter
-    def environment_slug(self, value: Optional[_builtins.str]):
+    def environment_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['AppVariableDefinition']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]:
         """
         A list of environment variables made available to the component.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['AppVariableDefinition']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter
-    def git(self) -> Optional['AppsGitSourceSpec']:
+    def git(self) -> pulumi.Input[Optional['AppsGitSourceSpec']]:
         return pulumi.get(self, "git")
 
     @git.setter
-    def git(self, value: Optional['AppsGitSourceSpec']):
+    def git(self, value: pulumi.Input[Optional['AppsGitSourceSpec']]):
         pulumi.set(self, "git", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional['AppsGithubSourceSpec']:
+    def github(self) -> pulumi.Input[Optional['AppsGithubSourceSpec']]:
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional['AppsGithubSourceSpec']):
+    def github(self, value: pulumi.Input[Optional['AppsGithubSourceSpec']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter
-    def gitlab(self) -> Optional['AppsGitlabSourceSpec']:
+    def gitlab(self) -> pulumi.Input[Optional['AppsGitlabSourceSpec']]:
         return pulumi.get(self, "gitlab")
 
     @gitlab.setter
-    def gitlab(self, value: Optional['AppsGitlabSourceSpec']):
+    def gitlab(self, value: pulumi.Input[Optional['AppsGitlabSourceSpec']]):
         pulumi.set(self, "gitlab", value)
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> Optional['AppsImageSourceSpec']:
+    def image(self) -> pulumi.Input[Optional['AppsImageSourceSpec']]:
         return pulumi.get(self, "image")
 
     @image.setter
-    def image(self, value: Optional['AppsImageSourceSpec']):
+    def image(self, value: pulumi.Input[Optional['AppsImageSourceSpec']]):
         pulumi.set(self, "image", value)
 
     @_builtins.property
     @pulumi.getter
-    def insights(self) -> Optional['AppInsightsSpec']:
+    def insights(self) -> pulumi.Input[Optional['AppInsightsSpec']]:
         """
         Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
         """
         return pulumi.get(self, "insights")
 
     @insights.setter
-    def insights(self, value: Optional['AppInsightsSpec']):
+    def insights(self, value: pulumi.Input[Optional['AppInsightsSpec']]):
         pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCount")
-    def instance_count(self) -> Optional[_builtins.int]:
+    def instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         """
         return pulumi.get(self, "instance_count")
 
     @instance_count.setter
-    def instance_count(self, value: Optional[_builtins.int]):
+    def instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "instance_count", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceSizeSlug")
-    def instance_size_slug(self) -> Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]:
+    def instance_size_slug(self) -> pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]:
         """
         The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         """
         return pulumi.get(self, "instance_size_slug")
 
     @instance_size_slug.setter
-    def instance_size_slug(self, value: Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]):
+    def instance_size_slug(self, value: pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]):
         pulumi.set(self, "instance_size_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def kind(self) -> Optional['AppJobSpecPropertiesKind']:
+    def kind(self) -> pulumi.Input[Optional['AppJobSpecPropertiesKind']]:
         """
         - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
         - PRE_DEPLOY: Indicates a job that runs before an app deployment.
@@ -4176,64 +4176,64 @@ class AppJobSpec:
         return pulumi.get(self, "kind")
 
     @kind.setter
-    def kind(self, value: Optional['AppJobSpecPropertiesKind']):
+    def kind(self, value: pulumi.Input[Optional['AppJobSpecPropertiesKind']]):
         pulumi.set(self, "kind", value)
 
     @_builtins.property
     @pulumi.getter(name="logDestinations")
-    def log_destinations(self) -> Optional[Sequence['AppLogDestinationDefinition']]:
+    def log_destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]:
         """
         A list of configured log forwarding destinations.
         """
         return pulumi.get(self, "log_destinations")
 
     @log_destinations.setter
-    def log_destinations(self, value: Optional[Sequence['AppLogDestinationDefinition']]):
+    def log_destinations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]):
         pulumi.set(self, "log_destinations", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name. Must be unique across all components within the same app.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="runCommand")
-    def run_command(self) -> Optional[_builtins.str]:
+    def run_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional run command to override the component's default.
         """
         return pulumi.get(self, "run_command")
 
     @run_command.setter
-    def run_command(self, value: Optional[_builtins.str]):
+    def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
-    def source_dir(self) -> Optional[_builtins.str]:
+    def source_dir(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         return pulumi.get(self, "source_dir")
 
     @source_dir.setter
-    def source_dir(self, value: Optional[_builtins.str]):
+    def source_dir(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_dir", value)
 
     @_builtins.property
     @pulumi.getter
-    def termination(self) -> Optional['AppJobSpecTermination']:
+    def termination(self) -> pulumi.Input[Optional['AppJobSpecTermination']]:
         return pulumi.get(self, "termination")
 
     @termination.setter
-    def termination(self, value: Optional['AppJobSpecTermination']):
+    def termination(self, value: pulumi.Input[Optional['AppJobSpecTermination']]):
         pulumi.set(self, "termination", value)
 
 
@@ -4578,7 +4578,7 @@ class AppJobSpecArgs:
 
 
 class AppJobSpecTerminationDict(TypedDict):
-    grace_period_seconds: NotRequired[_builtins.int]
+    grace_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
     """
@@ -4586,23 +4586,23 @@ class AppJobSpecTerminationDict(TypedDict):
 @pulumi.input_type
 class AppJobSpecTermination:
     def __init__(__self__, *,
-                 grace_period_seconds: Optional[_builtins.int] = None):
+                 grace_period_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int grace_period_seconds: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+        :param pulumi.Input[_builtins.int] grace_period_seconds: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
         """
         if grace_period_seconds is not None:
             pulumi.set(__self__, "grace_period_seconds", grace_period_seconds)
 
     @_builtins.property
     @pulumi.getter(name="gracePeriodSeconds")
-    def grace_period_seconds(self) -> Optional[_builtins.int]:
+    def grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
         """
         return pulumi.get(self, "grace_period_seconds")
 
     @grace_period_seconds.setter
-    def grace_period_seconds(self, value: Optional[_builtins.int]):
+    def grace_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "grace_period_seconds", value)
 
 
@@ -4639,11 +4639,11 @@ class AppLogDestinationDatadogSpecDict(TypedDict):
     """
     DataDog configuration.
     """
-    api_key: _builtins.str
+    api_key: pulumi.Input[_builtins.str]
     """
     Datadog API key.
     """
-    endpoint: NotRequired[_builtins.str]
+    endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Datadog HTTP log intake endpoint.
     """
@@ -4651,13 +4651,13 @@ class AppLogDestinationDatadogSpecDict(TypedDict):
 @pulumi.input_type
 class AppLogDestinationDatadogSpec:
     def __init__(__self__, *,
-                 api_key: _builtins.str,
-                 endpoint: Optional[_builtins.str] = None):
+                 api_key: pulumi.Input[_builtins.str],
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None):
         """
         DataDog configuration.
 
-        :param _builtins.str api_key: Datadog API key.
-        :param _builtins.str endpoint: Datadog HTTP log intake endpoint.
+        :param pulumi.Input[_builtins.str] api_key: Datadog API key.
+        :param pulumi.Input[_builtins.str] endpoint: Datadog HTTP log intake endpoint.
         """
         pulumi.set(__self__, "api_key", api_key)
         if endpoint is not None:
@@ -4665,26 +4665,26 @@ class AppLogDestinationDatadogSpec:
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> _builtins.str:
+    def api_key(self) -> pulumi.Input[_builtins.str]:
         """
         Datadog API key.
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: _builtins.str):
+    def api_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> Optional[_builtins.str]:
+    def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Datadog HTTP log intake endpoint.
         """
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: Optional[_builtins.str]):
+    def endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint", value)
 
 
@@ -4742,20 +4742,20 @@ class AppLogDestinationDatadogSpecArgs:
 
 
 class AppLogDestinationDefinitionDict(TypedDict):
-    name: _builtins.str
-    datadog: NotRequired['AppLogDestinationDatadogSpecDict']
+    name: pulumi.Input[_builtins.str]
+    datadog: NotRequired[pulumi.Input[Optional['AppLogDestinationDatadogSpecDict']]]
     """
     DataDog configuration.
     """
-    logtail: NotRequired['AppLogDestinationLogtailSpecDict']
+    logtail: NotRequired[pulumi.Input[Optional['AppLogDestinationLogtailSpecDict']]]
     """
     Logtail configuration.
     """
-    open_search: NotRequired['AppLogDestinationOpenSearchSpecDict']
+    open_search: NotRequired[pulumi.Input[Optional['AppLogDestinationOpenSearchSpecDict']]]
     """
     OpenSearch configuration.
     """
-    papertrail: NotRequired['AppLogDestinationPapertrailSpecDict']
+    papertrail: NotRequired[pulumi.Input[Optional['AppLogDestinationPapertrailSpecDict']]]
     """
     Papertrail configuration.
     """
@@ -4763,16 +4763,16 @@ class AppLogDestinationDefinitionDict(TypedDict):
 @pulumi.input_type
 class AppLogDestinationDefinition:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 datadog: Optional['AppLogDestinationDatadogSpec'] = None,
-                 logtail: Optional['AppLogDestinationLogtailSpec'] = None,
-                 open_search: Optional['AppLogDestinationOpenSearchSpec'] = None,
-                 papertrail: Optional['AppLogDestinationPapertrailSpec'] = None):
+                 name: pulumi.Input[_builtins.str],
+                 datadog: pulumi.Input[Optional['AppLogDestinationDatadogSpec']] = None,
+                 logtail: pulumi.Input[Optional['AppLogDestinationLogtailSpec']] = None,
+                 open_search: pulumi.Input[Optional['AppLogDestinationOpenSearchSpec']] = None,
+                 papertrail: pulumi.Input[Optional['AppLogDestinationPapertrailSpec']] = None):
         """
-        :param 'AppLogDestinationDatadogSpec' datadog: DataDog configuration.
-        :param 'AppLogDestinationLogtailSpec' logtail: Logtail configuration.
-        :param 'AppLogDestinationOpenSearchSpec' open_search: OpenSearch configuration.
-        :param 'AppLogDestinationPapertrailSpec' papertrail: Papertrail configuration.
+        :param pulumi.Input['AppLogDestinationDatadogSpec'] datadog: DataDog configuration.
+        :param pulumi.Input['AppLogDestinationLogtailSpec'] logtail: Logtail configuration.
+        :param pulumi.Input['AppLogDestinationOpenSearchSpec'] open_search: OpenSearch configuration.
+        :param pulumi.Input['AppLogDestinationPapertrailSpec'] papertrail: Papertrail configuration.
         """
         pulumi.set(__self__, "name", name)
         if datadog is not None:
@@ -4786,59 +4786,59 @@ class AppLogDestinationDefinition:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def datadog(self) -> Optional['AppLogDestinationDatadogSpec']:
+    def datadog(self) -> pulumi.Input[Optional['AppLogDestinationDatadogSpec']]:
         """
         DataDog configuration.
         """
         return pulumi.get(self, "datadog")
 
     @datadog.setter
-    def datadog(self, value: Optional['AppLogDestinationDatadogSpec']):
+    def datadog(self, value: pulumi.Input[Optional['AppLogDestinationDatadogSpec']]):
         pulumi.set(self, "datadog", value)
 
     @_builtins.property
     @pulumi.getter
-    def logtail(self) -> Optional['AppLogDestinationLogtailSpec']:
+    def logtail(self) -> pulumi.Input[Optional['AppLogDestinationLogtailSpec']]:
         """
         Logtail configuration.
         """
         return pulumi.get(self, "logtail")
 
     @logtail.setter
-    def logtail(self, value: Optional['AppLogDestinationLogtailSpec']):
+    def logtail(self, value: pulumi.Input[Optional['AppLogDestinationLogtailSpec']]):
         pulumi.set(self, "logtail", value)
 
     @_builtins.property
     @pulumi.getter(name="openSearch")
-    def open_search(self) -> Optional['AppLogDestinationOpenSearchSpec']:
+    def open_search(self) -> pulumi.Input[Optional['AppLogDestinationOpenSearchSpec']]:
         """
         OpenSearch configuration.
         """
         return pulumi.get(self, "open_search")
 
     @open_search.setter
-    def open_search(self, value: Optional['AppLogDestinationOpenSearchSpec']):
+    def open_search(self, value: pulumi.Input[Optional['AppLogDestinationOpenSearchSpec']]):
         pulumi.set(self, "open_search", value)
 
     @_builtins.property
     @pulumi.getter
-    def papertrail(self) -> Optional['AppLogDestinationPapertrailSpec']:
+    def papertrail(self) -> pulumi.Input[Optional['AppLogDestinationPapertrailSpec']]:
         """
         Papertrail configuration.
         """
         return pulumi.get(self, "papertrail")
 
     @papertrail.setter
-    def papertrail(self, value: Optional['AppLogDestinationPapertrailSpec']):
+    def papertrail(self, value: pulumi.Input[Optional['AppLogDestinationPapertrailSpec']]):
         pulumi.set(self, "papertrail", value)
 
 
@@ -4947,7 +4947,7 @@ class AppLogDestinationLogtailSpecDict(TypedDict):
     """
     Logtail configuration.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Logtail token.
     """
@@ -4955,25 +4955,25 @@ class AppLogDestinationLogtailSpecDict(TypedDict):
 @pulumi.input_type
 class AppLogDestinationLogtailSpec:
     def __init__(__self__, *,
-                 token: Optional[_builtins.str] = None):
+                 token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Logtail configuration.
 
-        :param _builtins.str token: Logtail token.
+        :param pulumi.Input[_builtins.str] token: Logtail token.
         """
         if token is not None:
             pulumi.set(__self__, "token", token)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Logtail token.
         """
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
 
@@ -5015,21 +5015,21 @@ class AppLogDestinationOpenSearchSpecDict(TypedDict):
     """
     OpenSearch configuration.
     """
-    basic_auth: NotRequired['AppLogDestinationOpenSearchSpecBasicAuthDict']
+    basic_auth: NotRequired[pulumi.Input[Optional['AppLogDestinationOpenSearchSpecBasicAuthDict']]]
     """
     Configure Username and/or Password for Basic authentication.
     """
-    cluster_name: NotRequired[_builtins.str]
+    cluster_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
     Cannot be specified if `endpoint` is also specified.
     """
-    endpoint: NotRequired[_builtins.str]
+    endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
     Cannot be specified if `cluster_name` is also specified.
     """
-    index_name: NotRequired[_builtins.str]
+    index_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The index name to use for the logs. If not set, the default index name is "logs".
     """
@@ -5037,19 +5037,19 @@ class AppLogDestinationOpenSearchSpecDict(TypedDict):
 @pulumi.input_type
 class AppLogDestinationOpenSearchSpec:
     def __init__(__self__, *,
-                 basic_auth: Optional['AppLogDestinationOpenSearchSpecBasicAuth'] = None,
-                 cluster_name: Optional[_builtins.str] = None,
-                 endpoint: Optional[_builtins.str] = None,
-                 index_name: Optional[_builtins.str] = None):
+                 basic_auth: pulumi.Input[Optional['AppLogDestinationOpenSearchSpecBasicAuth']] = None,
+                 cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 index_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         OpenSearch configuration.
 
-        :param 'AppLogDestinationOpenSearchSpecBasicAuth' basic_auth: Configure Username and/or Password for Basic authentication.
-        :param _builtins.str cluster_name: The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
+        :param pulumi.Input['AppLogDestinationOpenSearchSpecBasicAuth'] basic_auth: Configure Username and/or Password for Basic authentication.
+        :param pulumi.Input[_builtins.str] cluster_name: The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
                Cannot be specified if `endpoint` is also specified.
-        :param _builtins.str endpoint: OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
+        :param pulumi.Input[_builtins.str] endpoint: OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
                Cannot be specified if `cluster_name` is also specified.
-        :param _builtins.str index_name: The index name to use for the logs. If not set, the default index name is "logs".
+        :param pulumi.Input[_builtins.str] index_name: The index name to use for the logs. If not set, the default index name is "logs".
         """
         if basic_auth is not None:
             pulumi.set(__self__, "basic_auth", basic_auth)
@@ -5064,19 +5064,19 @@ class AppLogDestinationOpenSearchSpec:
 
     @_builtins.property
     @pulumi.getter(name="basicAuth")
-    def basic_auth(self) -> Optional['AppLogDestinationOpenSearchSpecBasicAuth']:
+    def basic_auth(self) -> pulumi.Input[Optional['AppLogDestinationOpenSearchSpecBasicAuth']]:
         """
         Configure Username and/or Password for Basic authentication.
         """
         return pulumi.get(self, "basic_auth")
 
     @basic_auth.setter
-    def basic_auth(self, value: Optional['AppLogDestinationOpenSearchSpecBasicAuth']):
+    def basic_auth(self, value: pulumi.Input[Optional['AppLogDestinationOpenSearchSpecBasicAuth']]):
         pulumi.set(self, "basic_auth", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterName")
-    def cluster_name(self) -> Optional[_builtins.str]:
+    def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
         Cannot be specified if `endpoint` is also specified.
@@ -5084,12 +5084,12 @@ class AppLogDestinationOpenSearchSpec:
         return pulumi.get(self, "cluster_name")
 
     @cluster_name.setter
-    def cluster_name(self, value: Optional[_builtins.str]):
+    def cluster_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> Optional[_builtins.str]:
+    def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         OpenSearch API Endpoint. Only HTTPS is supported. Format: https://<host>:<port>.
         Cannot be specified if `cluster_name` is also specified.
@@ -5097,19 +5097,19 @@ class AppLogDestinationOpenSearchSpec:
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: Optional[_builtins.str]):
+    def endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="indexName")
-    def index_name(self) -> Optional[_builtins.str]:
+    def index_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The index name to use for the logs. If not set, the default index name is "logs".
         """
         return pulumi.get(self, "index_name")
 
     @index_name.setter
-    def index_name(self, value: Optional[_builtins.str]):
+    def index_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "index_name", value)
 
 
@@ -5219,12 +5219,12 @@ class AppLogDestinationOpenSearchSpecBasicAuthDict(TypedDict):
     """
     Configure Username and/or Password for Basic authentication.
     """
-    password: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Password for user defined in User. Is required when `endpoint` is set.
     Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Username to authenticate with. Only required when `endpoint` is set.
     Defaults to `doadmin` when `cluster_name` is set.
@@ -5233,14 +5233,14 @@ class AppLogDestinationOpenSearchSpecBasicAuthDict(TypedDict):
 @pulumi.input_type
 class AppLogDestinationOpenSearchSpecBasicAuth:
     def __init__(__self__, *,
-                 password: Optional[_builtins.str] = None,
-                 user: Optional[_builtins.str] = None):
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Configure Username and/or Password for Basic authentication.
 
-        :param _builtins.str password: Password for user defined in User. Is required when `endpoint` is set.
+        :param pulumi.Input[_builtins.str] password: Password for user defined in User. Is required when `endpoint` is set.
                Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
-        :param _builtins.str user: Username to authenticate with. Only required when `endpoint` is set.
+        :param pulumi.Input[_builtins.str] user: Username to authenticate with. Only required when `endpoint` is set.
                Defaults to `doadmin` when `cluster_name` is set.
         """
         if password is not None:
@@ -5250,7 +5250,7 @@ class AppLogDestinationOpenSearchSpecBasicAuth:
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Password for user defined in User. Is required when `endpoint` is set.
         Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
@@ -5258,12 +5258,12 @@ class AppLogDestinationOpenSearchSpecBasicAuth:
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username to authenticate with. Only required when `endpoint` is set.
         Defaults to `doadmin` when `cluster_name` is set.
@@ -5271,7 +5271,7 @@ class AppLogDestinationOpenSearchSpecBasicAuth:
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
@@ -5339,7 +5339,7 @@ class AppLogDestinationPapertrailSpecDict(TypedDict):
     """
     Papertrail configuration.
     """
-    endpoint: _builtins.str
+    endpoint: pulumi.Input[_builtins.str]
     """
     Papertrail syslog endpoint.
     """
@@ -5347,24 +5347,24 @@ class AppLogDestinationPapertrailSpecDict(TypedDict):
 @pulumi.input_type
 class AppLogDestinationPapertrailSpec:
     def __init__(__self__, *,
-                 endpoint: _builtins.str):
+                 endpoint: pulumi.Input[_builtins.str]):
         """
         Papertrail configuration.
 
-        :param _builtins.str endpoint: Papertrail syslog endpoint.
+        :param pulumi.Input[_builtins.str] endpoint: Papertrail syslog endpoint.
         """
         pulumi.set(__self__, "endpoint", endpoint)
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> _builtins.str:
+    def endpoint(self) -> pulumi.Input[_builtins.str]:
         """
         Papertrail syslog endpoint.
         """
         return pulumi.get(self, "endpoint")
 
     @endpoint.setter
-    def endpoint(self, value: _builtins.str):
+    def endpoint(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "endpoint", value)
 
 
@@ -5405,15 +5405,15 @@ class AppMaintenanceSpecDict(TypedDict):
     """
     Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
     """
-    archive: NotRequired[_builtins.bool]
+    archive: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
     """
-    enabled: NotRequired[_builtins.bool]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates whether maintenance mode should be enabled for the app.
     """
-    offline_page_url: NotRequired[_builtins.str]
+    offline_page_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A custom offline page to display when maintenance mode is enabled or the app is archived.
     """
@@ -5421,15 +5421,15 @@ class AppMaintenanceSpecDict(TypedDict):
 @pulumi.input_type
 class AppMaintenanceSpec:
     def __init__(__self__, *,
-                 archive: Optional[_builtins.bool] = None,
-                 enabled: Optional[_builtins.bool] = None,
-                 offline_page_url: Optional[_builtins.str] = None):
+                 archive: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 offline_page_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
 
-        :param _builtins.bool archive: Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
-        :param _builtins.bool enabled: Indicates whether maintenance mode should be enabled for the app.
-        :param _builtins.str offline_page_url: A custom offline page to display when maintenance mode is enabled or the app is archived.
+        :param pulumi.Input[_builtins.bool] archive: Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
+        :param pulumi.Input[_builtins.bool] enabled: Indicates whether maintenance mode should be enabled for the app.
+        :param pulumi.Input[_builtins.str] offline_page_url: A custom offline page to display when maintenance mode is enabled or the app is archived.
         """
         if archive is not None:
             pulumi.set(__self__, "archive", archive)
@@ -5440,38 +5440,38 @@ class AppMaintenanceSpec:
 
     @_builtins.property
     @pulumi.getter
-    def archive(self) -> Optional[_builtins.bool]:
+    def archive(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
         """
         return pulumi.get(self, "archive")
 
     @archive.setter
-    def archive(self, value: Optional[_builtins.bool]):
+    def archive(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archive", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates whether maintenance mode should be enabled for the app.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[_builtins.bool]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="offlinePageUrl")
-    def offline_page_url(self) -> Optional[_builtins.str]:
+    def offline_page_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A custom offline page to display when maintenance mode is enabled or the app is archived.
         """
         return pulumi.get(self, "offline_page_url")
 
     @offline_page_url.setter
-    def offline_page_url(self, value: Optional[_builtins.str]):
+    def offline_page_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "offline_page_url", value)
 
 
@@ -5732,11 +5732,11 @@ class AppReadQueryParamsArgs:
 
 
 class AppRouteSpecDict(TypedDict):
-    path: NotRequired[_builtins.str]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
     """
-    preserve_path_prefix: NotRequired[_builtins.bool]
+    preserve_path_prefix: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
     """
@@ -5744,11 +5744,11 @@ class AppRouteSpecDict(TypedDict):
 @pulumi.input_type
 class AppRouteSpec:
     def __init__(__self__, *,
-                 path: Optional[_builtins.str] = None,
-                 preserve_path_prefix: Optional[_builtins.bool] = None):
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 preserve_path_prefix: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str path: (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
-        :param _builtins.bool preserve_path_prefix: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
+        :param pulumi.Input[_builtins.str] path: (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
+        :param pulumi.Input[_builtins.bool] preserve_path_prefix: An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
         """
         if path is not None:
             pulumi.set(__self__, "path", path)
@@ -5757,26 +5757,26 @@ class AppRouteSpec:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[_builtins.str]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across all components within an app.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[_builtins.str]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="preservePathPrefix")
-    def preserve_path_prefix(self) -> Optional[_builtins.bool]:
+    def preserve_path_prefix(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
         """
         return pulumi.get(self, "preserve_path_prefix")
 
     @preserve_path_prefix.setter
-    def preserve_path_prefix(self, value: Optional[_builtins.bool]):
+    def preserve_path_prefix(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "preserve_path_prefix", value)
 
 
@@ -5830,129 +5830,129 @@ class AppRouteSpecArgs:
 
 
 class AppServiceSpecDict(TypedDict):
-    autoscaling: NotRequired['AppAutoscalingSpecServiceDict']
-    bitbucket: NotRequired['AppsBitbucketSourceSpecDict']
-    build_command: NotRequired[_builtins.str]
+    autoscaling: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecServiceDict']]]
+    bitbucket: NotRequired[pulumi.Input[Optional['AppsBitbucketSourceSpecDict']]]
+    build_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional build command to run while building this component from source.
     """
-    cors: NotRequired['AppServiceSpecPropertiesCorsDict']
-    dockerfile_path: NotRequired[_builtins.str]
+    cors: NotRequired[pulumi.Input[Optional['AppServiceSpecPropertiesCorsDict']]]
+    dockerfile_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
     """
-    environment_slug: NotRequired[_builtins.str]
+    environment_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
     """
-    envs: NotRequired[Sequence['AppVariableDefinitionDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinitionDict']]]]]
     """
     A list of environment variables made available to the component.
     """
-    git: NotRequired['AppsGitSourceSpecDict']
-    github: NotRequired['AppsGithubSourceSpecDict']
-    gitlab: NotRequired['AppsGitlabSourceSpecDict']
-    health_check: NotRequired['AppServiceSpecHealthCheckDict']
-    http_port: NotRequired[_builtins.int]
+    git: NotRequired[pulumi.Input[Optional['AppsGitSourceSpecDict']]]
+    github: NotRequired[pulumi.Input[Optional['AppsGithubSourceSpecDict']]]
+    gitlab: NotRequired[pulumi.Input[Optional['AppsGitlabSourceSpecDict']]]
+    health_check: NotRequired[pulumi.Input[Optional['AppServiceSpecHealthCheckDict']]]
+    http_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The internal port on which this service's run command will listen. Default: 8080
     If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.
     """
-    image: NotRequired['AppsImageSourceSpecDict']
-    insights: NotRequired['AppInsightsSpecDict']
+    image: NotRequired[pulumi.Input[Optional['AppsImageSourceSpecDict']]]
+    insights: NotRequired[pulumi.Input[Optional['AppInsightsSpecDict']]]
     """
     Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
     """
-    instance_count: NotRequired[_builtins.int]
+    instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
     """
-    instance_size_slug: NotRequired[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]
+    instance_size_slug: NotRequired[pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]]
     """
     The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
     """
-    internal_ports: NotRequired[Sequence[_builtins.int]]
+    internal_ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     The ports on which this service will listen for internal traffic.
     """
-    liveness_health_check: NotRequired['AppHealthCheckSpecDict']
-    log_destinations: NotRequired[Sequence['AppLogDestinationDefinitionDict']]
+    liveness_health_check: NotRequired[pulumi.Input[Optional['AppHealthCheckSpecDict']]]
+    log_destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinitionDict']]]]]
     """
     A list of configured log forwarding destinations.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name. Must be unique across all components within the same app.
     """
-    protocol: NotRequired['AppServiceSpecPropertiesProtocol']
+    protocol: NotRequired[pulumi.Input[Optional['AppServiceSpecPropertiesProtocol']]]
     """
     The protocol which the service uses to serve traffic on the http_port.
 
     - `HTTP`: The app is serving the HTTP protocol. Default.
     - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
     """
-    routes: NotRequired[Sequence['AppRouteSpecDict']]
+    routes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpecDict']]]]]
     """
     (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
     """
-    run_command: NotRequired[_builtins.str]
+    run_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional run command to override the component's default.
     """
-    source_dir: NotRequired[_builtins.str]
+    source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
     """
-    termination: NotRequired['AppServiceSpecTerminationDict']
+    termination: NotRequired[pulumi.Input[Optional['AppServiceSpecTerminationDict']]]
 
 @pulumi.input_type
 class AppServiceSpec:
     def __init__(__self__, *,
-                 autoscaling: Optional['AppAutoscalingSpecService'] = None,
-                 bitbucket: Optional['AppsBitbucketSourceSpec'] = None,
-                 build_command: Optional[_builtins.str] = None,
-                 cors: Optional['AppServiceSpecPropertiesCors'] = None,
-                 dockerfile_path: Optional[_builtins.str] = None,
-                 environment_slug: Optional[_builtins.str] = None,
-                 envs: Optional[Sequence['AppVariableDefinition']] = None,
-                 git: Optional['AppsGitSourceSpec'] = None,
-                 github: Optional['AppsGithubSourceSpec'] = None,
-                 gitlab: Optional['AppsGitlabSourceSpec'] = None,
-                 health_check: Optional['AppServiceSpecHealthCheck'] = None,
-                 http_port: Optional[_builtins.int] = None,
-                 image: Optional['AppsImageSourceSpec'] = None,
-                 insights: Optional['AppInsightsSpec'] = None,
-                 instance_count: Optional[_builtins.int] = None,
-                 instance_size_slug: Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']] = None,
-                 internal_ports: Optional[Sequence[_builtins.int]] = None,
-                 liveness_health_check: Optional['AppHealthCheckSpec'] = None,
-                 log_destinations: Optional[Sequence['AppLogDestinationDefinition']] = None,
-                 name: Optional[_builtins.str] = None,
-                 protocol: Optional['AppServiceSpecPropertiesProtocol'] = None,
-                 routes: Optional[Sequence['AppRouteSpec']] = None,
-                 run_command: Optional[_builtins.str] = None,
-                 source_dir: Optional[_builtins.str] = None,
-                 termination: Optional['AppServiceSpecTermination'] = None):
+                 autoscaling: pulumi.Input[Optional['AppAutoscalingSpecService']] = None,
+                 bitbucket: pulumi.Input[Optional['AppsBitbucketSourceSpec']] = None,
+                 build_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 cors: pulumi.Input[Optional['AppServiceSpecPropertiesCors']] = None,
+                 dockerfile_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]] = None,
+                 git: pulumi.Input[Optional['AppsGitSourceSpec']] = None,
+                 github: pulumi.Input[Optional['AppsGithubSourceSpec']] = None,
+                 gitlab: pulumi.Input[Optional['AppsGitlabSourceSpec']] = None,
+                 health_check: pulumi.Input[Optional['AppServiceSpecHealthCheck']] = None,
+                 http_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 image: pulumi.Input[Optional['AppsImageSourceSpec']] = None,
+                 insights: pulumi.Input[Optional['AppInsightsSpec']] = None,
+                 instance_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 instance_size_slug: pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]] = None,
+                 internal_ports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 liveness_health_check: pulumi.Input[Optional['AppHealthCheckSpec']] = None,
+                 log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional['AppServiceSpecPropertiesProtocol']] = None,
+                 routes: pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]] = None,
+                 run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_dir: pulumi.Input[Optional[_builtins.str]] = None,
+                 termination: pulumi.Input[Optional['AppServiceSpecTermination']] = None):
         """
-        :param _builtins.str build_command: An optional build command to run while building this component from source.
-        :param _builtins.str dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
-        :param _builtins.str environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
-        :param Sequence['AppVariableDefinition'] envs: A list of environment variables made available to the component.
-        :param _builtins.int http_port: The internal port on which this service's run command will listen. Default: 8080
+        :param pulumi.Input[_builtins.str] build_command: An optional build command to run while building this component from source.
+        :param pulumi.Input[_builtins.str] dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+        :param pulumi.Input[_builtins.str] environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+        :param pulumi.Input[Sequence[pulumi.Input['AppVariableDefinition']]] envs: A list of environment variables made available to the component.
+        :param pulumi.Input[_builtins.int] http_port: The internal port on which this service's run command will listen. Default: 8080
                If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.
-        :param 'AppInsightsSpec' insights: Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
-        :param _builtins.int instance_count: The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
-        :param Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug'] instance_size_slug: The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
-        :param Sequence[_builtins.int] internal_ports: The ports on which this service will listen for internal traffic.
-        :param Sequence['AppLogDestinationDefinition'] log_destinations: A list of configured log forwarding destinations.
-        :param _builtins.str name: The name. Must be unique across all components within the same app.
-        :param 'AppServiceSpecPropertiesProtocol' protocol: The protocol which the service uses to serve traffic on the http_port.
+        :param pulumi.Input['AppInsightsSpec'] insights: Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        :param pulumi.Input[_builtins.int] instance_count: The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
+        :param pulumi.Input[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']] instance_size_slug: The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] internal_ports: The ports on which this service will listen for internal traffic.
+        :param pulumi.Input[Sequence[pulumi.Input['AppLogDestinationDefinition']]] log_destinations: A list of configured log forwarding destinations.
+        :param pulumi.Input[_builtins.str] name: The name. Must be unique across all components within the same app.
+        :param pulumi.Input['AppServiceSpecPropertiesProtocol'] protocol: The protocol which the service uses to serve traffic on the http_port.
                
                - `HTTP`: The app is serving the HTTP protocol. Default.
                - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by serving HTTP/2 cleartext (h2c).
-        :param Sequence['AppRouteSpec'] routes: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
-        :param _builtins.str run_command: An optional run command to override the component's default.
-        :param _builtins.str source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+        :param pulumi.Input[Sequence[pulumi.Input['AppRouteSpec']]] routes: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+        :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         if autoscaling is not None:
             pulumi.set(__self__, "autoscaling", autoscaling)
@@ -6009,118 +6009,118 @@ class AppServiceSpec:
 
     @_builtins.property
     @pulumi.getter
-    def autoscaling(self) -> Optional['AppAutoscalingSpecService']:
+    def autoscaling(self) -> pulumi.Input[Optional['AppAutoscalingSpecService']]:
         return pulumi.get(self, "autoscaling")
 
     @autoscaling.setter
-    def autoscaling(self, value: Optional['AppAutoscalingSpecService']):
+    def autoscaling(self, value: pulumi.Input[Optional['AppAutoscalingSpecService']]):
         pulumi.set(self, "autoscaling", value)
 
     @_builtins.property
     @pulumi.getter
-    def bitbucket(self) -> Optional['AppsBitbucketSourceSpec']:
+    def bitbucket(self) -> pulumi.Input[Optional['AppsBitbucketSourceSpec']]:
         return pulumi.get(self, "bitbucket")
 
     @bitbucket.setter
-    def bitbucket(self, value: Optional['AppsBitbucketSourceSpec']):
+    def bitbucket(self, value: pulumi.Input[Optional['AppsBitbucketSourceSpec']]):
         pulumi.set(self, "bitbucket", value)
 
     @_builtins.property
     @pulumi.getter(name="buildCommand")
-    def build_command(self) -> Optional[_builtins.str]:
+    def build_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional build command to run while building this component from source.
         """
         return pulumi.get(self, "build_command")
 
     @build_command.setter
-    def build_command(self, value: Optional[_builtins.str]):
+    def build_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "build_command", value)
 
     @_builtins.property
     @pulumi.getter
-    def cors(self) -> Optional['AppServiceSpecPropertiesCors']:
+    def cors(self) -> pulumi.Input[Optional['AppServiceSpecPropertiesCors']]:
         return pulumi.get(self, "cors")
 
     @cors.setter
-    def cors(self, value: Optional['AppServiceSpecPropertiesCors']):
+    def cors(self, value: pulumi.Input[Optional['AppServiceSpecPropertiesCors']]):
         pulumi.set(self, "cors", value)
 
     @_builtins.property
     @pulumi.getter(name="dockerfilePath")
-    def dockerfile_path(self) -> Optional[_builtins.str]:
+    def dockerfile_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
         """
         return pulumi.get(self, "dockerfile_path")
 
     @dockerfile_path.setter
-    def dockerfile_path(self, value: Optional[_builtins.str]):
+    def dockerfile_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dockerfile_path", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentSlug")
-    def environment_slug(self) -> Optional[_builtins.str]:
+    def environment_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         """
         return pulumi.get(self, "environment_slug")
 
     @environment_slug.setter
-    def environment_slug(self, value: Optional[_builtins.str]):
+    def environment_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['AppVariableDefinition']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]:
         """
         A list of environment variables made available to the component.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['AppVariableDefinition']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter
-    def git(self) -> Optional['AppsGitSourceSpec']:
+    def git(self) -> pulumi.Input[Optional['AppsGitSourceSpec']]:
         return pulumi.get(self, "git")
 
     @git.setter
-    def git(self, value: Optional['AppsGitSourceSpec']):
+    def git(self, value: pulumi.Input[Optional['AppsGitSourceSpec']]):
         pulumi.set(self, "git", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional['AppsGithubSourceSpec']:
+    def github(self) -> pulumi.Input[Optional['AppsGithubSourceSpec']]:
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional['AppsGithubSourceSpec']):
+    def github(self, value: pulumi.Input[Optional['AppsGithubSourceSpec']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter
-    def gitlab(self) -> Optional['AppsGitlabSourceSpec']:
+    def gitlab(self) -> pulumi.Input[Optional['AppsGitlabSourceSpec']]:
         return pulumi.get(self, "gitlab")
 
     @gitlab.setter
-    def gitlab(self, value: Optional['AppsGitlabSourceSpec']):
+    def gitlab(self, value: pulumi.Input[Optional['AppsGitlabSourceSpec']]):
         pulumi.set(self, "gitlab", value)
 
     @_builtins.property
     @pulumi.getter(name="healthCheck")
-    def health_check(self) -> Optional['AppServiceSpecHealthCheck']:
+    def health_check(self) -> pulumi.Input[Optional['AppServiceSpecHealthCheck']]:
         return pulumi.get(self, "health_check")
 
     @health_check.setter
-    def health_check(self, value: Optional['AppServiceSpecHealthCheck']):
+    def health_check(self, value: pulumi.Input[Optional['AppServiceSpecHealthCheck']]):
         pulumi.set(self, "health_check", value)
 
     @_builtins.property
     @pulumi.getter(name="httpPort")
-    def http_port(self) -> Optional[_builtins.int]:
+    def http_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The internal port on which this service's run command will listen. Default: 8080
         If there is not an environment variable with the name `PORT`, one will be automatically added with its value set to the value of this field.
@@ -6128,102 +6128,102 @@ class AppServiceSpec:
         return pulumi.get(self, "http_port")
 
     @http_port.setter
-    def http_port(self, value: Optional[_builtins.int]):
+    def http_port(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "http_port", value)
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> Optional['AppsImageSourceSpec']:
+    def image(self) -> pulumi.Input[Optional['AppsImageSourceSpec']]:
         return pulumi.get(self, "image")
 
     @image.setter
-    def image(self, value: Optional['AppsImageSourceSpec']):
+    def image(self, value: pulumi.Input[Optional['AppsImageSourceSpec']]):
         pulumi.set(self, "image", value)
 
     @_builtins.property
     @pulumi.getter
-    def insights(self) -> Optional['AppInsightsSpec']:
+    def insights(self) -> pulumi.Input[Optional['AppInsightsSpec']]:
         """
         Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
         """
         return pulumi.get(self, "insights")
 
     @insights.setter
-    def insights(self, value: Optional['AppInsightsSpec']):
+    def insights(self, value: pulumi.Input[Optional['AppInsightsSpec']]):
         pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCount")
-    def instance_count(self) -> Optional[_builtins.int]:
+    def instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         """
         return pulumi.get(self, "instance_count")
 
     @instance_count.setter
-    def instance_count(self, value: Optional[_builtins.int]):
+    def instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "instance_count", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceSizeSlug")
-    def instance_size_slug(self) -> Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]:
+    def instance_size_slug(self) -> pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]:
         """
         The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         """
         return pulumi.get(self, "instance_size_slug")
 
     @instance_size_slug.setter
-    def instance_size_slug(self, value: Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]):
+    def instance_size_slug(self, value: pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]):
         pulumi.set(self, "instance_size_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="internalPorts")
-    def internal_ports(self) -> Optional[Sequence[_builtins.int]]:
+    def internal_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         The ports on which this service will listen for internal traffic.
         """
         return pulumi.get(self, "internal_ports")
 
     @internal_ports.setter
-    def internal_ports(self, value: Optional[Sequence[_builtins.int]]):
+    def internal_ports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "internal_ports", value)
 
     @_builtins.property
     @pulumi.getter(name="livenessHealthCheck")
-    def liveness_health_check(self) -> Optional['AppHealthCheckSpec']:
+    def liveness_health_check(self) -> pulumi.Input[Optional['AppHealthCheckSpec']]:
         return pulumi.get(self, "liveness_health_check")
 
     @liveness_health_check.setter
-    def liveness_health_check(self, value: Optional['AppHealthCheckSpec']):
+    def liveness_health_check(self, value: pulumi.Input[Optional['AppHealthCheckSpec']]):
         pulumi.set(self, "liveness_health_check", value)
 
     @_builtins.property
     @pulumi.getter(name="logDestinations")
-    def log_destinations(self) -> Optional[Sequence['AppLogDestinationDefinition']]:
+    def log_destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]:
         """
         A list of configured log forwarding destinations.
         """
         return pulumi.get(self, "log_destinations")
 
     @log_destinations.setter
-    def log_destinations(self, value: Optional[Sequence['AppLogDestinationDefinition']]):
+    def log_destinations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]):
         pulumi.set(self, "log_destinations", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name. Must be unique across all components within the same app.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> Optional['AppServiceSpecPropertiesProtocol']:
+    def protocol(self) -> pulumi.Input[Optional['AppServiceSpecPropertiesProtocol']]:
         """
         The protocol which the service uses to serve traffic on the http_port.
 
@@ -6233,52 +6233,52 @@ class AppServiceSpec:
         return pulumi.get(self, "protocol")
 
     @protocol.setter
-    def protocol(self, value: Optional['AppServiceSpecPropertiesProtocol']):
+    def protocol(self, value: pulumi.Input[Optional['AppServiceSpecPropertiesProtocol']]):
         pulumi.set(self, "protocol", value)
 
     @_builtins.property
     @pulumi.getter
-    def routes(self) -> Optional[Sequence['AppRouteSpec']]:
+    def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]]:
         """
         (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         """
         return pulumi.get(self, "routes")
 
     @routes.setter
-    def routes(self, value: Optional[Sequence['AppRouteSpec']]):
+    def routes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]]):
         pulumi.set(self, "routes", value)
 
     @_builtins.property
     @pulumi.getter(name="runCommand")
-    def run_command(self) -> Optional[_builtins.str]:
+    def run_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional run command to override the component's default.
         """
         return pulumi.get(self, "run_command")
 
     @run_command.setter
-    def run_command(self, value: Optional[_builtins.str]):
+    def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
-    def source_dir(self) -> Optional[_builtins.str]:
+    def source_dir(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         return pulumi.get(self, "source_dir")
 
     @source_dir.setter
-    def source_dir(self, value: Optional[_builtins.str]):
+    def source_dir(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_dir", value)
 
     @_builtins.property
     @pulumi.getter
-    def termination(self) -> Optional['AppServiceSpecTermination']:
+    def termination(self) -> pulumi.Input[Optional['AppServiceSpecTermination']]:
         return pulumi.get(self, "termination")
 
     @termination.setter
-    def termination(self, value: Optional['AppServiceSpecTermination']):
+    def termination(self, value: pulumi.Input[Optional['AppServiceSpecTermination']]):
         pulumi.set(self, "termination", value)
 
 
@@ -6736,31 +6736,31 @@ class AppServiceSpecArgs:
 
 
 class AppServiceSpecHealthCheckDict(TypedDict):
-    failure_threshold: NotRequired[_builtins.int]
+    failure_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of failed health checks before considered unhealthy.
     """
-    http_path: NotRequired[_builtins.str]
+    http_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
     """
-    initial_delay_seconds: NotRequired[_builtins.int]
+    initial_delay_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait before beginning health checks.
     """
-    period_seconds: NotRequired[_builtins.int]
+    period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait between health checks.
     """
-    port: NotRequired[_builtins.int]
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The port on which the health check will be performed. If not set, the health check will be performed on the component's http_port.
     """
-    success_threshold: NotRequired[_builtins.int]
+    success_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of successful health checks before considered healthy.
     """
-    timeout_seconds: NotRequired[_builtins.int]
+    timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds after which the check times out.
     """
@@ -6768,21 +6768,21 @@ class AppServiceSpecHealthCheckDict(TypedDict):
 @pulumi.input_type
 class AppServiceSpecHealthCheck:
     def __init__(__self__, *,
-                 failure_threshold: Optional[_builtins.int] = None,
-                 http_path: Optional[_builtins.str] = None,
-                 initial_delay_seconds: Optional[_builtins.int] = None,
-                 period_seconds: Optional[_builtins.int] = None,
-                 port: Optional[_builtins.int] = None,
-                 success_threshold: Optional[_builtins.int] = None,
-                 timeout_seconds: Optional[_builtins.int] = None):
+                 failure_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 http_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 initial_delay_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 period_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 success_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int failure_threshold: The number of failed health checks before considered unhealthy.
-        :param _builtins.str http_path: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
-        :param _builtins.int initial_delay_seconds: The number of seconds to wait before beginning health checks.
-        :param _builtins.int period_seconds: The number of seconds to wait between health checks.
-        :param _builtins.int port: The port on which the health check will be performed. If not set, the health check will be performed on the component's http_port.
-        :param _builtins.int success_threshold: The number of successful health checks before considered healthy.
-        :param _builtins.int timeout_seconds: The number of seconds after which the check times out.
+        :param pulumi.Input[_builtins.int] failure_threshold: The number of failed health checks before considered unhealthy.
+        :param pulumi.Input[_builtins.str] http_path: The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
+        :param pulumi.Input[_builtins.int] initial_delay_seconds: The number of seconds to wait before beginning health checks.
+        :param pulumi.Input[_builtins.int] period_seconds: The number of seconds to wait between health checks.
+        :param pulumi.Input[_builtins.int] port: The port on which the health check will be performed. If not set, the health check will be performed on the component's http_port.
+        :param pulumi.Input[_builtins.int] success_threshold: The number of successful health checks before considered healthy.
+        :param pulumi.Input[_builtins.int] timeout_seconds: The number of seconds after which the check times out.
         """
         if failure_threshold is not None:
             pulumi.set(__self__, "failure_threshold", failure_threshold)
@@ -6801,86 +6801,86 @@ class AppServiceSpecHealthCheck:
 
     @_builtins.property
     @pulumi.getter(name="failureThreshold")
-    def failure_threshold(self) -> Optional[_builtins.int]:
+    def failure_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of failed health checks before considered unhealthy.
         """
         return pulumi.get(self, "failure_threshold")
 
     @failure_threshold.setter
-    def failure_threshold(self, value: Optional[_builtins.int]):
+    def failure_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "failure_threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="httpPath")
-    def http_path(self) -> Optional[_builtins.str]:
+    def http_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP health check used instead.
         """
         return pulumi.get(self, "http_path")
 
     @http_path.setter
-    def http_path(self, value: Optional[_builtins.str]):
+    def http_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http_path", value)
 
     @_builtins.property
     @pulumi.getter(name="initialDelaySeconds")
-    def initial_delay_seconds(self) -> Optional[_builtins.int]:
+    def initial_delay_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait before beginning health checks.
         """
         return pulumi.get(self, "initial_delay_seconds")
 
     @initial_delay_seconds.setter
-    def initial_delay_seconds(self, value: Optional[_builtins.int]):
+    def initial_delay_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "initial_delay_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="periodSeconds")
-    def period_seconds(self) -> Optional[_builtins.int]:
+    def period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait between health checks.
         """
         return pulumi.get(self, "period_seconds")
 
     @period_seconds.setter
-    def period_seconds(self, value: Optional[_builtins.int]):
+    def period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "period_seconds", value)
 
     @_builtins.property
     @pulumi.getter
-    def port(self) -> Optional[_builtins.int]:
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The port on which the health check will be performed. If not set, the health check will be performed on the component's http_port.
         """
         return pulumi.get(self, "port")
 
     @port.setter
-    def port(self, value: Optional[_builtins.int]):
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "port", value)
 
     @_builtins.property
     @pulumi.getter(name="successThreshold")
-    def success_threshold(self) -> Optional[_builtins.int]:
+    def success_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of successful health checks before considered healthy.
         """
         return pulumi.get(self, "success_threshold")
 
     @success_threshold.setter
-    def success_threshold(self, value: Optional[_builtins.int]):
+    def success_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "success_threshold", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> Optional[_builtins.int]:
+    def timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds after which the check times out.
         """
         return pulumi.get(self, "timeout_seconds")
 
     @timeout_seconds.setter
-    def timeout_seconds(self, value: Optional[_builtins.int]):
+    def timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "timeout_seconds", value)
 
 
@@ -7034,27 +7034,27 @@ class AppServiceSpecHealthCheckArgs:
 
 
 class AppServiceSpecPropertiesCorsDict(TypedDict):
-    allow_credentials: NotRequired[_builtins.bool]
+    allow_credentials: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
     """
-    allow_headers: NotRequired[Sequence[_builtins.str]]
+    allow_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
     """
-    allow_methods: NotRequired[Sequence[_builtins.str]]
+    allow_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
     """
-    allow_origins: NotRequired[Sequence['AppsStringMatchDict']]
+    allow_origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatchDict']]]]]
     """
     The set of allowed CORS origins.
     """
-    expose_headers: NotRequired[Sequence[_builtins.str]]
+    expose_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
     """
-    max_age: NotRequired[_builtins.str]
+    max_age: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
     """
@@ -7062,19 +7062,19 @@ class AppServiceSpecPropertiesCorsDict(TypedDict):
 @pulumi.input_type
 class AppServiceSpecPropertiesCors:
     def __init__(__self__, *,
-                 allow_credentials: Optional[_builtins.bool] = None,
-                 allow_headers: Optional[Sequence[_builtins.str]] = None,
-                 allow_methods: Optional[Sequence[_builtins.str]] = None,
-                 allow_origins: Optional[Sequence['AppsStringMatch']] = None,
-                 expose_headers: Optional[Sequence[_builtins.str]] = None,
-                 max_age: Optional[_builtins.str] = None):
+                 allow_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_origins: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]] = None,
+                 expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_age: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
-        :param Sequence[_builtins.str] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
-        :param Sequence[_builtins.str] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
-        :param Sequence['AppsStringMatch'] allow_origins: The set of allowed CORS origins.
-        :param Sequence[_builtins.str] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
-        :param _builtins.str max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+        :param pulumi.Input[_builtins.bool] allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+        :param pulumi.Input[Sequence[pulumi.Input['AppsStringMatch']]] allow_origins: The set of allowed CORS origins.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+        :param pulumi.Input[_builtins.str] max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         if allow_credentials is not None:
             pulumi.set(__self__, "allow_credentials", allow_credentials)
@@ -7091,74 +7091,74 @@ class AppServiceSpecPropertiesCors:
 
     @_builtins.property
     @pulumi.getter(name="allowCredentials")
-    def allow_credentials(self) -> Optional[_builtins.bool]:
+    def allow_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
         """
         return pulumi.get(self, "allow_credentials")
 
     @allow_credentials.setter
-    def allow_credentials(self, value: Optional[_builtins.bool]):
+    def allow_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_credentials", value)
 
     @_builtins.property
     @pulumi.getter(name="allowHeaders")
-    def allow_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
         """
         return pulumi.get(self, "allow_headers")
 
     @allow_headers.setter
-    def allow_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="allowMethods")
-    def allow_methods(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
         """
         return pulumi.get(self, "allow_methods")
 
     @allow_methods.setter
-    def allow_methods(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="allowOrigins")
-    def allow_origins(self) -> Optional[Sequence['AppsStringMatch']]:
+    def allow_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]:
         """
         The set of allowed CORS origins.
         """
         return pulumi.get(self, "allow_origins")
 
     @allow_origins.setter
-    def allow_origins(self, value: Optional[Sequence['AppsStringMatch']]):
+    def allow_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]):
         pulumi.set(self, "allow_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="exposeHeaders")
-    def expose_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def expose_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
         """
         return pulumi.get(self, "expose_headers")
 
     @expose_headers.setter
-    def expose_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def expose_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "expose_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="maxAge")
-    def max_age(self) -> Optional[_builtins.str]:
+    def max_age(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         return pulumi.get(self, "max_age")
 
     @max_age.setter
-    def max_age(self, value: Optional[_builtins.str]):
+    def max_age(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_age", value)
 
 
@@ -7292,11 +7292,11 @@ class AppServiceSpecPropertiesCorsArgs:
 
 
 class AppServiceSpecTerminationDict(TypedDict):
-    drain_seconds: NotRequired[_builtins.int]
+    drain_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
     """
-    grace_period_seconds: NotRequired[_builtins.int]
+    grace_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
     """
@@ -7304,11 +7304,11 @@ class AppServiceSpecTerminationDict(TypedDict):
 @pulumi.input_type
 class AppServiceSpecTermination:
     def __init__(__self__, *,
-                 drain_seconds: Optional[_builtins.int] = None,
-                 grace_period_seconds: Optional[_builtins.int] = None):
+                 drain_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 grace_period_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int drain_seconds: The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
-        :param _builtins.int grace_period_seconds: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+        :param pulumi.Input[_builtins.int] drain_seconds: The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
+        :param pulumi.Input[_builtins.int] grace_period_seconds: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
         """
         if drain_seconds is not None:
             pulumi.set(__self__, "drain_seconds", drain_seconds)
@@ -7317,26 +7317,26 @@ class AppServiceSpecTermination:
 
     @_builtins.property
     @pulumi.getter(name="drainSeconds")
-    def drain_seconds(self) -> Optional[_builtins.int]:
+    def drain_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal. Selecting a container instance for termination begins an asynchronous drain of new requests on upstream load-balancers. (Default 15)
         """
         return pulumi.get(self, "drain_seconds")
 
     @drain_seconds.setter
-    def drain_seconds(self, value: Optional[_builtins.int]):
+    def drain_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "drain_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="gracePeriodSeconds")
-    def grace_period_seconds(self) -> Optional[_builtins.int]:
+    def grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
         """
         return pulumi.get(self, "grace_period_seconds")
 
     @grace_period_seconds.setter
-    def grace_period_seconds(self, value: Optional[_builtins.int]):
+    def grace_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "grace_period_seconds", value)
 
 
@@ -7393,68 +7393,68 @@ class AppSpecDict(TypedDict):
     """
     The desired configuration of an application.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the app. Must be unique across all apps in the same account.
     """
-    databases: NotRequired[Sequence['AppDatabaseSpecDict']]
+    databases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppDatabaseSpecDict']]]]]
     """
     Database instances which can provide persistence to workloads within the
     application.
     """
-    disable_edge_cache: NotRequired[_builtins.bool]
+    disable_edge_cache: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\\
     **Note:** This feature is not available for static site components.\\
     For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
     """
-    disable_email_obfuscation: NotRequired[_builtins.bool]
+    disable_email_obfuscation: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set to `true`, email addresses in the app will not be obfuscated. This is
     useful for apps that require email addresses to be visible (in the HTML markup).
     """
-    domains: NotRequired[Sequence['AppDomainSpecDict']]
+    domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppDomainSpecDict']]]]]
     """
     A set of hostnames where the application will be available.
     """
-    egress: NotRequired['AppEgressSpecDict']
+    egress: NotRequired[pulumi.Input[Optional['AppEgressSpecDict']]]
     """
     Specification for app egress configurations.
     """
-    enhanced_threat_control_enabled: NotRequired[_builtins.bool]
+    enhanced_threat_control_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
     """
-    functions: NotRequired[Sequence['AppFunctionsSpecDict']]
+    functions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppFunctionsSpecDict']]]]]
     """
     Workloads which expose publicly-accessible HTTP services via Functions Components.
     """
-    ingress: NotRequired['AppIngressSpecDict']
+    ingress: NotRequired[pulumi.Input[Optional['AppIngressSpecDict']]]
     """
     Specification for app ingress configurations.
     """
-    jobs: NotRequired[Sequence['AppJobSpecDict']]
+    jobs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppJobSpecDict']]]]]
     """
     Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
     """
-    maintenance: NotRequired['AppMaintenanceSpecDict']
+    maintenance: NotRequired[pulumi.Input[Optional['AppMaintenanceSpecDict']]]
     """
     Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
     """
-    region: NotRequired['AppSpecRegion']
+    region: NotRequired[pulumi.Input[Optional['AppSpecRegion']]]
     """
     The slug form of the geographical origin of the app. Default: `nearest available`
     """
-    services: NotRequired[Sequence['AppServiceSpecDict']]
+    services: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppServiceSpecDict']]]]]
     """
     Workloads which expose publicly-accessible HTTP services.
     """
-    static_sites: NotRequired[Sequence['AppStaticSiteSpecDict']]
+    static_sites: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppStaticSiteSpecDict']]]]]
     """
     Content which can be rendered to static web assets.
     """
-    vpc: NotRequired['AppsVpcDict']
-    workers: NotRequired[Sequence['AppWorkerSpecDict']]
+    vpc: NotRequired[pulumi.Input[Optional['AppsVpcDict']]]
+    workers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppWorkerSpecDict']]]]]
     """
     Workloads which do not expose publicly-accessible HTTP services.
     """
@@ -7462,44 +7462,44 @@ class AppSpecDict(TypedDict):
 @pulumi.input_type
 class AppSpec:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 databases: Optional[Sequence['AppDatabaseSpec']] = None,
-                 disable_edge_cache: Optional[_builtins.bool] = None,
-                 disable_email_obfuscation: Optional[_builtins.bool] = None,
-                 domains: Optional[Sequence['AppDomainSpec']] = None,
-                 egress: Optional['AppEgressSpec'] = None,
-                 enhanced_threat_control_enabled: Optional[_builtins.bool] = None,
-                 functions: Optional[Sequence['AppFunctionsSpec']] = None,
-                 ingress: Optional['AppIngressSpec'] = None,
-                 jobs: Optional[Sequence['AppJobSpec']] = None,
-                 maintenance: Optional['AppMaintenanceSpec'] = None,
-                 region: Optional['AppSpecRegion'] = None,
-                 services: Optional[Sequence['AppServiceSpec']] = None,
-                 static_sites: Optional[Sequence['AppStaticSiteSpec']] = None,
-                 vpc: Optional['AppsVpc'] = None,
-                 workers: Optional[Sequence['AppWorkerSpec']] = None):
+                 name: pulumi.Input[_builtins.str],
+                 databases: pulumi.Input[Optional[Sequence[pulumi.Input['AppDatabaseSpec']]]] = None,
+                 disable_edge_cache: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_email_obfuscation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 domains: pulumi.Input[Optional[Sequence[pulumi.Input['AppDomainSpec']]]] = None,
+                 egress: pulumi.Input[Optional['AppEgressSpec']] = None,
+                 enhanced_threat_control_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 functions: pulumi.Input[Optional[Sequence[pulumi.Input['AppFunctionsSpec']]]] = None,
+                 ingress: pulumi.Input[Optional['AppIngressSpec']] = None,
+                 jobs: pulumi.Input[Optional[Sequence[pulumi.Input['AppJobSpec']]]] = None,
+                 maintenance: pulumi.Input[Optional['AppMaintenanceSpec']] = None,
+                 region: pulumi.Input[Optional['AppSpecRegion']] = None,
+                 services: pulumi.Input[Optional[Sequence[pulumi.Input['AppServiceSpec']]]] = None,
+                 static_sites: pulumi.Input[Optional[Sequence[pulumi.Input['AppStaticSiteSpec']]]] = None,
+                 vpc: pulumi.Input[Optional['AppsVpc']] = None,
+                 workers: pulumi.Input[Optional[Sequence[pulumi.Input['AppWorkerSpec']]]] = None):
         """
         The desired configuration of an application.
 
-        :param _builtins.str name: The name of the app. Must be unique across all apps in the same account.
-        :param Sequence['AppDatabaseSpec'] databases: Database instances which can provide persistence to workloads within the
+        :param pulumi.Input[_builtins.str] name: The name of the app. Must be unique across all apps in the same account.
+        :param pulumi.Input[Sequence[pulumi.Input['AppDatabaseSpec']]] databases: Database instances which can provide persistence to workloads within the
                application.
-        :param _builtins.bool disable_edge_cache: If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\\
+        :param pulumi.Input[_builtins.bool] disable_edge_cache: If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\\
                **Note:** This feature is not available for static site components.\\
                For more information, see [Disable CDN Cache](https://docs.digitalocean.com/products/app-platform/how-to/cache-content/#disable-cdn-cache).
-        :param _builtins.bool disable_email_obfuscation: If set to `true`, email addresses in the app will not be obfuscated. This is
+        :param pulumi.Input[_builtins.bool] disable_email_obfuscation: If set to `true`, email addresses in the app will not be obfuscated. This is
                useful for apps that require email addresses to be visible (in the HTML markup).
-        :param Sequence['AppDomainSpec'] domains: A set of hostnames where the application will be available.
-        :param 'AppEgressSpec' egress: Specification for app egress configurations.
-        :param _builtins.bool enhanced_threat_control_enabled: If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
-        :param Sequence['AppFunctionsSpec'] functions: Workloads which expose publicly-accessible HTTP services via Functions Components.
-        :param 'AppIngressSpec' ingress: Specification for app ingress configurations.
-        :param Sequence['AppJobSpec'] jobs: Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
-        :param 'AppMaintenanceSpec' maintenance: Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
-        :param 'AppSpecRegion' region: The slug form of the geographical origin of the app. Default: `nearest available`
-        :param Sequence['AppServiceSpec'] services: Workloads which expose publicly-accessible HTTP services.
-        :param Sequence['AppStaticSiteSpec'] static_sites: Content which can be rendered to static web assets.
-        :param Sequence['AppWorkerSpec'] workers: Workloads which do not expose publicly-accessible HTTP services.
+        :param pulumi.Input[Sequence[pulumi.Input['AppDomainSpec']]] domains: A set of hostnames where the application will be available.
+        :param pulumi.Input['AppEgressSpec'] egress: Specification for app egress configurations.
+        :param pulumi.Input[_builtins.bool] enhanced_threat_control_enabled: If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
+        :param pulumi.Input[Sequence[pulumi.Input['AppFunctionsSpec']]] functions: Workloads which expose publicly-accessible HTTP services via Functions Components.
+        :param pulumi.Input['AppIngressSpec'] ingress: Specification for app ingress configurations.
+        :param pulumi.Input[Sequence[pulumi.Input['AppJobSpec']]] jobs: Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
+        :param pulumi.Input['AppMaintenanceSpec'] maintenance: Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
+        :param pulumi.Input['AppSpecRegion'] region: The slug form of the geographical origin of the app. Default: `nearest available`
+        :param pulumi.Input[Sequence[pulumi.Input['AppServiceSpec']]] services: Workloads which expose publicly-accessible HTTP services.
+        :param pulumi.Input[Sequence[pulumi.Input['AppStaticSiteSpec']]] static_sites: Content which can be rendered to static web assets.
+        :param pulumi.Input[Sequence[pulumi.Input['AppWorkerSpec']]] workers: Workloads which do not expose publicly-accessible HTTP services.
         """
         pulumi.set(__self__, "name", name)
         if databases is not None:
@@ -7541,19 +7541,19 @@ class AppSpec:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the app. Must be unique across all apps in the same account.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def databases(self) -> Optional[Sequence['AppDatabaseSpec']]:
+    def databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppDatabaseSpec']]]]:
         """
         Database instances which can provide persistence to workloads within the
         application.
@@ -7561,12 +7561,12 @@ class AppSpec:
         return pulumi.get(self, "databases")
 
     @databases.setter
-    def databases(self, value: Optional[Sequence['AppDatabaseSpec']]):
+    def databases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppDatabaseSpec']]]]):
         pulumi.set(self, "databases", value)
 
     @_builtins.property
     @pulumi.getter(name="disableEdgeCache")
-    def disable_edge_cache(self) -> Optional[_builtins.bool]:
+    def disable_edge_cache(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If set to `true`, the app will **not** be cached at the edge (CDN). Enable this option if you want to manage CDN configuration yourself—whether by using an external CDN provider or by handling static content and caching within your app. This setting is also recommended for apps that require real-time data or serve dynamic content, such as those using Server-Sent Events (SSE) over GET, or hosting an MCP (Model Context Protocol) Server that utilizes SSE.\\
         **Note:** This feature is not available for static site components.\\
@@ -7575,12 +7575,12 @@ class AppSpec:
         return pulumi.get(self, "disable_edge_cache")
 
     @disable_edge_cache.setter
-    def disable_edge_cache(self, value: Optional[_builtins.bool]):
+    def disable_edge_cache(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_edge_cache", value)
 
     @_builtins.property
     @pulumi.getter(name="disableEmailObfuscation")
-    def disable_email_obfuscation(self) -> Optional[_builtins.bool]:
+    def disable_email_obfuscation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If set to `true`, email addresses in the app will not be obfuscated. This is
         useful for apps that require email addresses to be visible (in the HTML markup).
@@ -7588,148 +7588,148 @@ class AppSpec:
         return pulumi.get(self, "disable_email_obfuscation")
 
     @disable_email_obfuscation.setter
-    def disable_email_obfuscation(self, value: Optional[_builtins.bool]):
+    def disable_email_obfuscation(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_email_obfuscation", value)
 
     @_builtins.property
     @pulumi.getter
-    def domains(self) -> Optional[Sequence['AppDomainSpec']]:
+    def domains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppDomainSpec']]]]:
         """
         A set of hostnames where the application will be available.
         """
         return pulumi.get(self, "domains")
 
     @domains.setter
-    def domains(self, value: Optional[Sequence['AppDomainSpec']]):
+    def domains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppDomainSpec']]]]):
         pulumi.set(self, "domains", value)
 
     @_builtins.property
     @pulumi.getter
-    def egress(self) -> Optional['AppEgressSpec']:
+    def egress(self) -> pulumi.Input[Optional['AppEgressSpec']]:
         """
         Specification for app egress configurations.
         """
         return pulumi.get(self, "egress")
 
     @egress.setter
-    def egress(self, value: Optional['AppEgressSpec']):
+    def egress(self, value: pulumi.Input[Optional['AppEgressSpec']]):
         pulumi.set(self, "egress", value)
 
     @_builtins.property
     @pulumi.getter(name="enhancedThreatControlEnabled")
-    def enhanced_threat_control_enabled(self) -> Optional[_builtins.bool]:
+    def enhanced_threat_control_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If set to `true`, suspicious requests will go through additional security checks to help mitigate layer 7 DDoS attacks.
         """
         return pulumi.get(self, "enhanced_threat_control_enabled")
 
     @enhanced_threat_control_enabled.setter
-    def enhanced_threat_control_enabled(self, value: Optional[_builtins.bool]):
+    def enhanced_threat_control_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enhanced_threat_control_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def functions(self) -> Optional[Sequence['AppFunctionsSpec']]:
+    def functions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppFunctionsSpec']]]]:
         """
         Workloads which expose publicly-accessible HTTP services via Functions Components.
         """
         return pulumi.get(self, "functions")
 
     @functions.setter
-    def functions(self, value: Optional[Sequence['AppFunctionsSpec']]):
+    def functions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppFunctionsSpec']]]]):
         pulumi.set(self, "functions", value)
 
     @_builtins.property
     @pulumi.getter
-    def ingress(self) -> Optional['AppIngressSpec']:
+    def ingress(self) -> pulumi.Input[Optional['AppIngressSpec']]:
         """
         Specification for app ingress configurations.
         """
         return pulumi.get(self, "ingress")
 
     @ingress.setter
-    def ingress(self, value: Optional['AppIngressSpec']):
+    def ingress(self, value: pulumi.Input[Optional['AppIngressSpec']]):
         pulumi.set(self, "ingress", value)
 
     @_builtins.property
     @pulumi.getter
-    def jobs(self) -> Optional[Sequence['AppJobSpec']]:
+    def jobs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppJobSpec']]]]:
         """
         Pre and post deployment workloads which do not expose publicly-accessible HTTP routes.
         """
         return pulumi.get(self, "jobs")
 
     @jobs.setter
-    def jobs(self, value: Optional[Sequence['AppJobSpec']]):
+    def jobs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppJobSpec']]]]):
         pulumi.set(self, "jobs", value)
 
     @_builtins.property
     @pulumi.getter
-    def maintenance(self) -> Optional['AppMaintenanceSpec']:
+    def maintenance(self) -> pulumi.Input[Optional['AppMaintenanceSpec']]:
         """
         Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
         """
         return pulumi.get(self, "maintenance")
 
     @maintenance.setter
-    def maintenance(self, value: Optional['AppMaintenanceSpec']):
+    def maintenance(self, value: pulumi.Input[Optional['AppMaintenanceSpec']]):
         pulumi.set(self, "maintenance", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional['AppSpecRegion']:
+    def region(self) -> pulumi.Input[Optional['AppSpecRegion']]:
         """
         The slug form of the geographical origin of the app. Default: `nearest available`
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional['AppSpecRegion']):
+    def region(self, value: pulumi.Input[Optional['AppSpecRegion']]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def services(self) -> Optional[Sequence['AppServiceSpec']]:
+    def services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppServiceSpec']]]]:
         """
         Workloads which expose publicly-accessible HTTP services.
         """
         return pulumi.get(self, "services")
 
     @services.setter
-    def services(self, value: Optional[Sequence['AppServiceSpec']]):
+    def services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppServiceSpec']]]]):
         pulumi.set(self, "services", value)
 
     @_builtins.property
     @pulumi.getter(name="staticSites")
-    def static_sites(self) -> Optional[Sequence['AppStaticSiteSpec']]:
+    def static_sites(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppStaticSiteSpec']]]]:
         """
         Content which can be rendered to static web assets.
         """
         return pulumi.get(self, "static_sites")
 
     @static_sites.setter
-    def static_sites(self, value: Optional[Sequence['AppStaticSiteSpec']]):
+    def static_sites(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppStaticSiteSpec']]]]):
         pulumi.set(self, "static_sites", value)
 
     @_builtins.property
     @pulumi.getter
-    def vpc(self) -> Optional['AppsVpc']:
+    def vpc(self) -> pulumi.Input[Optional['AppsVpc']]:
         return pulumi.get(self, "vpc")
 
     @vpc.setter
-    def vpc(self, value: Optional['AppsVpc']):
+    def vpc(self, value: pulumi.Input[Optional['AppsVpc']]):
         pulumi.set(self, "vpc", value)
 
     @_builtins.property
     @pulumi.getter
-    def workers(self) -> Optional[Sequence['AppWorkerSpec']]:
+    def workers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppWorkerSpec']]]]:
         """
         Workloads which do not expose publicly-accessible HTTP services.
         """
         return pulumi.get(self, "workers")
 
     @workers.setter
-    def workers(self, value: Optional[Sequence['AppWorkerSpec']]):
+    def workers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppWorkerSpec']]]]):
         pulumi.set(self, "workers", value)
 
 
@@ -8078,61 +8078,61 @@ class AppSpecArgs:
 
 
 class AppStaticSiteSpecDict(TypedDict):
-    bitbucket: NotRequired['AppsBitbucketSourceSpecDict']
-    build_command: NotRequired[_builtins.str]
+    bitbucket: NotRequired[pulumi.Input[Optional['AppsBitbucketSourceSpecDict']]]
+    build_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional build command to run while building this component from source.
     """
-    catchall_document: NotRequired[_builtins.str]
+    catchall_document: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
     """
-    cors: NotRequired['AppStaticSiteSpecPropertiesCorsDict']
-    dockerfile_path: NotRequired[_builtins.str]
+    cors: NotRequired[pulumi.Input[Optional['AppStaticSiteSpecPropertiesCorsDict']]]
+    dockerfile_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
     """
-    environment_slug: NotRequired[_builtins.str]
+    environment_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
     """
-    envs: NotRequired[Sequence['AppVariableDefinitionDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinitionDict']]]]]
     """
     A list of environment variables made available to the component.
     """
-    error_document: NotRequired[_builtins.str]
+    error_document: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the error document to use when serving this static site. Default: 404.html. If no such file exists within the built assets, App Platform will supply one.
     """
-    git: NotRequired['AppsGitSourceSpecDict']
-    github: NotRequired['AppsGithubSourceSpecDict']
-    gitlab: NotRequired['AppsGitlabSourceSpecDict']
-    image: NotRequired['AppsImageSourceSpecDict']
-    index_document: NotRequired[_builtins.str]
+    git: NotRequired[pulumi.Input[Optional['AppsGitSourceSpecDict']]]
+    github: NotRequired[pulumi.Input[Optional['AppsGithubSourceSpecDict']]]
+    gitlab: NotRequired[pulumi.Input[Optional['AppsGitlabSourceSpecDict']]]
+    image: NotRequired[pulumi.Input[Optional['AppsImageSourceSpecDict']]]
+    index_document: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the index document to use when serving this static site. Default: index.html
     """
-    log_destinations: NotRequired[Sequence['AppLogDestinationDefinitionDict']]
+    log_destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinitionDict']]]]]
     """
     A list of configured log forwarding destinations.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name. Must be unique across all components within the same app.
     """
-    output_dir: NotRequired[_builtins.str]
+    output_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
     """
-    routes: NotRequired[Sequence['AppRouteSpecDict']]
+    routes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpecDict']]]]]
     """
     (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
     """
-    run_command: NotRequired[_builtins.str]
+    run_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional run command to override the component's default.
     """
-    source_dir: NotRequired[_builtins.str]
+    source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
     """
@@ -8140,39 +8140,39 @@ class AppStaticSiteSpecDict(TypedDict):
 @pulumi.input_type
 class AppStaticSiteSpec:
     def __init__(__self__, *,
-                 bitbucket: Optional['AppsBitbucketSourceSpec'] = None,
-                 build_command: Optional[_builtins.str] = None,
-                 catchall_document: Optional[_builtins.str] = None,
-                 cors: Optional['AppStaticSiteSpecPropertiesCors'] = None,
-                 dockerfile_path: Optional[_builtins.str] = None,
-                 environment_slug: Optional[_builtins.str] = None,
-                 envs: Optional[Sequence['AppVariableDefinition']] = None,
-                 error_document: Optional[_builtins.str] = None,
-                 git: Optional['AppsGitSourceSpec'] = None,
-                 github: Optional['AppsGithubSourceSpec'] = None,
-                 gitlab: Optional['AppsGitlabSourceSpec'] = None,
-                 image: Optional['AppsImageSourceSpec'] = None,
-                 index_document: Optional[_builtins.str] = None,
-                 log_destinations: Optional[Sequence['AppLogDestinationDefinition']] = None,
-                 name: Optional[_builtins.str] = None,
-                 output_dir: Optional[_builtins.str] = None,
-                 routes: Optional[Sequence['AppRouteSpec']] = None,
-                 run_command: Optional[_builtins.str] = None,
-                 source_dir: Optional[_builtins.str] = None):
+                 bitbucket: pulumi.Input[Optional['AppsBitbucketSourceSpec']] = None,
+                 build_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 catchall_document: pulumi.Input[Optional[_builtins.str]] = None,
+                 cors: pulumi.Input[Optional['AppStaticSiteSpecPropertiesCors']] = None,
+                 dockerfile_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]] = None,
+                 error_document: pulumi.Input[Optional[_builtins.str]] = None,
+                 git: pulumi.Input[Optional['AppsGitSourceSpec']] = None,
+                 github: pulumi.Input[Optional['AppsGithubSourceSpec']] = None,
+                 gitlab: pulumi.Input[Optional['AppsGitlabSourceSpec']] = None,
+                 image: pulumi.Input[Optional['AppsImageSourceSpec']] = None,
+                 index_document: pulumi.Input[Optional[_builtins.str]] = None,
+                 log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_dir: pulumi.Input[Optional[_builtins.str]] = None,
+                 routes: pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]] = None,
+                 run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_dir: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str build_command: An optional build command to run while building this component from source.
-        :param _builtins.str catchall_document: The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
-        :param _builtins.str dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
-        :param _builtins.str environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
-        :param Sequence['AppVariableDefinition'] envs: A list of environment variables made available to the component.
-        :param _builtins.str error_document: The name of the error document to use when serving this static site. Default: 404.html. If no such file exists within the built assets, App Platform will supply one.
-        :param _builtins.str index_document: The name of the index document to use when serving this static site. Default: index.html
-        :param Sequence['AppLogDestinationDefinition'] log_destinations: A list of configured log forwarding destinations.
-        :param _builtins.str name: The name. Must be unique across all components within the same app.
-        :param _builtins.str output_dir: An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
-        :param Sequence['AppRouteSpec'] routes: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
-        :param _builtins.str run_command: An optional run command to override the component's default.
-        :param _builtins.str source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+        :param pulumi.Input[_builtins.str] build_command: An optional build command to run while building this component from source.
+        :param pulumi.Input[_builtins.str] catchall_document: The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
+        :param pulumi.Input[_builtins.str] dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+        :param pulumi.Input[_builtins.str] environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+        :param pulumi.Input[Sequence[pulumi.Input['AppVariableDefinition']]] envs: A list of environment variables made available to the component.
+        :param pulumi.Input[_builtins.str] error_document: The name of the error document to use when serving this static site. Default: 404.html. If no such file exists within the built assets, App Platform will supply one.
+        :param pulumi.Input[_builtins.str] index_document: The name of the index document to use when serving this static site. Default: index.html
+        :param pulumi.Input[Sequence[pulumi.Input['AppLogDestinationDefinition']]] log_destinations: A list of configured log forwarding destinations.
+        :param pulumi.Input[_builtins.str] name: The name. Must be unique across all components within the same app.
+        :param pulumi.Input[_builtins.str] output_dir: An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
+        :param pulumi.Input[Sequence[pulumi.Input['AppRouteSpec']]] routes: (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
+        :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         if bitbucket is not None:
             pulumi.set(__self__, "bitbucket", bitbucket)
@@ -8219,212 +8219,212 @@ class AppStaticSiteSpec:
 
     @_builtins.property
     @pulumi.getter
-    def bitbucket(self) -> Optional['AppsBitbucketSourceSpec']:
+    def bitbucket(self) -> pulumi.Input[Optional['AppsBitbucketSourceSpec']]:
         return pulumi.get(self, "bitbucket")
 
     @bitbucket.setter
-    def bitbucket(self, value: Optional['AppsBitbucketSourceSpec']):
+    def bitbucket(self, value: pulumi.Input[Optional['AppsBitbucketSourceSpec']]):
         pulumi.set(self, "bitbucket", value)
 
     @_builtins.property
     @pulumi.getter(name="buildCommand")
-    def build_command(self) -> Optional[_builtins.str]:
+    def build_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional build command to run while building this component from source.
         """
         return pulumi.get(self, "build_command")
 
     @build_command.setter
-    def build_command(self, value: Optional[_builtins.str]):
+    def build_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "build_command", value)
 
     @_builtins.property
     @pulumi.getter(name="catchallDocument")
-    def catchall_document(self) -> Optional[_builtins.str]:
+    def catchall_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the document to use as the fallback for any requests to documents that are not found when serving this static site. Only 1 of `catchall_document` or `error_document` can be set.
         """
         return pulumi.get(self, "catchall_document")
 
     @catchall_document.setter
-    def catchall_document(self, value: Optional[_builtins.str]):
+    def catchall_document(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "catchall_document", value)
 
     @_builtins.property
     @pulumi.getter
-    def cors(self) -> Optional['AppStaticSiteSpecPropertiesCors']:
+    def cors(self) -> pulumi.Input[Optional['AppStaticSiteSpecPropertiesCors']]:
         return pulumi.get(self, "cors")
 
     @cors.setter
-    def cors(self, value: Optional['AppStaticSiteSpecPropertiesCors']):
+    def cors(self, value: pulumi.Input[Optional['AppStaticSiteSpecPropertiesCors']]):
         pulumi.set(self, "cors", value)
 
     @_builtins.property
     @pulumi.getter(name="dockerfilePath")
-    def dockerfile_path(self) -> Optional[_builtins.str]:
+    def dockerfile_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
         """
         return pulumi.get(self, "dockerfile_path")
 
     @dockerfile_path.setter
-    def dockerfile_path(self, value: Optional[_builtins.str]):
+    def dockerfile_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dockerfile_path", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentSlug")
-    def environment_slug(self) -> Optional[_builtins.str]:
+    def environment_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         """
         return pulumi.get(self, "environment_slug")
 
     @environment_slug.setter
-    def environment_slug(self, value: Optional[_builtins.str]):
+    def environment_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['AppVariableDefinition']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]:
         """
         A list of environment variables made available to the component.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['AppVariableDefinition']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter(name="errorDocument")
-    def error_document(self) -> Optional[_builtins.str]:
+    def error_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the error document to use when serving this static site. Default: 404.html. If no such file exists within the built assets, App Platform will supply one.
         """
         return pulumi.get(self, "error_document")
 
     @error_document.setter
-    def error_document(self, value: Optional[_builtins.str]):
+    def error_document(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "error_document", value)
 
     @_builtins.property
     @pulumi.getter
-    def git(self) -> Optional['AppsGitSourceSpec']:
+    def git(self) -> pulumi.Input[Optional['AppsGitSourceSpec']]:
         return pulumi.get(self, "git")
 
     @git.setter
-    def git(self, value: Optional['AppsGitSourceSpec']):
+    def git(self, value: pulumi.Input[Optional['AppsGitSourceSpec']]):
         pulumi.set(self, "git", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional['AppsGithubSourceSpec']:
+    def github(self) -> pulumi.Input[Optional['AppsGithubSourceSpec']]:
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional['AppsGithubSourceSpec']):
+    def github(self, value: pulumi.Input[Optional['AppsGithubSourceSpec']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter
-    def gitlab(self) -> Optional['AppsGitlabSourceSpec']:
+    def gitlab(self) -> pulumi.Input[Optional['AppsGitlabSourceSpec']]:
         return pulumi.get(self, "gitlab")
 
     @gitlab.setter
-    def gitlab(self, value: Optional['AppsGitlabSourceSpec']):
+    def gitlab(self, value: pulumi.Input[Optional['AppsGitlabSourceSpec']]):
         pulumi.set(self, "gitlab", value)
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> Optional['AppsImageSourceSpec']:
+    def image(self) -> pulumi.Input[Optional['AppsImageSourceSpec']]:
         return pulumi.get(self, "image")
 
     @image.setter
-    def image(self, value: Optional['AppsImageSourceSpec']):
+    def image(self, value: pulumi.Input[Optional['AppsImageSourceSpec']]):
         pulumi.set(self, "image", value)
 
     @_builtins.property
     @pulumi.getter(name="indexDocument")
-    def index_document(self) -> Optional[_builtins.str]:
+    def index_document(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the index document to use when serving this static site. Default: index.html
         """
         return pulumi.get(self, "index_document")
 
     @index_document.setter
-    def index_document(self, value: Optional[_builtins.str]):
+    def index_document(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "index_document", value)
 
     @_builtins.property
     @pulumi.getter(name="logDestinations")
-    def log_destinations(self) -> Optional[Sequence['AppLogDestinationDefinition']]:
+    def log_destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]:
         """
         A list of configured log forwarding destinations.
         """
         return pulumi.get(self, "log_destinations")
 
     @log_destinations.setter
-    def log_destinations(self, value: Optional[Sequence['AppLogDestinationDefinition']]):
+    def log_destinations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]):
         pulumi.set(self, "log_destinations", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name. Must be unique across all components within the same app.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="outputDir")
-    def output_dir(self) -> Optional[_builtins.str]:
+    def output_dir(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional path to where the built assets will be located, relative to the build context. If not set, App Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
         """
         return pulumi.get(self, "output_dir")
 
     @output_dir.setter
-    def output_dir(self, value: Optional[_builtins.str]):
+    def output_dir(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "output_dir", value)
 
     @_builtins.property
     @pulumi.getter
-    def routes(self) -> Optional[Sequence['AppRouteSpec']]:
+    def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]]:
         """
         (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
         """
         return pulumi.get(self, "routes")
 
     @routes.setter
-    def routes(self, value: Optional[Sequence['AppRouteSpec']]):
+    def routes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppRouteSpec']]]]):
         pulumi.set(self, "routes", value)
 
     @_builtins.property
     @pulumi.getter(name="runCommand")
-    def run_command(self) -> Optional[_builtins.str]:
+    def run_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional run command to override the component's default.
         """
         return pulumi.get(self, "run_command")
 
     @run_command.setter
-    def run_command(self, value: Optional[_builtins.str]):
+    def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
-    def source_dir(self) -> Optional[_builtins.str]:
+    def source_dir(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         return pulumi.get(self, "source_dir")
 
     @source_dir.setter
-    def source_dir(self, value: Optional[_builtins.str]):
+    def source_dir(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_dir", value)
 
 
@@ -8780,27 +8780,27 @@ class AppStaticSiteSpecArgs:
 
 
 class AppStaticSiteSpecPropertiesCorsDict(TypedDict):
-    allow_credentials: NotRequired[_builtins.bool]
+    allow_credentials: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
     """
-    allow_headers: NotRequired[Sequence[_builtins.str]]
+    allow_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
     """
-    allow_methods: NotRequired[Sequence[_builtins.str]]
+    allow_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
     """
-    allow_origins: NotRequired[Sequence['AppsStringMatchDict']]
+    allow_origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatchDict']]]]]
     """
     The set of allowed CORS origins.
     """
-    expose_headers: NotRequired[Sequence[_builtins.str]]
+    expose_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
     """
-    max_age: NotRequired[_builtins.str]
+    max_age: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
     """
@@ -8808,19 +8808,19 @@ class AppStaticSiteSpecPropertiesCorsDict(TypedDict):
 @pulumi.input_type
 class AppStaticSiteSpecPropertiesCors:
     def __init__(__self__, *,
-                 allow_credentials: Optional[_builtins.bool] = None,
-                 allow_headers: Optional[Sequence[_builtins.str]] = None,
-                 allow_methods: Optional[Sequence[_builtins.str]] = None,
-                 allow_origins: Optional[Sequence['AppsStringMatch']] = None,
-                 expose_headers: Optional[Sequence[_builtins.str]] = None,
-                 max_age: Optional[_builtins.str] = None):
+                 allow_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_origins: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]] = None,
+                 expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_age: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
-        :param Sequence[_builtins.str] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
-        :param Sequence[_builtins.str] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
-        :param Sequence['AppsStringMatch'] allow_origins: The set of allowed CORS origins.
-        :param Sequence[_builtins.str] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
-        :param _builtins.str max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+        :param pulumi.Input[_builtins.bool] allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+        :param pulumi.Input[Sequence[pulumi.Input['AppsStringMatch']]] allow_origins: The set of allowed CORS origins.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+        :param pulumi.Input[_builtins.str] max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         if allow_credentials is not None:
             pulumi.set(__self__, "allow_credentials", allow_credentials)
@@ -8837,74 +8837,74 @@ class AppStaticSiteSpecPropertiesCors:
 
     @_builtins.property
     @pulumi.getter(name="allowCredentials")
-    def allow_credentials(self) -> Optional[_builtins.bool]:
+    def allow_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
         """
         return pulumi.get(self, "allow_credentials")
 
     @allow_credentials.setter
-    def allow_credentials(self, value: Optional[_builtins.bool]):
+    def allow_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_credentials", value)
 
     @_builtins.property
     @pulumi.getter(name="allowHeaders")
-    def allow_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
         """
         return pulumi.get(self, "allow_headers")
 
     @allow_headers.setter
-    def allow_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="allowMethods")
-    def allow_methods(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
         """
         return pulumi.get(self, "allow_methods")
 
     @allow_methods.setter
-    def allow_methods(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="allowOrigins")
-    def allow_origins(self) -> Optional[Sequence['AppsStringMatch']]:
+    def allow_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]:
         """
         The set of allowed CORS origins.
         """
         return pulumi.get(self, "allow_origins")
 
     @allow_origins.setter
-    def allow_origins(self, value: Optional[Sequence['AppsStringMatch']]):
+    def allow_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]):
         pulumi.set(self, "allow_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="exposeHeaders")
-    def expose_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def expose_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
         """
         return pulumi.get(self, "expose_headers")
 
     @expose_headers.setter
-    def expose_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def expose_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "expose_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="maxAge")
-    def max_age(self) -> Optional[_builtins.str]:
+    def max_age(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         return pulumi.get(self, "max_age")
 
     @max_age.setter
-    def max_age(self, value: Optional[_builtins.str]):
+    def max_age(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_age", value)
 
 
@@ -9038,22 +9038,22 @@ class AppStaticSiteSpecPropertiesCorsArgs:
 
 
 class AppVariableDefinitionDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The variable name
     """
-    scope: NotRequired['AppVariableDefinitionScope']
+    scope: NotRequired[pulumi.Input[Optional['AppVariableDefinitionScope']]]
     """
     - RUN_TIME: Made available only at run-time
     - BUILD_TIME: Made available only at build-time
     - RUN_AND_BUILD_TIME: Made available at both build and run-time
     """
-    type: NotRequired['AppVariableDefinitionType']
+    type: NotRequired[pulumi.Input[Optional['AppVariableDefinitionType']]]
     """
     - GENERAL: A plain-text environment variable
     - SECRET: A secret encrypted environment variable
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
     """
@@ -9061,18 +9061,18 @@ class AppVariableDefinitionDict(TypedDict):
 @pulumi.input_type
 class AppVariableDefinition:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 scope: Optional['AppVariableDefinitionScope'] = None,
-                 type: Optional['AppVariableDefinitionType'] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 scope: pulumi.Input[Optional['AppVariableDefinitionScope']] = None,
+                 type: pulumi.Input[Optional['AppVariableDefinitionType']] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: The variable name
-        :param 'AppVariableDefinitionScope' scope: - RUN_TIME: Made available only at run-time
+        :param pulumi.Input[_builtins.str] key: The variable name
+        :param pulumi.Input['AppVariableDefinitionScope'] scope: - RUN_TIME: Made available only at run-time
                - BUILD_TIME: Made available only at build-time
                - RUN_AND_BUILD_TIME: Made available at both build and run-time
-        :param 'AppVariableDefinitionType' type: - GENERAL: A plain-text environment variable
+        :param pulumi.Input['AppVariableDefinitionType'] type: - GENERAL: A plain-text environment variable
                - SECRET: A secret encrypted environment variable
-        :param _builtins.str value: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+        :param pulumi.Input[_builtins.str] value: The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
         """
         pulumi.set(__self__, "key", key)
         if scope is None:
@@ -9088,19 +9088,19 @@ class AppVariableDefinition:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The variable name
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional['AppVariableDefinitionScope']:
+    def scope(self) -> pulumi.Input[Optional['AppVariableDefinitionScope']]:
         """
         - RUN_TIME: Made available only at run-time
         - BUILD_TIME: Made available only at build-time
@@ -9109,12 +9109,12 @@ class AppVariableDefinition:
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional['AppVariableDefinitionScope']):
+    def scope(self, value: pulumi.Input[Optional['AppVariableDefinitionScope']]):
         pulumi.set(self, "scope", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional['AppVariableDefinitionType']:
+    def type(self) -> pulumi.Input[Optional['AppVariableDefinitionType']]:
         """
         - GENERAL: A plain-text environment variable
         - SECRET: A secret encrypted environment variable
@@ -9122,19 +9122,19 @@ class AppVariableDefinition:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional['AppVariableDefinitionType']):
+    def type(self, value: pulumi.Input[Optional['AppVariableDefinitionType']]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the encrypted value should be used.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
@@ -9240,97 +9240,97 @@ class AppVariableDefinitionArgs:
 
 
 class AppWorkerSpecDict(TypedDict):
-    autoscaling: NotRequired['AppAutoscalingSpecDict']
+    autoscaling: NotRequired[pulumi.Input[Optional['AppAutoscalingSpecDict']]]
     """
     Configuration for automatically scaling this component based on metrics.
     """
-    bitbucket: NotRequired['AppsBitbucketSourceSpecDict']
-    build_command: NotRequired[_builtins.str]
+    bitbucket: NotRequired[pulumi.Input[Optional['AppsBitbucketSourceSpecDict']]]
+    build_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional build command to run while building this component from source.
     """
-    dockerfile_path: NotRequired[_builtins.str]
+    dockerfile_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
     """
-    environment_slug: NotRequired[_builtins.str]
+    environment_slug: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
     """
-    envs: NotRequired[Sequence['AppVariableDefinitionDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinitionDict']]]]]
     """
     A list of environment variables made available to the component.
     """
-    git: NotRequired['AppsGitSourceSpecDict']
-    github: NotRequired['AppsGithubSourceSpecDict']
-    gitlab: NotRequired['AppsGitlabSourceSpecDict']
-    image: NotRequired['AppsImageSourceSpecDict']
-    insights: NotRequired['AppInsightsSpecDict']
+    git: NotRequired[pulumi.Input[Optional['AppsGitSourceSpecDict']]]
+    github: NotRequired[pulumi.Input[Optional['AppsGithubSourceSpecDict']]]
+    gitlab: NotRequired[pulumi.Input[Optional['AppsGitlabSourceSpecDict']]]
+    image: NotRequired[pulumi.Input[Optional['AppsImageSourceSpecDict']]]
+    insights: NotRequired[pulumi.Input[Optional['AppInsightsSpecDict']]]
     """
     Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
     """
-    instance_count: NotRequired[_builtins.int]
+    instance_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
     """
-    instance_size_slug: NotRequired[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]
+    instance_size_slug: NotRequired[pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]]
     """
     The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
     """
-    liveness_health_check: NotRequired['AppHealthCheckSpecDict']
-    log_destinations: NotRequired[Sequence['AppLogDestinationDefinitionDict']]
+    liveness_health_check: NotRequired[pulumi.Input[Optional['AppHealthCheckSpecDict']]]
+    log_destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinitionDict']]]]]
     """
     A list of configured log forwarding destinations.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name. Must be unique across all components within the same app.
     """
-    run_command: NotRequired[_builtins.str]
+    run_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional run command to override the component's default.
     """
-    source_dir: NotRequired[_builtins.str]
+    source_dir: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
     """
-    termination: NotRequired['AppWorkerSpecTerminationDict']
+    termination: NotRequired[pulumi.Input[Optional['AppWorkerSpecTerminationDict']]]
 
 @pulumi.input_type
 class AppWorkerSpec:
     def __init__(__self__, *,
-                 autoscaling: Optional['AppAutoscalingSpec'] = None,
-                 bitbucket: Optional['AppsBitbucketSourceSpec'] = None,
-                 build_command: Optional[_builtins.str] = None,
-                 dockerfile_path: Optional[_builtins.str] = None,
-                 environment_slug: Optional[_builtins.str] = None,
-                 envs: Optional[Sequence['AppVariableDefinition']] = None,
-                 git: Optional['AppsGitSourceSpec'] = None,
-                 github: Optional['AppsGithubSourceSpec'] = None,
-                 gitlab: Optional['AppsGitlabSourceSpec'] = None,
-                 image: Optional['AppsImageSourceSpec'] = None,
-                 insights: Optional['AppInsightsSpec'] = None,
-                 instance_count: Optional[_builtins.int] = None,
-                 instance_size_slug: Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']] = None,
-                 liveness_health_check: Optional['AppHealthCheckSpec'] = None,
-                 log_destinations: Optional[Sequence['AppLogDestinationDefinition']] = None,
-                 name: Optional[_builtins.str] = None,
-                 run_command: Optional[_builtins.str] = None,
-                 source_dir: Optional[_builtins.str] = None,
-                 termination: Optional['AppWorkerSpecTermination'] = None):
+                 autoscaling: pulumi.Input[Optional['AppAutoscalingSpec']] = None,
+                 bitbucket: pulumi.Input[Optional['AppsBitbucketSourceSpec']] = None,
+                 build_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 dockerfile_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]] = None,
+                 git: pulumi.Input[Optional['AppsGitSourceSpec']] = None,
+                 github: pulumi.Input[Optional['AppsGithubSourceSpec']] = None,
+                 gitlab: pulumi.Input[Optional['AppsGitlabSourceSpec']] = None,
+                 image: pulumi.Input[Optional['AppsImageSourceSpec']] = None,
+                 insights: pulumi.Input[Optional['AppInsightsSpec']] = None,
+                 instance_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 instance_size_slug: pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]] = None,
+                 liveness_health_check: pulumi.Input[Optional['AppHealthCheckSpec']] = None,
+                 log_destinations: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 run_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_dir: pulumi.Input[Optional[_builtins.str]] = None,
+                 termination: pulumi.Input[Optional['AppWorkerSpecTermination']] = None):
         """
-        :param 'AppAutoscalingSpec' autoscaling: Configuration for automatically scaling this component based on metrics.
-        :param _builtins.str build_command: An optional build command to run while building this component from source.
-        :param _builtins.str dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
-        :param _builtins.str environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
-        :param Sequence['AppVariableDefinition'] envs: A list of environment variables made available to the component.
-        :param 'AppInsightsSpec' insights: Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
-        :param _builtins.int instance_count: The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
-        :param Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug'] instance_size_slug: The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
-        :param Sequence['AppLogDestinationDefinition'] log_destinations: A list of configured log forwarding destinations.
-        :param _builtins.str name: The name. Must be unique across all components within the same app.
-        :param _builtins.str run_command: An optional run command to override the component's default.
-        :param _builtins.str source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
+        :param pulumi.Input['AppAutoscalingSpec'] autoscaling: Configuration for automatically scaling this component based on metrics.
+        :param pulumi.Input[_builtins.str] build_command: An optional build command to run while building this component from source.
+        :param pulumi.Input[_builtins.str] dockerfile_path: The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
+        :param pulumi.Input[_builtins.str] environment_slug: An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
+        :param pulumi.Input[Sequence[pulumi.Input['AppVariableDefinition']]] envs: A list of environment variables made available to the component.
+        :param pulumi.Input['AppInsightsSpec'] insights: Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
+        :param pulumi.Input[_builtins.int] instance_count: The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
+        :param pulumi.Input[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']] instance_size_slug: The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
+        :param pulumi.Input[Sequence[pulumi.Input['AppLogDestinationDefinition']]] log_destinations: A list of configured log forwarding destinations.
+        :param pulumi.Input[_builtins.str] name: The name. Must be unique across all components within the same app.
+        :param pulumi.Input[_builtins.str] run_command: An optional run command to override the component's default.
+        :param pulumi.Input[_builtins.str] source_dir: An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         if autoscaling is not None:
             pulumi.set(__self__, "autoscaling", autoscaling)
@@ -9375,209 +9375,209 @@ class AppWorkerSpec:
 
     @_builtins.property
     @pulumi.getter
-    def autoscaling(self) -> Optional['AppAutoscalingSpec']:
+    def autoscaling(self) -> pulumi.Input[Optional['AppAutoscalingSpec']]:
         """
         Configuration for automatically scaling this component based on metrics.
         """
         return pulumi.get(self, "autoscaling")
 
     @autoscaling.setter
-    def autoscaling(self, value: Optional['AppAutoscalingSpec']):
+    def autoscaling(self, value: pulumi.Input[Optional['AppAutoscalingSpec']]):
         pulumi.set(self, "autoscaling", value)
 
     @_builtins.property
     @pulumi.getter
-    def bitbucket(self) -> Optional['AppsBitbucketSourceSpec']:
+    def bitbucket(self) -> pulumi.Input[Optional['AppsBitbucketSourceSpec']]:
         return pulumi.get(self, "bitbucket")
 
     @bitbucket.setter
-    def bitbucket(self, value: Optional['AppsBitbucketSourceSpec']):
+    def bitbucket(self, value: pulumi.Input[Optional['AppsBitbucketSourceSpec']]):
         pulumi.set(self, "bitbucket", value)
 
     @_builtins.property
     @pulumi.getter(name="buildCommand")
-    def build_command(self) -> Optional[_builtins.str]:
+    def build_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional build command to run while building this component from source.
         """
         return pulumi.get(self, "build_command")
 
     @build_command.setter
-    def build_command(self, value: Optional[_builtins.str]):
+    def build_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "build_command", value)
 
     @_builtins.property
     @pulumi.getter(name="dockerfilePath")
-    def dockerfile_path(self) -> Optional[_builtins.str]:
+    def dockerfile_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component. Otherwise, App Platform will attempt to build it using buildpacks.
         """
         return pulumi.get(self, "dockerfile_path")
 
     @dockerfile_path.setter
-    def dockerfile_path(self, value: Optional[_builtins.str]):
+    def dockerfile_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dockerfile_path", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentSlug")
-    def environment_slug(self) -> Optional[_builtins.str]:
+    def environment_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An environment slug describing the type of this app. For a full list, please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/).
         """
         return pulumi.get(self, "environment_slug")
 
     @environment_slug.setter
-    def environment_slug(self, value: Optional[_builtins.str]):
+    def environment_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['AppVariableDefinition']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]:
         """
         A list of environment variables made available to the component.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['AppVariableDefinition']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppVariableDefinition']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter
-    def git(self) -> Optional['AppsGitSourceSpec']:
+    def git(self) -> pulumi.Input[Optional['AppsGitSourceSpec']]:
         return pulumi.get(self, "git")
 
     @git.setter
-    def git(self, value: Optional['AppsGitSourceSpec']):
+    def git(self, value: pulumi.Input[Optional['AppsGitSourceSpec']]):
         pulumi.set(self, "git", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional['AppsGithubSourceSpec']:
+    def github(self) -> pulumi.Input[Optional['AppsGithubSourceSpec']]:
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional['AppsGithubSourceSpec']):
+    def github(self, value: pulumi.Input[Optional['AppsGithubSourceSpec']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter
-    def gitlab(self) -> Optional['AppsGitlabSourceSpec']:
+    def gitlab(self) -> pulumi.Input[Optional['AppsGitlabSourceSpec']]:
         return pulumi.get(self, "gitlab")
 
     @gitlab.setter
-    def gitlab(self, value: Optional['AppsGitlabSourceSpec']):
+    def gitlab(self, value: pulumi.Input[Optional['AppsGitlabSourceSpec']]):
         pulumi.set(self, "gitlab", value)
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> Optional['AppsImageSourceSpec']:
+    def image(self) -> pulumi.Input[Optional['AppsImageSourceSpec']]:
         return pulumi.get(self, "image")
 
     @image.setter
-    def image(self, value: Optional['AppsImageSourceSpec']):
+    def image(self, value: pulumi.Input[Optional['AppsImageSourceSpec']]):
         pulumi.set(self, "image", value)
 
     @_builtins.property
     @pulumi.getter
-    def insights(self) -> Optional['AppInsightsSpec']:
+    def insights(self) -> pulumi.Input[Optional['AppInsightsSpec']]:
         """
         Selects which Insights logs a component emits. Omitted means logs are off. Existing apps are unchanged.
         """
         return pulumi.get(self, "insights")
 
     @insights.setter
-    def insights(self, value: Optional['AppInsightsSpec']):
+    def insights(self, value: pulumi.Input[Optional['AppInsightsSpec']]):
         pulumi.set(self, "insights", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceCount")
-    def instance_count(self) -> Optional[_builtins.int]:
+    def instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is used.
         """
         return pulumi.get(self, "instance_count")
 
     @instance_count.setter
-    def instance_count(self, value: Optional[_builtins.int]):
+    def instance_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "instance_count", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceSizeSlug")
-    def instance_size_slug(self) -> Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]:
+    def instance_size_slug(self) -> pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]:
         """
         The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
         """
         return pulumi.get(self, "instance_size_slug")
 
     @instance_size_slug.setter
-    def instance_size_slug(self, value: Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]):
+    def instance_size_slug(self, value: pulumi.Input[Optional[Union['AppComponentInstanceBaseInstanceSizeSlug', 'AppsValidateAppSpecAppComponentInstanceBaseInstanceSizeSlug']]]):
         pulumi.set(self, "instance_size_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="livenessHealthCheck")
-    def liveness_health_check(self) -> Optional['AppHealthCheckSpec']:
+    def liveness_health_check(self) -> pulumi.Input[Optional['AppHealthCheckSpec']]:
         return pulumi.get(self, "liveness_health_check")
 
     @liveness_health_check.setter
-    def liveness_health_check(self, value: Optional['AppHealthCheckSpec']):
+    def liveness_health_check(self, value: pulumi.Input[Optional['AppHealthCheckSpec']]):
         pulumi.set(self, "liveness_health_check", value)
 
     @_builtins.property
     @pulumi.getter(name="logDestinations")
-    def log_destinations(self) -> Optional[Sequence['AppLogDestinationDefinition']]:
+    def log_destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]:
         """
         A list of configured log forwarding destinations.
         """
         return pulumi.get(self, "log_destinations")
 
     @log_destinations.setter
-    def log_destinations(self, value: Optional[Sequence['AppLogDestinationDefinition']]):
+    def log_destinations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppLogDestinationDefinition']]]]):
         pulumi.set(self, "log_destinations", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name. Must be unique across all components within the same app.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="runCommand")
-    def run_command(self) -> Optional[_builtins.str]:
+    def run_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional run command to override the component's default.
         """
         return pulumi.get(self, "run_command")
 
     @run_command.setter
-    def run_command(self, value: Optional[_builtins.str]):
+    def run_command(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "run_command", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceDir")
-    def source_dir(self) -> Optional[_builtins.str]:
+    def source_dir(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the build context. Must be relative to the root of the repo.
         """
         return pulumi.get(self, "source_dir")
 
     @source_dir.setter
-    def source_dir(self, value: Optional[_builtins.str]):
+    def source_dir(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_dir", value)
 
     @_builtins.property
     @pulumi.getter
-    def termination(self) -> Optional['AppWorkerSpecTermination']:
+    def termination(self) -> pulumi.Input[Optional['AppWorkerSpecTermination']]:
         return pulumi.get(self, "termination")
 
     @termination.setter
-    def termination(self, value: Optional['AppWorkerSpecTermination']):
+    def termination(self, value: pulumi.Input[Optional['AppWorkerSpecTermination']]):
         pulumi.set(self, "termination", value)
 
 
@@ -9924,7 +9924,7 @@ class AppWorkerSpecArgs:
 
 
 class AppWorkerSpecTerminationDict(TypedDict):
-    grace_period_seconds: NotRequired[_builtins.int]
+    grace_period_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
     """
@@ -9932,23 +9932,23 @@ class AppWorkerSpecTerminationDict(TypedDict):
 @pulumi.input_type
 class AppWorkerSpecTermination:
     def __init__(__self__, *,
-                 grace_period_seconds: Optional[_builtins.int] = None):
+                 grace_period_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.int grace_period_seconds: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
+        :param pulumi.Input[_builtins.int] grace_period_seconds: The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
         """
         if grace_period_seconds is not None:
             pulumi.set(__self__, "grace_period_seconds", grace_period_seconds)
 
     @_builtins.property
     @pulumi.getter(name="gracePeriodSeconds")
-    def grace_period_seconds(self) -> Optional[_builtins.int]:
+    def grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes immediate shutdown. (Default 120)
         """
         return pulumi.get(self, "grace_period_seconds")
 
     @grace_period_seconds.setter
-    def grace_period_seconds(self, value: Optional[_builtins.int]):
+    def grace_period_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "grace_period_seconds", value)
 
 
@@ -9985,7 +9985,7 @@ class AppsAssignAlertDestinationCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -9993,25 +9993,25 @@ class AppsAssignAlertDestinationCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsAssignAlertDestinationCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -10019,7 +10019,7 @@ class AppsAssignAlertDestinationQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsAssignAlertDestinationCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsAssignAlertDestinationCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -10027,38 +10027,38 @@ class AppsAssignAlertDestinationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsAssignAlertDestinationQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsAssignAlertDestinationCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsAssignAlertDestinationCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsAssignAlertDestinationCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsAssignAlertDestinationCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsAssignAlertDestinationCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsAssignAlertDestinationCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsAssignAlertDestinationCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsAssignAlertDestinationCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
 class AppsBitbucketSourceSpecDict(TypedDict):
-    branch: NotRequired[_builtins.str]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the branch to use
     """
-    deploy_on_push: NotRequired[_builtins.bool]
+    deploy_on_push: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to automatically deploy new commits made to the repo
     """
-    repo: NotRequired[_builtins.str]
+    repo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
     """
@@ -10066,13 +10066,13 @@ class AppsBitbucketSourceSpecDict(TypedDict):
 @pulumi.input_type
 class AppsBitbucketSourceSpec:
     def __init__(__self__, *,
-                 branch: Optional[_builtins.str] = None,
-                 deploy_on_push: Optional[_builtins.bool] = None,
-                 repo: Optional[_builtins.str] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 deploy_on_push: pulumi.Input[Optional[_builtins.bool]] = None,
+                 repo: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str branch: The name of the branch to use
-        :param _builtins.bool deploy_on_push: Whether to automatically deploy new commits made to the repo
-        :param _builtins.str repo: The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+        :param pulumi.Input[_builtins.str] branch: The name of the branch to use
+        :param pulumi.Input[_builtins.bool] deploy_on_push: Whether to automatically deploy new commits made to the repo
+        :param pulumi.Input[_builtins.str] repo: The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
         """
         if branch is not None:
             pulumi.set(__self__, "branch", branch)
@@ -10083,38 +10083,38 @@ class AppsBitbucketSourceSpec:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[_builtins.str]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the branch to use
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[_builtins.str]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="deployOnPush")
-    def deploy_on_push(self) -> Optional[_builtins.bool]:
+    def deploy_on_push(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically deploy new commits made to the repo
         """
         return pulumi.get(self, "deploy_on_push")
 
     @deploy_on_push.setter
-    def deploy_on_push(self, value: Optional[_builtins.bool]):
+    def deploy_on_push(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deploy_on_push", value)
 
     @_builtins.property
     @pulumi.getter
-    def repo(self) -> Optional[_builtins.str]:
+    def repo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
         """
         return pulumi.get(self, "repo")
 
     @repo.setter
-    def repo(self, value: Optional[_builtins.str]):
+    def repo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo", value)
 
 
@@ -10191,7 +10191,7 @@ class AppsCancelDeploymentCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -10199,25 +10199,25 @@ class AppsCancelDeploymentCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCancelDeploymentCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -10225,7 +10225,7 @@ class AppsCancelDeploymentQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsCancelDeploymentCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsCancelDeploymentCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -10233,25 +10233,25 @@ class AppsCancelDeploymentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCancelDeploymentQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsCancelDeploymentCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsCancelDeploymentCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsCancelDeploymentCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsCancelDeploymentCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsCancelDeploymentCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsCancelDeploymentCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsCancelDeploymentCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsCancelDeploymentCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -10259,7 +10259,7 @@ class AppsCancelEventCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -10267,25 +10267,25 @@ class AppsCancelEventCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCancelEventCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -10293,7 +10293,7 @@ class AppsCancelEventQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsCancelEventCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsCancelEventCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -10301,25 +10301,25 @@ class AppsCancelEventQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCancelEventQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsCancelEventCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsCancelEventCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsCancelEventCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsCancelEventCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsCancelEventCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsCancelEventCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsCancelEventCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsCancelEventCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -10327,11 +10327,11 @@ class AppsCancelJobInvocationCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    job_name: NotRequired[_builtins.str]
+    job_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The job name to list job invocations for.
     """
@@ -10339,13 +10339,13 @@ class AppsCancelJobInvocationCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCancelJobInvocationCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 job_name: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 job_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str job_name: The job name to list job invocations for.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] job_name: The job name to list job invocations for.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -10354,26 +10354,26 @@ class AppsCancelJobInvocationCreateQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="jobName")
-    def job_name(self) -> Optional[_builtins.str]:
+    def job_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The job name to list job invocations for.
         """
         return pulumi.get(self, "job_name")
 
     @job_name.setter
-    def job_name(self, value: Optional[_builtins.str]):
+    def job_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "job_name", value)
 
 
@@ -10381,7 +10381,7 @@ class AppsCancelJobInvocationQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsCancelJobInvocationCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsCancelJobInvocationCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -10389,25 +10389,25 @@ class AppsCancelJobInvocationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCancelJobInvocationQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsCancelJobInvocationCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsCancelJobInvocationCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsCancelJobInvocationCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsCancelJobInvocationCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsCancelJobInvocationCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsCancelJobInvocationCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsCancelJobInvocationCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsCancelJobInvocationCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -10415,7 +10415,7 @@ class AppsCommitRollbackCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -10423,25 +10423,25 @@ class AppsCommitRollbackCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCommitRollbackCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -10449,7 +10449,7 @@ class AppsCommitRollbackQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsCommitRollbackCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsCommitRollbackCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -10457,50 +10457,50 @@ class AppsCommitRollbackQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsCommitRollbackQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsCommitRollbackCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsCommitRollbackCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsCommitRollbackCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsCommitRollbackCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsCommitRollbackCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsCommitRollbackCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsCommitRollbackCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsCommitRollbackCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
 class AppsCorsPolicyDict(TypedDict):
-    allow_credentials: NotRequired[_builtins.bool]
+    allow_credentials: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
     """
-    allow_headers: NotRequired[Sequence[_builtins.str]]
+    allow_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
     """
-    allow_methods: NotRequired[Sequence[_builtins.str]]
+    allow_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
     """
-    allow_origins: NotRequired[Sequence['AppsStringMatchDict']]
+    allow_origins: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatchDict']]]]]
     """
     The set of allowed CORS origins.
     """
-    expose_headers: NotRequired[Sequence[_builtins.str]]
+    expose_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
     """
-    max_age: NotRequired[_builtins.str]
+    max_age: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
     """
@@ -10508,19 +10508,19 @@ class AppsCorsPolicyDict(TypedDict):
 @pulumi.input_type
 class AppsCorsPolicy:
     def __init__(__self__, *,
-                 allow_credentials: Optional[_builtins.bool] = None,
-                 allow_headers: Optional[Sequence[_builtins.str]] = None,
-                 allow_methods: Optional[Sequence[_builtins.str]] = None,
-                 allow_origins: Optional[Sequence['AppsStringMatch']] = None,
-                 expose_headers: Optional[Sequence[_builtins.str]] = None,
-                 max_age: Optional[_builtins.str] = None):
+                 allow_credentials: pulumi.Input[Optional[_builtins.bool]] = None,
+                 allow_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_methods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allow_origins: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]] = None,
+                 expose_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_age: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
-        :param Sequence[_builtins.str] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
-        :param Sequence[_builtins.str] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
-        :param Sequence['AppsStringMatch'] allow_origins: The set of allowed CORS origins.
-        :param Sequence[_builtins.str] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
-        :param _builtins.str max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
+        :param pulumi.Input[_builtins.bool] allow_credentials: Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_headers: The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_methods: The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
+        :param pulumi.Input[Sequence[pulumi.Input['AppsStringMatch']]] allow_origins: The set of allowed CORS origins.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] expose_headers: The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
+        :param pulumi.Input[_builtins.str] max_age: An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         if allow_credentials is not None:
             pulumi.set(__self__, "allow_credentials", allow_credentials)
@@ -10537,74 +10537,74 @@ class AppsCorsPolicy:
 
     @_builtins.property
     @pulumi.getter(name="allowCredentials")
-    def allow_credentials(self) -> Optional[_builtins.bool]:
+    def allow_credentials(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode is include. This configures the `Access-Control-Allow-Credentials` header.
         """
         return pulumi.get(self, "allow_credentials")
 
     @allow_credentials.setter
-    def allow_credentials(self, value: Optional[_builtins.bool]):
+    def allow_credentials(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_credentials", value)
 
     @_builtins.property
     @pulumi.getter(name="allowHeaders")
-    def allow_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
         """
         return pulumi.get(self, "allow_headers")
 
     @allow_headers.setter
-    def allow_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="allowMethods")
-    def allow_methods(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
         """
         return pulumi.get(self, "allow_methods")
 
     @allow_methods.setter
-    def allow_methods(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_methods", value)
 
     @_builtins.property
     @pulumi.getter(name="allowOrigins")
-    def allow_origins(self) -> Optional[Sequence['AppsStringMatch']]:
+    def allow_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]:
         """
         The set of allowed CORS origins.
         """
         return pulumi.get(self, "allow_origins")
 
     @allow_origins.setter
-    def allow_origins(self, value: Optional[Sequence['AppsStringMatch']]):
+    def allow_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppsStringMatch']]]]):
         pulumi.set(self, "allow_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="exposeHeaders")
-    def expose_headers(self) -> Optional[Sequence[_builtins.str]]:
+    def expose_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The set of HTTP response headers that browsers are allowed to access. This configures the `Access-Control-Expose-Headers` header.
         """
         return pulumi.get(self, "expose_headers")
 
     @expose_headers.setter
-    def expose_headers(self, value: Optional[Sequence[_builtins.str]]):
+    def expose_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "expose_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="maxAge")
-    def max_age(self) -> Optional[_builtins.str]:
+    def max_age(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional duration specifying how long browsers can cache the results of a preflight request. This configures the `Access-Control-Max-Age` header.
         """
         return pulumi.get(self, "max_age")
 
     @max_age.setter
-    def max_age(self, value: Optional[_builtins.str]):
+    def max_age(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_age", value)
 
 
@@ -10860,11 +10860,11 @@ class AppsDeploymentReadQueryParamsArgs:
 
 
 class AppsGitSourceSpecDict(TypedDict):
-    branch: NotRequired[_builtins.str]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the branch to use
     """
-    repo_clone_url: NotRequired[_builtins.str]
+    repo_clone_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
     """
@@ -10872,11 +10872,11 @@ class AppsGitSourceSpecDict(TypedDict):
 @pulumi.input_type
 class AppsGitSourceSpec:
     def __init__(__self__, *,
-                 branch: Optional[_builtins.str] = None,
-                 repo_clone_url: Optional[_builtins.str] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_clone_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str branch: The name of the branch to use
-        :param _builtins.str repo_clone_url: The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
+        :param pulumi.Input[_builtins.str] branch: The name of the branch to use
+        :param pulumi.Input[_builtins.str] repo_clone_url: The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
         """
         if branch is not None:
             pulumi.set(__self__, "branch", branch)
@@ -10885,26 +10885,26 @@ class AppsGitSourceSpec:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[_builtins.str]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the branch to use
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[_builtins.str]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repoCloneUrl")
-    def repo_clone_url(self) -> Optional[_builtins.str]:
+    def repo_clone_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
         """
         return pulumi.get(self, "repo_clone_url")
 
     @repo_clone_url.setter
-    def repo_clone_url(self, value: Optional[_builtins.str]):
+    def repo_clone_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_clone_url", value)
 
 
@@ -10958,15 +10958,15 @@ class AppsGitSourceSpecArgs:
 
 
 class AppsGithubSourceSpecDict(TypedDict):
-    branch: NotRequired[_builtins.str]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the branch to use
     """
-    deploy_on_push: NotRequired[_builtins.bool]
+    deploy_on_push: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to automatically deploy new commits made to the repo
     """
-    repo: NotRequired[_builtins.str]
+    repo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
     """
@@ -10974,13 +10974,13 @@ class AppsGithubSourceSpecDict(TypedDict):
 @pulumi.input_type
 class AppsGithubSourceSpec:
     def __init__(__self__, *,
-                 branch: Optional[_builtins.str] = None,
-                 deploy_on_push: Optional[_builtins.bool] = None,
-                 repo: Optional[_builtins.str] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 deploy_on_push: pulumi.Input[Optional[_builtins.bool]] = None,
+                 repo: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str branch: The name of the branch to use
-        :param _builtins.bool deploy_on_push: Whether to automatically deploy new commits made to the repo
-        :param _builtins.str repo: The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+        :param pulumi.Input[_builtins.str] branch: The name of the branch to use
+        :param pulumi.Input[_builtins.bool] deploy_on_push: Whether to automatically deploy new commits made to the repo
+        :param pulumi.Input[_builtins.str] repo: The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
         """
         if branch is not None:
             pulumi.set(__self__, "branch", branch)
@@ -10991,38 +10991,38 @@ class AppsGithubSourceSpec:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[_builtins.str]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the branch to use
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[_builtins.str]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="deployOnPush")
-    def deploy_on_push(self) -> Optional[_builtins.bool]:
+    def deploy_on_push(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically deploy new commits made to the repo
         """
         return pulumi.get(self, "deploy_on_push")
 
     @deploy_on_push.setter
-    def deploy_on_push(self, value: Optional[_builtins.bool]):
+    def deploy_on_push(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deploy_on_push", value)
 
     @_builtins.property
     @pulumi.getter
-    def repo(self) -> Optional[_builtins.str]:
+    def repo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
         """
         return pulumi.get(self, "repo")
 
     @repo.setter
-    def repo(self, value: Optional[_builtins.str]):
+    def repo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo", value)
 
 
@@ -11096,15 +11096,15 @@ class AppsGithubSourceSpecArgs:
 
 
 class AppsGitlabSourceSpecDict(TypedDict):
-    branch: NotRequired[_builtins.str]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the branch to use
     """
-    deploy_on_push: NotRequired[_builtins.bool]
+    deploy_on_push: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to automatically deploy new commits made to the repo
     """
-    repo: NotRequired[_builtins.str]
+    repo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
     """
@@ -11112,13 +11112,13 @@ class AppsGitlabSourceSpecDict(TypedDict):
 @pulumi.input_type
 class AppsGitlabSourceSpec:
     def __init__(__self__, *,
-                 branch: Optional[_builtins.str] = None,
-                 deploy_on_push: Optional[_builtins.bool] = None,
-                 repo: Optional[_builtins.str] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 deploy_on_push: pulumi.Input[Optional[_builtins.bool]] = None,
+                 repo: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str branch: The name of the branch to use
-        :param _builtins.bool deploy_on_push: Whether to automatically deploy new commits made to the repo
-        :param _builtins.str repo: The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
+        :param pulumi.Input[_builtins.str] branch: The name of the branch to use
+        :param pulumi.Input[_builtins.bool] deploy_on_push: Whether to automatically deploy new commits made to the repo
+        :param pulumi.Input[_builtins.str] repo: The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
         """
         if branch is not None:
             pulumi.set(__self__, "branch", branch)
@@ -11129,38 +11129,38 @@ class AppsGitlabSourceSpec:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[_builtins.str]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the branch to use
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[_builtins.str]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="deployOnPush")
-    def deploy_on_push(self) -> Optional[_builtins.bool]:
+    def deploy_on_push(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically deploy new commits made to the repo
         """
         return pulumi.get(self, "deploy_on_push")
 
     @deploy_on_push.setter
-    def deploy_on_push(self, value: Optional[_builtins.bool]):
+    def deploy_on_push(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deploy_on_push", value)
 
     @_builtins.property
     @pulumi.getter
-    def repo(self) -> Optional[_builtins.str]:
+    def repo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
         """
         return pulumi.get(self, "repo")
 
     @repo.setter
-    def repo(self, value: Optional[_builtins.str]):
+    def repo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo", value)
 
 
@@ -11234,32 +11234,32 @@ class AppsGitlabSourceSpecArgs:
 
 
 class AppsImageSourceSpecDict(TypedDict):
-    deploy_on_push: NotRequired['AppsImageSourceSpecDeployOnPushPropertiesDict']
-    digest: NotRequired[_builtins.str]
+    deploy_on_push: NotRequired[pulumi.Input[Optional['AppsImageSourceSpecDeployOnPushPropertiesDict']]]
+    digest: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The image digest. Cannot be specified if tag is provided.
     """
-    registry: NotRequired[_builtins.str]
+    registry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The registry name. Must be left empty for the `DOCR` registry type.
     """
-    registry_credentials: NotRequired[_builtins.str]
+    registry_credentials: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
     - "$username:$access_token" for registries of type `DOCKER_HUB`.
     - "$username:$access_token" for registries of type `GHCR`.
     """
-    registry_type: NotRequired['AppsImageSourceSpecRegistryType']
+    registry_type: NotRequired[pulumi.Input[Optional['AppsImageSourceSpecRegistryType']]]
     """
     - DOCKER_HUB: The DockerHub container registry type.
     - DOCR: The DigitalOcean container registry type.
     - GHCR: The Github container registry type.
     """
-    repository: NotRequired[_builtins.str]
+    repository: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The repository name.
     """
-    tag: NotRequired[_builtins.str]
+    tag: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
     """
@@ -11267,24 +11267,24 @@ class AppsImageSourceSpecDict(TypedDict):
 @pulumi.input_type
 class AppsImageSourceSpec:
     def __init__(__self__, *,
-                 deploy_on_push: Optional['AppsImageSourceSpecDeployOnPushProperties'] = None,
-                 digest: Optional[_builtins.str] = None,
-                 registry: Optional[_builtins.str] = None,
-                 registry_credentials: Optional[_builtins.str] = None,
-                 registry_type: Optional['AppsImageSourceSpecRegistryType'] = None,
-                 repository: Optional[_builtins.str] = None,
-                 tag: Optional[_builtins.str] = None):
+                 deploy_on_push: pulumi.Input[Optional['AppsImageSourceSpecDeployOnPushProperties']] = None,
+                 digest: pulumi.Input[Optional[_builtins.str]] = None,
+                 registry: pulumi.Input[Optional[_builtins.str]] = None,
+                 registry_credentials: pulumi.Input[Optional[_builtins.str]] = None,
+                 registry_type: pulumi.Input[Optional['AppsImageSourceSpecRegistryType']] = None,
+                 repository: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str digest: The image digest. Cannot be specified if tag is provided.
-        :param _builtins.str registry: The registry name. Must be left empty for the `DOCR` registry type.
-        :param _builtins.str registry_credentials: The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
+        :param pulumi.Input[_builtins.str] digest: The image digest. Cannot be specified if tag is provided.
+        :param pulumi.Input[_builtins.str] registry: The registry name. Must be left empty for the `DOCR` registry type.
+        :param pulumi.Input[_builtins.str] registry_credentials: The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
                - "$username:$access_token" for registries of type `DOCKER_HUB`.
                - "$username:$access_token" for registries of type `GHCR`.
-        :param 'AppsImageSourceSpecRegistryType' registry_type: - DOCKER_HUB: The DockerHub container registry type.
+        :param pulumi.Input['AppsImageSourceSpecRegistryType'] registry_type: - DOCKER_HUB: The DockerHub container registry type.
                - DOCR: The DigitalOcean container registry type.
                - GHCR: The Github container registry type.
-        :param _builtins.str repository: The repository name.
-        :param _builtins.str tag: The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
+        :param pulumi.Input[_builtins.str] repository: The repository name.
+        :param pulumi.Input[_builtins.str] tag: The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
         """
         if deploy_on_push is not None:
             pulumi.set(__self__, "deploy_on_push", deploy_on_push)
@@ -11305,40 +11305,40 @@ class AppsImageSourceSpec:
 
     @_builtins.property
     @pulumi.getter(name="deployOnPush")
-    def deploy_on_push(self) -> Optional['AppsImageSourceSpecDeployOnPushProperties']:
+    def deploy_on_push(self) -> pulumi.Input[Optional['AppsImageSourceSpecDeployOnPushProperties']]:
         return pulumi.get(self, "deploy_on_push")
 
     @deploy_on_push.setter
-    def deploy_on_push(self, value: Optional['AppsImageSourceSpecDeployOnPushProperties']):
+    def deploy_on_push(self, value: pulumi.Input[Optional['AppsImageSourceSpecDeployOnPushProperties']]):
         pulumi.set(self, "deploy_on_push", value)
 
     @_builtins.property
     @pulumi.getter
-    def digest(self) -> Optional[_builtins.str]:
+    def digest(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The image digest. Cannot be specified if tag is provided.
         """
         return pulumi.get(self, "digest")
 
     @digest.setter
-    def digest(self, value: Optional[_builtins.str]):
+    def digest(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "digest", value)
 
     @_builtins.property
     @pulumi.getter
-    def registry(self) -> Optional[_builtins.str]:
+    def registry(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The registry name. Must be left empty for the `DOCR` registry type.
         """
         return pulumi.get(self, "registry")
 
     @registry.setter
-    def registry(self, value: Optional[_builtins.str]):
+    def registry(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "registry", value)
 
     @_builtins.property
     @pulumi.getter(name="registryCredentials")
-    def registry_credentials(self) -> Optional[_builtins.str]:
+    def registry_credentials(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The credentials to be able to pull the image. The value will be encrypted on first submission. On following submissions, the encrypted value should be used.
         - "$username:$access_token" for registries of type `DOCKER_HUB`.
@@ -11347,12 +11347,12 @@ class AppsImageSourceSpec:
         return pulumi.get(self, "registry_credentials")
 
     @registry_credentials.setter
-    def registry_credentials(self, value: Optional[_builtins.str]):
+    def registry_credentials(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "registry_credentials", value)
 
     @_builtins.property
     @pulumi.getter(name="registryType")
-    def registry_type(self) -> Optional['AppsImageSourceSpecRegistryType']:
+    def registry_type(self) -> pulumi.Input[Optional['AppsImageSourceSpecRegistryType']]:
         """
         - DOCKER_HUB: The DockerHub container registry type.
         - DOCR: The DigitalOcean container registry type.
@@ -11361,31 +11361,31 @@ class AppsImageSourceSpec:
         return pulumi.get(self, "registry_type")
 
     @registry_type.setter
-    def registry_type(self, value: Optional['AppsImageSourceSpecRegistryType']):
+    def registry_type(self, value: pulumi.Input[Optional['AppsImageSourceSpecRegistryType']]):
         pulumi.set(self, "registry_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def repository(self) -> Optional[_builtins.str]:
+    def repository(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The repository name.
         """
         return pulumi.get(self, "repository")
 
     @repository.setter
-    def repository(self, value: Optional[_builtins.str]):
+    def repository(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repository", value)
 
     @_builtins.property
     @pulumi.getter
-    def tag(self) -> Optional[_builtins.str]:
+    def tag(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest is provided.
         """
         return pulumi.get(self, "tag")
 
     @tag.setter
-    def tag(self, value: Optional[_builtins.str]):
+    def tag(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tag", value)
 
 
@@ -11546,7 +11546,7 @@ class AppsImageSourceSpecArgs:
 
 
 class AppsImageSourceSpecDeployOnPushPropertiesDict(TypedDict):
-    enabled: NotRequired[_builtins.bool]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
     """
@@ -11554,23 +11554,23 @@ class AppsImageSourceSpecDeployOnPushPropertiesDict(TypedDict):
 @pulumi.input_type
 class AppsImageSourceSpecDeployOnPushProperties:
     def __init__(__self__, *,
-                 enabled: Optional[_builtins.bool] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.bool enabled: Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with an image tag, not a specific digest.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[_builtins.bool]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
 
@@ -11607,7 +11607,7 @@ class AppsListMetricsBandwidthDailyCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -11615,25 +11615,25 @@ class AppsListMetricsBandwidthDailyCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsListMetricsBandwidthDailyCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -11641,7 +11641,7 @@ class AppsListMetricsBandwidthDailyQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsListMetricsBandwidthDailyCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsListMetricsBandwidthDailyCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -11649,25 +11649,25 @@ class AppsListMetricsBandwidthDailyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsListMetricsBandwidthDailyQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsListMetricsBandwidthDailyCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsListMetricsBandwidthDailyCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsListMetricsBandwidthDailyCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsListMetricsBandwidthDailyCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsListMetricsBandwidthDailyCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsListMetricsBandwidthDailyCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsListMetricsBandwidthDailyCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsListMetricsBandwidthDailyCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -11675,7 +11675,7 @@ class AppsRestartCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -11683,25 +11683,25 @@ class AppsRestartCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsRestartCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -11709,7 +11709,7 @@ class AppsRestartQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsRestartCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsRestartCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -11717,25 +11717,25 @@ class AppsRestartQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsRestartQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsRestartCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsRestartCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsRestartCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsRestartCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsRestartCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsRestartCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsRestartCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsRestartCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -11743,7 +11743,7 @@ class AppsRevertRollbackCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -11751,25 +11751,25 @@ class AppsRevertRollbackCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsRevertRollbackCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -11777,7 +11777,7 @@ class AppsRevertRollbackQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsRevertRollbackCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsRevertRollbackCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -11785,25 +11785,25 @@ class AppsRevertRollbackQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsRevertRollbackQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsRevertRollbackCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsRevertRollbackCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsRevertRollbackCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsRevertRollbackCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsRevertRollbackCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsRevertRollbackCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsRevertRollbackCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsRevertRollbackCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -11811,7 +11811,7 @@ class AppsRollbackCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -11819,25 +11819,25 @@ class AppsRollbackCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsRollbackCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -11845,7 +11845,7 @@ class AppsRollbackQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsRollbackCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsRollbackCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -11853,38 +11853,38 @@ class AppsRollbackQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsRollbackQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsRollbackCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsRollbackCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsRollbackCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsRollbackCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsRollbackCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsRollbackCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsRollbackCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsRollbackCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
 class AppsStringMatchDict(TypedDict):
-    exact: NotRequired[_builtins.str]
+    exact: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
     """
-    prefix: NotRequired[_builtins.str]
+    prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
     """
-    regex: NotRequired[_builtins.str]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2 syntax, see: https://github.com/google/re2/wiki/Syntax
     """
@@ -11892,13 +11892,13 @@ class AppsStringMatchDict(TypedDict):
 @pulumi.input_type
 class AppsStringMatch:
     def __init__(__self__, *,
-                 exact: Optional[_builtins.str] = None,
-                 prefix: Optional[_builtins.str] = None,
-                 regex: Optional[_builtins.str] = None):
+                 exact: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 regex: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str exact: Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
-        :param _builtins.str prefix: Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
-        :param _builtins.str regex: RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2 syntax, see: https://github.com/google/re2/wiki/Syntax
+        :param pulumi.Input[_builtins.str] exact: Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
+        :param pulumi.Input[_builtins.str] prefix: Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
+        :param pulumi.Input[_builtins.str] regex: RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2 syntax, see: https://github.com/google/re2/wiki/Syntax
         """
         if exact is not None:
             pulumi.set(__self__, "exact", exact)
@@ -11909,38 +11909,38 @@ class AppsStringMatch:
 
     @_builtins.property
     @pulumi.getter
-    def exact(self) -> Optional[_builtins.str]:
+    def exact(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will be serialized explicitly rather than being omitted from the payload.
         """
         return pulumi.get(self, "exact")
 
     @exact.setter
-    def exact(self, value: Optional[_builtins.str]):
+    def exact(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "exact", value)
 
     @_builtins.property
     @pulumi.getter
-    def prefix(self) -> Optional[_builtins.str]:
+    def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
         """
         return pulumi.get(self, "prefix")
 
     @prefix.setter
-    def prefix(self, value: Optional[_builtins.str]):
+    def prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prefix", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.str]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2 syntax, see: https://github.com/google/re2/wiki/Syntax
         """
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.str]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "regex", value)
 
 
@@ -12017,7 +12017,7 @@ class AppsValidateAppSpecCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12025,25 +12025,25 @@ class AppsValidateAppSpecCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsValidateAppSpecCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12051,7 +12051,7 @@ class AppsValidateAppSpecQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsValidateAppSpecCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsValidateAppSpecCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -12059,25 +12059,25 @@ class AppsValidateAppSpecQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsValidateAppSpecQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsValidateAppSpecCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsValidateAppSpecCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsValidateAppSpecCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsValidateAppSpecCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsValidateAppSpecCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsValidateAppSpecCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsValidateAppSpecCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsValidateAppSpecCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
@@ -12085,7 +12085,7 @@ class AppsValidateRollbackCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12093,25 +12093,25 @@ class AppsValidateRollbackCreateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsValidateRollbackCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12119,7 +12119,7 @@ class AppsValidateRollbackQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired['AppsValidateRollbackCreateQueryParamsDict']
+    create: NotRequired[pulumi.Input[Optional['AppsValidateRollbackCreateQueryParamsDict']]]
     """
     Query params for the create operation.
     """
@@ -12127,37 +12127,37 @@ class AppsValidateRollbackQueryParamsDict(TypedDict):
 @pulumi.input_type
 class AppsValidateRollbackQueryParams:
     def __init__(__self__, *,
-                 create: Optional['AppsValidateRollbackCreateQueryParams'] = None):
+                 create: pulumi.Input[Optional['AppsValidateRollbackCreateQueryParams']] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'AppsValidateRollbackCreateQueryParams' create: Query params for the create operation.
+        :param pulumi.Input['AppsValidateRollbackCreateQueryParams'] create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['AppsValidateRollbackCreateQueryParams']:
+    def create(self) -> pulumi.Input[Optional['AppsValidateRollbackCreateQueryParams']]:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: Optional['AppsValidateRollbackCreateQueryParams']):
+    def create(self, value: pulumi.Input[Optional['AppsValidateRollbackCreateQueryParams']]):
         pulumi.set(self, "create", value)
 
 
 class AppsVpcDict(TypedDict):
-    egress_ips: NotRequired[Sequence['AppsVpcEgressIpDict']]
-    id: NotRequired[_builtins.str]
+    egress_ips: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AppsVpcEgressIpDict']]]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class AppsVpc:
     def __init__(__self__, *,
-                 egress_ips: Optional[Sequence['AppsVpcEgressIp']] = None,
-                 id: Optional[_builtins.str] = None):
+                 egress_ips: pulumi.Input[Optional[Sequence[pulumi.Input['AppsVpcEgressIp']]]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         if egress_ips is not None:
             pulumi.set(__self__, "egress_ips", egress_ips)
         if id is not None:
@@ -12165,20 +12165,20 @@ class AppsVpc:
 
     @_builtins.property
     @pulumi.getter(name="egressIps")
-    def egress_ips(self) -> Optional[Sequence['AppsVpcEgressIp']]:
+    def egress_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AppsVpcEgressIp']]]]:
         return pulumi.get(self, "egress_ips")
 
     @egress_ips.setter
-    def egress_ips(self, value: Optional[Sequence['AppsVpcEgressIp']]):
+    def egress_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AppsVpcEgressIp']]]]):
         pulumi.set(self, "egress_ips", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
@@ -12216,22 +12216,22 @@ class AppsVpcArgs:
 
 
 class AppsVpcEgressIpDict(TypedDict):
-    ip: NotRequired[_builtins.str]
+    ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class AppsVpcEgressIp:
     def __init__(__self__, *,
-                 ip: Optional[_builtins.str] = None):
+                 ip: pulumi.Input[Optional[_builtins.str]] = None):
         if ip is not None:
             pulumi.set(__self__, "ip", ip)
 
     @_builtins.property
     @pulumi.getter
-    def ip(self) -> Optional[_builtins.str]:
+    def ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "ip")
 
     @ip.setter
-    def ip(self, value: Optional[_builtins.str]):
+    def ip(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ip", value)
 
 
@@ -12259,11 +12259,11 @@ class GetAppQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the app to retrieve.
     """
@@ -12271,13 +12271,13 @@ class GetAppQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 name: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str name: The name of the app to retrieve.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] name: The name of the app to retrieve.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -12286,26 +12286,26 @@ class GetAppQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the app to retrieve.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
@@ -12313,7 +12313,7 @@ class GetAppsDeploymentQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12321,25 +12321,25 @@ class GetAppsDeploymentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsDeploymentQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12347,7 +12347,7 @@ class GetAppsEventLogQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    type: 'GetAppsEventLogQueryParamsType'
+    type: pulumi.Input['GetAppsEventLogQueryParamsType']
     """
     The type of logs to retrieve
     - BUILD: Build-time logs
@@ -12356,15 +12356,15 @@ class GetAppsEventLogQueryParamsDict(TypedDict):
     - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
     - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    follow: NotRequired[_builtins.bool]
+    follow: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the logs should follow live updates.
     """
-    pod_connection_timeout: NotRequired[_builtins.str]
+    pod_connection_timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
     """
@@ -12372,22 +12372,22 @@ class GetAppsEventLogQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsEventLogQueryParams:
     def __init__(__self__, *,
-                 type: Optional['GetAppsEventLogQueryParamsType'] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 follow: Optional[_builtins.bool] = None,
-                 pod_connection_timeout: Optional[_builtins.str] = None):
+                 type: pulumi.Input[Optional['GetAppsEventLogQueryParamsType']] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 follow: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_connection_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param 'GetAppsEventLogQueryParamsType' type: The type of logs to retrieve
+        :param pulumi.Input['GetAppsEventLogQueryParamsType'] type: The type of logs to retrieve
                - BUILD: Build-time logs
                - DEPLOY: Deploy-time logs
                - RUN: Live run-time logs
                - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
                - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool follow: Whether the logs should follow live updates.
-        :param _builtins.str pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] follow: Whether the logs should follow live updates.
+        :param pulumi.Input[_builtins.str] pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         if type is None:
             type = 'UNSPECIFIED'
@@ -12401,7 +12401,7 @@ class GetAppsEventLogQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'GetAppsEventLogQueryParamsType':
+    def type(self) -> pulumi.Input['GetAppsEventLogQueryParamsType']:
         """
         The type of logs to retrieve
         - BUILD: Build-time logs
@@ -12413,43 +12413,43 @@ class GetAppsEventLogQueryParams:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'GetAppsEventLogQueryParamsType'):
+    def type(self, value: pulumi.Input['GetAppsEventLogQueryParamsType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def follow(self) -> Optional[_builtins.bool]:
+    def follow(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the logs should follow live updates.
         """
         return pulumi.get(self, "follow")
 
     @follow.setter
-    def follow(self, value: Optional[_builtins.bool]):
+    def follow(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "follow", value)
 
     @_builtins.property
     @pulumi.getter(name="podConnectionTimeout")
-    def pod_connection_timeout(self) -> Optional[_builtins.str]:
+    def pod_connection_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         return pulumi.get(self, "pod_connection_timeout")
 
     @pod_connection_timeout.setter
-    def pod_connection_timeout(self, value: Optional[_builtins.str]):
+    def pod_connection_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pod_connection_timeout", value)
 
 
@@ -12457,7 +12457,7 @@ class GetAppsEventQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12465,25 +12465,25 @@ class GetAppsEventQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsEventQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12491,11 +12491,11 @@ class GetAppsExecActiveDeploymentQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    instance_name: NotRequired[_builtins.str]
+    instance_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the actively running ephemeral compute instance
     """
@@ -12503,13 +12503,13 @@ class GetAppsExecActiveDeploymentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsExecActiveDeploymentQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 instance_name: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 instance_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str instance_name: The name of the actively running ephemeral compute instance
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the actively running ephemeral compute instance
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -12518,26 +12518,26 @@ class GetAppsExecActiveDeploymentQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
-    def instance_name(self) -> Optional[_builtins.str]:
+    def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the actively running ephemeral compute instance
         """
         return pulumi.get(self, "instance_name")
 
     @instance_name.setter
-    def instance_name(self, value: Optional[_builtins.str]):
+    def instance_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "instance_name", value)
 
 
@@ -12545,11 +12545,11 @@ class GetAppsExecQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    instance_name: NotRequired[_builtins.str]
+    instance_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the actively running ephemeral compute instance
     """
@@ -12557,13 +12557,13 @@ class GetAppsExecQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsExecQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 instance_name: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 instance_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str instance_name: The name of the actively running ephemeral compute instance
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the actively running ephemeral compute instance
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -12572,26 +12572,26 @@ class GetAppsExecQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
-    def instance_name(self) -> Optional[_builtins.str]:
+    def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the actively running ephemeral compute instance
         """
         return pulumi.get(self, "instance_name")
 
     @instance_name.setter
-    def instance_name(self, value: Optional[_builtins.str]):
+    def instance_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "instance_name", value)
 
 
@@ -12599,7 +12599,7 @@ class GetAppsHealthQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12607,25 +12607,25 @@ class GetAppsHealthQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsHealthQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12633,7 +12633,7 @@ class GetAppsInstanceQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12641,25 +12641,25 @@ class GetAppsInstanceQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsInstanceQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12667,7 +12667,7 @@ class GetAppsInstanceSizeQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -12675,25 +12675,25 @@ class GetAppsInstanceSizeQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsInstanceSizeQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -12701,27 +12701,27 @@ class GetAppsJobInvocationLogQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    type: 'GetAppsJobInvocationLogQueryParamsType'
+    type: pulumi.Input['GetAppsJobInvocationLogQueryParamsType']
     """
     The type of logs to retrieve
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    deployment_id: NotRequired[_builtins.str]
+    deployment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The deployment ID
     """
-    follow: NotRequired[_builtins.bool]
+    follow: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the logs should follow live updates.
     """
-    pod_connection_timeout: NotRequired[_builtins.str]
+    pod_connection_timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
     """
-    tail_lines: NotRequired[_builtins.str]
+    tail_lines: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The number of lines from the end of the logs to retrieve.
     """
@@ -12729,21 +12729,21 @@ class GetAppsJobInvocationLogQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsJobInvocationLogQueryParams:
     def __init__(__self__, *,
-                 type: 'GetAppsJobInvocationLogQueryParamsType',
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 deployment_id: Optional[_builtins.str] = None,
-                 follow: Optional[_builtins.bool] = None,
-                 pod_connection_timeout: Optional[_builtins.str] = None,
-                 tail_lines: Optional[_builtins.str] = None):
+                 type: pulumi.Input['GetAppsJobInvocationLogQueryParamsType'],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 follow: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_connection_timeout: pulumi.Input[Optional[_builtins.str]] = None,
+                 tail_lines: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param 'GetAppsJobInvocationLogQueryParamsType' type: The type of logs to retrieve
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str deployment_id: The deployment ID
-        :param _builtins.bool follow: Whether the logs should follow live updates.
-        :param _builtins.str pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
-        :param _builtins.str tail_lines: The number of lines from the end of the logs to retrieve.
+        :param pulumi.Input['GetAppsJobInvocationLogQueryParamsType'] type: The type of logs to retrieve
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] deployment_id: The deployment ID
+        :param pulumi.Input[_builtins.bool] follow: Whether the logs should follow live updates.
+        :param pulumi.Input[_builtins.str] pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+        :param pulumi.Input[_builtins.str] tail_lines: The number of lines from the end of the logs to retrieve.
         """
         pulumi.set(__self__, "type", type)
         if additional_params is not None:
@@ -12759,74 +12759,74 @@ class GetAppsJobInvocationLogQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'GetAppsJobInvocationLogQueryParamsType':
+    def type(self) -> pulumi.Input['GetAppsJobInvocationLogQueryParamsType']:
         """
         The type of logs to retrieve
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'GetAppsJobInvocationLogQueryParamsType'):
+    def type(self, value: pulumi.Input['GetAppsJobInvocationLogQueryParamsType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentId")
-    def deployment_id(self) -> Optional[_builtins.str]:
+    def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The deployment ID
         """
         return pulumi.get(self, "deployment_id")
 
     @deployment_id.setter
-    def deployment_id(self, value: Optional[_builtins.str]):
+    def deployment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "deployment_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def follow(self) -> Optional[_builtins.bool]:
+    def follow(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the logs should follow live updates.
         """
         return pulumi.get(self, "follow")
 
     @follow.setter
-    def follow(self, value: Optional[_builtins.bool]):
+    def follow(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "follow", value)
 
     @_builtins.property
     @pulumi.getter(name="podConnectionTimeout")
-    def pod_connection_timeout(self) -> Optional[_builtins.str]:
+    def pod_connection_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         return pulumi.get(self, "pod_connection_timeout")
 
     @pod_connection_timeout.setter
-    def pod_connection_timeout(self, value: Optional[_builtins.str]):
+    def pod_connection_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pod_connection_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="tailLines")
-    def tail_lines(self) -> Optional[_builtins.str]:
+    def tail_lines(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The number of lines from the end of the logs to retrieve.
         """
         return pulumi.get(self, "tail_lines")
 
     @tail_lines.setter
-    def tail_lines(self, value: Optional[_builtins.str]):
+    def tail_lines(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tail_lines", value)
 
 
@@ -12834,11 +12834,11 @@ class GetAppsJobInvocationQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    job_name: NotRequired[_builtins.str]
+    job_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The job name to list job invocations for.
     """
@@ -12846,13 +12846,13 @@ class GetAppsJobInvocationQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsJobInvocationQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 job_name: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 job_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str job_name: The job name to list job invocations for.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] job_name: The job name to list job invocations for.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -12861,26 +12861,26 @@ class GetAppsJobInvocationQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="jobName")
-    def job_name(self) -> Optional[_builtins.str]:
+    def job_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The job name to list job invocations for.
         """
         return pulumi.get(self, "job_name")
 
     @job_name.setter
-    def job_name(self, value: Optional[_builtins.str]):
+    def job_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "job_name", value)
 
 
@@ -12888,7 +12888,7 @@ class GetAppsLogQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    type: 'GetAppsLogQueryParamsType'
+    type: pulumi.Input['GetAppsLogQueryParamsType']
     """
     The type of logs to retrieve
     - BUILD: Build-time logs
@@ -12897,15 +12897,15 @@ class GetAppsLogQueryParamsDict(TypedDict):
     - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
     - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    follow: NotRequired[_builtins.bool]
+    follow: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the logs should follow live updates.
     """
-    pod_connection_timeout: NotRequired[_builtins.str]
+    pod_connection_timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
     """
@@ -12913,22 +12913,22 @@ class GetAppsLogQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsLogQueryParams:
     def __init__(__self__, *,
-                 type: Optional['GetAppsLogQueryParamsType'] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 follow: Optional[_builtins.bool] = None,
-                 pod_connection_timeout: Optional[_builtins.str] = None):
+                 type: pulumi.Input[Optional['GetAppsLogQueryParamsType']] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 follow: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_connection_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param 'GetAppsLogQueryParamsType' type: The type of logs to retrieve
+        :param pulumi.Input['GetAppsLogQueryParamsType'] type: The type of logs to retrieve
                - BUILD: Build-time logs
                - DEPLOY: Deploy-time logs
                - RUN: Live run-time logs
                - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
                - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool follow: Whether the logs should follow live updates.
-        :param _builtins.str pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] follow: Whether the logs should follow live updates.
+        :param pulumi.Input[_builtins.str] pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         if type is None:
             type = 'UNSPECIFIED'
@@ -12942,7 +12942,7 @@ class GetAppsLogQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'GetAppsLogQueryParamsType':
+    def type(self) -> pulumi.Input['GetAppsLogQueryParamsType']:
         """
         The type of logs to retrieve
         - BUILD: Build-time logs
@@ -12954,43 +12954,43 @@ class GetAppsLogQueryParams:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'GetAppsLogQueryParamsType'):
+    def type(self, value: pulumi.Input['GetAppsLogQueryParamsType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def follow(self) -> Optional[_builtins.bool]:
+    def follow(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the logs should follow live updates.
         """
         return pulumi.get(self, "follow")
 
     @follow.setter
-    def follow(self, value: Optional[_builtins.bool]):
+    def follow(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "follow", value)
 
     @_builtins.property
     @pulumi.getter(name="podConnectionTimeout")
-    def pod_connection_timeout(self) -> Optional[_builtins.str]:
+    def pod_connection_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         return pulumi.get(self, "pod_connection_timeout")
 
     @pod_connection_timeout.setter
-    def pod_connection_timeout(self, value: Optional[_builtins.str]):
+    def pod_connection_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pod_connection_timeout", value)
 
 
@@ -12998,7 +12998,7 @@ class GetAppsLogsActiveDeploymentAggregateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    type: 'GetAppsLogsActiveDeploymentAggregateQueryParamsType'
+    type: pulumi.Input['GetAppsLogsActiveDeploymentAggregateQueryParamsType']
     """
     The type of logs to retrieve
     - BUILD: Build-time logs
@@ -13007,15 +13007,15 @@ class GetAppsLogsActiveDeploymentAggregateQueryParamsDict(TypedDict):
     - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
     - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    follow: NotRequired[_builtins.bool]
+    follow: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the logs should follow live updates.
     """
-    pod_connection_timeout: NotRequired[_builtins.str]
+    pod_connection_timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
     """
@@ -13023,22 +13023,22 @@ class GetAppsLogsActiveDeploymentAggregateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsLogsActiveDeploymentAggregateQueryParams:
     def __init__(__self__, *,
-                 type: Optional['GetAppsLogsActiveDeploymentAggregateQueryParamsType'] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 follow: Optional[_builtins.bool] = None,
-                 pod_connection_timeout: Optional[_builtins.str] = None):
+                 type: pulumi.Input[Optional['GetAppsLogsActiveDeploymentAggregateQueryParamsType']] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 follow: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_connection_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param 'GetAppsLogsActiveDeploymentAggregateQueryParamsType' type: The type of logs to retrieve
+        :param pulumi.Input['GetAppsLogsActiveDeploymentAggregateQueryParamsType'] type: The type of logs to retrieve
                - BUILD: Build-time logs
                - DEPLOY: Deploy-time logs
                - RUN: Live run-time logs
                - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
                - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool follow: Whether the logs should follow live updates.
-        :param _builtins.str pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] follow: Whether the logs should follow live updates.
+        :param pulumi.Input[_builtins.str] pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         if type is None:
             type = 'UNSPECIFIED'
@@ -13052,7 +13052,7 @@ class GetAppsLogsActiveDeploymentAggregateQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'GetAppsLogsActiveDeploymentAggregateQueryParamsType':
+    def type(self) -> pulumi.Input['GetAppsLogsActiveDeploymentAggregateQueryParamsType']:
         """
         The type of logs to retrieve
         - BUILD: Build-time logs
@@ -13064,43 +13064,43 @@ class GetAppsLogsActiveDeploymentAggregateQueryParams:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'GetAppsLogsActiveDeploymentAggregateQueryParamsType'):
+    def type(self, value: pulumi.Input['GetAppsLogsActiveDeploymentAggregateQueryParamsType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def follow(self) -> Optional[_builtins.bool]:
+    def follow(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the logs should follow live updates.
         """
         return pulumi.get(self, "follow")
 
     @follow.setter
-    def follow(self, value: Optional[_builtins.bool]):
+    def follow(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "follow", value)
 
     @_builtins.property
     @pulumi.getter(name="podConnectionTimeout")
-    def pod_connection_timeout(self) -> Optional[_builtins.str]:
+    def pod_connection_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         return pulumi.get(self, "pod_connection_timeout")
 
     @pod_connection_timeout.setter
-    def pod_connection_timeout(self, value: Optional[_builtins.str]):
+    def pod_connection_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pod_connection_timeout", value)
 
 
@@ -13108,7 +13108,7 @@ class GetAppsLogsActiveDeploymentQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    type: 'GetAppsLogsActiveDeploymentQueryParamsType'
+    type: pulumi.Input['GetAppsLogsActiveDeploymentQueryParamsType']
     """
     The type of logs to retrieve
     - BUILD: Build-time logs
@@ -13117,15 +13117,15 @@ class GetAppsLogsActiveDeploymentQueryParamsDict(TypedDict):
     - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
     - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    follow: NotRequired[_builtins.bool]
+    follow: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the logs should follow live updates.
     """
-    pod_connection_timeout: NotRequired[_builtins.str]
+    pod_connection_timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
     """
@@ -13133,22 +13133,22 @@ class GetAppsLogsActiveDeploymentQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsLogsActiveDeploymentQueryParams:
     def __init__(__self__, *,
-                 type: Optional['GetAppsLogsActiveDeploymentQueryParamsType'] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 follow: Optional[_builtins.bool] = None,
-                 pod_connection_timeout: Optional[_builtins.str] = None):
+                 type: pulumi.Input[Optional['GetAppsLogsActiveDeploymentQueryParamsType']] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 follow: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_connection_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param 'GetAppsLogsActiveDeploymentQueryParamsType' type: The type of logs to retrieve
+        :param pulumi.Input['GetAppsLogsActiveDeploymentQueryParamsType'] type: The type of logs to retrieve
                - BUILD: Build-time logs
                - DEPLOY: Deploy-time logs
                - RUN: Live run-time logs
                - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
                - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool follow: Whether the logs should follow live updates.
-        :param _builtins.str pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] follow: Whether the logs should follow live updates.
+        :param pulumi.Input[_builtins.str] pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         if type is None:
             type = 'UNSPECIFIED'
@@ -13162,7 +13162,7 @@ class GetAppsLogsActiveDeploymentQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'GetAppsLogsActiveDeploymentQueryParamsType':
+    def type(self) -> pulumi.Input['GetAppsLogsActiveDeploymentQueryParamsType']:
         """
         The type of logs to retrieve
         - BUILD: Build-time logs
@@ -13174,43 +13174,43 @@ class GetAppsLogsActiveDeploymentQueryParams:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'GetAppsLogsActiveDeploymentQueryParamsType'):
+    def type(self, value: pulumi.Input['GetAppsLogsActiveDeploymentQueryParamsType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def follow(self) -> Optional[_builtins.bool]:
+    def follow(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the logs should follow live updates.
         """
         return pulumi.get(self, "follow")
 
     @follow.setter
-    def follow(self, value: Optional[_builtins.bool]):
+    def follow(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "follow", value)
 
     @_builtins.property
     @pulumi.getter(name="podConnectionTimeout")
-    def pod_connection_timeout(self) -> Optional[_builtins.str]:
+    def pod_connection_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         return pulumi.get(self, "pod_connection_timeout")
 
     @pod_connection_timeout.setter
-    def pod_connection_timeout(self, value: Optional[_builtins.str]):
+    def pod_connection_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pod_connection_timeout", value)
 
 
@@ -13218,7 +13218,7 @@ class GetAppsLogsAggregateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    type: 'GetAppsLogsAggregateQueryParamsType'
+    type: pulumi.Input['GetAppsLogsAggregateQueryParamsType']
     """
     The type of logs to retrieve
     - BUILD: Build-time logs
@@ -13227,15 +13227,15 @@ class GetAppsLogsAggregateQueryParamsDict(TypedDict):
     - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
     - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    follow: NotRequired[_builtins.bool]
+    follow: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the logs should follow live updates.
     """
-    pod_connection_timeout: NotRequired[_builtins.str]
+    pod_connection_timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
     """
@@ -13243,22 +13243,22 @@ class GetAppsLogsAggregateQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsLogsAggregateQueryParams:
     def __init__(__self__, *,
-                 type: Optional['GetAppsLogsAggregateQueryParamsType'] = None,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 follow: Optional[_builtins.bool] = None,
-                 pod_connection_timeout: Optional[_builtins.str] = None):
+                 type: pulumi.Input[Optional['GetAppsLogsAggregateQueryParamsType']] = None,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 follow: pulumi.Input[Optional[_builtins.bool]] = None,
+                 pod_connection_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param 'GetAppsLogsAggregateQueryParamsType' type: The type of logs to retrieve
+        :param pulumi.Input['GetAppsLogsAggregateQueryParamsType'] type: The type of logs to retrieve
                - BUILD: Build-time logs
                - DEPLOY: Deploy-time logs
                - RUN: Live run-time logs
                - RUN_RESTARTED: Logs of crashed/restarted instances during runtime
                - AUTOSCALE_EVENT: Logs of an autoscaling event (requires event_id)
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool follow: Whether the logs should follow live updates.
-        :param _builtins.str pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] follow: Whether the logs should follow live updates.
+        :param pulumi.Input[_builtins.str] pod_connection_timeout: An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         if type is None:
             type = 'UNSPECIFIED'
@@ -13272,7 +13272,7 @@ class GetAppsLogsAggregateQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> 'GetAppsLogsAggregateQueryParamsType':
+    def type(self) -> pulumi.Input['GetAppsLogsAggregateQueryParamsType']:
         """
         The type of logs to retrieve
         - BUILD: Build-time logs
@@ -13284,43 +13284,43 @@ class GetAppsLogsAggregateQueryParams:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: 'GetAppsLogsAggregateQueryParamsType'):
+    def type(self, value: pulumi.Input['GetAppsLogsAggregateQueryParamsType']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def follow(self) -> Optional[_builtins.bool]:
+    def follow(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the logs should follow live updates.
         """
         return pulumi.get(self, "follow")
 
     @follow.setter
-    def follow(self, value: Optional[_builtins.bool]):
+    def follow(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "follow", value)
 
     @_builtins.property
     @pulumi.getter(name="podConnectionTimeout")
-    def pod_connection_timeout(self) -> Optional[_builtins.str]:
+    def pod_connection_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`.
         """
         return pulumi.get(self, "pod_connection_timeout")
 
     @pod_connection_timeout.setter
-    def pod_connection_timeout(self, value: Optional[_builtins.str]):
+    def pod_connection_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pod_connection_timeout", value)
 
 
@@ -13328,11 +13328,11 @@ class GetAppsMetricsBandwidthDailyQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    date: NotRequired[_builtins.str]
+    date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday.
     """
@@ -13340,13 +13340,13 @@ class GetAppsMetricsBandwidthDailyQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetAppsMetricsBandwidthDailyQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 date: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 date: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str date: Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] date: Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -13355,26 +13355,26 @@ class GetAppsMetricsBandwidthDailyQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def date(self) -> Optional[_builtins.str]:
+    def date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday.
         """
         return pulumi.get(self, "date")
 
     @date.setter
-    def date(self, value: Optional[_builtins.str]):
+    def date(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "date", value)
 
 
@@ -13382,7 +13382,7 @@ class ListAppsAlertsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -13390,25 +13390,25 @@ class ListAppsAlertsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsAlertsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -13416,11 +13416,11 @@ class ListAppsDeploymentsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    deployment_types: NotRequired[Sequence['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]
+    deployment_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]]]]
     """
     Optional. Filter deployments by deployment_type
       - MANUAL: manual deployment
@@ -13431,11 +13431,11 @@ class ListAppsDeploymentsQueryParamsDict(TypedDict):
       - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
       - AUTOSCALED: deployment that has been autoscaled
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -13443,15 +13443,15 @@ class ListAppsDeploymentsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsDeploymentsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 deployment_types: Optional[Sequence['ListAppsDeploymentsQueryParamsDeploymentTypesItem']] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 deployment_types: pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence['ListAppsDeploymentsQueryParamsDeploymentTypesItem'] deployment_types: Optional. Filter deployments by deployment_type
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]] deployment_types: Optional. Filter deployments by deployment_type
                  - MANUAL: manual deployment
                  - DEPLOY_ON_PUSH: deployment triggered by a push to the app's repository
                  - MAINTENANCE: deployment for maintenance purposes
@@ -13459,8 +13459,8 @@ class ListAppsDeploymentsQueryParams:
                  - AUTO_ROLLBACK: automatic revert to a previous deployment
                  - UPDATE_DATABASE_TRUSTED_SOURCES: update database trusted sources
                  - AUTOSCALED: deployment that has been autoscaled
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -13477,19 +13477,19 @@ class ListAppsDeploymentsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentTypes")
-    def deployment_types(self) -> Optional[Sequence['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]:
+    def deployment_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]]]:
         """
         Optional. Filter deployments by deployment_type
           - MANUAL: manual deployment
@@ -13503,31 +13503,31 @@ class ListAppsDeploymentsQueryParams:
         return pulumi.get(self, "deployment_types")
 
     @deployment_types.setter
-    def deployment_types(self, value: Optional[Sequence['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]):
+    def deployment_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsDeploymentsQueryParamsDeploymentTypesItem']]]]):
         pulumi.set(self, "deployment_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -13535,19 +13535,19 @@ class ListAppsEventsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    event_types: NotRequired[Sequence['ListAppsEventsQueryParamsEventTypesItem']]
+    event_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsEventsQueryParamsEventTypesItem']]]]]
     """
     Filter events by event type.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -13555,17 +13555,17 @@ class ListAppsEventsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsEventsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 event_types: Optional[Sequence['ListAppsEventsQueryParamsEventTypesItem']] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 event_types: pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsEventsQueryParamsEventTypesItem']]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence['ListAppsEventsQueryParamsEventTypesItem'] event_types: Filter events by event type.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input['ListAppsEventsQueryParamsEventTypesItem']]] event_types: Filter events by event type.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -13582,50 +13582,50 @@ class ListAppsEventsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="eventTypes")
-    def event_types(self) -> Optional[Sequence['ListAppsEventsQueryParamsEventTypesItem']]:
+    def event_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsEventsQueryParamsEventTypesItem']]]]:
         """
         Filter events by event type.
         """
         return pulumi.get(self, "event_types")
 
     @event_types.setter
-    def event_types(self, value: Optional[Sequence['ListAppsEventsQueryParamsEventTypesItem']]):
+    def event_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListAppsEventsQueryParamsEventTypesItem']]]]):
         pulumi.set(self, "event_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -13633,7 +13633,7 @@ class ListAppsInstanceSizesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -13641,25 +13641,25 @@ class ListAppsInstanceSizesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsInstanceSizesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -13667,23 +13667,23 @@ class ListAppsJobInvocationsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    deployment_id: NotRequired[_builtins.str]
+    deployment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The deployment ID
     """
-    job_names: NotRequired[Sequence[_builtins.str]]
+    job_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The job names to list job invocations for.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
@@ -13691,19 +13691,19 @@ class ListAppsJobInvocationsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsJobInvocationsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 deployment_id: Optional[_builtins.str] = None,
-                 job_names: Optional[Sequence[_builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 job_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str deployment_id: The deployment ID
-        :param Sequence[_builtins.str] job_names: The job names to list job invocations for.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] deployment_id: The deployment ID
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] job_names: The job names to list job invocations for.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -13722,62 +13722,62 @@ class ListAppsJobInvocationsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="deploymentId")
-    def deployment_id(self) -> Optional[_builtins.str]:
+    def deployment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The deployment ID
         """
         return pulumi.get(self, "deployment_id")
 
     @deployment_id.setter
-    def deployment_id(self, value: Optional[_builtins.str]):
+    def deployment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "deployment_id", value)
 
     @_builtins.property
     @pulumi.getter(name="jobNames")
-    def job_names(self) -> Optional[Sequence[_builtins.str]]:
+    def job_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The job names to list job invocations for.
         """
         return pulumi.get(self, "job_names")
 
     @job_names.setter
-    def job_names(self, value: Optional[Sequence[_builtins.str]]):
+    def job_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "job_names", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
 
@@ -13785,19 +13785,19 @@ class ListAppsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    page: NotRequired[_builtins.int]
+    page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Which 'page' of paginated results to return.
     """
-    per_page: NotRequired[_builtins.int]
+    per_page: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of items returned per page
     """
-    with_projects: NotRequired[_builtins.bool]
+    with_projects: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the project_id of listed apps should be fetched and included.
     """
@@ -13805,17 +13805,17 @@ class ListAppsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 page: Optional[_builtins.int] = None,
-                 per_page: Optional[_builtins.int] = None,
-                 with_projects: Optional[_builtins.bool] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 page: pulumi.Input[Optional[_builtins.int]] = None,
+                 per_page: pulumi.Input[Optional[_builtins.int]] = None,
+                 with_projects: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int page: Which 'page' of paginated results to return.
-        :param _builtins.int per_page: Number of items returned per page
-        :param _builtins.bool with_projects: Whether the project_id of listed apps should be fetched and included.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] page: Which 'page' of paginated results to return.
+        :param pulumi.Input[_builtins.int] per_page: Number of items returned per page
+        :param pulumi.Input[_builtins.bool] with_projects: Whether the project_id of listed apps should be fetched and included.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -13832,50 +13832,50 @@ class ListAppsQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def page(self) -> Optional[_builtins.int]:
+    def page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Which 'page' of paginated results to return.
         """
         return pulumi.get(self, "page")
 
     @page.setter
-    def page(self, value: Optional[_builtins.int]):
+    def page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page", value)
 
     @_builtins.property
     @pulumi.getter(name="perPage")
-    def per_page(self) -> Optional[_builtins.int]:
+    def per_page(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of items returned per page
         """
         return pulumi.get(self, "per_page")
 
     @per_page.setter
-    def per_page(self, value: Optional[_builtins.int]):
+    def per_page(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "per_page", value)
 
     @_builtins.property
     @pulumi.getter(name="withProjects")
-    def with_projects(self) -> Optional[_builtins.bool]:
+    def with_projects(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the project_id of listed apps should be fetched and included.
         """
         return pulumi.get(self, "with_projects")
 
     @with_projects.setter
-    def with_projects(self, value: Optional[_builtins.bool]):
+    def with_projects(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "with_projects", value)
 
 
@@ -13883,7 +13883,7 @@ class ListAppsRegionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -13891,25 +13891,25 @@ class ListAppsRegionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListAppsRegionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 

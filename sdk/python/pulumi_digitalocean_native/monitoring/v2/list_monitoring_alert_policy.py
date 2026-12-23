@@ -80,7 +80,7 @@ def list_monitoring_alert_policy(query_params: Optional[Union['ListMonitoringAle
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         policies=pulumi.get(__ret__, 'policies'))
-def list_monitoring_alert_policy_output(query_params: pulumi.Input[Optional[Optional[Union['ListMonitoringAlertPolicyQueryParams', 'ListMonitoringAlertPolicyQueryParamsDict']]]] = None,
+def list_monitoring_alert_policy_output(query_params: pulumi.Input[Optional[Union['ListMonitoringAlertPolicyQueryParams', 'ListMonitoringAlertPolicyQueryParamsDict']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMonitoringAlertPolicyResult]:
     """
     Use this data source to access information about an existing resource.

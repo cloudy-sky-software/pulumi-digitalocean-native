@@ -64,7 +64,7 @@ def get_genai_oauth2_url(query_params: Optional[Union['GetGenaiOauth2UrlQueryPar
 
     return AwaitableGetGenaiOauth2UrlResult(
         url=pulumi.get(__ret__, 'url'))
-def get_genai_oauth2_url_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiOauth2UrlQueryParams', 'GetGenaiOauth2UrlQueryParamsDict']]]] = None,
+def get_genai_oauth2_url_output(query_params: pulumi.Input[Optional[Union['GetGenaiOauth2UrlQueryParams', 'GetGenaiOauth2UrlQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiOauth2UrlResult]:
     """
     Use this data source to access information about an existing resource.

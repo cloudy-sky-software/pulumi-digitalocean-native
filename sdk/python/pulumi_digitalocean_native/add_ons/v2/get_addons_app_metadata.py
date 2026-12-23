@@ -64,7 +64,7 @@ def get_addons_app_metadata(app_slug: Optional[_builtins.str] = None,
     return AwaitableGetAddonsAppMetadataResult(
         metadata=pulumi.get(__ret__, 'metadata'))
 def get_addons_app_metadata_output(app_slug: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetAddonsAppMetadataQueryParams', 'GetAddonsAppMetadataQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetAddonsAppMetadataQueryParams', 'GetAddonsAppMetadataQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAddonsAppMetadataResult]:
     """
     Use this data source to access information about an existing resource.

@@ -92,7 +92,7 @@ def list_genai_indexing_jobs(query_params: Optional[Union['ListGenaiIndexingJobs
         jobs=pulumi.get(__ret__, 'jobs'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_genai_indexing_jobs_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiIndexingJobsQueryParams', 'ListGenaiIndexingJobsQueryParamsDict']]]] = None,
+def list_genai_indexing_jobs_output(query_params: pulumi.Input[Optional[Union['ListGenaiIndexingJobsQueryParams', 'ListGenaiIndexingJobsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiIndexingJobsResult]:
     """
     Use this data source to access information about an existing resource.

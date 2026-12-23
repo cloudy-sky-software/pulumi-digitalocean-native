@@ -144,7 +144,7 @@ def execute_apps_cancel_job_invocation(app_id: Optional[_builtins.str] = None,
         trigger=pulumi.get(__ret__, 'trigger'))
 def execute_apps_cancel_job_invocation_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               job_invocation_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              query_params: pulumi.Input[Optional[Optional[Union['AppsCancelJobInvocationQueryParams', 'AppsCancelJobInvocationQueryParamsDict', 'outputs.AppsCancelJobInvocationQueryParams']]]] = None,
+                                              query_params: pulumi.Input[Optional[Union['AppsCancelJobInvocationQueryParams', 'AppsCancelJobInvocationQueryParamsDict', 'outputs.AppsCancelJobInvocationQueryParams']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsCancelJobInvocationResult]:
     """
     Use this data source to access information about an existing resource.

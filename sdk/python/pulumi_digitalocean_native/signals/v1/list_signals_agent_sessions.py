@@ -73,7 +73,7 @@ def list_signals_agent_sessions(environment_id: Optional[_builtins.str] = None,
         edges=pulumi.get(__ret__, 'edges'),
         page_info=pulumi.get(__ret__, 'page_info'))
 def list_signals_agent_sessions_output(environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['ListSignalsAgentSessionsQueryParams', 'ListSignalsAgentSessionsQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['ListSignalsAgentSessionsQueryParams', 'ListSignalsAgentSessionsQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSignalsAgentSessionsResult]:
     """
     Use this data source to access information about an existing resource.

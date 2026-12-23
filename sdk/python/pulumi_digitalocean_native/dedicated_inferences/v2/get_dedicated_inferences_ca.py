@@ -65,7 +65,7 @@ def get_dedicated_inferences_ca(dedicated_inference_id: Optional[_builtins.str] 
     return AwaitableGetDedicatedInferencesCaResult(
         cert=pulumi.get(__ret__, 'cert'))
 def get_dedicated_inferences_ca_output(dedicated_inference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['GetDedicatedInferencesCaQueryParams', 'GetDedicatedInferencesCaQueryParamsDict']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['GetDedicatedInferencesCaQueryParams', 'GetDedicatedInferencesCaQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedInferencesCaResult]:
     """
     Use this data source to access information about an existing resource.

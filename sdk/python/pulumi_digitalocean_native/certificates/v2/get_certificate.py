@@ -64,7 +64,7 @@ def get_certificate(certificate_id: Optional[_builtins.str] = None,
     return AwaitableGetCertificateResult(
         certificate=pulumi.get(__ret__, 'certificate'))
 def get_certificate_output(certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           query_params: pulumi.Input[Optional[Optional[Union['GetCertificateQueryParams', 'GetCertificateQueryParamsDict']]]] = None,
+                           query_params: pulumi.Input[Optional[Union['GetCertificateQueryParams', 'GetCertificateQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCertificateResult]:
     """
     Use this data source to access information about an existing resource.

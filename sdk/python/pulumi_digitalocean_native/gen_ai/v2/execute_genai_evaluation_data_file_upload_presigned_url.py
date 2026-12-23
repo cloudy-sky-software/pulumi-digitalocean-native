@@ -104,8 +104,8 @@ def execute_genai_evaluation_data_file_upload_presigned_url(files: Optional[Sequ
         query_params=pulumi.get(__ret__, 'query_params'),
         request_id=pulumi.get(__ret__, 'request_id'),
         uploads=pulumi.get(__ret__, 'uploads'))
-def execute_genai_evaluation_data_file_upload_presigned_url_output(files: pulumi.Input[Optional[Optional[Sequence[Union['ApiPresignedUrlFile', 'ApiPresignedUrlFileDict', 'outputs.ApiPresignedUrlFile']]]]] = None,
-                                                                   query_params: pulumi.Input[Optional[Optional[Union['GenaiEvaluationDataFileUploadPresignedUrlQueryParams', 'GenaiEvaluationDataFileUploadPresignedUrlQueryParamsDict', 'outputs.GenaiEvaluationDataFileUploadPresignedUrlQueryParams']]]] = None,
+def execute_genai_evaluation_data_file_upload_presigned_url_output(files: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApiPresignedUrlFile', 'ApiPresignedUrlFileDict', 'outputs.ApiPresignedUrlFile']]]]] = None,
+                                                                   query_params: pulumi.Input[Optional[Union['GenaiEvaluationDataFileUploadPresignedUrlQueryParams', 'GenaiEvaluationDataFileUploadPresignedUrlQueryParamsDict', 'outputs.GenaiEvaluationDataFileUploadPresignedUrlQueryParams']]] = None,
                                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiEvaluationDataFileUploadPresignedUrlResult]:
     """
     Request for pre-signed URL's to upload files for KB Data Sources

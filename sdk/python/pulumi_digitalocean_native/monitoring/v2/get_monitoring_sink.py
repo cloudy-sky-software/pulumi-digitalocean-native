@@ -63,7 +63,7 @@ def get_monitoring_sink(query_params: Optional[Union['GetMonitoringSinkQueryPara
 
     return AwaitableGetMonitoringSinkResult(
         sink=pulumi.get(__ret__, 'sink'))
-def get_monitoring_sink_output(query_params: pulumi.Input[Optional[Optional[Union['GetMonitoringSinkQueryParams', 'GetMonitoringSinkQueryParamsDict']]]] = None,
+def get_monitoring_sink_output(query_params: pulumi.Input[Optional[Union['GetMonitoringSinkQueryParams', 'GetMonitoringSinkQueryParamsDict']]] = None,
                                sink_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitoringSinkResult]:
     """

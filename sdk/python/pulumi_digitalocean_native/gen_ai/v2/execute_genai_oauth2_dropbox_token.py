@@ -120,9 +120,9 @@ def execute_genai_oauth2_dropbox_token(code: Optional[_builtins.str] = None,
         redirect_url=pulumi.get(__ret__, 'redirect_url'),
         refresh_token=pulumi.get(__ret__, 'refresh_token'),
         token=pulumi.get(__ret__, 'token'))
-def execute_genai_oauth2_dropbox_token_output(code: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              query_params: pulumi.Input[Optional[Optional[Union['GenaiOauth2DropboxTokenQueryParams', 'GenaiOauth2DropboxTokenQueryParamsDict', 'outputs.GenaiOauth2DropboxTokenQueryParams']]]] = None,
-                                              redirect_url: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def execute_genai_oauth2_dropbox_token_output(code: pulumi.Input[Optional[_builtins.str]] = None,
+                                              query_params: pulumi.Input[Optional[Union['GenaiOauth2DropboxTokenQueryParams', 'GenaiOauth2DropboxTokenQueryParamsDict', 'outputs.GenaiOauth2DropboxTokenQueryParams']]] = None,
+                                              redirect_url: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGenaiOauth2DropboxTokenResult]:
     """
     The oauth2 code from google

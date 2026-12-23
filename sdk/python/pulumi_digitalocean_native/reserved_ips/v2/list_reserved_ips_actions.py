@@ -83,7 +83,7 @@ def list_reserved_ips_actions(query_params: Optional[Union['ListReservedIPsActio
         actions=pulumi.get(__ret__, 'actions'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_reserved_ips_actions_output(query_params: pulumi.Input[Optional[Optional[Union['ListReservedIPsActionsQueryParams', 'ListReservedIPsActionsQueryParamsDict']]]] = None,
+def list_reserved_ips_actions_output(query_params: pulumi.Input[Optional[Union['ListReservedIPsActionsQueryParams', 'ListReservedIPsActionsQueryParamsDict']]] = None,
                                      reserved_ip: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListReservedIPsActionsResult]:
     """

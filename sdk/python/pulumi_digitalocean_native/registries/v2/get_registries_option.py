@@ -60,7 +60,7 @@ def get_registries_option(query_params: Optional[Union['GetRegistriesOptionQuery
 
     return AwaitableGetRegistriesOptionResult(
         options=pulumi.get(__ret__, 'options'))
-def get_registries_option_output(query_params: pulumi.Input[Optional[Optional[Union['GetRegistriesOptionQueryParams', 'GetRegistriesOptionQueryParamsDict']]]] = None,
+def get_registries_option_output(query_params: pulumi.Input[Optional[Union['GetRegistriesOptionQueryParams', 'GetRegistriesOptionQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistriesOptionResult]:
     """
     Use this data source to access information about an existing resource.

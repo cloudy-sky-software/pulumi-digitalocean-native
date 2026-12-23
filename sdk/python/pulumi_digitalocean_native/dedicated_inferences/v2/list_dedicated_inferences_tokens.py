@@ -83,7 +83,7 @@ def list_dedicated_inferences_tokens(dedicated_inference_id: Optional[_builtins.
         meta=pulumi.get(__ret__, 'meta'),
         tokens=pulumi.get(__ret__, 'tokens'))
 def list_dedicated_inferences_tokens_output(dedicated_inference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['ListDedicatedInferencesTokensQueryParams', 'ListDedicatedInferencesTokensQueryParamsDict']]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['ListDedicatedInferencesTokensQueryParams', 'ListDedicatedInferencesTokensQueryParamsDict']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDedicatedInferencesTokensResult]:
     """
     Use this data source to access information about an existing resource.

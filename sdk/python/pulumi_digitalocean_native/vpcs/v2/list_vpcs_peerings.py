@@ -83,7 +83,7 @@ def list_vpcs_peerings(query_params: Optional[Union['ListVpcsPeeringsQueryParams
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         peerings=pulumi.get(__ret__, 'peerings'))
-def list_vpcs_peerings_output(query_params: pulumi.Input[Optional[Optional[Union['ListVpcsPeeringsQueryParams', 'ListVpcsPeeringsQueryParamsDict']]]] = None,
+def list_vpcs_peerings_output(query_params: pulumi.Input[Optional[Union['ListVpcsPeeringsQueryParams', 'ListVpcsPeeringsQueryParamsDict']]] = None,
                               vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVpcsPeeringsResult]:
     """

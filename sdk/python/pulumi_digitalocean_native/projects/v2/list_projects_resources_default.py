@@ -83,7 +83,7 @@ def list_projects_resources_default(query_params: Optional[Union['ListProjectsRe
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         resources=pulumi.get(__ret__, 'resources'))
-def list_projects_resources_default_output(query_params: pulumi.Input[Optional[Optional[Union['ListProjectsResourcesDefaultQueryParams', 'ListProjectsResourcesDefaultQueryParamsDict']]]] = None,
+def list_projects_resources_default_output(query_params: pulumi.Input[Optional[Union['ListProjectsResourcesDefaultQueryParams', 'ListProjectsResourcesDefaultQueryParamsDict']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListProjectsResourcesDefaultResult]:
     """
     Use this data source to access information about an existing resource.

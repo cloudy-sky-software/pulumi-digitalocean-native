@@ -157,7 +157,7 @@ def execute_gateway_code_run(code: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         status=pulumi.get(__ret__, 'status'))
 def execute_gateway_code_run_output(code: pulumi.Input[Optional[_builtins.str]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['GatewayCodeRunQueryParams', 'GatewayCodeRunQueryParamsDict', 'outputs.GatewayCodeRunQueryParams']]]] = None,
+                                    query_params: pulumi.Input[Optional[Union['GatewayCodeRunQueryParams', 'GatewayCodeRunQueryParamsDict', 'outputs.GatewayCodeRunQueryParams']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteGatewayCodeRunResult]:
     """
     Use this data source to access information about an existing resource.

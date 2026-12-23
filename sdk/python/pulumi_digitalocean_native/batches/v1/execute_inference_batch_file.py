@@ -118,7 +118,7 @@ def execute_inference_batch_file(file_name: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         upload_url=pulumi.get(__ret__, 'upload_url'))
 def execute_inference_batch_file_output(file_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['InferenceBatchFileQueryParams', 'InferenceBatchFileQueryParamsDict', 'outputs.InferenceBatchFileQueryParams']]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['InferenceBatchFileQueryParams', 'InferenceBatchFileQueryParamsDict', 'outputs.InferenceBatchFileQueryParams']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteInferenceBatchFileResult]:
     """
     Request body for creating a batch input file intent.

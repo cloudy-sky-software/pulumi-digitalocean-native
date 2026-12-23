@@ -63,7 +63,7 @@ def list_sandboxes_execs(query_params: Optional[Union['ListSandboxesExecsQueryPa
 
     return AwaitableListSandboxesExecsResult(
         execs=pulumi.get(__ret__, 'execs'))
-def list_sandboxes_execs_output(query_params: pulumi.Input[Optional[Optional[Union['ListSandboxesExecsQueryParams', 'ListSandboxesExecsQueryParamsDict']]]] = None,
+def list_sandboxes_execs_output(query_params: pulumi.Input[Optional[Union['ListSandboxesExecsQueryParams', 'ListSandboxesExecsQueryParamsDict']]] = None,
                                 sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSandboxesExecsResult]:
     """

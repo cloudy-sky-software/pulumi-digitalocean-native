@@ -69,7 +69,7 @@ def get_endpoint_version(query_params: Optional[Union['GetEndpointVersionQueryPa
 
     return AwaitableGetEndpointVersionResult(
         version=pulumi.get(__ret__, 'version'))
-def get_endpoint_version_output(query_params: pulumi.Input[Optional[Optional[Union['GetEndpointVersionQueryParams', 'GetEndpointVersionQueryParamsDict']]]] = None,
+def get_endpoint_version_output(query_params: pulumi.Input[Optional[Union['GetEndpointVersionQueryParams', 'GetEndpointVersionQueryParamsDict']]] = None,
                                 version_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEndpointVersionResult]:
     """

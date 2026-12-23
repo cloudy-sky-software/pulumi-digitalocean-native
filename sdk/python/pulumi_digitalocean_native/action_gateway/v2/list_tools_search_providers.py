@@ -79,7 +79,7 @@ def list_tools_search_providers(query_params: Optional[Union['ListToolsSearchPro
     return AwaitableListToolsSearchProvidersResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         providers=pulumi.get(__ret__, 'providers'))
-def list_tools_search_providers_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolsSearchProvidersQueryParams', 'ListToolsSearchProvidersQueryParamsDict']]]] = None,
+def list_tools_search_providers_output(query_params: pulumi.Input[Optional[Union['ListToolsSearchProvidersQueryParams', 'ListToolsSearchProvidersQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolsSearchProvidersResult]:
     """
     Use this data source to access information about an existing resource.

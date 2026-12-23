@@ -73,7 +73,7 @@ def list_harness_image_messages(query_params: Optional[Union['ListHarnessImageMe
     return AwaitableListHarnessImageMessagesResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         resources=pulumi.get(__ret__, 'resources'))
-def list_harness_image_messages_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessImageMessagesQueryParams', 'ListHarnessImageMessagesQueryParamsDict']]]] = None,
+def list_harness_image_messages_output(query_params: pulumi.Input[Optional[Union['ListHarnessImageMessagesQueryParams', 'ListHarnessImageMessagesQueryParamsDict']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessImageMessagesResult]:
     """
     Use this data source to access information about an existing resource.

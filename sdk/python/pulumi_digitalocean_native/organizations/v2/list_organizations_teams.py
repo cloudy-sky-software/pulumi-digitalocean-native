@@ -60,7 +60,7 @@ def list_organizations_teams(query_params: Optional[Union['ListOrganizationsTeam
 
     return AwaitableListOrganizationsTeamsResult(
         teams=pulumi.get(__ret__, 'teams'))
-def list_organizations_teams_output(query_params: pulumi.Input[Optional[Optional[Union['ListOrganizationsTeamsQueryParams', 'ListOrganizationsTeamsQueryParamsDict']]]] = None,
+def list_organizations_teams_output(query_params: pulumi.Input[Optional[Union['ListOrganizationsTeamsQueryParams', 'ListOrganizationsTeamsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListOrganizationsTeamsResult]:
     """
     Use this data source to access information about an existing resource.

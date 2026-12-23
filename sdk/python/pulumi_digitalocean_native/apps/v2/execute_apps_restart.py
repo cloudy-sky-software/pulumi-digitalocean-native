@@ -89,8 +89,8 @@ def execute_apps_restart(app_id: Optional[_builtins.str] = None,
         deployment=pulumi.get(__ret__, 'deployment'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_apps_restart_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                components: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                query_params: pulumi.Input[Optional[Optional[Union['AppsRestartQueryParams', 'AppsRestartQueryParamsDict', 'outputs.AppsRestartQueryParams']]]] = None,
+                                components: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                query_params: pulumi.Input[Optional[Union['AppsRestartQueryParams', 'AppsRestartQueryParamsDict', 'outputs.AppsRestartQueryParams']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppsRestartResult]:
     """
     Use this data source to access information about an existing resource.

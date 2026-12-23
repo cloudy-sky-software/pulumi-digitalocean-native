@@ -121,7 +121,7 @@ def list_genai_scenarios(query_params: Optional[Union['ListGenaiScenariosQueryPa
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'),
         scenarios=pulumi.get(__ret__, 'scenarios'))
-def list_genai_scenarios_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiScenariosQueryParams', 'ListGenaiScenariosQueryParamsDict']]]] = None,
+def list_genai_scenarios_output(query_params: pulumi.Input[Optional[Union['ListGenaiScenariosQueryParams', 'ListGenaiScenariosQueryParamsDict']]] = None,
                                 scenario_set_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiScenariosResult]:
     """

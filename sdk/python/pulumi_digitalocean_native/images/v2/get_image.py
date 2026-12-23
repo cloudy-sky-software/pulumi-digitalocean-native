@@ -69,7 +69,7 @@ def get_image(image_id: Optional[_builtins.str] = None,
     return AwaitableGetImageResult(
         image=pulumi.get(__ret__, 'image'))
 def get_image_output(image_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     query_params: pulumi.Input[Optional[Optional[Union['GetImageQueryParams', 'GetImageQueryParamsDict']]]] = None,
+                     query_params: pulumi.Input[Optional[Union['GetImageQueryParams', 'GetImageQueryParamsDict']]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImageResult]:
     """
     Use this data source to access information about an existing resource.

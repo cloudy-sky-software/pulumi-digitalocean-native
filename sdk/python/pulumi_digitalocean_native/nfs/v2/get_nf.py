@@ -64,7 +64,7 @@ def get_nf(nfs_id: Optional[_builtins.str] = None,
     return AwaitableGetNfResult(
         share=pulumi.get(__ret__, 'share'))
 def get_nf_output(nfs_id: pulumi.Input[Optional[_builtins.str]] = None,
-                  query_params: pulumi.Input[Optional[Optional[Union['GetNfQueryParams', 'GetNfQueryParamsDict']]]] = None,
+                  query_params: pulumi.Input[Optional[Union['GetNfQueryParams', 'GetNfQueryParamsDict']]] = None,
                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNfResult]:
     """
     Use this data source to access information about an existing resource.

@@ -79,7 +79,7 @@ def list_spaces_key(query_params: Optional[Union['ListSpacesKeyQueryParams', 'Li
         keys=pulumi.get(__ret__, 'keys'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_spaces_key_output(query_params: pulumi.Input[Optional[Optional[Union['ListSpacesKeyQueryParams', 'ListSpacesKeyQueryParamsDict']]]] = None,
+def list_spaces_key_output(query_params: pulumi.Input[Optional[Union['ListSpacesKeyQueryParams', 'ListSpacesKeyQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSpacesKeyResult]:
     """
     Use this data source to access information about an existing resource.

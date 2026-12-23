@@ -60,7 +60,7 @@ def list_addons(query_params: Optional[Union['ListAddonsQueryParams', 'ListAddon
 
     return AwaitableListAddonsResult(
         resources=pulumi.get(__ret__, 'resources'))
-def list_addons_output(query_params: pulumi.Input[Optional[Optional[Union['ListAddonsQueryParams', 'ListAddonsQueryParamsDict']]]] = None,
+def list_addons_output(query_params: pulumi.Input[Optional[Union['ListAddonsQueryParams', 'ListAddonsQueryParamsDict']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAddonsResult]:
     """
     Use this data source to access information about an existing resource.

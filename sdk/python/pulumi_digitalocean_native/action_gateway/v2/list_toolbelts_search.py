@@ -79,7 +79,7 @@ def list_toolbelts_search(query_params: Optional[Union['ListToolbeltsSearchQuery
     return AwaitableListToolbeltsSearchResult(
         next_page_token=pulumi.get(__ret__, 'next_page_token'),
         toolbelts=pulumi.get(__ret__, 'toolbelts'))
-def list_toolbelts_search_output(query_params: pulumi.Input[Optional[Optional[Union['ListToolbeltsSearchQueryParams', 'ListToolbeltsSearchQueryParamsDict']]]] = None,
+def list_toolbelts_search_output(query_params: pulumi.Input[Optional[Union['ListToolbeltsSearchQueryParams', 'ListToolbeltsSearchQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListToolbeltsSearchResult]:
     """
     Use this data source to access information about an existing resource.

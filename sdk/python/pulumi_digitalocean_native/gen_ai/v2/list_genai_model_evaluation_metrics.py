@@ -63,7 +63,7 @@ def list_genai_model_evaluation_metrics(query_params: Optional[Union['ListGenaiM
 
     return AwaitableListGenaiModelEvaluationMetricsResult(
         metrics=pulumi.get(__ret__, 'metrics'))
-def list_genai_model_evaluation_metrics_output(query_params: pulumi.Input[Optional[Optional[Union['ListGenaiModelEvaluationMetricsQueryParams', 'ListGenaiModelEvaluationMetricsQueryParamsDict']]]] = None,
+def list_genai_model_evaluation_metrics_output(query_params: pulumi.Input[Optional[Union['ListGenaiModelEvaluationMetricsQueryParams', 'ListGenaiModelEvaluationMetricsQueryParamsDict']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListGenaiModelEvaluationMetricsResult]:
     """
     Use this data source to access information about an existing resource.

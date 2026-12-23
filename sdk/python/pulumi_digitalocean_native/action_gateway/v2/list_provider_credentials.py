@@ -66,7 +66,7 @@ def list_provider_credentials(query_params: Optional[Union['ListProviderCredenti
 
     return AwaitableListProviderCredentialsResult(
         credentials=pulumi.get(__ret__, 'credentials'))
-def list_provider_credentials_output(query_params: pulumi.Input[Optional[Optional[Union['ListProviderCredentialsQueryParams', 'ListProviderCredentialsQueryParamsDict']]]] = None,
+def list_provider_credentials_output(query_params: pulumi.Input[Optional[Union['ListProviderCredentialsQueryParams', 'ListProviderCredentialsQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListProviderCredentialsResult]:
     """
     Use this data source to access information about an existing resource.

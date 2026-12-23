@@ -83,7 +83,7 @@ def list_billing_history(query_params: Optional[Union['ListBillingHistoryQueryPa
         billing_history=pulumi.get(__ret__, 'billing_history'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_billing_history_output(query_params: pulumi.Input[Optional[Optional[Union['ListBillingHistoryQueryParams', 'ListBillingHistoryQueryParamsDict']]]] = None,
+def list_billing_history_output(query_params: pulumi.Input[Optional[Union['ListBillingHistoryQueryParams', 'ListBillingHistoryQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListBillingHistoryResult]:
     """
     Use this data source to access information about an existing resource.

@@ -85,7 +85,7 @@ def list_registries_repository_manifests(query_params: Optional[Union['ListRegis
         links=pulumi.get(__ret__, 'links'),
         manifests=pulumi.get(__ret__, 'manifests'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_registries_repository_manifests_output(query_params: pulumi.Input[Optional[Optional[Union['ListRegistriesRepositoryManifestsQueryParams', 'ListRegistriesRepositoryManifestsQueryParamsDict']]]] = None,
+def list_registries_repository_manifests_output(query_params: pulumi.Input[Optional[Union['ListRegistriesRepositoryManifestsQueryParams', 'ListRegistriesRepositoryManifestsQueryParamsDict']]] = None,
                                                 registry_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 repository_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListRegistriesRepositoryManifestsResult]:

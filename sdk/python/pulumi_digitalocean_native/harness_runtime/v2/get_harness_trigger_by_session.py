@@ -66,7 +66,7 @@ def get_harness_trigger_by_session(query_params: Optional[Union['GetHarnessTrigg
 
     return AwaitableGetHarnessTriggerBySessionResult(
         trigger=pulumi.get(__ret__, 'trigger'))
-def get_harness_trigger_by_session_output(query_params: pulumi.Input[Optional[Optional[Union['GetHarnessTriggerBySessionQueryParams', 'GetHarnessTriggerBySessionQueryParamsDict']]]] = None,
+def get_harness_trigger_by_session_output(query_params: pulumi.Input[Optional[Union['GetHarnessTriggerBySessionQueryParams', 'GetHarnessTriggerBySessionQueryParamsDict']]] = None,
                                           session_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessTriggerBySessionResult]:
     """

@@ -118,7 +118,7 @@ def list_output_views(query_params: Optional[Union['ListOutputViewsQueryParams',
         tool_id=pulumi.get(__ret__, 'tool_id'),
         version=pulumi.get(__ret__, 'version'),
         views=pulumi.get(__ret__, 'views'))
-def list_output_views_output(query_params: pulumi.Input[Optional[Optional[Union['ListOutputViewsQueryParams', 'ListOutputViewsQueryParamsDict']]]] = None,
+def list_output_views_output(query_params: pulumi.Input[Optional[Union['ListOutputViewsQueryParams', 'ListOutputViewsQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListOutputViewsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -29,11 +29,11 @@ class ListCatalogGroupSkusQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    filter: NotRequired[Sequence[_builtins.str]]
+    filter: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Only return SKUs whose attribute matches. Written as name, operator and value, such
     as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`.
@@ -44,19 +44,19 @@ class ListCatalogGroupSkusQueryParamsDict(TypedDict):
     `searchable_attributes` can be used. When searching the whole catalog, any
     attribute that is searchable in at least one group can be used.
     """
-    max_monthly_price: NotRequired[_builtins.str]
+    max_monthly_price: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of SKUs to return per page.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` from the previous response. Leave it out to get the first page.
     """
-    skus: NotRequired[Sequence[_builtins.str]]
+    skus: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
     """
@@ -64,17 +64,17 @@ class ListCatalogGroupSkusQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListCatalogGroupSkusQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 filter: Optional[Sequence[_builtins.str]] = None,
-                 max_monthly_price: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 skus: Optional[Sequence[_builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 filter: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_monthly_price: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 skus: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence[_builtins.str] filter: Only return SKUs whose attribute matches. Written as name, operator and value, such
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filter: Only return SKUs whose attribute matches. Written as name, operator and value, such
                as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`.
                `=` compares text without regard to case; the other operators need a number.
                
@@ -82,10 +82,10 @@ class ListCatalogGroupSkusQueryParams:
                filters are allowed. When searching a group, only attributes in the group's
                `searchable_attributes` can be used. When searching the whole catalog, any
                attribute that is searchable in at least one group can be used.
-        :param _builtins.str max_monthly_price: Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
-        :param _builtins.int page_size: Number of SKUs to return per page.
-        :param _builtins.str page_token: The `next_page_token` from the previous response. Leave it out to get the first page.
-        :param Sequence[_builtins.str] skus: Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
+        :param pulumi.Input[_builtins.str] max_monthly_price: Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
+        :param pulumi.Input[_builtins.int] page_size: Number of SKUs to return per page.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` from the previous response. Leave it out to get the first page.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] skus: Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -104,19 +104,19 @@ class ListCatalogGroupSkusQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def filter(self) -> Optional[Sequence[_builtins.str]]:
+    def filter(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Only return SKUs whose attribute matches. Written as name, operator and value, such
         as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`.
@@ -130,55 +130,55 @@ class ListCatalogGroupSkusQueryParams:
         return pulumi.get(self, "filter")
 
     @filter.setter
-    def filter(self, value: Optional[Sequence[_builtins.str]]):
+    def filter(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filter", value)
 
     @_builtins.property
     @pulumi.getter(name="maxMonthlyPrice")
-    def max_monthly_price(self) -> Optional[_builtins.str]:
+    def max_monthly_price(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
         """
         return pulumi.get(self, "max_monthly_price")
 
     @max_monthly_price.setter
-    def max_monthly_price(self, value: Optional[_builtins.str]):
+    def max_monthly_price(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_monthly_price", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of SKUs to return per page.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` from the previous response. Leave it out to get the first page.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def skus(self) -> Optional[Sequence[_builtins.str]]:
+    def skus(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
         """
         return pulumi.get(self, "skus")
 
     @skus.setter
-    def skus(self, value: Optional[Sequence[_builtins.str]]):
+    def skus(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "skus", value)
 
 
@@ -186,7 +186,7 @@ class ListCatalogProductGroupsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -194,25 +194,25 @@ class ListCatalogProductGroupsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListCatalogProductGroupsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -220,11 +220,11 @@ class ListCatalogProductsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    sku: _builtins.str
+    sku: pulumi.Input[_builtins.str]
     """
     The SKU to look up, formatted as `1-XX-XXXXX-XXXXX`. Pass exactly one.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -232,13 +232,13 @@ class ListCatalogProductsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListCatalogProductsQueryParams:
     def __init__(__self__, *,
-                 sku: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 sku: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str sku: The SKU to look up, formatted as `1-XX-XXXXX-XXXXX`. Pass exactly one.
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] sku: The SKU to look up, formatted as `1-XX-XXXXX-XXXXX`. Pass exactly one.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "sku", sku)
         if additional_params is not None:
@@ -246,26 +246,26 @@ class ListCatalogProductsQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def sku(self) -> _builtins.str:
+    def sku(self) -> pulumi.Input[_builtins.str]:
         """
         The SKU to look up, formatted as `1-XX-XXXXX-XXXXX`. Pass exactly one.
         """
         return pulumi.get(self, "sku")
 
     @sku.setter
-    def sku(self, value: _builtins.str):
+    def sku(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "sku", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -273,11 +273,11 @@ class ListCatalogSkusQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    filter: NotRequired[Sequence[_builtins.str]]
+    filter: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Only return SKUs whose attribute matches. Written as name, operator and value, such
     as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`.
@@ -288,19 +288,19 @@ class ListCatalogSkusQueryParamsDict(TypedDict):
     `searchable_attributes` can be used. When searching the whole catalog, any
     attribute that is searchable in at least one group can be used.
     """
-    max_monthly_price: NotRequired[_builtins.str]
+    max_monthly_price: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
     """
-    page_size: NotRequired[_builtins.int]
+    page_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of SKUs to return per page.
     """
-    page_token: NotRequired[_builtins.str]
+    page_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The `next_page_token` from the previous response. Leave it out to get the first page.
     """
-    skus: NotRequired[Sequence[_builtins.str]]
+    skus: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
     """
@@ -308,17 +308,17 @@ class ListCatalogSkusQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListCatalogSkusQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 filter: Optional[Sequence[_builtins.str]] = None,
-                 max_monthly_price: Optional[_builtins.str] = None,
-                 page_size: Optional[_builtins.int] = None,
-                 page_token: Optional[_builtins.str] = None,
-                 skus: Optional[Sequence[_builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 filter: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 max_monthly_price: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_size: pulumi.Input[Optional[_builtins.int]] = None,
+                 page_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 skus: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param Sequence[_builtins.str] filter: Only return SKUs whose attribute matches. Written as name, operator and value, such
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filter: Only return SKUs whose attribute matches. Written as name, operator and value, such
                as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`.
                `=` compares text without regard to case; the other operators need a number.
                
@@ -326,10 +326,10 @@ class ListCatalogSkusQueryParams:
                filters are allowed. When searching a group, only attributes in the group's
                `searchable_attributes` can be used. When searching the whole catalog, any
                attribute that is searchable in at least one group can be used.
-        :param _builtins.str max_monthly_price: Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
-        :param _builtins.int page_size: Number of SKUs to return per page.
-        :param _builtins.str page_token: The `next_page_token` from the previous response. Leave it out to get the first page.
-        :param Sequence[_builtins.str] skus: Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
+        :param pulumi.Input[_builtins.str] max_monthly_price: Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
+        :param pulumi.Input[_builtins.int] page_size: Number of SKUs to return per page.
+        :param pulumi.Input[_builtins.str] page_token: The `next_page_token` from the previous response. Leave it out to get the first page.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] skus: Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -348,19 +348,19 @@ class ListCatalogSkusQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def filter(self) -> Optional[Sequence[_builtins.str]]:
+    def filter(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Only return SKUs whose attribute matches. Written as name, operator and value, such
         as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`.
@@ -374,55 +374,55 @@ class ListCatalogSkusQueryParams:
         return pulumi.get(self, "filter")
 
     @filter.setter
-    def filter(self, value: Optional[Sequence[_builtins.str]]):
+    def filter(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filter", value)
 
     @_builtins.property
     @pulumi.getter(name="maxMonthlyPrice")
-    def max_monthly_price(self) -> Optional[_builtins.str]:
+    def max_monthly_price(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned.
         """
         return pulumi.get(self, "max_monthly_price")
 
     @max_monthly_price.setter
-    def max_monthly_price(self, value: Optional[_builtins.str]):
+    def max_monthly_price(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "max_monthly_price", value)
 
     @_builtins.property
     @pulumi.getter(name="pageSize")
-    def page_size(self) -> Optional[_builtins.int]:
+    def page_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of SKUs to return per page.
         """
         return pulumi.get(self, "page_size")
 
     @page_size.setter
-    def page_size(self, value: Optional[_builtins.int]):
+    def page_size(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "page_size", value)
 
     @_builtins.property
     @pulumi.getter(name="pageToken")
-    def page_token(self) -> Optional[_builtins.str]:
+    def page_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The `next_page_token` from the previous response. Leave it out to get the first page.
         """
         return pulumi.get(self, "page_token")
 
     @page_token.setter
-    def page_token(self, value: Optional[_builtins.str]):
+    def page_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "page_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def skus(self) -> Optional[Sequence[_builtins.str]]:
+    def skus(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100.
         """
         return pulumi.get(self, "skus")
 
     @skus.setter
-    def skus(self, value: Optional[Sequence[_builtins.str]]):
+    def skus(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "skus", value)
 
 

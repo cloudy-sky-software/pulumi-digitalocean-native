@@ -68,7 +68,7 @@ def get_floating_ips_action(action_id: Optional[_builtins.str] = None,
         action=pulumi.get(__ret__, 'action'))
 def get_floating_ips_action_output(action_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    floating_ip: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['GetFloatingIPsActionQueryParams', 'GetFloatingIPsActionQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['GetFloatingIPsActionQueryParams', 'GetFloatingIPsActionQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFloatingIPsActionResult]:
     """
     Use this data source to access information about an existing resource.

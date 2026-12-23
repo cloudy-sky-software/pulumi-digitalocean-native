@@ -115,7 +115,7 @@ def list_catalog_group_skus(group_id: Optional[_builtins.str] = None,
         terms=pulumi.get(__ret__, 'terms'),
         total_count=pulumi.get(__ret__, 'total_count'))
 def list_catalog_group_skus_output(group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['ListCatalogGroupSkusQueryParams', 'ListCatalogGroupSkusQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['ListCatalogGroupSkusQueryParams', 'ListCatalogGroupSkusQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListCatalogGroupSkusResult]:
     """
     Use this data source to access information about an existing resource.

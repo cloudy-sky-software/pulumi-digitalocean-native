@@ -66,7 +66,7 @@ def get_tag(query_params: Optional[Union['GetTagQueryParams', 'GetTagQueryParams
 
     return AwaitableGetTagResult(
         tag=pulumi.get(__ret__, 'tag'))
-def get_tag_output(query_params: pulumi.Input[Optional[Optional[Union['GetTagQueryParams', 'GetTagQueryParamsDict']]]] = None,
+def get_tag_output(query_params: pulumi.Input[Optional[Union['GetTagQueryParams', 'GetTagQueryParamsDict']]] = None,
                    tag_id: pulumi.Input[Optional[_builtins.str]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTagResult]:
     """

@@ -59,7 +59,7 @@ def get_databases_cluster_metrics_credential(query_params: Optional[Union['GetDa
 
     return AwaitableGetDatabasesClusterMetricsCredentialResult(
         credentials=pulumi.get(__ret__, 'credentials'))
-def get_databases_cluster_metrics_credential_output(query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesClusterMetricsCredentialQueryParams', 'GetDatabasesClusterMetricsCredentialQueryParamsDict']]]] = None,
+def get_databases_cluster_metrics_credential_output(query_params: pulumi.Input[Optional[Union['GetDatabasesClusterMetricsCredentialQueryParams', 'GetDatabasesClusterMetricsCredentialQueryParamsDict']]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesClusterMetricsCredentialResult]:
     """
     Use this data source to access information about an existing resource.

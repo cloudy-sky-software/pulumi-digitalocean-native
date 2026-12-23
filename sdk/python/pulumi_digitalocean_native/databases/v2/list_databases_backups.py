@@ -87,7 +87,7 @@ def list_databases_backups(database_cluster_uuid: Optional[_builtins.str] = None
         backups=pulumi.get(__ret__, 'backups'),
         scheduled_backup_time=pulumi.get(__ret__, 'scheduled_backup_time'))
 def list_databases_backups_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesBackupsQueryParams', 'ListDatabasesBackupsQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['ListDatabasesBackupsQueryParams', 'ListDatabasesBackupsQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesBackupsResult]:
     """
     Use this data source to access information about an existing resource.

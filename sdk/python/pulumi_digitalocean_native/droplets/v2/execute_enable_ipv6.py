@@ -93,7 +93,7 @@ def execute_enable_ipv6(droplet_id: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         type=pulumi.get(__ret__, 'type'))
 def execute_enable_ipv6_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               query_params: pulumi.Input[Optional[Optional[Union['EnableIpv6QueryParams', 'EnableIpv6QueryParamsDict', 'outputs.EnableIpv6QueryParams']]]] = None,
+                               query_params: pulumi.Input[Optional[Union['EnableIpv6QueryParams', 'EnableIpv6QueryParamsDict', 'outputs.EnableIpv6QueryParams']]] = None,
                                type: pulumi.Input[Optional['Type']] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteEnableIpv6Result]:
     """

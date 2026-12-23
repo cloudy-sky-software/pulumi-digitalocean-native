@@ -62,7 +62,7 @@ def get_ssh_key(query_params: Optional[Union['GetSshKeyQueryParams', 'GetSshKeyQ
 
     return AwaitableGetSshKeyResult(
         ssh_key=pulumi.get(__ret__, 'ssh_key'))
-def get_ssh_key_output(query_params: pulumi.Input[Optional[Optional[Union['GetSshKeyQueryParams', 'GetSshKeyQueryParamsDict']]]] = None,
+def get_ssh_key_output(query_params: pulumi.Input[Optional[Union['GetSshKeyQueryParams', 'GetSshKeyQueryParamsDict']]] = None,
                        ssh_key_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSshKeyResult]:
     """

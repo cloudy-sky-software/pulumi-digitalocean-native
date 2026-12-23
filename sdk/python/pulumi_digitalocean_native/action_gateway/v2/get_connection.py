@@ -96,7 +96,7 @@ def get_connection(id: Optional[_builtins.str] = None,
         connection=pulumi.get(__ret__, 'connection'),
         required_parameters=pulumi.get(__ret__, 'required_parameters'))
 def get_connection_output(id: pulumi.Input[Optional[_builtins.str]] = None,
-                          query_params: pulumi.Input[Optional[Optional[Union['GetConnectionQueryParams', 'GetConnectionQueryParamsDict']]]] = None,
+                          query_params: pulumi.Input[Optional[Union['GetConnectionQueryParams', 'GetConnectionQueryParamsDict']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionResult]:
     """
     Use this data source to access information about an existing resource.

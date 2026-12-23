@@ -110,9 +110,9 @@ def execute_connections_restart(force: Optional[_builtins.bool] = None,
         connection=pulumi.get(__ret__, 'connection'),
         force=pulumi.get(__ret__, 'force'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_connections_restart_output(force: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def execute_connections_restart_output(force: pulumi.Input[Optional[_builtins.bool]] = None,
                                        id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['ConnectionsRestartQueryParams', 'ConnectionsRestartQueryParamsDict', 'outputs.ConnectionsRestartQueryParams']]]] = None,
+                                       query_params: pulumi.Input[Optional[Union['ConnectionsRestartQueryParams', 'ConnectionsRestartQueryParamsDict', 'outputs.ConnectionsRestartQueryParams']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteConnectionsRestartResult]:
     """
     Use this data source to access information about an existing resource.

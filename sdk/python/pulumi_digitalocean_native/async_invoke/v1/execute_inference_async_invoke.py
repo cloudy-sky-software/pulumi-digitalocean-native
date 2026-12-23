@@ -198,8 +198,8 @@ def execute_inference_async_invoke(input: Optional[Mapping[str, Any]] = None,
         tags=pulumi.get(__ret__, 'tags'))
 def execute_inference_async_invoke_output(input: pulumi.Input[Optional[Mapping[str, Any]]] = None,
                                           model_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          query_params: pulumi.Input[Optional[Optional[Union['InferenceAsyncInvokeQueryParams', 'InferenceAsyncInvokeQueryParamsDict', 'outputs.InferenceAsyncInvokeQueryParams']]]] = None,
-                                          tags: pulumi.Input[Optional[Optional[Sequence[Union['TagsItemProperties', 'TagsItemPropertiesDict', 'outputs.TagsItemProperties']]]]] = None,
+                                          query_params: pulumi.Input[Optional[Union['InferenceAsyncInvokeQueryParams', 'InferenceAsyncInvokeQueryParamsDict', 'outputs.InferenceAsyncInvokeQueryParams']]] = None,
+                                          tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TagsItemProperties', 'TagsItemPropertiesDict', 'outputs.TagsItemProperties']]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteInferenceAsyncInvokeResult]:
     """
     Request body for asynchronously invoking a model. Supports image generation, audio generation, and text-to-speech models. The `input` object fields vary depending on the model type.

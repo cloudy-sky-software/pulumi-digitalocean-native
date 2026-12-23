@@ -67,7 +67,7 @@ def get_databases_connection_pool(database_cluster_uuid: Optional[_builtins.str]
         pool=pulumi.get(__ret__, 'pool'))
 def get_databases_connection_pool_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                          pool_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesConnectionPoolQueryParams', 'GetDatabasesConnectionPoolQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GetDatabasesConnectionPoolQueryParams', 'GetDatabasesConnectionPoolQueryParamsDict']]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesConnectionPoolResult]:
     """
     Use this data source to access information about an existing resource.

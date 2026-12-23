@@ -90,8 +90,8 @@ def execute_tags_assign_resource(query_params: Optional[Union['TagsAssignResourc
     return AwaitableExecuteTagsAssignResourceResult(
         query_params=pulumi.get(__ret__, 'query_params'),
         resources=pulumi.get(__ret__, 'resources'))
-def execute_tags_assign_resource_output(query_params: pulumi.Input[Optional[Optional[Union['TagsAssignResourceQueryParams', 'TagsAssignResourceQueryParamsDict', 'outputs.TagsAssignResourceQueryParams']]]] = None,
-                                        resources: pulumi.Input[Optional[Sequence[Union['ResourcesItemProperties', 'ResourcesItemPropertiesDict', 'outputs.ResourcesItemProperties']]]] = None,
+def execute_tags_assign_resource_output(query_params: pulumi.Input[Optional[Union['TagsAssignResourceQueryParams', 'TagsAssignResourceQueryParamsDict', 'outputs.TagsAssignResourceQueryParams']]] = None,
+                                        resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ResourcesItemProperties', 'ResourcesItemPropertiesDict', 'outputs.ResourcesItemProperties']]]]] = None,
                                         tag_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteTagsAssignResourceResult]:
     """

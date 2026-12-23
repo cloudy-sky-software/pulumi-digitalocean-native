@@ -64,7 +64,7 @@ def get_cdn_endpoint(cdn_id: Optional[_builtins.str] = None,
     return AwaitableGetCdnEndpointResult(
         endpoint=pulumi.get(__ret__, 'endpoint'))
 def get_cdn_endpoint_output(cdn_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['GetCdnEndpointQueryParams', 'GetCdnEndpointQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['GetCdnEndpointQueryParams', 'GetCdnEndpointQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCdnEndpointResult]:
     """
     Use this data source to access information about an existing resource.

@@ -70,7 +70,7 @@ def get_endpoint(endpoint_id: Optional[_builtins.str] = None,
     return AwaitableGetEndpointResult(
         endpoint=pulumi.get(__ret__, 'endpoint'))
 def get_endpoint_output(endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        query_params: pulumi.Input[Optional[Optional[Union['GetEndpointQueryParams', 'GetEndpointQueryParamsDict']]]] = None,
+                        query_params: pulumi.Input[Optional[Union['GetEndpointQueryParams', 'GetEndpointQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEndpointResult]:
     """
     Use this data source to access information about an existing resource.

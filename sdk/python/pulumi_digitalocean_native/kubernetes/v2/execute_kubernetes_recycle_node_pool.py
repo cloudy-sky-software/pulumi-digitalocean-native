@@ -82,8 +82,8 @@ def execute_kubernetes_recycle_node_pool(cluster_id: Optional[_builtins.str] = N
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_kubernetes_recycle_node_pool_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 node_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                nodes: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                query_params: pulumi.Input[Optional[Optional[Union['KubernetesRecycleNodePoolQueryParams', 'KubernetesRecycleNodePoolQueryParamsDict', 'outputs.KubernetesRecycleNodePoolQueryParams']]]] = None,
+                                                nodes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                query_params: pulumi.Input[Optional[Union['KubernetesRecycleNodePoolQueryParams', 'KubernetesRecycleNodePoolQueryParamsDict', 'outputs.KubernetesRecycleNodePoolQueryParams']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteKubernetesRecycleNodePoolResult]:
     """
     Use this data source to access information about an existing resource.

@@ -62,7 +62,7 @@ def get_vpc(query_params: Optional[Union['GetVpcQueryParams', 'GetVpcQueryParams
 
     return AwaitableGetVpcResult(
         vpc=pulumi.get(__ret__, 'vpc'))
-def get_vpc_output(query_params: pulumi.Input[Optional[Optional[Union['GetVpcQueryParams', 'GetVpcQueryParamsDict']]]] = None,
+def get_vpc_output(query_params: pulumi.Input[Optional[Union['GetVpcQueryParams', 'GetVpcQueryParamsDict']]] = None,
                    vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcResult]:
     """

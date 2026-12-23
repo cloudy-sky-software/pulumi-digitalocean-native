@@ -64,7 +64,7 @@ def list_databases_events_logs(database_cluster_uuid: Optional[_builtins.str] = 
     return AwaitableListDatabasesEventsLogsResult(
         events=pulumi.get(__ret__, 'events'))
 def list_databases_events_logs_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesEventsLogsQueryParams', 'ListDatabasesEventsLogsQueryParamsDict']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['ListDatabasesEventsLogsQueryParams', 'ListDatabasesEventsLogsQueryParamsDict']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesEventsLogsResult]:
     """
     Use this data source to access information about an existing resource.

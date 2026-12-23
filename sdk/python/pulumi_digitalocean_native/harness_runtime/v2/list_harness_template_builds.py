@@ -73,7 +73,7 @@ def list_harness_template_builds(query_params: Optional[Union['ListHarnessTempla
     return AwaitableListHarnessTemplateBuildsResult(
         builds=pulumi.get(__ret__, 'builds'),
         next_page_token=pulumi.get(__ret__, 'next_page_token'))
-def list_harness_template_builds_output(query_params: pulumi.Input[Optional[Optional[Union['ListHarnessTemplateBuildsQueryParams', 'ListHarnessTemplateBuildsQueryParamsDict']]]] = None,
+def list_harness_template_builds_output(query_params: pulumi.Input[Optional[Union['ListHarnessTemplateBuildsQueryParams', 'ListHarnessTemplateBuildsQueryParamsDict']]] = None,
                                         template_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListHarnessTemplateBuildsResult]:
     """

@@ -64,7 +64,7 @@ def list_databases_kafka_schemas(database_cluster_uuid: Optional[_builtins.str] 
     return AwaitableListDatabasesKafkaSchemasResult(
         subjects=pulumi.get(__ret__, 'subjects'))
 def list_databases_kafka_schemas_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['ListDatabasesKafkaSchemasQueryParams', 'ListDatabasesKafkaSchemasQueryParamsDict']]]] = None,
+                                        query_params: pulumi.Input[Optional[Union['ListDatabasesKafkaSchemasQueryParams', 'ListDatabasesKafkaSchemasQueryParamsDict']]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDatabasesKafkaSchemasResult]:
     """
     Use this data source to access information about an existing resource.

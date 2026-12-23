@@ -70,7 +70,7 @@ def get_harness_trigger_execution(execution_id: Optional[_builtins.str] = None,
     return AwaitableGetHarnessTriggerExecutionResult(
         execution=pulumi.get(__ret__, 'execution'))
 def get_harness_trigger_execution_output(execution_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GetHarnessTriggerExecutionQueryParams', 'GetHarnessTriggerExecutionQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GetHarnessTriggerExecutionQueryParams', 'GetHarnessTriggerExecutionQueryParamsDict']]] = None,
                                          trigger_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarnessTriggerExecutionResult]:
     """

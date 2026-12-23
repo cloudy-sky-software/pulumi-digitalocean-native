@@ -67,7 +67,7 @@ def get_databases_user(database_cluster_uuid: Optional[_builtins.str] = None,
     return AwaitableGetDatabasesUserResult(
         user=pulumi.get(__ret__, 'user'))
 def get_databases_user_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                              query_params: pulumi.Input[Optional[Optional[Union['GetDatabasesUserQueryParams', 'GetDatabasesUserQueryParamsDict']]]] = None,
+                              query_params: pulumi.Input[Optional[Union['GetDatabasesUserQueryParams', 'GetDatabasesUserQueryParamsDict']]] = None,
                               username: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesUserResult]:
     """

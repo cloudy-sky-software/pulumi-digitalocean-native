@@ -81,7 +81,7 @@ def get_genai_agent_usage(query_params: Optional[Union['GetGenaiAgentUsageQueryP
     return AwaitableGetGenaiAgentUsageResult(
         log_insights_usage=pulumi.get(__ret__, 'log_insights_usage'),
         usage=pulumi.get(__ret__, 'usage'))
-def get_genai_agent_usage_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiAgentUsageQueryParams', 'GetGenaiAgentUsageQueryParamsDict']]]] = None,
+def get_genai_agent_usage_output(query_params: pulumi.Input[Optional[Union['GetGenaiAgentUsageQueryParams', 'GetGenaiAgentUsageQueryParamsDict']]] = None,
                                  uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiAgentUsageResult]:
     """

@@ -122,11 +122,11 @@ def execute_sandboxes_agent_approval(outcome: Optional['SandboxesAgentApprovalOu
         reason=pulumi.get(__ret__, 'reason'),
         source=pulumi.get(__ret__, 'source'))
 def execute_sandboxes_agent_approval_output(outcome: pulumi.Input[Optional['SandboxesAgentApprovalOutcome']] = None,
-                                            query_params: pulumi.Input[Optional[Optional[Union['SandboxesAgentApprovalQueryParams', 'SandboxesAgentApprovalQueryParamsDict', 'outputs.SandboxesAgentApprovalQueryParams']]]] = None,
-                                            reason: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            query_params: pulumi.Input[Optional[Union['SandboxesAgentApprovalQueryParams', 'SandboxesAgentApprovalQueryParamsDict', 'outputs.SandboxesAgentApprovalQueryParams']]] = None,
+                                            reason: pulumi.Input[Optional[_builtins.str]] = None,
                                             request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            source: pulumi.Input[Optional[Optional['Source']]] = None,
+                                            source: pulumi.Input[Optional['Source']] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesAgentApprovalResult]:
     """
     Use this data source to access information about an existing resource.

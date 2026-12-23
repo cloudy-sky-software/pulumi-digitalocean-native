@@ -116,11 +116,11 @@ def execute_sandboxes_exec_stdin(data: Optional[_builtins.str] = None,
         eof=pulumi.get(__ret__, 'eof'),
         offset=pulumi.get(__ret__, 'offset'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_sandboxes_exec_stdin_output(data: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        eof: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def execute_sandboxes_exec_stdin_output(data: pulumi.Input[Optional[_builtins.str]] = None,
+                                        eof: pulumi.Input[Optional[_builtins.bool]] = None,
                                         exec_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        offset: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        query_params: pulumi.Input[Optional[Optional[Union['SandboxesExecStdinQueryParams', 'SandboxesExecStdinQueryParamsDict', 'outputs.SandboxesExecStdinQueryParams']]]] = None,
+                                        offset: pulumi.Input[Optional[_builtins.str]] = None,
+                                        query_params: pulumi.Input[Optional[Union['SandboxesExecStdinQueryParams', 'SandboxesExecStdinQueryParamsDict', 'outputs.SandboxesExecStdinQueryParams']]] = None,
                                         sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesExecStdinResult]:
     """

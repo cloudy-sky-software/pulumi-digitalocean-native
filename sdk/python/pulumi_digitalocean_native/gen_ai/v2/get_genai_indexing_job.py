@@ -69,7 +69,7 @@ def get_genai_indexing_job(query_params: Optional[Union['GetGenaiIndexingJobQuer
 
     return AwaitableGetGenaiIndexingJobResult(
         job=pulumi.get(__ret__, 'job'))
-def get_genai_indexing_job_output(query_params: pulumi.Input[Optional[Optional[Union['GetGenaiIndexingJobQueryParams', 'GetGenaiIndexingJobQueryParamsDict']]]] = None,
+def get_genai_indexing_job_output(query_params: pulumi.Input[Optional[Union['GetGenaiIndexingJobQueryParams', 'GetGenaiIndexingJobQueryParamsDict']]] = None,
                                   uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenaiIndexingJobResult]:
     """

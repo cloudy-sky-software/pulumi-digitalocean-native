@@ -82,7 +82,7 @@ def list_domains(query_params: Optional[Union['ListDomainsQueryParams', 'ListDom
         domains=pulumi.get(__ret__, 'domains'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_domains_output(query_params: pulumi.Input[Optional[Optional[Union['ListDomainsQueryParams', 'ListDomainsQueryParamsDict']]]] = None,
+def list_domains_output(query_params: pulumi.Input[Optional[Union['ListDomainsQueryParams', 'ListDomainsQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDomainsResult]:
     """
     Use this data source to access information about an existing resource.

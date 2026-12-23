@@ -248,14 +248,14 @@ def execute_sandboxes_command(args: Optional[Sequence[_builtins.str]] = None,
         stdout_truncated=pulumi.get(__ret__, 'stdout_truncated'),
         timed_out=pulumi.get(__ret__, 'timed_out'),
         timeout_seconds=pulumi.get(__ret__, 'timeout_seconds'))
-def execute_sandboxes_command_output(args: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def execute_sandboxes_command_output(args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                      cmd: pulumi.Input[Optional[_builtins.str]] = None,
-                                     cwd: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     env_vars: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['SandboxesCommandQueryParams', 'SandboxesCommandQueryParamsDict', 'outputs.SandboxesCommandQueryParams']]]] = None,
+                                     cwd: pulumi.Input[Optional[_builtins.str]] = None,
+                                     env_vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['SandboxesCommandQueryParams', 'SandboxesCommandQueryParamsDict', 'outputs.SandboxesCommandQueryParams']]] = None,
                                      sandbox_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     stdin: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     timeout_seconds: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     stdin: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     timeout_seconds: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSandboxesCommandResult]:
     """
     The body of a start-sandbox-command request.

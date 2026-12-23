@@ -80,7 +80,7 @@ def list_droplets(query_params: Optional[Union['ListDropletsQueryParams', 'ListD
         droplets=pulumi.get(__ret__, 'droplets'),
         links=pulumi.get(__ret__, 'links'),
         meta=pulumi.get(__ret__, 'meta'))
-def list_droplets_output(query_params: pulumi.Input[Optional[Optional[Union['ListDropletsQueryParams', 'ListDropletsQueryParamsDict']]]] = None,
+def list_droplets_output(query_params: pulumi.Input[Optional[Union['ListDropletsQueryParams', 'ListDropletsQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListDropletsResult]:
     """
     Use this data source to access information about an existing resource.
