@@ -90,12 +90,16 @@ github.com/cloudy-sky-software/pulschema v0.0.0-20261223163450-7a4690760b9f h1:6
 github.com/cloudy-sky-software/pulschema v0.0.0-20261223163450-7a4690760b9f/go.mod h1:K2U7/vwyPuQT7BYb9k+T/O/ldaV+wqB4CLePbM9KLW4=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261228155858-d2fe89c721e5 h1:Ge16cFsuotDZOV3mCJcws7fTwKrzXsBdPcgZxbBmAyk=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261228155858-d2fe89c721e5/go.mod h1:ExoxUMYG1ZfMhltVMd5K2UQNctnkWghI7AWE1UINsvs=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261229023541-d2c06dc9c9d3 h1:r3Ez18hkiqIF8o97MfxRtVpG64doApK5clntVXylHqM=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261229023541-d2c06dc9c9d3/go.mod h1:ExoxUMYG1ZfMhltVMd5K2UQNctnkWghI7AWE1UINsvs=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36 h1:9QltEg24nUNqKROA1XW8npaDcl5w6rh/1qPhnqsdxs8=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36/go.mod h1:5CcxIs+mjH8I9yKWvSpRzcXiVW3w4YVin63daM68qhs=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261223184444-aa4262c01ca0 h1:QI05L6ivdR2pbvfF9A9XqGkspWObaXZxodCGTht/o50=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261223184444-aa4262c01ca0/go.mod h1:C1P3eJd8Wt6Vo4dEFl5EK6o7rILlfHev/IwTG+L3Gh8=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261228212740-0d0b4a1274cc h1:vY2PqywCGyW0XuCsICAKEWapFmL3L532caq3Hg3yCtA=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261228212740-0d0b4a1274cc/go.mod h1:QOnpU9T8i7vY3nAEM8iyaACUPSNP6ovcIdjnQeGvz00=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261229153646-b9551cc9c4c8 h1:Yk7y4G04qagqsqZofkG7sFjZtMcatJVOUDfD8Gg8iv8=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261229153646-b9551cc9c4c8/go.mod h1:4/i2cxfsRzFGZWCyO/MFoH+s5VQ/Rt+Q0+yEMr75R3c=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/danieljoos/wincred v1.2.3 h1:v7dZC2x32Ut3nEfRH+vhoZGvN72+dQ/snVXo/vMFLdQ=
 github.com/danieljoos/wincred v1.2.3/go.mod h1:6qqX0WNrS4RzPZ1tnroDzq9kY3fu1KwE7MRLQK4X0bs=
