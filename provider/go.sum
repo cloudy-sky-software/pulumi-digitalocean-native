@@ -94,6 +94,8 @@ github.com/cloudy-sky-software/pulschema v0.0.0-20261228155858-d2fe89c721e5 h1:G
 github.com/cloudy-sky-software/pulschema v0.0.0-20261228155858-d2fe89c721e5/go.mod h1:ExoxUMYG1ZfMhltVMd5K2UQNctnkWghI7AWE1UINsvs=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261229023541-d2c06dc9c9d3 h1:r3Ez18hkiqIF8o97MfxRtVpG64doApK5clntVXylHqM=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261229023541-d2c06dc9c9d3/go.mod h1:ExoxUMYG1ZfMhltVMd5K2UQNctnkWghI7AWE1UINsvs=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261229192358-4939ba8d68c6 h1:0KgyPUf88/ktw5ugR7h2wDRHo+ZrAGqrfz0mOScCYAk=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261229192358-4939ba8d68c6/go.mod h1:0gLNjLmuMPR8QVHfFYEsn4mE0X7SB9NUqzbi0aPajWs=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36 h1:9QltEg24nUNqKROA1XW8npaDcl5w6rh/1qPhnqsdxs8=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36/go.mod h1:5CcxIs+mjH8I9yKWvSpRzcXiVW3w4YVin63daM68qhs=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261223184444-aa4262c01ca0 h1:QI05L6ivdR2pbvfF9A9XqGkspWObaXZxodCGTht/o50=
@@ -102,6 +104,8 @@ github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261228212740-0
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261228212740-0d0b4a1274cc/go.mod h1:QOnpU9T8i7vY3nAEM8iyaACUPSNP6ovcIdjnQeGvz00=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261229153646-b9551cc9c4c8 h1:Yk7y4G04qagqsqZofkG7sFjZtMcatJVOUDfD8Gg8iv8=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261229153646-b9551cc9c4c8/go.mod h1:4/i2cxfsRzFGZWCyO/MFoH+s5VQ/Rt+Q0+yEMr75R3c=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261230002000-28644f5057e7 h1:o7bo44POtcrmVdBabJ8nfNPjZDcX55IkxPRJpzyuxuU=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261230002000-28644f5057e7/go.mod h1:3TX/fsmNoYdjhz6rSDqb2cJnUZ5mvXMhZpwXlmqe9F4=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/danieljoos/wincred v1.2.3 h1:v7dZC2x32Ut3nEfRH+vhoZGvN72+dQ/snVXo/vMFLdQ=
 github.com/danieljoos/wincred v1.2.3/go.mod h1:6qqX0WNrS4RzPZ1tnroDzq9kY3fu1KwE7MRLQK4X0bs=
@@ -271,6 +275,8 @@ github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.1 h1:fVdky/PsAB
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.1/go.mod h1:d5+8jDj5HUEUFZbJeQKWQvOPVzVqk06a1U2+jkgZmK4=
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.2 h1:Yju82l5wXk4JtfcaE86vxkcSuVaWMoZoaWJoIu1JKnA=
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.2/go.mod h1:SpG1fTG01yGEKh5SCgkos/S4ZAVri2ugfSThbNvTTao=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.3 h1:7eobjxzXBPYzxi61G8MM+jk92/QY+gsCjh7keiYT8Z4=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.3/go.mod h1:mZsbKa0GNK0ZBjDDhTwMf2HXBgaXtElrBcy25l9vRxo=
 github.com/pulumi/pulumi/pkg/v3 v3.282.0 h1:RgvnHCred+R0WlzsvmnUliAau832HhatjPKfvUlqKVg=
 github.com/pulumi/pulumi/pkg/v3 v3.282.0/go.mod h1:R+teHXvg84UZ8Qc4wLMKBqC7bn8e7PCHGscuu/8hVZQ=
 github.com/pulumi/pulumi/pkg/v3 v3.283.0 h1:BeI/YhF0gBSs6EQG5C1oG6CGHdDQUQLb8C5yE3s4xQY=
@@ -430,6 +436,8 @@ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8U
 golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
 golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
 golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
 golang.org/x/lint v0.0.0-20200302205851-738671d3881b/go.mod h1:3xt1FjdF8hUf6vQPIChWIBhFzV8gjjsPE/fR3IyQdNY=
 golang.org/x/mod v0.1.1-0.20191105210325-c90efee705ee/go.mod h1:QqPTAvyqsEbceGzBzNggFXnrqF1CaUcvgkdR5Ot7KZg=
 golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
@@ -443,6 +451,8 @@ golang.org/x/net v0.0.0-20200421231249-e086a090c8fd/go.mod h1:qpuaurCH72eLCgpAm/
 golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
 golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
 golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
 golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
