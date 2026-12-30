@@ -17,6 +17,18 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
     public sealed class AgentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+        /// </summary>
+        [Input("allowInternetAccess")]
+        public Input<bool>? AllowInternetAccess { get; set; }
+
+        /// <summary>
+        /// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+        /// </summary>
+        [Input("egress")]
+        public Input<Inputs.SandboxAgentEgressArgs>? Egress { get; set; }
+
+        /// <summary>
         /// Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
         /// </summary>
         [Input("framework")]
@@ -35,10 +47,22 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
         public Input<Inputs.SandboxeSandboxAgentInputsArgs>? Inputs { get; set; }
 
         /// <summary>
+        /// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        /// </summary>
+        [Input("keepWarm")]
+        public Input<bool>? KeepWarm { get; set; }
+
+        /// <summary>
         /// The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
         /// </summary>
         [Input("model")]
         public Input<string>? Model { get; set; }
+
+        /// <summary>
+        /// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        /// </summary>
+        [Input("name")]
+        public Input<string>? Name { get; set; }
 
         /// <summary>
         /// For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
@@ -53,7 +77,13 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
         public Input<Inputs.SandboxeSandboxAgentPermissionsArgs>? Permissions { get; set; }
 
         /// <summary>
-        /// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+        /// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        /// </summary>
+        [Input("resumeOnTopoff")]
+        public Input<bool>? ResumeOnTopoff { get; set; }
+
+        /// <summary>
+        /// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
         /// </summary>
         [Input("runtimeConfig")]
         public Input<object>? RuntimeConfig { get; set; }
@@ -62,7 +92,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
         private InputMap<Inputs.SandboxAgentSecretsPropertiesArgs>? _secrets;
 
         /// <summary>
-        /// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        /// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
         /// </summary>
         public InputMap<Inputs.SandboxAgentSecretsPropertiesArgs> Secrets
         {

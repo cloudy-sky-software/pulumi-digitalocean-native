@@ -15,21 +15,31 @@ var _ = internal.GetEnvOrDefault
 
 // Create the sandbox with a managed coding agent already running in it. The template must be one that carries the agent (for example `coding-claude-code` for harness `claude-code`). `env_vars` are given to the agent as secrets. May be combined with `workspace_id`. Cannot be combined with `restore_from_snapshot_id` or `mounts`. Omit it for a sandbox without an agent.
 type Agent struct {
+	// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+	AllowInternetAccess *bool `pulumi:"allowInternetAccess"`
+	// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+	Egress *SandboxAgentEgress `pulumi:"egress"`
 	// Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
 	Framework *SandboxeSandboxAgentFramework `pulumi:"framework"`
 	// The agent to run: `claude-code`, `opencode`, `codex`, `cursor`, `hermes`, `openhands`, `crewai`, `langgraph` or `codex-agentapi`. `hermes` and `openhands` do not pause when idle: pause or delete the sandbox when it is not in use. `openhands` and `crewai` are available to enrolled teams only. `crewai` and `langgraph` run the code that `framework` names. `codex-agentapi` runs its agent loop at OpenAI, so its sandbox cannot be snapshotted, forked or rolled back (`FAILED_PRECONDITION`).
 	Harness string `pulumi:"harness"`
 	// For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 	Inputs *SandboxeSandboxAgentInputs `pulumi:"inputs"`
+	// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	KeepWarm *bool `pulumi:"keepWarm"`
 	// The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 	Model *string `pulumi:"model"`
+	// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	Name *string `pulumi:"name"`
 	// For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
 	OpenaiSessionId *string `pulumi:"openaiSessionId"`
 	// Which tools the agent may use without asking. Empty keeps the agent's default policy.
 	Permissions *SandboxeSandboxAgentPermissions `pulumi:"permissions"`
-	// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+	// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	ResumeOnTopoff *bool `pulumi:"resumeOnTopoff"`
+	// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 	RuntimeConfig interface{} `pulumi:"runtimeConfig"`
-	// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+	// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 	Secrets map[string]SandboxAgentSecretsProperties `pulumi:"secrets"`
 	// Inline skills installed into the agent's workspace at boot.
 	Skills []SandboxAgentSkill `pulumi:"skills"`
@@ -52,21 +62,31 @@ type AgentInput interface {
 
 // Create the sandbox with a managed coding agent already running in it. The template must be one that carries the agent (for example `coding-claude-code` for harness `claude-code`). `env_vars` are given to the agent as secrets. May be combined with `workspace_id`. Cannot be combined with `restore_from_snapshot_id` or `mounts`. Omit it for a sandbox without an agent.
 type AgentArgs struct {
+	// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+	AllowInternetAccess pulumi.BoolPtrInput `pulumi:"allowInternetAccess"`
+	// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+	Egress SandboxAgentEgressPtrInput `pulumi:"egress"`
 	// Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
 	Framework SandboxeSandboxAgentFrameworkPtrInput `pulumi:"framework"`
 	// The agent to run: `claude-code`, `opencode`, `codex`, `cursor`, `hermes`, `openhands`, `crewai`, `langgraph` or `codex-agentapi`. `hermes` and `openhands` do not pause when idle: pause or delete the sandbox when it is not in use. `openhands` and `crewai` are available to enrolled teams only. `crewai` and `langgraph` run the code that `framework` names. `codex-agentapi` runs its agent loop at OpenAI, so its sandbox cannot be snapshotted, forked or rolled back (`FAILED_PRECONDITION`).
 	Harness pulumi.StringInput `pulumi:"harness"`
 	// For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 	Inputs SandboxeSandboxAgentInputsPtrInput `pulumi:"inputs"`
+	// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	KeepWarm pulumi.BoolPtrInput `pulumi:"keepWarm"`
 	// The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 	Model pulumi.StringPtrInput `pulumi:"model"`
+	// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
 	OpenaiSessionId pulumi.StringPtrInput `pulumi:"openaiSessionId"`
 	// Which tools the agent may use without asking. Empty keeps the agent's default policy.
 	Permissions SandboxeSandboxAgentPermissionsPtrInput `pulumi:"permissions"`
-	// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+	// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	ResumeOnTopoff pulumi.BoolPtrInput `pulumi:"resumeOnTopoff"`
+	// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 	RuntimeConfig pulumi.Input `pulumi:"runtimeConfig"`
-	// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+	// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 	Secrets SandboxAgentSecretsPropertiesMapInput `pulumi:"secrets"`
 	// Inline skills installed into the agent's workspace at boot.
 	Skills SandboxAgentSkillArrayInput `pulumi:"skills"`
@@ -154,6 +174,16 @@ func (o AgentOutput) ToAgentPtrOutputWithContext(ctx context.Context) AgentPtrOu
 	}).(AgentPtrOutput)
 }
 
+// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+func (o AgentOutput) AllowInternetAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Agent) *bool { return v.AllowInternetAccess }).(pulumi.BoolPtrOutput)
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+func (o AgentOutput) Egress() SandboxAgentEgressPtrOutput {
+	return o.ApplyT(func(v Agent) *SandboxAgentEgress { return v.Egress }).(SandboxAgentEgressPtrOutput)
+}
+
 // Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
 func (o AgentOutput) Framework() SandboxeSandboxAgentFrameworkPtrOutput {
 	return o.ApplyT(func(v Agent) *SandboxeSandboxAgentFramework { return v.Framework }).(SandboxeSandboxAgentFrameworkPtrOutput)
@@ -169,9 +199,19 @@ func (o AgentOutput) Inputs() SandboxeSandboxAgentInputsPtrOutput {
 	return o.ApplyT(func(v Agent) *SandboxeSandboxAgentInputs { return v.Inputs }).(SandboxeSandboxAgentInputsPtrOutput)
 }
 
+// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o AgentOutput) KeepWarm() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Agent) *bool { return v.KeepWarm }).(pulumi.BoolPtrOutput)
+}
+
 // The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 func (o AgentOutput) Model() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Agent) *string { return v.Model }).(pulumi.StringPtrOutput)
+}
+
+// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o AgentOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Agent) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
@@ -184,12 +224,17 @@ func (o AgentOutput) Permissions() SandboxeSandboxAgentPermissionsPtrOutput {
 	return o.ApplyT(func(v Agent) *SandboxeSandboxAgentPermissions { return v.Permissions }).(SandboxeSandboxAgentPermissionsPtrOutput)
 }
 
-// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o AgentOutput) ResumeOnTopoff() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Agent) *bool { return v.ResumeOnTopoff }).(pulumi.BoolPtrOutput)
+}
+
+// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 func (o AgentOutput) RuntimeConfig() pulumi.AnyOutput {
 	return o.ApplyT(func(v Agent) interface{} { return v.RuntimeConfig }).(pulumi.AnyOutput)
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 func (o AgentOutput) Secrets() SandboxAgentSecretsPropertiesMapOutput {
 	return o.ApplyT(func(v Agent) map[string]SandboxAgentSecretsProperties { return v.Secrets }).(SandboxAgentSecretsPropertiesMapOutput)
 }
@@ -233,6 +278,26 @@ func (o AgentPtrOutput) Elem() AgentOutput {
 	}).(AgentOutput)
 }
 
+// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+func (o AgentPtrOutput) AllowInternetAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Agent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowInternetAccess
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+func (o AgentPtrOutput) Egress() SandboxAgentEgressPtrOutput {
+	return o.ApplyT(func(v *Agent) *SandboxAgentEgress {
+		if v == nil {
+			return nil
+		}
+		return v.Egress
+	}).(SandboxAgentEgressPtrOutput)
+}
+
 // Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
 func (o AgentPtrOutput) Framework() SandboxeSandboxAgentFrameworkPtrOutput {
 	return o.ApplyT(func(v *Agent) *SandboxeSandboxAgentFramework {
@@ -263,6 +328,16 @@ func (o AgentPtrOutput) Inputs() SandboxeSandboxAgentInputsPtrOutput {
 	}).(SandboxeSandboxAgentInputsPtrOutput)
 }
 
+// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o AgentPtrOutput) KeepWarm() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Agent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.KeepWarm
+	}).(pulumi.BoolPtrOutput)
+}
+
 // The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 func (o AgentPtrOutput) Model() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Agent) *string {
@@ -270,6 +345,16 @@ func (o AgentPtrOutput) Model() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Model
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o AgentPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Agent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -293,7 +378,17 @@ func (o AgentPtrOutput) Permissions() SandboxeSandboxAgentPermissionsPtrOutput {
 	}).(SandboxeSandboxAgentPermissionsPtrOutput)
 }
 
-// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o AgentPtrOutput) ResumeOnTopoff() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Agent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ResumeOnTopoff
+	}).(pulumi.BoolPtrOutput)
+}
+
+// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 func (o AgentPtrOutput) RuntimeConfig() pulumi.AnyOutput {
 	return o.ApplyT(func(v *Agent) interface{} {
 		if v == nil {
@@ -303,7 +398,7 @@ func (o AgentPtrOutput) RuntimeConfig() pulumi.AnyOutput {
 	}).(pulumi.AnyOutput)
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 func (o AgentPtrOutput) Secrets() SandboxAgentSecretsPropertiesMapOutput {
 	return o.ApplyT(func(v *Agent) map[string]SandboxAgentSecretsProperties {
 		if v == nil {
@@ -1216,6 +1311,151 @@ func (val *GetSandboxesAgentEventQueryParams) Defaults() *GetSandboxesAgentEvent
 		tmp.ReplayOnly = &replayOnly_
 	}
 	return &tmp
+}
+
+type GetSandboxesAgentUpdateProperties struct {
+	// A live configuration update of a sandbox's agent.
+	Update *SandboxAgentUpdate `pulumi:"update"`
+}
+
+// Query params for the API request.
+type GetSandboxesAgentUpdateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// GetSandboxesAgentUpdateQueryParamsInput is an input type that accepts GetSandboxesAgentUpdateQueryParamsArgs and GetSandboxesAgentUpdateQueryParamsOutput values.
+// You can construct a concrete instance of `GetSandboxesAgentUpdateQueryParamsInput` via:
+//
+//	GetSandboxesAgentUpdateQueryParamsArgs{...}
+type GetSandboxesAgentUpdateQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetSandboxesAgentUpdateQueryParamsOutput() GetSandboxesAgentUpdateQueryParamsOutput
+	ToGetSandboxesAgentUpdateQueryParamsOutputWithContext(context.Context) GetSandboxesAgentUpdateQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetSandboxesAgentUpdateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (GetSandboxesAgentUpdateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxesAgentUpdateQueryParams)(nil)).Elem()
+}
+
+func (i GetSandboxesAgentUpdateQueryParamsArgs) ToGetSandboxesAgentUpdateQueryParamsOutput() GetSandboxesAgentUpdateQueryParamsOutput {
+	return i.ToGetSandboxesAgentUpdateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetSandboxesAgentUpdateQueryParamsArgs) ToGetSandboxesAgentUpdateQueryParamsOutputWithContext(ctx context.Context) GetSandboxesAgentUpdateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxesAgentUpdateQueryParamsOutput)
+}
+
+func (i GetSandboxesAgentUpdateQueryParamsArgs) ToGetSandboxesAgentUpdateQueryParamsPtrOutput() GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return i.ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetSandboxesAgentUpdateQueryParamsArgs) ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxesAgentUpdateQueryParamsOutput).ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetSandboxesAgentUpdateQueryParamsPtrInput is an input type that accepts GetSandboxesAgentUpdateQueryParamsArgs, GetSandboxesAgentUpdateQueryParamsPtr and GetSandboxesAgentUpdateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetSandboxesAgentUpdateQueryParamsPtrInput` via:
+//
+//	        GetSandboxesAgentUpdateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetSandboxesAgentUpdateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetSandboxesAgentUpdateQueryParamsPtrOutput() GetSandboxesAgentUpdateQueryParamsPtrOutput
+	ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(context.Context) GetSandboxesAgentUpdateQueryParamsPtrOutput
+}
+
+type getSandboxesAgentUpdateQueryParamsPtrType GetSandboxesAgentUpdateQueryParamsArgs
+
+func GetSandboxesAgentUpdateQueryParamsPtr(v *GetSandboxesAgentUpdateQueryParamsArgs) GetSandboxesAgentUpdateQueryParamsPtrInput {
+	return (*getSandboxesAgentUpdateQueryParamsPtrType)(v)
+}
+
+func (*getSandboxesAgentUpdateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSandboxesAgentUpdateQueryParams)(nil)).Elem()
+}
+
+func (i *getSandboxesAgentUpdateQueryParamsPtrType) ToGetSandboxesAgentUpdateQueryParamsPtrOutput() GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return i.ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getSandboxesAgentUpdateQueryParamsPtrType) ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxesAgentUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetSandboxesAgentUpdateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxesAgentUpdateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxesAgentUpdateQueryParams)(nil)).Elem()
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsOutput) ToGetSandboxesAgentUpdateQueryParamsOutput() GetSandboxesAgentUpdateQueryParamsOutput {
+	return o
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsOutput) ToGetSandboxesAgentUpdateQueryParamsOutputWithContext(ctx context.Context) GetSandboxesAgentUpdateQueryParamsOutput {
+	return o
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsOutput) ToGetSandboxesAgentUpdateQueryParamsPtrOutput() GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return o.ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsOutput) ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSandboxesAgentUpdateQueryParams) *GetSandboxesAgentUpdateQueryParams {
+		return &v
+	}).(GetSandboxesAgentUpdateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetSandboxesAgentUpdateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSandboxesAgentUpdateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type GetSandboxesAgentUpdateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxesAgentUpdateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetSandboxesAgentUpdateQueryParams)(nil)).Elem()
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsPtrOutput) ToGetSandboxesAgentUpdateQueryParamsPtrOutput() GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsPtrOutput) ToGetSandboxesAgentUpdateQueryParamsPtrOutputWithContext(ctx context.Context) GetSandboxesAgentUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetSandboxesAgentUpdateQueryParamsPtrOutput) Elem() GetSandboxesAgentUpdateQueryParamsOutput {
+	return o.ApplyT(func(v *GetSandboxesAgentUpdateQueryParams) GetSandboxesAgentUpdateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetSandboxesAgentUpdateQueryParams
+		return ret
+	}).(GetSandboxesAgentUpdateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetSandboxesAgentUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetSandboxesAgentUpdateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 type GetSandboxesCommandsStreamProperties struct {
@@ -4556,7 +4796,7 @@ func (o PtyPtrOutput) Term() pulumi.StringPtrOutput {
 
 // A sandbox.
 type Sandbox struct {
-	// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+	// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
 	Agent *SandboxesSandboxAgent `pulumi:"agent"`
 	// The time the sandbox was created, in ISO 8601 format.
 	CreatedAt string `pulumi:"createdAt"`
@@ -4610,7 +4850,7 @@ func (o SandboxOutput) ToSandboxOutputWithContext(ctx context.Context) SandboxOu
 	return o
 }
 
-// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
 func (o SandboxOutput) Agent() SandboxesSandboxAgentPtrOutput {
 	return o.ApplyT(func(v Sandbox) *SandboxesSandboxAgent { return v.Agent }).(SandboxesSandboxAgentPtrOutput)
 }
@@ -4692,7 +4932,7 @@ func (o SandboxPtrOutput) Elem() SandboxOutput {
 	}).(SandboxOutput)
 }
 
-// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
 func (o SandboxPtrOutput) Agent() SandboxesSandboxAgentPtrOutput {
 	return o.ApplyT(func(v *Sandbox) *SandboxesSandboxAgent {
 		if v == nil {
@@ -4823,6 +5063,203 @@ func (o SandboxArrayOutput) Index(i pulumi.IntInput) SandboxOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Sandbox {
 		return vs[0].([]Sandbox)[vs[1].(int)]
 	}).(SandboxOutput)
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+type SandboxAgentEgress struct {
+	// Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+	AllowHosts []string `pulumi:"allowHosts"`
+	// Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+	AllowIps []string `pulumi:"allowIps"`
+	// The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+	SubnetUuid *string `pulumi:"subnetUuid"`
+	// The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+	VpcUuid *string `pulumi:"vpcUuid"`
+}
+
+// SandboxAgentEgressInput is an input type that accepts SandboxAgentEgressArgs and SandboxAgentEgressOutput values.
+// You can construct a concrete instance of `SandboxAgentEgressInput` via:
+//
+//	SandboxAgentEgressArgs{...}
+type SandboxAgentEgressInput interface {
+	pulumi.Input
+
+	ToSandboxAgentEgressOutput() SandboxAgentEgressOutput
+	ToSandboxAgentEgressOutputWithContext(context.Context) SandboxAgentEgressOutput
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+type SandboxAgentEgressArgs struct {
+	// Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+	AllowHosts pulumi.StringArrayInput `pulumi:"allowHosts"`
+	// Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+	AllowIps pulumi.StringArrayInput `pulumi:"allowIps"`
+	// The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+	SubnetUuid pulumi.StringPtrInput `pulumi:"subnetUuid"`
+	// The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+	VpcUuid pulumi.StringPtrInput `pulumi:"vpcUuid"`
+}
+
+func (SandboxAgentEgressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxAgentEgress)(nil)).Elem()
+}
+
+func (i SandboxAgentEgressArgs) ToSandboxAgentEgressOutput() SandboxAgentEgressOutput {
+	return i.ToSandboxAgentEgressOutputWithContext(context.Background())
+}
+
+func (i SandboxAgentEgressArgs) ToSandboxAgentEgressOutputWithContext(ctx context.Context) SandboxAgentEgressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxAgentEgressOutput)
+}
+
+func (i SandboxAgentEgressArgs) ToSandboxAgentEgressPtrOutput() SandboxAgentEgressPtrOutput {
+	return i.ToSandboxAgentEgressPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxAgentEgressArgs) ToSandboxAgentEgressPtrOutputWithContext(ctx context.Context) SandboxAgentEgressPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxAgentEgressOutput).ToSandboxAgentEgressPtrOutputWithContext(ctx)
+}
+
+// SandboxAgentEgressPtrInput is an input type that accepts SandboxAgentEgressArgs, SandboxAgentEgressPtr and SandboxAgentEgressPtrOutput values.
+// You can construct a concrete instance of `SandboxAgentEgressPtrInput` via:
+//
+//	        SandboxAgentEgressArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxAgentEgressPtrInput interface {
+	pulumi.Input
+
+	ToSandboxAgentEgressPtrOutput() SandboxAgentEgressPtrOutput
+	ToSandboxAgentEgressPtrOutputWithContext(context.Context) SandboxAgentEgressPtrOutput
+}
+
+type sandboxAgentEgressPtrType SandboxAgentEgressArgs
+
+func SandboxAgentEgressPtr(v *SandboxAgentEgressArgs) SandboxAgentEgressPtrInput {
+	return (*sandboxAgentEgressPtrType)(v)
+}
+
+func (*sandboxAgentEgressPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxAgentEgress)(nil)).Elem()
+}
+
+func (i *sandboxAgentEgressPtrType) ToSandboxAgentEgressPtrOutput() SandboxAgentEgressPtrOutput {
+	return i.ToSandboxAgentEgressPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxAgentEgressPtrType) ToSandboxAgentEgressPtrOutputWithContext(ctx context.Context) SandboxAgentEgressPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxAgentEgressPtrOutput)
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+type SandboxAgentEgressOutput struct{ *pulumi.OutputState }
+
+func (SandboxAgentEgressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxAgentEgress)(nil)).Elem()
+}
+
+func (o SandboxAgentEgressOutput) ToSandboxAgentEgressOutput() SandboxAgentEgressOutput {
+	return o
+}
+
+func (o SandboxAgentEgressOutput) ToSandboxAgentEgressOutputWithContext(ctx context.Context) SandboxAgentEgressOutput {
+	return o
+}
+
+func (o SandboxAgentEgressOutput) ToSandboxAgentEgressPtrOutput() SandboxAgentEgressPtrOutput {
+	return o.ToSandboxAgentEgressPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxAgentEgressOutput) ToSandboxAgentEgressPtrOutputWithContext(ctx context.Context) SandboxAgentEgressPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxAgentEgress) *SandboxAgentEgress {
+		return &v
+	}).(SandboxAgentEgressPtrOutput)
+}
+
+// Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+func (o SandboxAgentEgressOutput) AllowHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxAgentEgress) []string { return v.AllowHosts }).(pulumi.StringArrayOutput)
+}
+
+// Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+func (o SandboxAgentEgressOutput) AllowIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxAgentEgress) []string { return v.AllowIps }).(pulumi.StringArrayOutput)
+}
+
+// The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+func (o SandboxAgentEgressOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentEgress) *string { return v.SubnetUuid }).(pulumi.StringPtrOutput)
+}
+
+// The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+func (o SandboxAgentEgressOutput) VpcUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentEgress) *string { return v.VpcUuid }).(pulumi.StringPtrOutput)
+}
+
+type SandboxAgentEgressPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxAgentEgressPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxAgentEgress)(nil)).Elem()
+}
+
+func (o SandboxAgentEgressPtrOutput) ToSandboxAgentEgressPtrOutput() SandboxAgentEgressPtrOutput {
+	return o
+}
+
+func (o SandboxAgentEgressPtrOutput) ToSandboxAgentEgressPtrOutputWithContext(ctx context.Context) SandboxAgentEgressPtrOutput {
+	return o
+}
+
+func (o SandboxAgentEgressPtrOutput) Elem() SandboxAgentEgressOutput {
+	return o.ApplyT(func(v *SandboxAgentEgress) SandboxAgentEgress {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxAgentEgress
+		return ret
+	}).(SandboxAgentEgressOutput)
+}
+
+// Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+func (o SandboxAgentEgressPtrOutput) AllowHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxAgentEgress) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowHosts
+	}).(pulumi.StringArrayOutput)
+}
+
+// Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+func (o SandboxAgentEgressPtrOutput) AllowIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxAgentEgress) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowIps
+	}).(pulumi.StringArrayOutput)
+}
+
+// The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+func (o SandboxAgentEgressPtrOutput) SubnetUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentEgress) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetUuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+func (o SandboxAgentEgressPtrOutput) VpcUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentEgress) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcUuid
+	}).(pulumi.StringPtrOutput)
 }
 
 // The inputs the Crew reads, by name. When set, a turn may carry only these.
@@ -5061,7 +5498,7 @@ func (o SandboxAgentPermissionRuleArrayOutput) Index(i pulumi.IntInput) SandboxA
 	}).(SandboxAgentPermissionRuleOutput)
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 type SandboxAgentSecretsProperties struct {
 	// Fill the credential from your team's connection to an OAuth provider.
 	Oauth *SecretsOauth `pulumi:"oauth"`
@@ -5084,7 +5521,7 @@ type SandboxAgentSecretsPropertiesInput interface {
 	ToSandboxAgentSecretsPropertiesOutputWithContext(context.Context) SandboxAgentSecretsPropertiesOutput
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 type SandboxAgentSecretsPropertiesArgs struct {
 	// Fill the credential from your team's connection to an OAuth provider.
 	Oauth SecretsOauthPtrInput `pulumi:"oauth"`
@@ -5133,7 +5570,7 @@ func (i SandboxAgentSecretsPropertiesMap) ToSandboxAgentSecretsPropertiesMapOutp
 	return pulumi.ToOutputWithContext(ctx, i).(SandboxAgentSecretsPropertiesMapOutput)
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 type SandboxAgentSecretsPropertiesOutput struct{ *pulumi.OutputState }
 
 func (SandboxAgentSecretsPropertiesOutput) ElementType() reflect.Type {
@@ -5467,6 +5904,219 @@ func (o SandboxAgentToolArrayOutput) Index(i pulumi.IntInput) SandboxAgentToolOu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SandboxAgentTool {
 		return vs[0].([]SandboxAgentTool)[vs[1].(int)]
 	}).(SandboxAgentToolOutput)
+}
+
+// A live configuration update of a sandbox's agent.
+type SandboxAgentUpdate struct {
+	// A short explanation, usually of a failed update.
+	Detail *string `pulumi:"detail"`
+	// Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.
+	Error *string `pulumi:"error"`
+	// The time the update ended. Omitted while it runs.
+	FinishedAt *string `pulumi:"finishedAt"`
+	// `update` for a change you requested, or `rollback` for one made by rolling back the sandbox.
+	Kind *string `pulumi:"kind"`
+	// True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.
+	Reverted *bool `pulumi:"reverted"`
+	// The ID of the sandbox.
+	SandboxId *string `pulumi:"sandboxId"`
+	// The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+	Sections []string `pulumi:"sections"`
+	// The time the update started, in ISO 8601 format.
+	StartedAt *string `pulumi:"startedAt"`
+	// `APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.
+	State *string `pulumi:"state"`
+	// The ID of the update.
+	UpdateId *string `pulumi:"updateId"`
+}
+
+// A live configuration update of a sandbox's agent.
+type SandboxAgentUpdateOutput struct{ *pulumi.OutputState }
+
+func (SandboxAgentUpdateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxAgentUpdate)(nil)).Elem()
+}
+
+func (o SandboxAgentUpdateOutput) ToSandboxAgentUpdateOutput() SandboxAgentUpdateOutput {
+	return o
+}
+
+func (o SandboxAgentUpdateOutput) ToSandboxAgentUpdateOutputWithContext(ctx context.Context) SandboxAgentUpdateOutput {
+	return o
+}
+
+// A short explanation, usually of a failed update.
+func (o SandboxAgentUpdateOutput) Detail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.Detail }).(pulumi.StringPtrOutput)
+}
+
+// Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.
+func (o SandboxAgentUpdateOutput) Error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.Error }).(pulumi.StringPtrOutput)
+}
+
+// The time the update ended. Omitted while it runs.
+func (o SandboxAgentUpdateOutput) FinishedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.FinishedAt }).(pulumi.StringPtrOutput)
+}
+
+// `update` for a change you requested, or `rollback` for one made by rolling back the sandbox.
+func (o SandboxAgentUpdateOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+// True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.
+func (o SandboxAgentUpdateOutput) Reverted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *bool { return v.Reverted }).(pulumi.BoolPtrOutput)
+}
+
+// The ID of the sandbox.
+func (o SandboxAgentUpdateOutput) SandboxId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.SandboxId }).(pulumi.StringPtrOutput)
+}
+
+// The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+func (o SandboxAgentUpdateOutput) Sections() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) []string { return v.Sections }).(pulumi.StringArrayOutput)
+}
+
+// The time the update started, in ISO 8601 format.
+func (o SandboxAgentUpdateOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.StartedAt }).(pulumi.StringPtrOutput)
+}
+
+// `APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.
+func (o SandboxAgentUpdateOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.State }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the update.
+func (o SandboxAgentUpdateOutput) UpdateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxAgentUpdate) *string { return v.UpdateId }).(pulumi.StringPtrOutput)
+}
+
+type SandboxAgentUpdatePtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxAgentUpdatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxAgentUpdate)(nil)).Elem()
+}
+
+func (o SandboxAgentUpdatePtrOutput) ToSandboxAgentUpdatePtrOutput() SandboxAgentUpdatePtrOutput {
+	return o
+}
+
+func (o SandboxAgentUpdatePtrOutput) ToSandboxAgentUpdatePtrOutputWithContext(ctx context.Context) SandboxAgentUpdatePtrOutput {
+	return o
+}
+
+func (o SandboxAgentUpdatePtrOutput) Elem() SandboxAgentUpdateOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) SandboxAgentUpdate {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxAgentUpdate
+		return ret
+	}).(SandboxAgentUpdateOutput)
+}
+
+// A short explanation, usually of a failed update.
+func (o SandboxAgentUpdatePtrOutput) Detail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Detail
+	}).(pulumi.StringPtrOutput)
+}
+
+// Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.
+func (o SandboxAgentUpdatePtrOutput) Error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Error
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time the update ended. Omitted while it runs.
+func (o SandboxAgentUpdatePtrOutput) FinishedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FinishedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// `update` for a change you requested, or `rollback` for one made by rolling back the sandbox.
+func (o SandboxAgentUpdatePtrOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Kind
+	}).(pulumi.StringPtrOutput)
+}
+
+// True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.
+func (o SandboxAgentUpdatePtrOutput) Reverted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Reverted
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The ID of the sandbox.
+func (o SandboxAgentUpdatePtrOutput) SandboxId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SandboxId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+func (o SandboxAgentUpdatePtrOutput) Sections() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Sections
+	}).(pulumi.StringArrayOutput)
+}
+
+// The time the update started, in ISO 8601 format.
+func (o SandboxAgentUpdatePtrOutput) StartedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StartedAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// `APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.
+func (o SandboxAgentUpdatePtrOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.State
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ID of the update.
+func (o SandboxAgentUpdatePtrOutput) UpdateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxAgentUpdate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UpdateId
+	}).(pulumi.StringPtrOutput)
 }
 
 // A command running in a sandbox.
@@ -6841,7 +7491,7 @@ func (o SandboxMountArrayOutput) Index(i pulumi.IntInput) SandboxMountOutput {
 	}).(SandboxMountOutput)
 }
 
-// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 type SandboxNetwork struct {
 	// Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
 	AllowHosts []string `pulumi:"allowHosts"`
@@ -6864,7 +7514,7 @@ type SandboxNetworkInput interface {
 	ToSandboxNetworkOutputWithContext(context.Context) SandboxNetworkOutput
 }
 
-// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 type SandboxNetworkArgs struct {
 	// Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
 	AllowHosts pulumi.StringArrayInput `pulumi:"allowHosts"`
@@ -6929,7 +7579,7 @@ func (i *sandboxNetworkPtrType) ToSandboxNetworkPtrOutputWithContext(ctx context
 	return pulumi.ToOutputWithContext(ctx, i).(SandboxNetworkPtrOutput)
 }
 
-// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 type SandboxNetworkOutput struct{ *pulumi.OutputState }
 
 func (SandboxNetworkOutput) ElementType() reflect.Type {
@@ -15277,23 +15927,33 @@ func (o SandboxesRollbackQueryParamsPtrOutput) Create() SandboxesRollbackCreateQ
 	}).(SandboxesRollbackCreateQueryParamsPtrOutput)
 }
 
-// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
 type SandboxesSandboxAgent struct {
+	// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+	AllowInternetAccess *bool `pulumi:"allowInternetAccess"`
+	// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+	Egress *SandboxAgentEgress `pulumi:"egress"`
 	// Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
 	Framework *SandboxesSandboxAgentFramework `pulumi:"framework"`
 	// The agent to run: `claude-code`, `opencode`, `codex`, `cursor`, `hermes`, `openhands`, `crewai`, `langgraph` or `codex-agentapi`. `hermes` and `openhands` do not pause when idle: pause or delete the sandbox when it is not in use. `openhands` and `crewai` are available to enrolled teams only. `crewai` and `langgraph` run the code that `framework` names. `codex-agentapi` runs its agent loop at OpenAI, so its sandbox cannot be snapshotted, forked or rolled back (`FAILED_PRECONDITION`).
 	Harness string `pulumi:"harness"`
 	// For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
 	Inputs *SandboxesSandboxAgentInputs `pulumi:"inputs"`
+	// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	KeepWarm *bool `pulumi:"keepWarm"`
 	// The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 	Model *string `pulumi:"model"`
+	// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	Name *string `pulumi:"name"`
 	// For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
 	OpenaiSessionId *string `pulumi:"openaiSessionId"`
 	// Which tools the agent may use without asking. Empty keeps the agent's default policy.
 	Permissions *SandboxesSandboxAgentPermissions `pulumi:"permissions"`
-	// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+	// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+	ResumeOnTopoff *bool `pulumi:"resumeOnTopoff"`
+	// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 	RuntimeConfig interface{} `pulumi:"runtimeConfig"`
-	// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+	// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 	Secrets map[string]SandboxAgentSecretsProperties `pulumi:"secrets"`
 	// Inline skills installed into the agent's workspace at boot.
 	Skills []SandboxAgentSkill `pulumi:"skills"`
@@ -15303,7 +15963,7 @@ type SandboxesSandboxAgent struct {
 	Tools []SandboxAgentTool `pulumi:"tools"`
 }
 
-// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
 type SandboxesSandboxAgentOutput struct{ *pulumi.OutputState }
 
 func (SandboxesSandboxAgentOutput) ElementType() reflect.Type {
@@ -15316,6 +15976,16 @@ func (o SandboxesSandboxAgentOutput) ToSandboxesSandboxAgentOutput() SandboxesSa
 
 func (o SandboxesSandboxAgentOutput) ToSandboxesSandboxAgentOutputWithContext(ctx context.Context) SandboxesSandboxAgentOutput {
 	return o
+}
+
+// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+func (o SandboxesSandboxAgentOutput) AllowInternetAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxesSandboxAgent) *bool { return v.AllowInternetAccess }).(pulumi.BoolPtrOutput)
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+func (o SandboxesSandboxAgentOutput) Egress() SandboxAgentEgressPtrOutput {
+	return o.ApplyT(func(v SandboxesSandboxAgent) *SandboxAgentEgress { return v.Egress }).(SandboxAgentEgressPtrOutput)
 }
 
 // Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
@@ -15333,9 +16003,19 @@ func (o SandboxesSandboxAgentOutput) Inputs() SandboxesSandboxAgentInputsPtrOutp
 	return o.ApplyT(func(v SandboxesSandboxAgent) *SandboxesSandboxAgentInputs { return v.Inputs }).(SandboxesSandboxAgentInputsPtrOutput)
 }
 
+// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o SandboxesSandboxAgentOutput) KeepWarm() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxesSandboxAgent) *bool { return v.KeepWarm }).(pulumi.BoolPtrOutput)
+}
+
 // The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 func (o SandboxesSandboxAgentOutput) Model() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SandboxesSandboxAgent) *string { return v.Model }).(pulumi.StringPtrOutput)
+}
+
+// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o SandboxesSandboxAgentOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxesSandboxAgent) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
@@ -15348,12 +16028,17 @@ func (o SandboxesSandboxAgentOutput) Permissions() SandboxesSandboxAgentPermissi
 	return o.ApplyT(func(v SandboxesSandboxAgent) *SandboxesSandboxAgentPermissions { return v.Permissions }).(SandboxesSandboxAgentPermissionsPtrOutput)
 }
 
-// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o SandboxesSandboxAgentOutput) ResumeOnTopoff() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxesSandboxAgent) *bool { return v.ResumeOnTopoff }).(pulumi.BoolPtrOutput)
+}
+
+// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 func (o SandboxesSandboxAgentOutput) RuntimeConfig() pulumi.AnyOutput {
 	return o.ApplyT(func(v SandboxesSandboxAgent) interface{} { return v.RuntimeConfig }).(pulumi.AnyOutput)
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 func (o SandboxesSandboxAgentOutput) Secrets() SandboxAgentSecretsPropertiesMapOutput {
 	return o.ApplyT(func(v SandboxesSandboxAgent) map[string]SandboxAgentSecretsProperties { return v.Secrets }).(SandboxAgentSecretsPropertiesMapOutput)
 }
@@ -15397,6 +16082,26 @@ func (o SandboxesSandboxAgentPtrOutput) Elem() SandboxesSandboxAgentOutput {
 	}).(SandboxesSandboxAgentOutput)
 }
 
+// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+func (o SandboxesSandboxAgentPtrOutput) AllowInternetAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxesSandboxAgent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowInternetAccess
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+func (o SandboxesSandboxAgentPtrOutput) Egress() SandboxAgentEgressPtrOutput {
+	return o.ApplyT(func(v *SandboxesSandboxAgent) *SandboxAgentEgress {
+		if v == nil {
+			return nil
+		}
+		return v.Egress
+	}).(SandboxAgentEgressPtrOutput)
+}
+
 // Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
 func (o SandboxesSandboxAgentPtrOutput) Framework() SandboxesSandboxAgentFrameworkPtrOutput {
 	return o.ApplyT(func(v *SandboxesSandboxAgent) *SandboxesSandboxAgentFramework {
@@ -15427,6 +16132,16 @@ func (o SandboxesSandboxAgentPtrOutput) Inputs() SandboxesSandboxAgentInputsPtrO
 	}).(SandboxesSandboxAgentInputsPtrOutput)
 }
 
+// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o SandboxesSandboxAgentPtrOutput) KeepWarm() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxesSandboxAgent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.KeepWarm
+	}).(pulumi.BoolPtrOutput)
+}
+
 // The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
 func (o SandboxesSandboxAgentPtrOutput) Model() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SandboxesSandboxAgent) *string {
@@ -15434,6 +16149,16 @@ func (o SandboxesSandboxAgentPtrOutput) Model() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Model
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o SandboxesSandboxAgentPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxesSandboxAgent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -15457,7 +16182,17 @@ func (o SandboxesSandboxAgentPtrOutput) Permissions() SandboxesSandboxAgentPermi
 	}).(SandboxesSandboxAgentPermissionsPtrOutput)
 }
 
-// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+func (o SandboxesSandboxAgentPtrOutput) ResumeOnTopoff() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxesSandboxAgent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ResumeOnTopoff
+	}).(pulumi.BoolPtrOutput)
+}
+
+// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
 func (o SandboxesSandboxAgentPtrOutput) RuntimeConfig() pulumi.AnyOutput {
 	return o.ApplyT(func(v *SandboxesSandboxAgent) interface{} {
 		if v == nil {
@@ -15467,7 +16202,7 @@ func (o SandboxesSandboxAgentPtrOutput) RuntimeConfig() pulumi.AnyOutput {
 	}).(pulumi.AnyOutput)
 }
 
-// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 func (o SandboxesSandboxAgentPtrOutput) Secrets() SandboxAgentSecretsPropertiesMapOutput {
 	return o.ApplyT(func(v *SandboxesSandboxAgent) map[string]SandboxAgentSecretsProperties {
 		if v == nil {
@@ -19192,6 +19927,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AgentPtrInput)(nil)).Elem(), AgentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxeQueryParamsInput)(nil)).Elem(), GetSandboxeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxeQueryParamsPtrInput)(nil)).Elem(), GetSandboxeQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesAgentUpdateQueryParamsInput)(nil)).Elem(), GetSandboxesAgentUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesAgentUpdateQueryParamsPtrInput)(nil)).Elem(), GetSandboxesAgentUpdateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesCommandsStreamQueryParamsInput)(nil)).Elem(), GetSandboxesCommandsStreamQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesCommandsStreamQueryParamsPtrInput)(nil)).Elem(), GetSandboxesCommandsStreamQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxesExecQueryParamsInput)(nil)).Elem(), GetSandboxesExecQueryParamsArgs{})
@@ -19231,6 +19968,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListSandboxesWorkspacesQueryParamsPtrInput)(nil)).Elem(), ListSandboxesWorkspacesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PtyInput)(nil)).Elem(), PtyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PtyPtrInput)(nil)).Elem(), PtyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxAgentEgressInput)(nil)).Elem(), SandboxAgentEgressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxAgentEgressPtrInput)(nil)).Elem(), SandboxAgentEgressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxAgentInputsSchemaPropertiesInput)(nil)).Elem(), SandboxAgentInputsSchemaPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxAgentInputsSchemaPropertiesMapInput)(nil)).Elem(), SandboxAgentInputsSchemaPropertiesMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxAgentPermissionRuleInput)(nil)).Elem(), SandboxAgentPermissionRuleArgs{})
@@ -19408,6 +20147,8 @@ func init() {
 	pulumi.RegisterOutputType(ForkedSandboxPtrOutput{})
 	pulumi.RegisterOutputType(GetSandboxeQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetSandboxeQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetSandboxesAgentUpdateQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetSandboxesAgentUpdateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSandboxesCommandsStreamQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetSandboxesCommandsStreamQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSandboxesExecQueryParamsOutput{})
@@ -19452,6 +20193,8 @@ func init() {
 	pulumi.RegisterOutputType(SandboxOutput{})
 	pulumi.RegisterOutputType(SandboxPtrOutput{})
 	pulumi.RegisterOutputType(SandboxArrayOutput{})
+	pulumi.RegisterOutputType(SandboxAgentEgressOutput{})
+	pulumi.RegisterOutputType(SandboxAgentEgressPtrOutput{})
 	pulumi.RegisterOutputType(SandboxAgentInputsSchemaPropertiesOutput{})
 	pulumi.RegisterOutputType(SandboxAgentInputsSchemaPropertiesMapOutput{})
 	pulumi.RegisterOutputType(SandboxAgentPermissionRuleOutput{})
@@ -19462,6 +20205,8 @@ func init() {
 	pulumi.RegisterOutputType(SandboxAgentSkillArrayOutput{})
 	pulumi.RegisterOutputType(SandboxAgentToolOutput{})
 	pulumi.RegisterOutputType(SandboxAgentToolArrayOutput{})
+	pulumi.RegisterOutputType(SandboxAgentUpdateOutput{})
+	pulumi.RegisterOutputType(SandboxAgentUpdatePtrOutput{})
 	pulumi.RegisterOutputType(SandboxCommandOutput{})
 	pulumi.RegisterOutputType(SandboxCommandArrayOutput{})
 	pulumi.RegisterOutputType(SandboxCommandEventOutput{})

@@ -5709,7 +5709,7 @@ func (o ApiDeploymentPtrOutput) Visibility() ApiDeploymentVisibilityPtrOutput {
 	}).(ApiDeploymentVisibilityPtrOutput)
 }
 
-// Dropbox Data Source
+// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 type ApiDropboxDataSource struct {
 	Folder *string `pulumi:"folder"`
 	// Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens for reference.
@@ -5727,7 +5727,7 @@ type ApiDropboxDataSourceInput interface {
 	ToApiDropboxDataSourceOutputWithContext(context.Context) ApiDropboxDataSourceOutput
 }
 
-// Dropbox Data Source
+// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 type ApiDropboxDataSourceArgs struct {
 	Folder pulumi.StringPtrInput `pulumi:"folder"`
 	// Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens for reference.
@@ -5787,7 +5787,7 @@ func (i *apiDropboxDataSourcePtrType) ToApiDropboxDataSourcePtrOutputWithContext
 	return pulumi.ToOutputWithContext(ctx, i).(ApiDropboxDataSourcePtrOutput)
 }
 
-// Dropbox Data Source
+// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 type ApiDropboxDataSourceOutput struct{ *pulumi.OutputState }
 
 func (ApiDropboxDataSourceOutput) ElementType() reflect.Type {
@@ -9465,7 +9465,7 @@ type ApiKBDataSource struct {
 	BucketRegion      *string                           `pulumi:"bucketRegion"`
 	ChunkingAlgorithm *ApiKBDataSourceChunkingAlgorithm `pulumi:"chunkingAlgorithm"`
 	ChunkingOptions   *ApiChunkingOptions               `pulumi:"chunkingOptions"`
-	// Dropbox Data Source
+	// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 	DropboxDataSource *ApiDropboxDataSource `pulumi:"dropboxDataSource"`
 	// File to upload as data source for knowledge base.
 	FileUploadDataSource *ApiFileUploadDataSource `pulumi:"fileUploadDataSource"`
@@ -9513,7 +9513,7 @@ type ApiKBDataSourceArgs struct {
 	BucketRegion      pulumi.StringPtrInput                    `pulumi:"bucketRegion"`
 	ChunkingAlgorithm ApiKBDataSourceChunkingAlgorithmPtrInput `pulumi:"chunkingAlgorithm"`
 	ChunkingOptions   ApiChunkingOptionsPtrInput               `pulumi:"chunkingOptions"`
-	// Dropbox Data Source
+	// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 	DropboxDataSource ApiDropboxDataSourcePtrInput `pulumi:"dropboxDataSource"`
 	// File to upload as data source for knowledge base.
 	FileUploadDataSource ApiFileUploadDataSourcePtrInput `pulumi:"fileUploadDataSource"`
@@ -9612,7 +9612,7 @@ func (o ApiKBDataSourceOutput) ChunkingOptions() ApiChunkingOptionsPtrOutput {
 	return o.ApplyT(func(v ApiKBDataSource) *ApiChunkingOptions { return v.ChunkingOptions }).(ApiChunkingOptionsPtrOutput)
 }
 
-// Dropbox Data Source
+// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 func (o ApiKBDataSourceOutput) DropboxDataSource() ApiDropboxDataSourcePtrOutput {
 	return o.ApplyT(func(v ApiKBDataSource) *ApiDropboxDataSource { return v.DropboxDataSource }).(ApiDropboxDataSourcePtrOutput)
 }

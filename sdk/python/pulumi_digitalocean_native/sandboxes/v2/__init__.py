@@ -7,6 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_sandboxes_agent import *
 from .execute_sandboxes_agent_approval import *
 from .execute_sandboxes_agent_cancel import *
 from .execute_sandboxes_agent_run import *
@@ -29,6 +30,7 @@ from .execute_sandboxes_resume import *
 from .execute_sandboxes_rollback import *
 from .get_sandboxe import *
 from .get_sandboxes_agent_event import *
+from .get_sandboxes_agent_update import *
 from .get_sandboxes_commands_stream import *
 from .get_sandboxes_exec import *
 from .get_sandboxes_exec_stream import *

@@ -12,11 +12,19 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 {
 
     /// <summary>
-    /// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+    /// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
     /// </summary>
     [OutputType]
     public sealed class SandboxesSandboxAgent
     {
+        /// <summary>
+        /// False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+        /// </summary>
+        public readonly bool? AllowInternetAccess;
+        /// <summary>
+        /// The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+        /// </summary>
+        public readonly Outputs.SandboxAgentEgress? Egress;
         /// <summary>
         /// Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
         /// </summary>
@@ -30,9 +38,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// </summary>
         public readonly Outputs.SandboxesSandboxAgentInputs? Inputs;
         /// <summary>
+        /// Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        /// </summary>
+        public readonly bool? KeepWarm;
+        /// <summary>
         /// The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
         /// </summary>
         public readonly string? Model;
+        /// <summary>
+        /// The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        /// </summary>
+        public readonly string? Name;
         /// <summary>
         /// For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
         /// </summary>
@@ -42,11 +58,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
         /// </summary>
         public readonly Outputs.SandboxesSandboxAgentPermissions? Permissions;
         /// <summary>
-        /// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+        /// Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        /// </summary>
+        public readonly bool? ResumeOnTopoff;
+        /// <summary>
+        /// For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
         /// </summary>
         public readonly object? RuntimeConfig;
         /// <summary>
-        /// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        /// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
         /// </summary>
         public readonly ImmutableDictionary<string, Outputs.SandboxAgentSecretsProperties>? Secrets;
         /// <summary>
@@ -64,17 +84,27 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 
         [OutputConstructor]
         private SandboxesSandboxAgent(
+            bool? allowInternetAccess,
+
+            Outputs.SandboxAgentEgress? egress,
+
             Outputs.SandboxesSandboxAgentFramework? framework,
 
             string harness,
 
             Outputs.SandboxesSandboxAgentInputs? inputs,
 
+            bool? keepWarm,
+
             string? model,
+
+            string? name,
 
             string? openaiSessionId,
 
             Outputs.SandboxesSandboxAgentPermissions? permissions,
+
+            bool? resumeOnTopoff,
 
             object? runtimeConfig,
 
@@ -86,12 +116,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
 
             ImmutableArray<Outputs.SandboxAgentTool> tools)
         {
+            AllowInternetAccess = allowInternetAccess;
+            Egress = egress;
             Framework = framework;
             Harness = harness;
             Inputs = inputs;
+            KeepWarm = keepWarm;
             Model = model;
+            Name = name;
             OpenaiSessionId = openaiSessionId;
             Permissions = permissions;
+            ResumeOnTopoff = resumeOnTopoff;
             RuntimeConfig = runtimeConfig;
             Secrets = secrets;
             Skills = skills;

@@ -69,7 +69,7 @@ export class Sandboxe extends pulumi.CustomResource {
      */
     declare public readonly mounts: pulumi.Output<outputs.sandboxes.v2.SandboxMount[] | undefined>;
     /**
-     * Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+     * Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
      */
     declare public readonly network: pulumi.Output<outputs.sandboxes.v2.SandboxNetwork | undefined>;
     /**
@@ -173,7 +173,7 @@ export interface SandboxeArgs {
      */
     mounts?: pulumi.Input<pulumi.Input<inputs.sandboxes.v2.SandboxMountArgs>[] | undefined>;
     /**
-     * Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+     * Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
      */
     network?: pulumi.Input<inputs.sandboxes.v2.SandboxNetworkArgs | undefined>;
     /**

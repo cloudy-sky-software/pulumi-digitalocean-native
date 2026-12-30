@@ -17814,7 +17814,7 @@ export namespace gen_ai {
         }
 
         /**
-         * Dropbox Data Source
+         * Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
          */
         export interface ApiDropboxDataSource {
             folder?: string;
@@ -18447,7 +18447,7 @@ export namespace gen_ai {
             chunkingAlgorithm?: enums.gen_ai.v2.ApiKBDataSourceChunkingAlgorithm;
             chunkingOptions?: outputs.gen_ai.v2.ApiChunkingOptions;
             /**
-             * Dropbox Data Source
+             * Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
              */
             dropboxDataSource?: outputs.gen_ai.v2.ApiDropboxDataSource;
             /**
@@ -32432,6 +32432,14 @@ export namespace sandboxes {
          */
         export interface Agent {
             /**
+             * False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+             */
+            allowInternetAccess?: boolean;
+            /**
+             * The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+             */
+            egress?: outputs.sandboxes.v2.SandboxAgentEgress;
+            /**
              * Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
              */
             framework?: outputs.sandboxes.v2.SandboxeSandboxAgentFramework;
@@ -32444,9 +32452,17 @@ export namespace sandboxes {
              */
             inputs?: outputs.sandboxes.v2.SandboxeSandboxAgentInputs;
             /**
+             * Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+             */
+            keepWarm?: boolean;
+            /**
              * The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
              */
             model?: string;
+            /**
+             * The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+             */
+            name?: string;
             /**
              * For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
              */
@@ -32456,11 +32472,15 @@ export namespace sandboxes {
              */
             permissions?: outputs.sandboxes.v2.SandboxeSandboxAgentPermissions;
             /**
-             * For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+             * Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+             */
+            resumeOnTopoff?: boolean;
+            /**
+             * For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
              */
             runtimeConfig?: any;
             /**
-             * Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+             * Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
              */
             secrets?: {[key: string]: outputs.sandboxes.v2.SandboxAgentSecretsProperties};
             /**
@@ -32655,7 +32675,7 @@ export namespace sandboxes {
          */
         export interface Sandbox {
             /**
-             * The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+             * The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
              */
             agent?: outputs.sandboxes.v2.SandboxesSandboxAgent;
             /**
@@ -32713,6 +32733,28 @@ export namespace sandboxes {
         }
 
         /**
+         * The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+         */
+        export interface SandboxAgentEgress {
+            /**
+             * Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+             */
+            allowHosts?: string[];
+            /**
+             * Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+             */
+            allowIps?: string[];
+            /**
+             * The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+             */
+            subnetUuid?: string;
+            /**
+             * The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+             */
+            vpcUuid?: string;
+        }
+
+        /**
          * The inputs the Crew reads, by name. When set, a turn may carry only these.
          */
         export interface SandboxAgentInputsSchemaProperties {
@@ -32749,7 +32791,7 @@ export namespace sandboxes {
         }
 
         /**
-         * Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+         * Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
          */
         export interface SandboxAgentSecretsProperties {
             /**
@@ -32824,6 +32866,52 @@ export namespace sandboxes {
              * HTTPS URL of an inline MCP server. Omit for a catalog ref.
              */
             url?: string;
+        }
+
+        /**
+         * A live configuration update of a sandbox's agent.
+         */
+        export interface SandboxAgentUpdate {
+            /**
+             * A short explanation, usually of a failed update.
+             */
+            detail?: string;
+            /**
+             * Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.
+             */
+            error?: string;
+            /**
+             * The time the update ended. Omitted while it runs.
+             */
+            finishedAt?: string;
+            /**
+             * `update` for a change you requested, or `rollback` for one made by rolling back the sandbox.
+             */
+            kind?: string;
+            /**
+             * True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.
+             */
+            reverted?: boolean;
+            /**
+             * The ID of the sandbox.
+             */
+            sandboxId?: string;
+            /**
+             * The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+             */
+            sections?: string[];
+            /**
+             * The time the update started, in ISO 8601 format.
+             */
+            startedAt?: string;
+            /**
+             * `APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.
+             */
+            state?: string;
+            /**
+             * The ID of the update.
+             */
+            updateId?: string;
         }
 
         /**
@@ -33122,7 +33210,7 @@ export namespace sandboxes {
         }
 
         /**
-         * Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+         * Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
          */
         export interface SandboxNetwork {
             /**
@@ -33766,9 +33854,17 @@ export namespace sandboxes {
         }
 
         /**
-         * The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+         * The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
          */
         export interface SandboxesSandboxAgent {
+            /**
+             * False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+             */
+            allowInternetAccess?: boolean;
+            /**
+             * The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+             */
+            egress?: outputs.sandboxes.v2.SandboxAgentEgress;
             /**
              * Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
              */
@@ -33782,9 +33878,17 @@ export namespace sandboxes {
              */
             inputs?: outputs.sandboxes.v2.SandboxesSandboxAgentInputs;
             /**
+             * Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+             */
+            keepWarm?: boolean;
+            /**
              * The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
              */
             model?: string;
+            /**
+             * The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+             */
+            name?: string;
             /**
              * For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
              */
@@ -33794,11 +33898,15 @@ export namespace sandboxes {
              */
             permissions?: outputs.sandboxes.v2.SandboxesSandboxAgentPermissions;
             /**
-             * For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+             * Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+             */
+            resumeOnTopoff?: boolean;
+            /**
+             * For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
              */
             runtimeConfig?: any;
             /**
-             * Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+             * Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
              */
             secrets?: {[key: string]: outputs.sandboxes.v2.SandboxAgentSecretsProperties};
             /**

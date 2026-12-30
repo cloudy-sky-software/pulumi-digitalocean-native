@@ -32311,7 +32311,7 @@
             ]
         },
         "digitalocean-native:gen-ai/v2:ApiDropboxDataSource": {
-            "description": "Dropbox Data Source",
+            "description": "Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.",
             "properties": {
                 "folder": {
                     "type": "string"
@@ -33773,7 +33773,7 @@
                 },
                 "dropboxDataSource": {
                     "$ref": "#/types/digitalocean-native:gen-ai/v2:ApiDropboxDataSource",
-                    "description": "Dropbox Data Source"
+                    "description": "Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox."
                 },
                 "fileUploadDataSource": {
                     "$ref": "#/types/digitalocean-native:gen-ai/v2:ApiFileUploadDataSource",
@@ -65049,6 +65049,14 @@
         "digitalocean-native:sandboxes/v2:Agent": {
             "description": "Create the sandbox with a managed coding agent already running in it. The template must be one that carries the agent (for example `coding-claude-code` for harness `claude-code`). `env_vars` are given to the agent as secrets. May be combined with `workspace_id`. Cannot be combined with `restore_from_snapshot_id` or `mounts`. Omit it for a sandbox without an agent.",
             "properties": {
+                "allowInternetAccess": {
+                    "type": "boolean",
+                    "description": "False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox."
+                },
+                "egress": {
+                    "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxAgentEgress",
+                    "description": "The current allow lists and VPC. Omitted when there are none. Set it at create with `network`."
+                },
                 "framework": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxeSandboxAgentFramework",
                     "description": "Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot."
@@ -65061,9 +65069,17 @@
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxeSandboxAgentInputs",
                     "description": "For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs."
                 },
+                "keepWarm": {
+                    "type": "boolean",
+                    "description": "Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`."
+                },
                 "model": {
                     "type": "string",
                     "description": "The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`."
                 },
                 "openaiSessionId": {
                     "type": "string",
@@ -65073,16 +65089,20 @@
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxeSandboxAgentPermissions",
                     "description": "Which tools the agent may use without asking. Empty keeps the agent's default policy."
                 },
+                "resumeOnTopoff": {
+                    "type": "boolean",
+                    "description": "Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`."
+                },
                 "runtimeConfig": {
                     "$ref": "pulumi.json#/Any",
-                    "description": "For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged."
+                    "description": "For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned."
                 },
                 "secrets": {
                     "type": "object",
                     "additionalProperties": {
                         "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxAgentSecretsProperties"
                     },
-                    "description": "Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned."
+                    "description": "Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set."
                 },
                 "skills": {
                     "type": "array",
@@ -65362,6 +65382,28 @@
                     "type": "boolean",
                     "description": "Write the selected history and then close the stream, rather than going live.",
                     "default": false
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:sandboxes/v2:GetSandboxesAgentUpdateProperties": {
+            "properties": {
+                "update": {
+                    "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxAgentUpdate",
+                    "description": "A live configuration update of a sandbox's agent."
+                }
+            },
+            "type": "object"
+        },
+        "digitalocean-native:sandboxes/v2:GetSandboxesAgentUpdateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
                 }
             },
             "type": "object"
@@ -66124,7 +66166,7 @@
             "properties": {
                 "agent": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesSandboxAgent",
-                    "description": "The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned."
+                    "description": "The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned."
                 },
                 "createdAt": {
                     "type": "string",
@@ -66179,6 +66221,34 @@
                 "template"
             ]
         },
+        "digitalocean-native:sandboxes/v2:SandboxAgentEgress": {
+            "description": "The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.",
+            "properties": {
+                "allowHosts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on."
+                },
+                "allowIps": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted."
+                },
+                "subnetUuid": {
+                    "type": "string",
+                    "description": "The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`."
+                },
+                "vpcUuid": {
+                    "type": "string",
+                    "description": "The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only."
+                }
+            },
+            "type": "object"
+        },
         "digitalocean-native:sandboxes/v2:SandboxAgentInputsSchemaProperties": {
             "description": "The inputs the Crew reads, by name. When set, a turn may carry only these.",
             "properties": {
@@ -66226,7 +66296,7 @@
             ]
         },
         "digitalocean-native:sandboxes/v2:SandboxAgentSecretsProperties": {
-            "description": "Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.",
+            "description": "Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.",
             "properties": {
                 "oauth": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SecretsOauth",
@@ -66322,6 +66392,55 @@
             "required": [
                 "name"
             ]
+        },
+        "digitalocean-native:sandboxes/v2:SandboxAgentUpdate": {
+            "description": "A live configuration update of a sandbox's agent.",
+            "properties": {
+                "detail": {
+                    "type": "string",
+                    "description": "A short explanation, usually of a failed update."
+                },
+                "error": {
+                    "type": "string",
+                    "description": "Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox."
+                },
+                "finishedAt": {
+                    "type": "string",
+                    "description": "The time the update ended. Omitted while it runs."
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "`update` for a change you requested, or `rollback` for one made by rolling back the sandbox."
+                },
+                "reverted": {
+                    "type": "boolean",
+                    "description": "True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies."
+                },
+                "sandboxId": {
+                    "type": "string",
+                    "description": "The ID of the sandbox."
+                },
+                "sections": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`."
+                },
+                "startedAt": {
+                    "type": "string",
+                    "description": "The time the update started, in ISO 8601 format."
+                },
+                "state": {
+                    "type": "string",
+                    "description": "`APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`."
+                },
+                "updateId": {
+                    "type": "string",
+                    "description": "The ID of the update."
+                }
+            },
+            "type": "object"
         },
         "digitalocean-native:sandboxes/v2:SandboxCommand": {
             "description": "A command running in a sandbox.",
@@ -66653,7 +66772,7 @@
             "type": "object"
         },
         "digitalocean-native:sandboxes/v2:SandboxNetwork": {
-            "description": "Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.",
+            "description": "Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.",
             "properties": {
                 "allowHosts": {
                     "type": "array",
@@ -67450,8 +67569,16 @@
             "type": "object"
         },
         "digitalocean-native:sandboxes/v2:SandboxesSandboxAgent": {
-            "description": "The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.",
+            "description": "The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.",
             "properties": {
+                "allowInternetAccess": {
+                    "type": "boolean",
+                    "description": "False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox."
+                },
+                "egress": {
+                    "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxAgentEgress",
+                    "description": "The current allow lists and VPC. Omitted when there are none. Set it at create with `network`."
+                },
                 "framework": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesSandboxAgentFramework",
                     "description": "Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot."
@@ -67464,9 +67591,17 @@
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesSandboxAgentInputs",
                     "description": "For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs."
                 },
+                "keepWarm": {
+                    "type": "boolean",
+                    "description": "Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`."
+                },
                 "model": {
                     "type": "string",
                     "description": "The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`."
                 },
                 "openaiSessionId": {
                     "type": "string",
@@ -67476,16 +67611,20 @@
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxesSandboxAgentPermissions",
                     "description": "Which tools the agent may use without asking. Empty keeps the agent's default policy."
                 },
+                "resumeOnTopoff": {
+                    "type": "boolean",
+                    "description": "Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`."
+                },
                 "runtimeConfig": {
                     "$ref": "pulumi.json#/Any",
-                    "description": "For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged."
+                    "description": "For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned."
                 },
                 "secrets": {
                     "type": "object",
                     "additionalProperties": {
                         "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxAgentSecretsProperties"
                     },
-                    "description": "Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned."
+                    "description": "Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set."
                 },
                 "skills": {
                     "type": "array",
@@ -83950,7 +84089,7 @@
                 },
                 "network": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxNetwork",
-                    "description": "Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required."
+                    "description": "Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required."
                 },
                 "queryParams": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxeQueryParams",
@@ -84017,7 +84156,7 @@
                 },
                 "network": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxNetwork",
-                    "description": "Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required."
+                    "description": "Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required."
                 },
                 "queryParams": {
                     "$ref": "#/types/digitalocean-native:sandboxes/v2:SandboxeQueryParams",
@@ -99975,6 +100114,20 @@
                 ]
             }
         },
+        "digitalocean-native:sandboxes/v2:executeSandboxesAgent": {
+            "inputs": {
+                "properties": {
+                    "sandboxId": {
+                        "type": "string",
+                        "description": "The unique ID of the sandbox."
+                    }
+                },
+                "required": [
+                    "sandboxId"
+                ]
+            },
+            "outputs": {}
+        },
         "digitalocean-native:sandboxes/v2:executeSandboxesAgentApproval": {
             "inputs": {
                 "properties": {
@@ -100994,6 +101147,31 @@
                 "required": [
                     "sandboxId"
                 ]
+            }
+        },
+        "digitalocean-native:sandboxes/v2:getSandboxesAgentUpdate": {
+            "inputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/digitalocean-native:sandboxes/v2:GetSandboxesAgentUpdateQueryParams",
+                        "description": "Query params to send with the API request."
+                    },
+                    "sandboxId": {
+                        "type": "string",
+                        "description": "The unique ID of the sandbox."
+                    },
+                    "updateId": {
+                        "type": "string",
+                        "description": "The ID of the update, from the response of the agent `PATCH`."
+                    }
+                },
+                "required": [
+                    "sandboxId",
+                    "updateId"
+                ]
+            },
+            "outputs": {
+                "$ref": "#/types/digitalocean-native:sandboxes/v2:GetSandboxesAgentUpdateProperties"
             }
         },
         "digitalocean-native:sandboxes/v2:getSandboxesCommandsStream": {

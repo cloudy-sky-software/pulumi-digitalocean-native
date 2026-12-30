@@ -6246,6 +6246,14 @@ components:
             required: true
             schema:
                 type: string
+        agent_update_id:
+            description: The ID of the update, from the response of the agent `PATCH`.
+            example: 019b0000-0000-7000-8000-000000000001
+            in: path
+            name: update_id
+            required: true
+            schema:
+                type: string
         aggregate_avg_max:
             description: Aggregation over the time range (avg or max).
             example: avg
@@ -21278,12 +21286,139 @@ components:
                                     size_slug: mars-2vcpu-4gb
                                     state: SANDBOX_STATE_RUNNING
                                     template: base
+                        Sandbox With an Agent:
+                            value:
+                                sandbox:
+                                    agent:
+                                        allow_internet_access: true
+                                        egress:
+                                            allow_hosts:
+                                                - api.github.com
+                                        harness: claude-code
+                                        keep_warm: false
+                                        model: anthropic-claude-sonnet-4
+                                        name: my-agent
+                                        resume_on_topoff: false
+                                        secrets:
+                                            API_TOKEN:
+                                                scheme: bearer
+                                                url: https://api.example.com/v1/
+                                            MY_KEY: {}
+                                        system_prompt: Prefer small, reviewable changes.
+                                        tools:
+                                            - name: do.actions
+                                    created_at: "2026-11-20T12:00:00Z"
+                                    sandbox_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                    size_slug: mars-2vcpu-4gb
+                                    state: SANDBOX_STATE_RUNNING
+                                    template: coding-claude-code
                     schema:
                         properties:
                             sandbox:
                                 $ref: '#/components/schemas/sandbox'
                         type: object
             description: The response is a JSON object with a `sandbox` key holding the sandbox.
+            headers:
+                ratelimit-limit:
+                    $ref: '#/components/headers/ratelimit-limit'
+                ratelimit-remaining:
+                    $ref: '#/components/headers/ratelimit-remaining'
+                ratelimit-reset:
+                    $ref: '#/components/headers/ratelimit-reset'
+        sandbox_agent_patched:
+            content:
+                application/json:
+                    examples:
+                        Configuration Update Accepted:
+                            value:
+                                outcome: ACCEPTED
+                                sandbox:
+                                    agent:
+                                        allow_internet_access: true
+                                        harness: claude-code
+                                        keep_warm: true
+                                        model: anthropic-claude-sonnet-4
+                                        name: my-agent
+                                        resume_on_topoff: false
+                                        secrets:
+                                            OLD_KEY: {}
+                                    created_at: "2026-11-20T11:00:00Z"
+                                    sandbox_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                    size_slug: mars-2vcpu-4gb
+                                    state: SANDBOX_STATE_RUNNING
+                                    template: coding-claude-code
+                                update:
+                                    kind: update
+                                    sandbox_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                    sections:
+                                        - env
+                                        - secrets
+                                    started_at: "2026-11-20T12:00:00Z"
+                                    state: APPLYING
+                                    update_id: 019b0000-0000-7000-8000-000000000001
+                        Settings Applied:
+                            value:
+                                outcome: applied
+                                sandbox:
+                                    agent:
+                                        allow_internet_access: true
+                                        harness: claude-code
+                                        keep_warm: true
+                                        model: anthropic-claude-sonnet-4
+                                        name: my-agent
+                                        resume_on_topoff: false
+                                        secrets:
+                                            OLD_KEY: {}
+                                    created_at: "2026-11-20T11:00:00Z"
+                                    sandbox_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                    size_slug: mars-2vcpu-4gb
+                                    state: SANDBOX_STATE_RUNNING
+                                    template: coding-claude-code
+                    schema:
+                        properties:
+                            outcome:
+                                description: '`applied` when settings were changed. `ACCEPTED` when a configuration update started; poll it with `update.update_id`. `UNCHANGED` when the agent already runs this configuration.'
+                                example: ACCEPTED
+                                type: string
+                            sandbox:
+                                allOf:
+                                    - $ref: '#/components/schemas/sandbox'
+                                description: The sandbox. While an update is `APPLYING`, `agent` may still show the previous configuration.
+                            update:
+                                allOf:
+                                    - $ref: '#/components/schemas/sandbox_agent_update'
+                                description: The update to poll when `outcome` is `ACCEPTED`. Omitted when settings were changed. When `outcome` is `UNCHANGED`, it is the sandbox's latest earlier update, if any.
+                        type: object
+            description: The settings were changed, or the configuration update was accepted or not needed. See `outcome`.
+            headers:
+                ratelimit-limit:
+                    $ref: '#/components/headers/ratelimit-limit'
+                ratelimit-remaining:
+                    $ref: '#/components/headers/ratelimit-remaining'
+                ratelimit-reset:
+                    $ref: '#/components/headers/ratelimit-reset'
+        sandbox_agent_update:
+            content:
+                application/json:
+                    examples:
+                        Applied Update:
+                            value:
+                                update:
+                                    finished_at: "2026-11-20T12:00:20Z"
+                                    kind: update
+                                    sandbox_id: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                                    sections:
+                                        - env
+                                        - secrets
+                                    started_at: "2026-11-20T12:00:00Z"
+                                    state: APPLIED_RESTARTED
+                                    update_id: 019b0000-0000-7000-8000-000000000001
+                    schema:
+                        properties:
+                            update:
+                                $ref: '#/components/schemas/sandbox_agent_update'
+                        type: object
+            description: The response is a JSON object with an `update` key holding the update.
             headers:
                 ratelimit-limit:
                     $ref: '#/components/headers/ratelimit-limit'
@@ -28342,7 +28477,7 @@ components:
             example: VISIBILITY_UNKNOWN
             type: string
         apiDropboxDataSource:
-            description: Dropbox Data Source
+            description: Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
             properties:
                 folder:
                     example: example string
@@ -56458,7 +56593,7 @@ components:
                 agent:
                     allOf:
                         - $ref: '#/components/schemas/sandbox_agent'
-                    description: The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+                    description: The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
                     readOnly: true
                 created_at:
                     description: The time the sandbox was created, in ISO 8601 format.
@@ -56524,6 +56659,16 @@ components:
         sandbox_agent:
             description: The managed coding agent of a sandbox.
             properties:
+                allow_internet_access:
+                    description: False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+                    example: true
+                    readOnly: true
+                    type: boolean
+                egress:
+                    allOf:
+                        - $ref: '#/components/schemas/sandbox_network'
+                    description: The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+                    readOnly: true
                 framework:
                     allOf:
                         - $ref: '#/components/schemas/sandbox_agent_framework'
@@ -56536,9 +56681,19 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/sandbox_agent_inputs'
                     description: For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
+                keep_warm:
+                    description: Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+                    example: false
+                    readOnly: true
+                    type: boolean
                 model:
                     description: The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
                     example: anthropic-claude-sonnet-4
+                    type: string
+                name:
+                    description: The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+                    example: my-agent
+                    readOnly: true
                     type: string
                 openai_session_id:
                     description: For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
@@ -56548,13 +56703,18 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/sandbox_agent_permissions'
                     description: Which tools the agent may use without asking. Empty keeps the agent's default policy.
+                resume_on_topoff:
+                    description: Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+                    example: false
+                    readOnly: true
+                    type: boolean
                 runtime_config:
-                    description: For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+                    description: For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
                     type: object
                 secrets:
                     additionalProperties:
                         $ref: '#/components/schemas/sandbox_agent_secret'
-                    description: Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+                    description: 'Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.'
                     type: object
                 skills:
                     description: Inline skills installed into the agent's workspace at boot.
@@ -56784,6 +56944,133 @@ components:
             required:
                 - header
                 - secret
+            type: object
+        sandbox_agent_update:
+            description: A live configuration update of a sandbox's agent.
+            properties:
+                detail:
+                    description: A short explanation, usually of a failed update.
+                    example: the agent did not apply the change
+                    type: string
+                error:
+                    description: 'Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.'
+                    example: update_failed
+                    type: string
+                finished_at:
+                    description: The time the update ended. Omitted while it runs.
+                    example: "2026-11-20T12:00:20Z"
+                    format: date-time
+                    type: string
+                kind:
+                    description: '`update` for a change you requested, or `rollback` for one made by rolling back the sandbox.'
+                    example: update
+                    type: string
+                reverted:
+                    description: 'True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.'
+                    example: true
+                    type: boolean
+                sandbox_id:
+                    description: The ID of the sandbox.
+                    example: 01a0ef1a-d873-793d-ae6a-5dd6239be62a
+                    type: string
+                sections:
+                    description: The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+                    example:
+                        - secrets
+                    items:
+                        type: string
+                    type: array
+                started_at:
+                    description: The time the update started, in ISO 8601 format.
+                    example: "2026-11-20T12:00:00Z"
+                    format: date-time
+                    type: string
+                state:
+                    description: '`APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.'
+                    example: APPLIED
+                    type: string
+                update_id:
+                    description: The ID of the update.
+                    example: 019b0000-0000-7000-8000-000000000001
+                    type: string
+            type: object
+        sandbox_agent_update_request:
+            additionalProperties: false
+            description: Mutable fields accepted by `PATCH /v2/sandboxes/{sandbox_id}/agent`. Set at least one. The settings `name`, `keep_warm` and `resume_on_topoff` cannot be combined with any other field in one request.
+            properties:
+                allow_internet_access:
+                    description: Without `egress`, false blocks everything but the platform file-transfer host. True must be sent with `egress` and does not remove the allow lists; use `clear_egress` for that. Cannot be false with `egress`, or on a sandbox with a VPC.
+                    example: false
+                    type: boolean
+                clear_egress:
+                    description: Remove the allow lists, allowing all egress (within the VPC, when the sandbox has one). Cannot be combined with `egress` or `allow_internet_access`.
+                    example: false
+                    type: boolean
+                clear_skills:
+                    description: Remove every skill. Cannot be combined with `skills`.
+                    example: false
+                    type: boolean
+                clear_tools:
+                    description: Remove every tool. Cannot be combined with `tools`.
+                    example: false
+                    type: boolean
+                egress:
+                    allOf:
+                        - $ref: '#/components/schemas/sandbox_network'
+                    description: 'Replaces the allow lists. The VPC is fixed at create: `vpc_uuid` can only repeat the current one, and omitting it keeps it. Use `clear_egress` to remove the allow lists.'
+                env_vars:
+                    additionalProperties:
+                        type: string
+                    description: Environment variables to add or overwrite. Others are kept. The values are secrets. Use `remove_secrets` to remove one.
+                    example:
+                        MY_KEY: my-value
+                    type: object
+                keep_warm:
+                    description: Exempt the sandbox from the automatic pause when idle.
+                    example: true
+                    type: boolean
+                model:
+                    description: The model the agent uses, as a model id from the inference catalog. It cannot be empty.
+                    example: anthropic-claude-sonnet-4
+                    type: string
+                name:
+                    description: A new name for the agent session.
+                    example: my-agent
+                    type: string
+                permissions:
+                    allOf:
+                        - $ref: '#/components/schemas/sandbox_agent_permissions'
+                    description: Replaces the whole tool-permission policy.
+                remove_secrets:
+                    description: 'Names to remove, from `agent.secrets` in the sandbox response. This removes `env_vars` too. A name the sandbox does not have is refused, and so is an OAuth credential: it is fixed while the sandbox runs.'
+                    example:
+                        - OLD_KEY
+                    items:
+                        type: string
+                    type: array
+                resume_on_topoff:
+                    description: Resume the sandbox automatically when the team's prepayment balance is restored.
+                    example: true
+                    type: boolean
+                secrets:
+                    additionalProperties:
+                        $ref: '#/components/schemas/sandbox_agent_secret'
+                    description: Credentials to add or overwrite, keyed by name. Others are kept. A name cannot also be in `env_vars`.
+                    type: object
+                skills:
+                    description: Replaces every skill. Use `clear_skills` to remove them all; an empty list changes nothing.
+                    items:
+                        $ref: '#/components/schemas/sandbox_agent_skill'
+                    type: array
+                system_prompt:
+                    description: Replaces the standing instructions given to the agent.
+                    example: Prefer small, reviewable changes.
+                    type: string
+                tools:
+                    description: Replaces every tool. Use `clear_tools` to remove them all; an empty list changes nothing.
+                    items:
+                        $ref: '#/components/schemas/sandbox_agent_tool'
+                    type: array
             type: object
         sandbox_command:
             description: A command running in a sandbox.
@@ -57320,7 +57607,7 @@ components:
                     type: string
             type: object
         sandbox_network:
-            description: 'Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.'
+            description: 'Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.'
             properties:
                 allow_hosts:
                     description: Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
@@ -103481,6 +103768,111 @@ paths:
             summary: Update a Sandbox
             tags:
                 - Sandboxes
+    /v2/sandboxes/{sandbox_id}/agent:
+        patch:
+            description: |
+                Change the managed coding agent of a sandbox created with `agent`. The
+                current values are in `agent` on `GET /v2/sandboxes/{sandbox_id}`.
+
+                Each request makes one of two kinds of change, and the two cannot be combined:
+
+                - **Settings** (`name`, `keep_warm`, `resume_on_topoff`) are applied before
+                  the response, with `outcome` `applied`.
+                - **Configuration** (every other field) is applied to the running agent in the
+                  background, with `outcome` `ACCEPTED`. Poll
+                  `GET /v2/sandboxes/{sandbox_id}/agent/updates/{update_id}` until `state` is
+                  no longer `APPLYING`. The agent may restart to load the change.
+
+                Fields you omit are not changed. `env_vars` and `secrets` are merged by name;
+                `tools`, `skills`, `permissions` and `egress` replace the current value.
+
+                What can change while the sandbox runs depends on the agent. A sandbox created
+                with unrestricted egress and no secret bound to a `url` cannot gain either
+                one: the update ends `FAILED` with `error` `requires_new_session`.
+            operationId: sandboxes_update_agent
+            parameters:
+                - $ref: '#/components/parameters/sandbox_id'
+            requestBody:
+                content:
+                    application/json:
+                        examples:
+                            Change Settings:
+                                value:
+                                    keep_warm: true
+                                    name: my-agent
+                            Change the Model and an Environment Variable:
+                                value:
+                                    env_vars:
+                                        MY_KEY: my-value
+                                    model: anthropic-claude-sonnet-4
+                                    remove_secrets:
+                                        - OLD_KEY
+                            Replace the Allow Lists:
+                                value:
+                                    egress:
+                                        allow_hosts:
+                                            - api.github.com
+                        schema:
+                            $ref: '#/components/schemas/sandbox_agent_update_request'
+                required: true
+            responses:
+                "200":
+                    $ref: '#/components/responses/sandbox_agent_patched'
+                "400":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/error-2'
+                    description: The body is not valid JSON, contains an unknown field, sets no field, or sets a value or combination that is not accepted. Also returned when the sandbox was not created with an agent.
+                    headers:
+                        ratelimit-limit:
+                            $ref: '#/components/headers/ratelimit-limit'
+                        ratelimit-remaining:
+                            $ref: '#/components/headers/ratelimit-remaining'
+                        ratelimit-reset:
+                            $ref: '#/components/headers/ratelimit-reset'
+                "401":
+                    $ref: '#/components/responses/unauthorized'
+                "403":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/error-2'
+                    description: The caller does not have the required permission, or this kind of update is not enabled for your team.
+                    headers:
+                        ratelimit-limit:
+                            $ref: '#/components/headers/ratelimit-limit'
+                        ratelimit-remaining:
+                            $ref: '#/components/headers/ratelimit-remaining'
+                        ratelimit-reset:
+                            $ref: '#/components/headers/ratelimit-reset'
+                "404":
+                    $ref: '#/components/responses/errors_not_found-2'
+                "409":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/error-2'
+                    description: The agent cannot take this change while it runs, another update is in progress, or the sandbox cannot be updated in its current state. The message gives the reason.
+                    headers:
+                        ratelimit-limit:
+                            $ref: '#/components/headers/ratelimit-limit'
+                        ratelimit-remaining:
+                            $ref: '#/components/headers/ratelimit-remaining'
+                        ratelimit-reset:
+                            $ref: '#/components/headers/ratelimit-reset'
+                "429":
+                    $ref: '#/components/responses/too_many_requests'
+                "500":
+                    $ref: '#/components/responses/server_error'
+                default:
+                    $ref: '#/components/responses/unexpected_error'
+            security:
+                - bearer_auth:
+                    - sandbox:update
+            summary: Update a Sandbox's Agent
+            tags:
+                - Sandboxes
     /v2/sandboxes/{sandbox_id}/agent/approvals/{request_id}:
         post:
             description: |
@@ -103705,6 +104097,62 @@ paths:
                 - bearer_auth:
                     - sandbox:update
             summary: Start an Agent Run
+            tags:
+                - Sandboxes
+    /v2/sandboxes/{sandbox_id}/agent/updates/{update_id}:
+        get:
+            description: |
+                Retrieve the status of a configuration update started by
+                `PATCH /v2/sandboxes/{sandbox_id}/agent`. Only the sandbox's latest update can
+                be read. Once a newer update starts, an older `update_id` returns `400` and
+                its outcome is no longer available, so poll promptly after the `PATCH`.
+            operationId: sandboxes_get_agent_update
+            parameters:
+                - $ref: '#/components/parameters/sandbox_id'
+                - $ref: '#/components/parameters/agent_update_id'
+            responses:
+                "200":
+                    $ref: '#/components/responses/sandbox_agent_update'
+                "400":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/error-2'
+                    description: '`sandbox_id` is not valid, the sandbox was not created with an agent, or the update is no longer the sandbox''s latest one.'
+                    headers:
+                        ratelimit-limit:
+                            $ref: '#/components/headers/ratelimit-limit'
+                        ratelimit-remaining:
+                            $ref: '#/components/headers/ratelimit-remaining'
+                        ratelimit-reset:
+                            $ref: '#/components/headers/ratelimit-reset'
+                "401":
+                    $ref: '#/components/responses/unauthorized'
+                "403":
+                    $ref: '#/components/responses/errors_forbidden-2'
+                "404":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/error-2'
+                    description: The sandbox was not found for your team, or it has no agent update.
+                    headers:
+                        ratelimit-limit:
+                            $ref: '#/components/headers/ratelimit-limit'
+                        ratelimit-remaining:
+                            $ref: '#/components/headers/ratelimit-remaining'
+                        ratelimit-reset:
+                            $ref: '#/components/headers/ratelimit-reset'
+                "429":
+                    $ref: '#/components/responses/too_many_requests'
+                "500":
+                    $ref: '#/components/responses/server_error'
+                default:
+                    $ref: '#/components/responses/unexpected_error'
+            security:
+                - bearer_auth:
+                    - sandbox:read
+            summary: Retrieve a Sandbox Agent Update
             tags:
                 - Sandboxes
     /v2/sandboxes/{sandbox_id}/commands:

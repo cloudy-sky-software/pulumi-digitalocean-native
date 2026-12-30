@@ -4372,7 +4372,7 @@ class ApiDeployment(dict):
 @pulumi.output_type
 class ApiDropboxDataSource(dict):
     """
-    Dropbox Data Source
+    Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -4395,7 +4395,7 @@ class ApiDropboxDataSource(dict):
                  folder: Optional[_builtins.str] = None,
                  refresh_token: Optional[_builtins.str] = None):
         """
-        Dropbox Data Source
+        Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
 
         :param _builtins.str refresh_token: Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens for reference.
         """
@@ -6438,7 +6438,7 @@ class ApiKBDataSource(dict):
         :param 'ApiAWSDataSource' aws_data_source: AWS S3 Data Source
         :param _builtins.str bucket_name: Deprecated, moved to data_source_details
         :param _builtins.str bucket_region: Deprecated, moved to data_source_details
-        :param 'ApiDropboxDataSource' dropbox_data_source: Dropbox Data Source
+        :param 'ApiDropboxDataSource' dropbox_data_source: Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
         :param 'ApiFileUploadDataSource' file_upload_data_source: File to upload as data source for knowledge base.
         :param 'ApiGoogleDriveDataSource' google_drive_data_source: Google Drive Data Source
         :param 'ApiSpacesDataSource' spaces_data_source: Spaces Bucket Data Source
@@ -6507,7 +6507,7 @@ class ApiKBDataSource(dict):
     @pulumi.getter(name="dropboxDataSource")
     def dropbox_data_source(self) -> Optional['outputs.ApiDropboxDataSource']:
         """
-        Dropbox Data Source
+        Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
         """
         return pulumi.get(self, "dropbox_data_source")
 

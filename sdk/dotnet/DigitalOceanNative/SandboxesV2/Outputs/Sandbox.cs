@@ -18,7 +18,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Outputs
     public sealed class Sandbox
     {
         /// <summary>
-        /// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+        /// The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
         /// </summary>
         public readonly Outputs.SandboxesSandboxAgent? Agent;
         /// <summary>

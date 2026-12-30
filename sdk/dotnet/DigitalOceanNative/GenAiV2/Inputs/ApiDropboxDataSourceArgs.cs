@@ -12,7 +12,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.GenAiV2.Inputs
 {
 
     /// <summary>
-    /// Dropbox Data Source
+    /// Connecting a Dropbox account to a knowledge base gives every member of your DigitalOcean team access to the contents of the folder you specify, including files added to that folder later. If you don't specify a folder, the entire Dropbox account is indexed and accessible to your team. If you connect a Dropbox account, specify a folder that contains only files you are comfortable sharing with your team. The authorization granted to DigitalOcean through Dropbox's OAuth flow covers read access to the entire account, not only the specified folder. Remove all data sources using this Dropbox connection, or delete the knowledge base, to delete the stored authorization and revoke access in Dropbox.
     /// </summary>
     public sealed class ApiDropboxDataSourceArgs : global::Pulumi.ResourceArgs
     {
