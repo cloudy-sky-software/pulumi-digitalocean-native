@@ -12,7 +12,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.SandboxesV2.Inputs
 {
 
     /// <summary>
-    /// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+    /// Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
     /// </summary>
     public sealed class SandboxAgentSecretsPropertiesArgs : global::Pulumi.ResourceArgs
     {

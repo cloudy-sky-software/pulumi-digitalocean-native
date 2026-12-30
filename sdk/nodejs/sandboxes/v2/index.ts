@@ -5,6 +5,10 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { ExecuteSandboxesAgentArgs } from "./executeSandboxesAgent";
+export const executeSandboxesAgent: typeof import("./executeSandboxesAgent").executeSandboxesAgent = null as any;
+utilities.lazyLoad(exports, ["executeSandboxesAgent"], () => require("./executeSandboxesAgent"));
+
 export { ExecuteSandboxesAgentApprovalArgs, ExecuteSandboxesAgentApprovalResult, ExecuteSandboxesAgentApprovalOutputArgs } from "./executeSandboxesAgentApproval";
 export const executeSandboxesAgentApproval: typeof import("./executeSandboxesAgentApproval").executeSandboxesAgentApproval = null as any;
 export const executeSandboxesAgentApprovalOutput: typeof import("./executeSandboxesAgentApproval").executeSandboxesAgentApprovalOutput = null as any;
@@ -113,6 +117,11 @@ utilities.lazyLoad(exports, ["getSandboxe","getSandboxeOutput"], () => require("
 export { GetSandboxesAgentEventArgs } from "./getSandboxesAgentEvent";
 export const getSandboxesAgentEvent: typeof import("./getSandboxesAgentEvent").getSandboxesAgentEvent = null as any;
 utilities.lazyLoad(exports, ["getSandboxesAgentEvent"], () => require("./getSandboxesAgentEvent"));
+
+export { GetSandboxesAgentUpdateArgs, GetSandboxesAgentUpdateResult, GetSandboxesAgentUpdateOutputArgs } from "./getSandboxesAgentUpdate";
+export const getSandboxesAgentUpdate: typeof import("./getSandboxesAgentUpdate").getSandboxesAgentUpdate = null as any;
+export const getSandboxesAgentUpdateOutput: typeof import("./getSandboxesAgentUpdate").getSandboxesAgentUpdateOutput = null as any;
+utilities.lazyLoad(exports, ["getSandboxesAgentUpdate","getSandboxesAgentUpdateOutput"], () => require("./getSandboxesAgentUpdate"));
 
 export { GetSandboxesCommandsStreamArgs, GetSandboxesCommandsStreamResult, GetSandboxesCommandsStreamOutputArgs } from "./getSandboxesCommandsStream";
 export const getSandboxesCommandsStream: typeof import("./getSandboxesCommandsStream").getSandboxesCommandsStream = null as any;

@@ -28,11 +28,13 @@ __all__ = [
     'ImageSource',
     'Pty',
     'Sandbox',
+    'SandboxAgentEgress',
     'SandboxAgentInputsSchemaProperties',
     'SandboxAgentPermissionRule',
     'SandboxAgentSecretsProperties',
     'SandboxAgentSkill',
     'SandboxAgentTool',
+    'SandboxAgentUpdate',
     'SandboxCommand',
     'SandboxCommandEvent',
     'SandboxCommandExit',
@@ -143,8 +145,14 @@ class Agent(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "openaiSessionId":
+        if key == "allowInternetAccess":
+            suggest = "allow_internet_access"
+        elif key == "keepWarm":
+            suggest = "keep_warm"
+        elif key == "openaiSessionId":
             suggest = "openai_session_id"
+        elif key == "resumeOnTopoff":
+            suggest = "resume_on_topoff"
         elif key == "runtimeConfig":
             suggest = "runtime_config"
         elif key == "systemPrompt":
@@ -163,11 +171,16 @@ class Agent(dict):
 
     def __init__(__self__, *,
                  harness: _builtins.str,
+                 allow_internet_access: Optional[_builtins.bool] = None,
+                 egress: Optional['outputs.SandboxAgentEgress'] = None,
                  framework: Optional['outputs.SandboxeSandboxAgentFramework'] = None,
                  inputs: Optional['outputs.SandboxeSandboxAgentInputs'] = None,
+                 keep_warm: Optional[_builtins.bool] = None,
                  model: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
                  openai_session_id: Optional[_builtins.str] = None,
                  permissions: Optional['outputs.SandboxeSandboxAgentPermissions'] = None,
+                 resume_on_topoff: Optional[_builtins.bool] = None,
                  runtime_config: Optional[Any] = None,
                  secrets: Optional[Mapping[str, 'outputs.SandboxAgentSecretsProperties']] = None,
                  skills: Optional[Sequence['outputs.SandboxAgentSkill']] = None,
@@ -177,28 +190,43 @@ class Agent(dict):
         Create the sandbox with a managed coding agent already running in it. The template must be one that carries the agent (for example `coding-claude-code` for harness `claude-code`). `env_vars` are given to the agent as secrets. May be combined with `workspace_id`. Cannot be combined with `restore_from_snapshot_id` or `mounts`. Omit it for a sandbox without an agent.
 
         :param _builtins.str harness: The agent to run: `claude-code`, `opencode`, `codex`, `cursor`, `hermes`, `openhands`, `crewai`, `langgraph` or `codex-agentapi`. `hermes` and `openhands` do not pause when idle: pause or delete the sandbox when it is not in use. `openhands` and `crewai` are available to enrolled teams only. `crewai` and `langgraph` run the code that `framework` names. `codex-agentapi` runs its agent loop at OpenAI, so its sandbox cannot be snapshotted, forked or rolled back (`FAILED_PRECONDITION`).
+        :param _builtins.bool allow_internet_access: False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+        :param 'SandboxAgentEgress' egress: The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
         :param 'SandboxeSandboxAgentFramework' framework: Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
         :param 'SandboxeSandboxAgentInputs' inputs: For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
+        :param _builtins.bool keep_warm: Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
         :param _builtins.str model: The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
+        :param _builtins.str name: The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
         :param _builtins.str openai_session_id: For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
         :param 'SandboxeSandboxAgentPermissions' permissions: Which tools the agent may use without asking. Empty keeps the agent's default policy.
-        :param Any runtime_config: For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
-        :param Mapping[str, 'SandboxAgentSecretsProperties'] secrets: Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        :param _builtins.bool resume_on_topoff: Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        :param Any runtime_config: For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
+        :param Mapping[str, 'SandboxAgentSecretsProperties'] secrets: Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
         :param Sequence['SandboxAgentSkill'] skills: Inline skills installed into the agent's workspace at boot.
         :param _builtins.str system_prompt: Standing instructions given to the agent at session start.
         :param Sequence['SandboxAgentTool'] tools: MCP servers and DigitalOcean tool catalogs available to the agent.
         """
         pulumi.set(__self__, "harness", harness)
+        if allow_internet_access is not None:
+            pulumi.set(__self__, "allow_internet_access", allow_internet_access)
+        if egress is not None:
+            pulumi.set(__self__, "egress", egress)
         if framework is not None:
             pulumi.set(__self__, "framework", framework)
         if inputs is not None:
             pulumi.set(__self__, "inputs", inputs)
+        if keep_warm is not None:
+            pulumi.set(__self__, "keep_warm", keep_warm)
         if model is not None:
             pulumi.set(__self__, "model", model)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if openai_session_id is not None:
             pulumi.set(__self__, "openai_session_id", openai_session_id)
         if permissions is not None:
             pulumi.set(__self__, "permissions", permissions)
+        if resume_on_topoff is not None:
+            pulumi.set(__self__, "resume_on_topoff", resume_on_topoff)
         if runtime_config is not None:
             pulumi.set(__self__, "runtime_config", runtime_config)
         if secrets is not None:
@@ -219,6 +247,22 @@ class Agent(dict):
         return pulumi.get(self, "harness")
 
     @_builtins.property
+    @pulumi.getter(name="allowInternetAccess")
+    def allow_internet_access(self) -> Optional[_builtins.bool]:
+        """
+        False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+        """
+        return pulumi.get(self, "allow_internet_access")
+
+    @_builtins.property
+    @pulumi.getter
+    def egress(self) -> Optional['outputs.SandboxAgentEgress']:
+        """
+        The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+        """
+        return pulumi.get(self, "egress")
+
+    @_builtins.property
     @pulumi.getter
     def framework(self) -> Optional['outputs.SandboxeSandboxAgentFramework']:
         """
@@ -235,12 +279,28 @@ class Agent(dict):
         return pulumi.get(self, "inputs")
 
     @_builtins.property
+    @pulumi.getter(name="keepWarm")
+    def keep_warm(self) -> Optional[_builtins.bool]:
+        """
+        Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        """
+        return pulumi.get(self, "keep_warm")
+
+    @_builtins.property
     @pulumi.getter
     def model(self) -> Optional[_builtins.str]:
         """
         The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
         """
         return pulumi.get(self, "model")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="openaiSessionId")
@@ -259,10 +319,18 @@ class Agent(dict):
         return pulumi.get(self, "permissions")
 
     @_builtins.property
+    @pulumi.getter(name="resumeOnTopoff")
+    def resume_on_topoff(self) -> Optional[_builtins.bool]:
+        """
+        Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        """
+        return pulumi.get(self, "resume_on_topoff")
+
+    @_builtins.property
     @pulumi.getter(name="runtimeConfig")
     def runtime_config(self) -> Optional[Any]:
         """
-        For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+        For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
         """
         return pulumi.get(self, "runtime_config")
 
@@ -270,7 +338,7 @@ class Agent(dict):
     @pulumi.getter
     def secrets(self) -> Optional[Mapping[str, 'outputs.SandboxAgentSecretsProperties']]:
         """
-        Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
         """
         return pulumi.get(self, "secrets")
 
@@ -825,7 +893,7 @@ class Sandbox(dict):
                  used yet. CreateSandbox answers only after the sandbox is running, so only
                  a concurrent get or list sees this state.
         :param _builtins.str template: The name of the template the sandbox was created from.
-        :param 'SandboxesSandboxAgent' agent: The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+        :param 'SandboxesSandboxAgent' agent: The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
         :param _builtins.str expires_at: When the sandbox will be automatically deleted, running or paused. Set while state is `SANDBOX_STATE_RUNNING` or `SANDBOX_STATE_PAUSED` and `max_timeout_seconds` is configured. Pausing, resuming and rolling back do not move it; only `PATCH /v2/sandboxes/{sandbox_id}` does.
         :param Sequence[_builtins.int] ingress_ports: Guest ports the sandbox may publish as preview URLs (see `GET /v2/sandboxes/{sandbox_id}/ingress`). Fixed at create. Empty when the sandbox publishes none (for example `openhands`) or when it was created before ports were recorded. Defaults when create named none: 8642, 8080, 9090, 8000, 9000.
         :param _builtins.int max_timeout_seconds: How long the sandbox may live, in seconds, before it is automatically deleted, if configured at creation. Pausing and resuming do not change it.
@@ -893,7 +961,7 @@ class Sandbox(dict):
     @pulumi.getter
     def agent(self) -> Optional['outputs.SandboxesSandboxAgent']:
         """
-        The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+        The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
         """
         return pulumi.get(self, "agent")
 
@@ -944,6 +1012,89 @@ class Sandbox(dict):
         The persistent workspace attached to the sandbox, if any.
         """
         return pulumi.get(self, "workspace_id")
+
+
+@pulumi.output_type
+class SandboxAgentEgress(dict):
+    """
+    The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowHosts":
+            suggest = "allow_hosts"
+        elif key == "allowIps":
+            suggest = "allow_ips"
+        elif key == "subnetUuid":
+            suggest = "subnet_uuid"
+        elif key == "vpcUuid":
+            suggest = "vpc_uuid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxAgentEgress. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxAgentEgress.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxAgentEgress.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allow_hosts: Optional[Sequence[_builtins.str]] = None,
+                 allow_ips: Optional[Sequence[_builtins.str]] = None,
+                 subnet_uuid: Optional[_builtins.str] = None,
+                 vpc_uuid: Optional[_builtins.str] = None):
+        """
+        The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+
+        :param Sequence[_builtins.str] allow_hosts: Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+        :param Sequence[_builtins.str] allow_ips: Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+        :param _builtins.str subnet_uuid: The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+        :param _builtins.str vpc_uuid: The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+        """
+        if allow_hosts is not None:
+            pulumi.set(__self__, "allow_hosts", allow_hosts)
+        if allow_ips is not None:
+            pulumi.set(__self__, "allow_ips", allow_ips)
+        if subnet_uuid is not None:
+            pulumi.set(__self__, "subnet_uuid", subnet_uuid)
+        if vpc_uuid is not None:
+            pulumi.set(__self__, "vpc_uuid", vpc_uuid)
+
+    @_builtins.property
+    @pulumi.getter(name="allowHosts")
+    def allow_hosts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
+        """
+        return pulumi.get(self, "allow_hosts")
+
+    @_builtins.property
+    @pulumi.getter(name="allowIps")
+    def allow_ips(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
+        """
+        return pulumi.get(self, "allow_ips")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetUuid")
+    def subnet_uuid(self) -> Optional[_builtins.str]:
+        """
+        The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.
+        """
+        return pulumi.get(self, "subnet_uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcUuid")
+    def vpc_uuid(self) -> Optional[_builtins.str]:
+        """
+        The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.
+        """
+        return pulumi.get(self, "vpc_uuid")
 
 
 @pulumi.output_type
@@ -1042,7 +1193,7 @@ class SandboxAgentPermissionRule(dict):
 @pulumi.output_type
 class SandboxAgentSecretsProperties(dict):
     """
-    Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+    Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
     """
     def __init__(__self__, *,
                  oauth: Optional['outputs.SecretsOauth'] = None,
@@ -1050,7 +1201,7 @@ class SandboxAgentSecretsProperties(dict):
                  url: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
 
         :param 'SecretsOauth' oauth: Fill the credential from your team's connection to an OAuth provider.
         :param _builtins.str scheme: With `url` only. How the proxy sends the credential: `bearer` (an `Authorization: Bearer` header, the default) or `raw`.
@@ -1283,6 +1434,138 @@ class SandboxAgentTool(dict):
         HTTPS URL of an inline MCP server. Omit for a catalog ref.
         """
         return pulumi.get(self, "url")
+
+
+@pulumi.output_type
+class SandboxAgentUpdate(dict):
+    """
+    A live configuration update of a sandbox's agent.
+    """
+    def __init__(__self__, *,
+                 detail: Optional[_builtins.str] = None,
+                 error: Optional[_builtins.str] = None,
+                 finished_at: Optional[_builtins.str] = None,
+                 kind: Optional[_builtins.str] = None,
+                 reverted: Optional[_builtins.bool] = None,
+                 sandbox_id: Optional[_builtins.str] = None,
+                 sections: Optional[Sequence[_builtins.str]] = None,
+                 started_at: Optional[_builtins.str] = None,
+                 state: Optional[_builtins.str] = None,
+                 update_id: Optional[_builtins.str] = None):
+        """
+        A live configuration update of a sandbox's agent.
+
+        :param _builtins.str detail: A short explanation, usually of a failed update.
+        :param _builtins.str error: Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.
+        :param _builtins.str finished_at: The time the update ended. Omitted while it runs.
+        :param _builtins.str kind: `update` for a change you requested, or `rollback` for one made by rolling back the sandbox.
+        :param _builtins.bool reverted: True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.
+        :param _builtins.str sandbox_id: The ID of the sandbox.
+        :param Sequence[_builtins.str] sections: The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+        :param _builtins.str started_at: The time the update started, in ISO 8601 format.
+        :param _builtins.str state: `APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.
+        :param _builtins.str update_id: The ID of the update.
+        """
+        if detail is not None:
+            pulumi.set(__self__, "detail", detail)
+        if error is not None:
+            pulumi.set(__self__, "error", error)
+        if finished_at is not None:
+            pulumi.set(__self__, "finished_at", finished_at)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if reverted is not None:
+            pulumi.set(__self__, "reverted", reverted)
+        if sandbox_id is not None:
+            pulumi.set(__self__, "sandbox_id", sandbox_id)
+        if sections is not None:
+            pulumi.set(__self__, "sections", sections)
+        if started_at is not None:
+            pulumi.set(__self__, "started_at", started_at)
+        if state is not None:
+            pulumi.set(__self__, "state", state)
+        if update_id is not None:
+            pulumi.set(__self__, "update_id", update_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def detail(self) -> Optional[_builtins.str]:
+        """
+        A short explanation, usually of a failed update.
+        """
+        return pulumi.get(self, "detail")
+
+    @_builtins.property
+    @pulumi.getter
+    def error(self) -> Optional[_builtins.str]:
+        """
+        Set when `state` is `FAILED`. `update_failed`: the agent refused or did not apply the change. `interrupted`: the update stopped before its outcome was known. `requires_new_session`: this sandbox cannot take the change while it runs; create a new sandbox.
+        """
+        return pulumi.get(self, "error")
+
+    @_builtins.property
+    @pulumi.getter(name="finishedAt")
+    def finished_at(self) -> Optional[_builtins.str]:
+        """
+        The time the update ended. Omitted while it runs.
+        """
+        return pulumi.get(self, "finished_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> Optional[_builtins.str]:
+        """
+        `update` for a change you requested, or `rollback` for one made by rolling back the sandbox.
+        """
+        return pulumi.get(self, "kind")
+
+    @_builtins.property
+    @pulumi.getter
+    def reverted(self) -> Optional[_builtins.bool]:
+        """
+        True when a `FAILED` update left the agent on its previous configuration. Omitted when false: on a `FAILED` update, the agent may match neither configuration until the next update applies.
+        """
+        return pulumi.get(self, "reverted")
+
+    @_builtins.property
+    @pulumi.getter(name="sandboxId")
+    def sandbox_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the sandbox.
+        """
+        return pulumi.get(self, "sandbox_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def sections(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The parts of the configuration the request carried. `env_vars` and `secrets` are both reported as `secrets`, and `model` as `env`.
+        """
+        return pulumi.get(self, "sections")
+
+    @_builtins.property
+    @pulumi.getter(name="startedAt")
+    def started_at(self) -> Optional[_builtins.str]:
+        """
+        The time the update started, in ISO 8601 format.
+        """
+        return pulumi.get(self, "started_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> Optional[_builtins.str]:
+        """
+        `APPLYING` while the update runs. `APPLIED` when it is live. `APPLIED_RESTARTED` when it is live and the agent was restarted to load it. `FAILED` when it did not take effect; see `error`, `reverted` and `detail`.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter(name="updateId")
+    def update_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the update.
+        """
+        return pulumi.get(self, "update_id")
 
 
 @pulumi.output_type
@@ -2137,7 +2420,7 @@ class SandboxMount(dict):
 @pulumi.output_type
 class SandboxNetwork(dict):
     """
-    Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+    Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -2168,7 +2451,7 @@ class SandboxNetwork(dict):
                  subnet_uuid: Optional[_builtins.str] = None,
                  vpc_uuid: Optional[_builtins.str] = None):
         """
-        Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+        Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 
         :param Sequence[_builtins.str] allow_hosts: Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.
         :param Sequence[_builtins.str] allow_ips: Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.
@@ -3946,13 +4229,19 @@ class SandboxesRollbackQueryParams(dict):
 @pulumi.output_type
 class SandboxesSandboxAgent(dict):
     """
-    The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+    The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
     """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "openaiSessionId":
+        if key == "allowInternetAccess":
+            suggest = "allow_internet_access"
+        elif key == "keepWarm":
+            suggest = "keep_warm"
+        elif key == "openaiSessionId":
             suggest = "openai_session_id"
+        elif key == "resumeOnTopoff":
+            suggest = "resume_on_topoff"
         elif key == "runtimeConfig":
             suggest = "runtime_config"
         elif key == "systemPrompt":
@@ -3971,42 +4260,62 @@ class SandboxesSandboxAgent(dict):
 
     def __init__(__self__, *,
                  harness: _builtins.str,
+                 allow_internet_access: Optional[_builtins.bool] = None,
+                 egress: Optional['outputs.SandboxAgentEgress'] = None,
                  framework: Optional['outputs.SandboxesSandboxAgentFramework'] = None,
                  inputs: Optional['outputs.SandboxesSandboxAgentInputs'] = None,
+                 keep_warm: Optional[_builtins.bool] = None,
                  model: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
                  openai_session_id: Optional[_builtins.str] = None,
                  permissions: Optional['outputs.SandboxesSandboxAgentPermissions'] = None,
+                 resume_on_topoff: Optional[_builtins.bool] = None,
                  runtime_config: Optional[Any] = None,
                  secrets: Optional[Mapping[str, 'outputs.SandboxAgentSecretsProperties']] = None,
                  skills: Optional[Sequence['outputs.SandboxAgentSkill']] = None,
                  system_prompt: Optional[_builtins.str] = None,
                  tools: Optional[Sequence['outputs.SandboxAgentTool']] = None):
         """
-        The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. Sensitive fields (`secrets`, `runtime_config`) are never returned.
+        The managed coding agent running in the sandbox, if it was created with one. Omitted for bare sandboxes. It shows the configuration the agent runs now, including applied updates. Secret values and `runtime_config` are never returned.
 
         :param _builtins.str harness: The agent to run: `claude-code`, `opencode`, `codex`, `cursor`, `hermes`, `openhands`, `crewai`, `langgraph` or `codex-agentapi`. `hermes` and `openhands` do not pause when idle: pause or delete the sandbox when it is not in use. `openhands` and `crewai` are available to enrolled teams only. `crewai` and `langgraph` run the code that `framework` names. `codex-agentapi` runs its agent loop at OpenAI, so its sandbox cannot be snapshotted, forked or rolled back (`FAILED_PRECONDITION`).
+        :param _builtins.bool allow_internet_access: False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+        :param 'SandboxAgentEgress' egress: The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
         :param 'SandboxesSandboxAgentFramework' framework: Required for harness `crewai` and `langgraph`, refused for any other: the repository holding the agent's code, cloned into the sandbox at boot.
         :param 'SandboxesSandboxAgentInputs' inputs: For harness `crewai` only. How a turn maps onto the Crew's kickoff inputs.
+        :param _builtins.bool keep_warm: Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
         :param _builtins.str model: The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
+        :param _builtins.str name: The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
         :param _builtins.str openai_session_id: For harness `codex-agentapi` only. The id (`sess_...`) of the OpenAI Agents API session you created for this sandbox.
         :param 'SandboxesSandboxAgentPermissions' permissions: Which tools the agent may use without asking. Empty keeps the agent's default policy.
-        :param Any runtime_config: For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
-        :param Mapping[str, 'SandboxAgentSecretsProperties'] secrets: Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        :param _builtins.bool resume_on_topoff: Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        :param Any runtime_config: For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
+        :param Mapping[str, 'SandboxAgentSecretsProperties'] secrets: Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
         :param Sequence['SandboxAgentSkill'] skills: Inline skills installed into the agent's workspace at boot.
         :param _builtins.str system_prompt: Standing instructions given to the agent at session start.
         :param Sequence['SandboxAgentTool'] tools: MCP servers and DigitalOcean tool catalogs available to the agent.
         """
         pulumi.set(__self__, "harness", harness)
+        if allow_internet_access is not None:
+            pulumi.set(__self__, "allow_internet_access", allow_internet_access)
+        if egress is not None:
+            pulumi.set(__self__, "egress", egress)
         if framework is not None:
             pulumi.set(__self__, "framework", framework)
         if inputs is not None:
             pulumi.set(__self__, "inputs", inputs)
+        if keep_warm is not None:
+            pulumi.set(__self__, "keep_warm", keep_warm)
         if model is not None:
             pulumi.set(__self__, "model", model)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if openai_session_id is not None:
             pulumi.set(__self__, "openai_session_id", openai_session_id)
         if permissions is not None:
             pulumi.set(__self__, "permissions", permissions)
+        if resume_on_topoff is not None:
+            pulumi.set(__self__, "resume_on_topoff", resume_on_topoff)
         if runtime_config is not None:
             pulumi.set(__self__, "runtime_config", runtime_config)
         if secrets is not None:
@@ -4027,6 +4336,22 @@ class SandboxesSandboxAgent(dict):
         return pulumi.get(self, "harness")
 
     @_builtins.property
+    @pulumi.getter(name="allowInternetAccess")
+    def allow_internet_access(self) -> Optional[_builtins.bool]:
+        """
+        False when the sandbox can reach only the platform file-transfer host. True otherwise, within the limits of `egress`. Set it at create with `allow_internet_access` on the sandbox.
+        """
+        return pulumi.get(self, "allow_internet_access")
+
+    @_builtins.property
+    @pulumi.getter
+    def egress(self) -> Optional['outputs.SandboxAgentEgress']:
+        """
+        The current allow lists and VPC. Omitted when there are none. Set it at create with `network`.
+        """
+        return pulumi.get(self, "egress")
+
+    @_builtins.property
     @pulumi.getter
     def framework(self) -> Optional['outputs.SandboxesSandboxAgentFramework']:
         """
@@ -4043,12 +4368,28 @@ class SandboxesSandboxAgent(dict):
         return pulumi.get(self, "inputs")
 
     @_builtins.property
+    @pulumi.getter(name="keepWarm")
+    def keep_warm(self) -> Optional[_builtins.bool]:
+        """
+        Whether the sandbox is exempt from the automatic pause when idle. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        """
+        return pulumi.get(self, "keep_warm")
+
+    @_builtins.property
     @pulumi.getter
     def model(self) -> Optional[_builtins.str]:
         """
         The model the agent uses, as a model id from the inference catalog (for example `anthropic-claude-sonnet-4`). Empty uses the agent's default.
         """
         return pulumi.get(self, "model")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the agent session. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        """
+        return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="openaiSessionId")
@@ -4067,10 +4408,18 @@ class SandboxesSandboxAgent(dict):
         return pulumi.get(self, "permissions")
 
     @_builtins.property
+    @pulumi.getter(name="resumeOnTopoff")
+    def resume_on_topoff(self) -> Optional[_builtins.bool]:
+        """
+        Whether the sandbox resumes automatically when the team's prepayment balance is restored. Change it with `PATCH /v2/sandboxes/{sandbox_id}/agent`.
+        """
+        return pulumi.get(self, "resume_on_topoff")
+
+    @_builtins.property
     @pulumi.getter(name="runtimeConfig")
     def runtime_config(self) -> Optional[Any]:
         """
-        For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged.
+        For harness `codex-agentapi` only. The OpenAI Agents API create-session body (`agent`, `environment`, `input`), stored and passed on unchanged. Never returned.
         """
         return pulumi.get(self, "runtime_config")
 
@@ -4078,7 +4427,7 @@ class SandboxesSandboxAgent(dict):
     @pulumi.getter
     def secrets(self) -> Optional[Mapping[str, 'outputs.SandboxAgentSecretsProperties']]:
         """
-        Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned.
+        Credentials for the agent, keyed by the environment variable that holds each one (uppercase letters, digits and `_`, starting with a letter). A name cannot also be in `env_vars`. Values are stored in Secrets Manager and never returned: a read lists each name, `env_vars` names included, with its `oauth`, `url` and `scheme` when set.
         """
         return pulumi.get(self, "secrets")
 

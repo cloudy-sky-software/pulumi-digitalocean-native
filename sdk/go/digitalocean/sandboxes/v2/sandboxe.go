@@ -27,7 +27,7 @@ type Sandboxe struct {
 	MaxTimeoutSeconds pulumi.IntPtrOutput `pulumi:"maxTimeoutSeconds"`
 	// Optional Spaces/S3 FUSE mounts attached after the sandbox boots and before create returns. Cap 8. Cannot be combined with `restore_from_snapshot_id` or `agent`. When network/deny-all egress is set, mount endpoint hosts are unioned into the allowlist.
 	Mounts SandboxMountArrayOutput `pulumi:"mounts"`
-	// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+	// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 	Network SandboxNetworkPtrOutput `pulumi:"network"`
 	// Query params to send with the API requests for this resource.
 	QueryParams SandboxeQueryParamsPtrOutput `pulumi:"queryParams"`
@@ -106,7 +106,7 @@ type sandboxeArgs struct {
 	MaxTimeoutSeconds *int `pulumi:"maxTimeoutSeconds"`
 	// Optional Spaces/S3 FUSE mounts attached after the sandbox boots and before create returns. Cap 8. Cannot be combined with `restore_from_snapshot_id` or `agent`. When network/deny-all egress is set, mount endpoint hosts are unioned into the allowlist.
 	Mounts []SandboxMount `pulumi:"mounts"`
-	// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+	// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 	Network *SandboxNetwork `pulumi:"network"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *SandboxeQueryParams `pulumi:"queryParams"`
@@ -133,7 +133,7 @@ type SandboxeArgs struct {
 	MaxTimeoutSeconds pulumi.IntPtrInput
 	// Optional Spaces/S3 FUSE mounts attached after the sandbox boots and before create returns. Cap 8. Cannot be combined with `restore_from_snapshot_id` or `agent`. When network/deny-all egress is set, mount endpoint hosts are unioned into the allowlist.
 	Mounts SandboxMountArrayInput
-	// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+	// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 	Network SandboxNetworkPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams SandboxeQueryParamsPtrInput
@@ -213,7 +213,7 @@ func (o SandboxeOutput) Mounts() SandboxMountArrayOutput {
 	return o.ApplyT(func(v *Sandboxe) SandboxMountArrayOutput { return v.Mounts }).(SandboxMountArrayOutput)
 }
 
-// Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+// Egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. A sandbox created with an agent returns it in `agent.egress` and can change its allow lists with `PATCH /v2/sandboxes/{sandbox_id}/agent`. For a sandbox without an agent it is applied at create only and is not returned. When set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
 func (o SandboxeOutput) Network() SandboxNetworkPtrOutput {
 	return o.ApplyT(func(v *Sandboxe) SandboxNetworkPtrOutput { return v.Network }).(SandboxNetworkPtrOutput)
 }
