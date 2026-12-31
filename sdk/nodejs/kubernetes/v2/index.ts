@@ -5,9 +5,9 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
-export { ExecuteKubernetesAssociatedResourcesDangerouArgs } from "./executeKubernetesAssociatedResourcesDangerou";
-export const executeKubernetesAssociatedResourcesDangerou: typeof import("./executeKubernetesAssociatedResourcesDangerou").executeKubernetesAssociatedResourcesDangerou = null as any;
-utilities.lazyLoad(exports, ["executeKubernetesAssociatedResourcesDangerou"], () => require("./executeKubernetesAssociatedResourcesDangerou"));
+export { ExecuteKubernetesAssociatedResourcesDangerousArgs } from "./executeKubernetesAssociatedResourcesDangerous";
+export const executeKubernetesAssociatedResourcesDangerous: typeof import("./executeKubernetesAssociatedResourcesDangerous").executeKubernetesAssociatedResourcesDangerous = null as any;
+utilities.lazyLoad(exports, ["executeKubernetesAssociatedResourcesDangerous"], () => require("./executeKubernetesAssociatedResourcesDangerous"));
 
 export { ExecuteKubernetesAssociatedResourcesSelectiveArgs } from "./executeKubernetesAssociatedResourcesSelective";
 export const executeKubernetesAssociatedResourcesSelective: typeof import("./executeKubernetesAssociatedResourcesSelective").executeKubernetesAssociatedResourcesSelective = null as any;

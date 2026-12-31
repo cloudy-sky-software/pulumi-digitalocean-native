@@ -4,14 +4,14 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
-export function executeDropletsWithAssociatedResourcesDangerou(args: ExecuteDropletsWithAssociatedResourcesDangerouArgs, opts?: pulumi.InvokeOptions): Promise<void> {
+export function executeDropletsWithAssociatedResourcesDangerous(args: ExecuteDropletsWithAssociatedResourcesDangerousArgs, opts?: pulumi.InvokeOptions): Promise<void> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerou", {
+    return pulumi.runtime.invoke("digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerous", {
         "dropletId": args.dropletId,
     }, opts);
 }
 
-export interface ExecuteDropletsWithAssociatedResourcesDangerouArgs {
+export interface ExecuteDropletsWithAssociatedResourcesDangerousArgs {
     /**
      * A unique identifier for a Droplet instance.
      */

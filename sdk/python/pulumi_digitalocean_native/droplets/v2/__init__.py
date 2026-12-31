@@ -9,12 +9,12 @@ import typing
 from ._enums import *
 from .autoscalepool import *
 from .droplet import *
-from .execute_autoscalepools_dangerou import *
+from .execute_autoscalepools_dangerous import *
 from .execute_change_backup_policy import *
 from .execute_change_kernel import *
 from .execute_disable_backups import *
 from .execute_droplets_destroy_retry_with_associated_resource import *
-from .execute_droplets_with_associated_resources_dangerou import *
+from .execute_droplets_with_associated_resources_dangerous import *
 from .execute_droplets_with_associated_resources_selective import *
 from .execute_enable_backups import *
 from .execute_enable_ipv6 import *
@@ -33,7 +33,7 @@ from .get_autoscalepool import *
 from .get_droplet import *
 from .get_droplet_action import *
 from .get_droplets_backup_policy import *
-from .get_droplets_destroy_associated_resources_statu import *
+from .get_droplets_destroy_associated_resources_status import *
 from .list_autoscalepools import *
 from .list_autoscalepools_history import *
 from .list_autoscalepools_members import *

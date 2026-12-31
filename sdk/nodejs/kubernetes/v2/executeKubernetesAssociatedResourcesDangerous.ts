@@ -4,14 +4,14 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
-export function executeKubernetesAssociatedResourcesDangerou(args: ExecuteKubernetesAssociatedResourcesDangerouArgs, opts?: pulumi.InvokeOptions): Promise<void> {
+export function executeKubernetesAssociatedResourcesDangerous(args: ExecuteKubernetesAssociatedResourcesDangerousArgs, opts?: pulumi.InvokeOptions): Promise<void> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerou", {
+    return pulumi.runtime.invoke("digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerous", {
         "clusterId": args.clusterId,
     }, opts);
 }
 
-export interface ExecuteKubernetesAssociatedResourcesDangerouArgs {
+export interface ExecuteKubernetesAssociatedResourcesDangerousArgs {
     /**
      * A unique ID that can be used to reference a Kubernetes cluster.
      */

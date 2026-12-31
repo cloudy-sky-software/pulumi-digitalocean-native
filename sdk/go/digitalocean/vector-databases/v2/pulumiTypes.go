@@ -294,138 +294,138 @@ func (o GetVectorDatabasesCredentialQueryParamsPtrOutput) AdditionalParams() pul
 }
 
 // Query params for the API request.
-type GetVectorDatabasesRestoreStatuQueryParams struct {
+type GetVectorDatabasesRestoreStatusQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// GetVectorDatabasesRestoreStatuQueryParamsInput is an input type that accepts GetVectorDatabasesRestoreStatuQueryParamsArgs and GetVectorDatabasesRestoreStatuQueryParamsOutput values.
-// You can construct a concrete instance of `GetVectorDatabasesRestoreStatuQueryParamsInput` via:
+// GetVectorDatabasesRestoreStatusQueryParamsInput is an input type that accepts GetVectorDatabasesRestoreStatusQueryParamsArgs and GetVectorDatabasesRestoreStatusQueryParamsOutput values.
+// You can construct a concrete instance of `GetVectorDatabasesRestoreStatusQueryParamsInput` via:
 //
-//	GetVectorDatabasesRestoreStatuQueryParamsArgs{...}
-type GetVectorDatabasesRestoreStatuQueryParamsInput interface {
+//	GetVectorDatabasesRestoreStatusQueryParamsArgs{...}
+type GetVectorDatabasesRestoreStatusQueryParamsInput interface {
 	pulumi.Input
 
-	ToGetVectorDatabasesRestoreStatuQueryParamsOutput() GetVectorDatabasesRestoreStatuQueryParamsOutput
-	ToGetVectorDatabasesRestoreStatuQueryParamsOutputWithContext(context.Context) GetVectorDatabasesRestoreStatuQueryParamsOutput
+	ToGetVectorDatabasesRestoreStatusQueryParamsOutput() GetVectorDatabasesRestoreStatusQueryParamsOutput
+	ToGetVectorDatabasesRestoreStatusQueryParamsOutputWithContext(context.Context) GetVectorDatabasesRestoreStatusQueryParamsOutput
 }
 
 // Query params for the API request.
-type GetVectorDatabasesRestoreStatuQueryParamsArgs struct {
+type GetVectorDatabasesRestoreStatusQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (GetVectorDatabasesRestoreStatuQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetVectorDatabasesRestoreStatuQueryParams)(nil)).Elem()
+func (GetVectorDatabasesRestoreStatusQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVectorDatabasesRestoreStatusQueryParams)(nil)).Elem()
 }
 
-func (i GetVectorDatabasesRestoreStatuQueryParamsArgs) ToGetVectorDatabasesRestoreStatuQueryParamsOutput() GetVectorDatabasesRestoreStatuQueryParamsOutput {
-	return i.ToGetVectorDatabasesRestoreStatuQueryParamsOutputWithContext(context.Background())
+func (i GetVectorDatabasesRestoreStatusQueryParamsArgs) ToGetVectorDatabasesRestoreStatusQueryParamsOutput() GetVectorDatabasesRestoreStatusQueryParamsOutput {
+	return i.ToGetVectorDatabasesRestoreStatusQueryParamsOutputWithContext(context.Background())
 }
 
-func (i GetVectorDatabasesRestoreStatuQueryParamsArgs) ToGetVectorDatabasesRestoreStatuQueryParamsOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatuQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetVectorDatabasesRestoreStatuQueryParamsOutput)
+func (i GetVectorDatabasesRestoreStatusQueryParamsArgs) ToGetVectorDatabasesRestoreStatusQueryParamsOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatusQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorDatabasesRestoreStatusQueryParamsOutput)
 }
 
-func (i GetVectorDatabasesRestoreStatuQueryParamsArgs) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutput() GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
-	return i.ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(context.Background())
+func (i GetVectorDatabasesRestoreStatusQueryParamsArgs) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutput() GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
+	return i.ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i GetVectorDatabasesRestoreStatuQueryParamsArgs) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetVectorDatabasesRestoreStatuQueryParamsOutput).ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(ctx)
+func (i GetVectorDatabasesRestoreStatusQueryParamsArgs) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorDatabasesRestoreStatusQueryParamsOutput).ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(ctx)
 }
 
-// GetVectorDatabasesRestoreStatuQueryParamsPtrInput is an input type that accepts GetVectorDatabasesRestoreStatuQueryParamsArgs, GetVectorDatabasesRestoreStatuQueryParamsPtr and GetVectorDatabasesRestoreStatuQueryParamsPtrOutput values.
-// You can construct a concrete instance of `GetVectorDatabasesRestoreStatuQueryParamsPtrInput` via:
+// GetVectorDatabasesRestoreStatusQueryParamsPtrInput is an input type that accepts GetVectorDatabasesRestoreStatusQueryParamsArgs, GetVectorDatabasesRestoreStatusQueryParamsPtr and GetVectorDatabasesRestoreStatusQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetVectorDatabasesRestoreStatusQueryParamsPtrInput` via:
 //
-//	        GetVectorDatabasesRestoreStatuQueryParamsArgs{...}
+//	        GetVectorDatabasesRestoreStatusQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type GetVectorDatabasesRestoreStatuQueryParamsPtrInput interface {
+type GetVectorDatabasesRestoreStatusQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutput() GetVectorDatabasesRestoreStatuQueryParamsPtrOutput
-	ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(context.Context) GetVectorDatabasesRestoreStatuQueryParamsPtrOutput
+	ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutput() GetVectorDatabasesRestoreStatusQueryParamsPtrOutput
+	ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(context.Context) GetVectorDatabasesRestoreStatusQueryParamsPtrOutput
 }
 
-type getVectorDatabasesRestoreStatuQueryParamsPtrType GetVectorDatabasesRestoreStatuQueryParamsArgs
+type getVectorDatabasesRestoreStatusQueryParamsPtrType GetVectorDatabasesRestoreStatusQueryParamsArgs
 
-func GetVectorDatabasesRestoreStatuQueryParamsPtr(v *GetVectorDatabasesRestoreStatuQueryParamsArgs) GetVectorDatabasesRestoreStatuQueryParamsPtrInput {
-	return (*getVectorDatabasesRestoreStatuQueryParamsPtrType)(v)
+func GetVectorDatabasesRestoreStatusQueryParamsPtr(v *GetVectorDatabasesRestoreStatusQueryParamsArgs) GetVectorDatabasesRestoreStatusQueryParamsPtrInput {
+	return (*getVectorDatabasesRestoreStatusQueryParamsPtrType)(v)
 }
 
-func (*getVectorDatabasesRestoreStatuQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetVectorDatabasesRestoreStatuQueryParams)(nil)).Elem()
+func (*getVectorDatabasesRestoreStatusQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetVectorDatabasesRestoreStatusQueryParams)(nil)).Elem()
 }
 
-func (i *getVectorDatabasesRestoreStatuQueryParamsPtrType) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutput() GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
-	return i.ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(context.Background())
+func (i *getVectorDatabasesRestoreStatusQueryParamsPtrType) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutput() GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
+	return i.ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *getVectorDatabasesRestoreStatuQueryParamsPtrType) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetVectorDatabasesRestoreStatuQueryParamsPtrOutput)
+func (i *getVectorDatabasesRestoreStatusQueryParamsPtrType) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorDatabasesRestoreStatusQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type GetVectorDatabasesRestoreStatuQueryParamsOutput struct{ *pulumi.OutputState }
+type GetVectorDatabasesRestoreStatusQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (GetVectorDatabasesRestoreStatuQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetVectorDatabasesRestoreStatuQueryParams)(nil)).Elem()
+func (GetVectorDatabasesRestoreStatusQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVectorDatabasesRestoreStatusQueryParams)(nil)).Elem()
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsOutput) ToGetVectorDatabasesRestoreStatuQueryParamsOutput() GetVectorDatabasesRestoreStatuQueryParamsOutput {
+func (o GetVectorDatabasesRestoreStatusQueryParamsOutput) ToGetVectorDatabasesRestoreStatusQueryParamsOutput() GetVectorDatabasesRestoreStatusQueryParamsOutput {
 	return o
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsOutput) ToGetVectorDatabasesRestoreStatuQueryParamsOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatuQueryParamsOutput {
+func (o GetVectorDatabasesRestoreStatusQueryParamsOutput) ToGetVectorDatabasesRestoreStatusQueryParamsOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatusQueryParamsOutput {
 	return o
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsOutput) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutput() GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
-	return o.ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(context.Background())
+func (o GetVectorDatabasesRestoreStatusQueryParamsOutput) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutput() GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
+	return o.ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsOutput) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetVectorDatabasesRestoreStatuQueryParams) *GetVectorDatabasesRestoreStatuQueryParams {
+func (o GetVectorDatabasesRestoreStatusQueryParamsOutput) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetVectorDatabasesRestoreStatusQueryParams) *GetVectorDatabasesRestoreStatusQueryParams {
 		return &v
-	}).(GetVectorDatabasesRestoreStatuQueryParamsPtrOutput)
+	}).(GetVectorDatabasesRestoreStatusQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetVectorDatabasesRestoreStatuQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetVectorDatabasesRestoreStatuQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+func (o GetVectorDatabasesRestoreStatusQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetVectorDatabasesRestoreStatusQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-type GetVectorDatabasesRestoreStatuQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type GetVectorDatabasesRestoreStatusQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (GetVectorDatabasesRestoreStatuQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetVectorDatabasesRestoreStatuQueryParams)(nil)).Elem()
+func (GetVectorDatabasesRestoreStatusQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetVectorDatabasesRestoreStatusQueryParams)(nil)).Elem()
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsPtrOutput) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutput() GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
+func (o GetVectorDatabasesRestoreStatusQueryParamsPtrOutput) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutput() GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsPtrOutput) ToGetVectorDatabasesRestoreStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatuQueryParamsPtrOutput {
+func (o GetVectorDatabasesRestoreStatusQueryParamsPtrOutput) ToGetVectorDatabasesRestoreStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetVectorDatabasesRestoreStatusQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetVectorDatabasesRestoreStatuQueryParamsPtrOutput) Elem() GetVectorDatabasesRestoreStatuQueryParamsOutput {
-	return o.ApplyT(func(v *GetVectorDatabasesRestoreStatuQueryParams) GetVectorDatabasesRestoreStatuQueryParams {
+func (o GetVectorDatabasesRestoreStatusQueryParamsPtrOutput) Elem() GetVectorDatabasesRestoreStatusQueryParamsOutput {
+	return o.ApplyT(func(v *GetVectorDatabasesRestoreStatusQueryParams) GetVectorDatabasesRestoreStatusQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret GetVectorDatabasesRestoreStatuQueryParams
+		var ret GetVectorDatabasesRestoreStatusQueryParams
 		return ret
-	}).(GetVectorDatabasesRestoreStatuQueryParamsOutput)
+	}).(GetVectorDatabasesRestoreStatusQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetVectorDatabasesRestoreStatuQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *GetVectorDatabasesRestoreStatuQueryParams) map[string]string {
+func (o GetVectorDatabasesRestoreStatusQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetVectorDatabasesRestoreStatusQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
@@ -3070,8 +3070,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabaseQueryParamsPtrInput)(nil)).Elem(), GetVectorDatabaseQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabasesCredentialQueryParamsInput)(nil)).Elem(), GetVectorDatabasesCredentialQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabasesCredentialQueryParamsPtrInput)(nil)).Elem(), GetVectorDatabasesCredentialQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabasesRestoreStatuQueryParamsInput)(nil)).Elem(), GetVectorDatabasesRestoreStatuQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabasesRestoreStatuQueryParamsPtrInput)(nil)).Elem(), GetVectorDatabasesRestoreStatuQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabasesRestoreStatusQueryParamsInput)(nil)).Elem(), GetVectorDatabasesRestoreStatusQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorDatabasesRestoreStatusQueryParamsPtrInput)(nil)).Elem(), GetVectorDatabasesRestoreStatusQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVectorDatabasesBackupsQueryParamsInput)(nil)).Elem(), ListVectorDatabasesBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVectorDatabasesBackupsQueryParamsPtrInput)(nil)).Elem(), ListVectorDatabasesBackupsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVectorDatabasesQueryParamsInput)(nil)).Elem(), ListVectorDatabasesQueryParamsArgs{})
@@ -3104,8 +3104,8 @@ func init() {
 	pulumi.RegisterOutputType(GetVectorDatabaseQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetVectorDatabasesCredentialQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetVectorDatabasesCredentialQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(GetVectorDatabasesRestoreStatuQueryParamsOutput{})
-	pulumi.RegisterOutputType(GetVectorDatabasesRestoreStatuQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetVectorDatabasesRestoreStatusQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetVectorDatabasesRestoreStatusQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListVectorDatabasesBackupsQueryParamsOutput{})
 	pulumi.RegisterOutputType(ListVectorDatabasesBackupsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListVectorDatabasesQueryParamsOutput{})

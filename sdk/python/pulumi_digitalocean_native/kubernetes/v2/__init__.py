@@ -7,7 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
-from .execute_kubernetes_associated_resources_dangerou import *
+from .execute_kubernetes_associated_resources_dangerous import *
 from .execute_kubernetes_associated_resources_selective import *
 from .execute_kubernetes_node import *
 from .execute_kubernetes_recycle_node_pool import *

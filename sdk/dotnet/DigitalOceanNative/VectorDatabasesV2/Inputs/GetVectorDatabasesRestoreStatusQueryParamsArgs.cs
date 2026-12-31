@@ -8,29 +8,29 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Inputs
+namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2.Inputs
 {
 
     /// <summary>
     /// Query params for the API request.
     /// </summary>
-    public sealed class GetDropletsDestroyAssociatedResourcesStatuQueryParams : global::Pulumi.InvokeArgs
+    public sealed class GetVectorDatabasesRestoreStatusQueryParamsArgs : global::Pulumi.ResourceArgs
     {
         [Input("additionalParams")]
-        private Dictionary<string, string>? _additionalParams;
+        private InputMap<string>? _additionalParams;
 
         /// <summary>
         /// Additional query params to send with the request that are not defined in the API spec.
         /// </summary>
-        public Dictionary<string, string> AdditionalParams
+        public InputMap<string> AdditionalParams
         {
-            get => _additionalParams ?? (_additionalParams = new Dictionary<string, string>());
+            get => _additionalParams ?? (_additionalParams = new InputMap<string>());
             set => _additionalParams = value;
         }
 
-        public GetDropletsDestroyAssociatedResourcesStatuQueryParams()
+        public GetVectorDatabasesRestoreStatusQueryParamsArgs()
         {
         }
-        public static new GetDropletsDestroyAssociatedResourcesStatuQueryParams Empty => new GetDropletsDestroyAssociatedResourcesStatuQueryParams();
+        public static new GetVectorDatabasesRestoreStatusQueryParamsArgs Empty => new GetVectorDatabasesRestoreStatusQueryParamsArgs();
     }
 }

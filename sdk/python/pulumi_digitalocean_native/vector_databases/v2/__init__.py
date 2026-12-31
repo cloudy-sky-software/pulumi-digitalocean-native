@@ -10,7 +10,7 @@ from .execute_vector_databases_resize import *
 from .execute_vector_databases_restore_backup import *
 from .get_vector_database import *
 from .get_vector_databases_credential import *
-from .get_vector_databases_restore_statu import *
+from .get_vector_databases_restore_status import *
 from .list_vector_databases import *
 from .list_vector_databases_backups import *
 from .vector_database import *

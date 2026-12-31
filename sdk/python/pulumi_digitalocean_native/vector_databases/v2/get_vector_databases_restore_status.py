@@ -16,14 +16,14 @@ from ... import _utilities
 from ._inputs import *
 
 __all__ = [
-    'GetVectorDatabasesRestoreStatuResult',
-    'AwaitableGetVectorDatabasesRestoreStatuResult',
-    'get_vector_databases_restore_statu',
-    'get_vector_databases_restore_statu_output',
+    'GetVectorDatabasesRestoreStatusResult',
+    'AwaitableGetVectorDatabasesRestoreStatusResult',
+    'get_vector_databases_restore_status',
+    'get_vector_databases_restore_status_output',
 ]
 
 @pulumi.output_type
-class GetVectorDatabasesRestoreStatuResult:
+class GetVectorDatabasesRestoreStatusResult:
     def __init__(__self__, backup_id=None, error=None, status=None):
         if backup_id and not isinstance(backup_id, str):
             raise TypeError("Expected argument 'backup_id' to be a str")
@@ -60,57 +60,57 @@ class GetVectorDatabasesRestoreStatuResult:
         return pulumi.get(self, "status")
 
 
-class AwaitableGetVectorDatabasesRestoreStatuResult(GetVectorDatabasesRestoreStatuResult):
+class AwaitableGetVectorDatabasesRestoreStatusResult(GetVectorDatabasesRestoreStatusResult):
     # pylint: disable=using-constant-test
     def __await__(self):
         if False:
             yield self
-        return GetVectorDatabasesRestoreStatuResult(
+        return GetVectorDatabasesRestoreStatusResult(
             backup_id=self.backup_id,
             error=self.error,
             status=self.status)
 
 
-def get_vector_databases_restore_statu(backup_id: Optional[_builtins.str] = None,
-                                       id: Optional[_builtins.str] = None,
-                                       query_params: Optional[Union['GetVectorDatabasesRestoreStatuQueryParams', 'GetVectorDatabasesRestoreStatuQueryParamsDict']] = None,
-                                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVectorDatabasesRestoreStatuResult:
+def get_vector_databases_restore_status(backup_id: Optional[_builtins.str] = None,
+                                        id: Optional[_builtins.str] = None,
+                                        query_params: Optional[Union['GetVectorDatabasesRestoreStatusQueryParams', 'GetVectorDatabasesRestoreStatusQueryParamsDict']] = None,
+                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVectorDatabasesRestoreStatusResult:
     """
     Use this data source to access information about an existing resource.
 
     :param _builtins.str backup_id: Required. ID of the backup being restored.
     :param _builtins.str id: Required. ID of the vector database.
-    :param Union['GetVectorDatabasesRestoreStatuQueryParams', 'GetVectorDatabasesRestoreStatuQueryParamsDict'] query_params: Query params to send with the API request.
+    :param Union['GetVectorDatabasesRestoreStatusQueryParams', 'GetVectorDatabasesRestoreStatusQueryParamsDict'] query_params: Query params to send with the API request.
     """
     __args__ = dict()
     __args__['backupId'] = backup_id
     __args__['id'] = id
     __args__['queryParams'] = query_params
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu', __args__, opts=opts, typ=GetVectorDatabasesRestoreStatuResult).value
+    __ret__ = pulumi.runtime.invoke('digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus', __args__, opts=opts, typ=GetVectorDatabasesRestoreStatusResult).value
 
-    return AwaitableGetVectorDatabasesRestoreStatuResult(
+    return AwaitableGetVectorDatabasesRestoreStatusResult(
         backup_id=pulumi.get(__ret__, 'backup_id'),
         error=pulumi.get(__ret__, 'error'),
         status=pulumi.get(__ret__, 'status'))
-def get_vector_databases_restore_statu_output(backup_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              query_params: pulumi.Input[Optional[Union['GetVectorDatabasesRestoreStatuQueryParams', 'GetVectorDatabasesRestoreStatuQueryParamsDict']]] = None,
-                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVectorDatabasesRestoreStatuResult]:
+def get_vector_databases_restore_status_output(backup_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               query_params: pulumi.Input[Optional[Union['GetVectorDatabasesRestoreStatusQueryParams', 'GetVectorDatabasesRestoreStatusQueryParamsDict']]] = None,
+                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVectorDatabasesRestoreStatusResult]:
     """
     Use this data source to access information about an existing resource.
 
     :param _builtins.str backup_id: Required. ID of the backup being restored.
     :param _builtins.str id: Required. ID of the vector database.
-    :param Union['GetVectorDatabasesRestoreStatuQueryParams', 'GetVectorDatabasesRestoreStatuQueryParamsDict'] query_params: Query params to send with the API request.
+    :param Union['GetVectorDatabasesRestoreStatusQueryParams', 'GetVectorDatabasesRestoreStatusQueryParamsDict'] query_params: Query params to send with the API request.
     """
     __args__ = dict()
     __args__['backupId'] = backup_id
     __args__['id'] = id
     __args__['queryParams'] = query_params
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output('digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu', __args__, opts=opts, typ=GetVectorDatabasesRestoreStatuResult)
-    return __ret__.apply(lambda __response__: GetVectorDatabasesRestoreStatuResult(
+    __ret__ = pulumi.runtime.invoke_output('digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus', __args__, opts=opts, typ=GetVectorDatabasesRestoreStatusResult)
+    return __ret__.apply(lambda __response__: GetVectorDatabasesRestoreStatusResult(
         backup_id=pulumi.get(__response__, 'backup_id'),
         error=pulumi.get(__response__, 'error'),
         status=pulumi.get(__response__, 'status')))
