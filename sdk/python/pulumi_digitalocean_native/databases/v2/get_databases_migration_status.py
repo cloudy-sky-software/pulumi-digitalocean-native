@@ -17,14 +17,14 @@ from ._enums import *
 from ._inputs import *
 
 __all__ = [
-    'GetDatabasesMigrationStatuResult',
-    'AwaitableGetDatabasesMigrationStatuResult',
-    'get_databases_migration_statu',
-    'get_databases_migration_statu_output',
+    'GetDatabasesMigrationStatusResult',
+    'AwaitableGetDatabasesMigrationStatusResult',
+    'get_databases_migration_status',
+    'get_databases_migration_status_output',
 ]
 
 @pulumi.output_type
-class GetDatabasesMigrationStatuResult:
+class GetDatabasesMigrationStatusResult:
     def __init__(__self__, created_at=None, id=None, status=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
@@ -61,51 +61,51 @@ class GetDatabasesMigrationStatuResult:
         return pulumi.get(self, "status")
 
 
-class AwaitableGetDatabasesMigrationStatuResult(GetDatabasesMigrationStatuResult):
+class AwaitableGetDatabasesMigrationStatusResult(GetDatabasesMigrationStatusResult):
     # pylint: disable=using-constant-test
     def __await__(self):
         if False:
             yield self
-        return GetDatabasesMigrationStatuResult(
+        return GetDatabasesMigrationStatusResult(
             created_at=self.created_at,
             id=self.id,
             status=self.status)
 
 
-def get_databases_migration_statu(database_cluster_uuid: Optional[_builtins.str] = None,
-                                  query_params: Optional[Union['GetDatabasesMigrationStatuQueryParams', 'GetDatabasesMigrationStatuQueryParamsDict']] = None,
-                                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDatabasesMigrationStatuResult:
+def get_databases_migration_status(database_cluster_uuid: Optional[_builtins.str] = None,
+                                   query_params: Optional[Union['GetDatabasesMigrationStatusQueryParams', 'GetDatabasesMigrationStatusQueryParamsDict']] = None,
+                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDatabasesMigrationStatusResult:
     """
     Use this data source to access information about an existing resource.
 
     :param _builtins.str database_cluster_uuid: A unique identifier for a database cluster.
-    :param Union['GetDatabasesMigrationStatuQueryParams', 'GetDatabasesMigrationStatuQueryParamsDict'] query_params: Query params to send with the API request.
+    :param Union['GetDatabasesMigrationStatusQueryParams', 'GetDatabasesMigrationStatusQueryParamsDict'] query_params: Query params to send with the API request.
     """
     __args__ = dict()
     __args__['databaseClusterUuid'] = database_cluster_uuid
     __args__['queryParams'] = query_params
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('digitalocean-native:databases/v2:getDatabasesMigrationStatu', __args__, opts=opts, typ=GetDatabasesMigrationStatuResult).value
+    __ret__ = pulumi.runtime.invoke('digitalocean-native:databases/v2:getDatabasesMigrationStatus', __args__, opts=opts, typ=GetDatabasesMigrationStatusResult).value
 
-    return AwaitableGetDatabasesMigrationStatuResult(
+    return AwaitableGetDatabasesMigrationStatusResult(
         created_at=pulumi.get(__ret__, 'created_at'),
         id=pulumi.get(__ret__, 'id'),
         status=pulumi.get(__ret__, 'status'))
-def get_databases_migration_statu_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Union['GetDatabasesMigrationStatuQueryParams', 'GetDatabasesMigrationStatuQueryParamsDict']]] = None,
-                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesMigrationStatuResult]:
+def get_databases_migration_status_output(database_cluster_uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                                          query_params: pulumi.Input[Optional[Union['GetDatabasesMigrationStatusQueryParams', 'GetDatabasesMigrationStatusQueryParamsDict']]] = None,
+                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesMigrationStatusResult]:
     """
     Use this data source to access information about an existing resource.
 
     :param _builtins.str database_cluster_uuid: A unique identifier for a database cluster.
-    :param Union['GetDatabasesMigrationStatuQueryParams', 'GetDatabasesMigrationStatuQueryParamsDict'] query_params: Query params to send with the API request.
+    :param Union['GetDatabasesMigrationStatusQueryParams', 'GetDatabasesMigrationStatusQueryParamsDict'] query_params: Query params to send with the API request.
     """
     __args__ = dict()
     __args__['databaseClusterUuid'] = database_cluster_uuid
     __args__['queryParams'] = query_params
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output('digitalocean-native:databases/v2:getDatabasesMigrationStatu', __args__, opts=opts, typ=GetDatabasesMigrationStatuResult)
-    return __ret__.apply(lambda __response__: GetDatabasesMigrationStatuResult(
+    __ret__ = pulumi.runtime.invoke_output('digitalocean-native:databases/v2:getDatabasesMigrationStatus', __args__, opts=opts, typ=GetDatabasesMigrationStatusResult)
+    return __ret__.apply(lambda __response__: GetDatabasesMigrationStatusResult(
         created_at=pulumi.get(__response__, 'created_at'),
         id=pulumi.get(__response__, 'id'),
         status=pulumi.get(__response__, 'status')))

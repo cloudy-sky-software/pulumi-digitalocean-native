@@ -10,20 +10,20 @@ using Pulumi;
 
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2
 {
-    public static class GetVectorDatabasesRestoreStatu
+    public static class GetVectorDatabasesRestoreStatus
     {
-        public static Task<GetVectorDatabasesRestoreStatuResult> InvokeAsync(GetVectorDatabasesRestoreStatuArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.InvokeAsync<GetVectorDatabasesRestoreStatuResult>("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu", args ?? new GetVectorDatabasesRestoreStatuArgs(), options.WithDefaults());
+        public static Task<GetVectorDatabasesRestoreStatusResult> InvokeAsync(GetVectorDatabasesRestoreStatusArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.InvokeAsync<GetVectorDatabasesRestoreStatusResult>("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus", args ?? new GetVectorDatabasesRestoreStatusArgs(), options.WithDefaults());
 
-        public static Output<GetVectorDatabasesRestoreStatuResult> Invoke(GetVectorDatabasesRestoreStatuInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetVectorDatabasesRestoreStatuResult>("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu", args ?? new GetVectorDatabasesRestoreStatuInvokeArgs(), options.WithDefaults());
+        public static Output<GetVectorDatabasesRestoreStatusResult> Invoke(GetVectorDatabasesRestoreStatusInvokeArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.Invoke<GetVectorDatabasesRestoreStatusResult>("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus", args ?? new GetVectorDatabasesRestoreStatusInvokeArgs(), options.WithDefaults());
 
-        public static Output<GetVectorDatabasesRestoreStatuResult> Invoke(GetVectorDatabasesRestoreStatuInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetVectorDatabasesRestoreStatuResult>("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu", args ?? new GetVectorDatabasesRestoreStatuInvokeArgs(), options.WithDefaults());
+        public static Output<GetVectorDatabasesRestoreStatusResult> Invoke(GetVectorDatabasesRestoreStatusInvokeArgs args, InvokeOutputOptions options)
+            => global::Pulumi.Deployment.Instance.Invoke<GetVectorDatabasesRestoreStatusResult>("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus", args ?? new GetVectorDatabasesRestoreStatusInvokeArgs(), options.WithDefaults());
     }
 
 
-    public sealed class GetVectorDatabasesRestoreStatuArgs : global::Pulumi.InvokeArgs
+    public sealed class GetVectorDatabasesRestoreStatusArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// Required. ID of the backup being restored.
@@ -41,15 +41,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2
         /// Query params to send with the API request.
         /// </summary>
         [Input("queryParams")]
-        public Inputs.GetVectorDatabasesRestoreStatuQueryParams? QueryParams { get; set; }
+        public Inputs.GetVectorDatabasesRestoreStatusQueryParams? QueryParams { get; set; }
 
-        public GetVectorDatabasesRestoreStatuArgs()
+        public GetVectorDatabasesRestoreStatusArgs()
         {
         }
-        public static new GetVectorDatabasesRestoreStatuArgs Empty => new GetVectorDatabasesRestoreStatuArgs();
+        public static new GetVectorDatabasesRestoreStatusArgs Empty => new GetVectorDatabasesRestoreStatusArgs();
     }
 
-    public sealed class GetVectorDatabasesRestoreStatuInvokeArgs : global::Pulumi.InvokeArgs
+    public sealed class GetVectorDatabasesRestoreStatusInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// Required. ID of the backup being restored.
@@ -67,17 +67,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2
         /// Query params to send with the API request.
         /// </summary>
         [Input("queryParams")]
-        public Input<Inputs.GetVectorDatabasesRestoreStatuQueryParamsArgs>? QueryParams { get; set; }
+        public Input<Inputs.GetVectorDatabasesRestoreStatusQueryParamsArgs>? QueryParams { get; set; }
 
-        public GetVectorDatabasesRestoreStatuInvokeArgs()
+        public GetVectorDatabasesRestoreStatusInvokeArgs()
         {
         }
-        public static new GetVectorDatabasesRestoreStatuInvokeArgs Empty => new GetVectorDatabasesRestoreStatuInvokeArgs();
+        public static new GetVectorDatabasesRestoreStatusInvokeArgs Empty => new GetVectorDatabasesRestoreStatusInvokeArgs();
     }
 
 
     [OutputType]
-    public sealed class GetVectorDatabasesRestoreStatuResult
+    public sealed class GetVectorDatabasesRestoreStatusResult
     {
         /// <summary>
         /// The backup ID being restored.
@@ -93,7 +93,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2
         public readonly string? Status;
 
         [OutputConstructor]
-        private GetVectorDatabasesRestoreStatuResult(
+        private GetVectorDatabasesRestoreStatusResult(
             string? backupId,
 
             string? error,

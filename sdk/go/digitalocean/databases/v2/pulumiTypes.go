@@ -23191,138 +23191,138 @@ func (o GetDatabasesLogsinkQueryParamsPtrOutput) AdditionalParams() pulumi.Strin
 }
 
 // Query params for the API request.
-type GetDatabasesMigrationStatuQueryParams struct {
+type GetDatabasesMigrationStatusQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// GetDatabasesMigrationStatuQueryParamsInput is an input type that accepts GetDatabasesMigrationStatuQueryParamsArgs and GetDatabasesMigrationStatuQueryParamsOutput values.
-// You can construct a concrete instance of `GetDatabasesMigrationStatuQueryParamsInput` via:
+// GetDatabasesMigrationStatusQueryParamsInput is an input type that accepts GetDatabasesMigrationStatusQueryParamsArgs and GetDatabasesMigrationStatusQueryParamsOutput values.
+// You can construct a concrete instance of `GetDatabasesMigrationStatusQueryParamsInput` via:
 //
-//	GetDatabasesMigrationStatuQueryParamsArgs{...}
-type GetDatabasesMigrationStatuQueryParamsInput interface {
+//	GetDatabasesMigrationStatusQueryParamsArgs{...}
+type GetDatabasesMigrationStatusQueryParamsInput interface {
 	pulumi.Input
 
-	ToGetDatabasesMigrationStatuQueryParamsOutput() GetDatabasesMigrationStatuQueryParamsOutput
-	ToGetDatabasesMigrationStatuQueryParamsOutputWithContext(context.Context) GetDatabasesMigrationStatuQueryParamsOutput
+	ToGetDatabasesMigrationStatusQueryParamsOutput() GetDatabasesMigrationStatusQueryParamsOutput
+	ToGetDatabasesMigrationStatusQueryParamsOutputWithContext(context.Context) GetDatabasesMigrationStatusQueryParamsOutput
 }
 
 // Query params for the API request.
-type GetDatabasesMigrationStatuQueryParamsArgs struct {
+type GetDatabasesMigrationStatusQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (GetDatabasesMigrationStatuQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetDatabasesMigrationStatuQueryParams)(nil)).Elem()
+func (GetDatabasesMigrationStatusQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesMigrationStatusQueryParams)(nil)).Elem()
 }
 
-func (i GetDatabasesMigrationStatuQueryParamsArgs) ToGetDatabasesMigrationStatuQueryParamsOutput() GetDatabasesMigrationStatuQueryParamsOutput {
-	return i.ToGetDatabasesMigrationStatuQueryParamsOutputWithContext(context.Background())
+func (i GetDatabasesMigrationStatusQueryParamsArgs) ToGetDatabasesMigrationStatusQueryParamsOutput() GetDatabasesMigrationStatusQueryParamsOutput {
+	return i.ToGetDatabasesMigrationStatusQueryParamsOutputWithContext(context.Background())
 }
 
-func (i GetDatabasesMigrationStatuQueryParamsArgs) ToGetDatabasesMigrationStatuQueryParamsOutputWithContext(ctx context.Context) GetDatabasesMigrationStatuQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesMigrationStatuQueryParamsOutput)
+func (i GetDatabasesMigrationStatusQueryParamsArgs) ToGetDatabasesMigrationStatusQueryParamsOutputWithContext(ctx context.Context) GetDatabasesMigrationStatusQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesMigrationStatusQueryParamsOutput)
 }
 
-func (i GetDatabasesMigrationStatuQueryParamsArgs) ToGetDatabasesMigrationStatuQueryParamsPtrOutput() GetDatabasesMigrationStatuQueryParamsPtrOutput {
-	return i.ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(context.Background())
+func (i GetDatabasesMigrationStatusQueryParamsArgs) ToGetDatabasesMigrationStatusQueryParamsPtrOutput() GetDatabasesMigrationStatusQueryParamsPtrOutput {
+	return i.ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i GetDatabasesMigrationStatuQueryParamsArgs) ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatuQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesMigrationStatuQueryParamsOutput).ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(ctx)
+func (i GetDatabasesMigrationStatusQueryParamsArgs) ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatusQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesMigrationStatusQueryParamsOutput).ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(ctx)
 }
 
-// GetDatabasesMigrationStatuQueryParamsPtrInput is an input type that accepts GetDatabasesMigrationStatuQueryParamsArgs, GetDatabasesMigrationStatuQueryParamsPtr and GetDatabasesMigrationStatuQueryParamsPtrOutput values.
-// You can construct a concrete instance of `GetDatabasesMigrationStatuQueryParamsPtrInput` via:
+// GetDatabasesMigrationStatusQueryParamsPtrInput is an input type that accepts GetDatabasesMigrationStatusQueryParamsArgs, GetDatabasesMigrationStatusQueryParamsPtr and GetDatabasesMigrationStatusQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetDatabasesMigrationStatusQueryParamsPtrInput` via:
 //
-//	        GetDatabasesMigrationStatuQueryParamsArgs{...}
+//	        GetDatabasesMigrationStatusQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type GetDatabasesMigrationStatuQueryParamsPtrInput interface {
+type GetDatabasesMigrationStatusQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToGetDatabasesMigrationStatuQueryParamsPtrOutput() GetDatabasesMigrationStatuQueryParamsPtrOutput
-	ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(context.Context) GetDatabasesMigrationStatuQueryParamsPtrOutput
+	ToGetDatabasesMigrationStatusQueryParamsPtrOutput() GetDatabasesMigrationStatusQueryParamsPtrOutput
+	ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(context.Context) GetDatabasesMigrationStatusQueryParamsPtrOutput
 }
 
-type getDatabasesMigrationStatuQueryParamsPtrType GetDatabasesMigrationStatuQueryParamsArgs
+type getDatabasesMigrationStatusQueryParamsPtrType GetDatabasesMigrationStatusQueryParamsArgs
 
-func GetDatabasesMigrationStatuQueryParamsPtr(v *GetDatabasesMigrationStatuQueryParamsArgs) GetDatabasesMigrationStatuQueryParamsPtrInput {
-	return (*getDatabasesMigrationStatuQueryParamsPtrType)(v)
+func GetDatabasesMigrationStatusQueryParamsPtr(v *GetDatabasesMigrationStatusQueryParamsArgs) GetDatabasesMigrationStatusQueryParamsPtrInput {
+	return (*getDatabasesMigrationStatusQueryParamsPtrType)(v)
 }
 
-func (*getDatabasesMigrationStatuQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetDatabasesMigrationStatuQueryParams)(nil)).Elem()
+func (*getDatabasesMigrationStatusQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDatabasesMigrationStatusQueryParams)(nil)).Elem()
 }
 
-func (i *getDatabasesMigrationStatuQueryParamsPtrType) ToGetDatabasesMigrationStatuQueryParamsPtrOutput() GetDatabasesMigrationStatuQueryParamsPtrOutput {
-	return i.ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(context.Background())
+func (i *getDatabasesMigrationStatusQueryParamsPtrType) ToGetDatabasesMigrationStatusQueryParamsPtrOutput() GetDatabasesMigrationStatusQueryParamsPtrOutput {
+	return i.ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *getDatabasesMigrationStatuQueryParamsPtrType) ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatuQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesMigrationStatuQueryParamsPtrOutput)
+func (i *getDatabasesMigrationStatusQueryParamsPtrType) ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatusQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabasesMigrationStatusQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type GetDatabasesMigrationStatuQueryParamsOutput struct{ *pulumi.OutputState }
+type GetDatabasesMigrationStatusQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (GetDatabasesMigrationStatuQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetDatabasesMigrationStatuQueryParams)(nil)).Elem()
+func (GetDatabasesMigrationStatusQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabasesMigrationStatusQueryParams)(nil)).Elem()
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsOutput) ToGetDatabasesMigrationStatuQueryParamsOutput() GetDatabasesMigrationStatuQueryParamsOutput {
+func (o GetDatabasesMigrationStatusQueryParamsOutput) ToGetDatabasesMigrationStatusQueryParamsOutput() GetDatabasesMigrationStatusQueryParamsOutput {
 	return o
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsOutput) ToGetDatabasesMigrationStatuQueryParamsOutputWithContext(ctx context.Context) GetDatabasesMigrationStatuQueryParamsOutput {
+func (o GetDatabasesMigrationStatusQueryParamsOutput) ToGetDatabasesMigrationStatusQueryParamsOutputWithContext(ctx context.Context) GetDatabasesMigrationStatusQueryParamsOutput {
 	return o
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsOutput) ToGetDatabasesMigrationStatuQueryParamsPtrOutput() GetDatabasesMigrationStatuQueryParamsPtrOutput {
-	return o.ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(context.Background())
+func (o GetDatabasesMigrationStatusQueryParamsOutput) ToGetDatabasesMigrationStatusQueryParamsPtrOutput() GetDatabasesMigrationStatusQueryParamsPtrOutput {
+	return o.ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsOutput) ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatuQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDatabasesMigrationStatuQueryParams) *GetDatabasesMigrationStatuQueryParams {
+func (o GetDatabasesMigrationStatusQueryParamsOutput) ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatusQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDatabasesMigrationStatusQueryParams) *GetDatabasesMigrationStatusQueryParams {
 		return &v
-	}).(GetDatabasesMigrationStatuQueryParamsPtrOutput)
+	}).(GetDatabasesMigrationStatusQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetDatabasesMigrationStatuQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetDatabasesMigrationStatuQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+func (o GetDatabasesMigrationStatusQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetDatabasesMigrationStatusQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-type GetDatabasesMigrationStatuQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type GetDatabasesMigrationStatusQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (GetDatabasesMigrationStatuQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetDatabasesMigrationStatuQueryParams)(nil)).Elem()
+func (GetDatabasesMigrationStatusQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDatabasesMigrationStatusQueryParams)(nil)).Elem()
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsPtrOutput) ToGetDatabasesMigrationStatuQueryParamsPtrOutput() GetDatabasesMigrationStatuQueryParamsPtrOutput {
+func (o GetDatabasesMigrationStatusQueryParamsPtrOutput) ToGetDatabasesMigrationStatusQueryParamsPtrOutput() GetDatabasesMigrationStatusQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsPtrOutput) ToGetDatabasesMigrationStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatuQueryParamsPtrOutput {
+func (o GetDatabasesMigrationStatusQueryParamsPtrOutput) ToGetDatabasesMigrationStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDatabasesMigrationStatusQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetDatabasesMigrationStatuQueryParamsPtrOutput) Elem() GetDatabasesMigrationStatuQueryParamsOutput {
-	return o.ApplyT(func(v *GetDatabasesMigrationStatuQueryParams) GetDatabasesMigrationStatuQueryParams {
+func (o GetDatabasesMigrationStatusQueryParamsPtrOutput) Elem() GetDatabasesMigrationStatusQueryParamsOutput {
+	return o.ApplyT(func(v *GetDatabasesMigrationStatusQueryParams) GetDatabasesMigrationStatusQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret GetDatabasesMigrationStatuQueryParams
+		var ret GetDatabasesMigrationStatusQueryParams
 		return ret
-	}).(GetDatabasesMigrationStatuQueryParamsOutput)
+	}).(GetDatabasesMigrationStatusQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetDatabasesMigrationStatuQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *GetDatabasesMigrationStatuQueryParams) map[string]string {
+func (o GetDatabasesMigrationStatusQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetDatabasesMigrationStatusQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
@@ -35856,8 +35856,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesKafkaTopicQueryParamsPtrInput)(nil)).Elem(), GetDatabasesKafkaTopicQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesLogsinkQueryParamsInput)(nil)).Elem(), GetDatabasesLogsinkQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesLogsinkQueryParamsPtrInput)(nil)).Elem(), GetDatabasesLogsinkQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesMigrationStatuQueryParamsInput)(nil)).Elem(), GetDatabasesMigrationStatuQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesMigrationStatuQueryParamsPtrInput)(nil)).Elem(), GetDatabasesMigrationStatuQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesMigrationStatusQueryParamsInput)(nil)).Elem(), GetDatabasesMigrationStatusQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesMigrationStatusQueryParamsPtrInput)(nil)).Elem(), GetDatabasesMigrationStatusQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesReplicaQueryParamsInput)(nil)).Elem(), GetDatabasesReplicaQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesReplicaQueryParamsPtrInput)(nil)).Elem(), GetDatabasesReplicaQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabasesSqlModeQueryParamsInput)(nil)).Elem(), GetDatabasesSqlModeQueryParamsArgs{})
@@ -36222,8 +36222,8 @@ func init() {
 	pulumi.RegisterOutputType(GetDatabasesKafkaTopicQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDatabasesLogsinkQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetDatabasesLogsinkQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(GetDatabasesMigrationStatuQueryParamsOutput{})
-	pulumi.RegisterOutputType(GetDatabasesMigrationStatuQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetDatabasesMigrationStatusQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetDatabasesMigrationStatusQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDatabasesReplicaQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetDatabasesReplicaQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDatabasesSqlModeQueryParamsOutput{})

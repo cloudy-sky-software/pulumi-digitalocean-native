@@ -15,9 +15,9 @@ export type Droplet = import("./droplet").Droplet;
 export const Droplet: typeof import("./droplet").Droplet = null as any;
 utilities.lazyLoad(exports, ["Droplet"], () => require("./droplet"));
 
-export { ExecuteAutoscalepoolsDangerouArgs } from "./executeAutoscalepoolsDangerou";
-export const executeAutoscalepoolsDangerou: typeof import("./executeAutoscalepoolsDangerou").executeAutoscalepoolsDangerou = null as any;
-utilities.lazyLoad(exports, ["executeAutoscalepoolsDangerou"], () => require("./executeAutoscalepoolsDangerou"));
+export { ExecuteAutoscalepoolsDangerousArgs } from "./executeAutoscalepoolsDangerous";
+export const executeAutoscalepoolsDangerous: typeof import("./executeAutoscalepoolsDangerous").executeAutoscalepoolsDangerous = null as any;
+utilities.lazyLoad(exports, ["executeAutoscalepoolsDangerous"], () => require("./executeAutoscalepoolsDangerous"));
 
 export { ExecuteChangeBackupPolicyArgs, ExecuteChangeBackupPolicyResult, ExecuteChangeBackupPolicyOutputArgs } from "./executeChangeBackupPolicy";
 export const executeChangeBackupPolicy: typeof import("./executeChangeBackupPolicy").executeChangeBackupPolicy = null as any;
@@ -39,9 +39,9 @@ export const executeDropletsDestroyRetryWithAssociatedResource: typeof import(".
 export const executeDropletsDestroyRetryWithAssociatedResourceOutput: typeof import("./executeDropletsDestroyRetryWithAssociatedResource").executeDropletsDestroyRetryWithAssociatedResourceOutput = null as any;
 utilities.lazyLoad(exports, ["executeDropletsDestroyRetryWithAssociatedResource","executeDropletsDestroyRetryWithAssociatedResourceOutput"], () => require("./executeDropletsDestroyRetryWithAssociatedResource"));
 
-export { ExecuteDropletsWithAssociatedResourcesDangerouArgs } from "./executeDropletsWithAssociatedResourcesDangerou";
-export const executeDropletsWithAssociatedResourcesDangerou: typeof import("./executeDropletsWithAssociatedResourcesDangerou").executeDropletsWithAssociatedResourcesDangerou = null as any;
-utilities.lazyLoad(exports, ["executeDropletsWithAssociatedResourcesDangerou"], () => require("./executeDropletsWithAssociatedResourcesDangerou"));
+export { ExecuteDropletsWithAssociatedResourcesDangerousArgs } from "./executeDropletsWithAssociatedResourcesDangerous";
+export const executeDropletsWithAssociatedResourcesDangerous: typeof import("./executeDropletsWithAssociatedResourcesDangerous").executeDropletsWithAssociatedResourcesDangerous = null as any;
+utilities.lazyLoad(exports, ["executeDropletsWithAssociatedResourcesDangerous"], () => require("./executeDropletsWithAssociatedResourcesDangerous"));
 
 export { ExecuteDropletsWithAssociatedResourcesSelectiveArgs } from "./executeDropletsWithAssociatedResourcesSelective";
 export const executeDropletsWithAssociatedResourcesSelective: typeof import("./executeDropletsWithAssociatedResourcesSelective").executeDropletsWithAssociatedResourcesSelective = null as any;
@@ -132,10 +132,10 @@ export const getDropletsBackupPolicy: typeof import("./getDropletsBackupPolicy")
 export const getDropletsBackupPolicyOutput: typeof import("./getDropletsBackupPolicy").getDropletsBackupPolicyOutput = null as any;
 utilities.lazyLoad(exports, ["getDropletsBackupPolicy","getDropletsBackupPolicyOutput"], () => require("./getDropletsBackupPolicy"));
 
-export { GetDropletsDestroyAssociatedResourcesStatuArgs, GetDropletsDestroyAssociatedResourcesStatuResult, GetDropletsDestroyAssociatedResourcesStatuOutputArgs } from "./getDropletsDestroyAssociatedResourcesStatu";
-export const getDropletsDestroyAssociatedResourcesStatu: typeof import("./getDropletsDestroyAssociatedResourcesStatu").getDropletsDestroyAssociatedResourcesStatu = null as any;
-export const getDropletsDestroyAssociatedResourcesStatuOutput: typeof import("./getDropletsDestroyAssociatedResourcesStatu").getDropletsDestroyAssociatedResourcesStatuOutput = null as any;
-utilities.lazyLoad(exports, ["getDropletsDestroyAssociatedResourcesStatu","getDropletsDestroyAssociatedResourcesStatuOutput"], () => require("./getDropletsDestroyAssociatedResourcesStatu"));
+export { GetDropletsDestroyAssociatedResourcesStatusArgs, GetDropletsDestroyAssociatedResourcesStatusResult, GetDropletsDestroyAssociatedResourcesStatusOutputArgs } from "./getDropletsDestroyAssociatedResourcesStatus";
+export const getDropletsDestroyAssociatedResourcesStatus: typeof import("./getDropletsDestroyAssociatedResourcesStatus").getDropletsDestroyAssociatedResourcesStatus = null as any;
+export const getDropletsDestroyAssociatedResourcesStatusOutput: typeof import("./getDropletsDestroyAssociatedResourcesStatus").getDropletsDestroyAssociatedResourcesStatusOutput = null as any;
+utilities.lazyLoad(exports, ["getDropletsDestroyAssociatedResourcesStatus","getDropletsDestroyAssociatedResourcesStatusOutput"], () => require("./getDropletsDestroyAssociatedResourcesStatus"));
 
 export { ListAutoscalepoolsArgs, ListAutoscalepoolsResult, ListAutoscalepoolsOutputArgs } from "./listAutoscalepools";
 export const listAutoscalepools: typeof import("./listAutoscalepools").listAutoscalepools = null as any;

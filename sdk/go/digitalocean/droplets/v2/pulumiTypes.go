@@ -7487,140 +7487,140 @@ func (o GetDropletsBackupPolicyQueryParamsPtrOutput) AdditionalParams() pulumi.S
 }
 
 // Query params for the API request.
-type GetDropletsDestroyAssociatedResourcesStatuQueryParams struct {
+type GetDropletsDestroyAssociatedResourcesStatusQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// GetDropletsDestroyAssociatedResourcesStatuQueryParamsInput is an input type that accepts GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs and GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput values.
-// You can construct a concrete instance of `GetDropletsDestroyAssociatedResourcesStatuQueryParamsInput` via:
+// GetDropletsDestroyAssociatedResourcesStatusQueryParamsInput is an input type that accepts GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs and GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput values.
+// You can construct a concrete instance of `GetDropletsDestroyAssociatedResourcesStatusQueryParamsInput` via:
 //
-//	GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs{...}
-type GetDropletsDestroyAssociatedResourcesStatuQueryParamsInput interface {
+//	GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs{...}
+type GetDropletsDestroyAssociatedResourcesStatusQueryParamsInput interface {
 	pulumi.Input
 
-	ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput
-	ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutputWithContext(context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput
+	ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput
+	ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutputWithContext(context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput
 }
 
 // Query params for the API request.
-type GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs struct {
+type GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatuQueryParams)(nil)).Elem()
+func (GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatusQueryParams)(nil)).Elem()
 }
 
-func (i GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput {
-	return i.ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutputWithContext(context.Background())
+func (i GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput {
+	return i.ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutputWithContext(context.Background())
 }
 
-func (i GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput)
+func (i GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput)
 }
 
-func (i GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
-	return i.ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(context.Background())
+func (i GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
+	return i.ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput).ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(ctx)
+func (i GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput).ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(ctx)
 }
 
-// GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrInput is an input type that accepts GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs, GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtr and GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput values.
-// You can construct a concrete instance of `GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrInput` via:
+// GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrInput is an input type that accepts GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs, GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtr and GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrInput` via:
 //
-//	        GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs{...}
+//	        GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrInput interface {
+type GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput
-	ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput
+	ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput
+	ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput
 }
 
-type getDropletsDestroyAssociatedResourcesStatuQueryParamsPtrType GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs
+type getDropletsDestroyAssociatedResourcesStatusQueryParamsPtrType GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs
 
-func GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtr(v *GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs) GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrInput {
-	return (*getDropletsDestroyAssociatedResourcesStatuQueryParamsPtrType)(v)
+func GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtr(v *GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs) GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrInput {
+	return (*getDropletsDestroyAssociatedResourcesStatusQueryParamsPtrType)(v)
 }
 
-func (*getDropletsDestroyAssociatedResourcesStatuQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetDropletsDestroyAssociatedResourcesStatuQueryParams)(nil)).Elem()
+func (*getDropletsDestroyAssociatedResourcesStatusQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDropletsDestroyAssociatedResourcesStatusQueryParams)(nil)).Elem()
 }
 
-func (i *getDropletsDestroyAssociatedResourcesStatuQueryParamsPtrType) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
-	return i.ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(context.Background())
+func (i *getDropletsDestroyAssociatedResourcesStatusQueryParamsPtrType) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
+	return i.ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *getDropletsDestroyAssociatedResourcesStatuQueryParamsPtrType) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput)
+func (i *getDropletsDestroyAssociatedResourcesStatusQueryParamsPtrType) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput struct{ *pulumi.OutputState }
+type GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatuQueryParams)(nil)).Elem()
+func (GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatusQueryParams)(nil)).Elem()
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput {
 	return o
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput {
 	return o
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
-	return o.ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(context.Background())
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
+	return o.ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDropletsDestroyAssociatedResourcesStatuQueryParams) *GetDropletsDestroyAssociatedResourcesStatuQueryParams {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDropletsDestroyAssociatedResourcesStatusQueryParams) *GetDropletsDestroyAssociatedResourcesStatusQueryParams {
 		return &v
-	}).(GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput)
+	}).(GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetDropletsDestroyAssociatedResourcesStatuQueryParams) map[string]string {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetDropletsDestroyAssociatedResourcesStatusQueryParams) map[string]string {
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
 }
 
-type GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetDropletsDestroyAssociatedResourcesStatuQueryParams)(nil)).Elem()
+func (GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDropletsDestroyAssociatedResourcesStatusQueryParams)(nil)).Elem()
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput() GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput) ToGetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput) ToGetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutputWithContext(ctx context.Context) GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput) Elem() GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput {
-	return o.ApplyT(func(v *GetDropletsDestroyAssociatedResourcesStatuQueryParams) GetDropletsDestroyAssociatedResourcesStatuQueryParams {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput) Elem() GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput {
+	return o.ApplyT(func(v *GetDropletsDestroyAssociatedResourcesStatusQueryParams) GetDropletsDestroyAssociatedResourcesStatusQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret GetDropletsDestroyAssociatedResourcesStatuQueryParams
+		var ret GetDropletsDestroyAssociatedResourcesStatusQueryParams
 		return ret
-	}).(GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput)
+	}).(GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *GetDropletsDestroyAssociatedResourcesStatuQueryParams) map[string]string {
+func (o GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetDropletsDestroyAssociatedResourcesStatusQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
@@ -14990,8 +14990,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletQueryParamsPtrInput)(nil)).Elem(), GetDropletQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsBackupPolicyQueryParamsInput)(nil)).Elem(), GetDropletsBackupPolicyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsBackupPolicyQueryParamsPtrInput)(nil)).Elem(), GetDropletsBackupPolicyQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatuQueryParamsInput)(nil)).Elem(), GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrInput)(nil)).Elem(), GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatusQueryParamsInput)(nil)).Elem(), GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrInput)(nil)).Elem(), GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsHistoryQueryParamsInput)(nil)).Elem(), ListAutoscalepoolsHistoryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsHistoryQueryParamsPtrInput)(nil)).Elem(), ListAutoscalepoolsHistoryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAutoscalepoolsMembersQueryParamsInput)(nil)).Elem(), ListAutoscalepoolsMembersQueryParamsArgs{})
@@ -15170,8 +15170,8 @@ func init() {
 	pulumi.RegisterOutputType(GetDropletQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetDropletsBackupPolicyQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetDropletsBackupPolicyQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(GetDropletsDestroyAssociatedResourcesStatuQueryParamsOutput{})
-	pulumi.RegisterOutputType(GetDropletsDestroyAssociatedResourcesStatuQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetDropletsDestroyAssociatedResourcesStatusQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetDropletsDestroyAssociatedResourcesStatusQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GpuInfoOutput{})
 	pulumi.RegisterOutputType(GpuInfoPtrOutput{})
 	pulumi.RegisterOutputType(GpuInfoVramPropertiesOutput{})

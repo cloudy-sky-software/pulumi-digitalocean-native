@@ -14,23 +14,23 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
     /// <summary>
     /// Query params for the API request.
     /// </summary>
-    public sealed class GetDatabasesMigrationStatuQueryParams : global::Pulumi.InvokeArgs
+    public sealed class GetDatabasesMigrationStatusQueryParamsArgs : global::Pulumi.ResourceArgs
     {
         [Input("additionalParams")]
-        private Dictionary<string, string>? _additionalParams;
+        private InputMap<string>? _additionalParams;
 
         /// <summary>
         /// Additional query params to send with the request that are not defined in the API spec.
         /// </summary>
-        public Dictionary<string, string> AdditionalParams
+        public InputMap<string> AdditionalParams
         {
-            get => _additionalParams ?? (_additionalParams = new Dictionary<string, string>());
+            get => _additionalParams ?? (_additionalParams = new InputMap<string>());
             set => _additionalParams = value;
         }
 
-        public GetDatabasesMigrationStatuQueryParams()
+        public GetDatabasesMigrationStatusQueryParamsArgs()
         {
         }
-        public static new GetDatabasesMigrationStatuQueryParams Empty => new GetDatabasesMigrationStatuQueryParams();
+        public static new GetDatabasesMigrationStatusQueryParamsArgs Empty => new GetDatabasesMigrationStatusQueryParamsArgs();
     }
 }

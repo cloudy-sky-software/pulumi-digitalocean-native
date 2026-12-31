@@ -4,14 +4,14 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
-export function executeAutoscalepoolsDangerou(args: ExecuteAutoscalepoolsDangerouArgs, opts?: pulumi.InvokeOptions): Promise<void> {
+export function executeAutoscalepoolsDangerous(args: ExecuteAutoscalepoolsDangerousArgs, opts?: pulumi.InvokeOptions): Promise<void> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("digitalocean-native:droplets/v2:executeAutoscalepoolsDangerou", {
+    return pulumi.runtime.invoke("digitalocean-native:droplets/v2:executeAutoscalepoolsDangerous", {
         "autoscalePoolId": args.autoscalePoolId,
     }, opts);
 }
 
-export interface ExecuteAutoscalepoolsDangerouArgs {
+export interface ExecuteAutoscalepoolsDangerousArgs {
     /**
      * A unique identifier for an autoscale pool.
      */

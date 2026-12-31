@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
+namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Inputs
 {
 
     /// <summary>
     /// Query params for the API request.
     /// </summary>
-    public sealed class GetDatabasesMigrationStatuQueryParamsArgs : global::Pulumi.ResourceArgs
+    public sealed class GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs : global::Pulumi.ResourceArgs
     {
         [Input("additionalParams")]
         private InputMap<string>? _additionalParams;
@@ -28,9 +28,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.Inputs
             set => _additionalParams = value;
         }
 
-        public GetDatabasesMigrationStatuQueryParamsArgs()
+        public GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs()
         {
         }
-        public static new GetDatabasesMigrationStatuQueryParamsArgs Empty => new GetDatabasesMigrationStatuQueryParamsArgs();
+        public static new GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs Empty => new GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs();
     }
 }

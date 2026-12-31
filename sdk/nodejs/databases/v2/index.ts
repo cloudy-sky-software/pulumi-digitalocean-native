@@ -204,10 +204,10 @@ export const getDatabasesLogsink: typeof import("./getDatabasesLogsink").getData
 export const getDatabasesLogsinkOutput: typeof import("./getDatabasesLogsink").getDatabasesLogsinkOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabasesLogsink","getDatabasesLogsinkOutput"], () => require("./getDatabasesLogsink"));
 
-export { GetDatabasesMigrationStatuArgs, GetDatabasesMigrationStatuResult, GetDatabasesMigrationStatuOutputArgs } from "./getDatabasesMigrationStatu";
-export const getDatabasesMigrationStatu: typeof import("./getDatabasesMigrationStatu").getDatabasesMigrationStatu = null as any;
-export const getDatabasesMigrationStatuOutput: typeof import("./getDatabasesMigrationStatu").getDatabasesMigrationStatuOutput = null as any;
-utilities.lazyLoad(exports, ["getDatabasesMigrationStatu","getDatabasesMigrationStatuOutput"], () => require("./getDatabasesMigrationStatu"));
+export { GetDatabasesMigrationStatusArgs, GetDatabasesMigrationStatusResult, GetDatabasesMigrationStatusOutputArgs } from "./getDatabasesMigrationStatus";
+export const getDatabasesMigrationStatus: typeof import("./getDatabasesMigrationStatus").getDatabasesMigrationStatus = null as any;
+export const getDatabasesMigrationStatusOutput: typeof import("./getDatabasesMigrationStatus").getDatabasesMigrationStatusOutput = null as any;
+utilities.lazyLoad(exports, ["getDatabasesMigrationStatus","getDatabasesMigrationStatusOutput"], () => require("./getDatabasesMigrationStatus"));
 
 export { GetDatabasesReplicaArgs, GetDatabasesReplicaResult, GetDatabasesReplicaOutputArgs } from "./getDatabasesReplica";
 export const getDatabasesReplica: typeof import("./getDatabasesReplica").getDatabasesReplica = null as any;

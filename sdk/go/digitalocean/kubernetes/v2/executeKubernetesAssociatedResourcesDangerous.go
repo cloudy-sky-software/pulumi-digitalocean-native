@@ -8,14 +8,14 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-func ExecuteKubernetesAssociatedResourcesDangerou(ctx *pulumi.Context, args *ExecuteKubernetesAssociatedResourcesDangerouArgs, opts ...pulumi.InvokeOption) error {
+func ExecuteKubernetesAssociatedResourcesDangerous(ctx *pulumi.Context, args *ExecuteKubernetesAssociatedResourcesDangerousArgs, opts ...pulumi.InvokeOption) error {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv struct{}
-	err := ctx.Invoke("digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerou", args, &rv, opts...)
+	err := ctx.Invoke("digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerous", args, &rv, opts...)
 	return err
 }
 
-type ExecuteKubernetesAssociatedResourcesDangerouArgs struct {
+type ExecuteKubernetesAssociatedResourcesDangerousArgs struct {
 	// A unique ID that can be used to reference a Kubernetes cluster.
 	ClusterId string `pulumi:"clusterId"`
 }

@@ -17,14 +17,14 @@ from . import outputs
 from ._inputs import *
 
 __all__ = [
-    'GetDropletsDestroyAssociatedResourcesStatuResult',
-    'AwaitableGetDropletsDestroyAssociatedResourcesStatuResult',
-    'get_droplets_destroy_associated_resources_statu',
-    'get_droplets_destroy_associated_resources_statu_output',
+    'GetDropletsDestroyAssociatedResourcesStatusResult',
+    'AwaitableGetDropletsDestroyAssociatedResourcesStatusResult',
+    'get_droplets_destroy_associated_resources_status',
+    'get_droplets_destroy_associated_resources_status_output',
 ]
 
 @pulumi.output_type
-class GetDropletsDestroyAssociatedResourcesStatuResult:
+class GetDropletsDestroyAssociatedResourcesStatusResult:
     """
     An objects containing information about a resources scheduled for deletion.
     """
@@ -75,53 +75,53 @@ class GetDropletsDestroyAssociatedResourcesStatuResult:
         return pulumi.get(self, "resources")
 
 
-class AwaitableGetDropletsDestroyAssociatedResourcesStatuResult(GetDropletsDestroyAssociatedResourcesStatuResult):
+class AwaitableGetDropletsDestroyAssociatedResourcesStatusResult(GetDropletsDestroyAssociatedResourcesStatusResult):
     # pylint: disable=using-constant-test
     def __await__(self):
         if False:
             yield self
-        return GetDropletsDestroyAssociatedResourcesStatuResult(
+        return GetDropletsDestroyAssociatedResourcesStatusResult(
             completed_at=self.completed_at,
             droplet=self.droplet,
             failures=self.failures,
             resources=self.resources)
 
 
-def get_droplets_destroy_associated_resources_statu(droplet_id: Optional[_builtins.str] = None,
-                                                    query_params: Optional[Union['GetDropletsDestroyAssociatedResourcesStatuQueryParams', 'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict']] = None,
-                                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDropletsDestroyAssociatedResourcesStatuResult:
+def get_droplets_destroy_associated_resources_status(droplet_id: Optional[_builtins.str] = None,
+                                                     query_params: Optional[Union['GetDropletsDestroyAssociatedResourcesStatusQueryParams', 'GetDropletsDestroyAssociatedResourcesStatusQueryParamsDict']] = None,
+                                                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDropletsDestroyAssociatedResourcesStatusResult:
     """
     Use this data source to access information about an existing resource.
 
     :param _builtins.str droplet_id: A unique identifier for a Droplet instance.
-    :param Union['GetDropletsDestroyAssociatedResourcesStatuQueryParams', 'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict'] query_params: Query params to send with the API request.
+    :param Union['GetDropletsDestroyAssociatedResourcesStatusQueryParams', 'GetDropletsDestroyAssociatedResourcesStatusQueryParamsDict'] query_params: Query params to send with the API request.
     """
     __args__ = dict()
     __args__['dropletId'] = droplet_id
     __args__['queryParams'] = query_params
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatu', __args__, opts=opts, typ=GetDropletsDestroyAssociatedResourcesStatuResult).value
+    __ret__ = pulumi.runtime.invoke('digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatus', __args__, opts=opts, typ=GetDropletsDestroyAssociatedResourcesStatusResult).value
 
-    return AwaitableGetDropletsDestroyAssociatedResourcesStatuResult(
+    return AwaitableGetDropletsDestroyAssociatedResourcesStatusResult(
         completed_at=pulumi.get(__ret__, 'completed_at'),
         droplet=pulumi.get(__ret__, 'droplet'),
         failures=pulumi.get(__ret__, 'failures'),
         resources=pulumi.get(__ret__, 'resources'))
-def get_droplets_destroy_associated_resources_statu_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           query_params: pulumi.Input[Optional[Union['GetDropletsDestroyAssociatedResourcesStatuQueryParams', 'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict']]] = None,
-                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDropletsDestroyAssociatedResourcesStatuResult]:
+def get_droplets_destroy_associated_resources_status_output(droplet_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                            query_params: pulumi.Input[Optional[Union['GetDropletsDestroyAssociatedResourcesStatusQueryParams', 'GetDropletsDestroyAssociatedResourcesStatusQueryParamsDict']]] = None,
+                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDropletsDestroyAssociatedResourcesStatusResult]:
     """
     Use this data source to access information about an existing resource.
 
     :param _builtins.str droplet_id: A unique identifier for a Droplet instance.
-    :param Union['GetDropletsDestroyAssociatedResourcesStatuQueryParams', 'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict'] query_params: Query params to send with the API request.
+    :param Union['GetDropletsDestroyAssociatedResourcesStatusQueryParams', 'GetDropletsDestroyAssociatedResourcesStatusQueryParamsDict'] query_params: Query params to send with the API request.
     """
     __args__ = dict()
     __args__['dropletId'] = droplet_id
     __args__['queryParams'] = query_params
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output('digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatu', __args__, opts=opts, typ=GetDropletsDestroyAssociatedResourcesStatuResult)
-    return __ret__.apply(lambda __response__: GetDropletsDestroyAssociatedResourcesStatuResult(
+    __ret__ = pulumi.runtime.invoke_output('digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatus', __args__, opts=opts, typ=GetDropletsDestroyAssociatedResourcesStatusResult)
+    return __ret__.apply(lambda __response__: GetDropletsDestroyAssociatedResourcesStatusResult(
         completed_at=pulumi.get(__response__, 'completed_at'),
         droplet=pulumi.get(__response__, 'droplet'),
         failures=pulumi.get(__response__, 'failures'),

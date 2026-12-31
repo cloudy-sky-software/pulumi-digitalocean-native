@@ -78,8 +78,8 @@ __all__ = [
     'GetDropletQueryParamsDict',
     'GetDropletsBackupPolicyQueryParams',
     'GetDropletsBackupPolicyQueryParamsDict',
-    'GetDropletsDestroyAssociatedResourcesStatuQueryParams',
-    'GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict',
+    'GetDropletsDestroyAssociatedResourcesStatusQueryParams',
+    'GetDropletsDestroyAssociatedResourcesStatusQueryParamsDict',
     'ListAutoscalepoolsHistoryQueryParams',
     'ListAutoscalepoolsHistoryQueryParamsDict',
     'ListAutoscalepoolsMembersQueryParams',
@@ -1823,7 +1823,7 @@ class GetDropletsBackupPolicyQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict(TypedDict):
+class GetDropletsDestroyAssociatedResourcesStatusQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -1833,7 +1833,7 @@ class GetDropletsDestroyAssociatedResourcesStatuQueryParamsDict(TypedDict):
     """
 
 @pulumi.input_type
-class GetDropletsDestroyAssociatedResourcesStatuQueryParams:
+class GetDropletsDestroyAssociatedResourcesStatusQueryParams:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """

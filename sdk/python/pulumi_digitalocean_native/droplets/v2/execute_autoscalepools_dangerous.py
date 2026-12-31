@@ -15,18 +15,18 @@ else:
 from ... import _utilities
 
 __all__ = [
-    'execute_droplets_with_associated_resources_dangerou',
+    'execute_autoscalepools_dangerous',
 ]
 
-def execute_droplets_with_associated_resources_dangerou(droplet_id: Optional[_builtins.str] = None,
-                                                        opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable[None]:
+def execute_autoscalepools_dangerous(autoscale_pool_id: Optional[_builtins.str] = None,
+                                     opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable[None]:
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.str droplet_id: A unique identifier for a Droplet instance.
+    :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
     """
     __args__ = dict()
-    __args__['dropletId'] = droplet_id
+    __args__['autoscalePoolId'] = autoscale_pool_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerou', __args__, opts=opts).value
+    __ret__ = pulumi.runtime.invoke('digitalocean-native:droplets/v2:executeAutoscalepoolsDangerous', __args__, opts=opts).value
 

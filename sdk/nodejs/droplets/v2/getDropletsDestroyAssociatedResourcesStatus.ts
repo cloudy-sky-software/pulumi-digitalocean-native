@@ -7,15 +7,15 @@ import * as outputs from "../../types/output";
 import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
-export function getDropletsDestroyAssociatedResourcesStatu(args: GetDropletsDestroyAssociatedResourcesStatuArgs, opts?: pulumi.InvokeOptions): Promise<GetDropletsDestroyAssociatedResourcesStatuResult> {
+export function getDropletsDestroyAssociatedResourcesStatus(args: GetDropletsDestroyAssociatedResourcesStatusArgs, opts?: pulumi.InvokeOptions): Promise<GetDropletsDestroyAssociatedResourcesStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatu", {
+    return pulumi.runtime.invoke("digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatus", {
         "dropletId": args.dropletId,
         "queryParams": args.queryParams,
     }, opts);
 }
 
-export interface GetDropletsDestroyAssociatedResourcesStatuArgs {
+export interface GetDropletsDestroyAssociatedResourcesStatusArgs {
     /**
      * A unique identifier for a Droplet instance.
      */
@@ -23,13 +23,13 @@ export interface GetDropletsDestroyAssociatedResourcesStatuArgs {
     /**
      * Query params to send with the API request.
      */
-    queryParams?: inputs.droplets.v2.GetDropletsDestroyAssociatedResourcesStatuQueryParams;
+    queryParams?: inputs.droplets.v2.GetDropletsDestroyAssociatedResourcesStatusQueryParams;
 }
 
 /**
  * An objects containing information about a resources scheduled for deletion.
  */
-export interface GetDropletsDestroyAssociatedResourcesStatuResult {
+export interface GetDropletsDestroyAssociatedResourcesStatusResult {
     /**
      * A time value given in ISO8601 combined date and time format indicating when the requested action was completed.
      */
@@ -47,15 +47,15 @@ export interface GetDropletsDestroyAssociatedResourcesStatuResult {
      */
     readonly resources?: outputs.droplets.v2.AssociatedResourceStatusResourcesProperties;
 }
-export function getDropletsDestroyAssociatedResourcesStatuOutput(args: GetDropletsDestroyAssociatedResourcesStatuOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDropletsDestroyAssociatedResourcesStatuResult> {
+export function getDropletsDestroyAssociatedResourcesStatusOutput(args: GetDropletsDestroyAssociatedResourcesStatusOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDropletsDestroyAssociatedResourcesStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invokeOutput("digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatu", {
+    return pulumi.runtime.invokeOutput("digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatus", {
         "dropletId": args.dropletId,
         "queryParams": args.queryParams,
     }, opts);
 }
 
-export interface GetDropletsDestroyAssociatedResourcesStatuOutputArgs {
+export interface GetDropletsDestroyAssociatedResourcesStatusOutputArgs {
     /**
      * A unique identifier for a Droplet instance.
      */
@@ -63,5 +63,5 @@ export interface GetDropletsDestroyAssociatedResourcesStatuOutputArgs {
     /**
      * Query params to send with the API request.
      */
-    queryParams?: pulumi.Input<inputs.droplets.v2.GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs | undefined>;
+    queryParams?: pulumi.Input<inputs.droplets.v2.GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs | undefined>;
 }

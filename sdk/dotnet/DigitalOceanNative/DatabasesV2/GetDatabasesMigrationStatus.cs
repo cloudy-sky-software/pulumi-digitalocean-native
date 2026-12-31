@@ -10,20 +10,20 @@ using Pulumi;
 
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
 {
-    public static class GetDatabasesMigrationStatu
+    public static class GetDatabasesMigrationStatus
     {
-        public static Task<GetDatabasesMigrationStatuResult> InvokeAsync(GetDatabasesMigrationStatuArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.InvokeAsync<GetDatabasesMigrationStatuResult>("digitalocean-native:databases/v2:getDatabasesMigrationStatu", args ?? new GetDatabasesMigrationStatuArgs(), options.WithDefaults());
+        public static Task<GetDatabasesMigrationStatusResult> InvokeAsync(GetDatabasesMigrationStatusArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.InvokeAsync<GetDatabasesMigrationStatusResult>("digitalocean-native:databases/v2:getDatabasesMigrationStatus", args ?? new GetDatabasesMigrationStatusArgs(), options.WithDefaults());
 
-        public static Output<GetDatabasesMigrationStatuResult> Invoke(GetDatabasesMigrationStatuInvokeArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.Invoke<GetDatabasesMigrationStatuResult>("digitalocean-native:databases/v2:getDatabasesMigrationStatu", args ?? new GetDatabasesMigrationStatuInvokeArgs(), options.WithDefaults());
+        public static Output<GetDatabasesMigrationStatusResult> Invoke(GetDatabasesMigrationStatusInvokeArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.Invoke<GetDatabasesMigrationStatusResult>("digitalocean-native:databases/v2:getDatabasesMigrationStatus", args ?? new GetDatabasesMigrationStatusInvokeArgs(), options.WithDefaults());
 
-        public static Output<GetDatabasesMigrationStatuResult> Invoke(GetDatabasesMigrationStatuInvokeArgs args, InvokeOutputOptions options)
-            => global::Pulumi.Deployment.Instance.Invoke<GetDatabasesMigrationStatuResult>("digitalocean-native:databases/v2:getDatabasesMigrationStatu", args ?? new GetDatabasesMigrationStatuInvokeArgs(), options.WithDefaults());
+        public static Output<GetDatabasesMigrationStatusResult> Invoke(GetDatabasesMigrationStatusInvokeArgs args, InvokeOutputOptions options)
+            => global::Pulumi.Deployment.Instance.Invoke<GetDatabasesMigrationStatusResult>("digitalocean-native:databases/v2:getDatabasesMigrationStatus", args ?? new GetDatabasesMigrationStatusInvokeArgs(), options.WithDefaults());
     }
 
 
-    public sealed class GetDatabasesMigrationStatuArgs : global::Pulumi.InvokeArgs
+    public sealed class GetDatabasesMigrationStatusArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// A unique identifier for a database cluster.
@@ -35,15 +35,15 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         /// Query params to send with the API request.
         /// </summary>
         [Input("queryParams")]
-        public Inputs.GetDatabasesMigrationStatuQueryParams? QueryParams { get; set; }
+        public Inputs.GetDatabasesMigrationStatusQueryParams? QueryParams { get; set; }
 
-        public GetDatabasesMigrationStatuArgs()
+        public GetDatabasesMigrationStatusArgs()
         {
         }
-        public static new GetDatabasesMigrationStatuArgs Empty => new GetDatabasesMigrationStatuArgs();
+        public static new GetDatabasesMigrationStatusArgs Empty => new GetDatabasesMigrationStatusArgs();
     }
 
-    public sealed class GetDatabasesMigrationStatuInvokeArgs : global::Pulumi.InvokeArgs
+    public sealed class GetDatabasesMigrationStatusInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// A unique identifier for a database cluster.
@@ -55,17 +55,17 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         /// Query params to send with the API request.
         /// </summary>
         [Input("queryParams")]
-        public Input<Inputs.GetDatabasesMigrationStatuQueryParamsArgs>? QueryParams { get; set; }
+        public Input<Inputs.GetDatabasesMigrationStatusQueryParamsArgs>? QueryParams { get; set; }
 
-        public GetDatabasesMigrationStatuInvokeArgs()
+        public GetDatabasesMigrationStatusInvokeArgs()
         {
         }
-        public static new GetDatabasesMigrationStatuInvokeArgs Empty => new GetDatabasesMigrationStatuInvokeArgs();
+        public static new GetDatabasesMigrationStatusInvokeArgs Empty => new GetDatabasesMigrationStatusInvokeArgs();
     }
 
 
     [OutputType]
-    public sealed class GetDatabasesMigrationStatuResult
+    public sealed class GetDatabasesMigrationStatusResult
     {
         /// <summary>
         /// The time the migration was initiated, in ISO 8601 format.
@@ -81,7 +81,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2
         public readonly CloudySkySoftware.Pulumi.DigitalOceanNative.DatabasesV2.OnlineMigrationStatus? Status;
 
         [OutputConstructor]
-        private GetDatabasesMigrationStatuResult(
+        private GetDatabasesMigrationStatusResult(
             string? createdAt,
 
             string? id,
