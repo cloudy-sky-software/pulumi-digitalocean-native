@@ -274,8 +274,8 @@ __all__ = [
     'GetDatabasesKafkaTopicQueryParamsDict',
     'GetDatabasesLogsinkQueryParams',
     'GetDatabasesLogsinkQueryParamsDict',
-    'GetDatabasesMigrationStatuQueryParams',
-    'GetDatabasesMigrationStatuQueryParamsDict',
+    'GetDatabasesMigrationStatusQueryParams',
+    'GetDatabasesMigrationStatusQueryParamsDict',
     'GetDatabasesReplicaQueryParams',
     'GetDatabasesReplicaQueryParamsDict',
     'GetDatabasesSqlModeQueryParams',
@@ -7036,7 +7036,7 @@ class GetDatabasesLogsinkQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class GetDatabasesMigrationStatuQueryParamsDict(TypedDict):
+class GetDatabasesMigrationStatusQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -7046,7 +7046,7 @@ class GetDatabasesMigrationStatuQueryParamsDict(TypedDict):
     """
 
 @pulumi.input_type
-class GetDatabasesMigrationStatuQueryParams:
+class GetDatabasesMigrationStatusQueryParams:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """

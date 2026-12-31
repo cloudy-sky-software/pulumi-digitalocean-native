@@ -19,8 +19,8 @@ __all__ = [
     'GetVectorDatabaseQueryParamsDict',
     'GetVectorDatabasesCredentialQueryParams',
     'GetVectorDatabasesCredentialQueryParamsDict',
-    'GetVectorDatabasesRestoreStatuQueryParams',
-    'GetVectorDatabasesRestoreStatuQueryParamsDict',
+    'GetVectorDatabasesRestoreStatusQueryParams',
+    'GetVectorDatabasesRestoreStatusQueryParamsDict',
     'ListVectorDatabasesBackupsQueryParams',
     'ListVectorDatabasesBackupsQueryParamsDict',
     'ListVectorDatabasesQueryParams',
@@ -119,7 +119,7 @@ class GetVectorDatabasesCredentialQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class GetVectorDatabasesRestoreStatuQueryParamsDict(TypedDict):
+class GetVectorDatabasesRestoreStatusQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -129,7 +129,7 @@ class GetVectorDatabasesRestoreStatuQueryParamsDict(TypedDict):
     """
 
 @pulumi.input_type
-class GetVectorDatabasesRestoreStatuQueryParams:
+class GetVectorDatabasesRestoreStatusQueryParams:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """

@@ -14,7 +14,7 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2.Inputs
     /// <summary>
     /// Query params for the API request.
     /// </summary>
-    public sealed class GetVectorDatabasesRestoreStatuQueryParams : global::Pulumi.InvokeArgs
+    public sealed class GetVectorDatabasesRestoreStatusQueryParams : global::Pulumi.InvokeArgs
     {
         [Input("additionalParams")]
         private Dictionary<string, string>? _additionalParams;
@@ -28,9 +28,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.VectorDatabasesV2.Inputs
             set => _additionalParams = value;
         }
 
-        public GetVectorDatabasesRestoreStatuQueryParams()
+        public GetVectorDatabasesRestoreStatusQueryParams()
         {
         }
-        public static new GetVectorDatabasesRestoreStatuQueryParams Empty => new GetVectorDatabasesRestoreStatuQueryParams();
+        public static new GetVectorDatabasesRestoreStatusQueryParams Empty => new GetVectorDatabasesRestoreStatusQueryParams();
     }
 }

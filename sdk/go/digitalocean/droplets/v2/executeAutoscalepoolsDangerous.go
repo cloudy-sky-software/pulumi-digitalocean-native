@@ -8,14 +8,14 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-func ExecuteAutoscalepoolsDangerou(ctx *pulumi.Context, args *ExecuteAutoscalepoolsDangerouArgs, opts ...pulumi.InvokeOption) error {
+func ExecuteAutoscalepoolsDangerous(ctx *pulumi.Context, args *ExecuteAutoscalepoolsDangerousArgs, opts ...pulumi.InvokeOption) error {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv struct{}
-	err := ctx.Invoke("digitalocean-native:droplets/v2:executeAutoscalepoolsDangerou", args, &rv, opts...)
+	err := ctx.Invoke("digitalocean-native:droplets/v2:executeAutoscalepoolsDangerous", args, &rv, opts...)
 	return err
 }
 
-type ExecuteAutoscalepoolsDangerouArgs struct {
+type ExecuteAutoscalepoolsDangerousArgs struct {
 	// A unique identifier for an autoscale pool.
 	AutoscalePoolId string `pulumi:"autoscalePoolId"`
 }

@@ -47,7 +47,7 @@ from .get_databases_kafka_schema_subject_config import *
 from .get_databases_kafka_schema_version import *
 from .get_databases_kafka_topic import *
 from .get_databases_logsink import *
-from .get_databases_migration_statu import *
+from .get_databases_migration_status import *
 from .get_databases_replica import *
 from .get_databases_sql_mode import *
 from .get_databases_user import *

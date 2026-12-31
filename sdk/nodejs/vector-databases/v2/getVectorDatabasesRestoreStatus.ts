@@ -7,16 +7,16 @@ import * as outputs from "../../types/output";
 import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
-export function getVectorDatabasesRestoreStatu(args: GetVectorDatabasesRestoreStatuArgs, opts?: pulumi.InvokeOptions): Promise<GetVectorDatabasesRestoreStatuResult> {
+export function getVectorDatabasesRestoreStatus(args: GetVectorDatabasesRestoreStatusArgs, opts?: pulumi.InvokeOptions): Promise<GetVectorDatabasesRestoreStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu", {
+    return pulumi.runtime.invoke("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus", {
         "backupId": args.backupId,
         "id": args.id,
         "queryParams": args.queryParams,
     }, opts);
 }
 
-export interface GetVectorDatabasesRestoreStatuArgs {
+export interface GetVectorDatabasesRestoreStatusArgs {
     /**
      * Required. ID of the backup being restored.
      */
@@ -28,10 +28,10 @@ export interface GetVectorDatabasesRestoreStatuArgs {
     /**
      * Query params to send with the API request.
      */
-    queryParams?: inputs.vector_databases.v2.GetVectorDatabasesRestoreStatuQueryParams;
+    queryParams?: inputs.vector_databases.v2.GetVectorDatabasesRestoreStatusQueryParams;
 }
 
-export interface GetVectorDatabasesRestoreStatuResult {
+export interface GetVectorDatabasesRestoreStatusResult {
     /**
      * The backup ID being restored.
      */
@@ -45,16 +45,16 @@ export interface GetVectorDatabasesRestoreStatuResult {
      */
     readonly status?: string;
 }
-export function getVectorDatabasesRestoreStatuOutput(args: GetVectorDatabasesRestoreStatuOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVectorDatabasesRestoreStatuResult> {
+export function getVectorDatabasesRestoreStatusOutput(args: GetVectorDatabasesRestoreStatusOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVectorDatabasesRestoreStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invokeOutput("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu", {
+    return pulumi.runtime.invokeOutput("digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus", {
         "backupId": args.backupId,
         "id": args.id,
         "queryParams": args.queryParams,
     }, opts);
 }
 
-export interface GetVectorDatabasesRestoreStatuOutputArgs {
+export interface GetVectorDatabasesRestoreStatusOutputArgs {
     /**
      * Required. ID of the backup being restored.
      */
@@ -66,5 +66,5 @@ export interface GetVectorDatabasesRestoreStatuOutputArgs {
     /**
      * Query params to send with the API request.
      */
-    queryParams?: pulumi.Input<inputs.vector_databases.v2.GetVectorDatabasesRestoreStatuQueryParamsArgs | undefined>;
+    queryParams?: pulumi.Input<inputs.vector_databases.v2.GetVectorDatabasesRestoreStatusQueryParamsArgs | undefined>;
 }

@@ -25,10 +25,10 @@ export const getVectorDatabasesCredential: typeof import("./getVectorDatabasesCr
 export const getVectorDatabasesCredentialOutput: typeof import("./getVectorDatabasesCredential").getVectorDatabasesCredentialOutput = null as any;
 utilities.lazyLoad(exports, ["getVectorDatabasesCredential","getVectorDatabasesCredentialOutput"], () => require("./getVectorDatabasesCredential"));
 
-export { GetVectorDatabasesRestoreStatuArgs, GetVectorDatabasesRestoreStatuResult, GetVectorDatabasesRestoreStatuOutputArgs } from "./getVectorDatabasesRestoreStatu";
-export const getVectorDatabasesRestoreStatu: typeof import("./getVectorDatabasesRestoreStatu").getVectorDatabasesRestoreStatu = null as any;
-export const getVectorDatabasesRestoreStatuOutput: typeof import("./getVectorDatabasesRestoreStatu").getVectorDatabasesRestoreStatuOutput = null as any;
-utilities.lazyLoad(exports, ["getVectorDatabasesRestoreStatu","getVectorDatabasesRestoreStatuOutput"], () => require("./getVectorDatabasesRestoreStatu"));
+export { GetVectorDatabasesRestoreStatusArgs, GetVectorDatabasesRestoreStatusResult, GetVectorDatabasesRestoreStatusOutputArgs } from "./getVectorDatabasesRestoreStatus";
+export const getVectorDatabasesRestoreStatus: typeof import("./getVectorDatabasesRestoreStatus").getVectorDatabasesRestoreStatus = null as any;
+export const getVectorDatabasesRestoreStatusOutput: typeof import("./getVectorDatabasesRestoreStatus").getVectorDatabasesRestoreStatusOutput = null as any;
+utilities.lazyLoad(exports, ["getVectorDatabasesRestoreStatus","getVectorDatabasesRestoreStatusOutput"], () => require("./getVectorDatabasesRestoreStatus"));
 
 export { ListVectorDatabasesArgs, ListVectorDatabasesResult, ListVectorDatabasesOutputArgs } from "./listVectorDatabases";
 export const listVectorDatabases: typeof import("./listVectorDatabases").listVectorDatabases = null as any;

@@ -15,18 +15,18 @@ else:
 from ... import _utilities
 
 __all__ = [
-    'execute_kubernetes_associated_resources_dangerou',
+    'execute_droplets_with_associated_resources_dangerous',
 ]
 
-def execute_kubernetes_associated_resources_dangerou(cluster_id: Optional[_builtins.str] = None,
-                                                     opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable[None]:
+def execute_droplets_with_associated_resources_dangerous(droplet_id: Optional[_builtins.str] = None,
+                                                         opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable[None]:
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.str cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
+    :param _builtins.str droplet_id: A unique identifier for a Droplet instance.
     """
     __args__ = dict()
-    __args__['clusterId'] = cluster_id
+    __args__['dropletId'] = droplet_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerou', __args__, opts=opts).value
+    __ret__ = pulumi.runtime.invoke('digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerous', __args__, opts=opts).value
 

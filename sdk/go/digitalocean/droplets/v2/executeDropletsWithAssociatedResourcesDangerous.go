@@ -8,14 +8,14 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-func ExecuteDropletsWithAssociatedResourcesDangerou(ctx *pulumi.Context, args *ExecuteDropletsWithAssociatedResourcesDangerouArgs, opts ...pulumi.InvokeOption) error {
+func ExecuteDropletsWithAssociatedResourcesDangerous(ctx *pulumi.Context, args *ExecuteDropletsWithAssociatedResourcesDangerousArgs, opts ...pulumi.InvokeOption) error {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv struct{}
-	err := ctx.Invoke("digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerou", args, &rv, opts...)
+	err := ctx.Invoke("digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerous", args, &rv, opts...)
 	return err
 }
 
-type ExecuteDropletsWithAssociatedResourcesDangerouArgs struct {
+type ExecuteDropletsWithAssociatedResourcesDangerousArgs struct {
 	// A unique identifier for a Droplet instance.
 	DropletId string `pulumi:"dropletId"`
 }

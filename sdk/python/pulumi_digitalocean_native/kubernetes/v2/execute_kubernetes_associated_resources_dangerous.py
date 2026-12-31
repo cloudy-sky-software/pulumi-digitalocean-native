@@ -15,18 +15,18 @@ else:
 from ... import _utilities
 
 __all__ = [
-    'execute_autoscalepools_dangerou',
+    'execute_kubernetes_associated_resources_dangerous',
 ]
 
-def execute_autoscalepools_dangerou(autoscale_pool_id: Optional[_builtins.str] = None,
-                                    opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable[None]:
+def execute_kubernetes_associated_resources_dangerous(cluster_id: Optional[_builtins.str] = None,
+                                                      opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable[None]:
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.str autoscale_pool_id: A unique identifier for an autoscale pool.
+    :param _builtins.str cluster_id: A unique ID that can be used to reference a Kubernetes cluster.
     """
     __args__ = dict()
-    __args__['autoscalePoolId'] = autoscale_pool_id
+    __args__['clusterId'] = cluster_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke('digitalocean-native:droplets/v2:executeAutoscalepoolsDangerou', __args__, opts=opts).value
+    __ret__ = pulumi.runtime.invoke('digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerous', __args__, opts=opts).value
 

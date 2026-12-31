@@ -10,14 +10,14 @@ using Pulumi;
 
 namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
 {
-    public static class ExecuteAutoscalepoolsDangerou
+    public static class ExecuteAutoscalepoolsDangerous
     {
-        public static Task InvokeAsync(ExecuteAutoscalepoolsDangerouArgs args, InvokeOptions? options = null)
-            => global::Pulumi.Deployment.Instance.InvokeAsync("digitalocean-native:droplets/v2:executeAutoscalepoolsDangerou", args ?? new ExecuteAutoscalepoolsDangerouArgs(), options.WithDefaults());
+        public static Task InvokeAsync(ExecuteAutoscalepoolsDangerousArgs args, InvokeOptions? options = null)
+            => global::Pulumi.Deployment.Instance.InvokeAsync("digitalocean-native:droplets/v2:executeAutoscalepoolsDangerous", args ?? new ExecuteAutoscalepoolsDangerousArgs(), options.WithDefaults());
     }
 
 
-    public sealed class ExecuteAutoscalepoolsDangerouArgs : global::Pulumi.InvokeArgs
+    public sealed class ExecuteAutoscalepoolsDangerousArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
         /// A unique identifier for an autoscale pool.
@@ -25,9 +25,9 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2
         [Input("autoscalePoolId", required: true)]
         public string AutoscalePoolId { get; set; } = null!;
 
-        public ExecuteAutoscalepoolsDangerouArgs()
+        public ExecuteAutoscalepoolsDangerousArgs()
         {
         }
-        public static new ExecuteAutoscalepoolsDangerouArgs Empty => new ExecuteAutoscalepoolsDangerouArgs();
+        public static new ExecuteAutoscalepoolsDangerousArgs Empty => new ExecuteAutoscalepoolsDangerousArgs();
     }
 }

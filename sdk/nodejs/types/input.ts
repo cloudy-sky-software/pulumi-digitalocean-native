@@ -11416,7 +11416,7 @@ export namespace databases {
         /**
          * Query params for the API request.
          */
-        export interface GetDatabasesMigrationStatuQueryParams {
+        export interface GetDatabasesMigrationStatusQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -11426,7 +11426,7 @@ export namespace databases {
         /**
          * Query params for the API request.
          */
-        export interface GetDatabasesMigrationStatuQueryParamsArgs {
+        export interface GetDatabasesMigrationStatusQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -13604,7 +13604,7 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
-        export interface GetDropletsDestroyAssociatedResourcesStatuQueryParams {
+        export interface GetDropletsDestroyAssociatedResourcesStatusQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -13614,7 +13614,7 @@ export namespace droplets {
         /**
          * Query params for the API request.
          */
-        export interface GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs {
+        export interface GetDropletsDestroyAssociatedResourcesStatusQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -37271,7 +37271,7 @@ export namespace vector_databases {
         /**
          * Query params for the API request.
          */
-        export interface GetVectorDatabasesRestoreStatuQueryParams {
+        export interface GetVectorDatabasesRestoreStatusQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -37281,7 +37281,7 @@ export namespace vector_databases {
         /**
          * Query params for the API request.
          */
-        export interface GetVectorDatabasesRestoreStatuQueryParamsArgs {
+        export interface GetVectorDatabasesRestoreStatusQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */

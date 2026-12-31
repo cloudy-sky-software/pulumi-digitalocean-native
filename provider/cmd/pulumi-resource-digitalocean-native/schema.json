@@ -20361,7 +20361,7 @@
             },
             "type": "object"
         },
-        "digitalocean-native:databases/v2:GetDatabasesMigrationStatuQueryParams": {
+        "digitalocean-native:databases/v2:GetDatabasesMigrationStatusQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -26673,7 +26673,7 @@
             },
             "type": "object"
         },
-        "digitalocean-native:droplets/v2:GetDropletsDestroyAssociatedResourcesStatuQueryParams": {
+        "digitalocean-native:droplets/v2:GetDropletsDestroyAssociatedResourcesStatusQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -72663,7 +72663,7 @@
             },
             "type": "object"
         },
-        "digitalocean-native:vector-databases/v2:GetVectorDatabasesRestoreStatuQueryParams": {
+        "digitalocean-native:vector-databases/v2:GetVectorDatabasesRestoreStatusQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -89751,7 +89751,7 @@
                 "$ref": "#/types/digitalocean-native:databases/v2:LogsinkSchema"
             }
         },
-        "digitalocean-native:databases/v2:getDatabasesMigrationStatu": {
+        "digitalocean-native:databases/v2:getDatabasesMigrationStatus": {
             "inputs": {
                 "properties": {
                     "databaseClusterUuid": {
@@ -89759,7 +89759,7 @@
                         "description": "A unique identifier for a database cluster."
                     },
                     "queryParams": {
-                        "$ref": "#/types/digitalocean-native:databases/v2:GetDatabasesMigrationStatuQueryParams",
+                        "$ref": "#/types/digitalocean-native:databases/v2:GetDatabasesMigrationStatusQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },
@@ -90309,7 +90309,7 @@
                 "$ref": "#/types/digitalocean-native:domains/v2:ListDomainsRecordsItems"
             }
         },
-        "digitalocean-native:droplets/v2:executeAutoscalepoolsDangerou": {
+        "digitalocean-native:droplets/v2:executeAutoscalepoolsDangerous": {
             "inputs": {
                 "properties": {
                     "autoscalePoolId": {
@@ -90480,7 +90480,7 @@
                 }
             }
         },
-        "digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerou": {
+        "digitalocean-native:droplets/v2:executeDropletsWithAssociatedResourcesDangerous": {
             "inputs": {
                 "properties": {
                     "dropletId": {
@@ -91170,7 +91170,7 @@
                 "$ref": "#/types/digitalocean-native:droplets/v2:GetDropletsBackupPolicyProperties"
             }
         },
-        "digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatu": {
+        "digitalocean-native:droplets/v2:getDropletsDestroyAssociatedResourcesStatus": {
             "inputs": {
                 "properties": {
                     "dropletId": {
@@ -91178,7 +91178,7 @@
                         "description": "A unique identifier for a Droplet instance."
                     },
                     "queryParams": {
-                        "$ref": "#/types/digitalocean-native:droplets/v2:GetDropletsDestroyAssociatedResourcesStatuQueryParams",
+                        "$ref": "#/types/digitalocean-native:droplets/v2:GetDropletsDestroyAssociatedResourcesStatusQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },
@@ -95979,7 +95979,7 @@
                 "$ref": "#/types/digitalocean-native:images/v2:ListImagesItems"
             }
         },
-        "digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerou": {
+        "digitalocean-native:kubernetes/v2:executeKubernetesAssociatedResourcesDangerous": {
             "inputs": {
                 "properties": {
                     "clusterId": {
@@ -102597,7 +102597,7 @@
                 "$ref": "#/types/digitalocean-native:vector-databases/v2:VectordbGetVectorDBAdminCredentialsResponse"
             }
         },
-        "digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatu": {
+        "digitalocean-native:vector-databases/v2:getVectorDatabasesRestoreStatus": {
             "inputs": {
                 "properties": {
                     "backupId": {
@@ -102609,7 +102609,7 @@
                         "description": "Required. ID of the vector database."
                     },
                     "queryParams": {
-                        "$ref": "#/types/digitalocean-native:vector-databases/v2:GetVectorDatabasesRestoreStatuQueryParams",
+                        "$ref": "#/types/digitalocean-native:vector-databases/v2:GetVectorDatabasesRestoreStatusQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },

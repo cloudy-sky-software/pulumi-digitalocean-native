@@ -14,23 +14,23 @@ namespace CloudySkySoftware.Pulumi.DigitalOceanNative.DropletsV2.Inputs
     /// <summary>
     /// Query params for the API request.
     /// </summary>
-    public sealed class GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs : global::Pulumi.ResourceArgs
+    public sealed class GetDropletsDestroyAssociatedResourcesStatusQueryParams : global::Pulumi.InvokeArgs
     {
         [Input("additionalParams")]
-        private InputMap<string>? _additionalParams;
+        private Dictionary<string, string>? _additionalParams;
 
         /// <summary>
         /// Additional query params to send with the request that are not defined in the API spec.
         /// </summary>
-        public InputMap<string> AdditionalParams
+        public Dictionary<string, string> AdditionalParams
         {
-            get => _additionalParams ?? (_additionalParams = new InputMap<string>());
+            get => _additionalParams ?? (_additionalParams = new Dictionary<string, string>());
             set => _additionalParams = value;
         }
 
-        public GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs()
+        public GetDropletsDestroyAssociatedResourcesStatusQueryParams()
         {
         }
-        public static new GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs Empty => new GetDropletsDestroyAssociatedResourcesStatuQueryParamsArgs();
+        public static new GetDropletsDestroyAssociatedResourcesStatusQueryParams Empty => new GetDropletsDestroyAssociatedResourcesStatusQueryParams();
     }
 }

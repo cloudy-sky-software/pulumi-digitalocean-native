@@ -7,15 +7,15 @@ import * as outputs from "../../types/output";
 import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
-export function getDatabasesMigrationStatu(args: GetDatabasesMigrationStatuArgs, opts?: pulumi.InvokeOptions): Promise<GetDatabasesMigrationStatuResult> {
+export function getDatabasesMigrationStatus(args: GetDatabasesMigrationStatusArgs, opts?: pulumi.InvokeOptions): Promise<GetDatabasesMigrationStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invoke("digitalocean-native:databases/v2:getDatabasesMigrationStatu", {
+    return pulumi.runtime.invoke("digitalocean-native:databases/v2:getDatabasesMigrationStatus", {
         "databaseClusterUuid": args.databaseClusterUuid,
         "queryParams": args.queryParams,
     }, opts);
 }
 
-export interface GetDatabasesMigrationStatuArgs {
+export interface GetDatabasesMigrationStatusArgs {
     /**
      * A unique identifier for a database cluster.
      */
@@ -23,10 +23,10 @@ export interface GetDatabasesMigrationStatuArgs {
     /**
      * Query params to send with the API request.
      */
-    queryParams?: inputs.databases.v2.GetDatabasesMigrationStatuQueryParams;
+    queryParams?: inputs.databases.v2.GetDatabasesMigrationStatusQueryParams;
 }
 
-export interface GetDatabasesMigrationStatuResult {
+export interface GetDatabasesMigrationStatusResult {
     /**
      * The time the migration was initiated, in ISO 8601 format.
      */
@@ -40,15 +40,15 @@ export interface GetDatabasesMigrationStatuResult {
      */
     readonly status?: enums.databases.v2.OnlineMigrationStatus;
 }
-export function getDatabasesMigrationStatuOutput(args: GetDatabasesMigrationStatuOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDatabasesMigrationStatuResult> {
+export function getDatabasesMigrationStatusOutput(args: GetDatabasesMigrationStatusOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDatabasesMigrationStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
-    return pulumi.runtime.invokeOutput("digitalocean-native:databases/v2:getDatabasesMigrationStatu", {
+    return pulumi.runtime.invokeOutput("digitalocean-native:databases/v2:getDatabasesMigrationStatus", {
         "databaseClusterUuid": args.databaseClusterUuid,
         "queryParams": args.queryParams,
     }, opts);
 }
 
-export interface GetDatabasesMigrationStatuOutputArgs {
+export interface GetDatabasesMigrationStatusOutputArgs {
     /**
      * A unique identifier for a database cluster.
      */
@@ -56,5 +56,5 @@ export interface GetDatabasesMigrationStatuOutputArgs {
     /**
      * Query params to send with the API request.
      */
-    queryParams?: pulumi.Input<inputs.databases.v2.GetDatabasesMigrationStatuQueryParamsArgs | undefined>;
+    queryParams?: pulumi.Input<inputs.databases.v2.GetDatabasesMigrationStatusQueryParamsArgs | undefined>;
 }
