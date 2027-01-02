@@ -1,0 +1,16 @@
+on:
+  pull_request:
+    paths:
+      - openapi_next.yml
+
+jobs:
+  oasdiff:
+    concurrency:
+      group: oasdiff-${{ github.ref }}
+      cancel-in-progress: false
+    # Sets permissions of the GITHUB_TOKEN to allow PR comments.
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: cloudy-sky-software/pulumi-provider-workflows/.github/workflows/oasdiff.yml@main
+    secrets: inherit
